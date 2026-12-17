@@ -1,657 +1,673 @@
 {
- "id": "seventy-six",
- "title": "Setenta y seis",
- "author": "Mara Quinn",
- "genre": "horror",
- "fear": 4,
- "description": "Tess tiene la casa de campo para ella sola este fin de semana. La calefacción está a setenta y seis, tal como pidió Greg, y la casa nunca había estado tan acogedora. Entonces, ¿por qué hay una nota en la nevera, con su propia letra, que le dice que no se duerma?",
- "interactive": true,
- "parts": [
-  {
-   "prologue": "Tess y Greg compraron la vieja casa de campo cerca de Duluth, en Minnesota, hace tres inviernos. Este fin de semana Greg está en un congreso en Mineápolis y se llevó a su perro, Biscuit, a casa de su madre para que Tess no tuviera que sacarlo con este frío. Su hermana Nina vive en Phoenix y siempre se acuesta tarde.",
-   "left": "Tess",
-   "right": "Nina",
-   "wallpaper": [
-    "house",
-    "clock",
-    "moon",
-    "ring"
-   ],
-   "wallpaperEndings": {
-    "neighbors": [
-     "wind",
-     "coffee",
-     "road"
-    ],
-    "line": [
-     "phone",
-     "music"
-    ],
-    "warm": [
-     "candle",
-     "hourglass"
-    ],
-    "nothing": [
-     "pill",
-     "bandage",
-     "flower"
-    ]
-   },
-   "start": "start",
-   "nodes": {
-    "start": {
-     "messages": [
-      {
-       "from": "Tess",
-       "text": "nina estás despierta"
-      },
-      {
-       "from": "Tess",
-       "text": "hay una nota en la nevera. mi letra. dice NO TE DUERMAS"
-      },
-      {
-       "from": "Tess",
-       "text": "no recuerdo haberla escrito"
-      },
-      {
-       "from": "Nina",
-       "text": "aquí son las 12:40, estoy despierta. ¿cómo que no lo recuerdas?"
-      },
-      {
-       "from": "Tess",
-       "text": "bajé a por agua y ahí estaba. debajo del imán de pizza. todo en mayúsculas. subrayado dos veces"
-      },
-      {
-       "from": "Nina",
-       "text": "¿te está gastando una broma Greg?"
-      },
-      {
-       "from": "Tess",
-       "text": "está en mineápolis hasta el domingo. se llevó a biscuit a casa de su madre para que no tuviera que sacarlo con este frío. hay -14 fuera"
-      },
-      {
-       "from": "Tess",
-       "text": "pero la casa es una sauna. me hizo prometer que dejaría la calefacción a 76 para que no se congelen las tuberías"
-      },
-      {
-       "from": "Nina",
-       "text": "¿¿Greg?? ¿El señor Ponte-un-jersey-estamos-a-18?"
-      },
-      {
-       "from": "Tess",
-       "text": "ya lo sé. últimamente está tan cariñoso. el sábado subió al tejado. hielo en la chimenea"
-      },
-      {
-       "from": "Tess",
-       "text": "se llevó una de las bolsas de basura de lavanda. ni idea"
-      },
-      {
-       "from": "Nina",
-       "text": "desde cuándo Greg sube a tejados"
-      },
-      {
-       "from": "Tess",
-       "text": "y le quitó la pila a la cosa del pasillo. no paraba de pitar"
-      },
-      {
-       "from": "Tess",
-       "text": "puso un timbre con cámara. le avisa al móvil cada vez que se abre la puerta principal. para saber que estoy a salvo en casa"
-      },
-      {
-       "from": "Tess",
-       "text": "perdona. desvarío. greg dice que este invierno he empezado a sonambular, igual lo escribí entonces. me va a estallar la cabeza. me tomo dos ibuprofenos y me tumbo"
-      }
-     ],
-     "choices": [
-      {
-       "text": "No te tumbes. Quédate despierta y habla conmigo.",
-       "next": "awake"
-      },
-      {
-       "text": "Tómate la pastilla y túmbate en el sofá. Te llamo en 20 para que no te duermas.",
-       "next": "nap"
-      }
-     ]
-    },
-    "awake": {
-     "messages": [
-      {
-       "from": "Tess",
-       "text": "vale. mandona. primero googleo mi dolor de cabeza"
-      },
-      {
-       "from": "Tess",
-       "text": "espera. escribí «por qué» y se autocompletó. «por qué alguien le quitaría la pila a un detector de monóxido de carbono»"
-      },
-      {
-       "from": "Tess",
-       "text": "eso lo busqué yo. esta noche a las 23:38. no me acuerdo"
-      },
-      {
-       "from": "Nina",
-       "text": "Tess. dolor de cabeza, lagunas de memoria, una nota que te dice que no te duermas. Lo descubriste hace dos horas y se te olvidó. Es el aire"
-      },
-      {
-       "from": "Tess",
-       "text": "greg no haría eso. pero bajé la calefacción a 62. por si acaso"
-      },
-      {
-       "from": "Tess",
-       "text": "ha vuelto a 76. no la he tocado"
-      },
-      {
-       "from": "Tess",
-       "text": "greg acaba de escribir. «déjala a 76 cariño 😘 ¿por qué estás despierta?»"
-      },
-      {
-       "from": "Tess",
-       "text": "son las 2 de la mañana nina. por qué está ÉL despierto"
-      }
-     ],
-     "choices": [
-      {
-       "text": "La puerta principal. Sal ahora mismo.",
-       "next": "front"
-      },
-      {
-       "text": "Por delante no, la cámara le avisa. Sal por detrás.",
-       "next": "back"
-      }
-     ]
-    },
-    "nap": {
-     "messages": [
-      {
-       "from": "Tess",
-       "text": "vale. sofá. llámame en 20"
-      },
-      {
-       "from": "Nina",
-       "text": "Tess, lo he buscado. dolor de cabeza, olvidos, un detector sin pila. Es monóxido de carbono"
-      },
-      {
-       "from": "Nina",
-       "text": "Tess. te he llamado 6 veces. CONTESTA"
-      },
-      {
-       "from": "Tess",
-       "text": "perdón. suelo del baño. he vomitado"
-      },
-      {
-       "from": "Tess",
-       "text": "greg escribió mientras estaba fuera de combate. «¿duermes cariño?» «¿cariño?» y luego «bien. que duermas bien»"
-      },
-      {
-       "from": "Nina",
-       "text": "es el aire de la casa. tienes que salir YA"
-      },
-      {
-       "from": "Tess",
-       "text": "las pienas no mme responden. tanto sueño"
-      },
-      {
-       "from": "Tess",
-       "text": "la puerta principal es la más cercana. la cámara le avisará"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Arrástrate hasta la puerta principal. Me da igual que él lo vea.",
-       "next": "porch"
-      },
-      {
-       "text": "No te muevas. Llamo al 911, entrarán a por ti.",
-       "next": "stay"
-      }
-     ]
-    },
-    "front": {
-     "messages": [
-      {
-       "from": "Tess",
-       "text": "fuera"
-      },
-      {
-       "from": "Tess",
-       "text": "cogí la parka de greg del perchero. sin calcetines bajo las botas. hace tanto frío que duele respirar"
-      },
-      {
-       "from": "Tess",
-       "text": "se me aclara un poco la cabeza. la luz del porche de los lindqvist está encendida más abajo"
-      },
-      {
-       "from": "Tess",
-       "text": "greg está llamando. le ha llegado el aviso. qué le digo"
-      }
-     ],
-     "choices": [
-      {
-       "text": "No contestes. Camina a casa de los Lindqvist. Llamo al 911.",
-       "next": "neighbors"
-      },
-      {
-       "text": "Contesta. Actúa normal para que no venga.",
-       "next": "line"
-      }
-     ]
-    },
-    "back": {
-     "messages": [
-      {
-       "from": "Tess",
-       "text": "la puerta de atrás se atasca en invierno"
-      },
-      {
-       "from": "Nina",
-       "text": "¿Tess?"
-      },
-      {
-       "from": "Tess",
-       "text": "fuera. cogí la parka de greg del perchero. sin calcetines bajo las botas. nieve hasta las rodillas"
-      },
-      {
-       "from": "Tess",
-       "text": "hace tanto frío que duele respirar pero se me aclara la cabeza"
-      },
-      {
-       "from": "Tess",
-       "text": "puedo ir andando a casa de los lindqvist, está a medio kilómetro. o al garaje, ahí está la camioneta. el portón está congelado pero puedo entrar por un lateral"
-      },
-      {
-       "from": "Tess",
-       "text": "greg no sabe que estoy fuera. cuál"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Camina a casa de los Lindqvist. Llamo al 911.",
-       "next": "neighbors"
-      },
-      {
-       "text": "Métete en la camioneta y pon la calefacción. Llamo al 911.",
-       "next": "warm"
-      }
-     ]
-    },
-    "porch": {
-     "messages": [
-      {
-       "from": "Tess",
-       "text": "gateadno"
-      },
-      {
-       "from": "Nina",
-       "text": "¿Tess?"
-      },
-      {
-       "from": "Tess",
-       "text": "porche. puerta abierta. tumbada en el felpudo. el aire duele pero tengo la cabeza más clara"
-      },
-      {
-       "from": "Tess",
-       "text": "greg está llamando. lo ha visto. podría mandar a alguien más rápido que tú"
-      }
-     ],
-     "choices": [
-      {
-       "text": "No contestes. Quédate fuera, al aire libre. Llamo al 911.",
-       "next": "nothing"
-      },
-      {
-       "text": "Contesta. Deja que él te consiga ayuda.",
-       "next": "line"
-      }
-     ]
-    },
-    "stay": {
-     "messages": [
-      {
-       "from": "Nina",
-       "text": "he llamado al 911. bomberos y ambulancia. 35 minutos, las carreteras están mal"
-      },
-      {
-       "from": "Tess",
-       "text": "vale. qué calor hace aquí"
-      },
-      {
-       "from": "Tess",
-       "text": "la ventana sobre la bañera está congelada. podría romperla con la tapa de la cisterna"
-      },
-      {
-       "from": "Tess",
-       "text": "o esperar sin más. tengo tanto sueño"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Rompe la ventana. Pon la cara en el aire frío.",
-       "next": "nothing"
-      },
-      {
-       "text": "No te muevas. Sigue hablando conmigo hasta que lleguen.",
-       "next": "warm"
-      }
-     ]
-    },
-    "neighbors": {
-     "messages": [
-      {
-       "from": "Tess",
-       "text": "andando"
-      },
-      {
-       "from": "Nina",
-       "text": "¿Tess?"
-      },
-      {
-       "from": "Tess",
-       "text": "lo logré. el señor lindqvist abrió la puerta en bata. está haciendo café. acaban de pasar camiones de bomberos hacia nuestra casa"
-      },
-      {
-       "from": "Tess",
-       "text": "midieron el aire dentro. el bombero dijo que con esa cifra la mayoría no se despierta"
-      },
-      {
-       "from": "Tess",
-       "text": "uno subió al tejado. la chimenea estaba taponada. bajó lo que había para enseñármelo"
-      },
-      {
-       "from": "Tess",
-       "text": "una bolsa de basura. de las de lavanda, de debajo de nuestro fregadero"
-      },
-      {
-       "from": "Tess",
-       "text": "el agente preguntó quién más tiene llave. dije que solo mi marido. lo apuntó"
-      },
-      {
-       "from": "Tess",
-       "text": "greg está llamando. lo dejo sonar"
-      }
-     ],
-     "ending": "Aire fresco"
-    },
-    "line": {
-     "messages": [
-      {
-       "from": "Tess",
-       "text": "está tan tranquilo nina. dice que lo despertó el timbre"
-      },
-      {
-       "from": "Tess",
-       "text": "¿¿pero si me estaba escribiendo hace como 10 min??"
-      },
-      {
-       "from": "Tess",
-       "text": "dice que eso fue hace horas. dice que otra vez estoy confundiendo todo"
-      },
-      {
-       "from": "Tess",
-       "text": "dice que el técnico de la caldera lo revisó todo en noviembre. dice que estoy sonámbula y que me voy a congelar aquí fuera"
-      },
-      {
-       "from": "Nina",
-       "text": "NO. quédate fuera. Tess es la CASA"
-      },
-      {
-       "from": "Tess",
-       "text": "dice que exageras. dice que escribo todo tipo de cosas dormida"
-      },
-      {
-       "from": "Tess",
-       "text": "estoy dentro, en el sofá. se queda al teléfono hasta que me duerma. hace tanto calor"
-      },
-      {
-       "from": "Nina",
-       "text": "Tess levántate"
-      },
-      {
-       "from": "Tess",
-       "text": "está tarareando. la canción de nuestra boda"
-      },
-      {
-       "from": "Tess",
-       "text": "buenas noches nina"
-      }
-     ],
-     "ending": "Sigue al teléfono"
-    },
-    "warm": {
-     "messages": [
-      {
-       "from": "Tess",
-       "text": "vale"
-      },
-      {
-       "from": "Nina",
-       "text": "habla conmigo. ¿cómo te sientes?"
-      },
-      {
-       "from": "Tess",
-       "text": "calentita. por fin calentita. ya ni me duele la cabeza"
-      },
-      {
-       "from": "Nina",
-       "text": "están a 20 minutos. sigue escribiendo. lo que sea"
-      },
-      {
-       "from": "Tess",
-       "text": "dile a biscuit"
-      },
-      {
-       "from": "Nina",
-       "text": "¿Tess?"
-      },
-      {
-       "from": "Tess",
-       "text": "Nina, soy Greg, con el móvil de Tess. Vine a casa en cuanto me llamaron. No debí haber ido nunca a ese congreso."
-      },
-      {
-       "from": "Tess",
-       "text": "Dicen que fue un accidente. La caldera."
-      }
-     ],
-     "ending": "Un lugar cálido"
-    },
-    "nothing": {
-     "messages": [
-      {
-       "from": "Nina",
-       "text": "¿Tess? la operadora dice que están en la casa"
-      },
-      {
-       "from": "Nina",
-       "text": "Tess por favor"
-      },
-      {
-       "from": "Tess",
-       "text": "hola. perdón. estoy en el st mary's de duluth. dicen que monóxido de carbono, la caldera. no recuerdo nada después de cenar"
-      },
-      {
-       "from": "Tess",
-       "text": "greg estaba aquí cuando desperté. salió de mineápolis antes para darme una sorpresa. qué suerte, ¿no?"
-      },
-      {
-       "from": "Tess",
-       "text": "ya hizo revisar la chimenea. dice que era un nido de pájaros"
-      },
-      {
-       "from": "Tess",
-       "text": "me leyó tus mensajes. nina, dijiste cosas horribles de él. lloró"
-      },
-      {
-       "from": "Tess",
-       "text": "quizá no escribas por un tiempo, ¿vale? necesito descansar"
-      },
-      {
-       "from": "Tess",
-       "text": "trajo mi almohada de casa. huele a lavanda"
-      }
-     ],
-     "ending": "Nada que recordar"
+  "id": "seventy-six",
+  "title": "Setenta y seis",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 4,
+  "description": "Tess tiene la casa de campo para ella sola este fin de semana. La calefacción está a setenta y seis, tal como pidió Greg, y la casa nunca había estado tan acogedora. Entonces, ¿por qué hay una nota en la nevera, con su propia letra, que le dice que no se duerma?",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Tess y Greg compraron la vieja casa de campo cerca de Duluth, en Minnesota, hace tres inviernos. Este fin de semana Greg está en un congreso en Mineápolis y se llevó a su perro, Biscuit, a casa de su madre para que Tess no tuviera que sacarlo con este frío. Su hermana Nina vive en Phoenix y siempre se acuesta tarde. El termostato de una casa estadounidense marca grados Fahrenheit: 76° son 24 °C, −14° son −26 °C.",
+      "left": "Tess",
+      "right": "Nina",
+      "wallpaper": [
+        "house",
+        "clock",
+        "moon",
+        "ring"
+      ],
+      "wallpaperEndings": {
+        "neighbors": [
+          "wind",
+          "coffee",
+          "road"
+        ],
+        "line": [
+          "phone",
+          "music"
+        ],
+        "warm": [
+          "candle",
+          "hourglass"
+        ],
+        "nothing": [
+          "pill",
+          "bandage",
+          "flower"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "nina estás despierta"
+            },
+            {
+              "from": "Tess",
+              "text": "hay una nota en la nevera. mi letra. dice NO TE DUERMAS"
+            },
+            {
+              "from": "Tess",
+              "text": "no recuerdo haberla escrito"
+            },
+            {
+              "from": "Nina",
+              "text": "aquí son las 12:40, estoy despierta. ¿cómo que no lo recuerdas?"
+            },
+            {
+              "from": "Tess",
+              "text": "bajé a por agua y ahí estaba. debajo del imán de pizza. todo en mayúsculas. subrayado dos veces"
+            },
+            {
+              "from": "Nina",
+              "text": "¿te está gastando una broma Greg?"
+            },
+            {
+              "from": "Tess",
+              "text": "está en mineápolis hasta el domingo. se llevó a biscuit a casa de su madre para que no tuviera que sacarlo con este frío. hay -14 fuera"
+            },
+            {
+              "from": "Tess",
+              "text": "pero la casa es una sauna. me hizo prometer que dejaría la calefacción a 76 para que no se congelen las tuberías"
+            },
+            {
+              "from": "Nina",
+              "text": "¿¿Greg?? ¿El señor Ponte-un-jersey-estamos-a-64?"
+            },
+            {
+              "from": "Tess",
+              "text": "ya lo sé. últimamente está tan cariñoso. el sábado subió al tejado. hielo en la chimenea"
+            },
+            {
+              "from": "Tess",
+              "text": "se llevó una de las bolsas de basura de lavanda. ni idea"
+            },
+            {
+              "from": "Nina",
+              "text": "desde cuándo Greg sube a tejados"
+            },
+            {
+              "from": "Tess",
+              "text": "y le quitó la pila a la cosa del pasillo. no paraba de pitar"
+            },
+            {
+              "from": "Tess",
+              "text": "puso un timbre con cámara. le avisa al móvil cada vez que se abre la puerta principal. para saber que estoy a salvo en casa"
+            },
+            {
+              "from": "Tess",
+              "text": "perdona. desvarío. greg dice que este invierno he empezado a sonambular, igual lo escribí entonces. me va a estallar la cabeza. me tomo dos ibuprofenos y me tumbo"
+            }
+          ],
+          "choices": [
+            {
+              "text": "No te tumbes. Quédate despierta y habla conmigo.",
+              "next": "awake"
+            },
+            {
+              "text": "Tómate la pastilla y túmbate en el sofá. Te llamo en 20 para que no te duermas.",
+              "next": "nap"
+            }
+          ]
+        },
+        "awake": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "vale. mandona. primero googleo mi dolor de cabeza"
+            },
+            {
+              "from": "Tess",
+              "text": "espera. escribí «por qué» y se autocompletó. «por qué alguien le quitaría la pila a un detector de monóxido de carbono»"
+            },
+            {
+              "from": "Tess",
+              "text": "eso lo busqué yo. esta noche a las 23:38. no me acuerdo"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess. dolor de cabeza, lagunas de memoria, una nota que te dice que no te duermas. Lo descubriste hace dos horas y se te olvidó. Es el aire"
+            },
+            {
+              "from": "Tess",
+              "text": "greg no haría eso. pero bajé la calefacción a 62. por si acaso"
+            },
+            {
+              "from": "Tess",
+              "text": "ha vuelto a 76. la app dice «cambiado por Greg»"
+            },
+            {
+              "from": "Tess",
+              "text": "greg acaba de escribir. «déjala a 76 cariño 😘 ¿por qué estás despierta?»"
+            },
+            {
+              "from": "Tess",
+              "text": "son las 2 de la mañana nina. por qué está ÉL despierto"
+            }
+          ],
+          "choices": [
+            {
+              "text": "La puerta principal. Sal ahora mismo.",
+              "next": "front"
+            },
+            {
+              "text": "Por delante no, la cámara le avisa. Sal por detrás.",
+              "next": "back"
+            }
+          ]
+        },
+        "nap": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "vale. sofá. llámame en 20"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess, lo he buscado. dolor de cabeza, olvidos, un detector sin pila. Es monóxido de carbono"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess. te he llamado 6 veces. CONTESTA"
+            },
+            {
+              "from": "Tess",
+              "text": "perdón. suelo del baño. he vomitado"
+            },
+            {
+              "from": "Tess",
+              "text": "greg escribió mientras estaba fuera de combate. «¿duermes cariño?» «¿cariño?» y luego «bien. que duermas bien»"
+            },
+            {
+              "from": "Nina",
+              "text": "es el aire de la casa. tienes que salir YA"
+            },
+            {
+              "from": "Tess",
+              "text": "las pienas no mme responden. tanto sueño"
+            },
+            {
+              "from": "Tess",
+              "text": "la puerta principal es la más cercana. la cámara le avisará"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Arrástrate hasta la puerta principal. Me da igual que él lo vea.",
+              "next": "porch"
+            },
+            {
+              "text": "No te muevas. Llamo al 911, entrarán a por ti.",
+              "next": "stay"
+            }
+          ]
+        },
+        "front": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "fuera"
+            },
+            {
+              "from": "Tess",
+              "text": "cogí la parka de greg del perchero. sin calcetines bajo las botas. hace tanto frío que duele respirar"
+            },
+            {
+              "from": "Tess",
+              "text": "se me aclara un poco la cabeza. la luz del porche de los lindqvist está encendida más abajo"
+            },
+            {
+              "from": "Tess",
+              "text": "greg está llamando. le ha llegado el aviso. qué le digo"
+            }
+          ],
+          "choices": [
+            {
+              "text": "No contestes. Camina a casa de los Lindqvist. Llamo al 911.",
+              "next": "neighbors"
+            },
+            {
+              "text": "Contesta. Actúa normal para que no venga.",
+              "next": "line"
+            }
+          ]
+        },
+        "back": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "la puerta de atrás se atasca en invierno"
+            },
+            {
+              "from": "Nina",
+              "text": "¿Tess?"
+            },
+            {
+              "from": "Tess",
+              "text": "fuera. cogí la parka de greg del perchero. sin calcetines bajo las botas. nieve hasta las rodillas"
+            },
+            {
+              "from": "Tess",
+              "text": "hace tanto frío que duele respirar pero se me aclara la cabeza"
+            },
+            {
+              "from": "Tess",
+              "text": "puedo ir andando a casa de los lindqvist, está a medio kilómetro. o al garaje, ahí está la camioneta. el portón está congelado pero puedo entrar por un lateral"
+            },
+            {
+              "from": "Tess",
+              "text": "greg no sabe que estoy fuera. cuál"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Camina a casa de los Lindqvist. Llamo al 911.",
+              "next": "neighbors"
+            },
+            {
+              "text": "Métete en la camioneta y pon la calefacción. Llamo al 911.",
+              "next": "warm"
+            }
+          ]
+        },
+        "porch": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "gateadno"
+            },
+            {
+              "from": "Nina",
+              "text": "¿Tess?"
+            },
+            {
+              "from": "Tess",
+              "text": "porche. puerta abierta. tumbada en el felpudo. el aire duele pero tengo la cabeza más clara"
+            },
+            {
+              "from": "Tess",
+              "text": "greg está llamando. lo ha visto. podría mandar a alguien más rápido que tú"
+            }
+          ],
+          "choices": [
+            {
+              "text": "No contestes. Quédate fuera, al aire libre. Llamo al 911.",
+              "next": "nothing"
+            },
+            {
+              "text": "Contesta. Deja que él te consiga ayuda.",
+              "next": "line"
+            }
+          ]
+        },
+        "stay": {
+          "messages": [
+            {
+              "from": "Nina",
+              "text": "he llamado al 911. bomberos y ambulancia. 35 minutos, las carreteras están mal"
+            },
+            {
+              "from": "Tess",
+              "text": "vale. qué calor hace aquí"
+            },
+            {
+              "from": "Tess",
+              "text": "la ventana sobre la bañera está congelada. podría romperla con la tapa de la cisterna"
+            },
+            {
+              "from": "Tess",
+              "text": "o esperar sin más. tengo tanto sueño"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Rompe la ventana. Pon la cara en el aire frío.",
+              "next": "nothing"
+            },
+            {
+              "text": "No te muevas. Sigue hablando conmigo hasta que lleguen.",
+              "next": "warm"
+            }
+          ]
+        },
+        "neighbors": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "andando"
+            },
+            {
+              "from": "Nina",
+              "text": "¿Tess?"
+            },
+            {
+              "from": "Tess",
+              "text": "lo logré. el señor lindqvist abrió la puerta en bata. está haciendo café. acaban de pasar camiones de bomberos hacia nuestra casa"
+            },
+            {
+              "from": "Tess",
+              "text": "midieron el aire dentro. el bombero dijo que con esa cifra la mayoría no se despierta"
+            },
+            {
+              "from": "Tess",
+              "text": "uno subió al tejado. la chimenea estaba taponada. bajó lo que había para enseñármelo"
+            },
+            {
+              "from": "Tess",
+              "text": "una bolsa de basura. de las de lavanda, de debajo de nuestro fregadero"
+            },
+            {
+              "from": "Tess",
+              "text": "el agente preguntó quién más tiene llave. dije que solo mi marido. lo apuntó"
+            },
+            {
+              "from": "Tess",
+              "text": "greg está llamando. lo dejo sonar"
+            }
+          ],
+          "ending": "Aire fresco"
+        },
+        "line": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "está tan tranquilo nina. dice que lo despertó el timbre"
+            },
+            {
+              "from": "Tess",
+              "text": "¿¿pero si me estaba escribiendo hace como 10 min??"
+            },
+            {
+              "from": "Tess",
+              "text": "dice que eso fue hace horas. dice que otra vez estoy confundiendo todo"
+            },
+            {
+              "from": "Tess",
+              "text": "dice que el técnico de la caldera lo revisó todo en noviembre. dice que estoy sonámbula y que me voy a congelar aquí fuera"
+            },
+            {
+              "from": "Nina",
+              "text": "NO. quédate fuera. Tess es la CASA"
+            },
+            {
+              "from": "Tess",
+              "text": "dice que exageras. dice que escribo todo tipo de cosas dormida"
+            },
+            {
+              "from": "Tess",
+              "text": "estoy dentro, en el sofá. se queda al teléfono hasta que me duerma. hace tanto calor"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess levántate"
+            },
+            {
+              "from": "Tess",
+              "text": "está tarareando. la canción de nuestra boda"
+            },
+            {
+              "from": "Tess",
+              "text": "buenas noches nina"
+            }
+          ],
+          "ending": "Sigue al teléfono"
+        },
+        "warm": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "vale"
+            },
+            {
+              "from": "Nina",
+              "text": "habla conmigo. ¿cómo te sientes?"
+            },
+            {
+              "from": "Tess",
+              "text": "calentita. por fin calentita. ya ni me duele la cabeza"
+            },
+            {
+              "from": "Nina",
+              "text": "están a 20 minutos. sigue escribiendo. lo que sea"
+            },
+            {
+              "from": "Tess",
+              "text": "dile a biscuit"
+            },
+            {
+              "from": "Nina",
+              "text": "¿Tess?"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess contéstame"
+            },
+            {
+              "from": "Nina",
+              "text": "están en la casa"
+            },
+            {
+              "from": "Tess",
+              "text": "Nina, soy Greg, con el móvil de Tess. Vine a casa en cuanto me llamaron. No debí haber ido nunca a ese congreso."
+            },
+            {
+              "from": "Tess",
+              "text": "Dicen que fue un accidente. La caldera."
+            }
+          ],
+          "ending": "Un lugar cálido"
+        },
+        "nothing": {
+          "messages": [
+            {
+              "from": "Nina",
+              "text": "¿Tess? la operadora dice que están en la casa"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess por favor"
+            },
+            {
+              "from": "Tess",
+              "text": "hola. perdón. estoy en el st mary's de duluth. dicen que monóxido de carbono, la caldera. no recuerdo nada después de cenar"
+            },
+            {
+              "from": "Tess",
+              "text": "greg estaba aquí cuando desperté. salió de mineápolis antes para darme una sorpresa. qué suerte, ¿no?"
+            },
+            {
+              "from": "Tess",
+              "text": "ya hizo revisar la chimenea. dice que era un nido de pájaros"
+            },
+            {
+              "from": "Tess",
+              "text": "me leyó tus mensajes. nina, dijiste cosas horribles de él. lloró"
+            },
+            {
+              "from": "Tess",
+              "text": "quizá no escribas por un tiempo, ¿vale? necesito descansar"
+            },
+            {
+              "from": "Tess",
+              "text": "trajo mi almohada de casa. huele a lavanda"
+            }
+          ],
+          "ending": "Nada que recordar"
+        }
+      },
+      "messages": [
+        {
+          "from": "Tess",
+          "text": "nina estás despierta"
+        },
+        {
+          "from": "Tess",
+          "text": "hay una nota en la nevera. mi letra. dice NO TE DUERMAS"
+        },
+        {
+          "from": "Tess",
+          "text": "no recuerdo haberla escrito"
+        },
+        {
+          "from": "Nina",
+          "text": "aquí son las 12:40, estoy despierta. ¿cómo que no lo recuerdas?"
+        },
+        {
+          "from": "Tess",
+          "text": "bajé a por agua y ahí estaba. debajo del imán de pizza. todo en mayúsculas. subrayado dos veces"
+        },
+        {
+          "from": "Nina",
+          "text": "¿te está gastando una broma Greg?"
+        },
+        {
+          "from": "Tess",
+          "text": "está en mineápolis hasta el domingo. se llevó a biscuit a casa de su madre para que no tuviera que sacarlo con este frío. hay -14 fuera"
+        },
+        {
+          "from": "Tess",
+          "text": "pero la casa es una sauna. me hizo prometer que dejaría la calefacción a 76 para que no se congelen las tuberías"
+        },
+        {
+          "from": "Nina",
+          "text": "¿¿Greg?? ¿El señor Ponte-un-jersey-estamos-a-64?"
+        },
+        {
+          "from": "Tess",
+          "text": "ya lo sé. últimamente está tan cariñoso. el sábado subió al tejado. hielo en la chimenea"
+        },
+        {
+          "from": "Tess",
+          "text": "se llevó una de las bolsas de basura de lavanda. ni idea"
+        },
+        {
+          "from": "Nina",
+          "text": "desde cuándo Greg sube a tejados"
+        },
+        {
+          "from": "Tess",
+          "text": "y le quitó la pila a la cosa del pasillo. no paraba de pitar"
+        },
+        {
+          "from": "Tess",
+          "text": "puso un timbre con cámara. le avisa al móvil cada vez que se abre la puerta principal. para saber que estoy a salvo en casa"
+        },
+        {
+          "from": "Tess",
+          "text": "perdona. desvarío. greg dice que este invierno he empezado a sonambular, igual lo escribí entonces. me va a estallar la cabeza. me tomo dos ibuprofenos y me tumbo"
+        },
+        {
+          "from": "Nina",
+          "text": "No te tumbes. Quédate despierta y habla conmigo."
+        },
+        {
+          "from": "Tess",
+          "text": "vale. mandona. primero googleo mi dolor de cabeza"
+        },
+        {
+          "from": "Tess",
+          "text": "espera. escribí «por qué» y se autocompletó. «por qué alguien le quitaría la pila a un detector de monóxido de carbono»"
+        },
+        {
+          "from": "Tess",
+          "text": "eso lo busqué yo. esta noche a las 23:38. no me acuerdo"
+        },
+        {
+          "from": "Nina",
+          "text": "Tess. dolor de cabeza, lagunas de memoria, una nota que te dice que no te duermas. Lo descubriste hace dos horas y se te olvidó. Es el aire"
+        },
+        {
+          "from": "Tess",
+          "text": "greg no haría eso. pero bajé la calefacción a 62. por si acaso"
+        },
+        {
+          "from": "Tess",
+          "text": "ha vuelto a 76. la app dice «cambiado por Greg»"
+        },
+        {
+          "from": "Tess",
+          "text": "greg acaba de escribir. «déjala a 76 cariño 😘 ¿por qué estás despierta?»"
+        },
+        {
+          "from": "Tess",
+          "text": "son las 2 de la mañana nina. por qué está ÉL despierto"
+        },
+        {
+          "from": "Nina",
+          "text": "Por delante no, la cámara le avisa. Sal por detrás."
+        },
+        {
+          "from": "Tess",
+          "text": "la puerta de atrás se atasca en invierno"
+        },
+        {
+          "from": "Nina",
+          "text": "¿Tess?"
+        },
+        {
+          "from": "Tess",
+          "text": "fuera. cogí la parka de greg del perchero. sin calcetines bajo las botas. nieve hasta las rodillas"
+        },
+        {
+          "from": "Tess",
+          "text": "hace tanto frío que duele respirar pero se me aclara la cabeza"
+        },
+        {
+          "from": "Tess",
+          "text": "puedo ir andando a casa de los lindqvist, está a medio kilómetro. o al garaje, ahí está la camioneta. el portón está congelado pero puedo entrar por un lateral"
+        },
+        {
+          "from": "Tess",
+          "text": "greg no sabe que estoy fuera. cuál"
+        },
+        {
+          "from": "Nina",
+          "text": "Métete en la camioneta y pon la calefacción. Llamo al 911."
+        },
+        {
+          "from": "Tess",
+          "text": "vale"
+        },
+        {
+          "from": "Nina",
+          "text": "habla conmigo. ¿cómo te sientes?"
+        },
+        {
+          "from": "Tess",
+          "text": "calentita. por fin calentita. ya ni me duele la cabeza"
+        },
+        {
+          "from": "Nina",
+          "text": "están a 20 minutos. sigue escribiendo. lo que sea"
+        },
+        {
+          "from": "Tess",
+          "text": "dile a biscuit"
+        },
+        {
+          "from": "Nina",
+          "text": "¿Tess?"
+        },
+        {
+          "from": "Nina",
+          "text": "Tess contéstame"
+        },
+        {
+          "from": "Nina",
+          "text": "están en la casa"
+        },
+        {
+          "from": "Tess",
+          "text": "Nina, soy Greg, con el móvil de Tess. Vine a casa en cuanto me llamaron. No debí haber ido nunca a ese congreso."
+        },
+        {
+          "from": "Tess",
+          "text": "Dicen que fue un accidente. La caldera."
+        }
+      ]
     }
-   },
-   "messages": [
-    {
-     "from": "Tess",
-     "text": "nina estás despierta"
-    },
-    {
-     "from": "Tess",
-     "text": "hay una nota en la nevera. mi letra. dice NO TE DUERMAS"
-    },
-    {
-     "from": "Tess",
-     "text": "no recuerdo haberla escrito"
-    },
-    {
-     "from": "Nina",
-     "text": "aquí son las 12:40, estoy despierta. ¿cómo que no lo recuerdas?"
-    },
-    {
-     "from": "Tess",
-     "text": "bajé a por agua y ahí estaba. debajo del imán de pizza. todo en mayúsculas. subrayado dos veces"
-    },
-    {
-     "from": "Nina",
-     "text": "¿te está gastando una broma Greg?"
-    },
-    {
-     "from": "Tess",
-     "text": "está en mineápolis hasta el domingo. se llevó a biscuit a casa de su madre para que no tuviera que sacarlo con este frío. hay -14 fuera"
-    },
-    {
-     "from": "Tess",
-     "text": "pero la casa es una sauna. me hizo prometer que dejaría la calefacción a 76 para que no se congelen las tuberías"
-    },
-    {
-     "from": "Nina",
-     "text": "¿¿Greg?? ¿El señor Ponte-un-jersey-estamos-a-18?"
-    },
-    {
-     "from": "Tess",
-     "text": "ya lo sé. últimamente está tan cariñoso. el sábado subió al tejado. hielo en la chimenea"
-    },
-    {
-     "from": "Tess",
-     "text": "se llevó una de las bolsas de basura de lavanda. ni idea"
-    },
-    {
-     "from": "Nina",
-     "text": "desde cuándo Greg sube a tejados"
-    },
-    {
-     "from": "Tess",
-     "text": "y le quitó la pila a la cosa del pasillo. no paraba de pitar"
-    },
-    {
-     "from": "Tess",
-     "text": "puso un timbre con cámara. le avisa al móvil cada vez que se abre la puerta principal. para saber que estoy a salvo en casa"
-    },
-    {
-     "from": "Tess",
-     "text": "perdona. desvarío. greg dice que este invierno he empezado a sonambular, igual lo escribí entonces. me va a estallar la cabeza. me tomo dos ibuprofenos y me tumbo"
-    },
-    {
-     "from": "Nina",
-     "text": "No te tumbes. Quédate despierta y habla conmigo."
-    },
-    {
-     "from": "Tess",
-     "text": "vale. mandona. primero googleo mi dolor de cabeza"
-    },
-    {
-     "from": "Tess",
-     "text": "espera. escribí «por qué» y se autocompletó. «por qué alguien le quitaría la pila a un detector de monóxido de carbono»"
-    },
-    {
-     "from": "Tess",
-     "text": "eso lo busqué yo. esta noche a las 23:38. no me acuerdo"
-    },
-    {
-     "from": "Nina",
-     "text": "Tess. dolor de cabeza, lagunas de memoria, una nota que te dice que no te duermas. Lo descubriste hace dos horas y se te olvidó. Es el aire"
-    },
-    {
-     "from": "Tess",
-     "text": "greg no haría eso. pero bajé la calefacción a 62. por si acaso"
-    },
-    {
-     "from": "Tess",
-     "text": "ha vuelto a 76. no la he tocado"
-    },
-    {
-     "from": "Tess",
-     "text": "greg acaba de escribir. «déjala a 76 cariño 😘 ¿por qué estás despierta?»"
-    },
-    {
-     "from": "Tess",
-     "text": "son las 2 de la mañana nina. por qué está ÉL despierto"
-    },
-    {
-     "from": "Nina",
-     "text": "Por delante no, la cámara le avisa. Sal por detrás."
-    },
-    {
-     "from": "Tess",
-     "text": "la puerta de atrás se atasca en invierno"
-    },
-    {
-     "from": "Nina",
-     "text": "¿Tess?"
-    },
-    {
-     "from": "Tess",
-     "text": "fuera. cogí la parka de greg del perchero. sin calcetines bajo las botas. nieve hasta las rodillas"
-    },
-    {
-     "from": "Tess",
-     "text": "hace tanto frío que duele respirar pero se me aclara la cabeza"
-    },
-    {
-     "from": "Tess",
-     "text": "puedo ir andando a casa de los lindqvist, está a medio kilómetro. o al garaje, ahí está la camioneta. el portón está congelado pero puedo entrar por un lateral"
-    },
-    {
-     "from": "Tess",
-     "text": "greg no sabe que estoy fuera. cuál"
-    },
-    {
-     "from": "Nina",
-     "text": "Camina a casa de los Lindqvist. Llamo al 911."
-    },
-    {
-     "from": "Tess",
-     "text": "andando"
-    },
-    {
-     "from": "Nina",
-     "text": "¿Tess?"
-    },
-    {
-     "from": "Tess",
-     "text": "lo logré. el señor lindqvist abrió la puerta en bata. está haciendo café. acaban de pasar camiones de bomberos hacia nuestra casa"
-    },
-    {
-     "from": "Tess",
-     "text": "midieron el aire dentro. el bombero dijo que con esa cifra la mayoría no se despierta"
-    },
-    {
-     "from": "Tess",
-     "text": "uno subió al tejado. la chimenea estaba taponada. bajó lo que había para enseñármelo"
-    },
-    {
-     "from": "Tess",
-     "text": "una bolsa de basura. de las de lavanda, de debajo de nuestro fregadero"
-    },
-    {
-     "from": "Tess",
-     "text": "el agente preguntó quién más tiene llave. dije que solo mi marido. lo apuntó"
-    },
-    {
-     "from": "Tess",
-     "text": "greg está llamando. lo dejo sonar"
-    }
-   ]
-  }
- ]
+  ]
 }

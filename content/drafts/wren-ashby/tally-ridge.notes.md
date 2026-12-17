@@ -7,6 +7,8 @@ Maggie (left) is stranded on Tally Ridge Road, WV, before dawn. Theo (right, rea
 2. **He has to count everything in his path before he can move on.** Hazard lights, spilled beans, a jar of quarters can hold him in place. (Gran's bedtime habit was to throw beans on the porch, "something for the tallyman to count".)
 3. **He can't cross running water**, because "you can't count water, it never holds still". He *can* cross anything countable that spans it, like the 44-plank wooden bridge.
 4. **He leaves the ridge at first light.** If he's interrupted before he finishes a count, he remembers the number and comes back to finish it.
+5. **He finishes what he starts.** Whoever he has started counting toward (he started on Maggie at her car), he comes back for every night, same number, same spot, until he's done. Beans or quarters only buy one night. Set up in `bridge` (Gran) and `creek` (Theo relaying Gran); restated as Gran's-book lore in Something to Count.
+6. **Running water breaks a count.** Out on the gravel bar he can't count her and loses his number ("not counting. just standing there"). The broken count ends at the car he already counted: the car is his, Maggie isn't. That is why Running Water is the safe ending and why Gran has to trade herself on the Gran's Turn routes.
 - Gran has kept a book since 1950 with 41 names. In "Gran's Turn" she trades herself as the 42nd so he leaves Maggie alone.
 
 ## Branch map
@@ -51,3 +53,11 @@ Shared: road, car, moon, tree. water: drop, rock · counted: lock, nostar · cou
 6. `bridge`: Gran carries one bean jar out unopened (no more "all the jars").
 7. Something to Count: number "like a bookmark"; Theo: "Gran told me. when he stops a count he comes back for the rest" -> he finishes tonight, and after the last one the next thing to count is Maggie. Works for beans (bridge) and quarters (car). Gran is placed beside Maggie on the bridge route via the choice text ("both of you at the glass").
 8. `creek` opens with "running" / Theo "Maggie?" on both routes.
+
+## Revision 2 (2026-12-17, after critic2 round 1, 7.5 REVISE)
+1. The "comes back every night till he's done" rule moved earlier: `bridge` 4 ("he started on me at the car. whoever he starts on, he comes back for"), `creek` 4 (Theo, same rule). So "beans only buy a night" and Gran's sacrifice follow from a rule the reader already has on every Gran's Turn route.
+2. `bridge` 3: dropped "she hasn't opened it" (unexplained closed jar). The doors/locks line moved into `bridge` 5.
+3. Something to Count 8: "Gran told me" -> "that's in Gran's book" (Gran is beside Maggie on the bridge route).
+4. `start` 8: lock rule removed (rules dump); it now lives in `wait` 1 ("Gran says locks won't hold. he counts a lock, it opens for him"), and in `bridge` 5 / `gran` 0 on the other routes.
+5. Running Water: "staying" + "can't feel my feet" merged; new line: the water broke his count, he lost his number; he comes back for the car, not for Maggie (closes the hole the new rule would open).
+Path counts unchanged: 7 paths x 40, Counted In 39; `messages` = start>run>bridge>gran (40). Translations de/fr/es/ru updated line-for-line.
