@@ -118,6 +118,139 @@ const fails = [], notes = [];
     t.errs.forEach(e => bad(name, e)); await t.ctx.close();
   });
 
+  /* ---------- #177: reading on through the end of a part never wipes it ---------- */
+  const nearEnd = (p, id, epi, left = 2) => p.evaluate(({ id, epi, left }) => { const s = STORIES.find(x => x.id === id); const pos = s.episodes.map(e => e.messages.length); pos[epi] = pos[epi] - left;
+    localStorage.setItem('squeal:p:' + id, JSON.stringify({ ep: epi, pos, v: s.v })); openStory(id, epi); return pos; }, { id, epi, left });
+  const state = (p, id) => p.evaluate(id => { const s = STORIES.find(x => x.id === id), scr = document.querySelector('#layer .screen'); return { pos: prog(s).pos, len: s.episodes.map(e => e.messages.length), ep: scr?._ep,
+    shown: scr ? scr.querySelectorAll('.log:not(.log-ghost) .msg').length : -1, again: !!scr?.querySelector('#again'), low: scr?.querySelector('#foot')?.lastElementChild?.id }; }, id);
+  for (const gap of [300, 600]) for (const epi of [0, 2]) {
+    const name = `end of a part: tapping on every ${gap} ms (${epi === 2 ? 'last part' : 'part 1 of 3'})`;
+    test(name, async () => { const t = await open(), { p } = t, id = 'the-crossroad';
+      await nearEnd(p, id, epi); await sleep(1500);
+      const c = await t.box('.screen .cont');                           // the reading finger: on "Tap to continue"
+      let wiped = null, restarted = null;
+      for (let k = 1; k <= 22; k++) { await t.tap(c.x, c.y, 30); await sleep(gap - 30);
+        const st = await state(p, id);
+        if (wiped == null && st.pos[epi] < st.len[epi] - 2) wiped = k;
+        if (restarted == null && st.ep === epi && !st.again && st.shown < 5 && k > 3) restarted = k; }
+      const st = await state(p, id);
+      if (wiped != null) bad(name, `the part was wiped at tap ${wiped} (progress ${JSON.stringify(st.pos)} of ${JSON.stringify(st.len)})`);
+      if (restarted != null) bad(name, `the part started over at tap ${restarted}`);
+      if (epi === 2 && !st.again) bad(name, 'the end of the last part is no longer on screen');
+      t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
+  }
+  test('end of a part: "Next part" stands where "Tap to continue" stood, "Read again" above it', async () => { const name = 'end buttons';
+    for (const size of [PHONES.iphone16, SMALL]) { const t = await open(size), { p } = t, id = 'the-crossroad';
+      await nearEnd(p, id, 0, 1); await sleep(1500); const c = await t.box('.screen .cont'); await t.tap(c.x, c.y); await sleep(4500);
+      const r = await p.evaluate(() => { const mid = el => { const g = document.createRange(); g.selectNodeContents(el); const q = g.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; };
+        const a = document.querySelector('.screen #again'), n = document.querySelector('.screen #next'); return { again: mid(a), next: mid(n), aBottom: a.getBoundingClientRect().bottom, nTop: n.getBoundingClientRect().top }; });
+      if (Math.abs(r.next.y - c.y) > .5 || Math.abs(r.next.x - c.x) > .5) bad(name, `${size.width}: "Next part" is ${(r.next.y - c.y).toFixed(1)} px off the place of "Tap to continue"`);
+      if (r.aBottom > r.nTop) bad(name, `${size.width}: "Read again" is not above "Next part"`);
+      await t.ctx.close(); } });
+  test('end of the story: one calm tap on "Read again" starts over, and wipes nothing until you read on', async () => { const name = 'read again, calm', t = await open(), { p } = t, id = 'the-crossroad';
+    await nearEnd(p, id, 2, 1); await sleep(1500); const c = await t.box('.screen .cont'); await t.tap(c.x, c.y); await sleep(4500);
+    const a = await t.box('.screen #again');
+    if (Math.abs(a.y - c.y) > .5) bad(name, `"Read again" is ${(a.y - c.y).toFixed(1)} px off the place of "Tap to continue"`);
+    await t.tap(a.x, a.y); await sleep(1800);
+    let st = await state(p, id);
+    if (st.again || st.shown > 3) bad(name, 'a calm tap on "Read again" did not start the story over: ' + JSON.stringify(st));
+    if (st.pos.some((n, k) => n !== st.len[k])) bad(name, 'the progress was wiped at once: ' + JSON.stringify(st.pos));
+    /* back and in again: still read to the end */
+    await t.tapSel('#back'); await sleep(900); await p.evaluate(id => openStory(id), id); await sleep(1500); st = await state(p, id);
+    if (!st.again || st.pos.some((n, k) => n !== st.len[k])) bad(name, 'after a mistaken "Read again" and back, the story is no longer read to its end: ' + JSON.stringify(st));
+    /* on purpose: Read again, then really read on — now it counts */
+    const a2 = await t.box('.screen #again'); await sleep(1300); await t.tap(a2.x, a2.y); await sleep(1500);
+    for (let k = 0; k < 40; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(700); if ((await p.evaluate(() => document.querySelectorAll('.screen .log .msg:not(.typing)').length)) >= 5) break; }
+    await sleep(2500); st = await state(p, id);
+    if (!(st.ep === 0 && st.pos[0] > 3 && st.pos[0] < st.len[0] && st.pos[1] === 0 && st.pos[2] === 0)) bad(name, 'reading on after "Read again" did not start the story anew: ' + JSON.stringify(st));
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
+  test('end of an interactive story: tapping on never starts it over', async () => { const name = 'interactive end, tapping on', t = await open(), { p } = t;
+    /* the shortest way to an ending of Two Knocks: saved one message before the end */
+    const ok = await p.evaluate(() => { const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0]; const walk = (n, path) => { const N = e.nodes[n]; if (N.ending) return path; for (const c of N.choices || []) { const r = walk(c.next, [...path, c.next]); if (r) return r; } return null; };
+      const path = walk(e.start, [e.start]); if (!path) return false; let n = 0; path.forEach((id, k) => { n += e.nodes[id].messages.length + (k ? 1 : 0); });
+      localStorage.setItem('squeal:p:two-knocks', JSON.stringify({ ep: 0, pos: [n - 1], path, v: s.v })); openStory('two-knocks', 0); window.__n = n; return true; });
+    if (!ok) return bad(name, 'no ending found');
+    await sleep(1500); const c = await t.box('.screen .cont');
+    let lost = null; for (let k = 1; k <= 20; k++) { await t.tap(c.x, c.y, 30); await sleep(570);
+      const r = await p.evaluate(() => ({ p: JSON.parse(localStorage.getItem('squeal:p:two-knocks')), shown: document.querySelectorAll('.screen .log:not(.log-ghost) .msg').length, again: !!document.querySelector('.screen #again') }));
+      if (lost == null && k > 12 && (!r.again || !r.p.path || r.p.path.length < 2)) lost = k + ': ' + JSON.stringify(r).slice(0, 200); }
+    if (lost) bad(name, 'the ending was lost at tap ' + lost);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
+
+  /* ---------- #178: jerks ---------- */
+  test('glide: no late 1-px tick after a message has come in', async () => { const name = 'late tick', t = await open(PHONES.iphone16, { ls: { 'p:nobodys-home': { ep: 0, pos: [20, 0, 0] } } }), { p } = t;
+    await p.evaluate(() => openStory('nobodys-home', 0)); await sleep(1500);
+    let late = 0, n = 0, worst = '';
+    for (let k = 0; k < 8; k++) {
+      const m = await p.evaluate(() => new Promise(done => { const log = document.querySelector('.screen .log'), all = log.querySelectorAll('.msg'), ref = all[all.length - 3], t0 = performance.now(), out = []; let last = ref.getBoundingClientRect().top;
+        const f = t => { const y = ref.getBoundingClientRect().top; if (Math.abs(y - last) > .01) out.push([t - t0, y - last]); last = y; if (t - t0 < 2600) requestAnimationFrame(f); else done(out); }; requestAnimationFrame(f); log.click(); }));
+      /* each run of movement (a "typing…" bubble, then the message): its last step must follow the one before at once */
+      for (let i = 1; i < m.length; i++) { const gap = m[i][0] - m[i - 1][0], ends = i === m.length - 1 || m[i + 1][0] - m[i][0] > 120;
+        if (ends) { n++; if (gap > 28 && gap < 120 && Math.abs(m[i][1]) <= 1.01) { late++; worst = `${m[i][1].toFixed(0)} px, ${gap.toFixed(0)} ms after the move before it`; } } }
+    }
+    if (late) bad(name, `${late} of ${n} glides ended with a late tick (${worst})`);
+    notes.push(`${name}: ${late} of ${n} glides ended with a late 1-px tick`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
+  test('random reel: moved by transform, rows ready before the pull, no layout shift', async () => { const name = 'reel';
+    for (const size of [PHONES.iphone16, SMALL]) { const t = await open(size, { throttle: 4 }), { p } = t, x = t.W / 2;
+      await p.addScriptTag({ content: `window.__cls = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { window.__cls += e.value; })).observe({ type: 'layout-shift' });` });
+      await p.evaluate(() => document.getElementById('view').scrollTo(0, 1e6)); await sleep(1500);
+      const rows0 = await p.evaluate(() => document.querySelectorAll('.rnd .strip .row').length);
+      if (!rows0) bad(name, `${size.width}: the reel's rows are not made ahead of the pull`);
+      if (rows0 > 3 * 35) bad(name, `${size.width}: ${rows0} rows in the reel (3 turns of the list are enough)`);
+      await p.evaluate(() => { window.__f = []; let last = performance.now(); const f = t => { window.__f.push(t - last); last = t; if (window.__on) requestAnimationFrame(f); }; window.__on = true; requestAnimationFrame(f); window.__cls = 0; });
+      await t.drag(x, t.H - 150, x, t.H - 330, 16, 16, false); await sleep(100);
+      const r = await p.evaluate(() => { window.__on = false; const s = document.querySelector('.rnd .slot'); return { f: window.__f.slice(1), cls: window.__cls, top: getComputedStyle(s).top, tr: s.style.transform, on: !!document.querySelector('.rnd.on') }; });
+      await t.T('touchEnd', []); await sleep(1200);
+      if (!r.on) bad(name, `${size.width}: the reel did not come out`);
+      if (r.cls > .001) bad(name, `${size.width}: layout shift ${r.cls.toFixed(3)} while pulling`);
+      if (!/translateY/.test(r.tr) || r.top !== '0px') bad(name, `${size.width}: the reel is placed by layout (top ${r.top}), not moved by transform`);
+      const max = Math.max(...r.f); if (max > 50) bad(name, `${size.width}: a frame of ${max.toFixed(0)} ms as the pull begins`);
+      notes.push(`${name} ${size.width}: ${rows0} rows ready, layout shift ${r.cls.toFixed(3)}, longest frame ${max.toFixed(0)} ms (CPU 4x slower)`);
+      t.errs.forEach(e => bad(name, e)); await t.ctx.close(); } });
+  test('chat opens: doodles are drawn as they set off, not all in the first frame', async () => { const name = 'chat open', t = await open(PHONES.iphone16, { throttle: 4, ls: { 'p:nobodys-home': { ep: 0, pos: [20, 10, 0] } } }), { p } = t;
+    const r = await p.evaluate(() => new Promise(done => { const f = [], n = []; let last = performance.now(), t0 = last; const tick = t => { f.push(t - last); last = t; n.push(document.querySelectorAll('.wpfx .wpi').length); if (t - t0 < 2600) requestAnimationFrame(tick); else done({ f: f.slice(1), first: n[1], most: Math.max(...n), end: n.at(-1), bg: getComputedStyle(document.querySelector('.screen .chat')).backgroundImage !== 'none' }); };
+      requestAnimationFrame(tick); openStory('nobodys-home', 0); }));
+    if (r.first > 8) bad(name, `${r.first} doodles built in the frame the chat opened`);
+    if (r.most < 10) bad(name, `the doodles never flew in (${r.most})`);
+    if (!r.bg || r.end) bad(name, `the wallpaper did not settle (pieces left ${r.end}, picture ${r.bg})`);
+    const max = Math.max(...r.f); if (max > 67) bad(name, `a frame of ${max.toFixed(0)} ms as the chat opens`);
+    notes.push(`${name}: ${r.first} doodles in the first frame, ${r.most} flying at most, longest frame ${max.toFixed(0)} ms (CPU 4x slower)`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
+  test('voice message: not an empty box while it grows', async () => { const name = 'voice box', t = await open(), { p } = t;
+    const ok = await p.evaluate(() => { const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0], k = e.nodes[e.start].messages.findIndex(m => m.voice); if (k < 1) return false;
+      localStorage.setItem('squeal:p:two-knocks', JSON.stringify({ ep: 0, pos: [k], path: [e.start], v: s.v })); openStory('two-knocks', 0); return true; });
+    if (!ok) return bad(name, 'no voice message found in Two Knocks');
+    await sleep(1500);
+    const r = await p.evaluate(() => new Promise(done => { const log = document.querySelector('.screen .log'), out = []; const t0 = performance.now(); let seen = null;
+      const f = t => { const v = [...log.querySelectorAll('.msg')].at(-1); if (v && v.children.length && !v.classList.contains('typing')) { if (seen == null) seen = t; out.push([t - seen, Math.min(...[...v.children].map(c => +getComputedStyle(c).opacity))]); }
+        if (t - t0 < 16000 && !(seen && t - seen > 400)) requestAnimationFrame(f); else done(out); }; requestAnimationFrame(f); log.click(); }));
+    const empty = r.filter(([ms, o]) => ms > 20 && o < .05).length;
+    if (!r.length) bad(name, 'the voice message never came');
+    if (empty > 1) bad(name, `the bubble stood empty for ${empty} frames after its first`);
+    notes.push(`${name}: empty for ${empty} frames after the first`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
+
+  /* ---------- #179: the menu ---------- */
+  test('menu at 320 px: one size of words on all tiles, "Active" / "Not active" under Subscription, Russian one-letter words not left alone', async () => { const name = 'menu';
+    const want = { en: ['Active', 'Not active'], de: ['Aktiv', 'Nicht aktiv'], fr: ['Actif', 'Non actif'], es: ['Activa', 'No activa'], ru: ['Активна', 'Не активна'] };
+    for (const lang of Object.keys(want)) { const t = await open(SMALL, { lang }), { p } = t;
+      await t.tapSel('#tab-menu'); await sleep(700);
+      const read = () => p.evaluate(() => { const rows = [...document.querySelectorAll('.m-row')]; const v = k => rows.find(r => r.dataset.m === k).querySelector('.m-v'), cs = el => getComputedStyle(el);
+        return { sizes: rows.map(r => cs(r.querySelector('.m-t')).fontSize), sub: v('sub').textContent, subCss: [cs(v('sub')).fontSize, cs(v('sub')).color, cs(v('sub')).lineHeight].join(' '), langCss: [cs(v('lang')).fontSize, cs(v('lang')).color, cs(v('lang')).lineHeight].join(' '),
+          wide: rows.filter(r => r.querySelector('.m-t').scrollWidth > r.querySelector('.m-t').clientWidth + .5).length,
+          lone: rows.flatMap(r => [...r.querySelectorAll('.m-t .w')].map(w => w.textContent)).filter(w => /^[а-яё]$/i.test(w)), broken: rows.flatMap(r => [...r.querySelectorAll('.m-t .w')].filter(w => w.getClientRects().length !== 1).map(w => w.textContent)) }; });
+      let r = await read();
+      if (new Set(r.sizes).size !== 1) bad(name, `${lang}: the tiles' words are of different sizes: ${r.sizes.join(', ')}`);
+      if (r.wide || r.broken.length) bad(name, `${lang}: words do not fit (${r.wide} tiles too wide, broken: ${r.broken.join(', ')})`);
+      if (r.sub !== want[lang][0]) bad(name, `${lang}: under Subscription "${r.sub}", expected "${want[lang][0]}"`);
+      if (r.subCss !== r.langCss || !r.subCss.startsWith('13px')) bad(name, `${lang}: the status line (${r.subCss}) does not look like the language line (${r.langCss})`);
+      if (r.lone.length) bad(name, `${lang}: a one-letter word can be left alone at the end of a line: "${r.lone.join('", "')}"`);
+      await t.tapSel('.m-row[data-m="sub"]'); await sleep(500); r = await read();
+      if (r.sub !== want[lang][1]) bad(name, `${lang}: subscription off, under it "${r.sub}", expected "${want[lang][1]}"`);
+      if (lang === 'ru' || lang === 'de') notes.push(`${name} ${lang} at 320: words ${r.sizes[0]} on all five tiles`);
+      t.errs.forEach(e => bad(name, e)); await t.ctx.close(); } });
+
   /* ---------- #175: a second finger outside the page, lifted last ---------- */
   /* finger 0 makes the gesture and holds; finger 1 comes down at (x2, y2); they lift in the given order */
   const twoFingers = async (t, a, z, two, order) => { const p0 = { x: a.x, y: a.y, id: 0 }; await t.T('touchStart', [p0]); let cur = p0;

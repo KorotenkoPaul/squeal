@@ -513,8 +513,8 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .view { -webkit-user-select: none; user-select: none; }
 .rnd { position: absolute; left: 0; right: 0; top: 0; bottom: var(--tabs-h, 64px); z-index: 5; pointer-events: none; overflow: hidden; visibility: hidden; }
 .rnd.on { visibility: visible; }
-.slot { position: absolute; left: 0; right: 0; bottom: 0; top: var(--top, 100%); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px;
-  transform: translateY(var(--rise, 100%)); will-change: transform; }
+.slot { position: absolute; left: 0; right: 0; bottom: 0; top: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px;
+  transform: translateY(100%); will-change: transform; }
 .slot .say { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .2s; flex: none; }
 .slot .say { display: none; }   /* the words are the hint line under the cards (2026-11-09) */
 /* the window is exactly one story tall and as wide as the page; rows look like search results */
@@ -626,6 +626,7 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
    "Tap to continue" stood (same place, same type); "Next part" and "Back to a choice" go above it */
 .foot.endfoot { flex-direction: column; flex-wrap: nowrap; }
 .foot.endfoot .tap, .foot.endfoot .turns { flex: none; width: 100%; }
+.foot.endfoot .tap.primary { padding-block: 12.5px; }               /* "Next part" now stands where "Tap to continue" stood (#177): as tall as "Read again" (47 px), so its words are on the very same line */
 .tap.again { padding: 14px; line-height: normal; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .tap.primary { background: var(--accent); color: var(--text); }
 .end { align-self: center; text-align: center; padding: 16px 8px 4px; display: flex; flex-direction: column; gap: 4px; }
@@ -663,7 +664,7 @@ const UI = {
     remove: "Remove", swipe: "Swipe a story left to remove it", emptyT: "It's empty in here :(", emptyS: "Hold your finger on a story",
     search: "Search", cancel: "Cancel", noScary: "No stories this scary yet", nothing: "Nothing found",
     menu: ["Subscription", "Restore Purchases", "Language", "Suggest a Story", "E-mail Support"],
-    subOn: "Demo: subscribed — no tap limit", subOff: "Demo: free reader — {n} taps", inApp: "{x} — in the iPhone app",
+    subAct: "Active", subNot: "Not active", subOn: "Demo: subscribed — no tap limit", subOff: "Demo: free reader — {n} taps", inApp: "{x} — in the iPhone app",
     read: "Read", by: "Written by {a}", part: "Part {n}", partOver: "Part {n} starts over", storyOver: "Story starts over", allOver: "All parts start over",
     min: "{n} min", online: "online", typing: "typing…", recA: "recording audio…", recV: "recording video…", sending: "sending…",
     tap: "Tap to continue", ask: "What do you say?", next: "Next part", startOver: "Start over", readAgain: "Read again", turns: "Back to a choice",
@@ -674,7 +675,7 @@ const UI = {
     remove: "Entfernen", swipe: "Wische eine Story nach links, um sie zu entfernen", emptyT: "Hier ist es leer :(", emptyS: "Halte den Finger auf eine Story",
     search: "Suchen", cancel: "Abbrechen", noScary: "Noch keine Storys mit dieser Stufe", nothing: "Nichts gefunden",
     menu: ["Abo", "Käufe wiederherstellen", "Sprache", "Story vorschlagen", "E-Mail-Support"],
-    subOn: "Demo: Abo aktiv — unbegrenzt tippen", subOff: "Demo: kostenlos — {n} Taps", inApp: "{x} — in der iPhone-App",
+    subAct: "Aktiv", subNot: "Nicht aktiv", subOn: "Demo: Abo aktiv — unbegrenzt tippen", subOff: "Demo: kostenlos — {n} Taps", inApp: "{x} — in der iPhone-App",
     read: "Lesen", by: "Geschrieben von {a}", part: "Teil {n}", partOver: "Teil {n} beginnt von vorn", storyOver: "Story beginnt von vorn", allOver: "Alle Teile beginnen von vorn",
     min: "{n} Min.", online: "online", typing: "schreibt…", recA: "nimmt Audio auf…", recV: "nimmt Video auf…", sending: "sendet…",
     tap: "Tippen zum Weiterlesen", ask: "Was schreibst du?", next: "Nächster Teil", startOver: "Neu beginnen", readAgain: "Nochmal lesen", turns: "Zurück zur Wahl",
@@ -685,7 +686,7 @@ const UI = {
     remove: "Retirer", swipe: "Glissez une histoire vers la gauche pour la retirer", emptyT: "C'est vide ici :(", emptyS: "Gardez le doigt appuyé sur une histoire",
     search: "Rechercher", cancel: "Annuler", noScary: "Pas encore d'histoire aussi effrayante", nothing: "Aucun résultat",
     menu: ["Abonnement", "Restaurer les achats", "Langue", "Proposer une histoire", "Assistance par e-mail"],
-    subOn: "Démo : abonné — sans limite", subOff: "Démo : lecture gratuite — {n} touches", inApp: "{x} — dans l'app iPhone",
+    subAct: "Actif", subNot: "Non actif", subOn: "Démo : abonné — sans limite", subOff: "Démo : lecture gratuite — {n} touches", inApp: "{x} — dans l'app iPhone",
     read: "Lire", by: "Écrit par {a}", part: "Partie {n}", partOver: "La partie {n} recommence", storyOver: "L'histoire recommence", allOver: "Toutes les parties recommencent",
     min: "{n} min", online: "en ligne", typing: "écrit…", recA: "enregistre un audio…", recV: "enregistre une vidéo…", sending: "envoi…",
     tap: "Touchez pour continuer", ask: "Que réponds-tu ?", next: "Partie suivante", startOver: "Recommencer", readAgain: "Relire", turns: "Revenir à un choix",
@@ -696,7 +697,7 @@ const UI = {
     remove: "Quitar", swipe: "Desliza una historia a la izquierda para quitarla", emptyT: "Aquí no hay nada :(", emptyS: "Mantén el dedo sobre una historia",
     search: "Buscar", cancel: "Cancelar", noScary: "Aún no hay historias tan aterradoras", nothing: "No se encontró nada",
     menu: ["Suscripción", "Restaurar compras", "Idioma", "Sugerir una historia", "Soporte por correo"],
-    subOn: "Demo: suscrito — sin límite de toques", subOff: "Demo: lector gratis — {n} toques", inApp: "{x} — en la app de iPhone",
+    subAct: "Activa", subNot: "No activa", subOn: "Demo: suscrito — sin límite de toques", subOff: "Demo: lector gratis — {n} toques", inApp: "{x} — en la app de iPhone",
     read: "Leer", by: "Escrita por {a}", part: "Parte {n}", partOver: "La parte {n} empieza de nuevo", storyOver: "La historia empieza de nuevo", allOver: "Todas las partes empiezan de nuevo",
     min: "{n} min", online: "en línea", typing: "escribiendo…", recA: "grabando audio…", recV: "grabando video…", sending: "enviando…",
     tap: "Toca para continuar", ask: "¿Qué respondes?", next: "Siguiente parte", startOver: "Empezar de nuevo", readAgain: "Leer de nuevo", turns: "Volver a una elección",
@@ -707,7 +708,7 @@ const UI = {
     remove: "Удалить", swipe: "Смахните историю влево, чтобы удалить", emptyT: "Здесь пусто :(", emptyS: "Удерживайте палец на истории",
     search: "Поиск", cancel: "Отмена", noScary: "Пока нет таких страшных историй", nothing: "Ничего не найдено",
     menu: ["Подписка", "Восстановить покупки", "Язык", "Предложить историю", "Написать в поддержку"],
-    subOn: "Демо: подписка — без ограничений", subOff: "Демо: бесплатно — {n} нажатий", inApp: "{x} — в приложении для iPhone",
+    subAct: "Активна", subNot: "Не активна", subOn: "Демо: подписка — без ограничений", subOff: "Демо: бесплатно — {n} нажатий", inApp: "{x} — в приложении для iPhone",
     read: "Читать", by: "Автор: {a}", part: "Часть {n}", partOver: "Часть {n} начнётся заново", storyOver: "История начнётся заново", allOver: "Все части начнутся заново",
     min: "{n} мин", online: "в сети", typing: "печатает…", recA: "записывает аудио…", recV: "записывает видео…", sending: "отправляет…",
     tap: "Нажмите, чтобы продолжить", ask: "Что ответишь?", next: "Следующая часть", startOver: "Начать заново", readAgain: "Читать снова", turns: "Вернуться к выбору",
@@ -1246,7 +1247,7 @@ function pullForRandom() {
   rnd.innerHTML = `<div class="slot"><span class="say"></span><div class="reel"><div class="strip"></div></div></div>`;
   app.appendChild(rnd);
   const slot = rnd.querySelector(".slot"), say = rnd.querySelector(".say"), reel = rnd.querySelector(".reel"), strip = rnd.querySelector(".strip");
-  const ROW = 84, LOOPS = 8;
+  const ROW = 84, LOOPS = 3;   // (3 turns of the list are all the window can ever show; 8 were built — 280 rows with covers — in the first frame of the pull, #178)
   let y0 = null, d = 0, pick = null, busy = false, list = [], offset = 0, free = 0;
   /* the empty space already under the last card (the hint line, the page's bottom padding) is used
      first, so the page lifts only as much as the reel still needs */
@@ -1275,6 +1276,16 @@ function pullForRandom() {
     strip.innerHTML = rows.map(s => `<div class="row"><span class="th">${cover(s)}${tileProgress(s)}</span><span class="tx"><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${padMark(s)}</small></span></div>`).join("");
     offset = 0; setStrip(0);
   };
+  /* #178: the rows are made ahead — when the page comes near its bottom, in the phone's idle time — not in the first
+     frame of the pull (50–67 ms with the CPU 4x slower). Made anew after every pull (a new shuffle), and at once if
+     the genre or what has been read changed meanwhile */
+  let dealt = null, pre = false;
+  const dealKey = () => genre + "|" + STORIES.map(s => !prog(s).pos.some(Boolean) ? 0 : progress(s) < 100 ? 1 : 2).join("");
+  const ready = () => { const k = dealKey(); if (k !== dealt) { deal(); dealt = k; } };
+  const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 600 }) : setTimeout(f, 200);
+  const ahead = () => { if (pre || y0 != null || !view.isConnected || view.scrollHeight - view.clientHeight - view.scrollTop > 600) return; pre = true; idle(() => { if (view.isConnected && y0 == null && !d) ready(); }); };
+  const stale = () => { dealt = null; pre = false; setTimeout(ahead, 400); };
+  view.addEventListener("scroll", ahead, { passive: true }); setTimeout(ahead, 600);
   const setStrip = o => { const span = list.length * ROW; strip.style.transform = `translateY(${-(((o % span) + span) % span) - span}px)`; };   // rows move up
   let lastLift = 0, spin = null;
   /* pulled on past the top (2026-11-09): the reel stays put in its place (its rows go on turning with the finger); the whole page
@@ -1294,12 +1305,12 @@ function pullForRandom() {
     const g = geo(), m = Math.max(0, raw);
     const lift = liftAs ?? Math.min(g.need, Math.max(0, m - (g.S - g.R0))), k = Math.min(1, raw / LINE());
     lastLift = lift;
-    rnd.style.setProperty("--tabs-h", (app.clientHeight - tabs.offsetTop) + "px");
+    const th = (app.clientHeight - tabs.offsetTop) + "px"; if (rnd._th !== th) rnd.style.setProperty("--tabs-h", rnd._th = th);
     rnd.classList.toggle("on", raw > 0);
     const rTop = rnd.getBoundingClientRect().top;
     const top = Math.max(g.S - m, g.R0 - lift);                    // risen with the finger, never past its place under the words
-    slot.style.setProperty("--top", raw ? (top - rTop) + "px" : "100%");
-    slot.style.setProperty("--rise", "0px");
+    /* moved, not laid out anew (#178): its place used to be set as "top", and the browser re-laid the reel on every move of the finger */
+    slot.style.transform = raw ? `translateY(${(top - rTop).toFixed(2)}px)` : "";
     view.style.transform = raw ? `translateY(${-(lift + ovPx(ov))}px)` : "";
     rnd.classList.toggle("ready", k >= 1);
     /* one line of words, always in the hint's place: pull up… → keep pulling → release */
@@ -1324,7 +1335,7 @@ function pullForRandom() {
     if (!d && raw <= 0) return;
     if (!atBottom() && !d) { y0 = null; return; }
     if (e.cancelable) e.preventDefault();
-    if (!d) { measureFree(); deal(); spin = 0; view.classList.remove("drop", "settle"); view.classList.add("lift"); }
+    if (!d) { measureFree(); ready(); offset = 0; setStrip(0); spin = 0; view.classList.remove("drop", "settle"); view.classList.add("lift"); }
     const full = geo().full;
     let s = step;
     /* back down after stretching: the page comes down first, 1:1 with the finger on screen, then the reel */
@@ -1353,7 +1364,7 @@ function pullForRandom() {
       const f = now => {
         const tt = (now - t0) / 1000, x = Math.max(0, (x0 + (v0 + w * x0) * tt) * Math.exp(-w * tt));
         d = x;
-        if (tt > .08 && x < .4) { sinking = false; busy = false; d = 0; show(0); return; }
+        if (tt > .08 && x < .4) { sinking = false; busy = false; d = 0; show(0); stale(); return; }
         show(x); sinkRaf = requestAnimationFrame(f);        // same 1:1 rule on the way back: the gap holds
       };
       sinkRaf = requestAnimationFrame(f);
@@ -1382,7 +1393,7 @@ function pullForRandom() {
     lastCard = row || null;
     preview(pick.id);
     const sh = liveSheet(); if (sh) sh._origin = null;   // closing: the reel is gone by then, so it just fades
-    reel.classList.remove("chosen"); view.classList.add("drop"); busy = false; ov = 0; show(d = 0);
+    reel.classList.remove("chosen"); view.classList.add("drop"); busy = false; ov = 0; show(d = 0); stale();
   };
   /* one finger at a time (2026-11-10): a second finger never restarts the pull (the page stayed pulled up for good);
      the pull ends when the last finger lifts */
@@ -1504,20 +1515,33 @@ function pullToRefresh() {
     /* a finger resting on the screen holds the page down; the eyes wait with it, and both go up together
        once the finger lifts (2026-11-09) */
     /* …and a page being scrolled (the finger's swipe and the phone's own glide after it) is left alone until it stands still */
-    { let last = 0; const on = () => { last = performance.now(); }; view.addEventListener("scroll", on, { passive: true });
+    const still = async () => { let last = 0; const on = () => { last = performance.now(); }; view.addEventListener("scroll", on, { passive: true });
       while (view.isConnected && (FINGERS || performance.now() - last < 140)) await wait(40);
-      view.removeEventListener("scroll", on); }
-    /* the room is taken out again. Scrolled past it: nothing on screen changes. Still (partly) in sight: what is seen of
-       it becomes the page's offset, and page and eyes glide up together as before */
-    host();
-    const sT = view.scrollTop, seen = Math.max(0, Math.min(REST, REST - sT));
+      view.removeEventListener("scroll", on); };
+    /* The way back up. The eyes' room still (partly) in sight: the page scrolls it away — page and eyes go up together,
+       0.38 s, the same curve as before; a finger put down meanwhile takes the page, and we wait again. Scrolled past
+       it already: nothing on screen changes. Then the room is taken out, unseen. */
+    const curve = t => { let u = t; for (let k = 0; k < 6; k++) { const x = 3 * u * (1 - u) * (1 - u) * .32 + u * u * u - t, dx = 3 * (1 - u) * (1 - u) * .32 - 6 * u * (1 - u) * .32 + 3 * u * u; u -= x / (dx || 1e-6); u = Math.max(0, Math.min(1, u)); }
+      return 3 * u * (1 - u) * (1 - u) * .72 + 3 * u * u * (1 - u) + u * u * u; };   // cubic-bezier(.32,.72,0,1)
+    let seen = 0;
+    for (;;) {
+      await still(); host();
+      if (!view.isConnected) break;
+      const sT = view.scrollTop; if (sT >= REST - .5) break;
+      if (view.scrollHeight - view.clientHeight < REST) { seen = REST - Math.max(0, sT); break; }   // a page too short to scroll that far (a genre with two stories): see below
+      const t0 = performance.now(), done = await new Promise(r => { const f = now => { if (FINGERS || !view.isConnected) return r(false);
+        const q = Math.min(1, (now - t0) / 380); view.scrollTop = sT + (REST - sT) * curve(q); q < 1 ? requestAnimationFrame(f) : r(true); }; requestAnimationFrame(f); });
+      if (done) break;
+    }
+    const sT = view.scrollTop;
     view.classList.remove("settle"); eyes.el.classList.remove("settle");
     if (view.isConnected) app.prepend(eyes.el);
     eyes.el.style.top = ""; room.remove(); view.scrollTop = Math.max(0, sT - REST);
+    /* (the short page: what is seen of the room becomes the page's offset, and page and eyes glide up as they always did) */
     view.style.transform = seen ? `translateY(${seen}px)` : ""; eyes.el.style.transform = `translateY(${seen - REST}px)`;
     void view.offsetWidth; view.classList.add("settle");
     show(d = 0);
-    await wait(380);
+    if (seen) await wait(380);
     eyes.reset();
     busy = false; PULLING = false;
   };
@@ -2105,7 +2129,9 @@ function menu() {
     mail: '<rect x="14" y="30" width="96" height="66" rx="8"/><path d="M18 36l44 32 44-32"/><path d="M18 92l32-26M106 92 74 66"/><path d="M96 14l34-8-14 32-6-12z"/><path d="M110 26l20-20"/>',
     restore: '<path d="M24 62a40 40 0 1 0 12-28"/><path d="M22 20v18h18"/><rect x="48" y="40" width="34" height="44" rx="4"/><path d="M56 52h18M56 61h18M56 70h10"/><path d="M48 84l6-5 6 5 5-5 6 5 6-5 5 5"/>',
   };
-  const words = x => x.split(" ").map(w => `<span class="w">${esc(w)}</span>`).join(" ");   // the words of a tile, each kept whole
+  /* the words of a tile, each kept whole; a one-letter Russian word ("в", "к", "с"…) stays on the line of the word after
+     it (a non-breaking space), never alone at the end of a line (2026-12-17) */
+  const words = x => x.replace(/(^| )([а-яё]) (?=\S)/gi, "$1$2\u00A0").split(" ").map(w => `<span class="w">${esc(w)}</span>`).join(" ");
   const art = k => `<svg class="m-art" viewBox="0 0 140 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ART[k]}</svg>`;
   shell(`<div class="m-head"><button class="m-back" id="m-back" aria-label="${tr("back")}" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="m-title gone" id="m-title"></h1></div>
     <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>
@@ -2123,14 +2149,18 @@ function menu() {
     rows.forEach((b, i) => {
       const t = b.querySelector(".m-t"), v = b.querySelector(".m-v");
       if (mode === "menu") { const k = KEYS[i]; b.dataset.m = k; b.classList.toggle("sub", i === 0); b.classList.toggle("on", i === 0 && premium()); b.classList.remove("cur", "l"); t.innerHTML = words(trA("menu")[LBL[k]]); b.removeAttribute("lang");
-        v.textContent = k === "lang" ? LANGS.find(l => l[0] === LANG)[1] : "";     // under Language: the language the app speaks
+        v.textContent = k === "lang" ? LANGS.find(l => l[0] === LANG)[1] : k === "sub" ? tr(premium() ? "subAct" : "subNot") : "";     // under Language: the language the app speaks; under Subscription: "Active" / "Not active", the same small grey line (2026-12-17)
         if (k === "sub") { b.setAttribute("role", "switch"); b.setAttribute("aria-checked", premium()); } else b.removeAttribute("role"); }   // no switch: the crown shows it
       else { const [code, name] = LANGS[i]; b.dataset.m = "l:" + code; b.classList.remove("sub", "on"); b.classList.add("l"); b.classList.toggle("cur", code === LANG); t.innerHTML = words(name); b.setAttribute("lang", code);
         b.removeAttribute("role"); b.removeAttribute("aria-checked"); v.textContent = ""; }
     });
     /* a word wider than its tile (German, Russian on a narrow phone): the words get smaller, 0.5 px at a time, to 12 px */
+    /* …and all the tiles take the size of the one that needed the smallest (2026-12-17): one tile alone in smaller words looked like a mistake */
+    let least = 16;
     rows.forEach(b => { const t = b.querySelector(".m-t"); t.style.fontSize = ""; let f = 16;
-      while (t.scrollWidth > t.clientWidth + .5 && f > 12) { f -= .5; t.style.fontSize = f + "px"; } }); };
+      while (t.scrollWidth > t.clientWidth + .5 && f > 12) { f -= .5; t.style.fontSize = f + "px"; }
+      least = Math.min(least, f); });
+    rows.forEach(b => { b.querySelector(".m-t").style.fontSize = least < 16 ? least + "px" : ""; }); };
   fill();
   /* menu ⇄ languages (2026-11-09): the words fade out where they stand (0.3 s) and the others fade in in the very
      same places (0.3 s); nothing moves. Back: the arrow, or a swipe from left to right anywhere on the page —
@@ -2171,7 +2201,7 @@ function menu() {
     }
     if (m === "lang") return swap("lang");
     if (m === "sub") { const on = !premium(); store.set("premium", on); if (!on) store.set("taps", FREE_TAPS);
-      b.classList.toggle("on", on); b.setAttribute("aria-checked", on); haptic.tap?.();   // the crown turns red with it
+      b.classList.toggle("on", on); b.setAttribute("aria-checked", on); b.querySelector(".m-v").textContent = tr(on ? "subAct" : "subNot"); haptic.tap?.();   // the crown turns red with it
       return toast(on ? tr("subOn") : tr("subOff", { n: FREE_TAPS })); }
     toast(tr("inApp", { x: b.querySelector(".m-t").textContent }));
   });
@@ -2892,12 +2922,16 @@ function wallEl(it) {
   WALL.fx.appendChild(el); return el; }
 const WALL_G = 2800;                                                    // px/s²: a brisk, natural fall on a phone screen
 function wallFall(d, now, delay) {                                      // a doodle stops where it is and falls from there
+  if (!d.el) d.el = wallEl(d);
   d.phase = "fall"; d.fx0 = d.cx; d.fy0 = d.cy; d.frot = d.crot; d.ft0 = now + delay; d.spin = (wallRnd() - .5) * 80; }
 const wallBg = vis => WALL.rest ? wallpaper(WALL.rest.cfg, WALL.rest.seed, vis) : "";
 function wallTick(now) {
   const chat = WALL.chat; if (!chat || !chat.isConnected || !WALL.fx) { WALL.raf = 0; return; }
   const H = chat.clientHeight; let busy = false;
+  let made = 0;
   for (const d of WALL.items) {
+    if (!d.el) { if (d.phase === "in" && (now < d.t0 - 60 || made >= 6)) { busy = true; if (now < d.t0) continue; d.t0 = now + 16; continue; }   // (a few a frame at most; one held back sets off a frame later)
+      d.el = wallEl(d); made++; }
     if (d.phase === "fall") { const t = Math.max(0, (now - d.ft0) / 1000); d.cx = d.fx0; d.cy = d.fy0 + .5 * WALL_G * t * t; d.crot = d.frot + d.spin * Math.min(1, t / .8);
       if (d.cy > H + 40) { d.el.remove(); d.gone = true; } else busy = true; }
     else if (d.phase === "in") { const q = Math.max(0, Math.min(1, (now - d.t0) / d.dur)), e = 1 - Math.pow(1 - q, 3);
@@ -2932,7 +2966,7 @@ function wallUnrest(chat, groups) {
 }
 /* make these doodles go: the ones still waiting off screen just vanish, the rest fall from where they are */
 function wallDrop(now, test) {
-  for (const d of WALL.items) if (test(d) && d.phase === "in" && now < d.t0) { d.el.remove(); d.gone = true; }
+  for (const d of WALL.items) if (test(d) && d.phase === "in" && now < d.t0) { d.el?.remove(); d.gone = true; }
   WALL.items = WALL.items.filter(d => !d.gone);
   for (const d of WALL.items) if (test(d) && d.phase !== "fall") wallFall(d, now, wallRnd() * 450);
 }
@@ -2947,7 +2981,9 @@ function wallBring(chat, cfg, seed, vis, now) {
     const side = Math.floor(wallRnd() * 4), off = it.s + 24;
     const sx = side === 0 ? -off : side === 1 ? W + off : it.x, sy = side === 2 ? -off : side === 3 ? H + off : it.y;
     const d = { ...it, phase: "in", sx, sy, srot: it.rot + (wallRnd() - .5) * 120, t0: start + wallRnd() * 900, dur: 650 + wallRnd() * 350 };
-    d.cx = sx; d.cy = sy; d.crot = d.srot; d.el = wallEl(d);
+    /* #178: a doodle is drawn only when its turn to fly in comes (they set off over 0.9 s), not all of them in the frame
+       the chat opens — that one frame took 28–38 ms of the 50–83 with the CPU 4x slower, right as the chat began to slide */
+    d.cx = sx; d.cy = sy; d.crot = d.srot; d.el = null;
     inEnd = Math.max(inEnd, d.t0 + d.dur); WALL.items.push(d);
   }
   return inEnd;
@@ -3115,7 +3151,10 @@ function slideFadeOut(el, ms = 200) { if (el._fd) SLIDE.items.delete(el._fd); co
 /* an old part's conversation goes once nothing in it moves any more */
 function slideGhostGone(g) { const t = setInterval(() => { if ([...g.children].some(c => (c._sl && SLIDE.items.has(c._sl)) || c.getAnimations().some(a => a.playState === "running"))) return; clearInterval(t); g.remove(); }, 50); }
 
-function openStory(id, epIndex) {
+/* how long before this tap the previous one came, anywhere on the screen: the reading rhythm (#177) */
+let TAP_AT = -1e9, TAP_GAP = 1e9;
+window.addEventListener("pointerdown", () => { const t = performance.now(); TAP_GAP = t - TAP_AT; TAP_AT = t; }, true);
+function openStory(id, epIndex, opt) {
   clearTimeout(PART_T);                                              // a part picked on the disc a moment before never overrides what opens now (2026-11-11)
   const s = STORIES.find(x => x.id === id);
   store.set("recent", [id, ...store.get("recent", []).filter(x => x !== id)].slice(0, 3));
@@ -3129,8 +3168,12 @@ function openStory(id, epIndex) {
     /* all read (2026-11-09): it opens where the reader left it — the end of the chat, with "Read again" — so the
        progress on its card and what opens always agree; it starts over only with "Read again" or the reset button */
   }                                                   // a finished part opened on purpose shows whole, still marked read
-  pr.ep = k0; setProg(s, pr);
-  let st = { ep: k0, i: pr.pos[k0] };
+  /* "Read again" / "Start over" (#177, 2026-12-17): the chat starts from the top, but what was saved is not wiped yet —
+     only once the reader has really read on (more than 3 messages, the same count below which a part is "not started").
+     A tap that landed on the button by mistake costs nothing: go back, and the story is still read to its end. */
+  let again = opt?.again || null;
+  if (!again) { pr.ep = k0; setProg(s, pr); }
+  let st = { ep: k0, i: again ? 0 : pr.pos[k0] };
   /* interactive: the chat is the path you chose through the story's nodes; your choice is sent as your
      own message. The path is saved with the progress, so you come back to where you were. */
   const base = s.episodes[st.ep], ep = { ...base };
@@ -3195,7 +3238,8 @@ function openStory(id, epIndex) {
   const keep = now => {
     if (gT0 < 0) gT0 = now - (gT0 === -2 ? 16.7 : 0);                 // anchored to its first frame: a glide carried on moves one frame's worth at once
     const n = natural(), q = Math.max(0, Math.min(1, (now - gT0) / gMs));
-    const top = Math.max(log.scrollTop, n - gOff * Math.pow(1 - q, 3));   // never down
+    const rem = gOff * Math.pow(1 - q, 3);
+    const top = Math.max(log.scrollTop, n - (rem < 1 ? 0 : rem));   // never down; the last pixel is not left for a tick of its own (#178)
     log.scrollTop = top;
     gliding = q < 1 || now < footEnd; if (gliding) glideRaf = requestAnimationFrame(keep);
   };
@@ -3311,7 +3355,9 @@ function openStory(id, epIndex) {
     const over = log.scrollHeight - log.clientHeight - 8, m0 = over > 0 ? -Math.min(Math.max(0, h + gap - room - freeBelow(el.offsetTop - gap)), over) : 0;   // (the room kept after a choice counts as standing room)   // just the part that does not fit
     /* from nothing (scale 0, 2026-11-10: from 35% it overlapped the message above), out of its pointed corner: bottom
        left for theirs, bottom right for yours; it is never taller than the room already opened for it (2026-11-09) */
-    el.animate([{ transform: "scale(0)", opacity: 0, marginTop: m0 + "px" }, { transform: "none", opacity: 1, marginTop: "0px" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" }); };
+    /* (#178) the room is all given when the bubble is 97 % grown: the last 3 % (1–2 px) took a third of the time and came as
+       single 1-px ticks 30–60 ms apart, after everything seemed to stand */
+    el.animate([{ transform: "scale(0)", opacity: 0, marginTop: m0 + "px" }, { marginTop: "0px", offset: .97 }, { transform: "none", opacity: 1, marginTop: "0px" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" }); };
   /* "typing…" turns into the message (2026-11-09): the same bubble stretches from its size to the message's, from its
      pointed corner, while the words fade in — no second bubble grows */
   const morph = (el, from) => { if (reduce() || !el.animate) return;
@@ -3319,9 +3365,10 @@ function openStory(id, epIndex) {
     const over = log.scrollHeight - log.clientHeight - 8, grow = Math.max(0, r.height - from.height - freeBelow(el.offsetTop + from.height));
     /* a tall one (a video circle, 170 px of growth) starts a little softer: the same 0.26 s ease-out, but the chat is not
        pushed 50–75 px in its first frame (2026-11-13) */
-    el.animate([{ transform: `scale(${sx}, ${sy})`, marginTop: -Math.min(grow, Math.max(grow, over > 0 ? grow : grow)) + "px" }, { transform: "none", marginTop: "0px" }], { duration: 260, easing: grow > 100 ? "cubic-bezier(.3,.6,.3,1)" : "cubic-bezier(.2,.9,.3,1)" });
+    el.animate([{ transform: `scale(${sx}, ${sy})`, marginTop: -Math.min(grow, Math.max(grow, over > 0 ? grow : grow)) + "px" }, { marginTop: "0px", offset: .97 }, { transform: "none", marginTop: "0px" }], { duration: 260, easing: grow > 100 ? "cubic-bezier(.3,.6,.3,1)" : "cubic-bezier(.2,.9,.3,1)" });
     const fade = [{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }];
-    if (el.children.length) [...el.children].forEach(c => c.animate(fade, { duration: 260 }));
+    /* a voice message or a video (#178): what is inside shows from the very start — the tall bubble stood empty and grey for 3–4 frames */
+    if (el.children.length) [...el.children].forEach(c => c.animate([{ opacity: 0 }, { opacity: .5, offset: .3 }, { opacity: 1 }], { duration: 260 }));
     else el.animate([{ color: "transparent" }, { color: "transparent", offset: .3 }, {}], { duration: 260 }); };
   /* the room left by the answers not chosen (2026-11-14): the chat keeps its height — an empty space under the sent
      answer — and every new message (and "typing…") takes its place from that space instead of pushing the chat up;
@@ -3376,13 +3423,18 @@ function openStory(id, epIndex) {
     arrive(0, true, true);                                          // the new ones: as soon as the old ones are off screen
   };
   let busy = false;
-  const save = () => { const p = prog(s); p.ep = st.ep; p.pos[st.ep] = st.i;
+  const save = () => { const p = prog(s);
+    if (again) { if (st.i <= STUB) return;                          // read again, but only just begun: the old progress stands
+      if (again === "all") p.pos = p.pos.map(() => 0); delete p.path; again = null; }
+    p.ep = st.ep; p.pos[st.ep] = st.i;
     if (path) { p.path = path; if (st.i >= ep.messages.length && base.nodes[path.at(-1)].ending) p.pos[st.ep] = Math.max(st.i, base.messages.length); }   // an ending reached = read
     setProg(s, p); };
   /* the hint stays still; only after 10 s with no tap does it start to breathe */
   let idleT = null;
   const nudge = () => { clearTimeout(idleT); foot.classList.remove("idle"); idleT = setTimeout(() => { if (scr.isConnected) foot.classList.add("idle"); }, 10000); };
   scr.addEventListener("pointerdown", nudge);
+  /* how long before this tap the previous one came (anywhere in the chat): the reading rhythm (#177) */
+
   /* the bottom panel never jumps to a new height: it grows (or shrinks) over 0.4 s and the conversation
      glides with its edge, as if a new message had pushed it — nothing slips behind an invisible edge (2026-11-09) */
   function controls() {
@@ -3400,7 +3452,7 @@ function openStory(id, epIndex) {
     /* nothing in the panel moves (2026-11-09): "Tap to continue" turns into "Start over" / "Read again" right where it
        stood (out 0.125 s, in 0.125 s); what goes above it ("Back to a choice", "Next part") simply appears in its
        own place once the panel has made room — the panel grows upwards behind them */
-    const upper = ending ? [...foot.children].filter(c => c.id !== "again") : [];
+    const upper = ending ? [...foot.children].filter(c => c !== foot.lastElementChild) : [];   // (the lowest button stands where "Tap to continue" stood)
     upper.forEach(c => c.style.opacity = "0");
     const showUpper = ms => setTimeout(() => upper.forEach(c => c.style.opacity = ""), ms);
     if (ending) setTimeout(() => { if (scr.isConnected && !scr._flying) foot.classList.remove("wait"); }, scr._endLate ? 400 : 125);   // the title first, then the buttons (2026-11-12)
@@ -3556,18 +3608,24 @@ function openStory(id, epIndex) {
       /* the end buttons take no tap for their first 0.45 s on screen: tapping fast through to the end, the next tap lands
          where "Tap to continue" stood — on "Read again" — and wiped the part (2026-11-13) */
       scr._endShown = performance.now() + (calm ? (scr._endLate ? 400 : 125) : 0);
-      foot.innerHTML = `${last ? "" : `<button class="tap primary" id="next">${tr("next")}</button>`}<button class="tap again" id="again">${path ? tr("startOver") : tr("readAgain")}</button>`;
+      /* #177 (2026-12-17, the tester: reading on at a normal pace, the 2nd–3rd tap after the end landed on "Read again",
+         which stands exactly where "Tap to continue" stood, and the part was wiped). Three things, the look kept:
+         1. where there is a next part, it is "Next part" that stands in that place (a tap that meant "go on" goes on);
+            "Read again" is above it;
+         2. "Read again" / "Start over" takes no tap for its first 1.2 s on screen, and never a tap that is still part of
+            the reading rhythm (another tap, anywhere, less than 0.8 s before it) — it wants one calm tap of its own;
+         3. and even then nothing is wiped until the reader has really read on (see "again" in openStory). */
+      foot.innerHTML = `<button class="tap again" id="again">${path ? tr("startOver") : tr("readAgain")}</button>${last ? "" : `<button class="tap primary" id="next">${tr("next")}</button>`}`;
       const next = foot.querySelector("#next");
       if (next) next.onclick = () => { if (!early() && !endEarly()) openStory(id, st.ep + 1); };   // the second tap of the tap that opened this chat never skips a part (2026-11-11)
       foot.querySelector("#again").onclick = () => {
         if (early() || endEarly()) return;
+        if (performance.now() - scr._endShown < 1200 || TAP_GAP < 800) return;
         const p = prog(s);
         /* the end of the last part with every part read: the whole story again; else this part only (part 3 read again
            never wipes a half-read part 1, 2026-11-11) */
         const whole = last && p.pos.every((n, k) => k === st.ep || n >= s.episodes[k].messages.length);
-        if (whole) { p.pos = p.pos.map(() => 0); p.ep = 0; } else p.pos[st.ep] = 0;
-        delete p.path;                                                              // interactive: choose again
-        setProg(s, p); openStory(id, whole ? 0 : st.ep);
+        openStory(id, whole ? 0 : st.ep, { again: whole ? "all" : "part" });
       };
       /* interactive: jump straight back to any turning point on the path just read (one button per choice
          made on the way to this ending), instead of rereading from the start */

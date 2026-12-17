@@ -5,11 +5,12 @@ const fs = require('fs'), os = require('os'), path = require('path');
 const WEB = path.resolve(__dirname, '..');
 const VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
 
+const CLEAN = new Set();
 /* fast: typing pauses shortened to 350 ms (walks through whole stories in reasonable time) */
 function pageUrl({ fast = false } = {}) {
   /* each run has its own copy, so two test files can run at once; SQUEAL_HTML=/path/to/another.html tests another build */
   const dir = path.join(os.tmpdir(), 'squeal-test-' + (fast ? 'fast' : 'real') + '-' + process.pid);
-  process.on('exit', () => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} });
+  if (!CLEAN.has(dir)) { CLEAN.add(dir); process.on('exit', () => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} }); }
   fs.mkdirSync(dir, { recursive: true });
   for (const d of ['covers', 'brand', 'voice', 'video']) {
     const l = path.join(dir, d); try { fs.unlinkSync(l); } catch {} fs.symlinkSync(path.join(WEB, d), l);
