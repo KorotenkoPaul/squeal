@@ -8,7 +8,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import generate as G
 
 LOOK = sys.argv[2] if len(sys.argv) > 2 else "AC"   # "AC" = round 1 short prompts, "S" = detailed spec
-OUT = pathlib.Path(__file__).resolve().parent / ("model-test" if LOOK == "AC" else "model-test-2")
+TAKES = int(sys.argv[3]) if len(sys.argv) > 3 else 2
+OUT = pathlib.Path(__file__).resolve().parent / (sys.argv[4] if len(sys.argv) > 4 else ("model-test" if LOOK == "AC" else "model-test-2"))
 OUT.mkdir(exist_ok=True)
 cards = {c["id"]: c for c in json.loads((G.HERE / "cards.json").read_text())}
 SCENES = ({"haunted": G.prompt(cards["haunted"], "A", None),               # no face
@@ -80,7 +81,7 @@ def job(t):
 
 if __name__ == "__main__":
     want = sys.argv[1].split(",") if len(sys.argv) > 1 and sys.argv[1] != "all" else list(MODELS)
-    jobs = [(s, m, k) for m in want for s in SCENES for k in (1, 2)]
+    jobs = [(s, m, k) for m in want for s in SCENES for k in range(1, TAKES + 1)]
     with concurrent.futures.ThreadPoolExecutor(6) as ex:
         for res in ex.map(job, jobs):
             print(*res, flush=True)
