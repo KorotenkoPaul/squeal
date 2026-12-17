@@ -29,6 +29,6 @@ if os.environ.get("PREVIEW"):
     opts = os.environ.get("OPTIONS", "")
     if opts:   # a small lettered switch for showing the owner detail options
         sw = ('<div style="position:fixed;z-index:99;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;background:#000c;font:700 15px sans-serif">'
-              + "".join(f'<a href="#{v}" onclick="setTimeout(()=>location.reload(),0)" style="color:#fff;text-decoration:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#7b57c9">{v.upper()}</a>' for v in opts) + '</div>')
+              + "".join(f'<a href="#{v}" onclick="setTimeout(()=>location.reload(),0)" style="color:#fff;text-decoration:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#7b57c9">{L.upper()}</a>' for v, L in [(o.split(':') + [o])[:2] for o in opts.split(',')]) + '</div>')
         html = html.replace("</body>", sw + "</body>")
     (pv / "index.html").write_text(html); print("preview", pv)
