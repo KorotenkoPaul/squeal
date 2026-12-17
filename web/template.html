@@ -1276,14 +1276,16 @@ function pullForRandom() {
     strip.innerHTML = rows.map(s => `<div class="row"><span class="th">${cover(s)}${tileProgress(s)}</span><span class="tx"><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${padMark(s)}</small></span></div>`).join("");
     offset = 0; setStrip(0);
   };
-  /* #178: the rows are made ahead — when the page comes near its bottom, in the phone's idle time — not in the first
+  /* #178: the rows are made ahead — in the phone's idle time, soon after the page is shown — not in the first
      frame of the pull (50–67 ms with the CPU 4x slower). Made anew after every pull (a new shuffle), and at once if
      the genre or what has been read changed meanwhile */
   let dealt = null, pre = false;
   const dealKey = () => genre + "|" + STORIES.map(s => !prog(s).pos.some(Boolean) ? 0 : progress(s) < 100 ? 1 : 2).join("");
   const ready = () => { const k = dealKey(); if (k !== dealt) { deal(); dealt = k; } };
   const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 600 }) : setTimeout(f, 200);
-  const ahead = () => { if (pre || y0 != null || !view.isConnected || view.scrollHeight - view.clientHeight - view.scrollTop > 600) return; pre = true; idle(() => { if (view.isConnected && y0 == null && !d) ready(); }); };
+  let preGenre = null;
+  const ahead = () => { if (genre !== preGenre) pre = false;        // another genre picked: another shelf
+    if (pre || y0 != null || !view.isConnected) return; pre = true; preGenre = genre; idle(() => { if (view.isConnected && y0 == null && !d) ready(); }); };
   const stale = () => { dealt = null; pre = false; setTimeout(ahead, 400); };
   view.addEventListener("scroll", ahead, { passive: true }); setTimeout(ahead, 600);
   const setStrip = o => { const span = list.length * ROW; strip.style.transform = `translateY(${-(((o % span) + span) % span) - span}px)`; };   // rows move up
