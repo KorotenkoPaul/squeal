@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Story covers v2: one fixed style, one card per story (cards.json), GPT Image 2.6 Sunburst.
+
+PAID. By default this only prints the prompts and the price estimate (dry run).
+It calls the API only with --go, and --go may be used only after the owner said "yes"
+to this exact run (which stories, how many takes, price) — rule in CLAUDE.md.
+
+  python3 design/covers/v2/generate.py                       # dry run: all stories, look A
+  python3 design/covers/v2/generate.py --ids haunted,clown --look B
+  python3 design/covers/v2/generate.py --ids haunted --ref design/covers/v2/anchor.png --go
+
+--ref: an approved cover used as a STYLE reference only (light, grade, grain), so the whole
+shelf looks like one series. Without --ref the text style block alone is used.
+Plan and rules: design/covers/PLAN.md
+"""
+import argparse, base64, json, pathlib, subprocess, sys, concurrent.futures
+
+HERE = pathlib.Path(__file__).resolve().parent
+OUT = HERE / "takes"
+MODEL = "gpt-image-2.6-sunburst"
+SIZE = "1536x1024"          # 3:2, every crop in the app is cut from the middle of it
+QUALITY = "xhigh"
+PRICE = {"high": 0.041, "xhigh": 0.074, "max": 0.165}   # $ per 1536x1024 image, Nov 2026 list price
+
+PALETTE = {
+    "horror":   "cold blue-grey night tones; the single warm light is the only warmth in the frame",
+    "thriller": "muted teal shadows against sodium-amber light, like a city at night",
+    "romance":  "warm amber light and deep wine-red shadows, intimate and dark",
+}
+
+LOOK = {
+    # A — "quiet threat": the default direction
+    "A": ("Low-key lighting: the scene is lit only by {light}; everything else falls off into deep, soft shadow. "
+          "Colour: {palette}. Restrained, slightly desaturated colour, true blacks."),
+    # B — "noir": darker, harder, more black
+    "B": ("Hard low-key noir lighting: the scene is lit only by {light}, a hard pool of light with sharp shadow edges; "
+          "about three quarters of the frame is near-black. Colour: {palette}, pushed colder and darker. Deep true blacks."),
+}
+
+TEMPLATE = """Photorealistic 35mm film photograph: a still frame from a modern psychological thriller.
+
+Scene: {scene}
+
+{look}
+
+Camera: eye level, 35mm lens at f/2.8, natural perspective, composition slightly asymmetrical rather than perfectly centred. Keep the main subject inside the middle half of the frame; the far left and right edges and the bottom quarter are quiet, dark background with nothing important in them.
+
+Look: Kodak Vision3 500T motion-picture film, fine natural grain, gentle halation around light sources, soft lens vignetting, real materials with small natural imperfections. The place is clean, well kept and ordinary, not abandoned, no dirt, no decay.
+
+Mood: the quiet second before something happens. Calm, still, unsettling.
+
+Avoid: any text, letters, numbers, logos, watermarks or readable screens; faces turned to the camera; blood or gore; {avoid}; CGI or 3D-render look, glossy plastic surfaces, oversaturated colour, perfect symmetry, lens flares, smoke-machine fog."""
+
+REF_NOTE = ("\n\nImage 1 is a style reference only: match its lighting, colour grade, contrast and film grain. "
+            "Do not copy its objects, place or layout.")
+
+
+def prompt(card, look, ref):
+    p = TEMPLATE.format(
+        scene=card["scene"],
+        look=LOOK[look].format(light=card["light"], palette=PALETTE[card["genre"]]),
+        avoid=card.get("avoid", "nothing else"))
+    return p + (REF_NOTE if ref else "")
+
+
+def generate(card, look, ref, take):
+    out = OUT / f"{card['id']}-{look}-{take}.png"
+    p = prompt(card, look, ref)
+    if ref:   # edits endpoint: the reference image steers the style
+        cmd = ["curl", "-sS", "https://api.openai.com/v1/images/edits",
+               "-F", f"model={MODEL}", "-F", f"image[]=@{ref}",
+               "--form-string", "prompt=" + p, "-F", f"size={SIZE}", "-F", f"quality={QUALITY}",
+               "-F", "stream=true", "-F", "partial_images=1"]
+    else:
+        body = json.dumps({"model": MODEL, "prompt": p, "size": SIZE, "quality": QUALITY,
+                           "n": 1, "stream": True, "partial_images": 1})
+        cmd = ["curl", "-sS", "https://api.openai.com/v1/images/generations",
+               "-H", "Content-Type: application/json", "-d", body]
+    # Streaming is required: a long high-quality request without it is cut by the proxy (502).
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
+    try:
+        ev = [json.loads(l[5:]) for l in r.stdout.splitlines() if l.startswith("data:")]
+        done = [e for e in ev if e.get("type", "").endswith("completed")][-1]
+        out.write_bytes(base64.b64decode(done["b64_json"]))
+        (out.with_suffix(".txt")).write_text(p)
+        return card["id"], "ok", str(out)
+    except Exception:
+        return card["id"], "FAIL", (r.stdout[-400:] + r.stderr[-200:])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ids", help="comma-separated story ids (default: all without keep=true)")
+    ap.add_argument("--look", default="A", choices=LOOK)
+    ap.add_argument("--ref", help="approved cover to use as a style reference")
+    ap.add_argument("--take", default="1")
+    ap.add_argument("--go", action="store_true", help="really call the paid API (owner approved this run)")
+    a = ap.parse_args()
+    cards = json.loads((HERE / "cards.json").read_text())
+    if a.ids:
+        want = a.ids.split(",")
+        cards = [c for c in cards if c["id"] in want]
+    else:
+        cards = [c for c in cards if not c.get("keep")]
+    cost = len(cards) * PRICE[QUALITY]
+    print(f"{len(cards)} image(s), {MODEL}, {QUALITY}, {SIZE}, look {a.look} ≈ ${cost:.2f}")
+    if not a.go:
+        for c in cards:
+            print(f"\n===== {c['id']} =====\n{prompt(c, a.look, a.ref)}")
+        print("\nDry run. Nothing was generated. Add --go only after the owner's yes.")
+        return
+    OUT.mkdir(exist_ok=True)
+    with concurrent.futures.ThreadPoolExecutor(3) as ex:
+        for res in ex.map(lambda c: generate(c, a.look, a.ref, a.take), cards):
+            print(*res, flush=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
