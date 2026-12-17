@@ -1,0 +1,669 @@
+{
+ "id": "tally-ridge",
+ "title": "Tally Ridge",
+ "author": "Wren Ashby",
+ "genre": "horror",
+ "fear": 4,
+ "description": "Maggies Auto bleibt auf einer Bergstraße in West Virginia stehen, eine Stunde vor Sonnenaufgang, eine Meile vom Haus ihrer Oma entfernt. Hinter ihr läuft ein Mann die Straße hoch und legt an jedem Zaunpfahl die Hand auf. Er zählt laut mit. Und jetzt ist er bei ihrem Auto angekommen.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Die Tally Ridge Road schlängelt sich durch die Schlucht hinunter zum Hollins Creek, und Omas Haus steht gleich hinter der alten Holzbrücke. Als Maggie und ihr Cousin Theo als Kinder die Sommer dort verbrachten, mussten sie jeden Abend vorm Schlafengehen eine Handvoll getrockneter Bohnen auf die Verandastufen werfen. Warum, hat Oma nie gesagt. Jetzt fährt Maggie allein, vor Sonnenaufgang, hin, um wieder bei ihr einzuziehen.",
+   "left": "Maggie",
+   "right": "Theo",
+   "wallpaper": [
+    "road",
+    "car",
+    "moon",
+    "tree"
+   ],
+   "wallpaperEndings": {
+    "water": [
+     "drop",
+     "rock"
+    ],
+    "counted": [
+     "lock",
+     "nostar"
+    ],
+    "count": [
+     "dollar",
+     "hourglass"
+    ],
+    "gran": [
+     "book",
+     "lamp"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "Theo. mein auto ist grad auf der Tally Ridge Road liegen geblieben"
+      },
+      {
+       "from": "Maggie",
+       "text": "hinter mir läuft ein mann die straße hoch"
+      },
+      {
+       "from": "Maggie",
+       "text": "er zählt laut"
+      },
+      {
+       "from": "Theo",
+       "text": "es ist 5 uhr früh. was zählt er?? ruf Oma an, sie ist ne meile von dir weg"
+      },
+      {
+       "from": "Maggie",
+       "text": "ein balken. anrufe gehen nicht durch, sms kaum. RUF DU SIE AN"
+      },
+      {
+       "from": "Maggie",
+       "text": "er zählt zaunpfähle. bleibt an jedem stehen und legt die hand flach drauf. „einundachtzig.“ „zweiundachtzig.“"
+      },
+      {
+       "from": "Maggie",
+       "text": "jetzt ist er an meinem auto. hand auf dem rücklicht. er zählt meine warnblinker. jeden einzelnen blink. er ist schon über zweihundert"
+      },
+      {
+       "from": "Theo",
+       "text": "hab Oma am festnetz. sie ist nach dem ersten klingeln drangegangen. hat nicht mal hallo gesagt. nur „ist er auf dem Kamm“"
+      },
+      {
+       "from": "Theo",
+       "text": "sie sagt, was er zählt, gehört ihm. alles, was er anfasst. schlösser auch. zählt er ein schloss, geht es für ihn auf. lass dich auf KEINEN FALL von ihm anfassen"
+      },
+      {
+       "from": "Theo",
+       "text": "sie führt ein buch. jeder, den er hier auf dem Kamm gezählt hat, seit 1950. einundvierzig namen"
+      },
+      {
+       "from": "Maggie",
+       "text": "die bohnen. sie hat uns jeden abend bohnen auf die verandastufen werfen lassen. „etwas für den Zählmann zum Zählen“"
+      },
+      {
+       "from": "Maggie",
+       "text": "akku macht schlapp. wenn die warnblinker ausgehen, zählt er als nächstes mich"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Los, jetzt, solange er an den Blinkern hängt. Lauf zu Omas Haus.",
+       "next": "run"
+      },
+      {
+       "text": "Im Auto bleiben, Türen verriegelt. Die Warnblinker so lange wie möglich am Leben halten.",
+       "next": "wait"
+      }
+     ]
+    },
+    "run": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "ich geh"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie?"
+      },
+      {
+       "from": "Maggie",
+       "text": "ich renne. bergab"
+      },
+      {
+       "from": "Maggie",
+       "text": "die warnblinker sind hinter mir ausgegangen. ich hör ihn. er ist wieder bei den zaunpfählen"
+      },
+      {
+       "from": "Theo",
+       "text": "Oma sagt, ab über den Bach. ins Wasser geht er nicht. „Wasser kann man nicht zählen, es bleibt nie stehen“"
+      },
+      {
+       "from": "Maggie",
+       "text": "an der brücke. die alte aus holz. als kleines kind hab ich die bohlen gezählt. vierundvierzig"
+      },
+      {
+       "from": "Maggie",
+       "text": "seine stimme kommt näher"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Über die Brücke. Omas Verandalicht ist gleich da.",
+       "next": "bridge"
+      },
+      {
+       "text": "Die Brücke auslassen. Durch den Bach waten.",
+       "next": "creek"
+      }
+     ]
+    },
+    "wait": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "ich bleib. türen verriegelt"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie die schlösser halten nicht, wenn er sie zählt"
+      },
+      {
+       "from": "Theo",
+       "text": "und Oma sagt, die einundvierzig in ihrem buch sind nicht gestorben. die laufen mit ihm über den Kamm. und zählen"
+      },
+      {
+       "from": "Maggie",
+       "text": "warnblinker sind grad ausgegangen"
+      },
+      {
+       "from": "Maggie",
+       "text": "er bewegt sich. „zweihundertneunundsiebzig.“ das war mein kofferraum"
+      },
+      {
+       "from": "Theo",
+       "text": "Oma sagt, lauf zum Bach. über fließendes wasser kommt er nicht"
+      },
+      {
+       "from": "Maggie",
+       "text": "das ist ne halbe meile. er ist genau DA"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Auf den Boden ducken. Nicht gesehen werden.",
+       "next": "car"
+      },
+      {
+       "text": "Auf der Beifahrerseite raus. Zum Bach rennen. Jetzt.",
+       "next": "creek"
+      }
+     ]
+    },
+    "car": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "ich liege auf dem boden"
+      },
+      {
+       "from": "Maggie",
+       "text": "er zählt die fenster. die handfläche auf jedem"
+      },
+      {
+       "from": "Maggie",
+       "text": "„zweihundertdreiundachtzig.“ das direkt über meinem kopf"
+      },
+      {
+       "from": "Maggie",
+       "text": "der türknopf auf der fahrerseite ist grad hochgesprungen. von allein"
+      },
+      {
+       "from": "Maggie",
+       "text": "er hat ihn gezählt. also gehört er ihm"
+      },
+      {
+       "from": "Maggie",
+       "text": "er kommt ums auto rum"
+      },
+      {
+       "from": "Maggie",
+       "text": "ich hab mein wäschegeld im fach. ein ganzes glas voll quarter"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Das Fenster einen Spalt öffnen und sie alle rauskippen. Jede einzelne.",
+       "next": "count"
+      },
+      {
+       "text": "Auf der anderen Seite raus und rennen, bevor er rum ist.",
+       "next": "counted"
+      }
+     ]
+    },
+    "creek": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "ich renne"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie?"
+      },
+      {
+       "from": "Maggie",
+       "text": "im bach. knietief. oh mein gott ist das kalt. mitten drin ist eine kiesbank. da steh ich"
+      },
+      {
+       "from": "Maggie",
+       "text": "er ist am ufer. hat die hand ins wasser gesteckt und sie zurückgezogen, als hätte es ihn gebissen"
+      },
+      {
+       "from": "Theo",
+       "text": "Oma sagt, bei erstem licht ist er vom Kamm runter. sonnenaufgang ist um 7:24 Uhr"
+      },
+      {
+       "from": "Maggie",
+       "text": "das ist anderthalb stunden. ich bin klatschnass. ich hör nicht auf zu zittern"
+      },
+      {
+       "from": "Maggie",
+       "text": "er geht am ufer entlang Richtung brücke. ich seh Omas verandalicht. ich könnte vor ihm da sein"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Auf der Kiesbank bleiben. Überall Wasser um dich herum. Auf den Sonnenaufgang warten.",
+       "next": "water"
+      },
+      {
+       "text": "Zu Omas Haus rennen, solange er auf der Brücke ist.",
+       "next": "gran"
+      }
+     ]
+    },
+    "bridge": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "drüben. renne den hof hoch"
+      },
+      {
+       "from": "Maggie",
+       "text": "Oma stand mit einer laterne auf der veranda. hat mich reingezogen"
+      },
+      {
+       "from": "Maggie",
+       "text": "er ist auf der brücke. ich hör ihn. er zählt die bohlen"
+      },
+      {
+       "from": "Maggie",
+       "text": "sie knöpft sich den mantel zu. hat ein bohnenglas unterm arm. sie hat es nicht aufgemacht"
+      },
+      {
+       "from": "Maggie",
+       "text": "sie sagt, er hat dieses haus vor jahren gezählt. jedes schloss. die türen gehören ihm, die halten ihn nicht draußen"
+      },
+      {
+       "from": "Maggie",
+       "text": "sie sagt „heut nacht geht einer zu ihm raus und du bist das nicht“"
+      },
+      {
+       "from": "Maggie",
+       "text": "Theo sie ist 88"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Sie gehen lassen. Es ist ihre Entscheidung. Drinnen bleiben.",
+       "next": "gran"
+      },
+      {
+       "text": "Sie nicht rauslassen. Ihr Glas nehmen und die Bohnen selbst aus dem Fenster werfen, ihr beide am Glas.",
+       "next": "count"
+      }
+     ]
+    },
+    "water": {
+     "ending": "Fließendes Wasser",
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "ich bleib"
+      },
+      {
+       "from": "Maggie",
+       "text": "spür meine füße nicht mehr"
+      },
+      {
+       "from": "Maggie",
+       "text": "er ist zurück. am ufer. auf Omas seite jetzt"
+      },
+      {
+       "from": "Maggie",
+       "text": "zählt nicht. steht nur da"
+      },
+      {
+       "from": "Theo",
+       "text": "sprich weiter mit mir"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie?"
+      },
+      {
+       "from": "Maggie",
+       "text": "der himmel wird grau"
+      },
+      {
+       "from": "Maggie",
+       "text": "er ist weg"
+      },
+      {
+       "from": "Maggie",
+       "text": "Oma kommt mit einer decke den hügel runter. sie sagt, lass das auto da oben. er hat es gezählt. jetzt gehört es ihm"
+      },
+      {
+       "from": "Maggie",
+       "text": "Theo. es ist wieder dunkel. ich sitze auf Omas veranda. von hier seh ich den Kamm"
+      },
+      {
+       "from": "Maggie",
+       "text": "oben auf dem Kamm. meine warnblinker sind grad angegangen"
+      }
+     ]
+    },
+    "counted": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "ich geh"
+      },
+      {
+       "from": "Maggie",
+       "text": "tür ist offen"
+      },
+      {
+       "from": "Maggie",
+       "text": "er"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie?"
+      },
+      {
+       "from": "Theo",
+       "text": "LAUF"
+      },
+      {
+       "from": "Theo",
+       "text": "antworte mir"
+      },
+      {
+       "from": "Maggie",
+       "text": "zweihundertsechsundachtzig"
+      },
+      {
+       "from": "Maggie",
+       "text": "zweihundertsiebenundachtzig"
+      },
+      {
+       "from": "Theo",
+       "text": "wer ist da"
+      },
+      {
+       "from": "Maggie",
+       "text": "zweihundertachtundachtzig"
+      }
+     ],
+     "ending": "Mitgezählt"
+    },
+    "count": {
+     "ending": "Etwas zum Zählen",
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "es ist draußen. alles"
+      },
+      {
+       "from": "Maggie",
+       "text": "er hat aufgehört"
+      },
+      {
+       "from": "Maggie",
+       "text": "er kniet im dunkeln. sammelt sie auf, eine nach der anderen. in seine manteltasche"
+      },
+      {
+       "from": "Theo",
+       "text": "wie viele sind es"
+      },
+      {
+       "from": "Maggie",
+       "text": "hab nicht gezählt"
+      },
+      {
+       "from": "Maggie",
+       "text": "macht immer noch weiter. himmel wird grau"
+      },
+      {
+       "from": "Maggie",
+       "text": "er hat aufgehört. hat mich direkt angesehen und eine zahl gesagt. langsam. wie ein lesezeichen"
+      },
+      {
+       "from": "Maggie",
+       "text": "dann ist er den Kamm wieder hochgegangen"
+      },
+      {
+       "from": "Theo",
+       "text": "Oma hat mir mal erzählt. wenn er mitten im zählen aufhört, kommt er für den rest zurück. gleiche zahl, gleiche stelle"
+      },
+      {
+       "from": "Maggie",
+       "text": "also kommt er heut nacht wieder und macht fertig"
+      },
+      {
+       "from": "Maggie",
+       "text": "und nach der letzten ist das nächste, was er zählt, ich"
+      }
+     ]
+    },
+    "gran": {
+     "ending": "Omas Opfer",
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "ich bin drin. Oma ist rausgegangen und hat die tür hinter sich zugemacht. sagte, ihre schlösser gehören eh ihm, er hat sie vor jahren gezählt"
+      },
+      {
+       "from": "Maggie",
+       "text": "und bohnen kaufen nur eine nacht. morgen käme er wieder für mich. und jede nacht danach"
+      },
+      {
+       "from": "Maggie",
+       "text": "sie sitzt auf der obersten stufe, ein glas im schoß. als würde sie auf den bus warten"
+      },
+      {
+       "from": "Maggie",
+       "text": "er ist im hof"
+      },
+      {
+       "from": "Theo",
+       "text": "hol sie rein"
+      },
+      {
+       "from": "Maggie",
+       "text": "sie streckt ihm die hand hin"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie was ist passiert"
+      },
+      {
+       "from": "Maggie",
+       "text": "sie ist weg. das glas steht auf der stufe. keine einzige bohne verschüttet"
+      },
+      {
+       "from": "Maggie",
+       "text": "er ist zurück zur brücke gegangen. hat das haus nicht mal angesehen"
+      },
+      {
+       "from": "Maggie",
+       "text": "ihr buch liegt aufgeschlagen auf dem küchentisch. einundvierzig namen. und ein zweiundvierzigster, in ihrer handschrift. die tinte ist noch nass"
+      },
+      {
+       "from": "Maggie",
+       "text": "„Ruth Kessler. Ich. Lasst das Mädchen in Ruhe.“"
+      }
+     ]
+    }
+   },
+   "messages": [
+    {
+     "from": "Maggie",
+     "text": "Theo. mein auto ist grad auf der Tally Ridge Road liegen geblieben"
+    },
+    {
+     "from": "Maggie",
+     "text": "hinter mir läuft ein mann die straße hoch"
+    },
+    {
+     "from": "Maggie",
+     "text": "er zählt laut"
+    },
+    {
+     "from": "Theo",
+     "text": "es ist 5 uhr früh. was zählt er?? ruf Oma an, sie ist ne meile von dir weg"
+    },
+    {
+     "from": "Maggie",
+     "text": "ein balken. anrufe gehen nicht durch, sms kaum. RUF DU SIE AN"
+    },
+    {
+     "from": "Maggie",
+     "text": "er zählt zaunpfähle. bleibt an jedem stehen und legt die hand flach drauf. „einundachtzig.“ „zweiundachtzig.“"
+    },
+    {
+     "from": "Maggie",
+     "text": "jetzt ist er an meinem auto. hand auf dem rücklicht. er zählt meine warnblinker. jeden einzelnen blink. er ist schon über zweihundert"
+    },
+    {
+     "from": "Theo",
+     "text": "hab Oma am festnetz. sie ist nach dem ersten klingeln drangegangen. hat nicht mal hallo gesagt. nur „ist er auf dem Kamm“"
+    },
+    {
+     "from": "Theo",
+     "text": "sie sagt, was er zählt, gehört ihm. alles, was er anfasst. schlösser auch. zählt er ein schloss, geht es für ihn auf. lass dich auf KEINEN FALL von ihm anfassen"
+    },
+    {
+     "from": "Theo",
+     "text": "sie führt ein buch. jeder, den er hier auf dem Kamm gezählt hat, seit 1950. einundvierzig namen"
+    },
+    {
+     "from": "Maggie",
+     "text": "die bohnen. sie hat uns jeden abend bohnen auf die verandastufen werfen lassen. „etwas für den Zählmann zum Zählen“"
+    },
+    {
+     "from": "Maggie",
+     "text": "akku macht schlapp. wenn die warnblinker ausgehen, zählt er als nächstes mich"
+    },
+    {
+     "from": "Theo",
+     "text": "Los, jetzt, solange er an den Blinkern hängt. Lauf zu Omas Haus."
+    },
+    {
+     "from": "Maggie",
+     "text": "ich geh"
+    },
+    {
+     "from": "Theo",
+     "text": "Maggie?"
+    },
+    {
+     "from": "Maggie",
+     "text": "ich renne. bergab"
+    },
+    {
+     "from": "Maggie",
+     "text": "die warnblinker sind hinter mir ausgegangen. ich hör ihn. er ist wieder bei den zaunpfählen"
+    },
+    {
+     "from": "Theo",
+     "text": "Oma sagt, ab über den Bach. ins Wasser geht er nicht. „Wasser kann man nicht zählen, es bleibt nie stehen“"
+    },
+    {
+     "from": "Maggie",
+     "text": "an der brücke. die alte aus holz. als kleines kind hab ich die bohlen gezählt. vierundvierzig"
+    },
+    {
+     "from": "Maggie",
+     "text": "seine stimme kommt näher"
+    },
+    {
+     "from": "Theo",
+     "text": "Über die Brücke. Omas Verandalicht ist gleich da."
+    },
+    {
+     "from": "Maggie",
+     "text": "drüben. renne den hof hoch"
+    },
+    {
+     "from": "Maggie",
+     "text": "Oma stand mit einer laterne auf der veranda. hat mich reingezogen"
+    },
+    {
+     "from": "Maggie",
+     "text": "er ist auf der brücke. ich hör ihn. er zählt die bohlen"
+    },
+    {
+     "from": "Maggie",
+     "text": "sie knöpft sich den mantel zu. hat ein bohnenglas unterm arm. sie hat es nicht aufgemacht"
+    },
+    {
+     "from": "Maggie",
+     "text": "sie sagt, er hat dieses haus vor jahren gezählt. jedes schloss. die türen gehören ihm, die halten ihn nicht draußen"
+    },
+    {
+     "from": "Maggie",
+     "text": "sie sagt „heut nacht geht einer zu ihm raus und du bist das nicht“"
+    },
+    {
+     "from": "Maggie",
+     "text": "Theo sie ist 88"
+    },
+    {
+     "from": "Theo",
+     "text": "Sie gehen lassen. Es ist ihre Entscheidung. Drinnen bleiben."
+    },
+    {
+     "from": "Maggie",
+     "text": "ich bin drin. Oma ist rausgegangen und hat die tür hinter sich zugemacht. sagte, ihre schlösser gehören eh ihm, er hat sie vor jahren gezählt"
+    },
+    {
+     "from": "Maggie",
+     "text": "und bohnen kaufen nur eine nacht. morgen käme er wieder für mich. und jede nacht danach"
+    },
+    {
+     "from": "Maggie",
+     "text": "sie sitzt auf der obersten stufe, ein glas im schoß. als würde sie auf den bus warten"
+    },
+    {
+     "from": "Maggie",
+     "text": "er ist im hof"
+    },
+    {
+     "from": "Theo",
+     "text": "hol sie rein"
+    },
+    {
+     "from": "Maggie",
+     "text": "sie streckt ihm die hand hin"
+    },
+    {
+     "from": "Theo",
+     "text": "Maggie was ist passiert"
+    },
+    {
+     "from": "Maggie",
+     "text": "sie ist weg. das glas steht auf der stufe. keine einzige bohne verschüttet"
+    },
+    {
+     "from": "Maggie",
+     "text": "er ist zurück zur brücke gegangen. hat das haus nicht mal angesehen"
+    },
+    {
+     "from": "Maggie",
+     "text": "ihr buch liegt aufgeschlagen auf dem küchentisch. einundvierzig namen. und ein zweiundvierzigster, in ihrer handschrift. die tinte ist noch nass"
+    },
+    {
+     "from": "Maggie",
+     "text": "„Ruth Kessler. Ich. Lasst das Mädchen in Ruhe.“"
+    }
+   ]
+  }
+ ]
+}

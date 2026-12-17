@@ -30,6 +30,8 @@ COVERS = {  # web/covers/*.jpg from the owner's "Messed images" folder
     "clinical-love": "clinical-love", "frenemy": "frenemy", "perfect-match": "perfect-match",
     "the-crushing-love": "the-crushing-love", "mystery-girlfriend": "mystery-girlfriend",
     "the-reunion-affair": "the-reunion-affair", "under-wrong-hands": "under-wrong-hands",
+    # new stories (content/WRITERS_ROOM.md): temporary photos until the owner picks a cover style for all covers
+    "seventy-six": "smoke-head", "pull-to-the-right": "parking-garage", "tally-ridge": "foggy-cabin",
     "two-knocks": "two-knocks",   # OpenAI photo, two doors (design/covers/openai-clean/two-knocks-2-two-doors-openai.png)
 }
 # content version: a short fingerprint of what the reader actually reads (messages, branches). When a story's
@@ -44,12 +46,19 @@ COVER_FIX = {
     "clinical-love": "a recognisable real person in a professional (magazine/film-style) photo, not free stock: likeness and copyright",
     "perfect-match": "same photo as First Impressions",
     "under-wrong-hands": "same photo as Unwanted Guest",
+    "seventy-six": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
+    "pull-to-the-right": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
+    "tally-ridge": "temporary photo (same as Haunted); all covers get one new style later (owner, 2026-12-17)",
 }
+# stories added by the writers' room without the owner: a temporary NEW badge on the tile until he reads them
+NEW = set(json.loads((ROOT / "content" / "new-stories.json").read_text()))
 for st in stories:
     if st["id"] in COVERS:
         st["cover"] = "covers/%s.jpg" % COVERS[st["id"]]
     if st["id"] in COVER_FIX:
         st["coverFix"] = COVER_FIX[st["id"]]
+    if st["id"] in NEW:
+        st["isNew"] = True
 # the other languages: same stories one for one (content/check_translations.py checks that); progress belongs
 # to the story, not the language, so the version, cover and cover note come from the English original
 import subprocess, sys
@@ -60,7 +69,7 @@ for lang in LANGS[1:]:
     bad = [l for l in r.stdout.splitlines() if r.returncode and not l.endswith(": missing")]   # not translated yet: English is shown
     if bad: raise SystemExit("Translation %s does not match the English stories:\n%s" % (lang, "\n".join(bad)))
     en_by = {s["id"]: s for s in stories}
-    ALL[lang] = [dict(s, **{k: en_by[s["id"]][k] for k in ("v", "cover", "coverFix") if k in en_by[s["id"]]}) for s in load(lang)]
+    ALL[lang] = [dict(s, **{k: en_by[s["id"]][k] for k in ("v", "cover", "coverFix", "isNew") if k in en_by[s["id"]]}) for s in load(lang)]
 # Guard: no story may reach the app with broken chat text (table pipes, Markdown escapes, a speaker's
 # name glued to the message, unknown speakers, empty lines). The build stops and says where.
 import re

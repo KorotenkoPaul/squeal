@@ -54,7 +54,7 @@ const path = require('path');
       if (!ph.fall) fails.push(`doodles: switching ${multi} to part 2, nothing fell (${JSON.stringify(ph)})`);
       if (!ph.in) fails.push(`doodles: switching ${multi} to part 2, nothing flew in (${JSON.stringify(ph)})`);
     }
-    const inter = await p.evaluate(() => STORIES.find(s => s.interactive && s.episodes[0].wallpaperEndings)?.id);
+    const inter = await p.evaluate(() => (STORIES.find(s => s.id === 'two-knocks') || STORIES.find(s => s.interactive && s.episodes[0].wallpaperEndings))?.id   /* its first choice closes off an ending (in Pull to the Right every ending stays reachable after the first choice, so nothing falls there) */);
     if (inter) {
       await p.evaluate(id => { const s = STORIES.find(x => x.id === id), e = s.episodes[0];
         localStorage.setItem('squeal:p:' + id, JSON.stringify({ ep: 0, pos: [e.nodes[e.start].messages.length], path: [e.start], v: s.v })); document.querySelector('.screen')?.remove(); WALL.chat = null; openStory(id, 0); }, inter);

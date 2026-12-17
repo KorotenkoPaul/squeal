@@ -1,0 +1,686 @@
+{
+ "id": "pull-to-the-right",
+ "title": "Serrez à droite",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 4,
+ "description": "Des gyrophares dans le rétro de Nora, sur le tronçon le plus sombre de la route 47. La voiture derrière elle prétend être la police. Son appel au 911 n'arrête pas de couper, le voyant d'essence est allumé, et son frère est à cinquante kilomètres avec pour seule arme un téléphone.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Nora ferme le bar de Granger à une heure du matin et rentre par la route 47 : vingt kilomètres de forêt domaniale, une barre de réseau si elle a de la chance. Son frère Cal exige qu'elle lui écrive en arrivant. Cette nuit, elle lui écrit plus tôt.",
+   "left": "Nora",
+   "right": "Cal",
+   "wallpaper": [
+    "car",
+    "road",
+    "phone",
+    "moon"
+   ],
+   "wallpaperEndings": {
+    "back_seat": [
+     "lock"
+    ],
+    "real_badge": [
+     "star",
+     "shards"
+    ],
+    "mile38": [
+     "compass",
+     "tree"
+    ],
+    "house_key": [
+     "key",
+     "house"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "cal y'a des gyrophares derrière moi"
+      },
+      {
+       "from": "Nora",
+       "text": "je m'arrête pas"
+      },
+      {
+       "from": "Cal",
+       "text": "quoi ?? pourquoi"
+      },
+      {
+       "from": "Nora",
+       "text": "c'est pas une voiture de flics. berline grise, gyrophare collé sur le tableau de bord, pas de plaque devant"
+      },
+      {
+       "from": "Nora",
+       "text": "mile 34 sur la route 47. en plein milieu de la forêt. le 911 a coupé deux fois"
+      },
+      {
+       "from": "Cal",
+       "text": "je les appelle d'ici. continue de rouler"
+      },
+      {
+       "from": "Nora",
+       "text": "il parle au haut-parleur. « feu arrière cassé. serrez à droite »"
+      },
+      {
+       "from": "Nora",
+       "text": "j'ai réparé ce feu lundi"
+      },
+      {
+       "from": "Nora",
+       "text": "et le voyant d'essence est allumé. il reste 9 miles. la Shell est à 13. téléphone à 11%"
+      },
+      {
+       "from": "Cal",
+       "text": "le 911 dit qu'aucune voiture du comté sur la 47. ça peut être la police d'État, ils vérifient. warnings, roule doucement"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora tu te souviens de la femme disparue sur la 47 en mars ? la voiture à l'aire du mile 38. les clés dessus"
+      },
+      {
+       "from": "Nora",
+       "text": "projecteur dans mon rétro. je vois rien. je fais quoi"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ne t'arrête pas. Warnings, reste à 40, direction la Shell.",
+       "next": "drive"
+      },
+      {
+       "text": "Arrête-toi. Portes verrouillées, vitre entrouverte d'un centimètre. Qu'il montre son badge.",
+       "next": "stop"
+      }
+     ]
+    },
+    "drive": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "warnings. 40"
+      },
+      {
+       "from": "Nora",
+       "text": "il s'est mis à côté de moi"
+      },
+      {
+       "from": "Nora",
+       "text": "il me regarde, c'est tout"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora ?"
+      },
+      {
+       "from": "Nora",
+       "text": "il a ralenti. éteint ses feux. fait demi-tour"
+      },
+      {
+       "from": "Cal",
+       "text": "la police d'État n'a personne sur la 47. c'est un faux. un adjoint, Haines, arrive de Granger. 20 min"
+      },
+      {
+       "from": "Nora",
+       "text": "la voiture lâche. mile 42. je suis sur le bas-côté"
+      },
+      {
+       "from": "Nora",
+       "text": "des phares derrière moi. il avance au pas. pas de gyrophares"
+      },
+      {
+       "from": "Nora",
+       "text": "Cal"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Verrouille, éteins les feux, baisse-toi. N'ouvre qu'à l'adjoint.",
+       "next": "knock_d"
+      },
+      {
+       "text": "Sors et cours dans les arbres. Maintenant, avant qu'il arrive.",
+       "next": "woods_d"
+      }
+     ]
+    },
+    "stop": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "arrêtée. portes verrouillées. vitre entrouverte"
+      },
+      {
+       "from": "Nora",
+       "text": "sa radio grésille. j'entends le standard. une femme dit route 47"
+      },
+      {
+       "from": "Nora",
+       "text": "il est à ma vitre. un badge contre le verre. adjoint Rourke"
+      },
+      {
+       "from": "Cal",
+       "text": "attends"
+      },
+      {
+       "from": "Cal",
+       "text": "y'a pas d'adjoint Rourke. un seul adjoint de service cette nuit, Haines, et il est à 20 min"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora c'est pas un flic"
+      },
+      {
+       "from": "Nora",
+       "text": "il dit de sortir du véhicule"
+      },
+      {
+       "from": "Nora",
+       "text": "il tire sur ma poignée"
+      },
+      {
+       "from": "Nora",
+       "text": "6%"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Accélère. Fonce. Tout de suite.",
+       "next": "woods_s"
+      },
+      {
+       "text": "Dis-lui que t'es en ligne avec le 911 et qu'un adjoint arrive. Bouge pas.",
+       "next": "knock_s"
+      }
+     ]
+    },
+    "knock_d": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "verrouillé. feux éteints. allongée sur les sièges"
+      },
+      {
+       "from": "Nora",
+       "text": "il s'est arrêté derrière moi. MAINTENANT les gyrophares s'allument"
+      },
+      {
+       "from": "Nora",
+       "text": "il frappe à ma vitre. dit qu'il est l'adjoint Haines. le standard l'a envoyé"
+      },
+      {
+       "from": "Cal",
+       "text": "Haines c'est le nom que le standard m'a donné"
+      },
+      {
+       "from": "Nora",
+       "text": "le projecteur m'aveugle. je vois pas sa voiture. mais sa radio est allumée. même standardiste"
+      },
+      {
+       "from": "Nora",
+       "text": "il dit « madame, le type qui vous suivait est dans les arbres. montez dans ma voiture MAINTENANT »"
+      },
+      {
+       "from": "Nora",
+       "text": "2%. si j'attends le standard mon téléphone meurt"
+      }
+     ],
+     "choices": [
+      {
+       "text": "C'est Haines. Monte dans sa voiture avant que ton téléphone meure.",
+       "next": "back_seat"
+      },
+      {
+       "text": "N'ouvre pas. Attends, je fais appeler Haines par le standard pour savoir où il est.",
+       "next": "real_badge"
+      }
+     ]
+    },
+    "knock_s": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "je lui ai dit. il est resté planté là. puis « conduisez prudemment, madame. » il est retourné à sa voiture et reparti vers le sud"
+      },
+      {
+       "from": "Nora",
+       "text": "je roule. warnings. je tremble"
+      },
+      {
+       "from": "Nora",
+       "text": "la voiture est morte au mile 42"
+      },
+      {
+       "from": "Nora",
+       "text": "des phares s'arrêtent derrière moi. un homme frappe. dit qu'il est l'adjoint Haines"
+      },
+      {
+       "from": "Nora",
+       "text": "il parle bas. le projecteur en pleine figure"
+      },
+      {
+       "from": "Nora",
+       "text": "Cal je sais pas si c'est la même voix"
+      },
+      {
+       "from": "Nora",
+       "text": "il dit « madame, l'homme qui vous a arrêtée est dans les arbres. montez dans ma voiture MAINTENANT »"
+      },
+      {
+       "from": "Nora",
+       "text": "2%. si j'attends le standard mon téléphone meurt"
+      }
+     ],
+     "choices": [
+      {
+       "text": "C'est Haines. Monte dans sa voiture avant que ton téléphone meure.",
+       "next": "back_seat"
+      },
+      {
+       "text": "N'ouvre pas. Attends, je fais appeler Haines par le standard pour savoir où il est.",
+       "next": "real_badge"
+      }
+     ]
+    },
+    "woods_d": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "dehors. dans les arbres"
+      },
+      {
+       "from": "Nora",
+       "text": "il s'est arrêté près de ma voiture"
+      },
+      {
+       "from": "Nora",
+       "text": "il est dedans. il a pris mon sac"
+      },
+      {
+       "from": "Nora",
+       "text": "il appelle mon nom. il l'a lu sur mon permis"
+      },
+      {
+       "from": "Nora",
+       "text": "sa lampe balaie les arbres. lentement. comme s'il attendait que quelque chose brille en retour"
+      },
+      {
+       "from": "Nora",
+       "text": "3%. il fait si noir. ils me trouveront jamais ici"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Envoie-moi ta position. Je la transmets au 911 pour qu'ils te trouvent.",
+       "next": "mile38"
+      },
+      {
+       "text": "Téléphone face contre terre. Bouge pas. Ne m'écris pas.",
+       "next": "house_key"
+      }
+     ]
+    },
+    "woods_s": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "JE FONCE"
+      },
+      {
+       "from": "Cal",
+       "text": "??"
+      },
+      {
+       "from": "Nora",
+       "text": "il est derrière moi. gyrophares rallumés"
+      },
+      {
+       "from": "Nora",
+       "text": "la voiture est morte. 42. j'ai couru. je suis dans les arbres"
+      },
+      {
+       "from": "Nora",
+       "text": "il est dans ma voiture. a pris mon sac. maintenant il appelle mon nom"
+      },
+      {
+       "from": "Nora",
+       "text": "sa lampe balaie les arbres. lentement. comme s'il attendait que quelque chose brille en retour"
+      },
+      {
+       "from": "Nora",
+       "text": "3%. il fait si noir. ils me trouveront jamais ici"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Envoie-moi ta position. Je la transmets au 911 pour qu'ils te trouvent.",
+       "next": "mile38"
+      },
+      {
+       "text": "Téléphone face contre terre. Bouge pas. Ne m'écris pas.",
+       "next": "house_key"
+      }
+     ]
+    },
+    "back_seat": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "ok. je déverrouille"
+      },
+      {
+       "from": "Nora",
+       "text": "il dit de monter derrière, il fait chaud. il m'emmène à la Shell"
+      },
+      {
+       "from": "Cal",
+       "text": "le standard vient d'appeler Haines"
+      },
+      {
+       "from": "Cal",
+       "text": "il dit qu'il est encore à 8 minutes"
+      },
+      {
+       "from": "Cal",
+       "text": "NORA SORS"
+      },
+      {
+       "from": "Nora",
+       "text": "les portes arrière s'ouvrent pas de l'intérieur"
+      },
+      {
+       "from": "Nora",
+       "text": "c'est une vieille voiture de police. y'a une grille"
+      },
+      {
+       "from": "Nora",
+       "text": "il tourne sur un chemin de terre"
+      }
+     ],
+     "ending": "Siège arrière"
+    },
+    "real_badge": {
+     "messages": [
+      {
+       "from": "Cal",
+       "text": "le standard dit que Haines est à 6 minutes. c'est pas lui"
+      },
+      {
+       "from": "Nora",
+       "text": "il tape sur la vitre avec sa lampe"
+      },
+      {
+       "from": "Cal",
+       "text": "appuie sur le klaxon. lâche pas"
+      },
+      {
+       "from": "Nora",
+       "text": "ça a fissuré"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora ??"
+      },
+      {
+       "from": "Nora",
+       "text": "sirène. gyrophares bleus. il s'est enfui"
+      },
+      {
+       "from": "Nora",
+       "text": "Haines est là. vraie voiture, vrai badge. ça va Cal"
+      },
+      {
+       "from": "Nora",
+       "text": "tu viens me chercher ? j'ai plus d'essence"
+      }
+     ],
+     "ending": "Vrai badge"
+    },
+    "mile38": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "📍 Position en direct partagée : route 47, mile 42"
+      },
+      {
+       "from": "Cal",
+       "text": "reçu. je l'envoie au standard"
+      },
+      {
+       "from": "Nora",
+       "text": "la lampe ne bouge plus"
+      },
+      {
+       "from": "Nora",
+       "text": "elle est sur moi"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora cours"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora réponds-moi"
+      },
+      {
+       "from": "Nora",
+       "text": "📍 Position en direct : route 47, mile 40 · en mouvement"
+      },
+      {
+       "from": "Nora",
+       "text": "📍 Position en direct : route 47, aire du mile 38 · à l'arrêt"
+      }
+     ],
+     "ending": "Mile 38"
+    },
+    "house_key": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "ok"
+      },
+      {
+       "from": "Nora",
+       "text": "cal"
+      },
+      {
+       "from": "Nora",
+       "text": "il est parti. j'ai attendu de plus entendre le moteur. puis j'ai attendu encore"
+      },
+      {
+       "from": "Nora",
+       "text": "Haines est là. le vrai. ma portière est ouverte, mon sac a disparu"
+      },
+      {
+       "from": "Cal",
+       "text": "t'es vivante. c'est tout ce qui compte"
+      },
+      {
+       "from": "Nora",
+       "text": "il a pris les clés aussi. sur le contact"
+      },
+      {
+       "from": "Nora",
+       "text": "la clé de chez moi est sur ce trousseau. et mon adresse est sur mon permis"
+      },
+      {
+       "from": "Cal",
+       "text": "tu dors chez moi ce soir"
+      },
+      {
+       "from": "Nora",
+       "text": "et demain ?"
+      }
+     ],
+     "ending": "La clé"
+    }
+   },
+   "messages": [
+    {
+     "from": "Nora",
+     "text": "cal y'a des gyrophares derrière moi"
+    },
+    {
+     "from": "Nora",
+     "text": "je m'arrête pas"
+    },
+    {
+     "from": "Cal",
+     "text": "quoi ?? pourquoi"
+    },
+    {
+     "from": "Nora",
+     "text": "c'est pas une voiture de flics. berline grise, gyrophare collé sur le tableau de bord, pas de plaque devant"
+    },
+    {
+     "from": "Nora",
+     "text": "mile 34 sur la route 47. en plein milieu de la forêt. le 911 a coupé deux fois"
+    },
+    {
+     "from": "Cal",
+     "text": "je les appelle d'ici. continue de rouler"
+    },
+    {
+     "from": "Nora",
+     "text": "il parle au haut-parleur. « feu arrière cassé. serrez à droite »"
+    },
+    {
+     "from": "Nora",
+     "text": "j'ai réparé ce feu lundi"
+    },
+    {
+     "from": "Nora",
+     "text": "et le voyant d'essence est allumé. il reste 9 miles. la Shell est à 13. téléphone à 11%"
+    },
+    {
+     "from": "Cal",
+     "text": "le 911 dit qu'aucune voiture du comté sur la 47. ça peut être la police d'État, ils vérifient. warnings, roule doucement"
+    },
+    {
+     "from": "Cal",
+     "text": "Nora tu te souviens de la femme disparue sur la 47 en mars ? la voiture à l'aire du mile 38. les clés dessus"
+    },
+    {
+     "from": "Nora",
+     "text": "projecteur dans mon rétro. je vois rien. je fais quoi"
+    },
+    {
+     "from": "Cal",
+     "text": "Arrête-toi. Portes verrouillées, vitre entrouverte d'un centimètre. Qu'il montre son badge."
+    },
+    {
+     "from": "Nora",
+     "text": "arrêtée. portes verrouillées. vitre entrouverte"
+    },
+    {
+     "from": "Nora",
+     "text": "sa radio grésille. j'entends le standard. une femme dit route 47"
+    },
+    {
+     "from": "Nora",
+     "text": "il est à ma vitre. un badge contre le verre. adjoint Rourke"
+    },
+    {
+     "from": "Cal",
+     "text": "attends"
+    },
+    {
+     "from": "Cal",
+     "text": "y'a pas d'adjoint Rourke. un seul adjoint de service cette nuit, Haines, et il est à 20 min"
+    },
+    {
+     "from": "Cal",
+     "text": "Nora c'est pas un flic"
+    },
+    {
+     "from": "Nora",
+     "text": "il dit de sortir du véhicule"
+    },
+    {
+     "from": "Nora",
+     "text": "il tire sur ma poignée"
+    },
+    {
+     "from": "Nora",
+     "text": "6%"
+    },
+    {
+     "from": "Cal",
+     "text": "Dis-lui que t'es en ligne avec le 911 et qu'un adjoint arrive. Bouge pas."
+    },
+    {
+     "from": "Nora",
+     "text": "je lui ai dit. il est resté planté là. puis « conduisez prudemment, madame. » il est retourné à sa voiture et reparti vers le sud"
+    },
+    {
+     "from": "Nora",
+     "text": "je roule. warnings. je tremble"
+    },
+    {
+     "from": "Nora",
+     "text": "la voiture est morte au mile 42"
+    },
+    {
+     "from": "Nora",
+     "text": "des phares s'arrêtent derrière moi. un homme frappe. dit qu'il est l'adjoint Haines"
+    },
+    {
+     "from": "Nora",
+     "text": "il parle bas. le projecteur en pleine figure"
+    },
+    {
+     "from": "Nora",
+     "text": "Cal je sais pas si c'est la même voix"
+    },
+    {
+     "from": "Nora",
+     "text": "il dit « madame, l'homme qui vous a arrêtée est dans les arbres. montez dans ma voiture MAINTENANT »"
+    },
+    {
+     "from": "Nora",
+     "text": "2%. si j'attends le standard mon téléphone meurt"
+    },
+    {
+     "from": "Cal",
+     "text": "N'ouvre pas. Attends, je fais appeler Haines par le standard pour savoir où il est."
+    },
+    {
+     "from": "Cal",
+     "text": "le standard dit que Haines est à 6 minutes. c'est pas lui"
+    },
+    {
+     "from": "Nora",
+     "text": "il tape sur la vitre avec sa lampe"
+    },
+    {
+     "from": "Cal",
+     "text": "appuie sur le klaxon. lâche pas"
+    },
+    {
+     "from": "Nora",
+     "text": "ça a fissuré"
+    },
+    {
+     "from": "Cal",
+     "text": "Nora ??"
+    },
+    {
+     "from": "Nora",
+     "text": "sirène. gyrophares bleus. il s'est enfui"
+    },
+    {
+     "from": "Nora",
+     "text": "Haines est là. vraie voiture, vrai badge. ça va Cal"
+    },
+    {
+     "from": "Nora",
+     "text": "tu viens me chercher ? j'ai plus d'essence"
+    }
+   ]
+  }
+ ]
+}
