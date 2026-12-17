@@ -548,8 +548,10 @@ img.cover.photo.ld { opacity: 0; }
 .pull-hint.hide { visibility: hidden; }
 #pull-hint { transition: opacity .2s; }
 .view { -webkit-user-select: none; user-select: none; }
-.rnd { position: absolute; left: 0; right: 0; top: 0; bottom: var(--tabs-h, 64px); z-index: 5; pointer-events: none; overflow: hidden; visibility: hidden; }
-.rnd.on { visibility: visible; }
+.rnd { position: absolute; left: 0; right: 0; top: 0; bottom: var(--tabs-h, 64px); z-index: 5; pointer-events: none; overflow: hidden; opacity: 0; }
+/* #182: hidden by "opacity", not "visibility": that one is handed down to every row, cover and word of the reel, and showing
+   the reel made the phone go through all of them (about 1000 pieces) in the first frame of the pull */
+.rnd.on { opacity: 1; }
 .slot { position: absolute; left: 0; right: 0; bottom: 0; top: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px;
   transform: translateY(100%); will-change: transform; }
 .slot .say { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .2s; flex: none; }
@@ -576,9 +578,12 @@ img.cover.photo.ld { opacity: 0; }
 .ptr.settle { transition: transform .38s cubic-bezier(.32,.72,0,1); }
 .ptr svg { position: absolute; left: 50%; top: 29px; width: 74px; height: auto; margin-left: -37px; display: block; overflow: visible; }
 .view.settle { transition: transform .38s cubic-bezier(.32,.72,0,1); }
-.refreshed > * { animation: refreshIn .3s ease-out both; }   /* fresh content fades in right where it is: nothing rides up at the end (2026-11-10) */
-@keyframes refreshIn { from { opacity: 0; } }
-.refreshed > .chips, .refreshed > .ptr-room { animation: none; }
+/* fresh content fades in right where it is: nothing rides up at the end (2026-11-10). #182: the page itself is not faded
+   any more (that made the phone redraw the slider and the whole grid as pictures of their own: a 50–83 ms frame on a weak
+   phone) — two plain veils of the background's colour lie over it, above and below the genre row, and fade away: the
+   very same look, 0.3 s ease-out, at the price of two flat rectangles */
+.veil { position: absolute; left: 0; right: 0; z-index: 4; background: var(--bg); pointer-events: none; will-change: opacity; animation: veilOut .3s ease-out both; }
+@keyframes veilOut { to { opacity: 0; } }
 /* while the page refreshes, the eyes' room is the first thing on the page itself and scrolls with it (#176) */
 .ptr-room { flex: none; position: relative; pointer-events: none; }   /* the genre row stays put through a refresh: the chosen genre never blinks (2026-11-09) */
 /* Chat */
@@ -1022,6 +1027,7 @@ function fitTileTitles(root) {
 function wireCards(root) {
   requestAnimationFrame(() => fitTileTitles(root)); document.fonts?.ready.then(() => fitTileTitles(root));
   root.querySelectorAll("[data-id]").forEach(b => {
+    b._s = STORIES.find(x => x.id === b.dataset.id);   // the story this card was made from: a refresh keeps the card while the story is the same (#182)
     /* the slider's cards only open; holding one does not like it (2026-11-09) */
     const pressed = b.matches(".hero") ? () => false : longPress(b, () => {
       toggleFav(b.dataset.id, b.matches(".tile") ? !b.querySelector(".fav") : undefined);   // a tile with a heart is "liked" on screen: the hold unlikes it
@@ -1112,22 +1118,49 @@ function syncHearts() {
    in the app it is the real request. */
 function reloadStories() { return new Promise(r => setTimeout(r, 300 + Math.random() * 300)); }
 
-/* Swap the home page's content in place while it is pulled down; the eyes above are not touched. */
+/* Swap the home page's content in place while it is pulled down; the eyes above are not touched.
+   #182 (2026-12-17): the page used to be thrown away and built again whole (35 tiles, the slider, every listener) in one
+   frame — 83–200 ms on a weak phone, right under a finger scrolling it. Now only what really changed is rebuilt: a card
+   whose story is the same one as before stays the very same element (its hearts and progress bars are kept up to date
+   as they change anyway), a new or changed story gets a new card, a story that is gone loses its card. With nothing
+   new — always so in this preview — no element is made or removed at all: the page only fades in, as before. */
 function refreshHome(view) {
-  cancelAnimationFrame(slideTimer);
-  /* the genre row is not rebuilt: the very same row (oval, words, colours) stays on screen through the
-     refresh, so nothing in it can blink (2026-11-09) */
-  const keep = view.querySelector(".chips");
-  if (keep) {                         /* the row never even leaves the page: everything around it is replaced (2026-11-09) */
-    const tmp = document.createElement("div"); tmp.innerHTML = homeContent();
-    const fresh = tmp.querySelector(".chips"), kids = [...tmp.childNodes], at = kids.indexOf(fresh);
-    [...view.childNodes].forEach(n => { if (n !== keep && !n.classList?.contains("ptr-room")) n.remove(); });   // (the eyes' room at the top stays too, #176)
-    kids.slice(0, at).forEach(n => view.insertBefore(n, keep));
-    kids.slice(at + 1).forEach(n => view.appendChild(n));
-  } else { const room = view.querySelector(".ptr-room"); view.innerHTML = homeContent(); if (room) view.prepend(room); }
-  view.classList.remove("refreshed"); void view.offsetWidth; view.classList.add("refreshed");
-  setTimeout(() => view.classList.remove("refreshed"), 700);
-  wireHome();
+  const keep = view.querySelector(".chips"), grid = view.querySelector("#grid"), slider = view.querySelector("#slider");
+  if (!keep || !grid || !slider) {    /* (a page without its usual parts: built whole, as it always was) */
+    cancelAnimationFrame(slideTimer);
+    const room = view.querySelector(".ptr-room"); view.innerHTML = homeContent(); if (room) view.prepend(room);
+    wireHome();
+  } else {
+    /* the genre row is not rebuilt: the very same row (oval, words, colours) stays on screen through the
+       refresh, so nothing in it can blink (2026-11-09) */
+    const same = (els, list) => els.length === list.length && els.every((e, k) => e._s === list[k] && e.dataset.id === list[k].id);
+    const TOP = topOfWeek(), list = STORIES.filter(s => genre === "all" || s.genre === genre);
+    if (!same([...slider.querySelectorAll(".hero:not(.loop)")], TOP)) {     // other stories in the top five: the part above the genre row is made anew
+      cancelAnimationFrame(slideTimer);
+      const tmp = document.createElement("div"); tmp.innerHTML = homeContent();
+      const kids = [...tmp.childNodes], at = kids.indexOf(tmp.querySelector(".chips"));
+      for (let n = keep.previousSibling, prev; n; n = prev) { prev = n.previousSibling; if (!n.classList?.contains("ptr-room")) n.remove(); }   // (the eyes' room at the top stays, #176)
+      kids.slice(0, at).forEach(n => view.insertBefore(n, keep));
+      wireCards(view.querySelector("#slider")); startSlider();
+    }
+    const old = [...grid.children];
+    if (!same(old, list)) {                                                  // the grid: the cards of unchanged stories stay, in the new order
+      const have = new Map(old.filter(t => t._s).map(t => [t._s, t])), f = favs(), tmp = document.createElement("div");
+      const cards = list.map(s => { let t = have.get(s); if (t) have.delete(s); else { tmp.innerHTML = tilesHTML([s], f); wireCards(tmp); t = tmp.firstElementChild; t.remove(); } return t; });
+      old.forEach(t => { if (!cards.includes(t)) t.remove(); });
+      cards.forEach((t, k) => { if (grid.children[k] !== t) grid.insertBefore(t, grid.children[k] || null); });
+      fitTileTitles(grid);
+    }
+    syncHearts();                                                            // (the kept cards' hearts and progress bars: as saved)
+  }
+  /* the fade-in: a veil over everything above the genre row and one over everything below it (the row itself and the
+     eyes' room never fade, 2026-11-09) */
+  view.querySelectorAll(":scope > .veil").forEach(v => v.remove());
+  const row = view.querySelector(".chips"), room = view.querySelector(".ptr-room"), end = view.scrollHeight;
+  const top = room ? room.offsetTop + room.offsetHeight : 0, mid = row ? [row.offsetTop, row.offsetTop + row.offsetHeight] : [end, end];
+  [[top, mid[0]], [mid[1], end]].forEach(([a, b]) => { if (b - a < 1) return;
+    const v = document.createElement("div"); v.className = "veil"; v.setAttribute("aria-hidden", "true"); v.style.top = a + "px"; v.style.height = (b - a) + "px";
+    view.append(v); v.addEventListener("animationend", () => v.remove()); setTimeout(() => v.remove(), 700); });
 }
 
 function home() {
@@ -1363,7 +1396,11 @@ function pullForRandom() {
     const rows = Array.from({ length: LOOPS }, () => list).flat();
     strip.innerHTML = rows.map(s => `<div class="row"><span class="th" data-tint="${s.id}">${cover(s).replace("cover photo ld", "cover photo")}${tileProgress(s)}</span><span class="tx"><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${padMark(s)}</small></span></div>`).join("");
     offset = 0; setStrip(0);
+    /* #182: …and measured ahead too. The reel's place above the tab bar used to be set in the first move of the pull, and
+       the phone laid all its rows out right there (11–17 ms of that frame with the CPU 4x slower, at times 40) */
+    tabsRoom(); void rnd.offsetHeight;
   };
+  const tabsRoom = () => { const th = (app.clientHeight - tabs.offsetTop) + "px"; if (rnd._th !== th) rnd.style.setProperty("--tabs-h", rnd._th = th); };
   /* #178: the rows are made ahead — in the phone's idle time, soon after the page is shown — not in the first
      frame of the pull (50–67 ms with the CPU 4x slower). Made anew after every pull (a new shuffle), and at once if
      the genre or what has been read changed meanwhile */
@@ -1395,7 +1432,7 @@ function pullForRandom() {
     const g = geo(), m = Math.max(0, raw);
     const lift = liftAs ?? Math.min(g.need, Math.max(0, m - (g.S - g.R0))), k = Math.min(1, raw / LINE());
     lastLift = lift;
-    const th = (app.clientHeight - tabs.offsetTop) + "px"; if (rnd._th !== th) rnd.style.setProperty("--tabs-h", rnd._th = th);
+    tabsRoom();
     rnd.classList.toggle("on", raw > 0);
     const rTop = rnd.getBoundingClientRect().top;
     const top = Math.max(g.S - m, g.R0 - lift);                    // risen with the finger, never past its place under the words
@@ -1577,6 +1614,10 @@ function pullToRefresh() {
     const room = document.createElement("div"); room.className = "ptr-room"; room.setAttribute("aria-hidden", "true");
     room.style.cssText = `height:${REST}px;margin:${-pad}px 0 ${pad - gap}px`;
     let hosted = false;
+    /* where the page is, every frame, for as long as it refreshes (see "still" below) */
+    let lastMove = performance.now(), lastTop = view.scrollTop, watching = true;
+    const moving = () => { lastMove = performance.now(); }; view.addEventListener("scroll", moving, { passive: true });
+    const watch = () => { if (!watching || !view.isConnected) return; const st = view.scrollTop; if (st !== lastTop) { lastTop = st; moving(); } requestAnimationFrame(watch); }; requestAnimationFrame(watch);
     /* the eyes move into their room without moving on screen */
     const host = () => { if (hosted || !room.isConnected) return; hosted = true; view.removeEventListener("scroll", follow);
       const a = eyes.el.getBoundingClientRect().top; eyes.el.classList.remove("settle"); room.append(eyes.el);
@@ -1605,9 +1646,13 @@ function pullToRefresh() {
     /* a finger resting on the screen holds the page down; the eyes wait with it, and both go up together
        once the finger lifts (2026-11-09) */
     /* …and a page being scrolled (the finger's swipe and the phone's own glide after it) is left alone until it stands still */
-    const still = async () => { let last = 0; const on = () => { last = performance.now(); }; view.addEventListener("scroll", on, { passive: true });
-      while (view.isConnected && (FINGERS || performance.now() - last < 140)) await wait(40);
-      view.removeEventListener("scroll", on); };
+    /* #182: "still" used to mean "no scroll event heard since I started listening" — and it started listening only here,
+       so on a busy phone, where the news of a scroll comes late, a page still gliding counted as standing: the eyes' room
+       was taken out in mid-glide and the glide was cut short (the stories stopped dead 2–11 px on). Now the page is
+       watched from the moment the refresh begins, frame by frame, by where it really is; it stands still when it has not
+       moved for 140 ms, and that is decided only right after a frame has shown its true place. */
+    const still = async () => { while (view.isConnected) { await wait(40); await Promise.race([new Promise(r => requestAnimationFrame(r)), wait(250)]);   // (a hidden page draws no frames)
+      if (!FINGERS && performance.now() - lastMove >= 140) break; } };
     /* The way back up. The eyes' room still (partly) in sight: the page scrolls it away — page and eyes go up together,
        0.38 s, the same curve as before; a finger put down meanwhile takes the page, and we wait again. Scrolled past
        it already: nothing on screen changes. Then the room is taken out, unseen. */
@@ -1623,6 +1668,7 @@ function pullToRefresh() {
         const q = Math.min(1, (now - t0) / 380); view.scrollTop = sT + (REST - sT) * curve(q); q < 1 ? requestAnimationFrame(f) : r(true); }; requestAnimationFrame(f); });
       if (done) break;
     }
+    watching = false; view.removeEventListener("scroll", moving);
     const sT = view.scrollTop;
     view.classList.remove("settle"); eyes.el.classList.remove("settle");
     if (view.isConnected) app.prepend(eyes.el);
@@ -3134,8 +3180,10 @@ function wallDrop(now, test) {
   for (const d of WALL.items) if (test(d) && d.phase !== "fall") wallFall(d, now, wallRnd() * 450);
 }
 /* bring doodles flying in once whatever is falling has gone */
-function wallBring(chat, cfg, seed, vis, now) {
-  const W = chat.clientWidth, H = chat.clientHeight;
+function wallBring(chat, cfg, seed, vis, now, box) {
+  /* #182: a chat just made is not measured here (it is as big as the app, and its opener knows that size already): asking a
+     brand-new chat for its size made the phone lay the whole screen out on the spot, before its messages were even in */
+  const W = box ? box.width : chat.clientWidth, H = box ? box.height : chat.clientHeight;
   let fallEnd = now;
   for (const d of WALL.items) if (d.phase === "fall") fallEnd = Math.max(fallEnd, d.ft0 + Math.sqrt(2 * Math.max(0, H + 40 - d.fy0) / WALL_G) * 1000);
   const start = WALL.items.some(d => d.phase === "fall") ? Math.max(now + 200, fallEnd) : now + 120;   // the new ones set off when the fall has ended (IDEAS; was 0.15 s before, 2026-11-11)
@@ -3153,7 +3201,7 @@ function wallBring(chat, cfg, seed, vis, now) {
 }
 const wallRun = () => { if (!WALL.raf) WALL.raf = requestAnimationFrame(wallTick); };
 /* show a part's doodles in a chat (a fresh chat, or the same story's chat after a part switch) */
-function wallTo(chat, { cfg, seed, vis, intro, prevIntro, same }) {
+function wallTo(chat, { cfg, seed, vis, intro, prevIntro, same, box }) {
   if (!wallItems(cfg, seed).length) return;
   const now = performance.now();
   if (reduce()) { WALL.chat = chat; WALL.rest = { cfg, seed }; WALL.vis = vis; chat.style.backgroundImage = wallpaper(cfg, seed, vis); return; }   // (kept, so a choice can still drop closed endings' doodles, 2026-11-11)
@@ -3182,7 +3230,7 @@ function wallTo(chat, { cfg, seed, vis, intro, prevIntro, same }) {
     }
   }
   WALL.rest = { cfg, seed }; WALL.vis = vis; WALL.chat = chat; WALL.restOn = false; WALL.bgVis = new Set();
-  const inEnd = wallBring(chat, cfg, seed, vis, now);
+  const inEnd = wallBring(chat, cfg, seed, vis, now, box);
   WALL.intro = null;            // the description is the chat's own business now: it fades only with the messages on a part switch (2026-11-09)
   wallRun();
 }
@@ -3376,7 +3424,8 @@ function openStory(id, epIndex, opt) {
   prev?._stop?.();                                                // whatever the old chat was typing or recording stops with it (2026-11-10)
   prev?.remove();
   const scr = document.createElement("section"); scr._story = id; scr._ep = st.ep; LIVE_CHAT = scr; scr._wall = ep.wallpaper; scr._born = performance.now();
-  scr.className = "screen"; Object.assign(scr.style, { left: appRect().left + "px", width: appRect().width + "px" });
+  const scrBox = appRect();                                        // (measured before the new chat is in the page: nothing has to be laid out for it)
+  scr.className = "screen"; Object.assign(scr.style, { left: scrBox.left + "px", width: scrBox.width + "px" });
   scr.innerHTML = `<section class="chat">
       <div class="head"><button class="back" id="back" aria-label="Back"><svg viewBox="0 0 16 16" aria-hidden="true" style="width:16px;height:16px"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="avatar">${esc(ep.left[0])}</div>
         <div class="who"><b>${esc(ep.left)}</b><small id="status">${tr("online")}</small></div>
@@ -3426,7 +3475,7 @@ function openStory(id, epIndex, opt) {
   const wallCfg = base.wallpaperEndings ? { common: base.wallpaper, endings: base.wallpaperEndings } : ep.wallpaper;
   const inReach = () => path && base.wallpaperEndings ? new Set(["*", ...endingsFrom(base.nodes, path.at(-1))]) : null;
   if (wallItems(wallCfg, s.id + ":" + st.ep).length) { const c = scr.querySelector(".chat"); c.classList.add("doodles");
-    wallTo(c, { cfg: wallCfg, seed: s.id + ":" + st.ep, vis: inReach(), intro: scr.querySelector(".log .intro"), prevIntro, same: prevEp === st.ep }); }
+    wallTo(c, { cfg: wallCfg, seed: s.id + ":" + st.ep, vis: inReach(), intro: scr.querySelector(".log .intro"), prevIntro, same: prevEp === st.ep, box: scrBox }); }
   /* TEST-UNDO (temporary, for the owner's testing; remove everything marked TEST-UNDO when asked):
      the ↶ button takes the chat one message back, as if it had not been read; going back over the
      reader's own choice in an interactive story brings the choice back. */
@@ -3558,7 +3607,8 @@ function openStory(id, epIndex, opt) {
   };
   for (let k = 0; k < st.i; k++) add(ep.messages[k]);              // messages already read are simply there
   fresh = true;
-  log.scrollTop = log.scrollHeight;
+  /* (#182: the conversation is not measured here any more — the bottom panel is not in yet, and the phone laid the whole
+     chat out twice in the frame it opened; it lands on the last message read right after the panel is in, see below) */
   requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });    // land on the last message read
   /* run once the bottom panel is in place (after the first controls()): only then are the chat's height, its scroll
      and the messages really on screen known. Sliding: see SLIDE above openStory (2026-11-09, rewritten simply). */
@@ -3567,7 +3617,7 @@ function openStory(id, epIndex, opt) {
     /* the messages on screen come in from their own sides, nearest the bottom first; the description (and an
        ending's title) only fades — and on opening a chat the description is simply there */
     const arrive = (lag, wait, intro) => { let k = 0;
-      [...log.children].reverse().forEach(el => { if (!seen(log, el)) return;
+      [...log.children].reverse().filter(el => seen(log, el)).forEach(el => {   // (all of them looked at first, then all set going: looking at one after starting another made the phone work each time, #182)
         if (slideSide(el)) slideIn(el, lag + Math.min(k++ * 25, 150), wait); else if (intro || !el.classList.contains("intro")) slideFadeIn(el, lag, wait, 400 + Math.min(Math.max(0, k - 1) * 25, 150)); }); };
     if (!prev) { if (!reduce()) arrive(240, false, false); return; }
     if (!oldLog) return;
@@ -3605,7 +3655,8 @@ function openStory(id, epIndex, opt) {
   /* the bottom panel never jumps to a new height: it grows (or shrinks) over 0.4 s and the conversation
      glides with its edge, as if a new message had pushed it — nothing slips behind an invisible edge (2026-11-09) */
   function controls() {
-    const h0 = foot._h0 ?? foot.getBoundingClientRect().height, atBottom = log.scrollHeight - log.clientHeight - log.scrollTop < 8;
+    /* (the very first time — the chat is being opened — nothing is measured before the panel is filled: it is empty, #182) */
+    const h0 = footFirst ? 0 : foot._h0 ?? foot.getBoundingClientRect().height, atBottom = footFirst || log.scrollHeight - log.clientHeight - log.scrollTop < 8;
     /* a change still under way (an answer picked while the panel is still opening) is stopped where it stands
        before measuring the new height, so the new change starts from there (2026-11-09) */
     footAnim?.cancel(); footAnim = null; foot._h0 = null;
@@ -3675,7 +3726,7 @@ function openStory(id, epIndex, opt) {
          not two added together (the chat lurched: 21 px a frame, then 41). The panel of B waits the same way (see controls) */
       const late = anim && V !== "B" && gliding ? Math.max(0, glideEnd - performance.now()) + 30 : 0;
       /* they come in once the glide that opens their room (0.36 s) is all but over — never while still under the panel's edge */
-      let lag = log.scrollHeight - log.clientHeight - log.scrollTop > 8 ? 300 : 60;
+      let lag = footFirst ? 60 : log.scrollHeight - log.clientHeight - log.scrollTop > 8 ? 300 : 60;   // (a chat being opened stands at its bottom: not measured, #182)
       let opts, box = null;
       const show = () => {
       if (V === "B") {

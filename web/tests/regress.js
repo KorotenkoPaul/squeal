@@ -26,6 +26,12 @@ const fails = [], notes = [];
   const tests = {};
   const test = (name, fn) => { tests[name] = fn; };
   const bad = (name, msg) => fails.push(`${name}: ${msg}`);
+  /* #182: a frame's length is the one thing here that the test machine itself can spoil (about one recording in fifty has a
+     stray 67–83 ms frame, whatever the build: the 4x-slowed processor is shared). So a too-long frame is tried once more on
+     a fresh page and fails only if it is too long again — a page that really is slow is slow every time. The limits are not
+     changed, and everything else in the test (places, distances, jumps) is judged on every try. */
+  const twice = async (name, run) => { const slow = await run(); if (!slow) return; notes.push(`${name}: ${slow} — tried again`);
+    const slow2 = await run(); if (slow2) bad(name, `${slow2} (and ${slow} the first time)`); };
 
   /* ---------- #176: a swipe up while the page is refreshing ---------- */
   /* every frame: where the page's top edge, the first card, the eyes and the finger are */
@@ -38,10 +44,10 @@ const fails = [], notes = [];
       last = t; if (window.__on) requestAnimationFrame(f); }; window.__on = true; requestAnimationFrame(f); };
   for (const [size, sname] of [[PHONES.iphone16, '393'], [SMALL, '320']]) for (const up of [260, 40]) {
     const name = `refresh, then a swipe up ${up} px (${sname} wide, CPU 4x slower)`;
-    test(name, async () => {
+    test(name, () => twice(name, async () => {
       const t = await open(size, { throttle: 4 }), { p } = t, x = t.W / 2;
       const rest = await p.evaluate(() => ({ card: document.querySelector('#view .label').getBoundingClientRect().top }));
-      await p.evaluate(REC);
+      await p.evaluate(REC); await p.evaluate(() => { window.__cards = [...document.querySelectorAll('#grid .tile, #slider .hero')]; });
       await t.drag(x, 200, x, 480, 14, 16); await sleep(420);          // the eyes are down and open: it is refreshing
       const mid = await p.evaluate(() => ({ busy: PULLING, card: document.querySelector('#view .label').getBoundingClientRect().top, eyes: document.querySelector('.ptr svg').getBoundingClientRect().top }));
       if (!mid.busy) bad(name, 'the refresh did not start');
@@ -58,8 +64,11 @@ const fails = [], notes = [];
       const gap = sw.map(f => f.card - f.eyes), drift = Math.max(...gap) - Math.min(...gap);
       if (drift > 1.5) bad(name, `the eyes do not go up with the stories: the distance between them changed by ${drift.toFixed(0)} px`);
       /* 3. the stories follow the finger 1:1 once the scroll has started (the phone's own scrolling) */
-      const moved = r[i0].card - r[i1].card, finger = up;               // (the first few px of a touch are the phone's own "is it a scroll?" allowance)
-      if (moved < finger - 30 || moved > finger + 2) bad(name, `finger went up ${finger.toFixed(0)} px, the stories ${moved.toFixed(0)} px`);
+      /* (measured at the last frame with the finger still down: read "after the swipe" it took in a varying bit of the
+         phone's own glide after the lift — 245…263 px for the same swipe, #182. Not behind the finger as that frame saw
+         it, and never further than the whole swipe: the phone scrolls a touch ahead of the page's own news of the finger) */
+      const lastDown = sw.at(-1), moved = r[i0].card - lastDown.card, finger = y0 - lastDown.fy;   // (the first few px of a touch are the phone's own "is it a scroll?" allowance)
+      if (moved < finger - 30 || moved > up + 2) bad(name, `finger went up ${finger.toFixed(0)} px (of ${up}), the stories ${moved.toFixed(0)} px`);
       /* 4. nothing jumps: no frame moves the stories more than the finger's fastest step (+ a little), none moves them down */
       let worst = 0, down = 0; for (let k = i0 + 1; k < r.length; k++) { const s = r[k].card - r[k - 1].card; if (-s > worst) worst = -s; if (s > 1 && r[k].t < r[i1].t) down = Math.max(down, s); }
       const fstep = up / 14 * Math.max(1, Math.ceil(Math.max(...sw.map(f => f.dt)) / 16)) + 12;
@@ -68,13 +77,18 @@ const fails = [], notes = [];
       /* 5. frames */
       const long = Math.max(...r.slice(i0).map(f => f.dt));
       if (process.env.FRAMES) console.log(r.slice(i0).filter(f => f.dt > 34).map(f => `${(f.t - r[i0].t).toFixed(0)}ms:${f.dt.toFixed(0)}`).join(' '));
-      if (long > 100) bad(name, `a frame of ${long.toFixed(0)} ms`);   // (the new stories are drawn in one frame: 50–67 ms with the CPU 4x slower, as before the fix)
+      const slow = long > 50 ? `a frame of ${long.toFixed(0)} ms` : null;   // (#182: was allowed 100 — the whole page was built anew in one frame; now nothing is rebuilt: 17–33 ms)
+      /* #182: with no new stories the cards are the very same ones (nothing made, nothing removed), and the fade's veils are gone */
+      const kept = await p.evaluate(() => { const now = [...document.querySelectorAll('#grid .tile, #slider .hero')]; return { same: now.length === window.__cards.length && now.every((c, k) => c === window.__cards[k]), n: now.length, veils: document.querySelectorAll('.veil').length }; });
+      if (!kept.same) bad(name, `the cards were made anew by the refresh though no story changed (${kept.n} cards)`);
+      if (kept.veils) bad(name, `${kept.veils} veil(s) of the fade left on the page`);
       /* 6. the refresh ends cleanly: no room left, page not shifted, eyes away, and the stories exactly where the swipe left them */
       const end = await p.evaluate(() => { const v = document.getElementById('view'); return { PULLING, tr: v.style.transform, room: !!document.querySelector('.ptr-room'), st: v.scrollTop, card: v.querySelector('.label').getBoundingClientRect().top,
         eyes: document.querySelector('.ptr').getBoundingClientRect().bottom, eyesIn: document.querySelector('.ptr').parentElement.id, fresh: !!v.querySelector('#grid .tile') }; });
       if (end.PULLING || end.tr || end.room || end.eyes > 0.5 || end.eyesIn !== 'app' || !end.fresh) bad(name, 'the refresh did not end cleanly: ' + JSON.stringify(end));
       /* the eyes' room is taken out without the stories moving (scrolled past it), or the page glides back to its top (still in sight) */
       const k = r.findIndex((f, n) => n > i1 && !f.room && r[n - 1].room), before = r[k - 1], hop = k > 0 ? Math.abs(r[k].card - before.card) : NaN;
+      if (process.env.FRAMES && k > 0) console.log('room out: ' + r.slice(Math.max(0, k - 12), k + 6).map(f => `${(f.t - r[i0].t).toFixed(0)}ms st ${f.st.toFixed(1)} card ${f.card.toFixed(1)}${f.room ? '' : ' (no room)'}`).join(' | ') + ` | end ${end.card.toFixed(1)}`);
       if (!(k > 0)) bad(name, 'the eyes\' room was never there or never taken out');
       else if (before.st >= 76 && (hop > 1 || Math.abs(end.card - before.card) > 1)) bad(name, `the stories moved ${Math.max(hop, Math.abs(end.card - before.card)).toFixed(0)} px when the refresh ended`);
       else if (before.st < 76 && (hop > 30 || Math.abs(end.card - rest.card) > 1)) bad(name, `the page did not glide back to its top: step ${hop.toFixed(0)} px, ends at ${end.card.toFixed(1)} px (rest ${rest.card.toFixed(1)})`);
@@ -82,9 +96,33 @@ const fails = [], notes = [];
       const tail = r.slice(i1); let tj = 0; for (let k = 1; k < tail.length; k++) tj = Math.max(tj, Math.abs(tail[k].card - tail[k - 1].card));
       if (tj > 40) bad(name, `a jump of ${tj.toFixed(0)} px in one frame after the finger lifted`);
       notes.push(`${name}: top edge ${cut.toFixed(0)} px, eyes–stories drift ${drift.toFixed(1)} px, finger ${finger.toFixed(0)} → stories ${moved.toFixed(0)} px, biggest step ${worst.toFixed(0)} px, longest frame ${long.toFixed(0)} ms`);
-      t.errs.forEach(e => bad(name, e)); await t.ctx.close();
-    });
+      t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return slow;
+    }));
   }
+  /* #182: only what changed is rebuilt — a changed story gets a new card, a story that is gone loses its card, the rest are the same elements in the new order */
+  test('refresh with new stories: only the changed cards are made anew', async () => { const name = 'refresh, new stories', t = await open(), { p } = t;
+    const r = await p.evaluate(() => { const v = document.getElementById('view'), grid = v.querySelector('#grid'), top = topOfWeek().map(s => s.id);
+      const plain = STORIES.map((s, k) => k).filter(k => !top.includes(STORIES[k].id)), before = new Map([...grid.children].map(c => [c.dataset.id, c]));
+      const [a, b, c] = plain, changed = STORIES[a].id, gone = STORIES[b].id, moved = STORIES[c].id;
+      STORIES[a] = { ...STORIES[a], title: 'Changed Title' };                       // the same story, changed
+      const m = STORIES[c]; STORIES.splice(c, 1); STORIES.splice(b, 1); STORIES.push(m);   // one gone, one moved to the end
+      const sliderWas = v.querySelector('#slider'); refreshHome(v);
+      const now = [...grid.children], want = STORIES.map(s => s.id);
+      return { order: now.map(c => c.dataset.id).join() === want.join(), n: now.length, gone: !!grid.querySelector(`[data-id="${gone}"]`), newCard: now.find(c => c.dataset.id === changed) !== before.get(changed),
+        title: now.find(c => c.dataset.id === changed).querySelector('b').textContent, movedSame: now.at(-1) === before.get(moved) && now.at(-1).dataset.id === moved,
+        kept: now.filter(c => c.dataset.id !== changed).every(c => c === before.get(c.dataset.id)), slider: v.querySelector('#slider') === sliderWas, sliders: v.querySelectorAll('#slider').length, chips: v.querySelectorAll('.chips').length, changed }; });
+    if (!r.order || r.gone) bad(name, `the grid does not show the new list (${r.n} cards, the removed story still there: ${r.gone})`);
+    if (!r.newCard || r.title !== 'Changed Title') bad(name, `the changed story's card was not made anew (title "${r.title}")`);
+    if (!r.kept || !r.movedSame) bad(name, 'cards of unchanged stories were made anew');
+    if (!r.slider || r.sliders !== 1 || r.chips !== 1) bad(name, 'the slider was rebuilt though its five stories did not change');
+    await sleep(900); await t.tapSel(`#grid .tile[data-id="${r.changed}"]`); await sleep(900);      // the new card is alive: a tap opens its story
+    if (!(await p.evaluate(() => !!document.querySelector('#layer .sheet')))) bad(name, 'a tap on the new card opens nothing');
+    /* …and a change in the top five rebuilds the slider (once), the genre row stays the same element */
+    await t.tapSel('#pv-back'); await sleep(900);
+    const q = await p.evaluate(() => { const v = document.getElementById('view'), chips = v.querySelector('.chips'), k = STORIES.findIndex(s => s.id === topOfWeek()[0].id); STORIES[k] = { ...STORIES[k] };
+      const was = v.querySelector('#slider'); refreshHome(v); return { fresh: v.querySelector('#slider') !== was, sliders: v.querySelectorAll('#slider').length, dots: v.querySelectorAll('#dots').length, labels: v.querySelectorAll(':scope > .label').length, chips: v.querySelector('.chips') === chips, heroes: v.querySelectorAll('#slider .hero:not(.loop)').length }; });
+    if (!q.fresh || q.sliders !== 1 || q.dots !== 1 || q.labels !== 1 || !q.chips || q.heroes !== 5) bad(name, 'a changed top story: the slider was not rebuilt cleanly: ' + JSON.stringify(q));
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
   /* pulled deep and swiped up at once, while the page is still gliding up to the eyes */
   test('refresh, deep pull and a swipe up at once', async () => {
     const name = 'refresh, deep pull and a swipe up at once', t = await open(PHONES.iphone16, { throttle: 4 }), { p } = t, x = t.W / 2;
@@ -204,7 +242,7 @@ const fails = [], notes = [];
     notes.push(`${name}: ${late} of ${n} glides ended with a late 1-px tick`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
   test('random reel: moved by transform, rows ready before the pull, no layout shift', async () => { const name = 'reel';
-    for (const size of [PHONES.iphone16, SMALL]) { const t = await open(size, { throttle: 4 }), { p } = t, x = t.W / 2;
+    for (const size of [PHONES.iphone16, SMALL]) await twice(name, async () => { const t = await open(size, { throttle: 4 }), { p } = t, x = t.W / 2;
       await p.addScriptTag({ content: `window.__cls = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { window.__cls += e.value; })).observe({ type: 'layout-shift' });` });
       await p.evaluate(() => document.getElementById('view').scrollTo(0, 1e6)); await sleep(1500);
       const rows0 = await p.evaluate(() => document.querySelectorAll('.rnd .strip .row').length);
@@ -217,18 +255,27 @@ const fails = [], notes = [];
       if (!r.on) bad(name, `${size.width}: the reel did not come out`);
       if (r.cls > .001) bad(name, `${size.width}: layout shift ${r.cls.toFixed(3)} while pulling`);
       if (!/translateY/.test(r.tr) || r.top !== '0px') bad(name, `${size.width}: the reel is placed by layout (top ${r.top}), not moved by transform`);
-      const max = Math.max(...r.f); if (max > 50) bad(name, `${size.width}: a frame of ${max.toFixed(0)} ms as the pull begins`);
+      const max = Math.max(...r.f), slow = max > 50 ? `${size.width}: a frame of ${max.toFixed(0)} ms as the pull begins` : null;
       notes.push(`${name} ${size.width}: ${rows0} rows ready, layout shift ${r.cls.toFixed(3)}, longest frame ${max.toFixed(0)} ms (CPU 4x slower)`);
-      t.errs.forEach(e => bad(name, e)); await t.ctx.close(); } });
-  test('chat opens: doodles are drawn as they set off, not all in the first frame', async () => { const name = 'chat open', t = await open(PHONES.iphone16, { throttle: 4, ls: { 'p:nobodys-home': { ep: 0, pos: [20, 10, 0] } } }), { p } = t;
-    const r = await p.evaluate(() => new Promise(done => { const f = [], n = []; let last = performance.now(), t0 = last; const tick = t => { f.push(t - last); last = t; n.push(document.querySelectorAll('.wpfx .wpi').length); if (t - t0 < 2600) requestAnimationFrame(tick); else done({ f: f.slice(1), first: n[1], most: Math.max(...n), end: n.at(-1), bg: getComputedStyle(document.querySelector('.screen .chat')).backgroundImage !== 'none' }); };
-      requestAnimationFrame(tick); openStory('nobodys-home', 0); }));
-    if (r.first > 8) bad(name, `${r.first} doodles built in the frame the chat opened`);
-    if (r.most < 10) bad(name, `the doodles never flew in (${r.most})`);
-    if (!r.bg || r.end) bad(name, `the wallpaper did not settle (pieces left ${r.end}, picture ${r.bg})`);
-    const max = Math.max(...r.f); if (max > 67) bad(name, `a frame of ${max.toFixed(0)} ms as the chat opens`);
-    notes.push(`${name}: ${r.first} doodles in the first frame, ${r.most} flying at most, longest frame ${max.toFixed(0)} ms (CPU 4x slower)`);
-    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
+      t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return slow; }); });
+  /* #182: opened three times, each on a fresh page. The doodles are checked every time. The frame in which the chat is
+     built (all its messages laid out: ~50 ms of work with the CPU 4x slower, doodles or not) is judged by the best of the
+     three: on a shared test machine one opening in six takes 83–117 ms for no reason of the page's (the build before #178's
+     fix and the one after it alike), while a build that really got slower is slower every time. The limit is the same. */
+  test('chat opens: doodles are drawn as they set off, not all in the first frame', async () => { const name = 'chat open', longest = [];
+    for (let run = 0; run < 3; run++) { const t = await open(PHONES.iphone16, { throttle: 4, ls: { 'p:nobodys-home': { ep: 0, pos: [20, 10, 0] } } }), { p } = t;
+      const r = await p.evaluate(() => new Promise(done => { const f = [], n = []; let last = 0, t0 = 0; const tick = t => { f.push(t - last); last = t; n.push(document.querySelectorAll('.wpfx .wpi').length); if (t - t0 < 2600) requestAnimationFrame(tick); else done({ f, first: n[0], most: Math.max(...n), end: n.at(-1), bg: getComputedStyle(document.querySelector('.screen .chat')).backgroundImage !== 'none' }); };
+        /* (the chat is opened at the start of a frame, as a tap is handed to the page: opened at any moment of a frame, the same
+           work showed as 50, 67 or 83 ms by where in the frame it happened to begin) */
+        requestAnimationFrame(t => { last = t0 = t; requestAnimationFrame(tick); openStory('nobodys-home', 0); }); }));
+      if (r.first > 8) bad(name, `${r.first} doodles built in the frame the chat opened`);
+      if (r.most < 10) bad(name, `the doodles never flew in (${r.most})`);
+      if (!r.bg || r.end) bad(name, `the wallpaper did not settle (pieces left ${r.end}, picture ${r.bg})`);
+      const later = Math.max(...r.f.slice(1)); if (later > 67) bad(name, `a frame of ${later.toFixed(0)} ms while the doodles fly in (after the frame the chat opened in)`);
+      longest.push(r.f[0]); if (run === 0) notes.push(`${name}: ${r.first} doodles in the first frame, ${r.most} flying at most, longest frame after the first ${later.toFixed(0)} ms`);
+      t.errs.forEach(e => bad(name, e)); await t.ctx.close(); }
+    const best = Math.min(...longest); if (best > 67) bad(name, `a frame of ${best.toFixed(0)} ms as the chat opens (the best of three openings: ${longest.map(x => x.toFixed(0)).join(', ')} ms)`);
+    notes.push(`${name}: the frame the chat opens in, three openings: ${longest.map(x => x.toFixed(0)).join(', ')} ms (CPU 4x slower)`); });
   test('voice message: not an empty box while it grows', async () => { const name = 'voice box', t = await open(), { p } = t;
     const ok = await p.evaluate(() => { const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0], k = e.nodes[e.start].messages.findIndex(m => m.voice); if (k < 1) return false;
       localStorage.setItem('squeal:p:two-knocks', JSON.stringify({ ep: 0, pos: [k], path: [e.start], v: s.v })); openStory('two-knocks', 0); return true; });
