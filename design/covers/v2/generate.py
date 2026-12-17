@@ -55,7 +55,7 @@ Look: Kodak Vision3 500T motion-picture film, fine natural grain, gentle halatio
 
 Mood: the quiet second before something happens. Calm, still, unsettling.
 
-Avoid: any text, letters, numbers, logos, watermarks or readable screens; {faces}; blood or gore; {avoid}; CGI or 3D-render look, glossy plastic surfaces, oversaturated colour, perfect symmetry, lens flares, smoke-machine fog."""
+Avoid: any text, letters, numbers, logos, watermarks or readable screens; {faces}; blood or gore; {avoid}; CGI or 3D-render look, glossy plastic surfaces, oversaturated colour, perfect symmetry, lens flares, smoke-machine fog, film borders or frame edge markings."""
 
 REF_NOTE = ("\n\nImage 1 is a style reference only: match its lighting, colour grade, contrast and film grain. "
             "Do not copy its objects, place or layout.")
