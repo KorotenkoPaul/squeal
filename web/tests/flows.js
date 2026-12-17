@@ -91,7 +91,8 @@ const ok = (cond, msg) => { if (!cond) fails.push(msg); };
     await tapEl('#tab-menu'); await sleep(500);
     for (const [i, code] of [[1, 'de'], [4, 'ru'], [0, 'en']]) {
       await tapEl('.m-row[data-m="lang"]'); await sleep(1100); await tapEl(`.m-row[data-i="${i}"]`); await sleep(1200);
-      ok(await p.evaluate(c => LANG === c && document.getElementById('m-title').textContent === trA('tabs')[3] && document.querySelector('#tab-home span').textContent === trA('tabs')[0], code), `${name}: language ${code}`);
+      ok(await p.evaluate(c => LANG === c && document.querySelector('.m-row[data-m="sub"] .m-t')?.textContent === trA('menu')[0] && document.querySelector('.m-row[data-m="lang"] .m-v').textContent === LANGS.find(l => l[0] === c)[1]
+        && document.getElementById('m-title').classList.contains('gone'), code), `${name}: language ${code}`);   // back in the menu, in the new language (the original tab bar has no words to check)
     }
     await tapEl('.m-row[data-m="lang"]'); await sleep(1100); await drag(40, 400, 260, 405, 8); await sleep(1100);
     ok(await p.evaluate(() => document.querySelector('.m-row').dataset.m === 'sub'), `${name}: swipe back from languages`);

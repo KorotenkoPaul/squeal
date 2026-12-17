@@ -83,9 +83,24 @@ const path = require('path');
       await p.waitForTimeout(700);
       const nofit = await p.evaluate(() => [...document.querySelectorAll('#slider .hero:not(.loop)')].filter(h => !fitLettering(h)).map(h => h.dataset.id));
       r.forEach(x => fails.push(`language ${l}: ${x}`)); nofit.forEach(x => fails.push(`language ${l}: slider title of ${x} does not fit at 320`));
+      /* the menu tiles at 320: every word whole on one line (never broken, not even at its own hyphen) and inside its tile (BUGS 171) */
+      const menuBad = await p.evaluate(() => { tab = 'menu'; render(); const o = [];
+        document.querySelectorAll('.m-row').forEach(r => { const t = r.querySelector('.m-t'), rr = r.getBoundingClientRect();
+          if (t.scrollWidth > t.clientWidth + .5) o.push(`"${t.textContent}" wider than its tile`);
+          t.querySelectorAll('.w').forEach(w => { const q = w.getClientRects(); if (q.length !== 1) o.push(`"${w.textContent}" broken`); else if (q[0].right > rr.right - 13) o.push(`"${w.textContent}" past the tile's padding`); }); });
+        tab = 'home'; render(); return o; });
+      menuBad.forEach(x => fails.push(`language ${l}: menu at 320: ${x}`));
     }
     errs.forEach(e => fails.push('languages: page error ' + e));
     await p.evaluate(() => setLang('en'));
+    await p.close();
+  }
+  /* the menu owl swings both legs every 7 s, and neither with reduced motion (BUGS 172) */
+  for (const rm of ['no-preference', 'reduce']) {
+    const p = await b.newPage({ viewport: { width: 393, height: 852 }, reducedMotion: rm });
+    await p.goto(url); await p.waitForTimeout(300);
+    const legs = await p.evaluate(() => { tab = 'menu'; render(); return [...document.querySelectorAll('.m-owl .shin')].map(s => getComputedStyle(s).animationName); });
+    if (legs.length !== 2 || legs.some(n => rm === 'reduce' ? n !== 'none' : n === 'none')) fails.push(`menu owl legs with ${rm}: ${legs.join(', ')}`);
     await p.close();
   }
   await b.close();
