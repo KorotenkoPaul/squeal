@@ -109,8 +109,10 @@ const fails = [], notes = [];
     if (end.tab !== 'page') bad(name, 'Favourites is not the current tab');
     await done(t, name); });
   test('tabs: back on Home nothing replays', async () => { const name = 'tab no replay', t = await open({ ls: { 'p:nobodys-home': { ep: 0, pos: [20, 10, 0] } } });
+    await t.p.evaluate(() => { window.__known = new Set(DECODED); });
     await t.p.click('#tab-search'); await sleep(400); await t.p.click('#tab-home'); await sleep(40);
-    const anims = await t.p.evaluate(() => document.getAnimations().filter(a => a.effect?.target?.closest?.('#grid') && a.playState === 'running').map(a => a.animationName || a.effect.target.className));
+    /* (a photo seen for the first time may fade in — P3 — but nothing already shown replays) */
+    const anims = await t.p.evaluate(() => document.getAnimations().filter(a => { const el = a.effect?.target; return el?.closest?.('#grid') && a.playState === 'running' && !(el.matches('img.cover') && !window.__known.has(el.getAttribute('src'))); }).map(a => a.animationName || a.transitionProperty || a.effect.target.className));
     if (anims.length) bad(name, `tiles animate on return: ${[...new Set(anims)].join(', ')}`);
     await done(t, name); });
   test('tabs: reduce motion — a plain cut', async () => { const name = 'tab reduce', t = await open({ extra: { reducedMotion: 'reduce' } });

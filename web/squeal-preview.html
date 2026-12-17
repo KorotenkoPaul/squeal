@@ -478,7 +478,7 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 /* the 8 % darkening: a filter only while pressed (no extra layer on every card) */
 .tile.press, .hero.press, .read.press, .row-card .face.press, .item.press .thumb { filter: brightness(.92); }
 .tabs button svg { transition: scale .22s cubic-bezier(.3,1.4,.5,1); }
-.view.tab-ghost { position: absolute; left: 0; right: 0; top: 0; z-index: 5; background: var(--bg); pointer-events: none; }   /* the tab being left, fading out on top (P16) */
+.view.tab-ghost { position: fixed; box-sizing: border-box; z-index: 5; margin: 0; background: var(--bg); pointer-events: none; }   /* the tab being left, fading out on top (P16) */
 .tabs button.press svg { scale: .88; transition: scale .08s ease-out; }
 .press-now { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .tile.press, .hero.press, .read.press, .row-card .face.press, .item.press, .tile.press.deep, .tabs button.press svg { scale: none; } }
@@ -965,13 +965,17 @@ function shell(content) {
     <nav class="tabs" aria-label="Sections">${[["home", "Stories"], ["fav", "Favourites"], ["search", "Search"], ["menu", "Menu"]].map(([k, n]) =>
       `<button id="tab-${k}" data-tab="${k}" aria-label="${n}" ${tab === k ? 'aria-current="page"' : ""}>${ICON[k === "fav" ? "heart" : k]}</button>`).join("")}</nav>`;
   const old = TAB_FADE && !reduce() && app.querySelector(":scope > main.view#view"); TAB_FADE = false;
-  app.querySelectorAll(":scope > .tab-ghost").forEach(g => g.remove());
+  document.querySelectorAll(".tab-ghost").forEach(g => g.remove());
   if (old?.animate) {
-    const h = old.offsetHeight;
+    /* the old tab leaves the app's own tree (nothing in the new tab may find or wire it), standing exactly where it
+       was, scrolled as it was */
+    const r = old.getBoundingClientRect(), scrolled = [old, ...old.querySelectorAll(".slider, #results, .chips, .lv")].map(e => [e, e.scrollTop, e.scrollLeft]);
     old.removeAttribute("id"); old.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
-    old.classList.add("tab-ghost"); old.inert = true; old.setAttribute("aria-hidden", "true"); old.style.height = h + "px";
-    [...app.childNodes].forEach(n => n !== old && n.remove());
-    const t = document.createElement("template"); t.innerHTML = html; app.insertBefore(t.content, old);
+    old.classList.add("tab-ghost"); old.inert = true; old.setAttribute("aria-hidden", "true");
+    app.innerHTML = html;
+    Object.assign(old.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+    document.body.appendChild(old);
+    scrolled.forEach(([e, t, l]) => { if (t) e.scrollTop = t; if (l) e.scrollLeft = l; });
     const a = old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "linear", fill: "forwards" });
     const bye = () => old.remove(); a.onfinish = bye; setTimeout(bye, 400);
   } else app.innerHTML = html;
