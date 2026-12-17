@@ -1,0 +1,629 @@
+{
+ "id": "odd-sock",
+ "title": "Calcetín desparejado",
+ "author": "Wren Ashby",
+ "genre": "horror",
+ "fear": 3,
+ "description": "La una de la madrugada en una pequeña lavandería de Oklahoma: todas las secadoras arrancan a la vez, aunque Caleb solo ha pagado una. Están todas vacías. Junto a la máquina de cambio cuelga una lista de reglas escrita a mano y, al lado, un tablero de corcho cubierto de cientos de calcetines sueltos, cada uno con un nombre y una fecha.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Caleb y Bea llevan dos años jugando al mismo juego online casi todas las noches. Nunca se han visto: él vive en un pueblo de Oklahoma y ella en Portland. La Navidad pasada, de broma, ella le mandó unos calcetines con ranitas en los talones, y él los lleva siempre. Las secadoras de su edificio siguen rotas, así que entre partida y partida está en Fennimore's Wash & Dry, el único sitio de Main Street abierto toda la noche.",
+   "left": "Caleb",
+   "right": "Bea",
+   "wallpaper": [
+    "moon",
+    "clock",
+    "document",
+    "dollar"
+   ],
+   "wallpaperEndings": {
+    "matched": [
+     "key",
+     "house"
+    ],
+    "folded": [
+     "wind",
+     "window"
+    ],
+    "other": [
+     "door",
+     "couch"
+    ],
+    "paired": [
+     "music",
+     "stairs"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "Bea. se acaban de encender todas las secadoras"
+      },
+      {
+       "from": "Caleb",
+       "text": "solo pagué una"
+      },
+      {
+       "from": "Bea",
+       "text": "jaja qué. ¿sigues en la lavandería?"
+      },
+      {
+       "from": "Caleb",
+       "text": "en Fennimore's. las secadoras del edificio siguen rotas. estoy solo"
+      },
+      {
+       "from": "Caleb",
+       "text": "catorce secadoras y todas girando. vacías. lo veo por el cristal"
+      },
+      {
+       "from": "Caleb",
+       "text": "hasta la 13, y tiene FUERA DE SERVICIO pegado con cinta en la puerta"
+      },
+      {
+       "from": "Bea",
+       "text": "vale eso da mal rollo. llámame"
+      },
+      {
+       "from": "Caleb",
+       "text": "aquí no se oye nada. es como estar dentro de un motor de avión"
+      },
+      {
+       "from": "Caleb",
+       "text": "hay un cartel junto a la máquina de cambio. rotulador sobre cartón. DESPUÉS DE MEDIANOCHE"
+      },
+      {
+       "from": "Caleb",
+       "text": "«1. si las secadoras arrancan solas, no abras ninguna puerta hasta que paren.»"
+      },
+      {
+       "from": "Bea",
+       "text": "quién hace una regla para eso"
+      },
+      {
+       "from": "Caleb",
+       "text": "mi ropa está en la 6. acaba de pitar. las llaves están en mis vaqueros"
+      },
+      {
+       "from": "Caleb",
+       "text": "el cartel no dice cuánto rato giran"
+      }
+     ],
+     "choices": [
+      {
+       "text": "No abras la 6. Espera a que paren.",
+       "next": "wait"
+      },
+      {
+       "text": "Abre la 6, coge las llaves y sal.",
+       "next": "grab"
+      }
+     ]
+    },
+    "wait": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "vale. espero. el cartel sigue: «2. cuenta tus calcetines. 3. si falta uno, no lo busques.»"
+      },
+      {
+       "from": "Bea",
+       "text": "¿¿buscarlo dónde??"
+      },
+      {
+       "from": "Caleb",
+       "text": "«4. clava el otro en el tablero y vete a casa.» el tablero está junto a la 13. cientos de calcetines sueltos. un trozo de cinta en cada uno. un nombre y una fecha"
+      },
+      {
+       "from": "Bea",
+       "text": "espera. estoy buscando tu lavandería"
+      },
+      {
+       "from": "Caleb",
+       "text": "Bea. la 7 está vacía pero hay un calcetín dando vueltas dentro. gris. rana en el talón"
+      },
+      {
+       "from": "Caleb",
+       "text": "han parado. todas a la vez. saqué mis cosas de la 6. solo hay un calcetín de ranas. y la puerta de la 13 está entreabierta"
+      },
+      {
+       "from": "Bea",
+       "text": "2009. un hombre volvió a Fennimore's de noche por un calcetín. encontraron su ropa en una secadora. doblada"
+      },
+      {
+       "from": "Caleb",
+       "text": "¿doblada?"
+      },
+      {
+       "from": "Bea",
+       "text": "2014. una mujer se llevó el otro a casa. su ropa apareció doblada en su propia secadora. que seguía girando"
+      },
+      {
+       "from": "Caleb",
+       "text": "el mío está pegado al cristal de la 7. aquí no se mueve nada"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Déjalo. Clava el otro y vete.",
+       "next": "pin"
+      },
+      {
+       "text": "Cógelo. No se mueve nada.",
+       "next": "reach"
+      }
+     ]
+    },
+    "grab": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "vale. voy"
+      },
+      {
+       "from": "Caleb",
+       "text": "algo tiró hacia dentro"
+      },
+      {
+       "from": "Bea",
+       "text": "¿¿qué tiró??"
+      },
+      {
+       "from": "Caleb",
+       "text": "algo en el tambor tenía agarrada mi ropa. tiré fuerte. cerré de un portazo"
+      },
+      {
+       "from": "Caleb",
+       "text": "pararon todas. silencio total. tengo las llaves"
+      },
+      {
+       "from": "Caleb",
+       "text": "el resto del cartel: «2. cuenta tus calcetines. 3. si falta uno, no lo busques.»"
+      },
+      {
+       "from": "Caleb",
+       "text": "los conté. nueve calcetines. falta uno de los de ranas que me mandaste"
+      },
+      {
+       "from": "Caleb",
+       "text": "«4. clava el otro en el tablero y vete a casa.» el tablero está junto a la 13. cientos de calcetines sueltos clavados. un nombre y una fecha en cada uno"
+      },
+      {
+       "from": "Bea",
+       "text": "¿junto a la 13? ¿la que no funciona?"
+      },
+      {
+       "from": "Caleb",
+       "text": "ahora tiene la puerta entreabierta. mi casa está a cuatro manzanas"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Clava el otro. Haz lo que dice.",
+       "next": "pin"
+      },
+      {
+       "text": "Olvida el tablero. Vete a casa.",
+       "next": "home"
+      }
+     ]
+    },
+    "pin": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "en el tablero. lo clavé. escribí CALEB en la cinta"
+      },
+      {
+       "from": "Caleb",
+       "text": "están arrancando otra vez. todas"
+      },
+      {
+       "from": "Caleb",
+       "text": "la puerta de la 13 se acaba de abrir de golpe"
+      },
+      {
+       "from": "Caleb",
+       "text": "una manga. vacía. tantea el suelo hacia el tablero"
+      },
+      {
+       "from": "Caleb",
+       "text": "tocó una toallita de secadora del suelo. ya no está. se la tragó"
+      },
+      {
+       "from": "Bea",
+       "text": "que no te toque. quiere el calcetín, no a ti"
+      },
+      {
+       "from": "Caleb",
+       "text": "está justo al lado de mi pie. podría cerrar la 13 de una patada, encima de ella"
+      }
+     ],
+     "choices": [
+      {
+       "text": "No la toques. Sal de ahí.",
+       "next": "matched"
+      },
+      {
+       "text": "Cierra la puerta de una patada encima.",
+       "next": "folded"
+      }
+     ]
+    },
+    "reach": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "abro la 7"
+      },
+      {
+       "from": "Caleb",
+       "text": "lo tengo. no sale. algo sujeta el otro extremo"
+      },
+      {
+       "from": "Bea",
+       "text": "Caleb suéltalo"
+      },
+      {
+       "from": "Caleb",
+       "text": "si se queda con este vendrá por el otro. como con esa mujer"
+      },
+      {
+       "from": "Caleb",
+       "text": "es TU calcetín. ya casi sale"
+      },
+      {
+       "from": "Caleb",
+       "text": "la 1 acaba de arrancar. ahora la 2. vienen por la fila"
+      },
+      {
+       "from": "Caleb",
+       "text": "tengo el brazo metido en la 7 hasta el codo"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Suéltalo y corre.",
+       "next": "other"
+      },
+      {
+       "text": "Tira. Acaba con esto aquí.",
+       "next": "folded"
+      }
+     ]
+    },
+    "home": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "en casa. el otro calcetín de ranas está en mi mesa"
+      },
+      {
+       "from": "Caleb",
+       "text": "auriculares puestos, sin nada sonando. no te llamo. necesito oírlas si arrancan"
+      },
+      {
+       "from": "Bea",
+       "text": "encontré dos historias. 2009, un hombre volvió a Fennimore's por un calcetín. encontraron su ropa en una secadora. doblada"
+      },
+      {
+       "from": "Bea",
+       "text": "2014, una mujer se llevó el otro a casa. encontraron su ropa doblada en su propia secadora. que seguía girando"
+      },
+      {
+       "from": "Caleb",
+       "text": "nuestras secadoras están en el sótano. rotas. desenchufadas desde hace un mes"
+      },
+      {
+       "from": "Caleb",
+       "text": "las oigo a través del suelo. justo debajo de mí"
+      },
+      {
+       "from": "Caleb",
+       "text": "están girando"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Baja y dale el calcetín.",
+       "next": "paired"
+      },
+      {
+       "text": "Quédate arriba. No te acerques.",
+       "next": "other"
+      }
+     ]
+    },
+    "matched": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "caminando. sin mirar atrás"
+      },
+      {
+       "from": "Caleb",
+       "text": "fuera. qué silencio hay aquí"
+      },
+      {
+       "from": "Bea",
+       "text": "¿¿estás bien??"
+      },
+      {
+       "from": "Caleb",
+       "text": "en casa. lo conté todo dos veces. no falta nada"
+      },
+      {
+       "from": "Caleb",
+       "text": "dormí hasta mediodía. me escribió el casero. por fin hay secadoras en el sótano"
+      },
+      {
+       "from": "Caleb",
+       "text": "de segunda mano. de Fennimore's. allí ponen nuevas"
+      },
+      {
+       "from": "Caleb",
+       "text": "una todavía tiene el número en la puerta. 13"
+      }
+     ],
+     "ending": "Emparejados"
+    },
+    "folded": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "está tibio"
+      },
+      {
+       "from": "Bea",
+       "text": "¿¿Caleb??"
+      },
+      {
+       "from": "Caleb",
+       "text": "es tan cuidadoso. como si doblara una camisa"
+      },
+      {
+       "from": "Bea",
+       "text": "CALEB"
+      },
+      {
+       "from": "Bea",
+       "text": "contéstame"
+      }
+     ],
+     "ending": "Doblado"
+    },
+    "other": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "la cadena está puesta. estoy en el suelo contra la puerta"
+      },
+      {
+       "from": "Caleb",
+       "text": "silencio total. no te llamo. quiero oír si algo se mueve"
+      },
+      {
+       "from": "Caleb",
+       "text": "algo acaba de deslizarse por debajo de mi puerta"
+      },
+      {
+       "from": "Caleb",
+       "text": "el calcetín de ranas. el que se llevó. está caliente"
+      },
+      {
+       "from": "Bea",
+       "text": "¿¿o sea que lo devolvió?? ¿se acabó?"
+      },
+      {
+       "from": "Caleb",
+       "text": "el que yo tenía ha desaparecido. estaba justo en la mesa"
+      },
+      {
+       "from": "Caleb",
+       "text": "Bea. los llevo puestos. los dos. nunca me los puse"
+      }
+     ],
+     "ending": "El otro"
+    },
+    "paired": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "bajo"
+      },
+      {
+       "from": "Caleb",
+       "text": "tres secadoras girando. todas vacías"
+      },
+      {
+       "from": "Caleb",
+       "text": "abrí la del medio, eché el calcetín, cerré de un portazo"
+      },
+      {
+       "from": "Caleb",
+       "text": "pararon"
+      },
+      {
+       "from": "Bea",
+       "text": "¿se lo llevó? ¿ya está?"
+      },
+      {
+       "from": "Caleb",
+       "text": "mi auricular izquierdo ha desaparecido. lo tenía en la oreja"
+      },
+      {
+       "from": "Caleb",
+       "text": "por el derecho oigo la secadora"
+      }
+     ],
+     "ending": "Vinculado"
+    }
+   },
+   "messages": [
+    {
+     "from": "Caleb",
+     "text": "Bea. se acaban de encender todas las secadoras"
+    },
+    {
+     "from": "Caleb",
+     "text": "solo pagué una"
+    },
+    {
+     "from": "Bea",
+     "text": "jaja qué. ¿sigues en la lavandería?"
+    },
+    {
+     "from": "Caleb",
+     "text": "en Fennimore's. las secadoras del edificio siguen rotas. estoy solo"
+    },
+    {
+     "from": "Caleb",
+     "text": "catorce secadoras y todas girando. vacías. lo veo por el cristal"
+    },
+    {
+     "from": "Caleb",
+     "text": "hasta la 13, y tiene FUERA DE SERVICIO pegado con cinta en la puerta"
+    },
+    {
+     "from": "Bea",
+     "text": "vale eso da mal rollo. llámame"
+    },
+    {
+     "from": "Caleb",
+     "text": "aquí no se oye nada. es como estar dentro de un motor de avión"
+    },
+    {
+     "from": "Caleb",
+     "text": "hay un cartel junto a la máquina de cambio. rotulador sobre cartón. DESPUÉS DE MEDIANOCHE"
+    },
+    {
+     "from": "Caleb",
+     "text": "«1. si las secadoras arrancan solas, no abras ninguna puerta hasta que paren.»"
+    },
+    {
+     "from": "Bea",
+     "text": "quién hace una regla para eso"
+    },
+    {
+     "from": "Caleb",
+     "text": "mi ropa está en la 6. acaba de pitar. las llaves están en mis vaqueros"
+    },
+    {
+     "from": "Caleb",
+     "text": "el cartel no dice cuánto rato giran"
+    },
+    {
+     "from": "Bea",
+     "text": "No abras la 6. Espera a que paren."
+    },
+    {
+     "from": "Caleb",
+     "text": "vale. espero. el cartel sigue: «2. cuenta tus calcetines. 3. si falta uno, no lo busques.»"
+    },
+    {
+     "from": "Bea",
+     "text": "¿¿buscarlo dónde??"
+    },
+    {
+     "from": "Caleb",
+     "text": "«4. clava el otro en el tablero y vete a casa.» el tablero está junto a la 13. cientos de calcetines sueltos. un trozo de cinta en cada uno. un nombre y una fecha"
+    },
+    {
+     "from": "Bea",
+     "text": "espera. estoy buscando tu lavandería"
+    },
+    {
+     "from": "Caleb",
+     "text": "Bea. la 7 está vacía pero hay un calcetín dando vueltas dentro. gris. rana en el talón"
+    },
+    {
+     "from": "Caleb",
+     "text": "han parado. todas a la vez. saqué mis cosas de la 6. solo hay un calcetín de ranas. y la puerta de la 13 está entreabierta"
+    },
+    {
+     "from": "Bea",
+     "text": "2009. un hombre volvió a Fennimore's de noche por un calcetín. encontraron su ropa en una secadora. doblada"
+    },
+    {
+     "from": "Caleb",
+     "text": "¿doblada?"
+    },
+    {
+     "from": "Bea",
+     "text": "2014. una mujer se llevó el otro a casa. su ropa apareció doblada en su propia secadora. que seguía girando"
+    },
+    {
+     "from": "Caleb",
+     "text": "el mío está pegado al cristal de la 7. aquí no se mueve nada"
+    },
+    {
+     "from": "Bea",
+     "text": "Déjalo. Clava el otro y vete."
+    },
+    {
+     "from": "Caleb",
+     "text": "en el tablero. lo clavé. escribí CALEB en la cinta"
+    },
+    {
+     "from": "Caleb",
+     "text": "están arrancando otra vez. todas"
+    },
+    {
+     "from": "Caleb",
+     "text": "la puerta de la 13 se acaba de abrir de golpe"
+    },
+    {
+     "from": "Caleb",
+     "text": "una manga. vacía. tantea el suelo hacia el tablero"
+    },
+    {
+     "from": "Caleb",
+     "text": "tocó una toallita de secadora del suelo. ya no está. se la tragó"
+    },
+    {
+     "from": "Bea",
+     "text": "que no te toque. quiere el calcetín, no a ti"
+    },
+    {
+     "from": "Caleb",
+     "text": "está justo al lado de mi pie. podría cerrar la 13 de una patada, encima de ella"
+    },
+    {
+     "from": "Bea",
+     "text": "No la toques. Sal de ahí."
+    },
+    {
+     "from": "Caleb",
+     "text": "caminando. sin mirar atrás"
+    },
+    {
+     "from": "Caleb",
+     "text": "fuera. qué silencio hay aquí"
+    },
+    {
+     "from": "Bea",
+     "text": "¿¿estás bien??"
+    },
+    {
+     "from": "Caleb",
+     "text": "en casa. lo conté todo dos veces. no falta nada"
+    },
+    {
+     "from": "Caleb",
+     "text": "dormí hasta mediodía. me escribió el casero. por fin hay secadoras en el sótano"
+    },
+    {
+     "from": "Caleb",
+     "text": "de segunda mano. de Fennimore's. allí ponen nuevas"
+    },
+    {
+     "from": "Caleb",
+     "text": "una todavía tiene el número en la puerta. 13"
+    }
+   ]
+  }
+ ]
+}

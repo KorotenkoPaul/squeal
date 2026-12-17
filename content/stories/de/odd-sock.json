@@ -1,0 +1,629 @@
+{
+ "id": "odd-sock",
+ "title": "Einzelsocke",
+ "author": "Wren Ashby",
+ "genre": "horror",
+ "fear": 3,
+ "description": "Ein Uhr nachts in einem kleinen Waschsalon in Oklahoma: Alle Trockner springen gleichzeitig an, obwohl Caleb nur für einen bezahlt hat. Sie sind alle leer. Neben dem Wechselautomaten hängt eine handgeschriebene Liste mit Regeln, daneben eine Pinnwand mit Hunderten einzelner Socken, jede mit einem Namen und einem Datum.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Caleb und Bea spielen seit zwei Jahren fast jede Nacht dasselbe Onlinespiel. Getroffen haben sie sich nie: Er wohnt in einer Kleinstadt in Oklahoma, sie in Portland. Letztes Weihnachten hat sie ihm aus Spaß Socken mit kleinen Fröschen an den Fersen geschickt, und er trägt sie ständig. Die Trockner in seinem Haus sind immer noch kaputt, also sitzt er zwischen den Runden im Fennimore's Wash & Dry, dem einzigen Laden an der Main Street, der die ganze Nacht offen hat.",
+   "left": "Caleb",
+   "right": "Bea",
+   "wallpaper": [
+    "moon",
+    "clock",
+    "document",
+    "dollar"
+   ],
+   "wallpaperEndings": {
+    "matched": [
+     "key",
+     "house"
+    ],
+    "folded": [
+     "wind",
+     "window"
+    ],
+    "other": [
+     "door",
+     "couch"
+    ],
+    "paired": [
+     "music",
+     "stairs"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "Bea. hier sind grad alle Trockner angegangen"
+      },
+      {
+       "from": "Caleb",
+       "text": "ich hab nur für einen bezahlt"
+      },
+      {
+       "from": "Bea",
+       "text": "lol was. bist du noch im Waschsalon?"
+      },
+      {
+       "from": "Caleb",
+       "text": "im Fennimore's. die Trockner bei uns im Haus sind immer noch kaputt. ich bin allein hier"
+      },
+      {
+       "from": "Caleb",
+       "text": "vierzehn Trockner und alle laufen. leer. ich seh durchs Glas"
+      },
+      {
+       "from": "Caleb",
+       "text": "sogar die 13, und da klebt AUSSER BETRIEB quer über der Tür"
+      },
+      {
+       "from": "Bea",
+       "text": "ok das ist gruselig. ruf mich an"
+      },
+      {
+       "from": "Caleb",
+       "text": "ich hör hier gar nichts. als würde man in einem Düsentriebwerk stehen"
+      },
+      {
+       "from": "Caleb",
+       "text": "am Wechselautomaten hängt ein Schild. Edding auf Pappe. NACH MITTERNACHT"
+      },
+      {
+       "from": "Caleb",
+       "text": "„1. wenn die Trockner von selbst anspringen, keine Tür öffnen, bis sie stehen.“"
+      },
+      {
+       "from": "Bea",
+       "text": "wer macht denn dafür eine Regel"
+      },
+      {
+       "from": "Caleb",
+       "text": "meine Wäsche ist in der 6. die hat grad gepiept. meine Schlüssel sind in der Jeans"
+      },
+      {
+       "from": "Caleb",
+       "text": "auf dem Schild steht nicht, wie lange sie laufen"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Lass die 6 zu. Wart's ab.",
+       "next": "wait"
+      },
+      {
+       "text": "Mach die 6 auf, Schlüssel raus, und weg.",
+       "next": "grab"
+      }
+     ]
+    },
+    "wait": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "ok. ich warte. auf dem Schild steht noch: „2. zähl deine Socken. 3. fehlt eine, such sie nicht.“"
+      },
+      {
+       "from": "Bea",
+       "text": "wo suchen??"
+      },
+      {
+       "from": "Caleb",
+       "text": "„4. steck die andere ans Brett und geh nach Hause.“ das Brett hängt bei der 13. Hunderte einzelne Socken. auf jeder ein Streifen Kreppband. ein Name und ein Datum"
+      },
+      {
+       "from": "Bea",
+       "text": "warte. ich google deinen Waschsalon"
+      },
+      {
+       "from": "Caleb",
+       "text": "Bea. die 7 ist leer, aber da dreht sich eine Socke drin. grau. Frosch an der Ferse"
+      },
+      {
+       "from": "Caleb",
+       "text": "sie haben aufgehört. alle auf einmal. hab mein Zeug aus der 6 geholt. nur eine Froschsocke. und die Tür von der 13 steht einen Spalt offen"
+      },
+      {
+       "from": "Bea",
+       "text": "2009. ein Mann ist spätabends ins Fennimore's zurück, wegen einer Socke. man hat seine Klamotten in einem Trockner gefunden. gefaltet"
+      },
+      {
+       "from": "Caleb",
+       "text": "gefaltet?"
+      },
+      {
+       "from": "Bea",
+       "text": "2014. eine Frau hat die andere mit nach Hause genommen. ihre Klamotten lagen gefaltet in ihrem eigenen Trockner. der lief noch"
+      },
+      {
+       "from": "Caleb",
+       "text": "meine liegt direkt an der Scheibe von der 7. hier bewegt sich nichts"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Lass sie. Steck die andere an und geh.",
+       "next": "pin"
+      },
+      {
+       "text": "Hol sie dir. Hier bewegt sich nichts.",
+       "next": "reach"
+      }
+     ]
+    },
+    "grab": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "ok. los"
+      },
+      {
+       "from": "Caleb",
+       "text": "es hat dagegengezogen"
+      },
+      {
+       "from": "Bea",
+       "text": "was hat??"
+      },
+      {
+       "from": "Caleb",
+       "text": "irgendwas in der Trommel hat meine Klamotten festgehalten. ich hab gerissen. Tür zugeknallt"
+      },
+      {
+       "from": "Caleb",
+       "text": "alle aus. totenstill. ich hab meine Schlüssel"
+      },
+      {
+       "from": "Caleb",
+       "text": "der Rest vom Schild: „2. zähl deine Socken. 3. fehlt eine, such sie nicht.“"
+      },
+      {
+       "from": "Caleb",
+       "text": "gezählt. neun Socken. eine von den Froschsocken, die du mir geschickt hast, ist weg"
+      },
+      {
+       "from": "Caleb",
+       "text": "„4. steck die andere ans Brett und geh nach Hause.“ das Brett hängt bei der 13. Hunderte einzelne Socken angesteckt. auf jeder ein Name und ein Datum"
+      },
+      {
+       "from": "Bea",
+       "text": "bei der 13? der kaputten?"
+      },
+      {
+       "from": "Caleb",
+       "text": "ihre Tür steht jetzt einen Spalt offen. bis nach Hause sind's vier Blocks"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Steck die andere an. Mach, was dasteht.",
+       "next": "pin"
+      },
+      {
+       "text": "Vergiss das Brett. Geh nach Hause.",
+       "next": "home"
+      }
+     ]
+    },
+    "pin": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "am Brett. angesteckt. CALEB aufs Kreppband geschrieben"
+      },
+      {
+       "from": "Caleb",
+       "text": "sie gehen wieder an. alle"
+      },
+      {
+       "from": "Caleb",
+       "text": "die Tür von der 13 ist grad aufgeschwungen"
+      },
+      {
+       "from": "Caleb",
+       "text": "ein Ärmel. leer. tastet sich über den Boden zum Brett"
+      },
+      {
+       "from": "Caleb",
+       "text": "er hat ein Trocknertuch auf dem Boden berührt. das Tuch ist weg. reingezogen"
+      },
+      {
+       "from": "Bea",
+       "text": "lass dich nicht von ihm berühren. es will die Socke, nicht dich"
+      },
+      {
+       "from": "Caleb",
+       "text": "er ist direkt an meinem Fuß. ich könnte die 13 zutreten, direkt auf ihn drauf"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fass ihn nicht an. Geh raus.",
+       "next": "matched"
+      },
+      {
+       "text": "Tritt die Tür auf ihm zu.",
+       "next": "folded"
+      }
+     ]
+    },
+    "reach": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "mach die 7 auf"
+      },
+      {
+       "from": "Caleb",
+       "text": "hab sie. sie kommt nicht. irgendwas hält das andere Ende fest"
+      },
+      {
+       "from": "Bea",
+       "text": "Caleb lass los"
+      },
+      {
+       "from": "Caleb",
+       "text": "wenn es die behält, kommt es wegen der anderen. wie bei der Frau"
+      },
+      {
+       "from": "Caleb",
+       "text": "das ist DEINE Socke. sie ist fast draußen"
+      },
+      {
+       "from": "Caleb",
+       "text": "die 1 ist grad angegangen. jetzt die 2. sie kommen die Reihe runter"
+      },
+      {
+       "from": "Caleb",
+       "text": "mein Arm steckt bis zum Ellbogen in der 7"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Lass los und renn.",
+       "next": "other"
+      },
+      {
+       "text": "Zieh. Mach hier Schluss.",
+       "next": "folded"
+      }
+     ]
+    },
+    "home": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "zuhause. die andere Froschsocke liegt auf meinem Tisch"
+      },
+      {
+       "from": "Caleb",
+       "text": "Kopfhörer drin, nichts läuft. ich ruf nicht an. ich muss es hören, wenn sie angehen"
+      },
+      {
+       "from": "Bea",
+       "text": "hab zwei Geschichten gefunden. 2009 ist ein Mann ins Fennimore's zurück, wegen einer Socke. man hat seine Klamotten in einem Trockner gefunden. gefaltet"
+      },
+      {
+       "from": "Bea",
+       "text": "2014 hat eine Frau die andere mit nach Hause genommen. man hat ihre Klamotten gefaltet in ihrem eigenen Trockner gefunden. der lief noch"
+      },
+      {
+       "from": "Caleb",
+       "text": "unsere Trockner stehen im Keller. kaputt. seit einem Monat ausgesteckt"
+      },
+      {
+       "from": "Caleb",
+       "text": "ich hör sie durch den Boden. direkt unter mir"
+      },
+      {
+       "from": "Caleb",
+       "text": "sie laufen"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Geh runter und füttere es mit der Socke.",
+       "next": "paired"
+      },
+      {
+       "text": "Bleib oben. Geh nicht in ihre Nähe.",
+       "next": "other"
+      }
+     ]
+    },
+    "matched": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "geh raus. schau nicht zurück"
+      },
+      {
+       "from": "Caleb",
+       "text": "draußen. so still hier"
+      },
+      {
+       "from": "Bea",
+       "text": "alles ok??"
+      },
+      {
+       "from": "Caleb",
+       "text": "zuhause. alles zweimal gezählt. nichts fehlt"
+      },
+      {
+       "from": "Caleb",
+       "text": "bis mittags geschlafen. der Vermieter hat geschrieben. im Keller stehen endlich Trockner"
+      },
+      {
+       "from": "Caleb",
+       "text": "gebrauchte. aus dem Fennimore's. die kriegen neue"
+      },
+      {
+       "from": "Caleb",
+       "text": "auf einem steht noch die Nummer an der Tür. 13"
+      }
+     ],
+     "ending": "Ein Paar"
+    },
+    "folded": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "es ist warm"
+      },
+      {
+       "from": "Bea",
+       "text": "Caleb??"
+      },
+      {
+       "from": "Caleb",
+       "text": "es ist so vorsichtig. als würde es ein Hemd falten"
+      },
+      {
+       "from": "Bea",
+       "text": "CALEB"
+      },
+      {
+       "from": "Bea",
+       "text": "antworte mir"
+      }
+     ],
+     "ending": "Gefaltet"
+    },
+    "other": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "Kette ist vor. ich sitz auf dem Boden, mit dem Rücken an der Tür"
+      },
+      {
+       "from": "Caleb",
+       "text": "totenstill. ich ruf nicht an. ich will hören, wenn sich was bewegt"
+      },
+      {
+       "from": "Caleb",
+       "text": "grad ist was unter meiner Tür durchgeschoben worden"
+      },
+      {
+       "from": "Caleb",
+       "text": "die Froschsocke. die, die es genommen hat. sie ist warm"
+      },
+      {
+       "from": "Bea",
+       "text": "es hat sie also zurückgegeben?? ist es vorbei?"
+      },
+      {
+       "from": "Caleb",
+       "text": "die, die ich hatte, ist weg. die lag direkt auf dem Tisch"
+      },
+      {
+       "from": "Caleb",
+       "text": "Bea. ich hab sie an. beide. ich hab sie nie angezogen"
+      }
+     ],
+     "ending": "Die andere"
+    },
+    "paired": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "geh runter"
+      },
+      {
+       "from": "Caleb",
+       "text": "drei Trockner laufen. alle leer"
+      },
+      {
+       "from": "Caleb",
+       "text": "den mittleren aufgemacht, Socke rein, zugeknallt"
+      },
+      {
+       "from": "Caleb",
+       "text": "sie haben aufgehört"
+      },
+      {
+       "from": "Bea",
+       "text": "es hat sie genommen? ist es vorbei?"
+      },
+      {
+       "from": "Caleb",
+       "text": "mein linker Kopfhörer ist weg. der war in meinem Ohr"
+      },
+      {
+       "from": "Caleb",
+       "text": "im rechten hör ich den Trockner"
+      }
+     ],
+     "ending": "Gekoppelt"
+    }
+   },
+   "messages": [
+    {
+     "from": "Caleb",
+     "text": "Bea. hier sind grad alle Trockner angegangen"
+    },
+    {
+     "from": "Caleb",
+     "text": "ich hab nur für einen bezahlt"
+    },
+    {
+     "from": "Bea",
+     "text": "lol was. bist du noch im Waschsalon?"
+    },
+    {
+     "from": "Caleb",
+     "text": "im Fennimore's. die Trockner bei uns im Haus sind immer noch kaputt. ich bin allein hier"
+    },
+    {
+     "from": "Caleb",
+     "text": "vierzehn Trockner und alle laufen. leer. ich seh durchs Glas"
+    },
+    {
+     "from": "Caleb",
+     "text": "sogar die 13, und da klebt AUSSER BETRIEB quer über der Tür"
+    },
+    {
+     "from": "Bea",
+     "text": "ok das ist gruselig. ruf mich an"
+    },
+    {
+     "from": "Caleb",
+     "text": "ich hör hier gar nichts. als würde man in einem Düsentriebwerk stehen"
+    },
+    {
+     "from": "Caleb",
+     "text": "am Wechselautomaten hängt ein Schild. Edding auf Pappe. NACH MITTERNACHT"
+    },
+    {
+     "from": "Caleb",
+     "text": "„1. wenn die Trockner von selbst anspringen, keine Tür öffnen, bis sie stehen.“"
+    },
+    {
+     "from": "Bea",
+     "text": "wer macht denn dafür eine Regel"
+    },
+    {
+     "from": "Caleb",
+     "text": "meine Wäsche ist in der 6. die hat grad gepiept. meine Schlüssel sind in der Jeans"
+    },
+    {
+     "from": "Caleb",
+     "text": "auf dem Schild steht nicht, wie lange sie laufen"
+    },
+    {
+     "from": "Bea",
+     "text": "Lass die 6 zu. Wart's ab."
+    },
+    {
+     "from": "Caleb",
+     "text": "ok. ich warte. auf dem Schild steht noch: „2. zähl deine Socken. 3. fehlt eine, such sie nicht.“"
+    },
+    {
+     "from": "Bea",
+     "text": "wo suchen??"
+    },
+    {
+     "from": "Caleb",
+     "text": "„4. steck die andere ans Brett und geh nach Hause.“ das Brett hängt bei der 13. Hunderte einzelne Socken. auf jeder ein Streifen Kreppband. ein Name und ein Datum"
+    },
+    {
+     "from": "Bea",
+     "text": "warte. ich google deinen Waschsalon"
+    },
+    {
+     "from": "Caleb",
+     "text": "Bea. die 7 ist leer, aber da dreht sich eine Socke drin. grau. Frosch an der Ferse"
+    },
+    {
+     "from": "Caleb",
+     "text": "sie haben aufgehört. alle auf einmal. hab mein Zeug aus der 6 geholt. nur eine Froschsocke. und die Tür von der 13 steht einen Spalt offen"
+    },
+    {
+     "from": "Bea",
+     "text": "2009. ein Mann ist spätabends ins Fennimore's zurück, wegen einer Socke. man hat seine Klamotten in einem Trockner gefunden. gefaltet"
+    },
+    {
+     "from": "Caleb",
+     "text": "gefaltet?"
+    },
+    {
+     "from": "Bea",
+     "text": "2014. eine Frau hat die andere mit nach Hause genommen. ihre Klamotten lagen gefaltet in ihrem eigenen Trockner. der lief noch"
+    },
+    {
+     "from": "Caleb",
+     "text": "meine liegt direkt an der Scheibe von der 7. hier bewegt sich nichts"
+    },
+    {
+     "from": "Bea",
+     "text": "Lass sie. Steck die andere an und geh."
+    },
+    {
+     "from": "Caleb",
+     "text": "am Brett. angesteckt. CALEB aufs Kreppband geschrieben"
+    },
+    {
+     "from": "Caleb",
+     "text": "sie gehen wieder an. alle"
+    },
+    {
+     "from": "Caleb",
+     "text": "die Tür von der 13 ist grad aufgeschwungen"
+    },
+    {
+     "from": "Caleb",
+     "text": "ein Ärmel. leer. tastet sich über den Boden zum Brett"
+    },
+    {
+     "from": "Caleb",
+     "text": "er hat ein Trocknertuch auf dem Boden berührt. das Tuch ist weg. reingezogen"
+    },
+    {
+     "from": "Bea",
+     "text": "lass dich nicht von ihm berühren. es will die Socke, nicht dich"
+    },
+    {
+     "from": "Caleb",
+     "text": "er ist direkt an meinem Fuß. ich könnte die 13 zutreten, direkt auf ihn drauf"
+    },
+    {
+     "from": "Bea",
+     "text": "Fass ihn nicht an. Geh raus."
+    },
+    {
+     "from": "Caleb",
+     "text": "geh raus. schau nicht zurück"
+    },
+    {
+     "from": "Caleb",
+     "text": "draußen. so still hier"
+    },
+    {
+     "from": "Bea",
+     "text": "alles ok??"
+    },
+    {
+     "from": "Caleb",
+     "text": "zuhause. alles zweimal gezählt. nichts fehlt"
+    },
+    {
+     "from": "Caleb",
+     "text": "bis mittags geschlafen. der Vermieter hat geschrieben. im Keller stehen endlich Trockner"
+    },
+    {
+     "from": "Caleb",
+     "text": "gebrauchte. aus dem Fennimore's. die kriegen neue"
+    },
+    {
+     "from": "Caleb",
+     "text": "auf einem steht noch die Nummer an der Tür. 13"
+    }
+   ]
+  }
+ ]
+}
