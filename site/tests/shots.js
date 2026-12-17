@@ -1,6 +1,6 @@
 // node tests/shots.js <outdir> [variants]  — serves public/ and takes screenshots of each variant
 const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path');
-const root = path.join(__dirname, '..', 'public'), out = process.argv[2] || '/tmp/shots', vs = (process.argv[3] || 'a,b,c').split(',');
+const root = path.join(__dirname, '..', 'public'), out = process.argv[2] || '/tmp/shots', vs = (process.argv[3] || 'b').split(',');
 const types = { '.html': 'text/html', '.css': 'text/css', '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.mp3': 'audio/mpeg', '.js': 'text/javascript' };
 const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(root, p);
   fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(b); }); });

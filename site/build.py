@@ -20,11 +20,10 @@ for name, _ in PAGES:
     out = ROOT / "public" / name; out.mkdir(exist_ok=True)
     (out / "index.html").write_text(frame.replace("{title}", meta["title"]).replace("{desc}", meta["desc"]).replace("{nav}", nav).replace("{body}", re.sub(r"<!--.*?-->\n", "", body)))
 print("pages", [p for p, _ in PAGES])
-# preview copy for the owner: a small A/B/C switch on top (never in the real site)
+# preview copy for the owner's artifact (same site, plus the artifact's search note)
 import os, shutil
 if os.environ.get("PREVIEW"):
     pv = pathlib.Path(os.environ["PREVIEW"]); shutil.rmtree(pv, ignore_errors=True); shutil.copytree(ROOT / "public", pv)
-    sw = ('<div style="position:fixed;z-index:99;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;background:#000c;font:700 15px sans-serif">'
-          + "".join(f'<a href="#{v}" onclick="setTimeout(()=>location.reload(),0)" style="color:#fff;text-decoration:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#7b57c9">{v.upper()}</a>' for v in "abc") + '</div>')
-    html = (pv / "index.html").read_text().replace("</body>", sw + "</body>")
+    note = '<meta name="claude:search" content="Draft of the Squeal app website: a dark indigo landing page with blinking owl eyes, a tappable text-message horror story and story covers.">'
+    html = (pv / "index.html").read_text().replace("</title>", "</title>\n" + note, 1)
     (pv / "index.html").write_text(html); print("preview", pv)

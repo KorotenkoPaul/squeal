@@ -97,11 +97,6 @@ h1 em { font-style: normal; color: #b9a3ff; }
 .cover .lt { position: absolute; z-index: 1; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
 .cover .meta { position: absolute; left: 14px; bottom: 12px; z-index: 2; display: flex; gap: 6px; }
 .pill { padding: 3px 11px; border-radius: 999px; background: rgba(54,51,90,.85); font-size: 13px; color: #cfcbe3; }
-.chips { display: flex; gap: 10px; flex-wrap: wrap; }
-.chip { padding: 8px 18px; border-radius: 999px; background: var(--field); color: #cfcbe3; font-size: 16px; font-weight: 600; }
-@media (max-width: 420px) { .chips { flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); } .chips::-webkit-scrollbar { display: none; } .chip { flex: none; padding: 7px 14px; font-size: 15px; } }
-.chip { cursor: pointer; transition: background .2s; } .grid2 .cover[hidden] { display: none; }
-.chip.on { background: var(--accent); color: #fff; }
 
 /* owl eyes (the app's pull-to-refresh owl) */
 .eyes { width: 100%; max-width: 360px; aspect-ratio: 360 / 187; }
@@ -135,25 +130,14 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; } footer a { text-decora
 footer .copy { margin-left: auto; }
 
 /* ---------- hero variants ---------- */
-.hero { padding: clamp(28px, 6vw, 72px) 0 clamp(48px, 8vw, 96px); background: var(--deep); }
-.vC .hero { background: none; }
-/* A: the chat is the hero */
-.vA .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
-.vA .hero .chat { justify-self: end; }
-@media (max-width: 860px) { .vA .hero .wrap { grid-template-columns: 1fr; gap: 28px; } .vA .hero .chat { justify-self: center; height: min(520px, 64svh); } }
 /* B: the owl is watching */
-.vB .hero { min-height: calc(100svh - 60px); display: grid; place-items: center; text-align: center; padding: 40px 0; background: radial-gradient(60% 50% at 50% 38%, #2f2c52, var(--deep) 75%); }
-.vB .hero .eyes { margin: 0 auto 34px; max-width: min(420px, 82vw); }
-.vB .hero .lead { margin-inline: auto; }
-.vB .hero .cta { justify-content: center; }
-.vB .demo .wrap, .vC .demo .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-.vB .demo .chat, .vC .demo .chat { justify-self: end; }
-@media (max-width: 860px) { .vB .demo .wrap, .vC .demo .wrap { grid-template-columns: 1fr; } .vB .demo .chat, .vC .demo .chat { justify-self: center; height: min(560px, 72svh); } }
-/* C: stories first, like the app's home */
-.vC .hero .feat { margin-top: 26px; aspect-ratio: 16 / 9; border-radius: 24px; max-height: 520px; width: 100%; }
-.vC .hero .chips { margin-top: 18px; }
-.vC .hero .grid2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
-@media (max-width: 760px) { .vC .hero .grid2 { grid-template-columns: 1fr 1fr; } .vC .hero .feat { aspect-ratio: 4 / 3; } }
+.hero { min-height: calc(100svh - 60px); display: grid; place-items: center; text-align: center; padding: 40px 0; background: radial-gradient(60% 50% at 50% 38%, #2f2c52, var(--deep) 75%); }
+.hero .eyes { margin: 0 auto 34px; max-width: min(420px, 82vw); }
+.hero .lead { margin-inline: auto; }
+.hero .cta { justify-content: center; }
+.demo .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.demo .chat { justify-self: end; }
+@media (max-width: 860px) { .demo .wrap { grid-template-columns: 1fr; } .demo .chat { justify-self: center; height: min(560px, 72svh); } }
 
 
 @media (prefers-reduced-motion: reduce) {
@@ -162,7 +146,7 @@ footer .copy { margin-left: auto; }
 }
 </style>
 </head>
-<body class="vA">
+<body>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top"><img src="img/icon-64.webp" alt="" width="32" height="32">Squeal</a>
@@ -171,20 +155,7 @@ footer .copy { margin-left: auto; }
 </header>
 
 <main id="top">
-  <!-- A -->
-  <section class="hero v-only vA-show">
-    <div class="wrap">
-      <div>
-        <h1>Stories that<br><em>text you back.</em></h1>
-        <p class="lead">Horror, thrillers and love stories told as a chat. One message per tap. Sometimes you choose what to say.</p>
-        <div class="cta"><a class="btn primary" href="#stories">See the stories</a><span class="note">Coming soon to iPhone</span></div>
-      </div>
-      <div class="chat" data-chat></div>
-    </div>
-  </section>
-
-  <!-- B -->
-  <section class="hero v-only vB-show">
+  <section class="hero">
     <div class="wrap">
       <div class="eyes" data-eyes></div>
       <h1>Stories that<br><em>text you back.</em></h1>
@@ -193,18 +164,7 @@ footer .copy { margin-left: auto; }
     </div>
   </section>
 
-  <!-- C -->
-  <section class="hero v-only vC-show">
-    <div class="wrap">
-      <h1>Stories that <em>text you back.</em></h1>
-      <p class="lead" style="max-width:40ch">Horror, thrillers and love stories told as a chat. One message per tap.</p>
-      <div class="cover feat" data-cover="two-knocks"></div>
-      <div class="chips" role="group" aria-label="Genre"><button type="button" class="chip on" aria-pressed="true">All</button><button type="button" class="chip" aria-pressed="false">Horror</button><button type="button" class="chip" aria-pressed="false">Thriller</button><button type="button" class="chip" aria-pressed="false">Romance</button></div>
-      <div class="grid2"><div class="cover" data-cover="nobodys-home"></div><div class="cover" data-cover="last-train-out"></div><div class="cover" data-cover="the-crossroad"></div><div class="cover" data-cover="haunted"></div><div class="cover" data-cover="unwanted-guest"></div><div class="cover" data-cover="grave"></div></div>
-    </div>
-  </section>
-
-  <section class="demo v-only vB-show vC-show" id="demo">
+  <section class="demo" id="demo">
     <div class="wrap">
       <div>
         <p class="label">Two Knocks · Horror</p>
@@ -248,7 +208,6 @@ footer .copy { margin-left: auto; }
 
   <section class="closing">
     <div class="wrap">
-      <div class="eyes v-only vA-show vC-show" data-eyes></div>
       <h2>Don’t read it alone.</h2>
       <p class="sub" style="margin:0 auto">Squeal is coming soon to the App Store.</p>
     </div>
@@ -264,9 +223,6 @@ footer .copy { margin-left: auto; }
 </footer>
 
 <script>
-const V = (new URLSearchParams(location.search).get("v") || location.hash.slice(1) || "a").toUpperCase();
-const VV = "ABC".includes(V) ? V : "A"; document.body.className = "v" + VV;
-document.querySelectorAll(".v-only").forEach(el => { if (!el.classList.contains("v" + VV + "-show")) el.remove(); });
 const STORY = {"start": [{"from": "Lily", "text": "Sam, are you awake?"}, {"from": "Sam", "text": "barely. it's 3am. what's wrong"}, {"from": "Lily", "text": "someone just knocked on my door. twice."}, {"from": "Lily", "text": "our knock."}, {"from": "Sam", "text": "Lil, I'm at home. I'm in bed."}, {"from": "Lily", "text": "I know. I can see you typing."}, {"from": "Lily", "text": "but he's out there saying he's you. says he lost his phone."}, {"from": "Lily", "text": "Sam, it's your voice. exactly your voice."}, {"from": "Sam", "text": "who else knows our knock?"}, {"from": "Lily", "text": "nobody. unless someone's been listening"}, {"from": "Sam", "text": "the flat next door's empty. Mrs Hale moved out in June"}, {"from": "Lily", "text": "nobody saw her move out. her things are still in there"}, {"from": "Lily", "text": "and for weeks I've heard someone in there at night. repeating my phone calls through the wall. word for word."}, {"from": "Lily", "text": "in my voice"}, {"from": "Lily", "text": "he's knocking again. listen"}, {"from": "Lily", "text": "Sam… Sam, listen… listen… he won't stop… it sounds like you… (behind the door: Lil, it's me, it's Sam… just open the door)", "voice": "img/two-knocks-door.mp3", "dur": 10}], "choices": ["Open it. Let's see who it is. I'm right here with you.", "Don't open. Whatever it is, it isn't me."], "open": [{"from": "Lily", "text": "ok. unlocking"}, {"from": "Lily", "text": "there's no one there"}, {"from": "Lily", "text": "Mrs Hale's door is open. smells like wet soil"}, {"from": "Lily", "text": "behind me"}, {"from": "Sam", "text": "Lily?"}, {"from": "Sam", "text": "Lily what's behind you"}, {"from": "Sam", "text": "LILY"}, {"from": "Lily", "text": "sorry. dropped my phone. all fine, it was just the pipes :)"}], "stay": [{"from": "Lily", "text": "ok. not opening"}, {"from": "Lily", "text": "he stopped"}, {"from": "Lily", "text": "now it's my mum's voice. then a little kid crying. then you again"}, {"from": "Lily", "text": "it's trying voices. like keys on a ring"}, {"from": "Lily", "text": "Sam the scratching moved. it's in the wall. the wall between me and Mrs Hale's flat"}, {"from": "Lily", "text": "they put that wall up in June. it's just plasterboard"}, {"from": "Lily", "text": "it's coming through. what do I do??"}]};
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -297,13 +253,6 @@ document.querySelectorAll("[data-cover]").forEach(el => {
     `<div class="lt" style="${L.box};${L.css}" role="img" aria-label="${NAMES[id]}">${L.html}</div>` +
     `<div class="meta">${META[id].map(m => `<span class="pill">${m}</span>`).join("")}</div>`;
 });
-/* the genre row filters the stories under it, as in the app */
-document.querySelectorAll(".chips").forEach(row => row.addEventListener("click", e => {
-  const b = e.target.closest(".chip"); if (!b) return;
-  row.querySelectorAll(".chip").forEach(c => { c.classList.toggle("on", c === b); c.setAttribute("aria-pressed", c === b); });
-  const g = b.textContent;
-  row.parentElement.querySelectorAll(".grid2 .cover").forEach(c => c.hidden = g !== "All" && META[c.dataset.cover][0] !== g);
-}));
 /* the big lettering scales with the card */
 const fit = () => document.querySelectorAll(".cover").forEach(c => { const lt = c.querySelector(".lt"); lt.style.zoom = Math.max(.7, Math.min(1.6, c.clientWidth / 300)).toFixed(3); });
 addEventListener("resize", fit); fit();
