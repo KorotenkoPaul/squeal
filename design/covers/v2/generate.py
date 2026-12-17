@@ -35,6 +35,12 @@ LOOK = {
     # B — "noir": darker, harder, more black
     "B": ("Hard low-key noir lighting: the scene is lit only by {light}, a hard pool of light with sharp shadow edges; "
           "about three quarters of the frame is near-black. Colour: {palette}, pushed colder and darker. Deep true blacks."),
+    # C — like A, but with a person's face in the frame (uses card["scene_face"])
+    "C": ("Low-key lighting: the scene is lit only by {light}; everything else falls off into deep, soft shadow. "
+          "Colour: {palette}. Restrained, slightly desaturated colour, true blacks.\n\n"
+          "People: ordinary, believable people, not models. Real skin texture with pores and small imperfections, "
+          "no retouching, no makeup glamour. Natural, unposed expression caught mid-moment; looking at something "
+          "in the scene, never into the camera. Part of the face falls into shadow."),
 }
 
 TEMPLATE = """Photorealistic 35mm film photograph: a still frame from a modern psychological thriller.
@@ -49,15 +55,18 @@ Look: Kodak Vision3 500T motion-picture film, fine natural grain, gentle halatio
 
 Mood: the quiet second before something happens. Calm, still, unsettling.
 
-Avoid: any text, letters, numbers, logos, watermarks or readable screens; faces turned to the camera; blood or gore; {avoid}; CGI or 3D-render look, glossy plastic surfaces, oversaturated colour, perfect symmetry, lens flares, smoke-machine fog."""
+Avoid: any text, letters, numbers, logos, watermarks or readable screens; {faces}; blood or gore; {avoid}; CGI or 3D-render look, glossy plastic surfaces, oversaturated colour, perfect symmetry, lens flares, smoke-machine fog."""
 
 REF_NOTE = ("\n\nImage 1 is a style reference only: match its lighting, colour grade, contrast and film grain. "
             "Do not copy its objects, place or layout.")
 
 
 def prompt(card, look, ref):
+    face = look == "C"
     p = TEMPLATE.format(
-        scene=card["scene"],
+        scene=card["scene_face"] if face else card["scene"],
+        faces=("eye contact with the camera, beauty-retouched or waxy skin, perfectly symmetrical faces, posed expressions"
+               if face else "faces turned to the camera"),
         look=LOOK[look].format(light=card["light"], palette=PALETTE[card["genre"]]),
         avoid=card.get("avoid", "nothing else"))
     return p + (REF_NOTE if ref else "")
