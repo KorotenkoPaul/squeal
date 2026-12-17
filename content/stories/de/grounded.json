@@ -1,0 +1,703 @@
+{
+ "id": "grounded",
+ "title": "Hausarrest",
+ "author": "Mara Quinn",
+ "genre": "horror",
+ "fear": 3,
+ "description": "Josie meldet sich seit neunzehn Tagen nicht. Ihre Mutter sagt, sie sei nach Denver abgehauen, und am Kühlschrank hängt eine Postkarte als Beweis. Heute ist Moms sechzigster Geburtstag, jedes Foto von Josie ist aus dem Haus verschwunden, und Mom hat gerade ein Tablett mit Mittagessen in den Keller getragen.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Josie, 24, geht seit neunzehn Tagen nicht mehr ans Telefon. Ihre Mutter sagt, sie sei nach Denver abgehauen, und das Sheriffbüro hat ihr geglaubt und die Akte geschlossen. Ruben wohnt in Indianapolis, zwei Stunden südlich, Josie gegenüber auf dem Flur und füttert seitdem ihre Katze. Heute feiert ihre Mutter im Elternhaus bei Fort Wayne ihren Sechzigsten, und Josies große Schwester Nell ist aus Chicago zum Mittagessen gekommen.",
+   "left": "Nell",
+   "right": "Ruben",
+   "wallpaper": [
+    "gift",
+    "key",
+    "envelope",
+    "stairs"
+   ],
+   "wallpaperEndings": {
+    "no_postmark": [
+     "magnifier",
+     "heart"
+    ],
+    "her_word": [
+     "car",
+     "phone"
+    ],
+    "denver": [
+     "plane",
+     "camera"
+    ],
+    "visiting": [
+     "pill",
+     "clock"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "Ruben. jedes foto von Josie in diesem haus ist weg"
+      },
+      {
+       "from": "Nell",
+       "text": "nicht umgehängt. weg. die nägel sind noch in den wänden"
+      },
+      {
+       "from": "Ruben",
+       "text": "moment, du bist schon bei deiner mom? alles ok?"
+      },
+      {
+       "from": "Nell",
+       "text": "versteck mich in ihrem bad. am tisch müssen alle ihr handy in einen korb legen"
+      },
+      {
+       "from": "Nell",
+       "text": "das große familienfoto an der treppe hat einen neuen rahmen. sie hat Josie rausgeschnitten. am rand sieht man noch ihren ärmel"
+      },
+      {
+       "from": "Ruben",
+       "text": "Nell, der deputy hat mir am telefon was erzählt. deine mom hat selbst bei denen angerufen. einen tag BEVOR ich Josie vermisst gemeldet hab"
+      },
+      {
+       "from": "Nell",
+       "text": "sie hat mir die postkarte gezeigt. hängt am kühlschrank. 'Denver ist wunderschön, macht euch keine sorgen! J'"
+      },
+      {
+       "from": "Ruben",
+       "text": "ist da ein poststempel drauf?"
+      },
+      {
+       "from": "Nell",
+       "text": "nein. auch keine briefmarke. gar nichts"
+      },
+      {
+       "from": "Nell",
+       "text": "sie hat zweimal mittagessen gemacht. das zweite steht auf einem tablett. rinde abgeschnitten. ein kleiner papierbecher mit tabletten"
+      },
+      {
+       "from": "Ruben",
+       "text": "Josie isst keine rinde. die hebt sie für Pretzel auf"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom hat es gerade in den keller getragen. sie hat jetzt einen schlüssel am handgelenk. an so einem spiralband. sie trägt nie was an den handgelenken"
+      },
+      {
+       "from": "Nell",
+       "text": "Ruben, als ich 16 war, hat sie mich da unten über nacht in Dads altem schlagzeugraum eingesperrt. der ist schallisoliert. sie hat erst aufgemacht, als ich gesagt hab, dass es mir leidtut"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Frag sie, wo Josie ist. Direkt, am Tisch. Achte auf ihr Gesicht.",
+       "next": "ask"
+      },
+      {
+       "text": "Frag nicht. Tu normal, hilf beim Abwasch und finde raus, wo der Schlüssel hinkommt.",
+       "next": "normal"
+      }
+     ]
+    },
+    "ask": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "ok. ich hab sie gefragt. 'Mom, wo ist Josie'"
+      },
+      {
+       "from": "Nell",
+       "text": "sie hat nicht mal aufgehört, die torte zu glasieren. 'nicht heute, schatz. ich hab geburtstag'"
+      },
+      {
+       "from": "Nell",
+       "text": "dann hat sie das spiralband vom handgelenk gestreift und mir den schlüssel in die hand gelegt"
+      },
+      {
+       "from": "Nell",
+       "text": "sie meinte 'die klappstühle sind unten, für wenn die Pikes um vier kommen. du kannst es dir ruhig ansehen.'"
+      },
+      {
+       "from": "Ruben",
+       "text": "sie WILL, dass du runtergehst?"
+      },
+      {
+       "from": "Nell",
+       "text": "nach dem schlagzeugraum hat sie mir pfannkuchen gemacht, und wir haben nie ein wort darüber geredet. ich war die brave. sie denkt, ich versteh das"
+      },
+      {
+       "from": "Ruben",
+       "text": "sie hat die postkarte geschrieben. sie hat die polizei angerufen, bevor überhaupt jemand gefragt hat. sie plant alles. warum gibt sie dir dann den schlüssel?"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Nimm den Schlüssel und geh runter. Wenn Josie da ist, hol sie raus. Behalt das Handy in der Hand.",
+       "next": "down"
+      },
+      {
+       "text": "Leg den Schlüssel hin und geh zur Haustür raus. Ruf vom Auto aus 911 an. Spiel ihr Spiel nicht mit.",
+       "next": "driveway"
+      }
+     ]
+    },
+    "down": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "ich geh runter"
+      },
+      {
+       "from": "Nell",
+       "text": "der schlagzeugraum hat einen neuen riegel. Dads kleines fenster in der tür ist noch da"
+      },
+      {
+       "from": "Nell",
+       "text": "sie ist da drin"
+      },
+      {
+       "from": "Ruben",
+       "text": "Josie??"
+      },
+      {
+       "from": "Nell",
+       "text": "auf einer pritsche. sie hat die hand an die scheibe gelegt"
+      },
+      {
+       "from": "Nell",
+       "text": "hab aufgekriegt. sie kann kaum den kopf halten. ihre lippen sind so blass"
+      },
+      {
+       "from": "Nell",
+       "text": "sie flüstert immer wieder, dass es ihr leidtut. nicht zu mir. zur treppe"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom sitzt auf der obersten stufe. hält einfach die tür"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Bring sie die Treppe hoch und in dein Auto. Fahr sie selbst in die Notaufnahme. Wart auf niemanden.",
+       "next": "her_word"
+      },
+      {
+       "text": "Bleib bei ihr unten. Ruf vom Keller aus 911 an und rühr dich nicht, bis ein Deputy neben dir steht.",
+       "next": "no_postmark"
+      }
+     ]
+    },
+    "driveway": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "hab den schlüssel auf die theke gelegt und bin raus"
+      },
+      {
+       "from": "Nell",
+       "text": "sie hat kein wort gesagt. nur das band wieder übers handgelenk gestreift"
+      },
+      {
+       "from": "Nell",
+       "text": "bei 911 sagen sie, ein deputy braucht ungefähr 25 min. dasselbe sheriffbüro, das die akte geschlossen hat"
+      },
+      {
+       "from": "Ruben",
+       "text": "bleib im auto. verriegel die türen"
+      },
+      {
+       "from": "Nell",
+       "text": "sie stand am küchenfenster und hat mich beobachtet. jetzt ist der vorhang zu"
+      },
+      {
+       "from": "Nell",
+       "text": "im keller ist gerade das licht angegangen. ich seh es im lichtschacht"
+      },
+      {
+       "from": "Ruben",
+       "text": "was macht sie da unten?"
+      },
+      {
+       "from": "Nell",
+       "text": "das, was sie mit mir gemacht hat. sie sitzt vor der tür und redet. ganz lieb. stundenlang. bis es dir leidtut. dann pfannkuchen, und keiner sagt je wieder ein wort darüber"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Bleib im Auto und wart auf den Deputy. Geh nicht allein zurück in ihr Haus. Genau das will sie.",
+       "next": "denver"
+      },
+      {
+       "text": "Geh wieder rein. Bleib vor der Tür stehen, bis sie aufschließt. Lass Josie keine 25 Minuten mit ihr allein.",
+       "next": "no_postmark"
+      }
+     ]
+    },
+    "normal": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "ok. ich tu ganz normal. trockne neben ihr ab"
+      },
+      {
+       "from": "Nell",
+       "text": "sie hat das band abgestreift, um den bräter zu schrubben. den schlüssel in das keramikhuhn auf der fensterbank fallen lassen. da liegen seit ich denken kann ihre ringe"
+      },
+      {
+       "from": "Ruben",
+       "text": "der liegt einfach da?"
+      },
+      {
+       "from": "Nell",
+       "text": "einen halben meter von mir. sie summt"
+      },
+      {
+       "from": "Nell",
+       "text": "apothekentüte auf der theke. ihre schlaftabletten. das dritte rezept diesen monat"
+      },
+      {
+       "from": "Ruben",
+       "text": "der becher auf dem tablett"
+      },
+      {
+       "from": "Nell",
+       "text": "sie geht hoch sich umziehen, bevor tante Lorraine und die Pikes um 4 kommen. sagt zehn minuten. der handykorb steht schon auf dem tisch"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Nimm den Schlüssel, sobald sie oben ist. Geh runter und sieh es mit eigenen Augen.",
+       "next": "hen"
+      },
+      {
+       "text": "Lass den Schlüssel liegen. Warte bis vier. Ein Haus voller Gäste, und vor Gästen ist sie immer perfekt.",
+       "next": "party"
+      }
+     ]
+    },
+    "hen": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "sie ist oben. ich hab ihn"
+      },
+      {
+       "from": "Nell",
+       "text": "der schlagzeugraum hat einen nagelneuen riegel. Dads kleines fenster ist noch in der tür"
+      },
+      {
+       "from": "Nell",
+       "text": "oh mein gott"
+      },
+      {
+       "from": "Ruben",
+       "text": "was"
+      },
+      {
+       "from": "Nell",
+       "text": "Josie. auf einer pritsche. sie versucht sich aufzusetzen"
+      },
+      {
+       "from": "Nell",
+       "text": "tür ist auf. sie ist total weggetreten. sie hat mich gefragt, ob Mom sauer ist"
+      },
+      {
+       "from": "Nell",
+       "text": "die alte kellerluke ist direkt hier neben der heizung. geht raus in den seitengarten. mein auto steht genau da"
+      },
+      {
+       "from": "Nell",
+       "text": "der boden hat geknarrt. 'Nell? schatz, hast du meinen schlüssel gesehen?'"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Bring Josie durch die Kellerluke raus und fahr los. Jetzt sofort, solange sie noch oben ist.",
+       "next": "her_word"
+      },
+      {
+       "text": "Schließ wieder ab, leg den Schlüssel ins Huhn, bevor sie runterkommt, und ruf vom Auto aus 911 an. Jetzt hast du sie gesehen.",
+       "next": "visiting"
+      }
+     ]
+    },
+    "party": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "sie sind da. tante Lorraine und die Pikes. hab gesagt, mein handy ist leer und liegt im auto. es liegt auf meinem schoß unter der serviette"
+      },
+      {
+       "from": "Nell",
+       "text": "alle haben gefragt, wo Josie ist. Mom hat Denver gesagt, und alle haben nur genickt"
+      },
+      {
+       "from": "Ruben",
+       "text": "findet das keiner komisch??"
+      },
+      {
+       "from": "Nell",
+       "text": "tante Lorraine meinte 'das mädchen ist ja schon immer abgehauen'"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom hat sich gerade entschuldigt, sie müsse 'unten nach was sehen.' ein stück torte auf einem teller. und das tablettenröhrchen"
+      },
+      {
+       "from": "Ruben",
+       "text": "Nell"
+      },
+      {
+       "from": "Nell",
+       "text": "ich wollte aufstehen. tante Lorraine hat mich zurück auf den stuhl gezogen. 'lass deiner mutter ihren moment'"
+      },
+      {
+       "from": "Nell",
+       "text": "dann hab ich gehört, wie jemand die kellertür verriegelt. von innen"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Steh auf, sag dem ganzen Tisch, dass Josie im Keller ist, und ruf gleich dort 911 an. Alle sollen es hören.",
+       "next": "denver"
+      },
+      {
+       "text": "Entschuldige dich, schieb den Riegel mit einem Buttermesser auf und geh ihr nach. Sieh nach, was sie Josie gibt.",
+       "next": "visiting"
+      }
+     ]
+    },
+    "her_word": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "sie ist im auto. angeschnallt. sie weint"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom hat nicht versucht, uns aufzuhalten. als ich den motor angelassen hab, war sie schon am telefon. ganz ruhig"
+      },
+      {
+       "from": "Ruben",
+       "text": "wen ruft sie an?"
+      },
+      {
+       "from": "Nell",
+       "text": "fast d"
+      },
+      {
+       "from": "Ruben",
+       "text": "Nell?"
+      },
+      {
+       "from": "Ruben",
+       "text": "??"
+      },
+      {
+       "from": "Nell",
+       "text": "an der notaufnahme hat schon ein deputy gewartet. sie hat zuerst angerufen. sie ruft immer zuerst an"
+      },
+      {
+       "from": "Nell",
+       "text": "sie hat denen gesagt, mir 'geht es nicht gut.' Josie hat dem arzt gesagt, sie hat die tabletten selbst genommen. sie sagt dauernd, dass es ihr leidtut"
+      },
+      {
+       "from": "Nell",
+       "text": "ich sitz hinten in seinem wagen. Mom ist gerade vorgefahren. er hat ihr den schlüssel gegeben, voll mit meinen fingerabdrücken. sie hat sich das band wieder übers handgelenk gestreift"
+      }
+     ],
+     "ending": "Ihr Wort"
+    },
+    "no_postmark": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "ich sitz auf dem boden vom schlagzeugraum, Josies kopf auf meinem schoß. ich rühr mich nicht, bis die kommen"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom hat gesagt 'na los. sieh dir an, wozu du mich gebracht hast' und ist wieder hoch. ich hör sie summen"
+      },
+      {
+       "from": "Nell",
+       "text": "sie sind da. stiefel auf dem küchenboden"
+      },
+      {
+       "from": "Nell",
+       "text": "sie bietet ihnen torte an"
+      },
+      {
+       "from": "Nell",
+       "text": "einer kommt runter. er schaut auf den riegel. die pritsche. das tablettenröhrchen auf dem tablett. Moms name auf dem etikett"
+      },
+      {
+       "from": "Ruben",
+       "text": "ist Josie ok?"
+      },
+      {
+       "from": "Nell",
+       "text": "der rettungswagen hat sie. sie hat die ganze treppe hoch meine hand gehalten"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom hat ihr aus dem bezirksgefängnis geschrieben. eine zeile"
+      },
+      {
+       "from": "Nell",
+       "text": "'Ich bin nicht böse. Komm nach Hause, wenn es dir leidtut.'"
+      }
+     ],
+     "ending": "Kein Poststempel"
+    },
+    "denver": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "Josie ist gerade an Moms arm die kellertreppe hochgekommen"
+      },
+      {
+       "from": "Nell",
+       "text": "haare gebürstet. in Moms blauer strickjacke"
+      },
+      {
+       "from": "Ruben",
+       "text": "JOSIE?"
+      },
+      {
+       "from": "Nell",
+       "text": "sie hat alle angelächelt und gesagt 'tut mir leid. bin gestern abend aus Denver zurück. ich hab nur geschlafen'"
+      },
+      {
+       "from": "Nell",
+       "text": "sie sieht mich nicht an"
+      },
+      {
+       "from": "Nell",
+       "text": "der deputy hat sich entschuldigt. bei Mom"
+      },
+      {
+       "from": "Nell",
+       "text": "Josie wohnt jetzt bei Mom. sie sagt, so ist es einfacher. sie geht nicht ran, wenn ich anrufe"
+      },
+      {
+       "from": "Nell",
+       "text": "heute morgen hat sie mir ein foto von der treppe geschickt. das familienfoto hängt wieder. neuer rahmen"
+      },
+      {
+       "from": "Nell",
+       "text": "sie ist drauf. ich bin der ärmel"
+      }
+     ],
+     "ending": "Denver"
+    },
+    "visiting": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "sie hat auf meine knie geschaut. kellerstaub. sie wusste es"
+      },
+      {
+       "from": "Nell",
+       "text": "Josie wacht nicht auf"
+      },
+      {
+       "from": "Ruben",
+       "text": "atmet sie??"
+      },
+      {
+       "from": "Nell",
+       "text": "kaum. die sanitäter tragen sie die kellertreppe hoch. das röhrchen aus der apothekentüte ist fast leer"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom weint. echte tränen. 'sie war so down seit Denver. sie muss meine tabletten gefunden haben'"
+      },
+      {
+       "from": "Nell",
+       "text": "intensivstation. sie sagen, es kann tage dauern, bis sie aufwacht. wenn überhaupt"
+      },
+      {
+       "from": "Nell",
+       "text": "ein detective hat mich zweimal angerufen. ich hab ihm alles erzählt"
+      },
+      {
+       "from": "Nell",
+       "text": "aber es darf immer nur eine von uns bei ihr sitzen. Mom war zuerst da"
+      },
+      {
+       "from": "Nell",
+       "text": "die schwester sagt, sie liest ihr die postkarte vor. immer und immer wieder"
+      }
+     ],
+     "ending": "Besuchszeit"
+    }
+   },
+   "messages": [
+    {
+     "from": "Nell",
+     "text": "Ruben. jedes foto von Josie in diesem haus ist weg"
+    },
+    {
+     "from": "Nell",
+     "text": "nicht umgehängt. weg. die nägel sind noch in den wänden"
+    },
+    {
+     "from": "Ruben",
+     "text": "moment, du bist schon bei deiner mom? alles ok?"
+    },
+    {
+     "from": "Nell",
+     "text": "versteck mich in ihrem bad. am tisch müssen alle ihr handy in einen korb legen"
+    },
+    {
+     "from": "Nell",
+     "text": "das große familienfoto an der treppe hat einen neuen rahmen. sie hat Josie rausgeschnitten. am rand sieht man noch ihren ärmel"
+    },
+    {
+     "from": "Ruben",
+     "text": "Nell, der deputy hat mir am telefon was erzählt. deine mom hat selbst bei denen angerufen. einen tag BEVOR ich Josie vermisst gemeldet hab"
+    },
+    {
+     "from": "Nell",
+     "text": "sie hat mir die postkarte gezeigt. hängt am kühlschrank. 'Denver ist wunderschön, macht euch keine sorgen! J'"
+    },
+    {
+     "from": "Ruben",
+     "text": "ist da ein poststempel drauf?"
+    },
+    {
+     "from": "Nell",
+     "text": "nein. auch keine briefmarke. gar nichts"
+    },
+    {
+     "from": "Nell",
+     "text": "sie hat zweimal mittagessen gemacht. das zweite steht auf einem tablett. rinde abgeschnitten. ein kleiner papierbecher mit tabletten"
+    },
+    {
+     "from": "Ruben",
+     "text": "Josie isst keine rinde. die hebt sie für Pretzel auf"
+    },
+    {
+     "from": "Nell",
+     "text": "Mom hat es gerade in den keller getragen. sie hat jetzt einen schlüssel am handgelenk. an so einem spiralband. sie trägt nie was an den handgelenken"
+    },
+    {
+     "from": "Nell",
+     "text": "Ruben, als ich 16 war, hat sie mich da unten über nacht in Dads altem schlagzeugraum eingesperrt. der ist schallisoliert. sie hat erst aufgemacht, als ich gesagt hab, dass es mir leidtut"
+    },
+    {
+     "from": "Ruben",
+     "text": "Frag sie, wo Josie ist. Direkt, am Tisch. Achte auf ihr Gesicht."
+    },
+    {
+     "from": "Nell",
+     "text": "ok. ich hab sie gefragt. 'Mom, wo ist Josie'"
+    },
+    {
+     "from": "Nell",
+     "text": "sie hat nicht mal aufgehört, die torte zu glasieren. 'nicht heute, schatz. ich hab geburtstag'"
+    },
+    {
+     "from": "Nell",
+     "text": "dann hat sie das spiralband vom handgelenk gestreift und mir den schlüssel in die hand gelegt"
+    },
+    {
+     "from": "Nell",
+     "text": "sie meinte 'die klappstühle sind unten, für wenn die Pikes um vier kommen. du kannst es dir ruhig ansehen.'"
+    },
+    {
+     "from": "Ruben",
+     "text": "sie WILL, dass du runtergehst?"
+    },
+    {
+     "from": "Nell",
+     "text": "nach dem schlagzeugraum hat sie mir pfannkuchen gemacht, und wir haben nie ein wort darüber geredet. ich war die brave. sie denkt, ich versteh das"
+    },
+    {
+     "from": "Ruben",
+     "text": "sie hat die postkarte geschrieben. sie hat die polizei angerufen, bevor überhaupt jemand gefragt hat. sie plant alles. warum gibt sie dir dann den schlüssel?"
+    },
+    {
+     "from": "Ruben",
+     "text": "Nimm den Schlüssel und geh runter. Wenn Josie da ist, hol sie raus. Behalt das Handy in der Hand."
+    },
+    {
+     "from": "Nell",
+     "text": "ich geh runter"
+    },
+    {
+     "from": "Nell",
+     "text": "der schlagzeugraum hat einen neuen riegel. Dads kleines fenster in der tür ist noch da"
+    },
+    {
+     "from": "Nell",
+     "text": "sie ist da drin"
+    },
+    {
+     "from": "Ruben",
+     "text": "Josie??"
+    },
+    {
+     "from": "Nell",
+     "text": "auf einer pritsche. sie hat die hand an die scheibe gelegt"
+    },
+    {
+     "from": "Nell",
+     "text": "hab aufgekriegt. sie kann kaum den kopf halten. ihre lippen sind so blass"
+    },
+    {
+     "from": "Nell",
+     "text": "sie flüstert immer wieder, dass es ihr leidtut. nicht zu mir. zur treppe"
+    },
+    {
+     "from": "Nell",
+     "text": "Mom sitzt auf der obersten stufe. hält einfach die tür"
+    },
+    {
+     "from": "Ruben",
+     "text": "Bring sie die Treppe hoch und in dein Auto. Fahr sie selbst in die Notaufnahme. Wart auf niemanden."
+    },
+    {
+     "from": "Nell",
+     "text": "sie ist im auto. angeschnallt. sie weint"
+    },
+    {
+     "from": "Nell",
+     "text": "Mom hat nicht versucht, uns aufzuhalten. als ich den motor angelassen hab, war sie schon am telefon. ganz ruhig"
+    },
+    {
+     "from": "Ruben",
+     "text": "wen ruft sie an?"
+    },
+    {
+     "from": "Nell",
+     "text": "fast d"
+    },
+    {
+     "from": "Ruben",
+     "text": "Nell?"
+    },
+    {
+     "from": "Ruben",
+     "text": "??"
+    },
+    {
+     "from": "Nell",
+     "text": "an der notaufnahme hat schon ein deputy gewartet. sie hat zuerst angerufen. sie ruft immer zuerst an"
+    },
+    {
+     "from": "Nell",
+     "text": "sie hat denen gesagt, mir 'geht es nicht gut.' Josie hat dem arzt gesagt, sie hat die tabletten selbst genommen. sie sagt dauernd, dass es ihr leidtut"
+    },
+    {
+     "from": "Nell",
+     "text": "ich sitz hinten in seinem wagen. Mom ist gerade vorgefahren. er hat ihr den schlüssel gegeben, voll mit meinen fingerabdrücken. sie hat sich das band wieder übers handgelenk gestreift"
+    }
+   ]
+  }
+ ]
+}

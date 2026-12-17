@@ -1,0 +1,703 @@
+{
+ "id": "grounded",
+ "title": "Castigada",
+ "author": "Mara Quinn",
+ "genre": "horror",
+ "fear": 3,
+ "description": "Josie dejó de contestar hace diecinueve días. Su madre dice que se fue a Denver, y hay una postal en el refrigerador que lo demuestra. Hoy mamá cumple sesenta años, todas las fotos de Josie han desaparecido de la casa, y mamá acaba de bajar una bandeja con almuerzo al sótano.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Josie, de 24 años, dejó de contestar el teléfono hace diecinueve días. Su madre dice que se fue a Denver, y la oficina del sheriff le creyó y cerró el caso. Ruben vive frente al departamento de Josie en Indianápolis, dos horas al sur, y desde entonces le da de comer a su gato. Hoy su madre cumple sesenta años en la casa familiar a las afueras de Fort Wayne, y Nell, la hermana mayor de Josie, ha venido desde Chicago para el almuerzo.",
+   "left": "Nell",
+   "right": "Ruben",
+   "wallpaper": [
+    "gift",
+    "key",
+    "envelope",
+    "stairs"
+   ],
+   "wallpaperEndings": {
+    "no_postmark": [
+     "magnifier",
+     "heart"
+    ],
+    "her_word": [
+     "car",
+     "phone"
+    ],
+    "denver": [
+     "plane",
+     "camera"
+    ],
+    "visiting": [
+     "pill",
+     "clock"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "Ruben. todas las fotos de Josie en esta casa desaparecieron"
+      },
+      {
+       "from": "Nell",
+       "text": "no las movieron. desaparecieron. los clavos siguen en las paredes"
+      },
+      {
+       "from": "Ruben",
+       "text": "espera, ¿ya estás en casa de tu mamá? ¿estás bien?"
+      },
+      {
+       "from": "Nell",
+       "text": "escondida en su baño. en la mesa obliga a todos a dejar el celular en una canasta"
+      },
+      {
+       "from": "Nell",
+       "text": "la foto familiar grande de la escalera tiene marco nuevo. recortó a Josie. todavía se ve su manga en la orilla"
+      },
+      {
+       "from": "Ruben",
+       "text": "Nell, el ayudante del sheriff me dijo algo por teléfono. tu mamá los llamó ella misma. el día ANTES de que yo reportara a Josie como desaparecida"
+      },
+      {
+       "from": "Nell",
+       "text": "me enseñó la postal. está en el refri. 'Denver es precioso, ¡no se preocupen por mí! J'"
+      },
+      {
+       "from": "Ruben",
+       "text": "¿tiene matasellos?"
+      },
+      {
+       "from": "Nell",
+       "text": "no. ni estampilla. nada"
+      },
+      {
+       "from": "Nell",
+       "text": "hizo dos almuerzos. el segundo está en una bandeja. sin orillas. un vasito de papel con pastillas"
+      },
+      {
+       "from": "Ruben",
+       "text": "Josie no se come las orillas. las guarda para Pretzel"
+      },
+      {
+       "from": "Nell",
+       "text": "mamá acaba de bajarla al sótano. ahora trae una llave en la muñeca. en uno de esos resortes de plástico. ella nunca se pone nada en las muñecas"
+      },
+      {
+       "from": "Nell",
+       "text": "Ruben, cuando yo tenía 16 me encerró toda una noche allá abajo en el viejo cuarto de batería de papá. está insonorizado. no abrió hasta que pedí perdón"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Pregúntale dónde está Josie. Directo, en la mesa. Fíjate en su cara.",
+       "next": "ask"
+      },
+      {
+       "text": "No preguntes. Actúa normal, ayuda con los platos y averigua qué abre esa llave.",
+       "next": "normal"
+      }
+     ]
+    },
+    "ask": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "ok. le pregunté. 'mamá, dónde está Josie'"
+      },
+      {
+       "from": "Nell",
+       "text": "ni dejó de betunar el pastel. 'hoy no, cariño. es mi cumpleaños'"
+      },
+      {
+       "from": "Nell",
+       "text": "luego se quitó el resorte de la muñeca y me puso la llave en la mano"
+      },
+      {
+       "from": "Nell",
+       "text": "dijo 'las sillas plegables están abajo, para cuando lleguen los Pike a las cuatro. de una vez ve.'"
+      },
+      {
+       "from": "Ruben",
+       "text": "¿QUIERE que bajes?"
+      },
+      {
+       "from": "Nell",
+       "text": "después del cuarto de batería me hizo hot cakes y nunca dijimos ni una palabra. yo era la buena. cree que voy a entender"
+      },
+      {
+       "from": "Ruben",
+       "text": "ella escribió esa postal. llamó a la policía antes de que nadie preguntara. lo planea todo. ¿entonces por qué te da la llave?"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Toma la llave y baja. Si Josie está ahí, sácala. No sueltes el celular.",
+       "next": "down"
+      },
+      {
+       "text": "Deja la llave y sal por la puerta principal. Llama al 911 desde la entrada. No le sigas el juego.",
+       "next": "driveway"
+      }
+     ]
+    },
+    "down": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "voy a bajar"
+      },
+      {
+       "from": "Nell",
+       "text": "el cuarto de batería tiene cerrojo nuevo. la ventanita de papá en la puerta sigue ahí"
+      },
+      {
+       "from": "Nell",
+       "text": "esta ahi adentro"
+      },
+      {
+       "from": "Ruben",
+       "text": "¿¿Josie??"
+      },
+      {
+       "from": "Nell",
+       "text": "en un catre. puso la mano en el vidrio"
+      },
+      {
+       "from": "Nell",
+       "text": "ya abrí. apenas puede sostener la cabeza. tiene los labios pálidos"
+      },
+      {
+       "from": "Nell",
+       "text": "no para de susurrar perdón. no a mí. a la escalera"
+      },
+      {
+       "from": "Nell",
+       "text": "mamá está sentada en el último escalón de arriba. nomás sosteniendo la puerta"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Súbela por esa escalera y métela a tu carro. Llévala tú misma a urgencias. No esperes a nadie.",
+       "next": "her_word"
+      },
+      {
+       "text": "Quédate abajo con ella. Llama al 911 desde el sótano y no te muevas hasta que un ayudante esté a tu lado.",
+       "next": "no_postmark"
+      }
+     ]
+    },
+    "driveway": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "dejé la llave en la barra y me salí"
+      },
+      {
+       "from": "Nell",
+       "text": "no dijo ni una palabra. nomás se volvió a poner el resorte en la muñeca"
+      },
+      {
+       "from": "Nell",
+       "text": "en el 911 dicen que un ayudante tarda unos 25 min. la misma oficina del sheriff que cerró el caso"
+      },
+      {
+       "from": "Ruben",
+       "text": "quédate en el carro. ponle seguro"
+      },
+      {
+       "from": "Nell",
+       "text": "me estaba viendo por la ventana de la cocina. ahora la cortina está cerrada"
+      },
+      {
+       "from": "Nell",
+       "text": "acaba de prenderse la luz del sótano. la veo por el tragaluz"
+      },
+      {
+       "from": "Ruben",
+       "text": "¿qué está haciendo allá abajo?"
+      },
+      {
+       "from": "Nell",
+       "text": "lo que hizo conmigo. se sienta afuera de la puerta y habla. bien dulce. por horas. hasta que pides perdón. luego hot cakes, y nadie vuelve a decir ni una palabra"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Quédate en el carro y espera al ayudante. No vuelvas a entrar sola a su casa. Eso es lo que quiere.",
+       "next": "denver"
+      },
+      {
+       "text": "Vuelve a entrar. Párate frente a esa puerta hasta que la abra. No dejes a Josie sola con ella 25 minutos.",
+       "next": "no_postmark"
+      }
+     ]
+    },
+    "normal": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "ok. actuando normal. secando platos junto a ella"
+      },
+      {
+       "from": "Nell",
+       "text": "se quitó el resorte para tallar la charola del asado. echó la llave en la gallina de cerámica de la ventana. donde ha guardado sus anillos toda mi vida"
+      },
+      {
+       "from": "Ruben",
+       "text": "¿está ahí nomás?"
+      },
+      {
+       "from": "Nell",
+       "text": "a medio metro de mí. está tarareando"
+      },
+      {
+       "from": "Nell",
+       "text": "bolsa de farmacia en la barra. sus pastillas para dormir. tercer resurtido este mes"
+      },
+      {
+       "from": "Ruben",
+       "text": "el vasito de la bandeja"
+      },
+      {
+       "from": "Nell",
+       "text": "va a subir a cambiarse antes de que lleguen la tía Lorraine y los Pike a las 4. dice que diez minutos. la canasta de los celulares ya está en la mesa"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Toma la llave en cuanto suba. Baja y velo con tus propios ojos.",
+       "next": "hen"
+      },
+      {
+       "text": "Deja la llave. Espera a las cuatro. Una casa llena de visitas, y frente a las visitas siempre es perfecta.",
+       "next": "party"
+      }
+     ]
+    },
+    "hen": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "está arriba. la tengo"
+      },
+      {
+       "from": "Nell",
+       "text": "el cuarto de batería tiene un cerrojo nuevecito. la ventanita de papá sigue en la puerta"
+      },
+      {
+       "from": "Nell",
+       "text": "dios mío"
+      },
+      {
+       "from": "Ruben",
+       "text": "qué"
+      },
+      {
+       "from": "Nell",
+       "text": "Josie. en un catre. está tratando de sentarse"
+      },
+      {
+       "from": "Nell",
+       "text": "ya abrí. está bien ida. me preguntó si mamá está enojada"
+      },
+      {
+       "from": "Nell",
+       "text": "la vieja escotilla del sótano está aquí junto al calentador. da al patio de al lado. mi carro está justo ahí"
+      },
+      {
+       "from": "Nell",
+       "text": "crujió el piso. '¿Nell? cariño, ¿no has visto mi llave?'"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Saca a Josie por la escotilla del sótano y arranca. Ya, mientras sigue arriba.",
+       "next": "her_word"
+      },
+      {
+       "text": "Vuelve a cerrar, echa la llave en la gallina antes de que baje y llama al 911 desde tu carro. Ya la viste.",
+       "next": "visiting"
+      }
+     ]
+    },
+    "party": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "ya llegaron. la tía Lorraine y los Pike. dije que mi celular estaba muerto en el carro. lo tengo en las piernas bajo la servilleta"
+      },
+      {
+       "from": "Nell",
+       "text": "todos preguntaron dónde está Josie. mamá dijo Denver y todos nomás asintieron"
+      },
+      {
+       "from": "Ruben",
+       "text": "¿¿a nadie le parece raro??"
+      },
+      {
+       "from": "Nell",
+       "text": "la tía Lorraine dijo 'esa niña siempre fue de escaparse'"
+      },
+      {
+       "from": "Nell",
+       "text": "mamá acaba de disculparse para 'revisar algo abajo.' una rebanada de pastel en un plato. y el frasco de pastillas"
+      },
+      {
+       "from": "Ruben",
+       "text": "Nell"
+      },
+      {
+       "from": "Nell",
+       "text": "quise pararme. la tía Lorraine me jaló de vuelta a la silla. 'deja que tu mamá tenga su momento'"
+      },
+      {
+       "from": "Nell",
+       "text": "luego oí el pasador de la puerta del sótano. por dentro"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Párate, dile a toda la mesa que Josie está en el sótano y llama al 911 ahí mismo. Que todos lo oigan.",
+       "next": "denver"
+      },
+      {
+       "text": "Discúlpate, bota ese pasador con un cuchillo de mantequilla y baja tras ella. Mira qué le está dando a Josie.",
+       "next": "visiting"
+      }
+     ]
+    },
+    "her_word": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "ya está en el carro. con cinturón. está llorando"
+      },
+      {
+       "from": "Nell",
+       "text": "mamá no intentó detenernos. cuando arranqué ya estaba al teléfono. bien tranquila"
+      },
+      {
+       "from": "Ruben",
+       "text": "¿a quién le habla?"
+      },
+      {
+       "from": "Nell",
+       "text": "casi lleg"
+      },
+      {
+       "from": "Ruben",
+       "text": "¿Nell?"
+      },
+      {
+       "from": "Ruben",
+       "text": "??"
+      },
+      {
+       "from": "Nell",
+       "text": "ya había un ayudante esperando en la puerta de urgencias. ella llamó primero. siempre llama primero"
+      },
+      {
+       "from": "Nell",
+       "text": "les dijo que yo 'no estoy bien.' Josie le dijo al doctor que se tomó las pastillas ella sola. no para de pedir perdón"
+      },
+      {
+       "from": "Nell",
+       "text": "estoy atrás en su patrulla. mamá acaba de llegar. él le dio la llave, llena de mis huellas. se volvió a poner el resorte en la muñeca"
+      }
+     ],
+     "ending": "Su palabra"
+    },
+    "no_postmark": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "estoy en el piso del cuarto de batería con la cabeza de Josie en mis piernas. no me muevo hasta que lleguen"
+      },
+      {
+       "from": "Nell",
+       "text": "mamá dijo 'ándale pues. mira lo que me hiciste hacer' y se subió. la oigo tararear"
+      },
+      {
+       "from": "Nell",
+       "text": "ya llegaron. botas en el piso de la cocina"
+      },
+      {
+       "from": "Nell",
+       "text": "les está ofreciendo pastel"
+      },
+      {
+       "from": "Nell",
+       "text": "uno viene bajando. está viendo el cerrojo. el catre. el frasco de pastillas en la bandeja. el nombre de mamá en la etiqueta"
+      },
+      {
+       "from": "Ruben",
+       "text": "¿Josie está bien?"
+      },
+      {
+       "from": "Nell",
+       "text": "ya la tiene la ambulancia. me agarró la mano toda la escalera"
+      },
+      {
+       "from": "Nell",
+       "text": "mamá le escribió desde la cárcel del condado. una línea"
+      },
+      {
+       "from": "Nell",
+       "text": "'No estoy enojada. Vuelve a casa cuando pidas perdón.'"
+      }
+     ],
+     "ending": "Sin matasellos"
+    },
+    "denver": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "Josie acaba de subir la escalera del sótano del brazo de mamá"
+      },
+      {
+       "from": "Nell",
+       "text": "peinada. con el suéter azul de mamá"
+      },
+      {
+       "from": "Ruben",
+       "text": "¿JOSIE?"
+      },
+      {
+       "from": "Nell",
+       "text": "les sonrió a todos y dijo 'perdón. regresé de Denver anoche. nomás he estado durmiendo'"
+      },
+      {
+       "from": "Nell",
+       "text": "no me voltea a ver"
+      },
+      {
+       "from": "Nell",
+       "text": "el ayudante se disculpó. con mamá"
+      },
+      {
+       "from": "Nell",
+       "text": "Josie vive con mamá ahora. dice que es más fácil. no me contesta cuando le marco"
+      },
+      {
+       "from": "Nell",
+       "text": "hoy en la mañana me mandó una foto de la escalera. la foto familiar está colgada otra vez. marco nuevo"
+      },
+      {
+       "from": "Nell",
+       "text": "ella sale. yo soy la manga"
+      }
+     ],
+     "ending": "Denver"
+    },
+    "visiting": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "me vio las rodillas. polvo del sótano. supo"
+      },
+      {
+       "from": "Nell",
+       "text": "Josie no despierta"
+      },
+      {
+       "from": "Ruben",
+       "text": "¿¿está respirando??"
+      },
+      {
+       "from": "Nell",
+       "text": "apenas. los paramédicos la están subiendo por la escalera del sótano. el frasco de la bolsa de farmacia está casi vacío"
+      },
+      {
+       "from": "Nell",
+       "text": "mamá está llorando. lágrimas de verdad. 'ha estado tan deprimida desde Denver. seguro encontró mis pastillas'"
+      },
+      {
+       "from": "Nell",
+       "text": "terapia intensiva. dicen que pueden pasar días antes de que despierte. si despierta"
+      },
+      {
+       "from": "Nell",
+       "text": "un detective me ha llamado dos veces. le conté todo"
+      },
+      {
+       "from": "Nell",
+       "text": "pero solo dejan que una de nosotras se quede con ella a la vez. mamá llegó primero"
+      },
+      {
+       "from": "Nell",
+       "text": "la enfermera dice que le lee la postal. una y otra vez"
+      }
+     ],
+     "ending": "Horario de visitas"
+    }
+   },
+   "messages": [
+    {
+     "from": "Nell",
+     "text": "Ruben. todas las fotos de Josie en esta casa desaparecieron"
+    },
+    {
+     "from": "Nell",
+     "text": "no las movieron. desaparecieron. los clavos siguen en las paredes"
+    },
+    {
+     "from": "Ruben",
+     "text": "espera, ¿ya estás en casa de tu mamá? ¿estás bien?"
+    },
+    {
+     "from": "Nell",
+     "text": "escondida en su baño. en la mesa obliga a todos a dejar el celular en una canasta"
+    },
+    {
+     "from": "Nell",
+     "text": "la foto familiar grande de la escalera tiene marco nuevo. recortó a Josie. todavía se ve su manga en la orilla"
+    },
+    {
+     "from": "Ruben",
+     "text": "Nell, el ayudante del sheriff me dijo algo por teléfono. tu mamá los llamó ella misma. el día ANTES de que yo reportara a Josie como desaparecida"
+    },
+    {
+     "from": "Nell",
+     "text": "me enseñó la postal. está en el refri. 'Denver es precioso, ¡no se preocupen por mí! J'"
+    },
+    {
+     "from": "Ruben",
+     "text": "¿tiene matasellos?"
+    },
+    {
+     "from": "Nell",
+     "text": "no. ni estampilla. nada"
+    },
+    {
+     "from": "Nell",
+     "text": "hizo dos almuerzos. el segundo está en una bandeja. sin orillas. un vasito de papel con pastillas"
+    },
+    {
+     "from": "Ruben",
+     "text": "Josie no se come las orillas. las guarda para Pretzel"
+    },
+    {
+     "from": "Nell",
+     "text": "mamá acaba de bajarla al sótano. ahora trae una llave en la muñeca. en uno de esos resortes de plástico. ella nunca se pone nada en las muñecas"
+    },
+    {
+     "from": "Nell",
+     "text": "Ruben, cuando yo tenía 16 me encerró toda una noche allá abajo en el viejo cuarto de batería de papá. está insonorizado. no abrió hasta que pedí perdón"
+    },
+    {
+     "from": "Ruben",
+     "text": "Pregúntale dónde está Josie. Directo, en la mesa. Fíjate en su cara."
+    },
+    {
+     "from": "Nell",
+     "text": "ok. le pregunté. 'mamá, dónde está Josie'"
+    },
+    {
+     "from": "Nell",
+     "text": "ni dejó de betunar el pastel. 'hoy no, cariño. es mi cumpleaños'"
+    },
+    {
+     "from": "Nell",
+     "text": "luego se quitó el resorte de la muñeca y me puso la llave en la mano"
+    },
+    {
+     "from": "Nell",
+     "text": "dijo 'las sillas plegables están abajo, para cuando lleguen los Pike a las cuatro. de una vez ve.'"
+    },
+    {
+     "from": "Ruben",
+     "text": "¿QUIERE que bajes?"
+    },
+    {
+     "from": "Nell",
+     "text": "después del cuarto de batería me hizo hot cakes y nunca dijimos ni una palabra. yo era la buena. cree que voy a entender"
+    },
+    {
+     "from": "Ruben",
+     "text": "ella escribió esa postal. llamó a la policía antes de que nadie preguntara. lo planea todo. ¿entonces por qué te da la llave?"
+    },
+    {
+     "from": "Ruben",
+     "text": "Toma la llave y baja. Si Josie está ahí, sácala. No sueltes el celular."
+    },
+    {
+     "from": "Nell",
+     "text": "voy a bajar"
+    },
+    {
+     "from": "Nell",
+     "text": "el cuarto de batería tiene cerrojo nuevo. la ventanita de papá en la puerta sigue ahí"
+    },
+    {
+     "from": "Nell",
+     "text": "esta ahi adentro"
+    },
+    {
+     "from": "Ruben",
+     "text": "¿¿Josie??"
+    },
+    {
+     "from": "Nell",
+     "text": "en un catre. puso la mano en el vidrio"
+    },
+    {
+     "from": "Nell",
+     "text": "ya abrí. apenas puede sostener la cabeza. tiene los labios pálidos"
+    },
+    {
+     "from": "Nell",
+     "text": "no para de susurrar perdón. no a mí. a la escalera"
+    },
+    {
+     "from": "Nell",
+     "text": "mamá está sentada en el último escalón de arriba. nomás sosteniendo la puerta"
+    },
+    {
+     "from": "Ruben",
+     "text": "Súbela por esa escalera y métela a tu carro. Llévala tú misma a urgencias. No esperes a nadie."
+    },
+    {
+     "from": "Nell",
+     "text": "ya está en el carro. con cinturón. está llorando"
+    },
+    {
+     "from": "Nell",
+     "text": "mamá no intentó detenernos. cuando arranqué ya estaba al teléfono. bien tranquila"
+    },
+    {
+     "from": "Ruben",
+     "text": "¿a quién le habla?"
+    },
+    {
+     "from": "Nell",
+     "text": "casi lleg"
+    },
+    {
+     "from": "Ruben",
+     "text": "¿Nell?"
+    },
+    {
+     "from": "Ruben",
+     "text": "??"
+    },
+    {
+     "from": "Nell",
+     "text": "ya había un ayudante esperando en la puerta de urgencias. ella llamó primero. siempre llama primero"
+    },
+    {
+     "from": "Nell",
+     "text": "les dijo que yo 'no estoy bien.' Josie le dijo al doctor que se tomó las pastillas ella sola. no para de pedir perdón"
+    },
+    {
+     "from": "Nell",
+     "text": "estoy atrás en su patrulla. mamá acaba de llegar. él le dio la llave, llena de mis huellas. se volvió a poner el resorte en la muñeca"
+    }
+   ]
+  }
+ ]
+}

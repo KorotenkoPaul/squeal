@@ -8,7 +8,7 @@
  "interactive": true,
  "parts": [
   {
-   "prologue": "Josie, 24, stopped answering her phone nineteen days ago. Her mother says she ran off to Denver, and the sheriff's office agreed and closed the file. Ruben lives across the hall from Josie in Indianapolis and has been feeding her cat ever since. Today is her mother's sixtieth birthday, and Josie's big sister Nell has driven down from Chicago for lunch.",
+   "prologue": "Josie, 24, stopped answering her phone nineteen days ago. Her mother says she ran off to Denver, and the sheriff's office agreed and closed the file. Ruben lives across the hall from Josie in Indianapolis, two hours south, and has been feeding her cat ever since. Today is her mother's sixtieth birthday at the family house outside Fort Wayne, and Josie's big sister Nell has driven in from Chicago for lunch.",
    "left": "Nell",
    "right": "Ruben",
    "wallpaper": [
@@ -232,7 +232,7 @@
        "next": "denver"
       },
       {
-       "text": "Go back in. Don't leave Josie alone with her for 25 minutes.",
+       "text": "Go back in. Stand at that door till she unlocks it. Don't leave Josie alone with her for 25 minutes.",
        "next": "no_postmark"
       }
      ]
@@ -350,15 +350,23 @@
       {
        "from": "Ruben",
        "text": "Nell"
+      },
+      {
+       "from": "Nell",
+       "text": "I started to get up. Aunt Lorraine pulled me back into my chair. 'let your mother have her moment'"
+      },
+      {
+       "from": "Nell",
+       "text": "then I heard the basement door latch. from the inside"
       }
      ],
      "choices": [
       {
-       "text": "Stand up and tell the whole table Josie's in the basement. Make them go look while she's still down there.",
+       "text": "Stand up, tell the whole table Josie's in the basement, and call 911 right there. Let them all hear it.",
        "next": "denver"
       },
       {
-       "text": "Excuse yourself and follow her down. Quietly. See what she's giving Josie before you say a word.",
+       "text": "Excuse yourself, slip that latch with a butter knife, and go down after her. See what she's giving Josie.",
        "next": "visiting"
       }
      ]
@@ -379,27 +387,27 @@
       },
       {
        "from": "Nell",
-       "text": "lights behind me"
+       "text": "almost th"
       },
       {
        "from": "Ruben",
        "text": "Nell?"
       },
       {
-       "from": "Nell",
-       "text": "they stopped me at the county road. she called first. she always calls first"
+       "from": "Ruben",
+       "text": "??"
       },
       {
        "from": "Nell",
-       "text": "she told them I'm 'not well' and I dragged my sister out of bed. my prints are all over her key"
+       "text": "a deputy was already waiting at the ER doors. she called first. she always calls first"
       },
       {
        "from": "Nell",
-       "text": "the deputy asked Josie who she wanted to go home with"
+       "text": "she told them I'm 'not well.' Josie told the doctor she took the pills herself. she keeps saying sorry"
       },
       {
        "from": "Nell",
-       "text": "she looked at me a long time. then she said Mom"
+       "text": "I'm in the back of his car. Mom just pulled in. he handed her the key, my prints all over it. she slid the coil back on her wrist"
       }
      ],
      "ending": "Her Word"
@@ -412,7 +420,7 @@
       },
       {
        "from": "Nell",
-       "text": "Mom went back up. I can hear her humming"
+       "text": "Mom said 'go on then. see what you made me do' and went back up. I can hear her humming"
       },
       {
        "from": "Nell",
@@ -453,7 +461,7 @@
       },
       {
        "from": "Nell",
-       "text": "showered. hair brushed. in Mom's blue cardigan"
+       "text": "hair brushed. in Mom's blue cardigan"
       },
       {
        "from": "Ruben",
@@ -488,6 +496,10 @@
     },
     "visiting": {
      "messages": [
+      {
+       "from": "Nell",
+       "text": "she looked at my knees. basement dust. she knew"
+      },
       {
        "from": "Nell",
        "text": "Josie won't wake up"
@@ -663,27 +675,27 @@
     },
     {
      "from": "Nell",
-     "text": "lights behind me"
+     "text": "almost th"
     },
     {
      "from": "Ruben",
      "text": "Nell?"
     },
     {
-     "from": "Nell",
-     "text": "they stopped me at the county road. she called first. she always calls first"
+     "from": "Ruben",
+     "text": "??"
     },
     {
      "from": "Nell",
-     "text": "she told them I'm 'not well' and I dragged my sister out of bed. my prints are all over her key"
+     "text": "a deputy was already waiting at the ER doors. she called first. she always calls first"
     },
     {
      "from": "Nell",
-     "text": "the deputy asked Josie who she wanted to go home with"
+     "text": "she told them I'm 'not well.' Josie told the doctor she took the pills herself. she keeps saying sorry"
     },
     {
      "from": "Nell",
-     "text": "she looked at me a long time. then she said Mom"
+     "text": "I'm in the back of his car. Mom just pulled in. he handed her the key, my prints all over it. she slid the coil back on her wrist"
     }
    ]
   }

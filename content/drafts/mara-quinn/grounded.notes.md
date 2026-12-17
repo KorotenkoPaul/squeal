@@ -1,4 +1,4 @@
-# Grounded — notes (Mara Quinn), draft 1, 2026-12-17
+# Grounded — notes (Mara Quinn), draft 2, 2026-12-17
 
 **Pitch:** A Sunday afternoon, Mom's 60th birthday, a two-story house with a basement outside Fort Wayne, Indiana. Josie (24) went quiet 19 days ago. Mom says Denver and has a postcard to prove it. Josie's photos are gone from the house, the nails are still in the walls, and Mom just carried a crustless lunch with a cup of pills down to the basement. Mom never raises her voice. She never hits anyone. She uses doors, and she waits until you say you're sorry.
 
@@ -75,3 +75,19 @@ Voice/video, for later (paid, only with the owner's "yes"): a video bubble in `d
   - her_word: car, phone
   - denver: plane, camera
   - visiting: pill, clock
+
+## Draft 2 (2026-12-17): revisions after both critics
+- **Fix 1, driveway → No Postmark.** The format has no bridge node: a node takes either choices or an ending, and a one-choice node would add a 4th choice to the path. I used the reviewer's fallback instead. The C3 text is now "Go back in. Stand at that door till she unlocks it…". A route-neutral line 2 in `no_postmark` reads "Mom said 'go on then. see what you made me do' and went back up". It fits both routes: after the unlock, and from the top step in `down`.
+- **Fix 2, plus the independent critic: the deputy in `denver`.** The party C3 now says "…and call 911 right there", so a deputy is called on both routes into Denver. "showered" is gone; "hair brushed. in Mom's blue cardigan" stays. "I'm the sleeve" and Ruben as the neighbor are kept.
+- **Fix 3 and fix 5, Her Word.** The scene moved to the ER doors: "a deputy was already waiting… she called first". Josie tells the doctor she took the pills herself and keeps saying sorry. The new final note is Nell in the back of the deputy's car while he hands Mom the key with Nell's prints on it, and "she slid the coil back on her wrist". It is no longer "she said Mom".
+- **Fix 4, Visiting Hours.** The new opening line is "she looked at my knees. basement dust. she knew", which is neutral for both routes. The party delay is planted before C3: Lorraine pulls Nell back into her chair, and the basement door is latched from the inside. The second party choice is now "slip that latch with a butter knife…", which accounts for the time Mom has alone with Josie.
+- **Fix 7.** The prologue now says the family house is outside Fort Wayne, and Indianapolis is "two hours south".
+- **Fix 9, phone-native beat, now in the text.** In `her_word`: Nell sends a cut-off fragment ("almost th"), then Ruben's "Nell?" and "??" go unanswered, then the ER.
+- **Fix 6** is a flag only. The party trappings are unchanged.
+- Every path is 40 messages including taps, with 13 before C1. Each path has 3 choices, and there are 4 endings. The doodles are unchanged and valid.
+- **Translations** de/fr/es/ru are in `content/stories/<lang>/grounded.json`. `check_translations.py` passes clean. Mom's ritual phrase stays the same throughout each language:
+  - de: "…bis es dir leidtut" / "Komm nach Hause, wenn es dir leidtut."
+  - fr: "demander pardon" / "Reviens à la maison quand tu demanderas pardon."
+  - es: "pedir perdón" / "Vuelve a casa cuando pidas perdón."
+  - ru: «попросить прощения» / «Возвращайся домой, когда попросишь прощения»
+- Titles: Hausarrest / Privée de sortie / Castigada / Наказана.

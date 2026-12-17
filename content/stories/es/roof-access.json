@@ -1,0 +1,694 @@
+{
+ "id": "roof-access",
+ "title": "Acceso al techo",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 3,
+ "description": "Luis está en el techo de una joyería de Tucson arreglando el aire acondicionado cuando dos hombres entran por la puerta trasera que él mismo dejó trabada. La caja fuerte debajo de él tiene un retardo de diez minutos. La escotilla sobre la oficina está abierta de par en par, y no saben que él está arriba. Todavía.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "En Bellamy & Rowe Jewelers se murió el aire acondicionado durante la noche, y Dee, la despachadora del taller de Luis, lo mandó para allá a las 8:30. Un cable mordido, pensó él. Lo empalmó rápido y sin mirar de cerca: es julio en Tucson, ya hace 37 grados y la tienda abre a las diez.",
+   "left": "Luis",
+   "right": "Dee",
+   "wallpaper": [
+    "lock",
+    "clock",
+    "ring"
+   ],
+   "wallpaperEndings": {
+    "cut_clean": [
+     "car",
+     "star"
+    ],
+    "scroll_up": [
+     "magnifier",
+     "sms"
+    ],
+    "insurance": [
+     "phone",
+     "heart"
+    ],
+    "fourteen_feet": [
+     "bandage",
+     "road"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "Dee llama al 911. no me llames"
+      },
+      {
+       "from": "Luis",
+       "text": "están asaltando la joyería debajo de mí. estoy en el techo"
+      },
+      {
+       "from": "Luis",
+       "text": "dos tipos, un arma. tienen a Renata en la caja fuerte. tiene retardo de 10 min"
+      },
+      {
+       "from": "Dee",
+       "text": "llamando. estás bien??"
+      },
+      {
+       "from": "Luis",
+       "text": "la escotilla está abierta justo encima de la oficina. oigo todo. la caja abre a las 9:41"
+      },
+      {
+       "from": "Luis",
+       "text": "entraron por atrás. yo trabé esa puerta para meter las herramientas"
+      },
+      {
+       "from": "Dee",
+       "text": "el 911 dice 8 min. en qué andan?"
+      },
+      {
+       "from": "Luis",
+       "text": "SUV plateada al final del callejón. un tipo adentro, motor encendido"
+      },
+      {
+       "from": "Dee",
+       "text": "ya les dije. quédate quieto ok"
+      },
+      {
+       "from": "Luis",
+       "text": "eso vibró contra la lámina. ya puse el cel en silencio. sigue escribiendo"
+      },
+      {
+       "from": "Luis",
+       "text": "él preguntó qué fue eso. Renata dijo que el aire"
+      },
+      {
+       "from": "Luis",
+       "text": "luego preguntó si hay alguien más. ella dijo que no"
+      },
+      {
+       "from": "Luis",
+       "text": "ahora el bajito viene para atrás. mi escalera está justo debajo de la escotilla. si la ve, sabe que ella mintió"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Súbela. Despacio. Centímetro a centímetro.",
+       "next": "ladder"
+      },
+      {
+       "text": "Déjala. Aléjate de esa escotilla.",
+       "next": "roofs"
+      }
+     ]
+    },
+    "ladder": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "jalando"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Luis",
+       "text": "ya está arriba. sonó una vez. se paró justo debajo de mí"
+      },
+      {
+       "from": "Luis",
+       "text": "luego fue a la puerta de atrás. pateó mi tope. vio mi van. tiene mi nombre y mi cel en el costado"
+      },
+      {
+       "from": "Luis",
+       "text": "el alto dice que si aparece alguien, ella se va con ellos"
+      },
+      {
+       "from": "Luis",
+       "text": "se prendió mi pantalla. número desconocido. sin sonido"
+      },
+      {
+       "from": "Luis",
+       "text": "es él. lo oigo por la escotilla. ándale, contesta"
+      },
+      {
+       "from": "Luis",
+       "text": "el ventilador del condensador está sonando junto a mí. lo oiría por el teléfono y encima de su cabeza"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Contesta. Dile que fuiste por refacciones.",
+       "next": "answer"
+      },
+      {
+       "text": "Deja que suene. Ni un ruido.",
+       "next": "ring"
+      }
+     ]
+    },
+    "answer": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "me arrastré al borde de enfrente. contesté. dije que un compa me recogió para ir por refacciones, que la van se queda hasta que vuelva"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis??"
+      },
+      {
+       "from": "Luis",
+       "text": "se la creyó. dijo gracias Luis. leyó mi nombre en la van"
+      },
+      {
+       "from": "Luis",
+       "text": "le dijo al alto que el del aire ya se fue. la van a dejar aquí"
+      },
+      {
+       "from": "Dee",
+       "text": "la policía está enfrente. sin torretas. todavía no cubren atrás"
+      },
+      {
+       "from": "Luis",
+       "text": "la puerta de atrás abre hacia afuera. la van está estacionada justo al lado. traigo las llaves en la bolsa"
+      },
+      {
+       "from": "Luis",
+       "text": "9:40. podría bajar la escalera por atrás y trabar esa puerta. o quedarme pegado al piso y dejar que se vayan"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Traba la puerta con la van.",
+       "next": "cut_clean"
+      },
+      {
+       "text": "Quédate pegado al piso. Que se vayan.",
+       "next": "scroll_up"
+      }
+     ]
+    },
+    "ring": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "dejé que sonara. la pantalla nomás brilló en mi mano"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Luis",
+       "text": "dice que la van está aquí y que el tipo no contesta. el alto le preguntó a Renata dónde estoy"
+      },
+      {
+       "from": "Luis",
+       "text": "ella dijo que no sabe. está llorando"
+      },
+      {
+       "from": "Luis",
+       "text": "se la llevan. el bajito está arrastrando un escritorio bajo la escotilla para asomarse"
+      },
+      {
+       "from": "Luis",
+       "text": "9:40. la puerta de atrás abre hacia afuera. la van está justo al lado. llaves en la bolsa"
+      },
+      {
+       "from": "Luis",
+       "text": "no hay tiempo de poner la escalera. el borde de atrás son cuatro metros. un contenedor abajo"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Quédate pegado al piso. La caja abre en un minuto.",
+       "next": "insurance"
+      },
+      {
+       "text": "Salta por el borde de atrás. Ve a la van.",
+       "next": "fourteen_feet"
+      }
+     ]
+    },
+    "roofs": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "voy"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Luis",
+       "text": "dos techos más allá. tirado detrás del enfriador de la pizzería"
+      },
+      {
+       "from": "Luis",
+       "text": "encontró la escalera. está gritando"
+      },
+      {
+       "from": "Luis",
+       "text": "el alto dice que ella mintió. si aparece alguien, se va con ellos"
+      },
+      {
+       "from": "Luis",
+       "text": "aquí hay una escalera de acero que baja al callejón. la SUV está en el otro extremo. el chofer ve todo el callejón"
+      },
+      {
+       "from": "Luis",
+       "text": "está subiendo por mi escalera"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Baja. Ya, antes de que asome la cabeza.",
+       "next": "down"
+      },
+      {
+       "text": "Quédate detrás del enfriador. Pegado al piso.",
+       "next": "stay"
+      }
+     ]
+    },
+    "down": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "voy"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Luis",
+       "text": "abajo. detrás de un contenedor al final del callejón"
+      },
+      {
+       "from": "Luis",
+       "text": "la puerta de atrás sigue trabada. oigo lo de adentro. Renata se encerró en el baño cuando subieron por mí"
+      },
+      {
+       "from": "Luis",
+       "text": "el bajito acaba de bajar otra vez por la escotilla. el alto grita que ya casi abre"
+      },
+      {
+       "from": "Dee",
+       "text": "la policía está enfrente. todavía no cubren atrás"
+      },
+      {
+       "from": "Luis",
+       "text": "9:40. la puerta abre hacia afuera. la van está justo al lado, llaves en la bolsa. quito el tope, me estaciono pegado, y no llegan a la SUV"
+      },
+      {
+       "from": "Luis",
+       "text": "pero son 40 metros y el chofer está viendo para acá"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Hazlo. Traba la puerta con la van.",
+       "next": "cut_clean"
+      },
+      {
+       "text": "Sal del callejón. Corre hacia la policía.",
+       "next": "scroll_up"
+      }
+     ]
+    },
+    "stay": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "detrás del enfriador"
+      },
+      {
+       "from": "Luis",
+       "text": "ya subió. lo oigo en la grava"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Dee",
+       "text": "la policía está llegando enfrente"
+      },
+      {
+       "from": "Luis",
+       "text": "está revisando detrás de cada equipo. faltan dos antes del mío"
+      },
+      {
+       "from": "Luis",
+       "text": "el borde de atrás está justo detrás de mí. cuatro metros. un contenedor abajo, tapa medio abierta"
+      },
+      {
+       "from": "Luis",
+       "text": "9:40"
+      }
+     ],
+     "choices": [
+      {
+       "text": "No te muevas. Lo van a llamar abajo cuando abra.",
+       "next": "insurance"
+      },
+      {
+       "text": "Salta por el borde. Apunta al contenedor.",
+       "next": "fourteen_feet"
+      }
+     ]
+    },
+    "cut_clean": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "en la van"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Luis",
+       "text": "está pegada a la puerta. motor apagado. estoy tirado en el piso"
+      },
+      {
+       "from": "Luis",
+       "text": "están golpeando desde adentro. no abre"
+      },
+      {
+       "from": "Dee",
+       "text": "la policía está entrando por enfrente"
+      },
+      {
+       "from": "Luis",
+       "text": "se acabó. están en el suelo enfrente. el chofer también"
+      },
+      {
+       "from": "Luis",
+       "text": "Renata está bien. está en una patrulla con el aire a todo"
+      },
+      {
+       "from": "Luis",
+       "text": "el detective acaba de bajar del techo. dice que el cable no estaba mordido. alguien lo cortó"
+      },
+      {
+       "from": "Luis",
+       "text": "mataron el aire para que el que tú mandaras trabara esa puerta"
+      }
+     ],
+     "ending": "Corte limpio"
+    },
+    "scroll_up": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "se fueron"
+      },
+      {
+       "from": "Dee",
+       "text": "se fueron??"
+      },
+      {
+       "from": "Luis",
+       "text": "por atrás. la SUV salió por el lado oeste. no había policía de ese lado"
+      },
+      {
+       "from": "Luis",
+       "text": "Renata está bien. la dejaron"
+      },
+      {
+       "from": "Luis",
+       "text": "la policía me tiene atrás en una patrulla. sin esposas. pero la puerta está cerrada"
+      },
+      {
+       "from": "Luis",
+       "text": "el detective preguntó quién me mandó aquí. dije que mi despachadora. anotó tu nombre"
+      },
+      {
+       "from": "Luis",
+       "text": "luego cómo sabían que la puerta de atrás iba a estar abierta. y por qué el cable que arreglé estaba cortado limpio. no mordido"
+      },
+      {
+       "from": "Luis",
+       "text": "quiere la orden de trabajo. quién la pidió. quiere nuestros mensajes"
+      },
+      {
+       "from": "Luis",
+       "text": "Dee sube en el chat. lo primero que te escribí después del 911 fue que yo trabé esa puerta"
+      }
+     ],
+     "ending": "Sube en el chat"
+    },
+    "insurance": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "el alto gritó que ya abrió"
+      },
+      {
+       "from": "Luis",
+       "text": "el bajito bajó otra vez"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis??"
+      },
+      {
+       "from": "Luis",
+       "text": "están saliendo por atrás. tienen a Renata"
+      },
+      {
+       "from": "Luis",
+       "text": "la subieron a la SUV. se fue"
+      },
+      {
+       "from": "Dee",
+       "text": "y la policía??"
+      },
+      {
+       "from": "Luis",
+       "text": "la persiguen. sirenas por todos lados"
+      },
+      {
+       "from": "Luis",
+       "text": "la policía me bajó del techo. su bolsa sigue en el piso de la oficina"
+      },
+      {
+       "from": "Luis",
+       "text": "su cel no deja de prenderse. su esposo. 9 llamadas perdidas"
+      }
+     ],
+     "ending": "Garantía"
+    },
+    "fourteen_feet": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "abajo"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis contéstame"
+      },
+      {
+       "from": "Luis",
+       "text": "el tobillo está mal. no me puedo parar"
+      },
+      {
+       "from": "Luis",
+       "text": "salieron por atrás. tienen a Renata"
+      },
+      {
+       "from": "Luis",
+       "text": "la SUV viene en reversa por el callejón. el alto me está mirando directo"
+      },
+      {
+       "from": "Dee",
+       "text": "arrástrate. a donde sea"
+      },
+      {
+       "from": "Luis",
+       "text": "está agachado junto a mí"
+      },
+      {
+       "from": "Luis",
+       "text": "pregunta en qué bolsa traigo las llaves de la van"
+      }
+     ],
+     "ending": "Cuatro metros"
+    }
+   },
+   "messages": [
+    {
+     "from": "Luis",
+     "text": "Dee llama al 911. no me llames"
+    },
+    {
+     "from": "Luis",
+     "text": "están asaltando la joyería debajo de mí. estoy en el techo"
+    },
+    {
+     "from": "Luis",
+     "text": "dos tipos, un arma. tienen a Renata en la caja fuerte. tiene retardo de 10 min"
+    },
+    {
+     "from": "Dee",
+     "text": "llamando. estás bien??"
+    },
+    {
+     "from": "Luis",
+     "text": "la escotilla está abierta justo encima de la oficina. oigo todo. la caja abre a las 9:41"
+    },
+    {
+     "from": "Luis",
+     "text": "entraron por atrás. yo trabé esa puerta para meter las herramientas"
+    },
+    {
+     "from": "Dee",
+     "text": "el 911 dice 8 min. en qué andan?"
+    },
+    {
+     "from": "Luis",
+     "text": "SUV plateada al final del callejón. un tipo adentro, motor encendido"
+    },
+    {
+     "from": "Dee",
+     "text": "ya les dije. quédate quieto ok"
+    },
+    {
+     "from": "Luis",
+     "text": "eso vibró contra la lámina. ya puse el cel en silencio. sigue escribiendo"
+    },
+    {
+     "from": "Luis",
+     "text": "él preguntó qué fue eso. Renata dijo que el aire"
+    },
+    {
+     "from": "Luis",
+     "text": "luego preguntó si hay alguien más. ella dijo que no"
+    },
+    {
+     "from": "Luis",
+     "text": "ahora el bajito viene para atrás. mi escalera está justo debajo de la escotilla. si la ve, sabe que ella mintió"
+    },
+    {
+     "from": "Dee",
+     "text": "Súbela. Despacio. Centímetro a centímetro."
+    },
+    {
+     "from": "Luis",
+     "text": "jalando"
+    },
+    {
+     "from": "Dee",
+     "text": "Luis?"
+    },
+    {
+     "from": "Luis",
+     "text": "ya está arriba. sonó una vez. se paró justo debajo de mí"
+    },
+    {
+     "from": "Luis",
+     "text": "luego fue a la puerta de atrás. pateó mi tope. vio mi van. tiene mi nombre y mi cel en el costado"
+    },
+    {
+     "from": "Luis",
+     "text": "el alto dice que si aparece alguien, ella se va con ellos"
+    },
+    {
+     "from": "Luis",
+     "text": "se prendió mi pantalla. número desconocido. sin sonido"
+    },
+    {
+     "from": "Luis",
+     "text": "es él. lo oigo por la escotilla. ándale, contesta"
+    },
+    {
+     "from": "Luis",
+     "text": "el ventilador del condensador está sonando junto a mí. lo oiría por el teléfono y encima de su cabeza"
+    },
+    {
+     "from": "Dee",
+     "text": "Contesta. Dile que fuiste por refacciones."
+    },
+    {
+     "from": "Luis",
+     "text": "me arrastré al borde de enfrente. contesté. dije que un compa me recogió para ir por refacciones, que la van se queda hasta que vuelva"
+    },
+    {
+     "from": "Dee",
+     "text": "Luis??"
+    },
+    {
+     "from": "Luis",
+     "text": "se la creyó. dijo gracias Luis. leyó mi nombre en la van"
+    },
+    {
+     "from": "Luis",
+     "text": "le dijo al alto que el del aire ya se fue. la van a dejar aquí"
+    },
+    {
+     "from": "Dee",
+     "text": "la policía está enfrente. sin torretas. todavía no cubren atrás"
+    },
+    {
+     "from": "Luis",
+     "text": "la puerta de atrás abre hacia afuera. la van está estacionada justo al lado. traigo las llaves en la bolsa"
+    },
+    {
+     "from": "Luis",
+     "text": "9:40. podría bajar la escalera por atrás y trabar esa puerta. o quedarme pegado al piso y dejar que se vayan"
+    },
+    {
+     "from": "Dee",
+     "text": "Traba la puerta con la van."
+    },
+    {
+     "from": "Luis",
+     "text": "en la van"
+    },
+    {
+     "from": "Dee",
+     "text": "Luis?"
+    },
+    {
+     "from": "Luis",
+     "text": "está pegada a la puerta. motor apagado. estoy tirado en el piso"
+    },
+    {
+     "from": "Luis",
+     "text": "están golpeando desde adentro. no abre"
+    },
+    {
+     "from": "Dee",
+     "text": "la policía está entrando por enfrente"
+    },
+    {
+     "from": "Luis",
+     "text": "se acabó. están en el suelo enfrente. el chofer también"
+    },
+    {
+     "from": "Luis",
+     "text": "Renata está bien. está en una patrulla con el aire a todo"
+    },
+    {
+     "from": "Luis",
+     "text": "el detective acaba de bajar del techo. dice que el cable no estaba mordido. alguien lo cortó"
+    },
+    {
+     "from": "Luis",
+     "text": "mataron el aire para que el que tú mandaras trabara esa puerta"
+    }
+   ]
+  }
+ ]
+}

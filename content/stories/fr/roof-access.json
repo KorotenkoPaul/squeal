@@ -1,0 +1,694 @@
+{
+ "id": "roof-access",
+ "title": "Accès toit",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 3,
+ "description": "Luis répare la clim sur le toit d'une bijouterie de Tucson quand deux hommes entrent par la porte de derrière, celle qu'il a lui-même calée ouverte. Sous lui, le coffre est sur une temporisation de dix minutes. La trappe au-dessus du bureau est grande ouverte, et ils ne savent pas qu'il est là-haut. Pas encore.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Chez Bellamy & Rowe Jewelers, la clim a lâché pendant la nuit, et Dee, la répartitrice de la boîte de Luis, l'y a envoyé pour 8 h 30. Un fil rongé, s'est-il dit. Il l'a raccordé vite fait sans regarder de près : juillet à Tucson, déjà 37 degrés, et la boutique ouvre à dix heures.",
+   "left": "Luis",
+   "right": "Dee",
+   "wallpaper": [
+    "lock",
+    "clock",
+    "ring"
+   ],
+   "wallpaperEndings": {
+    "cut_clean": [
+     "car",
+     "star"
+    ],
+    "scroll_up": [
+     "magnifier",
+     "sms"
+    ],
+    "insurance": [
+     "phone",
+     "heart"
+    ],
+    "fourteen_feet": [
+     "bandage",
+     "road"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "Dee appelle le 911. m'appelle pas"
+      },
+      {
+       "from": "Luis",
+       "text": "la bijouterie sous moi se fait braquer. je suis sur le toit"
+      },
+      {
+       "from": "Luis",
+       "text": "deux types, une arme. ils tiennent Renata devant le coffre. temporisation 10 min"
+      },
+      {
+       "from": "Dee",
+       "text": "j'appelle. ça va toi ??"
+      },
+      {
+       "from": "Luis",
+       "text": "la trappe est ouverte pile au-dessus du bureau. j'entends tout. le coffre s'ouvre à 9:41"
+      },
+      {
+       "from": "Luis",
+       "text": "ils sont entrés par derrière. c'est moi qui ai calé la porte pour mes outils"
+      },
+      {
+       "from": "Dee",
+       "text": "le 911 dit 8 min. ils roulent en quoi ?"
+      },
+      {
+       "from": "Luis",
+       "text": "SUV gris métal au bout de la ruelle. un mec dedans, moteur allumé"
+      },
+      {
+       "from": "Dee",
+       "text": "transmis. bouge pas ok"
+      },
+      {
+       "from": "Luis",
+       "text": "ça a vibré sur la tôle. téléphone en silencieux maintenant. continue d'écrire"
+      },
+      {
+       "from": "Luis",
+       "text": "il a demandé c'était quoi. Renata a dit la clim"
+      },
+      {
+       "from": "Luis",
+       "text": "puis il a demandé s'il y avait quelqu'un d'autre. elle a dit non"
+      },
+      {
+       "from": "Luis",
+       "text": "là le petit vient vers l'arrière. mon escabeau est juste sous la trappe. s'il le voit, il sait qu'elle a menti"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Remonte-le. Doucement. Centimètre par centimètre.",
+       "next": "ladder"
+      },
+      {
+       "text": "Laisse-le. Éloigne-toi de la trappe.",
+       "next": "roofs"
+      }
+     ]
+    },
+    "ladder": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "je tire"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis ?"
+      },
+      {
+       "from": "Luis",
+       "text": "il est en haut. a cogné une fois. il s'est arrêté juste sous moi"
+      },
+      {
+       "from": "Luis",
+       "text": "puis il est allé à la porte de derrière. a dégagé ma cale d'un coup de pied. a vu mon van. mon nom et mon portable sont écrits dessus"
+      },
+      {
+       "from": "Luis",
+       "text": "le grand dit que si quelqu'un se pointe, elle part avec eux"
+      },
+      {
+       "from": "Luis",
+       "text": "mon écran vient de s'allumer. numéro inconnu. pas de son"
+      },
+      {
+       "from": "Luis",
+       "text": "c'est lui. je l'entends par la trappe. allez, décroche"
+      },
+      {
+       "from": "Luis",
+       "text": "le ventilo du condenseur tourne juste à côté de moi. il l'entendrait au téléphone et au-dessus de sa tête"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Décroche. Dis que t'es parti chercher des pièces.",
+       "next": "answer"
+      },
+      {
+       "text": "Laisse sonner. Pas un bruit.",
+       "next": "ring"
+      }
+     ]
+    },
+    "answer": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "rampé jusqu'au bord de devant. décroché. dit qu'un pote m'a pris pour aller chercher des pièces, le van reste là jusqu'à mon retour"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis ??"
+      },
+      {
+       "from": "Luis",
+       "text": "il a gobé. il a dit merci Luis. il a lu mon nom sur le van"
+      },
+      {
+       "from": "Luis",
+       "text": "il a dit au grand que le gars de la clim est parti. ils la laissent ici"
+      },
+      {
+       "from": "Dee",
+       "text": "les flics sont devant. sans gyrophare. l'arrière est pas encore couvert"
+      },
+      {
+       "from": "Luis",
+       "text": "la porte de derrière s'ouvre vers l'extérieur. le van est garé juste à côté. j'ai les clés dans ma poche"
+      },
+      {
+       "from": "Luis",
+       "text": "9:40. je pourrais descendre l'escabeau par derrière et bloquer cette porte. ou rester à plat et les laisser filer"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Bloque la porte avec le van.",
+       "next": "cut_clean"
+      },
+      {
+       "text": "Reste à plat. Laisse-les partir.",
+       "next": "scroll_up"
+      }
+     ]
+    },
+    "ring": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "laissé sonner. l'écran a juste brillé dans ma main"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis ?"
+      },
+      {
+       "from": "Luis",
+       "text": "il dit que le van est là, que le mec répond pas. le grand a demandé à Renata où je suis"
+      },
+      {
+       "from": "Luis",
+       "text": "elle a dit qu'elle sait pas. elle pleure"
+      },
+      {
+       "from": "Luis",
+       "text": "ils l'emmènent. le petit traîne un bureau sous la trappe pour regarder ici"
+      },
+      {
+       "from": "Luis",
+       "text": "9:40. la porte de derrière s'ouvre vers l'extérieur. le van est juste à côté. clés dans ma poche"
+      },
+      {
+       "from": "Luis",
+       "text": "pas le temps de poser l'escabeau. le bord arrière fait quatre mètres. une benne en dessous"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Reste à plat. Le coffre s'ouvre dans une minute.",
+       "next": "insurance"
+      },
+      {
+       "text": "Saute par le bord arrière. File au van.",
+       "next": "fourteen_feet"
+      }
+     ]
+    },
+    "roofs": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "j'y vais"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis ?"
+      },
+      {
+       "from": "Luis",
+       "text": "deux toits plus loin. à plat derrière le groupe froid de la pizzeria"
+      },
+      {
+       "from": "Luis",
+       "text": "il a trouvé l'escabeau. il gueule"
+      },
+      {
+       "from": "Luis",
+       "text": "le grand dit qu'elle a menti. si quelqu'un se pointe, elle part avec eux"
+      },
+      {
+       "from": "Luis",
+       "text": "y a une échelle en acier qui descend dans la ruelle juste là. le SUV est à l'autre bout. le chauffeur voit toute la ruelle"
+      },
+      {
+       "from": "Luis",
+       "text": "il monte à mon escabeau"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Descends. Maintenant, avant qu'il sorte la tête.",
+       "next": "down"
+      },
+      {
+       "text": "Reste derrière le groupe froid. À plat.",
+       "next": "stay"
+      }
+     ]
+    },
+    "down": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "j'y vais"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis ?"
+      },
+      {
+       "from": "Luis",
+       "text": "en bas. derrière une benne au bout de la ruelle"
+      },
+      {
+       "from": "Luis",
+       "text": "la porte de derrière est toujours calée. j'entends l'intérieur. Renata s'est enfermée dans les toilettes quand ils sont montés me chercher"
+      },
+      {
+       "from": "Luis",
+       "text": "le petit vient de redescendre par la trappe. le grand crie que ça va s'ouvrir"
+      },
+      {
+       "from": "Dee",
+       "text": "les flics sont devant. l'arrière est pas encore couvert"
+      },
+      {
+       "from": "Luis",
+       "text": "9:40. la porte s'ouvre vers l'extérieur. le van est juste à côté, clés dans ma poche. je vire la cale, je me gare contre, ils atteindront jamais le SUV"
+      },
+      {
+       "from": "Luis",
+       "text": "mais y a 40 mètres et le chauffeur regarde vers moi"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Vas-y. Bloque la porte avec le van.",
+       "next": "cut_clean"
+      },
+      {
+       "text": "Sors de la ruelle. Cours vers les flics.",
+       "next": "scroll_up"
+      }
+     ]
+    },
+    "stay": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "derrière le groupe froid"
+      },
+      {
+       "from": "Luis",
+       "text": "il est en haut. je l'entends sur le gravier"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis ?"
+      },
+      {
+       "from": "Dee",
+       "text": "les flics arrivent devant"
+      },
+      {
+       "from": "Luis",
+       "text": "il regarde derrière chaque unité. encore deux avant la mienne"
+      },
+      {
+       "from": "Luis",
+       "text": "le bord arrière est juste derrière moi. quatre mètres. une benne en dessous, couvercle à moitié ouvert"
+      },
+      {
+       "from": "Luis",
+       "text": "9:40"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Bouge pas. Ils l'appelleront en bas quand ça s'ouvrira.",
+       "next": "insurance"
+      },
+      {
+       "text": "Saute par le bord. Vise la benne.",
+       "next": "fourteen_feet"
+      }
+     ]
+    },
+    "cut_clean": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "dans le van"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis ?"
+      },
+      {
+       "from": "Luis",
+       "text": "il est collé à la porte. moteur coupé. je suis couché par terre"
+      },
+      {
+       "from": "Luis",
+       "text": "ils cognent de l'intérieur. ça s'ouvre pas"
+      },
+      {
+       "from": "Dee",
+       "text": "les flics entrent par devant"
+      },
+      {
+       "from": "Luis",
+       "text": "c'est fini. ils sont à terre devant. le chauffeur aussi"
+      },
+      {
+       "from": "Luis",
+       "text": "Renata va bien. elle est dans une voiture de patrouille avec la clim à fond"
+      },
+      {
+       "from": "Luis",
+       "text": "l'inspecteur vient de redescendre du toit. il dit que le fil était pas rongé. quelqu'un l'a coupé"
+      },
+      {
+       "from": "Luis",
+       "text": "ils ont tué la clim pour que celui que tu enverrais cale cette porte"
+      }
+     ],
+     "ending": "Coupé net"
+    },
+    "scroll_up": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "ils sont partis"
+      },
+      {
+       "from": "Dee",
+       "text": "partis ??"
+      },
+      {
+       "from": "Luis",
+       "text": "par derrière. le SUV est sorti par le bout ouest. pas de flics de ce côté"
+      },
+      {
+       "from": "Luis",
+       "text": "Renata va bien. ils l'ont laissée"
+      },
+      {
+       "from": "Luis",
+       "text": "les flics m'ont mis à l'arrière d'une voiture. pas menotté. mais la portière est fermée"
+      },
+      {
+       "from": "Luis",
+       "text": "l'inspecteur m'a demandé qui m'a envoyé ici. j'ai dit ma répartitrice. il a noté ton nom"
+      },
+      {
+       "from": "Luis",
+       "text": "puis comment ils savaient que la porte de derrière serait ouverte. et pourquoi le fil que j'ai réparé était coupé net. pas rongé"
+      },
+      {
+       "from": "Luis",
+       "text": "il veut le bon d'intervention. qui l'a passé. il veut nos messages"
+      },
+      {
+       "from": "Luis",
+       "text": "Dee remonte. la première chose que je t'ai écrite après le 911, c'est que j'avais calé cette porte"
+      }
+     ],
+     "ending": "Remonte"
+    },
+    "insurance": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "le grand a crié que c'est ouvert"
+      },
+      {
+       "from": "Luis",
+       "text": "le petit est redescendu"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis ??"
+      },
+      {
+       "from": "Luis",
+       "text": "ils sortent par derrière. ils ont Renata"
+      },
+      {
+       "from": "Luis",
+       "text": "ils l'ont mise dans le SUV. parti"
+      },
+      {
+       "from": "Dee",
+       "text": "les flics ??"
+      },
+      {
+       "from": "Luis",
+       "text": "ils le poursuivent. des sirènes partout maintenant"
+      },
+      {
+       "from": "Luis",
+       "text": "les flics m'ont fait descendre du toit. son sac est encore par terre dans le bureau"
+      },
+      {
+       "from": "Luis",
+       "text": "son téléphone arrête pas de s'allumer. son mari. 9 appels manqués"
+      }
+     ],
+     "ending": "Monnaie d'échange"
+    },
+    "fourteen_feet": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "en bas"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis ?"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis réponds"
+      },
+      {
+       "from": "Luis",
+       "text": "la cheville est pas normale. peux pas me lever"
+      },
+      {
+       "from": "Luis",
+       "text": "ils sont sortis par derrière. ils ont Renata"
+      },
+      {
+       "from": "Luis",
+       "text": "le SUV remonte la ruelle en marche arrière. le grand me regarde droit dans les yeux"
+      },
+      {
+       "from": "Dee",
+       "text": "rampe. n'importe où"
+      },
+      {
+       "from": "Luis",
+       "text": "il est accroupi à côté de moi"
+      },
+      {
+       "from": "Luis",
+       "text": "il demande dans quelle poche sont les clés du van"
+      }
+     ],
+     "ending": "Quatre mètres"
+    }
+   },
+   "messages": [
+    {
+     "from": "Luis",
+     "text": "Dee appelle le 911. m'appelle pas"
+    },
+    {
+     "from": "Luis",
+     "text": "la bijouterie sous moi se fait braquer. je suis sur le toit"
+    },
+    {
+     "from": "Luis",
+     "text": "deux types, une arme. ils tiennent Renata devant le coffre. temporisation 10 min"
+    },
+    {
+     "from": "Dee",
+     "text": "j'appelle. ça va toi ??"
+    },
+    {
+     "from": "Luis",
+     "text": "la trappe est ouverte pile au-dessus du bureau. j'entends tout. le coffre s'ouvre à 9:41"
+    },
+    {
+     "from": "Luis",
+     "text": "ils sont entrés par derrière. c'est moi qui ai calé la porte pour mes outils"
+    },
+    {
+     "from": "Dee",
+     "text": "le 911 dit 8 min. ils roulent en quoi ?"
+    },
+    {
+     "from": "Luis",
+     "text": "SUV gris métal au bout de la ruelle. un mec dedans, moteur allumé"
+    },
+    {
+     "from": "Dee",
+     "text": "transmis. bouge pas ok"
+    },
+    {
+     "from": "Luis",
+     "text": "ça a vibré sur la tôle. téléphone en silencieux maintenant. continue d'écrire"
+    },
+    {
+     "from": "Luis",
+     "text": "il a demandé c'était quoi. Renata a dit la clim"
+    },
+    {
+     "from": "Luis",
+     "text": "puis il a demandé s'il y avait quelqu'un d'autre. elle a dit non"
+    },
+    {
+     "from": "Luis",
+     "text": "là le petit vient vers l'arrière. mon escabeau est juste sous la trappe. s'il le voit, il sait qu'elle a menti"
+    },
+    {
+     "from": "Dee",
+     "text": "Remonte-le. Doucement. Centimètre par centimètre."
+    },
+    {
+     "from": "Luis",
+     "text": "je tire"
+    },
+    {
+     "from": "Dee",
+     "text": "Luis ?"
+    },
+    {
+     "from": "Luis",
+     "text": "il est en haut. a cogné une fois. il s'est arrêté juste sous moi"
+    },
+    {
+     "from": "Luis",
+     "text": "puis il est allé à la porte de derrière. a dégagé ma cale d'un coup de pied. a vu mon van. mon nom et mon portable sont écrits dessus"
+    },
+    {
+     "from": "Luis",
+     "text": "le grand dit que si quelqu'un se pointe, elle part avec eux"
+    },
+    {
+     "from": "Luis",
+     "text": "mon écran vient de s'allumer. numéro inconnu. pas de son"
+    },
+    {
+     "from": "Luis",
+     "text": "c'est lui. je l'entends par la trappe. allez, décroche"
+    },
+    {
+     "from": "Luis",
+     "text": "le ventilo du condenseur tourne juste à côté de moi. il l'entendrait au téléphone et au-dessus de sa tête"
+    },
+    {
+     "from": "Dee",
+     "text": "Décroche. Dis que t'es parti chercher des pièces."
+    },
+    {
+     "from": "Luis",
+     "text": "rampé jusqu'au bord de devant. décroché. dit qu'un pote m'a pris pour aller chercher des pièces, le van reste là jusqu'à mon retour"
+    },
+    {
+     "from": "Dee",
+     "text": "Luis ??"
+    },
+    {
+     "from": "Luis",
+     "text": "il a gobé. il a dit merci Luis. il a lu mon nom sur le van"
+    },
+    {
+     "from": "Luis",
+     "text": "il a dit au grand que le gars de la clim est parti. ils la laissent ici"
+    },
+    {
+     "from": "Dee",
+     "text": "les flics sont devant. sans gyrophare. l'arrière est pas encore couvert"
+    },
+    {
+     "from": "Luis",
+     "text": "la porte de derrière s'ouvre vers l'extérieur. le van est garé juste à côté. j'ai les clés dans ma poche"
+    },
+    {
+     "from": "Luis",
+     "text": "9:40. je pourrais descendre l'escabeau par derrière et bloquer cette porte. ou rester à plat et les laisser filer"
+    },
+    {
+     "from": "Dee",
+     "text": "Bloque la porte avec le van."
+    },
+    {
+     "from": "Luis",
+     "text": "dans le van"
+    },
+    {
+     "from": "Dee",
+     "text": "Luis ?"
+    },
+    {
+     "from": "Luis",
+     "text": "il est collé à la porte. moteur coupé. je suis couché par terre"
+    },
+    {
+     "from": "Luis",
+     "text": "ils cognent de l'intérieur. ça s'ouvre pas"
+    },
+    {
+     "from": "Dee",
+     "text": "les flics entrent par devant"
+    },
+    {
+     "from": "Luis",
+     "text": "c'est fini. ils sont à terre devant. le chauffeur aussi"
+    },
+    {
+     "from": "Luis",
+     "text": "Renata va bien. elle est dans une voiture de patrouille avec la clim à fond"
+    },
+    {
+     "from": "Luis",
+     "text": "l'inspecteur vient de redescendre du toit. il dit que le fil était pas rongé. quelqu'un l'a coupé"
+    },
+    {
+     "from": "Luis",
+     "text": "ils ont tué la clim pour que celui que tu enverrais cale cette porte"
+    }
+   ]
+  }
+ ]
+}

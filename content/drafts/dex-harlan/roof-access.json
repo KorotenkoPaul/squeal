@@ -8,7 +8,7 @@
  "interactive": true,
  "parts": [
   {
-   "prologue": "Bellamy & Rowe Jewelers lost its air conditioning overnight. A chewed wire, Luis figured, when he climbed onto the roof at 8:30. It's July in Tucson, already 98 degrees, and the store opens at ten. Dee, his neighbor across the breezeway, is watching his dog for the day.",
+   "prologue": "Bellamy & Rowe Jewelers lost its air conditioning overnight, and Dee, the dispatcher at Luis's shop, sent him over at 8:30. A chewed wire, he figured. He spliced it fast and didn't look close: it's July in Tucson, already 98 degrees, and the store opens at ten.",
    "left": "Luis",
    "right": "Dee",
    "wallpaper": [
@@ -76,7 +76,7 @@
       },
       {
        "from": "Luis",
-       "text": "that buzzed on the metal"
+       "text": "that buzzed on the metal. phone's on silent now. keep texting"
       },
       {
        "from": "Luis",
@@ -126,7 +126,7 @@
       },
       {
        "from": "Luis",
-       "text": "my screen just lit up. unknown number"
+       "text": "my screen just lit up. unknown number. no sound"
       },
       {
        "from": "Luis",
@@ -139,7 +139,7 @@
      ],
      "choices": [
       {
-       "text": "Answer. Tell him you're across town.",
+       "text": "Answer. Tell him you're out on a parts run.",
        "next": "answer"
       },
       {
@@ -152,7 +152,7 @@
      "messages": [
       {
        "from": "Luis",
-       "text": "crawled to the front edge. answered. said I'm at the parts house across town"
+       "text": "crawled to the front edge. answered. said a buddy picked me up for a parts run, van stays till I'm back"
       },
       {
        "from": "Dee",
@@ -194,11 +194,7 @@
      "messages": [
       {
        "from": "Luis",
-       "text": "letting it ring"
-      },
-      {
-       "from": "Luis",
-       "text": "stopped"
+       "text": "let it ring out. screen just glowed in my hand"
       },
       {
        "from": "Dee",
@@ -218,7 +214,11 @@
       },
       {
        "from": "Luis",
-       "text": "9:40. back door opens out. van's right by it. keys in my pocket. ladder's up here with me"
+       "text": "9:40. back door opens out. van's right by it. keys in my pocket"
+      },
+      {
+       "from": "Luis",
+       "text": "no time to set the ladder. back edge is 14 ft. dumpster under it"
       }
      ],
      "choices": [
@@ -227,7 +227,7 @@
        "next": "insurance"
       },
       {
-       "text": "Get down the back. Jam the door with the van.",
+       "text": "Go over the back edge. Get to the van.",
        "next": "fourteen_feet"
       }
      ]
@@ -290,11 +290,11 @@
       },
       {
        "from": "Luis",
-       "text": "short one's up on the roof now. walking"
+       "text": "back door's still propped. I can hear in. Renata locked herself in the restroom when they went up after me"
       },
       {
        "from": "Luis",
-       "text": "back door opens out. my van's parked right next to it. keys in my pocket"
+       "text": "short one just dropped back through the hatch. tall one's yelling it's almost open"
       },
       {
        "from": "Dee",
@@ -302,11 +302,11 @@
       },
       {
        "from": "Luis",
-       "text": "9:40. if I jam that door they can't get to the SUV"
+       "text": "9:40. door opens out. van's right by it, keys in my pocket. kick the block, park on it, they can't get to the SUV"
       },
       {
        "from": "Luis",
-       "text": "but the van's 40 yards. driver's facing me. so's the guy on the roof"
+       "text": "but it's 40 yards and the driver's facing me"
       }
      ],
      "choices": [
@@ -398,7 +398,7 @@
       },
       {
        "from": "Luis",
-       "text": "they killed the AC so whoever came to fix it would prop that door"
+       "text": "they killed the AC so whoever you sent would prop that door"
       }
      ],
      "ending": "Cut Clean"
@@ -427,15 +427,15 @@
       },
       {
        "from": "Luis",
-       "text": "detective keeps asking how they knew the back door would be open"
+       "text": "detective asked who sent me here. I said my dispatcher. he wrote your name down"
       },
       {
        "from": "Luis",
-       "text": "and why the wire I fixed was cut clean. not chewed"
+       "text": "then how they knew the back door would be open. and why the wire I fixed was cut clean. not chewed"
       },
       {
        "from": "Luis",
-       "text": "he wants your number. he wants our texts"
+       "text": "he wants the work order. who called it in. he wants our texts"
       },
       {
        "from": "Luis",
@@ -480,7 +480,7 @@
       },
       {
        "from": "Luis",
-       "text": "her phone keeps lighting up. Hector. 9 missed calls"
+       "text": "her phone keeps lighting up. her husband. 9 missed calls"
       }
      ],
      "ending": "Insurance"
@@ -566,7 +566,7 @@
     },
     {
      "from": "Luis",
-     "text": "that buzzed on the metal"
+     "text": "that buzzed on the metal. phone's on silent now. keep texting"
     },
     {
      "from": "Luis",
@@ -606,7 +606,7 @@
     },
     {
      "from": "Luis",
-     "text": "my screen just lit up. unknown number"
+     "text": "my screen just lit up. unknown number. no sound"
     },
     {
      "from": "Luis",
@@ -618,11 +618,11 @@
     },
     {
      "from": "Dee",
-     "text": "Answer. Tell him you're across town."
+     "text": "Answer. Tell him you're out on a parts run."
     },
     {
      "from": "Luis",
-     "text": "crawled to the front edge. answered. said I'm at the parts house across town"
+     "text": "crawled to the front edge. answered. said a buddy picked me up for a parts run, van stays till I'm back"
     },
     {
      "from": "Dee",
@@ -686,7 +686,7 @@
     },
     {
      "from": "Luis",
-     "text": "they killed the AC so whoever came to fix it would prop that door"
+     "text": "they killed the AC so whoever you sent would prop that door"
     }
    ]
   }

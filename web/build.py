@@ -35,6 +35,7 @@ COVERS = {  # web/covers/*.jpg from the owner's "Messed images" folder
     "sublet": "behind-blinds", "do-not-disturb": "half-lit-face", "call-light": "teal-face",
     "birdie": "night-couple", "lake-talks": "foggy-cabin",
     "pink-boots": "forest-path", "prodigal": "streetlight-man", "blue-sky": "night-train", "odd-sock": "clown-hands",
+    "grounded": "laptop-dark", "roof-access": "parking-garage",
     "two-knocks": "two-knocks",   # OpenAI photo, two doors (design/covers/openai-clean/two-knocks-2-two-doors-openai.png)
 }
 # content version: a short fingerprint of what the reader actually reads (messages, branches). When a story's
@@ -61,6 +62,8 @@ COVER_FIX = {
     "prodigal": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
     "blue-sky": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
     "odd-sock": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
+    "grounded": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
+    "roof-access": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
 }
 # stories added by the writers' room without the owner: a temporary NEW badge on the tile until he reads them
 NEW = set(json.loads((ROOT / "content" / "new-stories.json").read_text()))

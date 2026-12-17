@@ -1,16 +1,18 @@
-# Roof Access — notes (Dex Harlan, draft 1, 2026-12-17)
+# Roof Access — notes (Dex Harlan, draft 2, 2026-12-17)
 
 **Setting:** Tucson, July, a weekday at 9:31 a.m., in daylight. The roof of Bellamy & Rowe Jewelers in Mesquite Plaza, a strip mall. All business names are invented.
 **Protagonist:** Luis, an HVAC tech on the roof fixing the store's AC.
-**Reader:** Dee, his neighbor across the breezeway, who is watching his dog. She is not a relative, coworker, love interest or parent. No other story uses a neighbor as the reader.
+**Reader:** Dee, the dispatcher at Luis's HVAC shop, who sent him on this call (independent critic, round 1). Not a neighbor (Grounded already uses one), relative or love interest. Being the one who dispatched him makes her part of Scroll Up: the detective asks who sent him, and wants the work order.
 **Fear:** 3. A gun is mentioned but never fired. No injuries are shown, except an ankle in one ending. The hostage is an adult. Nothing involves children.
 
 **Why he texts:** the roof hatch is open right above the office. He can hear the men, so they would hear him. Dee makes the 911 call and relays.
 
+**The wire:** Luis spliced it fast without looking close (prologue), so he could miss that it was cut.
+
 **Clocks:** Renata started the time lock at 9:31, so the safe opens at 9:41. Police are 8 minutes out and arrive silently at the front at about 9:40. Every C3 is at 9:40.
 
 ## Rules of the threat (all set up before the choices that use them)
-1. **Noise carries.** Dee's text buzzes on the metal and the robber asks about it (start). This is the cost of pulling up the ladder, of answering the call, and of the van's engine.
+1. **Noise carries.** Dee's text buzzes on the metal and the robber asks about it (start #10); Luis puts the phone on silent in the same message, so from then on texts and the robber's call only light the screen. The noise risk stays in his voice, the fan, the ladder and the engine. This is the cost of pulling up the ladder, of answering the call, and of the van's engine.
 2. **Renata lied to protect him.** "Anybody else here?" "No." (start). If they find out he's there, her lie is exposed.
 3. **"If anybody shows up, she comes with them."** The tall one says this in `ladder` and in `roofs`, before C2. It decides whether they take Renata.
 4. **They leave by the back door to a silver SUV in the alley.** Dee already gave the SUV to 911 (start). The police know that car, so in Fourteen Feet the robbers want his van keys.
@@ -35,7 +37,7 @@ Each ending is reached from 2 routes. The ending text reads correctly from both.
 |---|---|---|---|
 | **Cut Clean** (good) | fine | fine, all three robbers in custody | The wire wasn't chewed, it was cut: someone killed the AC so whoever came to fix it would prop that door. |
 | **Scroll Up** | suspected as the inside man | fine | The detective wants the texts. The first thing Luis wrote after "call 911" was that he propped the door. |
-| **Insurance** | unhurt | taken in the SUV | Her phone keeps lighting up on the office floor: Hector, 9 missed calls. |
+| **Insurance** | unhurt | taken in the SUV | Her phone keeps lighting up on the office floor: her husband, 9 missed calls. |
 | **Fourteen Feet** | down in the alley with a broken ankle | taken | The tall one crouches next to him and asks which pocket the van keys are in. |
 
 **C1 costs.** Pulling the ladder up is noisy right above them, but it hides the evidence and protects her lie. Leaving it is quiet and gets him distance, but they find out and her lie is exposed.
@@ -58,3 +60,16 @@ Each ending is reached from 2 routes. The ending text reads correctly from both.
 Every path has 39–40 messages including the choice taps. There are 13 messages before C1 and 3 choices on every path. There are 4 ending nodes (`cut_clean`, `scroll_up`, `insurance`, `fourteen_feet`), and each has wallpaper items. The doodles come from DOODLE and were checked by script. `messages` is the longest path (ladder → answer → cut_clean, 40). A grep found no clashes for these names: Luis, Dee, Renata, Hector, Bellamy, Rowe, Mesquite, or the title and ending titles.
 
 **Variety:** this is a robbery with the hero trapped above it. Nobody stalks a woman, the setting isn't nature, and no child is involved. It has no fake police, no battery countdown, no dead zone, no car at night, and the threat never texts from the victim's phone. The setting is daylight on a roof.
+
+## Revision log
+**Draft 2 (2026-12-17)**, after own critic (7.5) and the independent critic:
+- Phone on silent right after the buzz (start #10); the call in `ladder` and `ring` is silent ("no sound", "screen just glowed").
+- Reader changed from neighbor to Dee, the shop's dispatcher who sent him (prologue). Scroll Up: the detective asks who sent him, writes her name down, wants the work order and the texts. Cut Clean's last line now says "whoever you sent".
+- `down` respects the rules: the back door is still propped so he can hear in; Renata locked herself in the restroom when they went up after him; the short one dropped back through the hatch and the tall one yells it's almost open. That is the window for the van.
+- `ring` plants the 14-ft back edge and the dumpster before C3; the option is now "Go over the back edge. Get to the van."
+- `answer`: "a buddy picked me up for a parts run, van stays till I'm back" explains the van at the door; the choice now reads "Tell him you're out on a parts run."
+- Insurance: "her husband. 9 missed calls" instead of the unintroduced Hector.
+- "figured chewed": the prologue says he spliced it fast and didn't look close.
+- Counts after revision: 13 messages before C1, paths 39–40 including taps, `messages` = ladder → answer → cut_clean (40). Doodles, keys and `next` checked by script.
+
+**Translations (de, fr, es, ru):** units converted for metric readers: 98°F → 37 degrees, 14 ft → 4 m (the ending is "Vier Meter / Quatre mètres / Cuatro metros / Четыре метра"), 40 yards → 40 m. Times 9:40/9:41, "10 min", "8 min" and 911 kept. Russian names: Луис, Ди, Рената. `check_translations.py` is clean.
