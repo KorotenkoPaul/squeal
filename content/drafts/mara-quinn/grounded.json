@@ -1,0 +1,691 @@
+{
+ "id": "grounded",
+ "title": "Grounded",
+ "author": "Mara Quinn",
+ "genre": "horror",
+ "fear": 3,
+ "description": "Josie stopped answering nineteen days ago. Her mother says she ran off to Denver, and there's a postcard on the fridge to prove it. Today is Mom's sixtieth birthday, every photo of Josie is gone from the house, and Mom just carried a lunch tray down to the basement.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Josie, 24, stopped answering her phone nineteen days ago. Her mother says she ran off to Denver, and the sheriff's office agreed and closed the file. Ruben lives across the hall from Josie in Indianapolis and has been feeding her cat ever since. Today is her mother's sixtieth birthday, and Josie's big sister Nell has driven down from Chicago for lunch.",
+   "left": "Nell",
+   "right": "Ruben",
+   "wallpaper": [
+    "gift",
+    "key",
+    "envelope",
+    "stairs"
+   ],
+   "wallpaperEndings": {
+    "no_postmark": [
+     "magnifier",
+     "heart"
+    ],
+    "her_word": [
+     "car",
+     "phone"
+    ],
+    "denver": [
+     "plane",
+     "camera"
+    ],
+    "visiting": [
+     "pill",
+     "clock"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "Ruben. every picture of Josie in this house is gone"
+      },
+      {
+       "from": "Nell",
+       "text": "not moved. gone. the nails are still in the walls"
+      },
+      {
+       "from": "Ruben",
+       "text": "wait, you're at your mom's already? are you ok?"
+      },
+      {
+       "from": "Nell",
+       "text": "hiding in her bathroom. she makes everyone put their phones in a basket at the table"
+      },
+      {
+       "from": "Nell",
+       "text": "the big family picture on the stairs has a new frame. she cut Josie out. you can still see her sleeve at the edge"
+      },
+      {
+       "from": "Ruben",
+       "text": "Nell, the deputy told me something on the phone. your mom called them herself. the day BEFORE I reported Josie missing"
+      },
+      {
+       "from": "Nell",
+       "text": "she showed me the postcard. it's on the fridge. 'Denver is gorgeous, don't worry about me! J'"
+      },
+      {
+       "from": "Ruben",
+       "text": "is there a postmark?"
+      },
+      {
+       "from": "Nell",
+       "text": "no. no stamp either. nothing"
+      },
+      {
+       "from": "Nell",
+       "text": "she made two lunches. the second one's on a tray. crusts cut off. little paper cup of pills"
+      },
+      {
+       "from": "Ruben",
+       "text": "Josie doesn't eat crusts. she saves them for Pretzel"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom just carried it down to the basement. she has a key on her wrist now. on one of those coil things. she never wears anything on her wrists"
+      },
+      {
+       "from": "Nell",
+       "text": "Ruben, when I was 16 she locked me in Dad's old drum room down there overnight. it's soundproofed. she didn't open it till I said I was sorry"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ask her where Josie is. Straight out, at the table. Watch her face.",
+       "next": "ask"
+      },
+      {
+       "text": "Don't ask. Act normal, help with the dishes, and find out where that key goes.",
+       "next": "normal"
+      }
+     ]
+    },
+    "ask": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "ok. I asked her. 'Mom, where is Josie'"
+      },
+      {
+       "from": "Nell",
+       "text": "she didn't even stop frosting the cake. 'not today, honey. it's my birthday'"
+      },
+      {
+       "from": "Nell",
+       "text": "then she slid the coil off her wrist and put the key in my hand"
+      },
+      {
+       "from": "Nell",
+       "text": "she said 'the folding chairs are downstairs, for when the Pikes come at four. you might as well see.'"
+      },
+      {
+       "from": "Ruben",
+       "text": "she WANTS you down there?"
+      },
+      {
+       "from": "Nell",
+       "text": "after the drum room she made me pancakes and we never said one word about it. I was the good one. she thinks I'll understand"
+      },
+      {
+       "from": "Ruben",
+       "text": "she wrote that postcard. she called the cops before anyone asked. she plans everything. so why hand you the key?"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Take the key and go down. If Josie's there, get her out. Keep your phone in your hand.",
+       "next": "down"
+      },
+      {
+       "text": "Put the key down and walk out the front door. Call 911 from the driveway. Don't play her game.",
+       "next": "driveway"
+      }
+     ]
+    },
+    "down": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "going down"
+      },
+      {
+       "from": "Nell",
+       "text": "drum room has a new deadbolt. Dad's little window in the door is still there"
+      },
+      {
+       "from": "Nell",
+       "text": "shes in there"
+      },
+      {
+       "from": "Ruben",
+       "text": "Josie??"
+      },
+      {
+       "from": "Nell",
+       "text": "on a cot. she put her hand on the glass"
+      },
+      {
+       "from": "Nell",
+       "text": "got it open. she can barely hold her head up. her lips are so pale"
+      },
+      {
+       "from": "Nell",
+       "text": "she keeps whispering sorry. not to me. to the stairs"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom's sitting on the top step. just holding the door"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Get her up those stairs and into your car. Drive her to the ER yourself. Don't wait for anybody.",
+       "next": "her_word"
+      },
+      {
+       "text": "Stay down there with her. Call 911 from the basement and don't move till a deputy is standing next to you.",
+       "next": "no_postmark"
+      }
+     ]
+    },
+    "driveway": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "I put the key on the counter and walked out"
+      },
+      {
+       "from": "Nell",
+       "text": "she didn't say a word. just slid it back on her wrist"
+      },
+      {
+       "from": "Nell",
+       "text": "911 says a deputy's about 25 min out. same sheriff's office that closed it last time"
+      },
+      {
+       "from": "Ruben",
+       "text": "stay in your car. lock the doors"
+      },
+      {
+       "from": "Nell",
+       "text": "she was at the kitchen window watching me. now the curtain's closed"
+      },
+      {
+       "from": "Nell",
+       "text": "basement light just came on. I can see it in the window well"
+      },
+      {
+       "from": "Ruben",
+       "text": "what is she doing down there?"
+      },
+      {
+       "from": "Nell",
+       "text": "what she did with me. she sits outside the door and talks. so sweet. for hours. till you're sorry. then pancakes, and nobody ever says a word about it again"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Stay in the car and wait for the deputy. Don't walk back into her house alone. That's what she wants.",
+       "next": "denver"
+      },
+      {
+       "text": "Go back in. Don't leave Josie alone with her for 25 minutes.",
+       "next": "no_postmark"
+      }
+     ]
+    },
+    "normal": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "ok. acting normal. drying dishes next to her"
+      },
+      {
+       "from": "Nell",
+       "text": "she slipped the coil off to scrub the roasting pan. dropped the key in the ceramic hen on the windowsill. where she's kept her rings my whole life"
+      },
+      {
+       "from": "Ruben",
+       "text": "it's right there?"
+      },
+      {
+       "from": "Nell",
+       "text": "two feet from me. she's humming"
+      },
+      {
+       "from": "Nell",
+       "text": "pharmacy bag on the counter. her sleeping pills. third refill this month"
+      },
+      {
+       "from": "Ruben",
+       "text": "the cup on the tray"
+      },
+      {
+       "from": "Nell",
+       "text": "she's going up to change before Aunt Lorraine and the Pikes come at 4. says ten minutes. the phone basket's already on the table"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Take the key the second she's upstairs. Go down and see with your own eyes.",
+       "next": "hen"
+      },
+      {
+       "text": "Leave the key. Wait for four o'clock. A house full of company, and she's never anything but perfect in front of company.",
+       "next": "party"
+      }
+     ]
+    },
+    "hen": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "she's upstairs. I have it"
+      },
+      {
+       "from": "Nell",
+       "text": "drum room's got a brand new deadbolt. Dad's little window is still in the door"
+      },
+      {
+       "from": "Nell",
+       "text": "oh my god"
+      },
+      {
+       "from": "Ruben",
+       "text": "what"
+      },
+      {
+       "from": "Nell",
+       "text": "Josie. on a cot. she's trying to sit up"
+      },
+      {
+       "from": "Nell",
+       "text": "door's open. she's so out of it. she asked me if Mom is mad"
+      },
+      {
+       "from": "Nell",
+       "text": "the old cellar hatch is right here by the furnace. goes out to the side yard. my car's right there"
+      },
+      {
+       "from": "Nell",
+       "text": "floor creaked. 'Nell? honey, have you seen my key?'"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Take Josie out the cellar hatch and drive. Right now, while she's still upstairs.",
+       "next": "her_word"
+      },
+      {
+       "text": "Lock it back, drop the key in the hen before she comes down, and call 911 from your car. You've seen her now.",
+       "next": "visiting"
+      }
+     ]
+    },
+    "party": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "they're here. Aunt Lorraine and the Pikes. I said my phone was dead in the car. it's in my lap under my napkin"
+      },
+      {
+       "from": "Nell",
+       "text": "everybody asked where Josie is. Mom said Denver and they all just nodded"
+      },
+      {
+       "from": "Ruben",
+       "text": "nobody thinks that's weird??"
+      },
+      {
+       "from": "Nell",
+       "text": "Aunt Lorraine said 'that girl always did run off'"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom just excused herself to 'check on something downstairs.' slice of cake on a plate. and the pill bottle"
+      },
+      {
+       "from": "Ruben",
+       "text": "Nell"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Stand up and tell the whole table Josie's in the basement. Make them go look while she's still down there.",
+       "next": "denver"
+      },
+      {
+       "text": "Excuse yourself and follow her down. Quietly. See what she's giving Josie before you say a word.",
+       "next": "visiting"
+      }
+     ]
+    },
+    "her_word": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "she's in the car. seatbelt on. she's crying"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom didn't try to stop us. by the time I started the car she was on the phone. so calm"
+      },
+      {
+       "from": "Ruben",
+       "text": "who's she calling?"
+      },
+      {
+       "from": "Nell",
+       "text": "lights behind me"
+      },
+      {
+       "from": "Ruben",
+       "text": "Nell?"
+      },
+      {
+       "from": "Nell",
+       "text": "they stopped me at the county road. she called first. she always calls first"
+      },
+      {
+       "from": "Nell",
+       "text": "she told them I'm 'not well' and I dragged my sister out of bed. my prints are all over her key"
+      },
+      {
+       "from": "Nell",
+       "text": "the deputy asked Josie who she wanted to go home with"
+      },
+      {
+       "from": "Nell",
+       "text": "she looked at me a long time. then she said Mom"
+      }
+     ],
+     "ending": "Her Word"
+    },
+    "no_postmark": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "I'm on the drum room floor with Josie's head in my lap. not moving till they come"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom went back up. I can hear her humming"
+      },
+      {
+       "from": "Nell",
+       "text": "they're here. boots on the kitchen floor"
+      },
+      {
+       "from": "Nell",
+       "text": "she's offering them cake"
+      },
+      {
+       "from": "Nell",
+       "text": "one of them's coming down. he's looking at the deadbolt. the cot. the pill bottle on the tray. Mom's name on the label"
+      },
+      {
+       "from": "Ruben",
+       "text": "is Josie ok?"
+      },
+      {
+       "from": "Nell",
+       "text": "ambulance has her. she held my hand all the way up the stairs"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom wrote to her from county. one line"
+      },
+      {
+       "from": "Nell",
+       "text": "'I'm not angry. Come home when you're sorry.'"
+      }
+     ],
+     "ending": "No Postmark"
+    },
+    "denver": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "Josie just came up the basement stairs on Mom's arm"
+      },
+      {
+       "from": "Nell",
+       "text": "showered. hair brushed. in Mom's blue cardigan"
+      },
+      {
+       "from": "Ruben",
+       "text": "JOSIE?"
+      },
+      {
+       "from": "Nell",
+       "text": "she smiled at everybody and said 'sorry. I got back from Denver last night. I've just been sleeping'"
+      },
+      {
+       "from": "Nell",
+       "text": "she won't look at me"
+      },
+      {
+       "from": "Nell",
+       "text": "the deputy apologized. to Mom"
+      },
+      {
+       "from": "Nell",
+       "text": "Josie lives with Mom now. she says it's easier. she doesn't pick up when I call"
+      },
+      {
+       "from": "Nell",
+       "text": "this morning she sent me a picture of the stairs. the family photo's back up. new frame"
+      },
+      {
+       "from": "Nell",
+       "text": "she's in it. I'm the sleeve"
+      }
+     ],
+     "ending": "Denver"
+    },
+    "visiting": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "Josie won't wake up"
+      },
+      {
+       "from": "Ruben",
+       "text": "is she breathing??"
+      },
+      {
+       "from": "Nell",
+       "text": "barely. the EMTs are carrying her up the basement stairs. the bottle from the pharmacy bag is almost empty"
+      },
+      {
+       "from": "Nell",
+       "text": "Mom's crying. real tears. 'she's been so low since Denver. she must have found my pills'"
+      },
+      {
+       "from": "Nell",
+       "text": "ICU. they say it could be days before she wakes up. if she does"
+      },
+      {
+       "from": "Nell",
+       "text": "a detective's called me twice. I told him everything"
+      },
+      {
+       "from": "Nell",
+       "text": "but they only let one of us sit with her at a time. Mom got there first"
+      },
+      {
+       "from": "Nell",
+       "text": "the nurse says she reads her the postcard. over and over"
+      }
+     ],
+     "ending": "Visiting Hours"
+    }
+   },
+   "messages": [
+    {
+     "from": "Nell",
+     "text": "Ruben. every picture of Josie in this house is gone"
+    },
+    {
+     "from": "Nell",
+     "text": "not moved. gone. the nails are still in the walls"
+    },
+    {
+     "from": "Ruben",
+     "text": "wait, you're at your mom's already? are you ok?"
+    },
+    {
+     "from": "Nell",
+     "text": "hiding in her bathroom. she makes everyone put their phones in a basket at the table"
+    },
+    {
+     "from": "Nell",
+     "text": "the big family picture on the stairs has a new frame. she cut Josie out. you can still see her sleeve at the edge"
+    },
+    {
+     "from": "Ruben",
+     "text": "Nell, the deputy told me something on the phone. your mom called them herself. the day BEFORE I reported Josie missing"
+    },
+    {
+     "from": "Nell",
+     "text": "she showed me the postcard. it's on the fridge. 'Denver is gorgeous, don't worry about me! J'"
+    },
+    {
+     "from": "Ruben",
+     "text": "is there a postmark?"
+    },
+    {
+     "from": "Nell",
+     "text": "no. no stamp either. nothing"
+    },
+    {
+     "from": "Nell",
+     "text": "she made two lunches. the second one's on a tray. crusts cut off. little paper cup of pills"
+    },
+    {
+     "from": "Ruben",
+     "text": "Josie doesn't eat crusts. she saves them for Pretzel"
+    },
+    {
+     "from": "Nell",
+     "text": "Mom just carried it down to the basement. she has a key on her wrist now. on one of those coil things. she never wears anything on her wrists"
+    },
+    {
+     "from": "Nell",
+     "text": "Ruben, when I was 16 she locked me in Dad's old drum room down there overnight. it's soundproofed. she didn't open it till I said I was sorry"
+    },
+    {
+     "from": "Ruben",
+     "text": "Ask her where Josie is. Straight out, at the table. Watch her face."
+    },
+    {
+     "from": "Nell",
+     "text": "ok. I asked her. 'Mom, where is Josie'"
+    },
+    {
+     "from": "Nell",
+     "text": "she didn't even stop frosting the cake. 'not today, honey. it's my birthday'"
+    },
+    {
+     "from": "Nell",
+     "text": "then she slid the coil off her wrist and put the key in my hand"
+    },
+    {
+     "from": "Nell",
+     "text": "she said 'the folding chairs are downstairs, for when the Pikes come at four. you might as well see.'"
+    },
+    {
+     "from": "Ruben",
+     "text": "she WANTS you down there?"
+    },
+    {
+     "from": "Nell",
+     "text": "after the drum room she made me pancakes and we never said one word about it. I was the good one. she thinks I'll understand"
+    },
+    {
+     "from": "Ruben",
+     "text": "she wrote that postcard. she called the cops before anyone asked. she plans everything. so why hand you the key?"
+    },
+    {
+     "from": "Ruben",
+     "text": "Take the key and go down. If Josie's there, get her out. Keep your phone in your hand."
+    },
+    {
+     "from": "Nell",
+     "text": "going down"
+    },
+    {
+     "from": "Nell",
+     "text": "drum room has a new deadbolt. Dad's little window in the door is still there"
+    },
+    {
+     "from": "Nell",
+     "text": "shes in there"
+    },
+    {
+     "from": "Ruben",
+     "text": "Josie??"
+    },
+    {
+     "from": "Nell",
+     "text": "on a cot. she put her hand on the glass"
+    },
+    {
+     "from": "Nell",
+     "text": "got it open. she can barely hold her head up. her lips are so pale"
+    },
+    {
+     "from": "Nell",
+     "text": "she keeps whispering sorry. not to me. to the stairs"
+    },
+    {
+     "from": "Nell",
+     "text": "Mom's sitting on the top step. just holding the door"
+    },
+    {
+     "from": "Ruben",
+     "text": "Get her up those stairs and into your car. Drive her to the ER yourself. Don't wait for anybody."
+    },
+    {
+     "from": "Nell",
+     "text": "she's in the car. seatbelt on. she's crying"
+    },
+    {
+     "from": "Nell",
+     "text": "Mom didn't try to stop us. by the time I started the car she was on the phone. so calm"
+    },
+    {
+     "from": "Ruben",
+     "text": "who's she calling?"
+    },
+    {
+     "from": "Nell",
+     "text": "lights behind me"
+    },
+    {
+     "from": "Ruben",
+     "text": "Nell?"
+    },
+    {
+     "from": "Nell",
+     "text": "they stopped me at the county road. she called first. she always calls first"
+    },
+    {
+     "from": "Nell",
+     "text": "she told them I'm 'not well' and I dragged my sister out of bed. my prints are all over her key"
+    },
+    {
+     "from": "Nell",
+     "text": "the deputy asked Josie who she wanted to go home with"
+    },
+    {
+     "from": "Nell",
+     "text": "she looked at me a long time. then she said Mom"
+    }
+   ]
+  }
+ ]
+}
