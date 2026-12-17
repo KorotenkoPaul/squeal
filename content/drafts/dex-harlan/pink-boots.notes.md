@@ -1,4 +1,19 @@
-# Pink Boots — notes (Dex Harlan, draft 3, 2026-12-17)
+# Pink Boots — notes (Dex Harlan, draft 4, 2026-12-17)
+
+## Draft 4 (2026-12-17) — independent critic fixes
+1. **The endings no longer all hit the same note.** Before, all 4 ended on "now he has something of mine". Now:
+   - *All Twelve*: he has her number (the photo of the passport). This is the only ending where he has her info.
+   - *The Other Boot*: she can go (Harper's mom vouched for her). But the family's kid filmed her screaming with a pink boot, and it's already posted online: "lady loses it at Haverkamp maze". He isn't in a single frame. This pays off her doubt "what if… I scream in front of everybody".
+   - *Plate Only*: he no longer photographs her plate. He waves at the corn and drives off. The plate leads to a rental, found empty at a gas station. Harper's mom asks what he looks like now, and Gabby can't tell her: "cap down the whole time". The final note is helplessness, and the threat is to the family, not to Gabby.
+   - *Maze Crew* is now the **true good ending**. She stands in plain sight with the flag. The bridge kid recognizes him ("that's Wade! from the crew!"). The farm guy blocks his truck with a hay wagon. The deputy arrests him at his truck. Harper is fine and her mom hugs Gabby. "he's the one in the back of that car. not me" (a mirror of *The Other Boot*).
+2. `maze_crew`: "says Wade got the job in August. said his kid came here". It's clear he's the father who took a job near his daughter, not a stranger. The old line "mom started bringing her here in August" is gone.
+3. `start` cut from 18 to 13 messages, merged into denser texts. The orange-vest rule moved into `flag` #5 and `follow` #2. The white pickup by the exit past 11 moved into `flag` #7 and `follow` #7, before C2 ("to his truck"). The flag stays in `start`, briefly, because C1 is about it. Dropped: "so he knows the maze".
+4. Wallpapers: `other_boot` people+phone (the video online), `maze_crew` heart+road (no injury now).
+Paths: 36 / 37 / 36 / 39 messages including the choice taps. 3 choices, 4 endings. `next`, doodles, `wallpaperEndings` and `messages` (= the `maze_crew` path through `flag`) were validated by script.
+Rule 8: Harper is never with him on screen. She is found and safe in every ending. The court order still reads "tried to take her out of state".
+
+---
+# Draft 3 (history)
 
 **Setting:** a corn maze at Haverkamp Farm, central Ohio, on a Saturday at about 4:10 p.m. in October, in daylight. Gabby (front desk, Brightline Dental) is in the maze. The reader is Andre, her coworker, who is at his son's soccer game.
 **Fear:** 3. The threat is to Gabby. Harper (6) is never seen with him, never touched, and is found safe in all 4 endings.
