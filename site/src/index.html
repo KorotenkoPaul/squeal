@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Squeal — stories that text you back</title>
+<meta name="description" content="Horror, thriller and love stories told as a chat on your iPhone. One message per tap. Sometimes you choose what to say.">
+<meta name="theme-color" content="#1c1a31">
+<meta property="og:title" content="Squeal — stories that text you back">
+<meta property="og:description" content="Horror, thriller and love stories told as a chat. One message per tap.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/NunitoSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root {
+  --bg: #26243f; --deep: #1c1a31; --bar: #1f1d36; --field: #34315a; --them: #36335a; --me: #6a4bb8;
+  --accent: #7b57c9; --muted: #9b97b3; --text: #fff; --red: #b5525b;
+  --font: "Avenir Next", Avenir, "Nunito Sans", -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.32,.72,0,1);
+  --pad: max(20px, env(safe-area-inset-left, 0px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #b9a3ff; outline-offset: 3px; border-radius: 8px; }
+.wrap { width: min(1120px, 100% - 2 * var(--pad)); margin-inline: auto; }
+.label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(31,29,54,.94); border-bottom: 1px solid rgba(255,255,255,.05); padding-top: env(safe-area-inset-top, 0px); }
+.top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+.logo img { width: 32px; height: 32px; border-radius: 8px; }
+.top nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.top nav a { text-decoration: none; } .top nav a:hover { color: #fff; }
+.soon { margin-left: 8px; padding: 8px 16px; border-radius: 999px; background: var(--field); font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; }
+@media (max-width: 640px) { .top nav { display: none; } .soon { margin-left: auto; } }
+
+/* hero copy */
+h1 { font-size: clamp(40px, 8.4vw, 76px); line-height: 1.02; letter-spacing: -.03em; font-weight: 800; margin: 0; }
+h1 em { font-style: normal; color: #b9a3ff; }
+.lead { font-size: clamp(17px, 2.1vw, 20px); color: #cfcbe3; max-width: 30ch; margin: 18px 0 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; }
+.btn.primary { background: var(--accent); box-shadow: 0 8px 24px rgba(123,87,201,.35); }
+.btn.ghost { background: var(--field); color: #e3dff5; }
+.note { font-size: 14px; color: var(--muted); }
+
+/* the chat: the app's own chat screen, no phone drawn around it */
+.chat { position: relative; contain: content; width: 100%; max-width: 420px; height: min(640px, 78svh); border-radius: 28px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.06); isolation: isolate; user-select: none; -webkit-user-select: none; }
+.chat .wall { position: absolute; inset: 0; z-index: -1; background-size: 280px 280px; }
+.ch-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--bar); flex: none; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 17px; flex: none; }
+.ch-head b { display: block; font-weight: 600; font-size: 16px; line-height: 1.2; }
+.ch-head small { display: block; font-size: 12px; color: var(--muted); }
+.log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px 14px 8px; display: flex; flex-direction: column; gap: 6px; scrollbar-width: none; }
+.log::-webkit-scrollbar { display: none; }
+.log > :first-child { margin-top: auto; }
+.msg { max-width: 78%; padding: 9px 14px; border-radius: 18px; font-size: 16px; line-height: 1.38; overflow-wrap: anywhere; animation: pop .26s var(--ease) both; transform-origin: 0 100%; }
+.them { align-self: flex-start; background: var(--them); border-bottom-left-radius: 5px; }
+.me { align-self: flex-end; background: var(--me); border-bottom-right-radius: 5px; transform-origin: 100% 100%; }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } }
+.typing { align-self: flex-start; background: var(--them); border-radius: 18px 18px 18px 5px; padding: 15px 14px; display: flex; gap: 4px; animation: pop .2s var(--ease) both; transform-origin: 0 100%; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: dot 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s } .typing i:nth-child(3) { animation-delay: .3s }
+@keyframes dot { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+.voice { width: 78%; }
+.voice .row { display: flex; align-items: center; gap: 10px; }
+.voice .play { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.12); display: grid; place-items: center; flex: none; }
+.voice .play svg { width: 14px; height: 14px; fill: #fff; }
+.voice .wave { flex: 1; height: 22px; display: flex; align-items: center; gap: 2px; }
+.voice .wave i { flex: 1; background: var(--muted); border-radius: 2px; opacity: .8; }
+.voice .wave i.on { background: #fff; }
+.voice .t { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.voice p { margin: 8px 0 0; font-size: 14px; font-style: italic; color: #bdb8d4; line-height: 1.4; }
+.choices { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; padding: 4px 0 2px; }
+.choice { max-width: 86%; text-align: left; padding: 11px 14px; border-radius: 16px; border: 1.5px solid var(--me); font-size: 15px; line-height: 1.3; animation: pop .26s var(--ease) both; transform-origin: 100% 100%; }
+.choice:hover { background: rgba(106,75,184,.18); }
+.foot { flex: none; padding: 12px 14px 16px; text-align: center; }
+.hint { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .45; } }
+.end { align-self: center; text-align: center; margin: 10px 0 4px; padding: 16px 18px; border-radius: 18px; background: rgba(23,18,44,.75); max-width: 90%; animation: pop .3s var(--ease) both; transform-origin: 50% 100%; }
+.end b { display: block; font-size: 16px; } .end span { font-size: 14px; color: var(--muted); }
+.chat .tapzone { position: absolute; inset: 66px 0 0; z-index: 2; }
+.chat.choosing .tapzone { display: none; }
+
+/* covers, with each story's own lettering, as on the app's home */
+.cover { position: relative; border-radius: 20px; overflow: hidden; background: #1c1934; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.06); aspect-ratio: 4 / 3; }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,18,44,0) 45%, rgba(23,18,44,.85)); }
+.cover .lt { position: absolute; z-index: 1; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.cover .meta { position: absolute; left: 14px; bottom: 12px; z-index: 2; display: flex; gap: 6px; }
+.pill { padding: 3px 11px; border-radius: 999px; background: rgba(54,51,90,.85); font-size: 13px; color: #cfcbe3; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip { padding: 8px 18px; border-radius: 999px; background: var(--field); color: #cfcbe3; font-size: 16px; font-weight: 600; }
+@media (max-width: 420px) { .chips { flex-wrap: nowrap; gap: 8px; } .chip { padding: 7px 14px; font-size: 15px; } }
+.chip.on { background: var(--accent); color: #fff; }
+
+/* owl eyes (the app's pull-to-refresh owl) */
+.eyes { width: 100%; max-width: 360px; aspect-ratio: 360 / 187; }
+.eyes svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+section { padding: clamp(64px, 11vw, 120px) 0; }
+h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 14px; font-weight: 800; }
+.sub { color: #cfcbe3; max-width: 46ch; margin: 0; }
+
+.steps { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); margin-top: 36px; }
+.step { padding: 22px; border-radius: 20px; background: var(--field); }
+.step b { display: block; font-size: 18px; margin: 12px 0 4px; }
+.step p { margin: 0; color: var(--muted); font-size: 15px; }
+.step svg { width: 28px; height: 28px; stroke: #b9a3ff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+@media (max-width: 900px) { .shelf { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .shelf { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scrollbar-width: none; } .shelf::-webkit-scrollbar { display: none; } .shelf .cover { flex: 0 0 78%; scroll-snap-align: center; } }
+
+.facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; color: #cfcbe3; font-weight: 600; }
+.facts span { display: inline-flex; align-items: center; gap: 8px; } .facts span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+.closing { text-align: center; background: var(--deep); }
+.closing .eyes { margin: 0 auto 28px; max-width: 280px; }
+.closing .cta { justify-content: center; }
+
+footer { background: var(--deep); padding: 36px 0 calc(36px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(255,255,255,.06); color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; } footer a { text-decoration: none; } footer a:hover { color: #fff; }
+footer .copy { margin-left: auto; }
+
+/* ---------- hero variants ---------- */
+.hero { padding: clamp(28px, 6vw, 72px) 0 clamp(48px, 8vw, 96px); background: var(--deep); }
+.vC .hero { background: none; }
+/* A: the chat is the hero */
+.vA .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.vA .hero .chat { justify-self: end; }
+@media (max-width: 860px) { .vA .hero .wrap { grid-template-columns: 1fr; gap: 28px; } .vA .hero .chat { justify-self: center; height: min(520px, 64svh); } }
+/* B: the owl is watching */
+.vB .hero { min-height: calc(100svh - 60px); display: grid; place-items: center; text-align: center; padding: 40px 0; background: radial-gradient(60% 50% at 50% 38%, #2f2c52, var(--deep) 75%); }
+.vB .hero .eyes { margin: 0 auto 34px; max-width: min(420px, 82vw); }
+.vB .hero .lead { margin-inline: auto; }
+.vB .hero .cta { justify-content: center; }
+.vB .demo .wrap, .vC .demo .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.vB .demo .chat, .vC .demo .chat { justify-self: end; }
+@media (max-width: 860px) { .vB .demo .wrap, .vC .demo .wrap { grid-template-columns: 1fr; } .vB .demo .chat, .vC .demo .chat { justify-self: center; height: min(560px, 72svh); } }
+/* C: stories first, like the app's home */
+.vC .hero .feat { margin-top: 26px; aspect-ratio: 16 / 9; border-radius: 24px; max-height: 520px; width: 100%; }
+.vC .hero .chips { margin-top: 18px; }
+.vC .hero .grid2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+@media (max-width: 760px) { .vC .hero .grid2 { grid-template-columns: 1fr 1fr; } .vC .hero .feat { aspect-ratio: 4 / 3; } }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body class="vA">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/icon-64.webp" alt="" width="32" height="32">Squeal</a>
+    <nav aria-label="Main"><a href="#how">How it works</a><a href="#stories">Stories</a><a href="support/">Support</a></nav>
+    <span class="soon">Coming soon</span>
+  </div>
+</header>
+
+<main id="top">
+  <!-- A -->
+  <section class="hero v-only vA-show">
+    <div class="wrap">
+      <div>
+        <h1>Stories that<br><em>text you back.</em></h1>
+        <p class="lead">Horror, thrillers and love stories told as a chat. One message per tap. Sometimes you choose what to say.</p>
+        <div class="cta"><a class="btn primary" href="#stories">See the stories</a><span class="note">Coming soon to iPhone</span></div>
+      </div>
+      <div class="chat" data-chat></div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="hero v-only vB-show">
+    <div class="wrap">
+      <div class="eyes" data-eyes></div>
+      <h1>Stories that<br><em>text you back.</em></h1>
+      <p class="lead">Horror, thrillers and love stories told as a chat. One message per tap.</p>
+      <div class="cta"><a class="btn primary" href="#demo">Try a story</a><span class="note">Coming soon to iPhone</span></div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="hero v-only vC-show">
+    <div class="wrap">
+      <h1>Stories that <em>text you back.</em></h1>
+      <p class="lead" style="max-width:40ch">Horror, thrillers and love stories told as a chat. One message per tap.</p>
+      <div class="cover feat" data-cover="two-knocks"></div>
+      <div class="chips" aria-hidden="true"><span class="chip on">All</span><span class="chip">Horror</span><span class="chip">Thriller</span><span class="chip">Romance</span></div>
+      <div class="grid2"><div class="cover" data-cover="nobodys-home"></div><div class="cover" data-cover="last-train-out"></div><div class="cover" data-cover="haunted"></div><div class="cover" data-cover="unwanted-guest"></div></div>
+    </div>
+  </section>
+
+  <section class="demo v-only vB-show vC-show" id="demo">
+    <div class="wrap">
+      <div>
+        <p class="label">Two Knocks · Horror</p>
+        <h2>It’s 3 a.m. Someone knocks on Lily’s door.</h2>
+        <p class="sub">Twice. Your secret knock. And he speaks in your voice. Tap the chat to read on.</p>
+      </div>
+      <div class="chat" data-chat></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="label">How it works</p>
+      <h2>Like reading someone else’s phone.</h2>
+      <div class="steps">
+        <div class="step"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><b>Tap for the next message</b><p>The story arrives one message at a time, as if it’s happening now.</p></div>
+        <div class="step"><svg viewBox="0 0 24 24"><path d="M6 3v6a6 6 0 0 0 6 6h6"/><path d="M15 12l3 3-3 3M6 21v-6"/></svg><b>Choose what to say</b><p>In some stories your answer decides who makes it to the end.</p></div>
+        <div class="step"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><b>Hear them</b><p>Voice notes and video messages, right inside the chat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories" style="padding-top:0">
+    <div class="wrap">
+      <p class="label">Stories</p>
+      <h2>Horror. Thriller. Romance.</h2>
+      <p class="sub">Short enough for one evening, three parts in the longer ones.</p>
+      <div class="shelf">
+        <div class="cover" data-cover="two-knocks"></div>
+        <div class="cover" data-cover="nobodys-home"></div>
+        <div class="cover" data-cover="last-train-out"></div>
+        <div class="cover" data-cover="haunted"></div>
+        <div class="cover" data-cover="unwanted-guest"></div>
+        <div class="cover" data-cover="the-crossroad"></div>
+        <div class="cover" data-cover="grave"></div>
+        <div class="cover" data-cover="the-doctor"></div>
+      </div>
+      <div class="facts"><span>21 stories</span><span>5 languages</span><span>New stories added</span><span>iPhone</span></div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <div class="eyes v-only vA-show vC-show" data-eyes></div>
+      <h2>Don’t read it alone.</h2>
+      <p class="sub" style="margin:0 auto">Squeal is coming soon to the App Store.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/icon-64.webp" alt="" width="32" height="32">Squeal</a>
+    <nav aria-label="Footer"><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="mailto:squeal.feedback@gmail.com">squeal.feedback@gmail.com</a></nav>
+    <span class="copy">© 2026 Squeal</span>
+  </div>
+</footer>
+
+<script>
+const V = (new URLSearchParams(location.search).get("v") || location.hash.slice(1) || "a").toUpperCase();
+const VV = "ABC".includes(V) ? V : "A"; document.body.className = "v" + VV;
+document.querySelectorAll(".v-only").forEach(el => { if (!el.classList.contains("v" + VV + "-show")) el.remove(); });
+const STORY = __STORY__;
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- covers with the app's lettering ---- */
+const LETTERING = {
+  "nobodys-home": { box: "left:0;right:0;bottom:44px;text-align:center", css: "font-family:'Cormorant SC',serif;font-weight:500;color:#d9d4e8;line-height:1.1",
+    html: `<span style="display:block;font-size:15px;letter-spacing:.6em;margin-right:-.6em;opacity:.75">nobody’s</span><span style="display:block;font-size:44px;letter-spacing:.42em;margin-right:-.42em;opacity:.85">home</span>` },
+  "haunted": { box: "right:22px;top:26px", css: "font-family:'IM Fell English',serif;font-style:italic;font-size:46px;color:#e4e0f0",
+    html: [..."Haunted"].map((c, k) => `<span style="display:inline-block;opacity:${(1 - k / 7 * .85).toFixed(2)};transform:translateY(${-k * 2}px)">${c}</span>`).join("") },
+  "last-train-out": { box: "left:18px;top:18px", css: "font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:28px;letter-spacing:.14em;color:#f4b740;text-shadow:none;background:rgba(10,10,12,.82);padding:6px 12px 5px;border-radius:4px", html: "LAST TRAIN OUT" },
+  "the-crossroad": { box: "left:22px;top:42%;transform:translateY(-50%)", css: "font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:40px;color:#f4e3ea;line-height:1",
+    html: `<span style="display:block;font-size:16px;letter-spacing:.3em;opacity:.7;margin-bottom:2px">THE</span><span style="display:inline-block;transform:rotate(-8deg) translateY(-6px);transform-origin:right bottom">cross</span><span style="display:inline-block;transform:rotate(9deg) translateY(4px);transform-origin:left bottom">road</span>` },
+  "unwanted-guest": { box: "left:0;right:0;top:42%;transform:translateY(-50%)", css: "font-family:'Monoton',sans-serif;color:#f2e6dd;line-height:1.15",
+    html: `<span style="display:block;text-align:center;font-size:24px;letter-spacing:.12em">UNWANTED</span><span style="display:block;text-align:right;font-size:36px;padding-right:18px">GUEST</span>` },
+  "grave": { box: "left:0;right:0;top:22px;text-align:center", css: "font-family:'Cormorant SC',serif;font-weight:500;font-size:34px;letter-spacing:.5em;margin-right:-.5em;color:#e2dfda",
+    html: `<span style="display:block;border-top:1px solid rgba(226,223,218,.45);border-bottom:1px solid rgba(226,223,218,.45);padding:6px 0 4px;margin:0 auto;width:max-content;padding-left:.5em">GRAVE</span>` },
+  "the-doctor": { box: "left:20px;top:22px", css: "font-family:'Cormorant SC',serif;font-weight:500;font-size:32px;letter-spacing:.2em;color:#e6eeec", html: "The Doctor" },
+  "two-knocks": { box: "left:0;right:0;top:46%;transform:translateY(-50%);text-align:center", css: "color:#ece6f2;line-height:1",
+    html: `<span style="display:block;font-family:'Cormorant SC',serif;font-weight:500;font-size:16px;letter-spacing:.6em;margin-right:-.6em;opacity:.7">two</span><span style="display:block;font-family:'Anton',sans-serif;font-size:56px;letter-spacing:.14em;margin-right:-.14em"><span style="display:inline-block;transform:translate(-3px,-2px) rotate(-6deg)">K</span>NOC<span style="display:inline-block;transform:translate(3px,2px) rotate(6deg)">K</span>S</span>` },
+};
+const META = { "two-knocks": ["Horror", "Interactive"], "nobodys-home": ["Horror", "3 parts"], "last-train-out": ["Thriller"], "haunted": ["Horror"],
+  "unwanted-guest": ["Thriller"], "the-crossroad": ["Romance", "3 parts"], "grave": ["Thriller"], "the-doctor": ["Horror"] };
+const NAMES = { "two-knocks": "Two Knocks", "nobodys-home": "Nobody’s Home", "last-train-out": "Last Train Out", "haunted": "Haunted",
+  "unwanted-guest": "Unwanted Guest", "the-crossroad": "The Crossroad", "grave": "Grave", "the-doctor": "The Doctor" };
+document.querySelectorAll("[data-cover]").forEach(el => {
+  const id = el.dataset.cover, L = LETTERING[id];
+  el.innerHTML = `<img src="img/${id}.webp" alt="" loading="lazy" decoding="async">` +
+    `<div class="lt" style="${L.box};${L.css}" role="img" aria-label="${NAMES[id]}">${L.html}</div>` +
+    `<div class="meta">${META[id].map(m => `<span class="pill">${m}</span>`).join("")}</div>`;
+});
+/* the big lettering scales with the card */
+const fit = () => document.querySelectorAll(".cover").forEach(c => { const lt = c.querySelector(".lt"); lt.style.zoom = Math.max(.7, Math.min(1.6, c.clientWidth / 300)).toFixed(3); });
+addEventListener("resize", fit); fit();
+
+/* ---- the owl's eyes, blinking exactly as in the app ---- */
+const S = 360 / 924, U = (x, y) => [(x - 50) * S, (y - 250) * S];
+const EYES = [{ c: U(236.8, 419.8), rot: 30 }, { c: U(787.2, 419.8), rot: -30 }];
+const RX = 345.6 * S, RY = 243.2 * S, TRAVEL = 307.2 * S;
+const tween = (ms, ease, f) => new Promise(r => { const t0 = performance.now(); const step = now => { const t = Math.min(1, (now - t0) / ms); f(ease(t)); t < 1 ? requestAnimationFrame(step) : r(); }; requestAnimationFrame(step); });
+const easeIn = t => t * t, easeOut = t => 1 - (1 - t) * (1 - t), wait = ms => new Promise(r => setTimeout(r, ms));
+document.querySelectorAll("[data-eyes]").forEach((box, n) => {
+  const id = "lids" + n;
+  box.innerHTML = `<svg viewBox="0 0 360 187" role="img" aria-label="The Squeal owl"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="-40" y="-40" width="440" height="267">
+    <rect x="-40" y="-40" width="440" height="267" fill="#fff"/>${EYES.map(() => `<ellipse rx="${RX}" ry="${RY}" fill="#000"/>`).join("")}</mask></defs>
+    <g mask="url(#${id})"><image href="img/eyes-base.png" width="360" height="187"/><image href="img/eyes-shadow.png" width="360" height="187"/></g></svg>`;
+  const lids = [...box.querySelectorAll("ellipse")];
+  const set = t => lids.forEach((el, i) => { const e = EYES[i], a = e.rot * Math.PI / 180, D = TRAVEL * (1 - t);
+    const x = e.c[0] + Math.sin(a) * D, y = e.c[1] - Math.cos(a) * D + 8 * S;
+    el.setAttribute("cx", x); el.setAttribute("cy", y); el.setAttribute("transform", `rotate(${e.rot} ${x} ${y})`); });
+  if (RM) { set(0); return; }
+  set(1);
+  let seen = false;
+  const blink = async () => { await tween(120, easeIn, set); await wait(110); await tween(220, easeOut, t => set(1 - t)); };
+  const life = async () => {
+    await wait(300); await tween(420, easeOut, t => set(1 - t));        // they open when you arrive
+    for (;;) { await wait(3500 + Math.random() * 2500); if (!document.hidden) { await blink(); if (Math.random() < .22) await blink(); } }
+  };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !seen) { seen = true; o.disconnect(); life(); } }, { threshold: .4 }).observe(box);
+});
+
+/* ---- the chat: tap for the next message, as in the app ---- */
+const DOODLE = {
+  door: '<path d="M6 21V3h12v18M4 21h16"/><circle cx="15" cy="12" r=".8"/>',
+  key: '<circle cx="7.5" cy="12" r="3.5"/><path d="M11 12h10M17 12v3M20 12v2"/>',
+  moon: '<path d="M15 3.5A8.5 8.5 0 1 0 20.5 15 7 7 0 0 1 15 3.5z"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',
+  keyhole: '<circle cx="12" cy="9" r="3.5"/><path d="M10.4 12 9 20h6l-1.4-8"/>',
+  window: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/>',
+};
+function wallpaper() {
+  let x = 7; const rnd = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const names = Object.keys(DOODLE), N = 5, T = 280, C = T / N; let g = "";
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const name = names[(r * N + c + r * 2) % names.length], s = 22 + rnd() * 10;
+    const px = c * C + (C - s) / 2 + (rnd() - .5) * 18 + (r % 2) * C / 2, py = r * C + (C - s) / 2 + (rnd() - .5) * 18, rot = (rnd() - .5) * 50;
+    for (const dx of [0, -T]) g += `<g transform="translate(${(px + dx).toFixed(1)} ${py.toFixed(1)}) rotate(${rot.toFixed(0)} ${s / 2} ${s / 2}) scale(${(s / 24).toFixed(3)})">${DOODLE[name]}</g>`;
+  }
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}" fill="none" stroke="#fff" stroke-opacity=".075" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${g}</svg>`)}")`;
+}
+const WALL = wallpaper();
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+document.querySelectorAll("[data-chat]").forEach(chat => {
+  chat.setAttribute("role", "region"); chat.setAttribute("aria-label", "Two Knocks, a story you can read here");
+  chat.innerHTML = `<div class="wall" style="background-image:${WALL}"></div>
+    <div class="ch-head"><div class="avatar" aria-hidden="true">L</div><div><b>Lily</b><small data-status>online</small></div></div>
+    <div class="log" aria-live="polite"></div>
+    <div class="foot"><button class="hint" type="button">Tap to continue</button></div>
+    <div class="tapzone" aria-hidden="true"></div>`;
+  const log = chat.querySelector(".log"), hint = chat.querySelector(".hint"), status = chat.querySelector("[data-status]");
+  let queue = STORY.start.slice(), busy = false, stage = "start";
+  const down = () => log.scrollTo({ top: log.scrollHeight, behavior: RM ? "auto" : "smooth" });
+  const bubble = m => {
+    const me = m.from === "Sam", el = document.createElement("div");
+    el.className = "msg " + (me ? "me" : "them");
+    if (m.voice) {
+      const bars = Array.from({ length: 26 }, (_, i) => `<i style="height:${(30 + 70 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .6))).toFixed(0)}%"></i>`).join("");
+      el.classList.add("voice");
+      el.innerHTML = `<div class="row"><button class="play" type="button" aria-label="Play voice message"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><div class="wave">${bars}</div><span class="t">0:${String(m.dur).padStart(2, "0")}</span></div><p>${esc(m.text)}</p>`;
+      const a = new Audio(); a.preload = "none"; const btn = el.querySelector(".play"), bs = [...el.querySelectorAll(".wave i")];
+      btn.addEventListener("click", e => { e.stopPropagation(); if (!a.src) a.src = m.voice; a.paused ? a.play() : a.pause(); });
+      a.addEventListener("play", () => btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>');
+      a.addEventListener("pause", () => btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>');
+      a.addEventListener("timeupdate", () => { const k = a.currentTime / (a.duration || m.dur); bs.forEach((b, i) => b.classList.toggle("on", i / bs.length < k)); });
+    } else el.textContent = m.text;
+    return el;
+  };
+  const next = async () => {
+    if (busy) return;
+    if (!queue.length) return;
+    busy = true;
+    const m = queue.shift();
+    if (m.from === "Lily" && log.children.length > 0 && !RM) {
+      const t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>";
+      status.textContent = "typing…"; log.append(t); down();
+      await wait(Math.min(900, 280 + m.text.length * 9)); t.remove(); status.textContent = "online";
+    }
+    log.append(bubble(m)); down();
+    busy = false;
+    if (!queue.length) after();
+  };
+  const after = () => {
+    if (stage === "start") {
+      chat.classList.add("choosing"); hint.textContent = "What do you say?"; hint.disabled = true;
+      const box = document.createElement("div"); box.className = "choices";
+      STORY.choices.forEach((c, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "choice"; b.textContent = c;
+        b.addEventListener("click", () => { box.remove(); chat.classList.remove("choosing"); hint.disabled = false; hint.textContent = "Tap to continue";
+          log.append(bubble({ from: "Sam", text: c })); down(); stage = i ? "stay" : "open"; queue = STORY[stage].slice(); setTimeout(next, 500); });
+        box.append(b); });
+      log.append(box); down();
+    } else if (stage !== "done") {
+      stage = "done"; hint.textContent = "Two Knocks"; hint.disabled = true;
+      const e = document.createElement("div"); e.className = "end";
+      e.innerHTML = `<b>The rest is in the app.</b><span>Coming soon to iPhone</span>`; log.append(e); down();
+    }
+  };
+  chat.querySelector(".tapzone").addEventListener("click", next);
+  hint.addEventListener("click", next);
+  /* the chat never looks empty: the first two messages are already there, the third comes once it is seen */
+  for (let i = 0; i < 4; i++) { const b = bubble(queue.shift()); b.style.animation = "none"; log.append(b); }
+  new IntersectionObserver(async (es, o) => { if (es[0].isIntersecting) { o.disconnect(); await wait(900); next(); } }, { threshold: .5 }).observe(chat);
+});
+</script>
+</body>
+</html>
