@@ -450,7 +450,28 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 /* adding a favourite, minimal: the card sinks under the finger while held, settles back when it
    takes, and the heart fades in */
 .tile, .hero { transition: transform .3s cubic-bezier(.25,.8,.25,1); }
-.tile.pressing, .hero.pressing { transform: scale(.96); transition-duration: .5s; }
+/* Press feedback (polish 2026-12-17, P2): every card and button answers the finger. In a list that scrolls (tiles, the
+   slider, Favourites, Search) the press shows 60 ms after the touch, if the finger has not moved, and goes at once on a
+   move over 8 px — as an iPhone button in a list does; the Read button and the tab icons press at once. In: 80 ms,
+   ease-out, to 0.97 (tiles, rows) / 0.985 (the slider card, Read: big, so less) and 8 % darker. Out: a slight spring,
+   220 ms. A tile held on sinks on to 0.96, as before (the like). Genre chips: none (the oval is their answer). Uses the
+   separate `scale` property, so it never fights a card's own transform (a row's swipe, the like beat). Reduce motion:
+   only the darkening. */
+.tile, .hero, .read, .row-card .face, .item { --pd: 0; transition-property: transform, scale; transition-duration: .3s, .22s; transition-timing-function: cubic-bezier(.25,.8,.25,1), cubic-bezier(.3,1.4,.5,1); }
+.row-card .face { transition-duration: 0s, .22s; }
+.tile.press, .row-card .face.press, .item.press { scale: .97; transition-duration: .3s, .08s; transition-timing-function: cubic-bezier(.25,.8,.25,1), ease-out; }
+.row-card .face.press { transition-duration: 0s, .08s; }
+.hero.press, .read.press { scale: .985; transition-duration: .3s, .08s; transition-timing-function: cubic-bezier(.25,.8,.25,1), ease-out; }
+.tile.press.deep { scale: .96; transition-duration: .3s, .5s; transition-timing-function: cubic-bezier(.25,.8,.25,1); }
+.row-card.snap .face { transition: transform .34s cubic-bezier(.32,.72,0,1), scale .22s cubic-bezier(.3,1.4,.5,1); }
+.tile::after, .hero::after, .read::after, .row-card .face::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; background: #000; opacity: 0; pointer-events: none; transition: opacity .22s ease-out; }
+.tile.press::after, .hero.press::after, .read.press::after, .row-card .face.press::after { opacity: .08; transition-duration: .08s; }
+.item .thumb { transition: filter .22s ease-out; } .item.press .thumb { filter: brightness(.92); transition-duration: .08s; }
+.tabs button svg { transition: scale .22s cubic-bezier(.3,1.4,.5,1); }
+.view.tab-ghost { position: absolute; left: 0; right: 0; top: 0; z-index: 5; background: var(--bg); pointer-events: none; }   /* the tab being left, fading out on top (P16) */
+.tabs button.press svg { scale: .88; transition: scale .08s ease-out; }
+.press-now, .press-now::after { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .tile.press, .hero.press, .read.press, .row-card .face.press, .item.press, .tile.press.deep, .tabs button.press svg { scale: none; } }
 .tile .fav { z-index: 2; }
 /* progress, the same everywhere: one thin line along the bottom edge of a cover (tiles, the slider,
    favourites, search, the random reel) and under each part number in the chat. It always shows the same
@@ -605,6 +626,11 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .typing.rec { font-size: inherit; } .typing.rec span { font-size: 14px; }
 /* the chat is a column that may be longer than the screen: nothing in it may be squeezed to fit (the bubble
    was flattened to a 7 px strip once the chat was longer than the screen; 2026-11-09) */
+/* Top fade (polish 2026-12-17, P5): messages scrolled up under the header dissolve over its last 24 px instead of being
+   cut by a hard line. Only the top (the newest message at the bottom is never faded), only the messages (the doodles
+   behind stay), and only once the chat is scrolled: at its very top the description stands untouched — the fade
+   grows with the first 24 px of scroll. */
+.log.fade { -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,calc(1 - var(--fade, 1))) 0, #000 24px); mask-image: linear-gradient(to bottom, rgba(0,0,0,calc(1 - var(--fade, 1))) 0, #000 24px); }
 .log > * { flex-shrink: 0; translate: var(--sx, 0px) var(--ry, 0px); }   /* --sx: sliding on a part switch; --ry: the rubber band */
 .log { position: relative; }
 .log > .strut { position: absolute; left: 0; top: 0; width: 1px; visibility: hidden; pointer-events: none; translate: none; }   /* the room kept after a choice (#173) */
@@ -892,11 +918,27 @@ function longPress(el, fn) {
   return () => fired;
 }
 
+/* Tab switch (polish 2026-12-17, P16): one 120 ms cross-fade, opacity only — the tab you leave stays where it was (its
+   scroll too) on top of the new one and fades out over it; nothing moves, nothing replays. The tab icon you pressed
+   springs back from 0.88 (P2). Reduce motion: a plain cut, as before. */
+let TAB_FADE = false;
 function shell(content) {
-  app.innerHTML = `<main class="view ${tab === "menu" ? "menu" : ""}" id="view">${content}</main>
+  const html = `<main class="view ${tab === "menu" ? "menu" : ""}" id="view">${content}</main>
     <nav class="tabs" aria-label="Sections">${[["home", "Stories"], ["fav", "Favourites"], ["search", "Search"], ["menu", "Menu"]].map(([k, n]) =>
       `<button id="tab-${k}" data-tab="${k}" aria-label="${n}" ${tab === k ? 'aria-current="page"' : ""}>${ICON[k === "fav" ? "heart" : k]}</button>`).join("")}</nav>`;
-  app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; store.set("tab", tab); render(); });
+  const old = TAB_FADE && !reduce() && app.querySelector(":scope > main.view#view"); TAB_FADE = false;
+  app.querySelectorAll(":scope > .tab-ghost").forEach(g => g.remove());
+  if (old?.animate) {
+    const h = old.offsetHeight;
+    old.removeAttribute("id"); old.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+    old.classList.add("tab-ghost"); old.inert = true; old.setAttribute("aria-hidden", "true"); old.style.height = h + "px";
+    [...app.childNodes].forEach(n => n !== old && n.remove());
+    const t = document.createElement("template"); t.innerHTML = html; app.insertBefore(t.content, old);
+    const a = old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "linear", fill: "forwards" });
+    const bye = () => old.remove(); a.onfinish = bye; setTimeout(bye, 400);
+  } else app.innerHTML = html;
+  app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; store.set("tab", tab); TAB_FADE = true; render(); TAB_FADE = false;
+    if (!reduce()) document.querySelector(`#tab-${tab} svg`)?.animate?.([{ scale: .88 }, { scale: 1 }], { duration: 220, easing: "cubic-bezier(.3,1.4,.5,1)" }); });
 }
 
 /* Progress on a cover: a thin line along the bottom that fills as you read the story (all parts together) */
@@ -942,7 +984,7 @@ function wireCards(root) {
     const pressed = b.matches(".hero") ? () => false : longPress(b, () => {
       toggleFav(b.dataset.id, b.matches(".tile") ? !b.querySelector(".fav") : undefined);   // a tile with a heart is "liked" on screen: the hold unlikes it
       const on = favs().includes(b.dataset.id);
-      b.classList.remove("pressing");
+      b.classList.remove("pressing"); if (PRESSED?.el === b) PRESSED = null; pressOff(b, true);   // the beat below starts from 0.96 itself
       favBeat(b, on);
       document.querySelectorAll(`.tile[data-id="${b.dataset.id}"]`).forEach(t => {
         const h = t.querySelector(".fav");
@@ -2404,6 +2446,33 @@ window.addEventListener("click", e => {
   if (SPOT_DOWN && Math.hypot(e.clientX - SPOT_DOWN.x, e.clientY - SPOT_DOWN.y) > 10) { SPOT = null; return; }   // the end of a slide is no tap
   if (SPOT?.pin && performance.now() - SPOT.t < 700) return;       // the tap that only put the search keyboard away keeps its mark
   SPOT = { x: e.clientX, y: e.clientY, t: performance.now(), el: spotCtl(e.target) }; }, true);
+/* Press feedback (polish 2026-12-17, P2; numbers in the CSS above): one place for every card and button that had none.
+   Visual only — classes, never a timer, drag or tap of the element itself. */
+const PRESS_SEL = ".tabs button, .read, .tile, .hero, .row-card .face, .item";
+let PRESSED = null;
+function pressOff(el, now) {
+  if (!el) return; clearTimeout(el._pressT);
+  if (now) { el.classList.add("press-now"); el.classList.remove("press", "deep"); getComputedStyle(el).scale; requestAnimationFrame(() => el.classList.remove("press-now")); }
+  else el.classList.remove("press", "deep");
+}
+function pressEnd(cancel) {
+  const P = PRESSED; if (!P) return; PRESSED = null; clearTimeout(P.t); clearTimeout(P.t2);
+  if (!cancel && !P.on) { P.el.classList.add("press"); P.el._pressT = setTimeout(() => P.el.classList.remove("press"), 90); return; }   // a quick tap: a short dip, then the spring
+  pressOff(P.el);
+}
+window.addEventListener("pointerdown", e => {
+  pressEnd(true);
+  if (!e.isPrimary || e.button > 0 || e.target.closest?.(".tile .fav")) return;
+  const el = e.target.closest?.(PRESS_SEL); if (!el || el.disabled) return;
+  clearTimeout(el._pressT);
+  const P = PRESSED = { el, x: e.clientX, y: e.clientY, id: e.pointerId, on: false };
+  const on = () => { if (PRESSED !== P) return; P.on = true; el.classList.add("press");
+    if (el.matches(".tile")) P.t2 = setTimeout(() => PRESSED === P && el.classList.add("deep"), 80); };   // held on: on towards the like's 0.96
+  if (el.matches(".tabs button, .read")) on(); else P.t = setTimeout(on, 60);
+}, true);
+window.addEventListener("pointermove", e => { const P = PRESSED; if (P && e.pointerId === P.id && Math.hypot(e.clientX - P.x, e.clientY - P.y) > 8) pressEnd(true); }, { capture: true, passive: true });
+window.addEventListener("pointerup", e => { if (PRESSED && e.pointerId === PRESSED.id) pressEnd(false); }, true);
+window.addEventListener("pointercancel", e => { if (PRESSED && e.pointerId === PRESSED.id) pressEnd(true); }, true);
 function preview(id) {
   if (liveSheet()) return;
   const s = STORIES.find(x => x.id === id);
@@ -3260,6 +3329,10 @@ function openStory(id, epIndex, opt) {
   /* only a real scroll (a finger moving, a wheel) stops the glide; a quick tap to read on must not freeze the
      "typing…" bubble half behind the bottom panel (2026-11-09) */
   ["touchmove", "wheel"].forEach(n => log.addEventListener(n, () => { cancelAnimationFrame(glideRaf); gliding = false; }, { passive: true }));
+  /* the top fade (P5) follows the scroll: none at the very top, full after 24 px */
+  let fadeK = -1; const topFade = () => { const k = Math.round(Math.min(1, Math.max(0, log.scrollTop / 24)) * 20) / 20; if (k === fadeK) return; fadeK = k;
+    log.classList.toggle("fade", k > 0); log.style.setProperty("--fade", k); };
+  log.addEventListener("scroll", topFade, { passive: true });
   /* the wallpaper: interactive parts show the whole story's doodles plus those of the endings still in reach */
   const wallCfg = base.wallpaperEndings ? { common: base.wallpaper, endings: base.wallpaperEndings } : ep.wallpaper;
   const inReach = () => path && base.wallpaperEndings ? new Set(["*", ...endingsFrom(base.nodes, path.at(-1))]) : null;
