@@ -72,7 +72,7 @@
 - Код: папка `site/` (`src/index.html`, `src/page.html`, `src/pages/*.html` → `python3 site/build.py` → `site/public/`). Тесты: `node site/tests/shots.js`, `node site/tests/jank.js`. Подробности — `site/README.md`.
 - Превью для Павла (с кнопками A/B/C): https://claude.ai/artifact/AVixuHGXgBF5f4Sh2tQqxx
 - Исследование (правила Apple, примеры, хостинг): `/mnt/project-files/website/research.md`. Лист вариантов: `/mnt/project-files/website/variants-ABC.png`.
-- **Выбран вариант B — это основа** (тег `site-base-B`, `site/snapshots/base-B/`, артефакт https://claude.ai/artifact/Bns9kMkM7Rg8bvmwwbgqRC). «Вернуть к основе» = вернуть туда. Дальше улучшаем детали.
+- **Выбран вариант B — это основа** (коммит `c0493f4`, `site/snapshots/base-B/`, артефакт https://claude.ai/artifact/Bns9kMkM7Rg8bvmwwbgqRC). «Вернуть к основе» = вернуть туда. Дальше улучшаем детали.
 - Ждём от Павла: живы ли почты squeal.feedback@ и squeal.stories@gmail.com (взяты из старого приложения). Размещение сайта и юр. страницы — только ближе к подаче в App Store (решение Павла 2026-12-17: запуск пока рано).
 - Privacy написан под текущее приложение: ничего не собирает, всё на телефоне. **Если появятся ИИ-персонажи с сервером, аналитика или аккаунты — переписать Privacy до релиза.**
 - Значка App Store на сайте нет специально: приложение ещё не вышло. Когда выйдет — поставить официальный значок Apple.
