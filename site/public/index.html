@@ -133,6 +133,27 @@ footer .copy { margin-left: auto; }
 /* B: the owl is watching */
 .hero { min-height: calc(100svh - 60px); display: grid; place-items: center; text-align: center; padding: 40px 0; background: radial-gradient(60% 50% at 50% 38%, #2f2c52, var(--deep) 75%); }
 .hero .eyes { margin: 0 auto 34px; max-width: min(420px, 82vw); }
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.cue { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center; color: var(--muted); animation: cue 2.4s ease-in-out infinite; }
+.cue svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes cue { 50% { transform: translateY(6px); opacity: .5; } }
+.hero-wall, .teaser { display: none; }
+/* detail options (preview only; the chosen one stays) */
+.d-b .hero { background: radial-gradient(70% 55% at 50% 36%, #34305c, var(--deep) 72%); }
+.d-b .hero { grid-template-columns: minmax(0, 1fr); }
+.d-b .hero .eyes { width: min(130vw, 900px); max-width: none; margin: -4svh 0 10px calc(50% - min(65vw, 450px)); }
+.d-b .hero .wrap { width: 100%; min-width: 0; }
+.d-b .hero h1, .d-b .hero .lead, .d-b .hero .cta { padding-inline: var(--pad); }
+.d-b .hero .eyes svg { transition: transform .6s var(--ease); }
+.d-c .hero-wall { display: block; position: absolute; inset: -280px 0 0; z-index: -1; background-size: 280px 280px; animation: drift 60s linear infinite; opacity: 1; }
+@keyframes drift { to { transform: translateY(280px); } }
+.d-d .teaser { display: inline-flex; align-items: center; gap: 10px; margin: -12px auto 30px; padding: 8px 16px 8px 8px; border-radius: 22px; background: rgba(54,51,90,.9); text-decoration: none; text-align: left; max-width: 92%; box-shadow: 0 10px 30px rgba(0,0,0,.3); animation: pop .4s var(--ease) 1.2s both; }
+.d-d .teaser .avatar { width: 34px; height: 34px; font-size: 15px; }
+.d-d .teaser .tx { display: flex; flex-direction: column; font-size: 15px; line-height: 1.3; } .d-d .teaser b { font-size: 13px; color: var(--muted); font-weight: 700; }
+.d-d .teaser .typing-dots { display: flex; gap: 4px; padding: 6px 0; } .d-d .teaser .typing-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: dot 1s infinite; }
+.d-d .teaser .typing-dots i:nth-child(2) { animation-delay: .15s } .d-d .teaser .typing-dots i:nth-child(3) { animation-delay: .3s }
+.d-d .teaser .said { display: none; }
+.d-d .teaser.done .typing-dots { display: none; } .d-d .teaser.done .said { display: block; }
 .hero .lead { margin-inline: auto; }
 .hero .cta { justify-content: center; }
 .demo .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
@@ -156,12 +177,15 @@ footer .copy { margin-left: auto; }
 
 <main id="top">
   <section class="hero">
+    <div class="hero-wall" aria-hidden="true"></div>
     <div class="wrap">
       <div class="eyes" data-eyes></div>
+      <a class="teaser" href="#demo" aria-label="Read the story: Two Knocks"><span class="avatar" aria-hidden="true">L</span><span class="tx"><b>Lily</b><span class="typing-dots"><i></i><i></i><i></i></span><span class="said">someone just knocked on my door. twice.</span></span></a>
       <h1>Stories that<br><em>text you back.</em></h1>
       <p class="lead">Horror, thrillers and love stories told as a chat. One message per tap.</p>
       <div class="cta"><a class="btn primary" href="#demo">Try a story</a><span class="note">Coming soon to iPhone</span></div>
     </div>
+    <a class="cue" href="#demo" aria-label="Scroll down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
   </section>
 
   <section class="demo" id="demo">
@@ -181,8 +205,8 @@ footer .copy { margin-left: auto; }
       <h2>Like reading someone else’s phone.</h2>
       <div class="steps">
         <div class="step"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><b>Tap for the next message</b><p>The story arrives one message at a time, as if it’s happening now.</p></div>
-        <div class="step"><svg viewBox="0 0 24 24"><path d="M6 3v6a6 6 0 0 0 6 6h6"/><path d="M15 12l3 3-3 3M6 21v-6"/></svg><b>Choose what to say</b><p>In some stories your answer decides who makes it to the end.</p></div>
-        <div class="step"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><b>Hear them</b><p>Some stories have voice notes and video messages, right inside the chat.</p></div>
+        <div class="step"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b>In your language</b><p>Every story in English, German, French, Spanish and Russian.</p></div>
+        <div class="step"><svg viewBox="0 0 24 24"><path d="M15 3.5A8.5 8.5 0 1 0 20.5 15 7 7 0 0 1 15 3.5z"/></svg><b>One evening each</b><p>Most stories take a few minutes. The longer ones come in three parts.</p></div>
       </div>
     </div>
   </section>
@@ -191,7 +215,7 @@ footer .copy { margin-left: auto; }
     <div class="wrap">
       <p class="label">Stories</p>
       <h2>Horror. Thriller. Romance.</h2>
-      <p class="sub">Short enough for one evening, three parts in the longer ones.</p>
+      <p class="sub">A few of them.</p>
       <div class="shelf">
         <div class="cover" data-cover="two-knocks"></div>
         <div class="cover" data-cover="nobodys-home"></div>
@@ -200,9 +224,9 @@ footer .copy { margin-left: auto; }
         <div class="cover" data-cover="unwanted-guest"></div>
         <div class="cover" data-cover="the-crossroad"></div>
         <div class="cover" data-cover="grave"></div>
-        <div class="cover" data-cover="the-doctor"></div>
+        <div class="cover" data-cover="reunion"></div>
       </div>
-      <div class="facts"><span>20+ stories</span><span>5 languages</span><span>New stories added</span><span>iPhone</span></div>
+      <div class="facts"><span>20+ stories</span><span>5 languages</span><span>iPhone</span></div>
     </div>
   </section>
 
@@ -239,14 +263,14 @@ const LETTERING = {
     html: `<span style="display:block;text-align:center;font-size:24px;letter-spacing:.12em">UNWANTED</span><span style="display:block;text-align:right;font-size:36px;padding-right:18px">GUEST</span>` },
   "grave": { box: "left:0;right:0;top:22px;text-align:center", css: "font-family:'Cormorant SC',serif;font-weight:500;font-size:34px;letter-spacing:.5em;margin-right:-.5em;color:#e2dfda",
     html: `<span style="display:block;border-top:1px solid rgba(226,223,218,.45);border-bottom:1px solid rgba(226,223,218,.45);padding:6px 0 4px;margin:0 auto;width:max-content;padding-left:.5em">GRAVE</span>` },
-  "the-doctor": { box: "left:20px;top:22px", css: "font-family:'Cormorant SC',serif;font-weight:500;font-size:32px;letter-spacing:.2em;color:#e6eeec", html: "The Doctor" },
+  "reunion": { box: "right:26px;top:22px", css: "font-family:'Caveat',cursive;font-weight:700;font-size:48px;color:#f6efe2;transform:rotate(-7deg);text-decoration:underline wavy rgba(246,239,226,.6) 2px;text-underline-offset:8px", html: "Reunion" },
   "two-knocks": { box: "left:0;right:0;top:46%;transform:translateY(-50%);text-align:center", css: "color:#ece6f2;line-height:1",
     html: `<span style="display:block;font-family:'Cormorant SC',serif;font-weight:500;font-size:16px;letter-spacing:.6em;margin-right:-.6em;opacity:.7">two</span><span style="display:block;font-family:'Anton',sans-serif;font-size:56px;letter-spacing:.14em;margin-right:-.14em"><span style="display:inline-block;transform:translate(-3px,-2px) rotate(-6deg)">K</span>NOC<span style="display:inline-block;transform:translate(3px,2px) rotate(6deg)">K</span>S</span>` },
 };
 const META = { "two-knocks": ["Horror", "Interactive"], "nobodys-home": ["Horror", "3 parts"], "last-train-out": ["Thriller"], "haunted": ["Horror"],
-  "unwanted-guest": ["Thriller"], "the-crossroad": ["Romance", "3 parts"], "grave": ["Thriller"], "the-doctor": ["Horror"] };
+  "unwanted-guest": ["Thriller"], "the-crossroad": ["Romance", "3 parts"], "grave": ["Thriller"], "reunion": ["Thriller"] };
 const NAMES = { "two-knocks": "Two Knocks", "nobodys-home": "Nobody’s Home", "last-train-out": "Last Train Out", "haunted": "Haunted",
-  "unwanted-guest": "Unwanted Guest", "the-crossroad": "The Crossroad", "grave": "Grave", "the-doctor": "The Doctor" };
+  "unwanted-guest": "Unwanted Guest", "the-crossroad": "The Crossroad", "grave": "Grave", "reunion": "Reunion" };
 document.querySelectorAll("[data-cover]").forEach(el => {
   const id = el.dataset.cover, L = LETTERING[id];
   el.innerHTML = `<img src="img/${id}.webp" alt="" loading="lazy" decoding="async">` +
@@ -305,6 +329,17 @@ function wallpaper() {
   return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}" fill="none" stroke="#fff" stroke-opacity=".075" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${g}</svg>`)}")`;
 }
 const WALL = wallpaper();
+const D = (new URLSearchParams(location.search).get("d") || location.hash.slice(1) || "a").toLowerCase();
+document.body.classList.add("d-" + D);
+document.querySelector(".hero-wall").style.backgroundImage = WALL;
+/* d-b: the eyes lean a little toward your pointer */
+if (D === "b" && matchMedia("(hover: hover)").matches && !RM) {
+  const svg = document.querySelector(".hero .eyes"); let raf = 0, mx = 0, my = 0;
+  addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; svg.querySelector("svg").style.transform = `translate(${(mx * 18).toFixed(1)}px,${(my * 12).toFixed(1)}px)`; }); }, { passive: true });
+}
+/* d-d: a message arrives under the eyes, typed first, as in the app */
+if (D === "d") setTimeout(() => document.querySelector(".teaser").classList.add("done"), RM ? 0 : 2600);
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 document.querySelectorAll("[data-chat]").forEach(chat => {
   chat.setAttribute("role", "region"); chat.setAttribute("aria-label", "Two Knocks, a story you can read here");

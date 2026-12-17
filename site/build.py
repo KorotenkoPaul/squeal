@@ -26,4 +26,9 @@ if os.environ.get("PREVIEW"):
     pv = pathlib.Path(os.environ["PREVIEW"]); shutil.rmtree(pv, ignore_errors=True); shutil.copytree(ROOT / "public", pv)
     note = '<meta name="claude:search" content="Draft of the Squeal app website: a dark indigo landing page with blinking owl eyes, a tappable text-message horror story and story covers.">'
     html = (pv / "index.html").read_text().replace("</title>", "</title>\n" + note, 1)
+    opts = os.environ.get("OPTIONS", "")
+    if opts:   # a small lettered switch for showing the owner detail options
+        sw = ('<div style="position:fixed;z-index:99;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;background:#000c;font:700 15px sans-serif">'
+              + "".join(f'<a href="#{v}" onclick="setTimeout(()=>location.reload(),0)" style="color:#fff;text-decoration:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#7b57c9">{v.upper()}</a>' for v in opts) + '</div>')
+        html = html.replace("</body>", sw + "</body>")
     (pv / "index.html").write_text(html); print("preview", pv)

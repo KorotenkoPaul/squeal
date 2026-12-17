@@ -10,7 +10,7 @@ const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split
   for (const [name, vp] of [['phone', { width: 393, height: 852 }], ['desk', { width: 1440, height: 900 }]]) for (const v of vs) {
     const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 2, isMobile: name === 'phone', hasTouch: name === 'phone' });
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push(v + ' ' + e.message)); p.on('console', m => m.type() === 'error' && errs.push(v + ' ' + m.text()));
-    await p.goto(`http://localhost:8123/?v=${v}`); await p.waitForLoadState('networkidle'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(2200);
+    await p.goto(`http://localhost:8123/?d=${v}`); await p.waitForLoadState('networkidle'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(2200);
     await p.screenshot({ path: `${out}/${name}-${v}-1.png` });
     // tap the visible chat a few times
     const chat = p.locator('.chat:visible').first(); await chat.scrollIntoViewIfNeeded(); await p.waitForTimeout(1800);
