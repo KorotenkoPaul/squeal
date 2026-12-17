@@ -147,8 +147,10 @@ def main():
     ap.add_argument("--look", default="S", choices=list(LOOK) + ["S"], help="S = detailed shot spec (v3, default); A/B/C = old short prompts")
     ap.add_argument("--ref", help="approved cover to use as a style reference")
     ap.add_argument("--take", default="1")
+    ap.add_argument("--quality", default="xhigh", choices=list(PRICE))
     ap.add_argument("--go", action="store_true", help="really call the paid API (owner approved this run)")
     a = ap.parse_args()
+    globals()["QUALITY"] = a.quality
     cards = json.loads((HERE / "cards.json").read_text())
     if a.ids:
         want = a.ids.split(",")
