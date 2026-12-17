@@ -93,10 +93,12 @@ const fails = [], notes = [];
   test('tabs: one 120 ms cross-fade, the old tab on top, no doubled ids', async () => { const name = 'tab fade', t = await open();
     await t.p.evaluate(() => document.getElementById('view').scrollTo(0, 400)); await sleep(300);
     const r = await t.box('#tab-fav');
+    await t.p.evaluate(() => { window.__g = []; const f = () => { const g = document.querySelector('.tab-ghost'); if (g) window.__g.push({ op: +getComputedStyle(g).opacity, st: g.scrollTop, views: document.querySelectorAll('#view').length, dupe: [...document.querySelectorAll('[id]')].map(e => e.id).filter((x, i, a) => a.indexOf(x) !== i) }); if (window.__g.length < 40 && !window.__gs) requestAnimationFrame(f); }; requestAnimationFrame(f); });
     await t.T('touchStart', [{ x: r.x, y: r.y }]); await sleep(30); await t.T('touchEnd', []);
-    await sleep(50);
-    const mid = await t.p.evaluate(() => { const g = document.querySelector('.tab-ghost'); return { g: !!g, op: g ? +getComputedStyle(g).opacity : null, st: g ? g.scrollTop : null, views: document.querySelectorAll('#view').length, dupe: [...document.querySelectorAll('[id]')].map(e => e.id).filter((x, i, a) => a.indexOf(x) !== i) }; });
-    await sleep(300);
+    await sleep(400);
+    const gs = await t.p.evaluate(() => { window.__gs = true; return window.__g; });
+    const mids = gs.filter(x => x.op > 0 && x.op < 1);
+    const mid = { g: gs.length > 0, op: mids.length ? mids[0].op : gs[0]?.op, st: gs.length ? Math.min(...gs.map(x => x.st)) : null, views: Math.max(1, ...gs.map(x => x.views)), dupe: gs.flatMap(x => x.dupe) };
     const end = await t.p.evaluate(() => ({ g: document.querySelectorAll('.tab-ghost').length, tab: document.querySelector('#tab-fav').getAttribute('aria-current') }));
     if (!mid.g) bad(name, 'no fading copy of the old tab'); else {
       if (!(mid.op > 0 && mid.op < 1)) bad(name, `the old tab is not fading (opacity ${mid.op})`);
@@ -131,6 +133,50 @@ const fails = [], notes = [];
     await t.p.evaluate(() => { document.querySelector('.screen #log').scrollTop = 12; }); await sleep(100);
     const half = await t.p.evaluate(() => getComputedStyle(document.querySelector('.screen #log')).getPropertyValue('--fade').trim());
     if (half !== '0.5') bad(name, `12 px of scroll: fade ${half}, 0.5 expected`);
+    await done(t, name); });
+
+  /* ---------- P15: prepared ahead ---------- */
+  test('prepare: covers decoded on Home, the page in the very next frame, the chat picture ready, nothing moving', async () => { const name = 'prepare', t = await open();
+    await sleep(1500);
+    const dec = await t.p.evaluate(() => { const want = [...document.querySelectorAll('#slider .hero:not(.loop) img.cover')].concat([...document.querySelectorAll('#grid .tile img.cover')].slice(0, 6)).map(i => i.getAttribute('src'));
+      return { want: want.length, miss: want.filter(x => !DECODED.has(x)) }; });
+    if (dec.miss.length) bad(name, `${dec.miss.length} of ${dec.want} first covers not decoded ahead`);
+    await t.p.evaluate(() => document.getElementById('view').scrollTo(0, 330)); await sleep(300);
+    const r = await t.box('.grid .tile');
+    await t.p.evaluate(() => { window.__up = null; window.__seen = null; addEventListener('touchend', e => { window.__up = performance.now(); }, { capture: true });
+      const f = now => { if (window.__up && !window.__seen && document.querySelector('#layer .sheet')) window.__seen = now; if (!window.__seen) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    await t.T('touchStart', [{ x: r.x, y: r.y }]); await sleep(40); await t.T('touchEnd', []); await sleep(600);
+    const dt = await t.p.evaluate(() => window.__seen && window.__up ? window.__seen - window.__up : null);
+    if (dt == null || dt > 20) bad(name, `the story page showed ${dt == null ? 'never' : dt.toFixed(0) + ' ms'} after the finger lifted (one frame expected)`);
+    await sleep(1200);
+    const pre = await t.p.evaluate(() => ({ key: PREP.key, pics: WALL_PIC.size, walls: WALL.items.length, chat: !!document.querySelector('.screen'), fx: !!document.querySelector('.wpfx') }));
+    if (!pre.key) bad(name, 'no chat wallpaper prepared while the story page is open');
+    if (pre.walls || pre.chat || pre.fx) bad(name, 'preparing started the chat or its doodles');
+    await t.p.evaluate(() => document.querySelector('#pv-read').click()); await sleep(200);
+    const fly = await t.p.evaluate(() => ({ items: WALL.items.length, bg: document.querySelector('.screen .chat').style.backgroundImage }));
+    if (!fly.items || (fly.bg && fly.bg !== 'none')) bad(name, `the chat did not open with an empty wallpaper and flying doodles (${fly.items} doodles, background ${fly.bg.slice(0, 20)})`);
+    await sleep(3500);
+    const after = await t.p.evaluate(() => ({ same: document.querySelector('.screen .chat').style.backgroundImage.includes(PREP.key.slice(0, 60)) }));
+    if (!after.same) bad(name, 'the wallpaper that took over is not the prepared one');
+    await done(t, name); });
+
+  /* ---------- P11: spacing ---------- */
+  test('spacing: Home 12 / 20 / 16, Search on 18 px edges, 20 / 16, Cancel still slides in', async () => { const name = 'spacing', t = await open();
+    const h = await t.p.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const hero = r('#slider .hero:not(.loop)'), dot = r('#dots i'), c = r('.chips'), g = r('#grid');
+      return [dot.top - hero.bottom, c.top - dot.bottom, g.top - c.bottom].map(x => Math.round(x)); });
+    if (h.join() !== '12,20,16') bad(name, `Home gaps ${h.join(' / ')}, 12 / 20 / 16 expected`);
+    await t.p.click('#tab-search'); await sleep(700);
+    const sr = await t.p.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const f = r('.search'), fe = r('.fear'), th = r('#results .item .thumb'), it = r('#results .item');
+      return { fl: f.left, fr: innerWidth - f.right, fh: f.height, tl: th.left, ir: innerWidth - it.right, a: Math.round(fe.top - f.bottom), b: Math.round(it.top - fe.bottom) }; });
+    if (sr.fl !== 18 || sr.fr !== 18 || sr.tl !== 18 || sr.ir !== 18) bad(name, `Search edges: field ${sr.fl}…${sr.fr}, stories ${sr.tl}…${sr.ir} (18 px expected)`);
+    if (sr.fh !== 44) bad(name, `field ${sr.fh} px tall, 44 expected`);
+    if (sr.a !== 20 || sr.b !== 16) bad(name, `field → fear row ${sr.a}, fear row → stories ${sr.b} (20 / 16 expected)`);
+    await t.p.evaluate(() => { window.__fr = []; const f = () => { window.__fr.push(document.querySelector('.search').getBoundingClientRect().right); if (window.__fr.length < 50) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    await t.p.tap('#q'); await t.p.keyboard.type('cl'); await sleep(900);
+    const fr = await t.p.evaluate(() => window.__fr), end = await t.p.evaluate(() => ({ f: document.querySelector('.search').getBoundingClientRect().right, c: document.querySelector('#s-cancel').getBoundingClientRect().width }));
+    const steps = fr.slice(1).map((x, i) => fr[i] - x), mid = new Set(fr.filter(x => x < fr[0] - .5 && x > end.f + .5).map(Math.round)).size;
+    if (mid < 4 || Math.max(...steps) > 30 || steps.some(d => d < -.5)) bad(name, `the field did not narrow smoothly for Cancel (${mid} frames between, biggest step ${Math.max(...steps).toFixed(0)} px)`);
+    if (end.c < 40) bad(name, `Cancel is not shown while searching (${end.c} px)`);
     await done(t, name); });
 
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
