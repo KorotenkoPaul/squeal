@@ -1,0 +1,617 @@
+{
+  "id": "lake-talks",
+  "title": "The Lake Talks",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 4,
+  "description": "Two miles out on a frozen North Dakota lake, Danny's fishing hole lights up from underneath. Nobody should be down there. The man who rented him the fish house left three rules before he drove off, and tonight the ice won't stop booming.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Every February a village of fish houses goes up two miles out on Devils Lake, North Dakota: plywood shacks with holes cut through the floor and the ice, rented by the night. Danny took his first weekend off in months to sit in one alone. It's twenty-two below zero, Fahrenheit. His coworker Tasha works the overnight freight shift back in town and takes her lunch at 2 a.m.",
+      "left": "Danny",
+      "right": "Tasha",
+      "wallpaper": [
+        "lamp",
+        "moon",
+        "tent",
+        "wind"
+      ],
+      "wallpaperEndings": {
+        "bare": [
+          "bulb",
+          "hourglass"
+        ],
+        "sleeper": [
+          "couch",
+          "door"
+        ],
+        "reeled": [
+          "rattle",
+          "lock"
+        ],
+        "delivered": [
+          "sms",
+          "phone"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "Tasha you still on break?"
+            },
+            {
+              "from": "Tasha",
+              "text": "2am lunch in the breakroom. living the dream. how's the lake"
+            },
+            {
+              "from": "Danny",
+              "text": "there's a light under the ice. my fishing hole just lit up from underneath"
+            },
+            {
+              "from": "Tasha",
+              "text": "lol it's your lantern reflecting"
+            },
+            {
+              "from": "Danny",
+              "text": "lantern's behind me. this is coming up from way down. and it's moving"
+            },
+            {
+              "from": "Danny",
+              "text": "can't call you. Gus said sound carries under the ice for miles. no talking out loud after dark"
+            },
+            {
+              "from": "Tasha",
+              "text": "who's Gus"
+            },
+            {
+              "from": "Danny",
+              "text": "guy I rented the fish house from. dropped me 2 miles out at 6, back for me at 7am. only other house out here is an old guy, Walt, 50 yards over"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus left me 3 rules. I laughed at him. one: cover your holes when you sleep"
+            },
+            {
+              "from": "Tasha",
+              "text": "why"
+            },
+            {
+              "from": "Danny",
+              "text": "he didn't say. two: if a line goes heavy and dead, cut it. never reel it in"
+            },
+            {
+              "from": "Danny",
+              "text": "20 min ago mine went heavy. no bite. just weight. like somebody holding the other end. I cut it. then the hole lit up"
+            },
+            {
+              "from": "Tasha",
+              "text": "danny what's three"
+            },
+            {
+              "from": "Danny",
+              "text": "if the lake starts talking, kill your light"
+            },
+            {
+              "from": "Tasha",
+              "text": "the lake TALKS??"
+            },
+            {
+              "from": "Danny",
+              "text": "booms. like thunder under you. Gus said it only talks like this every few years, and those nights you don't keep a light on. last time was '98"
+            },
+            {
+              "from": "Danny",
+              "text": "the light's right under my hole now. the cover's a square of plywood. sits on there like a pot lid"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Do what Gus said. Covers on, lantern off.",
+              "next": "dark"
+            },
+            {
+              "text": "Don't sit over that hole. Get out and go to Walt's.",
+              "next": "walk"
+            }
+          ]
+        },
+        "dark": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "covers on. plywood over the spearing hole by the door, that one's 2 feet by 3. little lid on the round one by the bunk. lantern off"
+            },
+            {
+              "from": "Danny",
+              "text": "sitting in the dark. glow's leaking up around the plywood. now it's moving off"
+            },
+            {
+              "from": "Danny",
+              "text": "I can see it through the window. sliding along under the ice toward Walt's. his lantern's the only light on the lake"
+            },
+            {
+              "from": "Tasha",
+              "text": "danny. I googled. 1998. guy went missing out there on a night the lake was booming. his fish house was latched from inside. lantern burning. nobody inside"
+            },
+            {
+              "from": "Tasha",
+              "text": "reel wound all the way in. hook gone"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus said Walt doesn't do rules. 40 years out here, lantern on, lines down. he's never been out on a night like this one"
+            },
+            {
+              "from": "Danny",
+              "text": "the light's under Walt's house now. and his holes are open"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Turn your lantern back on. Pull it back to you. Your holes are covered.",
+              "next": "lure"
+            },
+            {
+              "text": "Go wake Walt. Walk soft.",
+              "next": "walt"
+            }
+          ]
+        },
+        "walk": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "going. leaving my lantern on in there so maybe it stays"
+            },
+            {
+              "from": "Danny",
+              "text": "outside. 22 below. headlamp's in my pocket, off. the ice is swept clear out here. black. I can see down into it"
+            },
+            {
+              "from": "Danny",
+              "text": "Tasha it came out from under my house. it's under me"
+            },
+            {
+              "from": "Danny",
+              "text": "it left the lantern. it wants the footsteps more. I stop, it stops"
+            },
+            {
+              "from": "Tasha",
+              "text": "it hears you. stop walking"
+            },
+            {
+              "from": "Danny",
+              "text": "Walt's lantern is 25 yards. I could run it"
+            },
+            {
+              "from": "Danny",
+              "text": "or I stand here on black ice in the dark at 22 below till it loses me"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Run for Walt's. 25 yards, you can make it.",
+              "next": "walt"
+            },
+            {
+              "text": "Freeze. Don't move till it loses you.",
+              "next": "still"
+            }
+          ]
+        },
+        "lure": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "lantern's back on"
+            },
+            {
+              "from": "Danny",
+              "text": "it came back. slid right under my floor. Walt's lantern is still on and nothing's under it. he's ok"
+            },
+            {
+              "from": "Danny",
+              "text": "it's under the bunk hole. the little lid's bumping. bump. bump"
+            },
+            {
+              "from": "Tasha",
+              "text": "it wants up where the light is"
+            },
+            {
+              "from": "Danny",
+              "text": "if I kill the lantern it goes back to Walt. I could sit on the lid till 7. I'm 190 pounds"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Kill the lantern. Throw your headlamp out the door, lit, far onto bare ice. No hole out there.",
+              "next": "bare"
+            },
+            {
+              "text": "Sit on the lid. Keep the lantern on for Walt.",
+              "next": "sleeper"
+            }
+          ]
+        },
+        "walt": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "at Walt's. door wasn't locked"
+            },
+            {
+              "from": "Danny",
+              "text": "he's asleep in a lawn chair. hearing aids on the table. radio going low. both holes open, one's a big spearing hole"
+            },
+            {
+              "from": "Danny",
+              "text": "the big hole right under his lantern is lit from underneath. it went straight for the light"
+            },
+            {
+              "from": "Danny",
+              "text": "his reel's turning. slow. line going down"
+            },
+            {
+              "from": "Danny",
+              "text": "cut it with his fillet knife. reel stopped. the light didn't. it's coming up"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Kill his lantern and radio. Throw your headlamp out the door, lit, onto bare ice.",
+              "next": "bare"
+            },
+            {
+              "text": "Wake Walt up. Forty years out here, he'll know what to do.",
+              "next": "reeled"
+            }
+          ]
+        },
+        "still": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "stopped"
+            },
+            {
+              "from": "Danny",
+              "text": "it stopped too. right under my boots. can't feel my face"
+            },
+            {
+              "from": "Tasha",
+              "text": "is your phone on silent?"
+            },
+            {
+              "from": "Danny",
+              "text": "vibrate. screen all the way down. Tasha the lake just boomed. a crack ran out right past me. 15 feet. water coming up in it"
+            },
+            {
+              "from": "Danny",
+              "text": "the light's sliding toward the crack"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Turn your headlamp on and throw it as far as you can the other way. When it goes for the light, walk.",
+              "next": "bare"
+            },
+            {
+              "text": "Don't move. Don't make a sound. It's dark. It can't see you.",
+              "next": "delivered"
+            }
+          ]
+        },
+        "bare": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "threw it. it skidded way out on the bare ice. still on"
+            },
+            {
+              "from": "Danny",
+              "text": "the glow went right under me. toward it. slow"
+            },
+            {
+              "from": "Danny",
+              "text": "it's under the headlamp. no hole out there. I can hear it thumping on the ice from below"
+            },
+            {
+              "from": "Danny",
+              "text": "back inside. dark. not making a sound till 7"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus is here. sun's up. Walt slept through all of it"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus walked out for my headlamp. there's a hand under the ice where it sat. fingers spread. pressed up against the light all night"
+            },
+            {
+              "from": "Danny",
+              "text": "the ice around it is scratched white. from underneath. Gus says ice-out's in April"
+            },
+            {
+              "from": "Danny",
+              "text": "he says after that it won't need holes"
+            }
+          ],
+          "ending": "Bare Ice"
+        },
+        "sleeper": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "on the lid. lantern on"
+            },
+            {
+              "from": "Danny",
+              "text": "bumping stopped"
+            },
+            {
+              "from": "Danny",
+              "text": "the plywood on the floor hole by the door just slid"
+            },
+            {
+              "from": "Tasha",
+              "text": "DANNY"
+            },
+            {
+              "from": "Danny",
+              "text": "light coming up the gap. fingers on the edge"
+            },
+            {
+              "from": "Danny",
+              "text": "it's between me and the door"
+            },
+            {
+              "from": "Danny",
+              "text": "it's so tall the lantern's at its chest"
+            }
+          ],
+          "ending": "Sleeper House"
+        },
+        "reeled": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "shook him. he woke up yelling WHO'S THAT. so loud"
+            },
+            {
+              "from": "Danny",
+              "text": "he saw his cut line and lost it. called me a thief. he's dropping a new one"
+            },
+            {
+              "from": "Danny",
+              "text": "Tasha it took it before it hit bottom"
+            },
+            {
+              "from": "Danny",
+              "text": "he set the hook. he's laughing. biggest one of his life"
+            },
+            {
+              "from": "Danny",
+              "text": "the light's coming up the hole. I ran"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus is here. sun's up. we walked over. Walt's lantern's still burning. door's latched from the inside"
+            },
+            {
+              "from": "Danny",
+              "text": "through the window his reel's wound all the way in. nobody in the chair"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus won't open it. he says whatever latched it likes the light"
+            }
+          ],
+          "ending": "Reeled In"
+        },
+        "delivered": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "not moving"
+            },
+            {
+              "from": "Danny",
+              "text": "the light went into the crack. it's coming up"
+            },
+            {
+              "from": "Danny",
+              "text": "it's out. on the ice. its light went dark"
+            },
+            {
+              "from": "Danny",
+              "text": "can't see it. I can hear it. wet. slapping. like bare feet"
+            },
+            {
+              "from": "Danny",
+              "text": "it's right next to me. dripping. listening"
+            },
+            {
+              "from": "Danny",
+              "text": "putting the phone down on the ice. hands are dead"
+            },
+            {
+              "from": "Danny",
+              "text": "don't text back"
+            },
+            {
+              "from": "Tasha",
+              "text": "ok"
+            }
+          ],
+          "ending": "Delivered"
+        }
+      },
+      "messages": [
+        {
+          "from": "Danny",
+          "text": "Tasha you still on break?"
+        },
+        {
+          "from": "Tasha",
+          "text": "2am lunch in the breakroom. living the dream. how's the lake"
+        },
+        {
+          "from": "Danny",
+          "text": "there's a light under the ice. my fishing hole just lit up from underneath"
+        },
+        {
+          "from": "Tasha",
+          "text": "lol it's your lantern reflecting"
+        },
+        {
+          "from": "Danny",
+          "text": "lantern's behind me. this is coming up from way down. and it's moving"
+        },
+        {
+          "from": "Danny",
+          "text": "can't call you. Gus said sound carries under the ice for miles. no talking out loud after dark"
+        },
+        {
+          "from": "Tasha",
+          "text": "who's Gus"
+        },
+        {
+          "from": "Danny",
+          "text": "guy I rented the fish house from. dropped me 2 miles out at 6, back for me at 7am. only other house out here is an old guy, Walt, 50 yards over"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus left me 3 rules. I laughed at him. one: cover your holes when you sleep"
+        },
+        {
+          "from": "Tasha",
+          "text": "why"
+        },
+        {
+          "from": "Danny",
+          "text": "he didn't say. two: if a line goes heavy and dead, cut it. never reel it in"
+        },
+        {
+          "from": "Danny",
+          "text": "20 min ago mine went heavy. no bite. just weight. like somebody holding the other end. I cut it. then the hole lit up"
+        },
+        {
+          "from": "Tasha",
+          "text": "danny what's three"
+        },
+        {
+          "from": "Danny",
+          "text": "if the lake starts talking, kill your light"
+        },
+        {
+          "from": "Tasha",
+          "text": "the lake TALKS??"
+        },
+        {
+          "from": "Danny",
+          "text": "booms. like thunder under you. Gus said it only talks like this every few years, and those nights you don't keep a light on. last time was '98"
+        },
+        {
+          "from": "Danny",
+          "text": "the light's right under my hole now. the cover's a square of plywood. sits on there like a pot lid"
+        },
+        {
+          "from": "Tasha",
+          "text": "Do what Gus said. Covers on, lantern off."
+        },
+        {
+          "from": "Danny",
+          "text": "covers on. plywood over the spearing hole by the door, that one's 2 feet by 3. little lid on the round one by the bunk. lantern off"
+        },
+        {
+          "from": "Danny",
+          "text": "sitting in the dark. glow's leaking up around the plywood. now it's moving off"
+        },
+        {
+          "from": "Danny",
+          "text": "I can see it through the window. sliding along under the ice toward Walt's. his lantern's the only light on the lake"
+        },
+        {
+          "from": "Tasha",
+          "text": "danny. I googled. 1998. guy went missing out there on a night the lake was booming. his fish house was latched from inside. lantern burning. nobody inside"
+        },
+        {
+          "from": "Tasha",
+          "text": "reel wound all the way in. hook gone"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus said Walt doesn't do rules. 40 years out here, lantern on, lines down. he's never been out on a night like this one"
+        },
+        {
+          "from": "Danny",
+          "text": "the light's under Walt's house now. and his holes are open"
+        },
+        {
+          "from": "Tasha",
+          "text": "Turn your lantern back on. Pull it back to you. Your holes are covered."
+        },
+        {
+          "from": "Danny",
+          "text": "lantern's back on"
+        },
+        {
+          "from": "Danny",
+          "text": "it came back. slid right under my floor. Walt's lantern is still on and nothing's under it. he's ok"
+        },
+        {
+          "from": "Danny",
+          "text": "it's under the bunk hole. the little lid's bumping. bump. bump"
+        },
+        {
+          "from": "Tasha",
+          "text": "it wants up where the light is"
+        },
+        {
+          "from": "Danny",
+          "text": "if I kill the lantern it goes back to Walt. I could sit on the lid till 7. I'm 190 pounds"
+        },
+        {
+          "from": "Tasha",
+          "text": "Kill the lantern. Throw your headlamp out the door, lit, far onto bare ice. No hole out there."
+        },
+        {
+          "from": "Danny",
+          "text": "threw it. it skidded way out on the bare ice. still on"
+        },
+        {
+          "from": "Danny",
+          "text": "the glow went right under me. toward it. slow"
+        },
+        {
+          "from": "Danny",
+          "text": "it's under the headlamp. no hole out there. I can hear it thumping on the ice from below"
+        },
+        {
+          "from": "Danny",
+          "text": "back inside. dark. not making a sound till 7"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus is here. sun's up. Walt slept through all of it"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus walked out for my headlamp. there's a hand under the ice where it sat. fingers spread. pressed up against the light all night"
+        },
+        {
+          "from": "Danny",
+          "text": "the ice around it is scratched white. from underneath. Gus says ice-out's in April"
+        },
+        {
+          "from": "Danny",
+          "text": "he says after that it won't need holes"
+        }
+      ]
+    }
+  ]
+}

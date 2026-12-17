@@ -1,0 +1,582 @@
+{
+ "id": "pink-boots",
+ "title": "Pink Boots",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 3,
+ "description": "Saturday afternoon at the Haverkamp Farm corn maze. The speakers page the parents of a lost six-year-old in pink boots. Gabby is alone in the back half when she hears a man one row over saying the girl's name, quietly, like he doesn't want anyone else to hear.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Every fall, Haverkamp Farm in central Ohio cuts eight acres of corn into a maze with twelve numbered posts. Stamp all twelve on your team's passport and you're in the drawing for a pie. Gabby wrote her own cell on the back. Andre skipped Brightline Dental's team outing for his son's soccer game, and she's been texting him photos all afternoon.",
+   "left": "Gabby",
+   "right": "Andre",
+   "wallpaper": [
+    "compass",
+    "clock",
+    "hat"
+   ],
+   "wallpaperEndings": {
+    "all_twelve": [
+     "passport",
+     "sms"
+    ],
+    "other_boot": [
+     "people",
+     "lock"
+    ],
+    "plate_only": [
+     "camera",
+     "car"
+    ],
+    "maze_crew": [
+     "bandage",
+     "road"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "Andre call 911"
+      },
+      {
+       "from": "Gabby",
+       "text": "they're paging a lost kid. Harper, 6, pink boots, yellow raincoat"
+      },
+      {
+       "from": "Andre",
+       "text": "are you ok??"
+      },
+      {
+       "from": "Gabby",
+       "text": "there's a man one row over looking for her. not yelling her name. saying it quiet, like he doesn't want anyone to hear"
+      },
+      {
+       "from": "Andre",
+       "text": "maybe he's her dad"
+      },
+      {
+       "from": "Gabby",
+       "text": "a lady asked him. \"my daughter. past her nap time.\" she laughed and walked off"
+      },
+      {
+       "from": "Gabby",
+       "text": "then he went quiet again. \"Harper. come out, bug. we'll miss the truck\""
+      },
+      {
+       "from": "Andre",
+       "text": "calling 911. where are you. call me"
+      },
+      {
+       "from": "Gabby",
+       "text": "can't. he'd hear me through the corn. back half, post 7"
+      },
+      {
+       "from": "Gabby",
+       "text": "found a pink boot off the path. stuck in the mud. like she ran right out of it. it's in my hand"
+      },
+      {
+       "from": "Andre",
+       "text": "911's got it. one deputy out your way. 15 min. they're calling the farm"
+      },
+      {
+       "from": "Gabby",
+       "text": "he never looks at the map. never slows down at a fork"
+      },
+      {
+       "from": "Andre",
+       "text": "so he knows the maze"
+      },
+      {
+       "from": "Gabby",
+       "text": "and he pulls his cap down every time we pass under the lookout bridge. staff kid up there with a radio"
+      },
+      {
+       "from": "Andre",
+       "text": "farm called back. mom says Harper's dad has a court order to stay away. white pickup. Harper knows to hide from him and only come out for an orange vest"
+      },
+      {
+       "from": "Gabby",
+       "text": "there was a white pickup on the back road when we parked. right behind my car. by the emergency exit past post 11"
+      },
+      {
+       "from": "Gabby",
+       "text": "what if it's not him and I scream in front of everybody"
+      },
+      {
+       "from": "Gabby",
+       "text": "I've got our team flag. wave it over the corn and the bridge kid radios an orange vest. he'd see it too"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Get the flag up. Staff head your way now, even if he sees it.",
+       "next": "flag"
+      },
+      {
+       "text": "Keep it down so he doesn't know. Stay behind him and give me every post.",
+       "next": "follow"
+      }
+     ]
+    },
+    "flag": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "flag's up. bridge kid's on his radio"
+      },
+      {
+       "from": "Gabby",
+       "text": "he saw it"
+      },
+      {
+       "from": "Gabby",
+       "text": "he's off the path. into the corn. fast. toward the back"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby?"
+      },
+      {
+       "from": "Andre",
+       "text": "farm says staff are coming from the entrance. it's a maze. 5 min at least"
+      },
+      {
+       "from": "Gabby",
+       "text": "he's not running from me. he's listening. like he heard something back there"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Go in after him. Follow the sound.",
+       "next": "post11"
+      },
+      {
+       "text": "Take the paths to the exit by 11. Beat him to his truck.",
+       "next": "road"
+      }
+     ]
+    },
+    "follow": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "ok. flag stays down. post 8"
+      },
+      {
+       "from": "Gabby",
+       "text": "post 9. he's checking under the corn. low. like for somebody small"
+      },
+      {
+       "from": "Gabby",
+       "text": "he stopped"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby??"
+      },
+      {
+       "from": "Gabby",
+       "text": "in the corn. pushed in sideways. he's standing where I was"
+      },
+      {
+       "from": "Gabby",
+       "text": "he looked at the mud. at my shoe prints. then kept going. faster"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Stay on him. Close enough to hear him breathe.",
+       "next": "post11"
+      },
+      {
+       "text": "Cut ahead on the paths to the exit by 11. Wait at his truck.",
+       "next": "road"
+      }
+     ]
+    },
+    "post11": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "post 11. he's right there. 20 ft. exit's just past him"
+      },
+      {
+       "from": "Gabby",
+       "text": "he stamped the post. like it's a game"
+      },
+      {
+       "from": "Andre",
+       "text": "deputy's 6 min out"
+      },
+      {
+       "from": "Gabby",
+       "text": "I heard a sniffle in the corn behind the post. he didn't. yet"
+      },
+      {
+       "from": "Gabby",
+       "text": "a family's one row back. I can hear their kids"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Get to that sound before he does. Go now, while his back's turned.",
+       "next": "all_twelve"
+      },
+      {
+       "text": "Yell. Bring the family. He can't do anything in front of people.",
+       "next": "other_boot"
+      }
+     ]
+    },
+    "road": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "out. back road. white pickup's 50 ft from the exit. right behind my car"
+      },
+      {
+       "from": "Gabby",
+       "text": "new car seat in the back. tags still on it"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby get away from that truck. deputy's 6 min out"
+      },
+      {
+       "from": "Gabby",
+       "text": "back in the corn by the exit. I can see the lane and both cars"
+      },
+      {
+       "from": "Gabby",
+       "text": "corn's moving. it's him. alone. no Harper"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Stay hidden. Get his plate and his face on video. Give the deputy everything.",
+       "next": "plate_only"
+      },
+      {
+       "text": "Step out, flag high. He hides from the bridge. Make him do this in plain sight.",
+       "next": "maze_crew"
+      }
+     ]
+    },
+    "all_twelve": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "going"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby?"
+      },
+      {
+       "from": "Gabby",
+       "text": "got her. yellow raincoat. one boot. he grabbed my jacket. I slid out of it"
+      },
+      {
+       "from": "Gabby",
+       "text": "running. bridge. orange vests. she went right to them. she's ok"
+      },
+      {
+       "from": "Gabby",
+       "text": "deputy's finally here. he's gone out the back. they're sweeping the road"
+      },
+      {
+       "from": "Gabby",
+       "text": "my jacket's gone. our passport was in the pocket. my cell's on the back"
+      },
+      {
+       "from": "Gabby",
+       "text": "home now. Andre a text just came in. a number I don't know"
+      },
+      {
+       "from": "Gabby",
+       "text": "it's a photo of our passport. all twelve stamped"
+      }
+     ],
+     "ending": "All Twelve"
+    },
+    "other_boot": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "HE'S HERE. I yelled it. pointed right at him"
+      },
+      {
+       "from": "Gabby",
+       "text": "family's here. he put his hands up. \"whoa. I'm looking for my daughter. this lady's been on me since post 7\""
+      },
+      {
+       "from": "Andre",
+       "text": "tell them about the order"
+      },
+      {
+       "from": "Gabby",
+       "text": "I did. he said \"then ask her why she's holding my daughter's boot\""
+      },
+      {
+       "from": "Gabby",
+       "text": "a dad's got my arm. \"let's just wait for staff.\" he walked out the exit. nobody stopped him"
+      },
+      {
+       "from": "Gabby",
+       "text": "orange vests found Harper. she ran to them when the yelling started. she's ok"
+      },
+      {
+       "from": "Gabby",
+       "text": "deputy's here. I'm in the back of his car"
+      },
+      {
+       "from": "Gabby",
+       "text": "the family told him a woman with a pink boot chased a little girl through the corn. they all described me. nobody can describe him"
+      }
+     ],
+     "ending": "The Other Boot"
+    },
+    "plate_only": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "filming"
+      },
+      {
+       "from": "Gabby",
+       "text": "he didn't go to his truck. he's at my car"
+      },
+      {
+       "from": "Gabby",
+       "text": "he's taking a picture of my plate"
+      },
+      {
+       "from": "Andre",
+       "text": "don't move"
+      },
+      {
+       "from": "Gabby",
+       "text": "he looked at the corn. right at me. waved. then drove"
+      },
+      {
+       "from": "Andre",
+       "text": "farm says an orange vest found Harper under the lookout bridge. she's ok"
+      },
+      {
+       "from": "Gabby",
+       "text": "his plate's clear. his face isn't. cap down the whole time"
+      },
+      {
+       "from": "Gabby",
+       "text": "deputy says a plate's all you need to find somebody. Andre he has mine"
+      }
+     ],
+     "ending": "Plate Only"
+    },
+    "maze_crew": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "stepping out. flag up"
+      },
+      {
+       "from": "Gabby",
+       "text": "he saw it. he's not running. he's walking at me"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby run"
+      },
+      {
+       "from": "Andre",
+       "text": "GABBY"
+      },
+      {
+       "from": "Gabby",
+       "text": "ditch. hit my head. truck's gone"
+      },
+      {
+       "from": "Gabby",
+       "text": "bridge kid saw all of it. orange vests found Harper. she came out for the vests. she's ok"
+      },
+      {
+       "from": "Gabby",
+       "text": "farm guy knows him. he's on the crew. been cutting this maze since August"
+      },
+      {
+       "from": "Gabby",
+       "text": "Harper's mom started bringing her here in August"
+      }
+     ],
+     "ending": "Maze Crew"
+    }
+   },
+   "messages": [
+    {
+     "from": "Gabby",
+     "text": "Andre call 911"
+    },
+    {
+     "from": "Gabby",
+     "text": "they're paging a lost kid. Harper, 6, pink boots, yellow raincoat"
+    },
+    {
+     "from": "Andre",
+     "text": "are you ok??"
+    },
+    {
+     "from": "Gabby",
+     "text": "there's a man one row over looking for her. not yelling her name. saying it quiet, like he doesn't want anyone to hear"
+    },
+    {
+     "from": "Andre",
+     "text": "maybe he's her dad"
+    },
+    {
+     "from": "Gabby",
+     "text": "a lady asked him. \"my daughter. past her nap time.\" she laughed and walked off"
+    },
+    {
+     "from": "Gabby",
+     "text": "then he went quiet again. \"Harper. come out, bug. we'll miss the truck\""
+    },
+    {
+     "from": "Andre",
+     "text": "calling 911. where are you. call me"
+    },
+    {
+     "from": "Gabby",
+     "text": "can't. he'd hear me through the corn. back half, post 7"
+    },
+    {
+     "from": "Gabby",
+     "text": "found a pink boot off the path. stuck in the mud. like she ran right out of it. it's in my hand"
+    },
+    {
+     "from": "Andre",
+     "text": "911's got it. one deputy out your way. 15 min. they're calling the farm"
+    },
+    {
+     "from": "Gabby",
+     "text": "he never looks at the map. never slows down at a fork"
+    },
+    {
+     "from": "Andre",
+     "text": "so he knows the maze"
+    },
+    {
+     "from": "Gabby",
+     "text": "and he pulls his cap down every time we pass under the lookout bridge. staff kid up there with a radio"
+    },
+    {
+     "from": "Andre",
+     "text": "farm called back. mom says Harper's dad has a court order to stay away. white pickup. Harper knows to hide from him and only come out for an orange vest"
+    },
+    {
+     "from": "Gabby",
+     "text": "there was a white pickup on the back road when we parked. right behind my car. by the emergency exit past post 11"
+    },
+    {
+     "from": "Gabby",
+     "text": "what if it's not him and I scream in front of everybody"
+    },
+    {
+     "from": "Gabby",
+     "text": "I've got our team flag. wave it over the corn and the bridge kid radios an orange vest. he'd see it too"
+    },
+    {
+     "from": "Andre",
+     "text": "Get the flag up. Staff head your way now, even if he sees it."
+    },
+    {
+     "from": "Gabby",
+     "text": "flag's up. bridge kid's on his radio"
+    },
+    {
+     "from": "Gabby",
+     "text": "he saw it"
+    },
+    {
+     "from": "Gabby",
+     "text": "he's off the path. into the corn. fast. toward the back"
+    },
+    {
+     "from": "Andre",
+     "text": "Gabby?"
+    },
+    {
+     "from": "Andre",
+     "text": "farm says staff are coming from the entrance. it's a maze. 5 min at least"
+    },
+    {
+     "from": "Gabby",
+     "text": "he's not running from me. he's listening. like he heard something back there"
+    },
+    {
+     "from": "Andre",
+     "text": "Go in after him. Follow the sound."
+    },
+    {
+     "from": "Gabby",
+     "text": "post 11. he's right there. 20 ft. exit's just past him"
+    },
+    {
+     "from": "Gabby",
+     "text": "he stamped the post. like it's a game"
+    },
+    {
+     "from": "Andre",
+     "text": "deputy's 6 min out"
+    },
+    {
+     "from": "Gabby",
+     "text": "I heard a sniffle in the corn behind the post. he didn't. yet"
+    },
+    {
+     "from": "Gabby",
+     "text": "a family's one row back. I can hear their kids"
+    },
+    {
+     "from": "Andre",
+     "text": "Get to that sound before he does. Go now, while his back's turned."
+    },
+    {
+     "from": "Gabby",
+     "text": "going"
+    },
+    {
+     "from": "Andre",
+     "text": "Gabby?"
+    },
+    {
+     "from": "Gabby",
+     "text": "got her. yellow raincoat. one boot. he grabbed my jacket. I slid out of it"
+    },
+    {
+     "from": "Gabby",
+     "text": "running. bridge. orange vests. she went right to them. she's ok"
+    },
+    {
+     "from": "Gabby",
+     "text": "deputy's finally here. he's gone out the back. they're sweeping the road"
+    },
+    {
+     "from": "Gabby",
+     "text": "my jacket's gone. our passport was in the pocket. my cell's on the back"
+    },
+    {
+     "from": "Gabby",
+     "text": "home now. Andre a text just came in. a number I don't know"
+    },
+    {
+     "from": "Gabby",
+     "text": "it's a photo of our passport. all twelve stamped"
+    }
+   ]
+  }
+ ]
+}

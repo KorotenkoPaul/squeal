@@ -55,3 +55,9 @@ In the Real Badge ending, a moment like "it cracked": darkness, a flashlight hit
 6. `knock_s`: added "driving. hazards on. shaking" between driving off and the car dying.
 To stay within 40: battery 11% merged into the gas line; Real Badge ending tightened to 8 messages.
 Room note: please don't place this next to Tally Ridge in the NEW row.
+
+## Телефонный приём (REVIEW_RULES правило 2)
+
+Место: mile38. Пины живой геопозиции: две точки (Нора и тот, кто едет рядом) на мини-карте сближаются и сливаются, потом одна пропадает. Телефонное событие, а не описание.
+
+Голос/видео на будущее (платно, только с «да» владельца): короткий видеокружок с заднего сиденья в mile38 (см. раздел про видеокружок выше).

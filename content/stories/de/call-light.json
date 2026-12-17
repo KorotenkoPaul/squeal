@@ -1,0 +1,641 @@
+{
+ "id": "call-light",
+ "title": "Rufanlage",
+ "author": "Wren Ashby",
+ "genre": "horror",
+ "fear": 4,
+ "description": "Rosa ist die einzige Pflegekraft auf einem Krankenhausflügel, der seit dreißig Jahren geschlossen war und heute Nacht wegen der Grippewelle wieder öffnet. Um 3:10 Uhr geht in Zimmer 412 das Rufsignal an. Zimmer 412 ist leer. Im Schreibtisch klebt eine getippte Karte, die ihr genau sagt, was sie sagen soll.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Das St. Brendan's Hospital in Erie, Pennsylvania, hat 1991 seinen alten Flügel 4 West geschlossen und nie gesagt, warum. Heute Nacht sind unten wegen der Grippe alle Betten belegt, also ist 4 West wieder offen: ein Flur, sechs Patienten, eine Pflegekraft. Rosa hat vor drei Wochen ihre Ausbildung beendet. Ihre Mitbewohnerin Jen arbeitet in einer Bar und schläft nie vor vier.",
+   "left": "Rosa",
+   "right": "Jen",
+   "wallpaper": [
+    "clock",
+    "clipboard",
+    "pill",
+    "door"
+   ],
+   "wallpaperEndings": {
+    "right": [
+     "hat",
+     "document"
+    ],
+    "discharged": [
+     "chair",
+     "cart"
+    ],
+    "admitted": [
+     "bandage",
+     "hourglass"
+    ],
+    "yes": [
+     "glasses",
+     "window"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Rosa",
+       "text": "Jen bist du wach"
+      },
+      {
+       "from": "Jen",
+       "text": "bin grad von der Bar heimgekommen. musst du nicht arbeiten?"
+      },
+      {
+       "from": "Rosa",
+       "text": "das Rufsignal von Zimmer 412 ist grad angegangen. seit 1991 war niemand in 412"
+      },
+      {
+       "from": "Rosa",
+       "text": "kann nicht telefonieren. der ganze Flur schläft und die Wände sind aus Papier. sie haben den Flügel heute Nacht wegen der Grippe wieder aufgemacht. sechs Patienten, nur ich"
+      },
+      {
+       "from": "Jen",
+       "text": "also dreißig Jahre alte Leitungen"
+      },
+      {
+       "from": "Rosa",
+       "text": "es ist punkt 3:10. Denise, die Nachtleitung, hat es gesagt, als sie mir die Schlüssel gab. \"wenn 412 um 3:10 klingelt, geh hin.\" dabei hat sie gelacht"
+      },
+      {
+       "from": "Rosa",
+       "text": "und im Schreibtisch klebt eine Karte, innen in der Schublade. mit Schreibmaschine getippt. \"Innerhalb von fünf Minuten hingehen. In seiner Tür stehen bleiben. Sagen: Jemand ist gleich bei Ihnen. Er wartet dann. Darauf warten sie immer.\""
+      },
+      {
+       "from": "Jen",
+       "text": "SEINER Tür??"
+      },
+      {
+       "from": "Rosa",
+       "text": "den Rest hat Denise bei der Übergabe erzählt wie eine Gruselgeschichte. 1974 ist in 412 ein Mann gestorben. Mantel und Schuhe an, auf dem Bett sitzend, wollte nach Hause. die Nachtschwester sagte, gleich komme jemand zu ihm. es kam keiner"
+      },
+      {
+       "from": "Rosa",
+       "text": "letzte Zeile auf der Karte:"
+      },
+      {
+       "from": "Rosa",
+       "text": "\"Fragt er Sie je, ob Sie seine Schwester sind, sagen Sie niemals ja.\""
+      },
+      {
+       "from": "Jen",
+       "text": "Rosa, das ist eine Lagerfeuergeschichte"
+      },
+      {
+       "from": "Rosa",
+       "text": "3:13. immer noch an. 412 liegt am Ende vom Flur, hinter all meinen Patienten"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Mach, was auf der Karte steht. Geh hin.",
+       "next": "answer"
+      },
+      {
+       "text": "Nicht allein da runter. Am Schreibtisch bleiben und Denise anrufen.",
+       "next": "wait"
+      }
+     ]
+    },
+    "answer": {
+     "messages": [
+      {
+       "from": "Rosa",
+       "text": "an seiner Tür. sie ist einen Spalt offen. dunkel da drin. riecht nach Rasierwasser und Kiefernreiniger"
+      },
+      {
+       "from": "Rosa",
+       "text": "hab es gesagt. das Licht ging aus. dann hat das Bett geknarzt. als würde sich jemand wieder hinlegen"
+      },
+      {
+       "from": "Rosa",
+       "text": "zurück am Schreibtisch. unter der Karte liegt ein Stationsbuch. letzter Eintrag, Oktober '91:"
+      },
+      {
+       "from": "Rosa",
+       "text": "\"Keine Antwort, Carol bei einer Reanimation. 3:40 Uhr sah der Sicherheitsdienst Carol einen leeren Rollstuhl durch die Brandschutztür schieben. Seitdem nicht gesehen.\""
+      },
+      {
+       "from": "Jen",
+       "text": "also kommt er nicht allein raus. jemand muss ihn rausbringen"
+      },
+      {
+       "from": "Rosa",
+       "text": "4:20. der Drucker der Station ist grad angesprungen. und das Licht von 412 ist wieder an"
+      },
+      {
+       "from": "Rosa",
+       "text": "altes Durchschlagformular. \"ALLE PAT. VON 4 WEST NACH 3 OST VERLEGEN. PFLEGEKRAFT BEGLEITET.\""
+      },
+      {
+       "from": "Jen",
+       "text": "das ist er. er will, dass du Leute durch diese Türen rollst"
+      },
+      {
+       "from": "Rosa",
+       "text": "bei der Bettendisposition klingelt es und klingelt. und wenn es echt ist? sie verlegen die ganze Nacht Grippepatienten. fünf von meinen sechs können nicht laufen"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Der Anordnung folgen. Alle nach unten bringen.",
+       "next": "evac"
+      },
+      {
+       "text": "Es geht keiner ran. Er ist es. Alle im Bett lassen und am Schreibtisch bleiben.",
+       "next": "hall"
+      }
+     ]
+    },
+    "wait": {
+     "messages": [
+      {
+       "from": "Rosa",
+       "text": "rufe sie an. sie ist drangegangen. als Erstes hat sie gefragt: \"wie lange klingelt es schon?\" jetzt sechs Minuten"
+      },
+      {
+       "from": "Rosa",
+       "text": "sie wurde still. dann: \"er kommt nicht an der Brandschutztür vorbei, wenn ihn keine Pflegekraft durchführt. lass dich nicht allein von ihm erwischen.\""
+      },
+      {
+       "from": "Rosa",
+       "text": "dann wurde sie zu einer Reanimation auf der Intensiv gerufen. weg"
+      },
+      {
+       "from": "Jen",
+       "text": "was soll das heißen"
+      },
+      {
+       "from": "Rosa",
+       "text": "412 ist grad dunkel geworden. 411 ging an. jetzt 410"
+      },
+      {
+       "from": "Jen",
+       "text": "er drückt die Rufknöpfe. kommt den Flur hoch"
+      },
+      {
+       "from": "Rosa",
+       "text": "auf den Schreibtisch zu. die Brandschutztür ist direkt hinter mir. in fünf Sekunden wäre ich durch"
+      },
+      {
+       "from": "Rosa",
+       "text": "aber er kommt an allen sechs Zimmern vorbei. Herr Pruitt liegt in 406. er ist 81, nachts verwirrt. er sagt zu allem ja, was man ihn fragt"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Bei deinen Patienten am Schreibtisch bleiben. Den Satz sagen, wenn er kommt.",
+       "next": "hall"
+      },
+      {
+       "text": "Durch die Brandschutztür. Er kann dir nicht folgen.",
+       "next": "redline"
+      }
+     ]
+    },
+    "evac": {
+     "messages": [
+      {
+       "from": "Rosa",
+       "text": "bringe sie raus"
+      },
+      {
+       "from": "Jen",
+       "text": "Rosa?"
+      },
+      {
+       "from": "Rosa",
+       "text": "fünf durch die Brandschutztür, bei den Aufzügen geparkt. bin zurück zu Frau Lindgren in 411. sie ist 94, kann nicht stehen"
+      },
+      {
+       "from": "Rosa",
+       "text": "Jen sie ist schon draußen auf dem Flur. im Rollstuhl. ich hab sie nicht dorthin gesetzt"
+      },
+      {
+       "from": "Rosa",
+       "text": "sie sagt, ein netter Mann im Mantel hat ihr aufgeholfen. er hat ihr gesagt, die Schwester nimmt sie beide mit"
+      },
+      {
+       "from": "Jen",
+       "text": "wo ist er"
+      },
+      {
+       "from": "Rosa",
+       "text": "412 ist leer. aber die Tür direkt hinter ihrem Stuhl riecht nach Rasierwasser und Kiefernreiniger"
+      },
+      {
+       "from": "Rosa",
+       "text": "der Transportdienst hat grad angerufen. sie halten den Aufzug für 4 West"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Jetzt durchschieben. Sie halten den Aufzug.",
+       "next": "discharged"
+      },
+      {
+       "text": "Den Stuhl noch nicht anfassen. Zuerst den Satz sagen.",
+       "next": "right"
+      }
+     ]
+    },
+    "hall": {
+     "messages": [
+      {
+       "from": "Rosa",
+       "text": "bleibe am Schreibtisch"
+      },
+      {
+       "from": "Rosa",
+       "text": "im Flur gehen die Rufsignale an. ein Zimmer nach dem anderen. auf mich zu. 408. 407"
+      },
+      {
+       "from": "Rosa",
+       "text": "ich höre ihn jetzt. harte Ledersohlen auf den Fliesen. langsam"
+      },
+      {
+       "from": "Jen",
+       "text": "hast du die Karte?"
+      },
+      {
+       "from": "Rosa",
+       "text": "in der Hand. aber da steht SEINER Tür. er ist nicht mehr in seinem Zimmer. was, wenn es nur bei 412 wirkt"
+      },
+      {
+       "from": "Rosa",
+       "text": "402 ist leer, direkt hinter dem Schreibtisch. das Bett ist bezogen. ich könnte mich reinlegen und die Decke hochziehen. er will eine Pflegekraft, keinen Patienten"
+      },
+      {
+       "from": "Rosa",
+       "text": "403 ist grad angegangen. direkt gegenüber vom Schreibtisch. die Schritte haben aufgehört"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Am Schreibtisch bleiben. Blick gesenkt. Den Satz zu dieser Tür sagen.",
+       "next": "right"
+      },
+      {
+       "text": "In 402 ins Bett. Patientin sein.",
+       "next": "admitted"
+      }
+     ]
+    },
+    "redline": {
+     "messages": [
+      {
+       "from": "Rosa",
+       "text": "durch. die Türen hinter mir zu. da ist ein kleines Drahtglasfenster drin"
+      },
+      {
+       "from": "Rosa",
+       "text": "die Lichter kommen immer noch. 407. 406"
+      },
+      {
+       "from": "Rosa",
+       "text": "406 blieb an. er steht in Herrn Pruitts Tür"
+      },
+      {
+       "from": "Rosa",
+       "text": "ich höre Herrn Pruitt. \"guten Abend, mein Junge\""
+      },
+      {
+       "from": "Jen",
+       "text": "Rosa wenn er ihn fragt"
+      },
+      {
+       "from": "Rosa",
+       "text": "Denise hat gesagt, eine PFLEGEKRAFT muss ihn rausbringen. Herr Pruitt ist Patient. und wenn ich zurückgehe, bin ich die einzige Pflegekraft auf dem Flur"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Zurückgehen. Zu 406 und den Satz sagen.",
+       "next": "right"
+      },
+      {
+       "text": "Hinter den Türen bleiben. Er will eine Pflegekraft, nicht Herrn Pruitt.",
+       "next": "yes"
+      }
+     ]
+    },
+    "right": {
+     "messages": [
+      {
+       "from": "Rosa",
+       "text": "ich hab es zu der Tür gesagt, in der er stand. meine Stimme hat gebrochen, aber ich hab es gesagt. \"jemand ist gleich bei Ihnen\""
+      },
+      {
+       "from": "Rosa",
+       "text": "die Rufsignale gingen aus. 412 zuletzt. dann hat das Bett da drin geknarzt"
+      },
+      {
+       "from": "Jen",
+       "text": "sind alle ok?"
+      },
+      {
+       "from": "Rosa",
+       "text": "alle sind ok. sie lassen den Flügel die ganze Grippesaison offen. ich bin auf Nachtschicht"
+      },
+      {
+       "from": "Rosa",
+       "text": "7:05. bin auf dem Weg raus an 412 vorbei. Bett gemacht. Mantel auf dem Stuhl. Schuhe an der Tür, nebeneinander. als wäre er bereit zu gehen"
+      },
+      {
+       "from": "Rosa",
+       "text": "die Tafel neben seinem Bett. IHRE SCHWESTER HEUTE. jemand hat es ausgefüllt"
+      },
+      {
+       "from": "Rosa",
+       "text": "Rosa"
+      }
+     ],
+     "ending": "Gleich bei Ihnen"
+    },
+    "discharged": {
+     "messages": [
+      {
+       "from": "Rosa",
+       "text": "schiebe"
+      },
+      {
+       "from": "Rosa",
+       "text": "er ist so schwer. als würde ich zwei schieben"
+      },
+      {
+       "from": "Rosa",
+       "text": "durch die Türen. Jen auf meiner Hand liegt eine Hand. am Griff. kalt"
+      },
+      {
+       "from": "Jen",
+       "text": "lass den Stuhl los"
+      },
+      {
+       "from": "Rosa",
+       "text": "er sagt danke, Schwester"
+      },
+      {
+       "from": "Jen",
+       "text": "ROSA"
+      },
+      {
+       "from": "Rosa",
+       "text": "der Aufzug ist offen. es ist nicht der Transportdienst, der die Tür hält. weißes Kleid, kleine weiße Haube. auf ihrem Namensschild steht Carol"
+      }
+     ],
+     "ending": "Entlassen"
+    },
+    "admitted": {
+     "messages": [
+      {
+       "from": "Rosa",
+       "text": "im Bett. Decke bis zum Kinn"
+      },
+      {
+       "from": "Rosa",
+       "text": "er steht in der Tür"
+      },
+      {
+       "from": "Rosa",
+       "text": "er ist am Bett. er hat meine Hand getätschelt. seine Hand ist so kalt"
+      },
+      {
+       "from": "Rosa",
+       "text": "Jen er hat es gesagt. \"jemand ist gleich bei Ihnen\""
+      },
+      {
+       "from": "Jen",
+       "text": "STEH AUF"
+      },
+      {
+       "from": "Rosa",
+       "text": "schon ok. ich warte"
+      },
+      {
+       "from": "Jen",
+       "text": "Rosa es ist 7:15. die Tagschicht ist da. bist du draußen??"
+      },
+      {
+       "from": "Rosa",
+       "text": "noch nicht. jemand ist gleich bei mir"
+      }
+     ],
+     "ending": "Aufgenommen"
+    },
+    "yes": {
+     "messages": [
+      {
+       "from": "Rosa",
+       "text": "bleibe"
+      },
+      {
+       "from": "Rosa",
+       "text": "eine Männerstimme. alt. höflich. \"sind Sie meine Schwester?\""
+      },
+      {
+       "from": "Rosa",
+       "text": "und Herr Pruitt. \"ja\""
+      },
+      {
+       "from": "Jen",
+       "text": "nein nein nein"
+      },
+      {
+       "from": "Rosa",
+       "text": "406 ist dunkel geworden. Pantoffeln und harte Schuhe kommen den Flur hoch. auf die Türen zu"
+      },
+      {
+       "from": "Rosa",
+       "text": "ich hab mich auf den Boden gelegt. nicht hingesehen. die Türen gingen auf. dann zu"
+      },
+      {
+       "from": "Jen",
+       "text": "Rosa??"
+      },
+      {
+       "from": "Rosa",
+       "text": "7:00. Herrn Pruitts Bett ist gemacht. seine Pantoffeln stehen bei der Brandschutztür in einer Reihe"
+      },
+      {
+       "from": "Rosa",
+       "text": "sie lassen den Flügel die ganze Grippesaison offen. bis heute Abend zwölf Betten. die Hälfte verwirrte alte Leute"
+      },
+      {
+       "from": "Rosa",
+       "text": "und jetzt weiß er, dass er keine Pflegekraft braucht. nur jemanden, der ja sagt"
+      }
+     ],
+     "ending": "Jemand sagte Ja"
+    }
+   },
+   "messages": [
+    {
+     "from": "Rosa",
+     "text": "Jen bist du wach"
+    },
+    {
+     "from": "Jen",
+     "text": "bin grad von der Bar heimgekommen. musst du nicht arbeiten?"
+    },
+    {
+     "from": "Rosa",
+     "text": "das Rufsignal von Zimmer 412 ist grad angegangen. seit 1991 war niemand in 412"
+    },
+    {
+     "from": "Rosa",
+     "text": "kann nicht telefonieren. der ganze Flur schläft und die Wände sind aus Papier. sie haben den Flügel heute Nacht wegen der Grippe wieder aufgemacht. sechs Patienten, nur ich"
+    },
+    {
+     "from": "Jen",
+     "text": "also dreißig Jahre alte Leitungen"
+    },
+    {
+     "from": "Rosa",
+     "text": "es ist punkt 3:10. Denise, die Nachtleitung, hat es gesagt, als sie mir die Schlüssel gab. \"wenn 412 um 3:10 klingelt, geh hin.\" dabei hat sie gelacht"
+    },
+    {
+     "from": "Rosa",
+     "text": "und im Schreibtisch klebt eine Karte, innen in der Schublade. mit Schreibmaschine getippt. \"Innerhalb von fünf Minuten hingehen. In seiner Tür stehen bleiben. Sagen: Jemand ist gleich bei Ihnen. Er wartet dann. Darauf warten sie immer.\""
+    },
+    {
+     "from": "Jen",
+     "text": "SEINER Tür??"
+    },
+    {
+     "from": "Rosa",
+     "text": "den Rest hat Denise bei der Übergabe erzählt wie eine Gruselgeschichte. 1974 ist in 412 ein Mann gestorben. Mantel und Schuhe an, auf dem Bett sitzend, wollte nach Hause. die Nachtschwester sagte, gleich komme jemand zu ihm. es kam keiner"
+    },
+    {
+     "from": "Rosa",
+     "text": "letzte Zeile auf der Karte:"
+    },
+    {
+     "from": "Rosa",
+     "text": "\"Fragt er Sie je, ob Sie seine Schwester sind, sagen Sie niemals ja.\""
+    },
+    {
+     "from": "Jen",
+     "text": "Rosa, das ist eine Lagerfeuergeschichte"
+    },
+    {
+     "from": "Rosa",
+     "text": "3:13. immer noch an. 412 liegt am Ende vom Flur, hinter all meinen Patienten"
+    },
+    {
+     "from": "Jen",
+     "text": "Mach, was auf der Karte steht. Geh hin."
+    },
+    {
+     "from": "Rosa",
+     "text": "an seiner Tür. sie ist einen Spalt offen. dunkel da drin. riecht nach Rasierwasser und Kiefernreiniger"
+    },
+    {
+     "from": "Rosa",
+     "text": "hab es gesagt. das Licht ging aus. dann hat das Bett geknarzt. als würde sich jemand wieder hinlegen"
+    },
+    {
+     "from": "Rosa",
+     "text": "zurück am Schreibtisch. unter der Karte liegt ein Stationsbuch. letzter Eintrag, Oktober '91:"
+    },
+    {
+     "from": "Rosa",
+     "text": "\"Keine Antwort, Carol bei einer Reanimation. 3:40 Uhr sah der Sicherheitsdienst Carol einen leeren Rollstuhl durch die Brandschutztür schieben. Seitdem nicht gesehen.\""
+    },
+    {
+     "from": "Jen",
+     "text": "also kommt er nicht allein raus. jemand muss ihn rausbringen"
+    },
+    {
+     "from": "Rosa",
+     "text": "4:20. der Drucker der Station ist grad angesprungen. und das Licht von 412 ist wieder an"
+    },
+    {
+     "from": "Rosa",
+     "text": "altes Durchschlagformular. \"ALLE PAT. VON 4 WEST NACH 3 OST VERLEGEN. PFLEGEKRAFT BEGLEITET.\""
+    },
+    {
+     "from": "Jen",
+     "text": "das ist er. er will, dass du Leute durch diese Türen rollst"
+    },
+    {
+     "from": "Rosa",
+     "text": "bei der Bettendisposition klingelt es und klingelt. und wenn es echt ist? sie verlegen die ganze Nacht Grippepatienten. fünf von meinen sechs können nicht laufen"
+    },
+    {
+     "from": "Jen",
+     "text": "Der Anordnung folgen. Alle nach unten bringen."
+    },
+    {
+     "from": "Rosa",
+     "text": "bringe sie raus"
+    },
+    {
+     "from": "Jen",
+     "text": "Rosa?"
+    },
+    {
+     "from": "Rosa",
+     "text": "fünf durch die Brandschutztür, bei den Aufzügen geparkt. bin zurück zu Frau Lindgren in 411. sie ist 94, kann nicht stehen"
+    },
+    {
+     "from": "Rosa",
+     "text": "Jen sie ist schon draußen auf dem Flur. im Rollstuhl. ich hab sie nicht dorthin gesetzt"
+    },
+    {
+     "from": "Rosa",
+     "text": "sie sagt, ein netter Mann im Mantel hat ihr aufgeholfen. er hat ihr gesagt, die Schwester nimmt sie beide mit"
+    },
+    {
+     "from": "Jen",
+     "text": "wo ist er"
+    },
+    {
+     "from": "Rosa",
+     "text": "412 ist leer. aber die Tür direkt hinter ihrem Stuhl riecht nach Rasierwasser und Kiefernreiniger"
+    },
+    {
+     "from": "Rosa",
+     "text": "der Transportdienst hat grad angerufen. sie halten den Aufzug für 4 West"
+    },
+    {
+     "from": "Jen",
+     "text": "Jetzt durchschieben. Sie halten den Aufzug."
+    },
+    {
+     "from": "Rosa",
+     "text": "schiebe"
+    },
+    {
+     "from": "Rosa",
+     "text": "er ist so schwer. als würde ich zwei schieben"
+    },
+    {
+     "from": "Rosa",
+     "text": "durch die Türen. Jen auf meiner Hand liegt eine Hand. am Griff. kalt"
+    },
+    {
+     "from": "Jen",
+     "text": "lass den Stuhl los"
+    },
+    {
+     "from": "Rosa",
+     "text": "er sagt danke, Schwester"
+    },
+    {
+     "from": "Jen",
+     "text": "ROSA"
+    },
+    {
+     "from": "Rosa",
+     "text": "der Aufzug ist offen. es ist nicht der Transportdienst, der die Tür hält. weißes Kleid, kleine weiße Haube. auf ihrem Namensschild steht Carol"
+    }
+   ]
+  }
+ ]
+}

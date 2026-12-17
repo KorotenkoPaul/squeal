@@ -66,3 +66,9 @@ Choice 1 decides whether the truth can survive: the awake paths reach Fresh Air,
 
 ## Video bubble idea (not used; needs the owner's OK)
 In **stay**: the bathroom window iced over, seen from the floor by phone light, with breath fogging the screen.
+
+## Телефонный приём (REVIEW_RULES правило 2)
+
+Место: узел nap #3. Пропущенные звонки: на экране один за другим всплывают «Пропущенный: Tess» и счётчик растёт, пока Нина спит и не отвечает. Без лишнего текста, только значки.
+
+Голос/видео на будущее (платно, только с «да» владельца): голосовое Нины в узле nap #3 (шёпот сквозь сон) — см. раздел про видео-пузырь выше.

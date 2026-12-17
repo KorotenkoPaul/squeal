@@ -1,0 +1,645 @@
+{
+ "id": "do-not-disturb",
+ "title": "Do Not Disturb",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 4,
+ "description": "At 1:52 a.m. a stranger texts you by mistake. Someone with a key is opening her hotel room door, and a thin metal bar is all that's holding it. She's on the eleventh floor in Atlanta. You're in bed in Columbus. The man in the hall knows her name.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Amara Okafor is in Atlanta for a three-day sales conference at the Hollis Grand. Tonight was the closing party in the hotel bar, and she went up to bed around one. Every key card sleeve in the hotel has a number on it: \"Questions? Text us 24/7.\" At 1:52 a.m., Owen's phone lights up with a text from an Atlanta number he doesn't know.",
+   "left": "Amara",
+   "right": "Owen",
+   "wallpaper": [
+    "door",
+    "keyhole",
+    "suitcase",
+    "clock"
+   ],
+   "wallpaperEndings": {
+    "two_keys": [
+     "key",
+     "receipt"
+    ],
+    "mr_okafor": [
+     "ring"
+    ],
+    "re_entry": [
+     "stairs"
+    ],
+    "wrong_number": [
+     "sms",
+     "phone"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "1114. send security. someone's opening my door"
+      },
+      {
+       "from": "Amara",
+       "text": "the bar caught it. his fingers are in the gap"
+      },
+      {
+       "from": "Owen",
+       "text": "I think you have the wrong number? I'm in Columbus"
+      },
+      {
+       "from": "Amara",
+       "text": "the key sleeve says text us 24/7. I typed it in the dark"
+      },
+      {
+       "from": "Amara",
+       "text": "room phone's dead. no dial tone"
+      },
+      {
+       "from": "Amara",
+       "text": "911 has the address. car's coming. couldn't stay on, he'd hear me"
+      },
+      {
+       "from": "Owen",
+       "text": "what hotel? I'll call"
+      },
+      {
+       "from": "Amara",
+       "text": "Hollis Grand Atlanta. Amara Okafor"
+      },
+      {
+       "from": "Amara",
+       "text": "he just said it through the gap. \"Amara. open up\""
+      },
+      {
+       "from": "Amara",
+       "text": "gray quarter-zip. from the bar. my name was on my badge all night"
+      },
+      {
+       "from": "Amara",
+       "text": "sign says keys can't open the deadbolt. door has to be shut for it"
+      },
+      {
+       "from": "Amara",
+       "text": "he's got a string on the bar. lifting it"
+      },
+      {
+       "from": "Amara",
+       "text": "bathroom's 2 steps away. it locks"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Shove it shut on his fingers. Then the deadbolt. His key's useless after that.",
+       "next": "shut"
+      },
+      {
+       "text": "Leave the door. Lock yourself in the bathroom. The cops are coming.",
+       "next": "bath"
+      }
+     ]
+    },
+    "shut": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "pushing. he's pushing back"
+      },
+      {
+       "from": "Owen",
+       "text": "Amara?"
+      },
+      {
+       "from": "Amara",
+       "text": "got it shut. he yelled. deadbolt's on"
+      },
+      {
+       "from": "Amara",
+       "text": "lock went green again. handle went down. door held"
+      },
+      {
+       "from": "Owen",
+       "text": "hotel says your \"husband\" got a key at 1:31. told the clerk you fell asleep with the bar on"
+      },
+      {
+       "from": "Owen",
+       "text": "one clerk on nights. their only security guy is down in the garage on another call. I gave them my name for the cops. Owen"
+      },
+      {
+       "from": "Amara",
+       "text": "at 1:10 a note came under my door. \"front desk. card declined. please come down.\" I didn't go. that was him"
+      },
+      {
+       "from": "Amara",
+       "text": "footsteps. stairwell door"
+      },
+      {
+       "from": "Amara",
+       "text": "FIRE ALARM. strobes. people coming out of their rooms. recording says take the stairs"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Stay in. He pulled that alarm to get you out.",
+       "next": "stay_s"
+      },
+      {
+       "text": "Go with the crowd. He won't try anything in front of people.",
+       "next": "crowd_s"
+      }
+     ]
+    },
+    "bath": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "bathroom. locked"
+      },
+      {
+       "from": "Amara",
+       "text": "the bar just clicked"
+      },
+      {
+       "from": "Owen",
+       "text": "Amara?"
+      },
+      {
+       "from": "Amara",
+       "text": "he's in. lamp on. going through my bag"
+      },
+      {
+       "from": "Owen",
+       "text": "hotel says your \"husband\" got a key at 1:31. told the clerk you fell asleep with the bar on"
+      },
+      {
+       "from": "Owen",
+       "text": "one clerk on nights. their only security guy is down in the garage on another call. I gave them my name for the cops. Owen"
+      },
+      {
+       "from": "Amara",
+       "text": "at 1:10 a note came under my door. \"front desk. card declined. please come down.\" I didn't go. that was him"
+      },
+      {
+       "from": "Amara",
+       "text": "bathroom handle. turning. slow"
+      },
+      {
+       "from": "Amara",
+       "text": "elevator dinged. voices in the hall. he left. with my bag"
+      },
+      {
+       "from": "Amara",
+       "text": "FIRE ALARM. people out in the hall. recording says take the stairs"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Stay in. He pulled that alarm to get you out.",
+       "next": "stay_b"
+      },
+      {
+       "text": "Go with the crowd. He won't try anything in front of people.",
+       "next": "crowd_b"
+      }
+     ]
+    },
+    "stay_s": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "staying. hall's quiet. everyone went down"
+      },
+      {
+       "from": "Amara",
+       "text": "smoke under the door. real smoke. burnt plastic"
+      },
+      {
+       "from": "Owen",
+       "text": "fire trucks are coming. the alarm didn't get you out, so he made it real"
+      },
+      {
+       "from": "Amara",
+       "text": "can't see the lamp anymore. hard to breathe"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Stay low. Wet towels at the door. Only open for a voice that says my name.",
+       "next": "two_keys"
+      },
+      {
+       "text": "Go now, low under the smoke, while you still can.",
+       "next": "mr_okafor"
+      }
+     ]
+    },
+    "stay_b": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "staying. smoke's coming in under the bathroom door"
+      },
+      {
+       "from": "Amara",
+       "text": "someone tried the room door again. it opened, then the alarm got louder and it shut"
+      },
+      {
+       "from": "Owen",
+       "text": "fire trucks are coming. the alarm didn't get you out, so he made it real"
+      },
+      {
+       "from": "Amara",
+       "text": "can't see the sink. hard to breathe"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Stay low. Wet towels at the door. Only open for a voice that says my name.",
+       "next": "two_keys"
+      },
+      {
+       "text": "Go now, low under the smoke, while you still can.",
+       "next": "mr_okafor"
+      }
+     ]
+    },
+    "crowd_s": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "going. key's in my pocket. stairwell's packed. pajamas, kids crying"
+      },
+      {
+       "from": "Amara",
+       "text": "every stair door's unlocked now. the alarm does that"
+      },
+      {
+       "from": "Amara",
+       "text": "Thursday's alarm was fake too. they killed it in like 10 min and every door locked again. I had to walk down to 5"
+      },
+      {
+       "from": "Amara",
+       "text": "he's on the 8 landing. back to the wall. watching faces"
+      },
+      {
+       "from": "Amara",
+       "text": "I'm on 9. he hasn't seen me"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Turn around. Back up to 11 and lock yourself in.",
+       "next": "re_entry"
+      },
+      {
+       "text": "Keep going. Middle of the crowd, head down, walk right past him.",
+       "next": "wrong_number"
+      }
+     ]
+    },
+    "crowd_b": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "going. key's in my phone case. stairwell's packed. pajamas, kids crying"
+      },
+      {
+       "from": "Amara",
+       "text": "every stair door's unlocked now. the alarm does that"
+      },
+      {
+       "from": "Amara",
+       "text": "Thursday's alarm was fake too. they killed it in like 10 min and every door locked again. I had to walk down to 5"
+      },
+      {
+       "from": "Amara",
+       "text": "he's on the 8 landing. back to the wall. watching faces"
+      },
+      {
+       "from": "Amara",
+       "text": "I'm on 9. he hasn't seen me"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Turn around. Back up to 11 and lock yourself in.",
+       "next": "re_entry"
+      },
+      {
+       "text": "Keep going. Middle of the crowd, head down, walk right past him.",
+       "next": "wrong_number"
+      }
+     ]
+    },
+    "two_keys": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "towels down. I'm on the floor"
+      },
+      {
+       "from": "Amara",
+       "text": "pounding. a woman. \"Amara? Atlanta police. Owen from Columbus sent us\""
+      },
+      {
+       "from": "Owen",
+       "text": "that's me. I gave the desk my name for them. he can't know it. open it"
+      },
+      {
+       "from": "Amara",
+       "text": "I'm out. oxygen mask. somebody lit a laundry cart by the ice machine"
+      },
+      {
+       "from": "Amara",
+       "text": "cop says a man was at my door when they came up. \"my wife's in there.\" they sent him downstairs"
+      },
+      {
+       "from": "Amara",
+       "text": "key log for 1114: 1:31. and 11:58. same name. evening clerk made the first one. he said he lost it"
+      },
+      {
+       "from": "Amara",
+       "text": "the room phone cord was cut behind the nightstand"
+      },
+      {
+       "from": "Amara",
+       "text": "I was down at the bar at 11:58"
+      }
+     ],
+     "ending": "Two Keys"
+    },
+    "mr_okafor": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "going"
+      },
+      {
+       "from": "Amara",
+       "text": "door's open. can't see anything"
+      },
+      {
+       "from": "Amara",
+       "text": "hand on my arm"
+      },
+      {
+       "from": "Amara",
+       "text": "\"I've got you, Amara\""
+      },
+      {
+       "from": "Owen",
+       "text": "Amara??"
+      },
+      {
+       "from": "Owen",
+       "text": "got the desk. a bellman picked up. the clerk's outside with the firemen"
+      },
+      {
+       "from": "Owen",
+       "text": "he says a guy just carried a woman down through the lobby. said she's his wife. too much smoke"
+      },
+      {
+       "from": "Owen",
+       "text": "took her out the side door. to get her some air"
+      }
+     ],
+     "ending": "Mr. Okafor"
+    },
+    "re_entry": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "going up. against everyone"
+      },
+      {
+       "from": "Amara",
+       "text": "10. can't get past. everyone from 12 up is coming down at me"
+      },
+      {
+       "from": "Amara",
+       "text": "pressed in the corner of the 10 landing. waiting"
+      },
+      {
+       "from": "Owen",
+       "text": "Amara?"
+      },
+      {
+       "from": "Amara",
+       "text": "it's been a while. stairwell's empty. the alarm just stopped"
+      },
+      {
+       "from": "Amara",
+       "text": "11's locked. light went red. 10 too"
+      },
+      {
+       "from": "Amara",
+       "text": "someone's coming up. slow"
+      },
+      {
+       "from": "Amara",
+       "text": "gray sleeve on the rail"
+      }
+     ],
+     "ending": "Re-Entry"
+    },
+    "wrong_number": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "walking"
+      },
+      {
+       "from": "Amara",
+       "text": "passed him. close enough to touch. he didn't move"
+      },
+      {
+       "from": "Amara",
+       "text": "lobby. firemen. cops at the doors. I'm out Owen. I'm ok"
+      },
+      {
+       "from": "Owen",
+       "text": "go straight to the cops. show them this chat"
+      },
+      {
+       "from": "Owen",
+       "text": "hold on. your hotel's calling me"
+      },
+      {
+       "from": "Owen",
+       "text": "nobody talking. just breathing. then it hung up"
+      },
+      {
+       "from": "Amara",
+       "text": "the clerk's out here with us. nobody's at the desk"
+      },
+      {
+       "from": "Amara",
+       "text": "clerk says the last call that came in on that phone was you"
+      }
+     ],
+     "ending": "Wrong Number"
+    }
+   },
+   "messages": [
+    {
+     "from": "Amara",
+     "text": "1114. send security. someone's opening my door"
+    },
+    {
+     "from": "Amara",
+     "text": "the bar caught it. his fingers are in the gap"
+    },
+    {
+     "from": "Owen",
+     "text": "I think you have the wrong number? I'm in Columbus"
+    },
+    {
+     "from": "Amara",
+     "text": "the key sleeve says text us 24/7. I typed it in the dark"
+    },
+    {
+     "from": "Amara",
+     "text": "room phone's dead. no dial tone"
+    },
+    {
+     "from": "Amara",
+     "text": "911 has the address. car's coming. couldn't stay on, he'd hear me"
+    },
+    {
+     "from": "Owen",
+     "text": "what hotel? I'll call"
+    },
+    {
+     "from": "Amara",
+     "text": "Hollis Grand Atlanta. Amara Okafor"
+    },
+    {
+     "from": "Amara",
+     "text": "he just said it through the gap. \"Amara. open up\""
+    },
+    {
+     "from": "Amara",
+     "text": "gray quarter-zip. from the bar. my name was on my badge all night"
+    },
+    {
+     "from": "Amara",
+     "text": "sign says keys can't open the deadbolt. door has to be shut for it"
+    },
+    {
+     "from": "Amara",
+     "text": "he's got a string on the bar. lifting it"
+    },
+    {
+     "from": "Amara",
+     "text": "bathroom's 2 steps away. it locks"
+    },
+    {
+     "from": "Owen",
+     "text": "Leave the door. Lock yourself in the bathroom. The cops are coming."
+    },
+    {
+     "from": "Amara",
+     "text": "bathroom. locked"
+    },
+    {
+     "from": "Amara",
+     "text": "the bar just clicked"
+    },
+    {
+     "from": "Owen",
+     "text": "Amara?"
+    },
+    {
+     "from": "Amara",
+     "text": "he's in. lamp on. going through my bag"
+    },
+    {
+     "from": "Owen",
+     "text": "hotel says your \"husband\" got a key at 1:31. told the clerk you fell asleep with the bar on"
+    },
+    {
+     "from": "Owen",
+     "text": "one clerk on nights. their only security guy is down in the garage on another call. I gave them my name for the cops. Owen"
+    },
+    {
+     "from": "Amara",
+     "text": "at 1:10 a note came under my door. \"front desk. card declined. please come down.\" I didn't go. that was him"
+    },
+    {
+     "from": "Amara",
+     "text": "bathroom handle. turning. slow"
+    },
+    {
+     "from": "Amara",
+     "text": "elevator dinged. voices in the hall. he left. with my bag"
+    },
+    {
+     "from": "Amara",
+     "text": "FIRE ALARM. people out in the hall. recording says take the stairs"
+    },
+    {
+     "from": "Owen",
+     "text": "Go with the crowd. He won't try anything in front of people."
+    },
+    {
+     "from": "Amara",
+     "text": "going. key's in my phone case. stairwell's packed. pajamas, kids crying"
+    },
+    {
+     "from": "Amara",
+     "text": "every stair door's unlocked now. the alarm does that"
+    },
+    {
+     "from": "Amara",
+     "text": "Thursday's alarm was fake too. they killed it in like 10 min and every door locked again. I had to walk down to 5"
+    },
+    {
+     "from": "Amara",
+     "text": "he's on the 8 landing. back to the wall. watching faces"
+    },
+    {
+     "from": "Amara",
+     "text": "I'm on 9. he hasn't seen me"
+    },
+    {
+     "from": "Owen",
+     "text": "Turn around. Back up to 11 and lock yourself in."
+    },
+    {
+     "from": "Amara",
+     "text": "going up. against everyone"
+    },
+    {
+     "from": "Amara",
+     "text": "10. can't get past. everyone from 12 up is coming down at me"
+    },
+    {
+     "from": "Amara",
+     "text": "pressed in the corner of the 10 landing. waiting"
+    },
+    {
+     "from": "Owen",
+     "text": "Amara?"
+    },
+    {
+     "from": "Amara",
+     "text": "it's been a while. stairwell's empty. the alarm just stopped"
+    },
+    {
+     "from": "Amara",
+     "text": "11's locked. light went red. 10 too"
+    },
+    {
+     "from": "Amara",
+     "text": "someone's coming up. slow"
+    },
+    {
+     "from": "Amara",
+     "text": "gray sleeve on the rail"
+    }
+   ]
+  }
+ ]
+}

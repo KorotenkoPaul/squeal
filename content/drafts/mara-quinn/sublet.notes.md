@@ -63,3 +63,9 @@ A video note could work in **watch** ("fingers"): the phone light on the hatch a
 
 ## Revision log
 - 2026-12-17, round 1 fixes (critic review): (1) `sleep` phone under the blanket, brightness down; fewer texts while he's in the room; `sleep_tight` down to 3 texts during the 41 min. (2) `start` clues split by Priya's reactions; "I figured I did it half asleep". (3) hoodie planted in `start`; Dana's "that's mine" cut from `open`. (4) battery percentages cut everywhere; `deposit` opens with "back door. he's inside" / "flashlight off. he'd see it". (5) Priya is now a line cook ("work whites", prologue updated). (6) `blocked` C3: pretend-sleep replaced by "shove the bed against the bedroom door and hold it"; front route costs passing the basement door. (7) basement door is on the front stairwell everywhere. (8) `sleep_tight`: "nailed shut from the shaft side. they think I made him up". (9) time markers: "it's been 40 min" in `lamp` and `deposit`, "it's been 20 min" in `upstairs`. (10) "keep the deposit" kept. To fit 40: Dana's first two replies merged, `upstairs` walk lines merged, "light's on it" and "he's in the room" lines cut.
+
+## Телефонный приём (REVIEW_RULES правило 2)
+
+Место: deposit #8. Сообщение «keep the deposit» набирается, стирается и набирается заново (индикатор ввода, буквы исчезают, возвращаются другими словами) — видно, как человек колеблется.
+
+Голос/видео на будущее (платно, только с «да» владельца): голосовое Прии в deposit #8 с дрожащим голосом (необязательно).

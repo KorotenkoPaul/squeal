@@ -1,0 +1,645 @@
+{
+ "id": "do-not-disturb",
+ "title": "No molestar",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 4,
+ "description": "A la 1:52 de la madrugada te escribe una desconocida por error. Alguien con llave está abriendo la puerta de su habitación de hotel, y solo una fina barra de metal la sujeta. Ella está en la planta once, en Atlanta. Tú estás en la cama, en Columbus. El hombre del pasillo sabe cómo se llama.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Amara Okafor está en Atlanta para una conferencia de ventas de tres días en el Hollis Grand. Esta noche fue la fiesta de clausura en el bar del hotel, y subió a acostarse hacia la una. Todas las fundas de las tarjetas-llave del hotel llevan un número: «¿Dudas? Escríbenos 24/7». A la 1:52, el móvil de Owen se ilumina con un mensaje de un número de Atlanta que no conoce.",
+   "left": "Amara",
+   "right": "Owen",
+   "wallpaper": [
+    "door",
+    "keyhole",
+    "suitcase",
+    "clock"
+   ],
+   "wallpaperEndings": {
+    "two_keys": [
+     "key",
+     "receipt"
+    ],
+    "mr_okafor": [
+     "ring"
+    ],
+    "re_entry": [
+     "stairs"
+    ],
+    "wrong_number": [
+     "sms",
+     "phone"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "1114. mandad a seguridad. alguien está abriendo mi puerta"
+      },
+      {
+       "from": "Amara",
+       "text": "la barra aguantó. tiene los dedos en la rendija"
+      },
+      {
+       "from": "Owen",
+       "text": "¿Creo que te has equivocado de número? Estoy en Columbus"
+      },
+      {
+       "from": "Amara",
+       "text": "la funda de la llave dice escríbenos 24/7. lo tecleé a oscuras"
+      },
+      {
+       "from": "Amara",
+       "text": "el teléfono de la habitación no funciona. no da tono"
+      },
+      {
+       "from": "Amara",
+       "text": "911 tiene la dirección. viene un coche. no pude seguir en la línea, me oiría"
+      },
+      {
+       "from": "Owen",
+       "text": "¿qué hotel? llamo yo"
+      },
+      {
+       "from": "Amara",
+       "text": "Hollis Grand Atlanta. Amara Okafor"
+      },
+      {
+       "from": "Amara",
+       "text": "acaba de decirlo por la rendija. «Amara. abre»"
+      },
+      {
+       "from": "Amara",
+       "text": "sudadera gris con media cremallera. del bar. mi nombre estuvo en mi acreditación toda la noche"
+      },
+      {
+       "from": "Amara",
+       "text": "el cartel dice que las llaves no abren el cerrojo. la puerta tiene que estar cerrada"
+      },
+      {
+       "from": "Amara",
+       "text": "tiene un hilo en la barra. la está levantando"
+      },
+      {
+       "from": "Amara",
+       "text": "el baño está a 2 pasos. tiene cerrojo"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ciérrala de golpe sobre sus dedos. Luego el cerrojo. Su llave ya no servirá de nada.",
+       "next": "shut"
+      },
+      {
+       "text": "Deja la puerta. Enciérrate en el baño. La policía viene de camino.",
+       "next": "bath"
+      }
+     ]
+    },
+    "shut": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "empujo. él empuja de vuelta"
+      },
+      {
+       "from": "Owen",
+       "text": "¿Amara?"
+      },
+      {
+       "from": "Amara",
+       "text": "cerrada. gritó. cerrojo puesto"
+      },
+      {
+       "from": "Amara",
+       "text": "la cerradura volvió a ponerse verde. bajó la manilla. la puerta aguantó"
+      },
+      {
+       "from": "Owen",
+       "text": "el hotel dice que tu «marido» consiguió una llave a la 1:31. le dijo al recepcionista que te quedaste dormida con la barra puesta"
+      },
+      {
+       "from": "Owen",
+       "text": "un solo recepcionista de noche. su único guardia está abajo, en el garaje, con otro aviso. les di mi nombre para la policía. Owen"
+      },
+      {
+       "from": "Amara",
+       "text": "a la 1:10 pasaron una nota por debajo de mi puerta. «recepción. tarjeta rechazada. por favor baje». no bajé. era él"
+      },
+      {
+       "from": "Amara",
+       "text": "pasos. la puerta de la escalera"
+      },
+      {
+       "from": "Amara",
+       "text": "ALARMA DE INCENDIOS. luces estroboscópicas. la gente sale de sus habitaciones. la grabación dice que bajemos por las escaleras"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Quédate dentro. Ha activado la alarma para sacarte.",
+       "next": "stay_s"
+      },
+      {
+       "text": "Ve con la multitud. No intentará nada delante de la gente.",
+       "next": "crowd_s"
+      }
+     ]
+    },
+    "bath": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "baño. cerrado con llave"
+      },
+      {
+       "from": "Amara",
+       "text": "la barra acaba de hacer clic"
+      },
+      {
+       "from": "Owen",
+       "text": "¿Amara?"
+      },
+      {
+       "from": "Amara",
+       "text": "está dentro. ha encendido la lámpara. está revolviendo mi bolso"
+      },
+      {
+       "from": "Owen",
+       "text": "el hotel dice que tu «marido» consiguió una llave a la 1:31. le dijo al recepcionista que te quedaste dormida con la barra puesta"
+      },
+      {
+       "from": "Owen",
+       "text": "un solo recepcionista de noche. su único guardia está abajo, en el garaje, con otro aviso. les di mi nombre para la policía. Owen"
+      },
+      {
+       "from": "Amara",
+       "text": "a la 1:10 pasaron una nota por debajo de mi puerta. «recepción. tarjeta rechazada. por favor baje». no bajé. era él"
+      },
+      {
+       "from": "Amara",
+       "text": "el picaporte del baño. girando. despacio"
+      },
+      {
+       "from": "Amara",
+       "text": "sonó el ascensor. voces en el pasillo. se fue. con mi bolso"
+      },
+      {
+       "from": "Amara",
+       "text": "ALARMA DE INCENDIOS. gente en el pasillo. la grabación dice que bajemos por las escaleras"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Quédate dentro. Ha activado la alarma para sacarte.",
+       "next": "stay_b"
+      },
+      {
+       "text": "Ve con la multitud. No intentará nada delante de la gente.",
+       "next": "crowd_b"
+      }
+     ]
+    },
+    "stay_s": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "me quedo. el pasillo está en silencio. todos bajaron"
+      },
+      {
+       "from": "Amara",
+       "text": "humo bajo la puerta. humo de verdad. plástico quemado"
+      },
+      {
+       "from": "Owen",
+       "text": "vienen los bomberos. la alarma no te sacó, así que la ha hecho real"
+      },
+      {
+       "from": "Amara",
+       "text": "ya no veo la lámpara. cuesta respirar"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Quédate agachada. Toallas mojadas en la puerta. Abre solo si una voz dice mi nombre.",
+       "next": "two_keys"
+      },
+      {
+       "text": "Sal ahora, agachada bajo el humo, mientras aún puedas.",
+       "next": "mr_okafor"
+      }
+     ]
+    },
+    "stay_b": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "me quedo. entra humo por debajo de la puerta del baño"
+      },
+      {
+       "from": "Amara",
+       "text": "alguien volvió a probar la puerta de la habitación. se abrió, luego la alarma sonó más fuerte y se cerró"
+      },
+      {
+       "from": "Owen",
+       "text": "vienen los bomberos. la alarma no te sacó, así que la ha hecho real"
+      },
+      {
+       "from": "Amara",
+       "text": "ya no veo el lavabo. cuesta respirar"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Quédate agachada. Toallas mojadas en la puerta. Abre solo si una voz dice mi nombre.",
+       "next": "two_keys"
+      },
+      {
+       "text": "Sal ahora, agachada bajo el humo, mientras aún puedas.",
+       "next": "mr_okafor"
+      }
+     ]
+    },
+    "crowd_s": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "voy. la llave está en mi bolsillo. la escalera está llena. pijamas, niños llorando"
+      },
+      {
+       "from": "Amara",
+       "text": "todas las puertas de la escalera están abiertas ahora. la alarma hace eso"
+      },
+      {
+       "from": "Amara",
+       "text": "la alarma del jueves también fue falsa. la apagaron en unos 10 min y todas las puertas se cerraron otra vez. tuve que bajar andando hasta la 5"
+      },
+      {
+       "from": "Amara",
+       "text": "está en el descansillo de la 8. de espaldas a la pared. mirando caras"
+      },
+      {
+       "from": "Amara",
+       "text": "estoy en la 9. no me ha visto"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Da la vuelta. Sube otra vez a la 11 y enciérrate.",
+       "next": "re_entry"
+      },
+      {
+       "text": "Sigue. En medio de la multitud, con la cabeza gacha, pasa justo a su lado.",
+       "next": "wrong_number"
+      }
+     ]
+    },
+    "crowd_b": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "voy. la llave está en la funda del móvil. la escalera está llena. pijamas, niños llorando"
+      },
+      {
+       "from": "Amara",
+       "text": "todas las puertas de la escalera están abiertas ahora. la alarma hace eso"
+      },
+      {
+       "from": "Amara",
+       "text": "la alarma del jueves también fue falsa. la apagaron en unos 10 min y todas las puertas se cerraron otra vez. tuve que bajar andando hasta la 5"
+      },
+      {
+       "from": "Amara",
+       "text": "está en el descansillo de la 8. de espaldas a la pared. mirando caras"
+      },
+      {
+       "from": "Amara",
+       "text": "estoy en la 9. no me ha visto"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Da la vuelta. Sube otra vez a la 11 y enciérrate.",
+       "next": "re_entry"
+      },
+      {
+       "text": "Sigue. En medio de la multitud, con la cabeza gacha, pasa justo a su lado.",
+       "next": "wrong_number"
+      }
+     ]
+    },
+    "two_keys": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "toallas puestas. estoy en el suelo"
+      },
+      {
+       "from": "Amara",
+       "text": "golpes. una mujer. «¿Amara? Policía de Atlanta. Nos envía Owen, de Columbus»"
+      },
+      {
+       "from": "Owen",
+       "text": "ese soy yo. le di mi nombre a recepción para ellos. él no puede saberlo. abre"
+      },
+      {
+       "from": "Amara",
+       "text": "he salido. mascarilla de oxígeno. alguien prendió fuego a un carro de lavandería junto a la máquina de hielo"
+      },
+      {
+       "from": "Amara",
+       "text": "la policía dice que había un hombre en mi puerta cuando subieron. «mi mujer está ahí dentro». lo mandaron abajo"
+      },
+      {
+       "from": "Amara",
+       "text": "registro de llaves de la 1114: 1:31. y 23:58. mismo nombre. el recepcionista de la tarde hizo la primera. dijo que la había perdido"
+      },
+      {
+       "from": "Amara",
+       "text": "el cable del teléfono de la habitación estaba cortado detrás de la mesilla"
+      },
+      {
+       "from": "Amara",
+       "text": "a las 23:58 yo estaba abajo, en el bar"
+      }
+     ],
+     "ending": "Dos llaves"
+    },
+    "mr_okafor": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "voy"
+      },
+      {
+       "from": "Amara",
+       "text": "la puerta está abierta. no veo nada"
+      },
+      {
+       "from": "Amara",
+       "text": "una mano en mi brazo"
+      },
+      {
+       "from": "Amara",
+       "text": "«Te tengo, Amara»"
+      },
+      {
+       "from": "Owen",
+       "text": "¿¿Amara??"
+      },
+      {
+       "from": "Owen",
+       "text": "he contactado con recepción. contestó un botones. el recepcionista está fuera con los bomberos"
+      },
+      {
+       "from": "Owen",
+       "text": "dice que un tipo acaba de bajar a una mujer en brazos por el vestíbulo. dijo que es su mujer. demasiado humo"
+      },
+      {
+       "from": "Owen",
+       "text": "la sacó por la puerta lateral. para que le diera el aire"
+      }
+     ],
+     "ending": "El señor Okafor"
+    },
+    "re_entry": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "subo. contra todos"
+      },
+      {
+       "from": "Amara",
+       "text": "10. no puedo pasar. todos los de la 12 para arriba bajan hacia mí"
+      },
+      {
+       "from": "Amara",
+       "text": "apretada en la esquina del descansillo de la 10. esperando"
+      },
+      {
+       "from": "Owen",
+       "text": "¿Amara?"
+      },
+      {
+       "from": "Amara",
+       "text": "ha pasado un rato. la escalera está vacía. la alarma acaba de parar"
+      },
+      {
+       "from": "Amara",
+       "text": "la 11 está cerrada. la luz se puso roja. la 10 también"
+      },
+      {
+       "from": "Amara",
+       "text": "alguien sube. despacio"
+      },
+      {
+       "from": "Amara",
+       "text": "una manga gris en la barandilla"
+      }
+     ],
+     "ending": "Reingreso"
+    },
+    "wrong_number": {
+     "messages": [
+      {
+       "from": "Amara",
+       "text": "camino"
+      },
+      {
+       "from": "Amara",
+       "text": "pasé a su lado. tan cerca que podría tocarlo. no se movió"
+      },
+      {
+       "from": "Amara",
+       "text": "vestíbulo. bomberos. policías en las puertas. estoy fuera, Owen. estoy bien"
+      },
+      {
+       "from": "Owen",
+       "text": "ve directa a la policía. enséñales este chat"
+      },
+      {
+       "from": "Owen",
+       "text": "espera. tu hotel me está llamando"
+      },
+      {
+       "from": "Owen",
+       "text": "nadie habla. solo respiración. luego colgaron"
+      },
+      {
+       "from": "Amara",
+       "text": "el recepcionista está aquí fuera con nosotros. no hay nadie en recepción"
+      },
+      {
+       "from": "Amara",
+       "text": "el recepcionista dice que la última llamada que entró en ese teléfono fue la tuya"
+      }
+     ],
+     "ending": "Número equivocado"
+    }
+   },
+   "messages": [
+    {
+     "from": "Amara",
+     "text": "1114. mandad a seguridad. alguien está abriendo mi puerta"
+    },
+    {
+     "from": "Amara",
+     "text": "la barra aguantó. tiene los dedos en la rendija"
+    },
+    {
+     "from": "Owen",
+     "text": "¿Creo que te has equivocado de número? Estoy en Columbus"
+    },
+    {
+     "from": "Amara",
+     "text": "la funda de la llave dice escríbenos 24/7. lo tecleé a oscuras"
+    },
+    {
+     "from": "Amara",
+     "text": "el teléfono de la habitación no funciona. no da tono"
+    },
+    {
+     "from": "Amara",
+     "text": "911 tiene la dirección. viene un coche. no pude seguir en la línea, me oiría"
+    },
+    {
+     "from": "Owen",
+     "text": "¿qué hotel? llamo yo"
+    },
+    {
+     "from": "Amara",
+     "text": "Hollis Grand Atlanta. Amara Okafor"
+    },
+    {
+     "from": "Amara",
+     "text": "acaba de decirlo por la rendija. «Amara. abre»"
+    },
+    {
+     "from": "Amara",
+     "text": "sudadera gris con media cremallera. del bar. mi nombre estuvo en mi acreditación toda la noche"
+    },
+    {
+     "from": "Amara",
+     "text": "el cartel dice que las llaves no abren el cerrojo. la puerta tiene que estar cerrada"
+    },
+    {
+     "from": "Amara",
+     "text": "tiene un hilo en la barra. la está levantando"
+    },
+    {
+     "from": "Amara",
+     "text": "el baño está a 2 pasos. tiene cerrojo"
+    },
+    {
+     "from": "Owen",
+     "text": "Deja la puerta. Enciérrate en el baño. La policía viene de camino."
+    },
+    {
+     "from": "Amara",
+     "text": "baño. cerrado con llave"
+    },
+    {
+     "from": "Amara",
+     "text": "la barra acaba de hacer clic"
+    },
+    {
+     "from": "Owen",
+     "text": "¿Amara?"
+    },
+    {
+     "from": "Amara",
+     "text": "está dentro. ha encendido la lámpara. está revolviendo mi bolso"
+    },
+    {
+     "from": "Owen",
+     "text": "el hotel dice que tu «marido» consiguió una llave a la 1:31. le dijo al recepcionista que te quedaste dormida con la barra puesta"
+    },
+    {
+     "from": "Owen",
+     "text": "un solo recepcionista de noche. su único guardia está abajo, en el garaje, con otro aviso. les di mi nombre para la policía. Owen"
+    },
+    {
+     "from": "Amara",
+     "text": "a la 1:10 pasaron una nota por debajo de mi puerta. «recepción. tarjeta rechazada. por favor baje». no bajé. era él"
+    },
+    {
+     "from": "Amara",
+     "text": "el picaporte del baño. girando. despacio"
+    },
+    {
+     "from": "Amara",
+     "text": "sonó el ascensor. voces en el pasillo. se fue. con mi bolso"
+    },
+    {
+     "from": "Amara",
+     "text": "ALARMA DE INCENDIOS. gente en el pasillo. la grabación dice que bajemos por las escaleras"
+    },
+    {
+     "from": "Owen",
+     "text": "Ve con la multitud. No intentará nada delante de la gente."
+    },
+    {
+     "from": "Amara",
+     "text": "voy. la llave está en la funda del móvil. la escalera está llena. pijamas, niños llorando"
+    },
+    {
+     "from": "Amara",
+     "text": "todas las puertas de la escalera están abiertas ahora. la alarma hace eso"
+    },
+    {
+     "from": "Amara",
+     "text": "la alarma del jueves también fue falsa. la apagaron en unos 10 min y todas las puertas se cerraron otra vez. tuve que bajar andando hasta la 5"
+    },
+    {
+     "from": "Amara",
+     "text": "está en el descansillo de la 8. de espaldas a la pared. mirando caras"
+    },
+    {
+     "from": "Amara",
+     "text": "estoy en la 9. no me ha visto"
+    },
+    {
+     "from": "Owen",
+     "text": "Da la vuelta. Sube otra vez a la 11 y enciérrate."
+    },
+    {
+     "from": "Amara",
+     "text": "subo. contra todos"
+    },
+    {
+     "from": "Amara",
+     "text": "10. no puedo pasar. todos los de la 12 para arriba bajan hacia mí"
+    },
+    {
+     "from": "Amara",
+     "text": "apretada en la esquina del descansillo de la 10. esperando"
+    },
+    {
+     "from": "Owen",
+     "text": "¿Amara?"
+    },
+    {
+     "from": "Amara",
+     "text": "ha pasado un rato. la escalera está vacía. la alarma acaba de parar"
+    },
+    {
+     "from": "Amara",
+     "text": "la 11 está cerrada. la luz se puso roja. la 10 también"
+    },
+    {
+     "from": "Amara",
+     "text": "alguien sube. despacio"
+    },
+    {
+     "from": "Amara",
+     "text": "una manga gris en la barandilla"
+    }
+   ]
+  }
+ ]
+}

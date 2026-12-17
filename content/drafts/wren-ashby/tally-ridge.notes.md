@@ -61,3 +61,9 @@ Shared: road, car, moon, tree. water: drop, rock · counted: lock, nostar · cou
 4. `start` 8: lock rule removed (rules dump); it now lives in `wait` 1 ("Gran says locks won't hold. he counts a lock, it opens for him"), and in `bridge` 5 / `gran` 0 on the other routes.
 5. Running Water: "staying" + "can't feel my feet" merged; new line: the water broke his count, he lost his number; he comes back for the car, not for Maggie (closes the hole the new rule would open).
 Path counts unchanged: 7 paths x 40, Counted In 39; `messages` = start>run>bridge>gran (40). Translations de/fr/es/ru updated line-for-line.
+
+## Телефонный приём (REVIEW_RULES правило 2)
+
+Место: start #12. Умирающий телефон: батарея падает до 1%, экран тускнеет, последнее сообщение Мэгги уходит с пометкой «не доставлено», затем тишина.
+
+Голос/видео на будущее (платно, только с «да» владельца): голосовое Мэгги шёпотом в start #12, пока батарея ещё жива (см. раздел про видеосообщение выше).

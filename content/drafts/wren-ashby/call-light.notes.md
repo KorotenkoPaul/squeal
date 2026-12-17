@@ -55,3 +55,9 @@ Wallpaper: shared clock, clipboard, pill, door (bulb and cross dropped); 2 per e
 
 ## Where a voice note would help (only with the owner's yes)
 - yes: the old man's polite "are you my nurse?" through the fire doors, then Pruitt's "yes" (whispered recording, ≤10 s).
+
+## Телефонный приём (REVIEW_RULES правило 2)
+
+Место: звонок в 3:10. Тактильный стук (haptic knock): телефон бьёт по руке два коротких удара ровно тогда, когда на экране приходит вызов из 412, ещё до текста.
+
+Голос/видео на будущее (платно, только с «да» владельца): голосовая заметка Розы в звонке 3:10 (см. раздел про голосовую заметку выше).

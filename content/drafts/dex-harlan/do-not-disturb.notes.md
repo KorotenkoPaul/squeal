@@ -39,3 +39,9 @@ Enclosed urban setting (a hotel), no car, road or forest. The reader is a wrong-
 
 ## Where a video circle could help (not done, generation is paid)
 The start: a phone held low in the dark, fingers in a 3-inch gap above the swing bar, a string loop slowly lifting the bar.
+
+## Телефонный приём (REVIEW_RULES правило 2)
+
+Место: start #1. Индикатор «печатает…» у Овена появляется, пропадает, появляется снова и обрывается без сообщения; Амара видит пустой чат.
+
+Голос/видео на будущее (платно, только с «да» владельца): видеокружок из коридора отеля в start #1 (см. раздел про видеокружок выше).
