@@ -40,7 +40,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .top nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; font-weight: 600; color: var(--muted); }
 .top nav a { text-decoration: none; } .top nav a:hover { color: #fff; }
 .soon { margin-left: 8px; padding: 8px 16px; border-radius: 999px; background: var(--field); font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; }
-@media (max-width: 640px) { .top nav { display: none; } .soon { margin-left: auto; } }
+@media (max-width: 640px) { .top nav a:not(.keep) { display: none; } }
 
 /* hero copy */
 h1 { font-size: clamp(40px, 8.4vw, 76px); line-height: 1.02; letter-spacing: -.03em; font-weight: 800; margin: 0; }
@@ -50,10 +50,10 @@ h1 em { font-style: normal; color: #b9a3ff; }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; }
 .btn.primary { background: var(--accent); box-shadow: 0 8px 24px rgba(123,87,201,.35); }
 .btn.ghost { background: var(--field); color: #e3dff5; }
-.note { font-size: 14px; color: var(--muted); }
+.note { font-size: 15px; font-weight: 600; color: #bdb8d4; }
 
 /* the chat: the app's own chat screen, no phone drawn around it */
-.chat { position: relative; contain: content; width: 100%; max-width: 420px; height: min(640px, 78svh); border-radius: 28px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.06); isolation: isolate; user-select: none; -webkit-user-select: none; }
+.chat { position: relative; contain: content; width: 100%; max-width: 420px; height: min(580px, 74svh); border-radius: 28px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.06); isolation: isolate; user-select: none; -webkit-user-select: none; }
 .chat .wall { position: absolute; inset: 0; z-index: -1; background-size: 280px 280px; }
 .ch-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--bar); flex: none; }
 .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 17px; flex: none; }
@@ -99,7 +99,8 @@ h1 em { font-style: normal; color: #b9a3ff; }
 .pill { padding: 3px 11px; border-radius: 999px; background: rgba(54,51,90,.85); font-size: 13px; color: #cfcbe3; }
 .chips { display: flex; gap: 10px; flex-wrap: wrap; }
 .chip { padding: 8px 18px; border-radius: 999px; background: var(--field); color: #cfcbe3; font-size: 16px; font-weight: 600; }
-@media (max-width: 420px) { .chips { flex-wrap: nowrap; gap: 8px; } .chip { padding: 7px 14px; font-size: 15px; } }
+@media (max-width: 420px) { .chips { flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); } .chips::-webkit-scrollbar { display: none; } .chip { flex: none; padding: 7px 14px; font-size: 15px; } }
+.chip { cursor: pointer; transition: background .2s; } .grid2 .cover[hidden] { display: none; }
 .chip.on { background: var(--accent); color: #fff; }
 
 /* owl eyes (the app's pull-to-refresh owl) */
@@ -151,7 +152,7 @@ footer .copy { margin-left: auto; }
 /* C: stories first, like the app's home */
 .vC .hero .feat { margin-top: 26px; aspect-ratio: 16 / 9; border-radius: 24px; max-height: 520px; width: 100%; }
 .vC .hero .chips { margin-top: 18px; }
-.vC .hero .grid2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+.vC .hero .grid2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
 @media (max-width: 760px) { .vC .hero .grid2 { grid-template-columns: 1fr 1fr; } .vC .hero .feat { aspect-ratio: 4 / 3; } }
 
 
@@ -165,8 +166,7 @@ footer .copy { margin-left: auto; }
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top"><img src="img/icon-64.webp" alt="" width="32" height="32">Squeal</a>
-    <nav aria-label="Main"><a href="#how">How it works</a><a href="#stories">Stories</a><a href="support/">Support</a></nav>
-    <span class="soon">Coming soon</span>
+    <nav aria-label="Main"><a href="#how">How it works</a><a href="#stories">Stories</a><a class="keep" href="support/">Support</a></nav>
   </div>
 </header>
 
@@ -199,8 +199,8 @@ footer .copy { margin-left: auto; }
       <h1>Stories that <em>text you back.</em></h1>
       <p class="lead" style="max-width:40ch">Horror, thrillers and love stories told as a chat. One message per tap.</p>
       <div class="cover feat" data-cover="two-knocks"></div>
-      <div class="chips" aria-hidden="true"><span class="chip on">All</span><span class="chip">Horror</span><span class="chip">Thriller</span><span class="chip">Romance</span></div>
-      <div class="grid2"><div class="cover" data-cover="nobodys-home"></div><div class="cover" data-cover="last-train-out"></div><div class="cover" data-cover="haunted"></div><div class="cover" data-cover="unwanted-guest"></div></div>
+      <div class="chips" role="group" aria-label="Genre"><button type="button" class="chip on" aria-pressed="true">All</button><button type="button" class="chip" aria-pressed="false">Horror</button><button type="button" class="chip" aria-pressed="false">Thriller</button><button type="button" class="chip" aria-pressed="false">Romance</button></div>
+      <div class="grid2"><div class="cover" data-cover="nobodys-home"></div><div class="cover" data-cover="last-train-out"></div><div class="cover" data-cover="the-crossroad"></div><div class="cover" data-cover="haunted"></div><div class="cover" data-cover="unwanted-guest"></div><div class="cover" data-cover="grave"></div></div>
     </div>
   </section>
 
@@ -222,7 +222,7 @@ footer .copy { margin-left: auto; }
       <div class="steps">
         <div class="step"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><b>Tap for the next message</b><p>The story arrives one message at a time, as if it’s happening now.</p></div>
         <div class="step"><svg viewBox="0 0 24 24"><path d="M6 3v6a6 6 0 0 0 6 6h6"/><path d="M15 12l3 3-3 3M6 21v-6"/></svg><b>Choose what to say</b><p>In some stories your answer decides who makes it to the end.</p></div>
-        <div class="step"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><b>Hear them</b><p>Voice notes and video messages, right inside the chat.</p></div>
+        <div class="step"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><b>Hear them</b><p>Some stories have voice notes and video messages, right inside the chat.</p></div>
       </div>
     </div>
   </section>
@@ -242,7 +242,7 @@ footer .copy { margin-left: auto; }
         <div class="cover" data-cover="grave"></div>
         <div class="cover" data-cover="the-doctor"></div>
       </div>
-      <div class="facts"><span>21 stories</span><span>5 languages</span><span>New stories added</span><span>iPhone</span></div>
+      <div class="facts"><span>20+ stories</span><span>5 languages</span><span>New stories added</span><span>iPhone</span></div>
     </div>
   </section>
 
@@ -297,6 +297,13 @@ document.querySelectorAll("[data-cover]").forEach(el => {
     `<div class="lt" style="${L.box};${L.css}" role="img" aria-label="${NAMES[id]}">${L.html}</div>` +
     `<div class="meta">${META[id].map(m => `<span class="pill">${m}</span>`).join("")}</div>`;
 });
+/* the genre row filters the stories under it, as in the app */
+document.querySelectorAll(".chips").forEach(row => row.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  row.querySelectorAll(".chip").forEach(c => { c.classList.toggle("on", c === b); c.setAttribute("aria-pressed", c === b); });
+  const g = b.textContent;
+  row.parentElement.querySelectorAll(".grid2 .cover").forEach(c => c.hidden = g !== "All" && META[c.dataset.cover][0] !== g);
+}));
 /* the big lettering scales with the card */
 const fit = () => document.querySelectorAll(".cover").forEach(c => { const lt = c.querySelector(".lt"); lt.style.zoom = Math.max(.7, Math.min(1.6, c.clientWidth / 300)).toFixed(3); });
 addEventListener("resize", fit); fit();
@@ -407,7 +414,7 @@ document.querySelectorAll("[data-chat]").forEach(chat => {
   chat.querySelector(".tapzone").addEventListener("click", next);
   hint.addEventListener("click", next);
   /* the chat never looks empty: the first two messages are already there, the third comes once it is seen */
-  for (let i = 0; i < 4; i++) { const b = bubble(queue.shift()); b.style.animation = "none"; log.append(b); }
+  for (let i = 0; i < 8 && queue.length > 6 && (i < 3 || log.lastElementChild.getBoundingClientRect().bottom - log.firstElementChild.getBoundingClientRect().top < log.clientHeight * .7); i++) { const b = bubble(queue.shift()); b.style.animation = "none"; log.append(b); }
   new IntersectionObserver(async (es, o) => { if (es[0].isIntersecting) { o.disconnect(); await wait(900); next(); } }, { threshold: .5 }).observe(chat);
 });
 </script>

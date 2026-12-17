@@ -8,7 +8,7 @@ story = {"start": n["start"]["messages"], "choices": [c["text"] for c in n["star
 for m in story["start"]:
     if "voice" in m: m["voice"] = "img/two-knocks-door.mp3"
 src = (ROOT / "src/index.html").read_text()
-(ROOT / "public/index.html").write_text(src.replace("__STORY__", json.dumps(story, ensure_ascii=False)))
+(ROOT / "public/index.html").write_text(src.replace("__STORY__", json.dumps(story, ensure_ascii=False)).replace("__COUNT__", f"{len(list((ROOT.parent / 'content/stories/en').glob('*.json'))) // 5 * 5}+"))
 print("built", ROOT / "public/index.html")
 # Support / Privacy / Terms: one shared frame (src/page.html), each page at /<name>/index.html
 frame = (ROOT / "src/page.html").read_text()
