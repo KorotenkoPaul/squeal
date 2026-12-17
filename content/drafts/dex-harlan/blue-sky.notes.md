@@ -1,50 +1,57 @@
-# Blue Sky — Dex Harlan (thriller, fear 4)
+# Blue Sky — Dex Harlan (thriller, fear 4) — round 2
 
-Eli (left) is a mile into the narrows of Kettle Wash, a fictional slot canyon in southern Utah (fictional Sorrel County), on a late-summer afternoon. Wes (right, the reader) is his online friend: they've raced in the same online league for four years and never met. Wes is his trip-plan check-in. Eli has no cell signal; his phone texts by satellite, slowly, only where he can see sky. Wes watches the county creek gauge.
+Eli, 27 (left), is a mile into the narrows of Kettle Wash, a fictional slot canyon in southern Utah (fictional Sorrel County), on a late-summer afternoon. **Dad** (right, the reader) is his father: Eli left his trip plan with him, and he watches the county creek gauge from the kitchen table. Eli has no cell signal; his phone texts by satellite, slowly, only where he can see sky.
 
-Threat type: **nature (flash flood)**, not a man. No pursuer, no fake authority, no car at night, no apartment, no battery countdown, no dead zone used as a plot device (satellite texting is the opposite: the only line out).
+Threat type: **nature (flash flood)**, not a man. No pursuer, no fake authority, no car at night, no battery countdown.
 
 ## Threat rules (fixed before writing)
-- **What:** a storm on the plateau 10 miles upcanyon. In the canyon the sky is blue; you can't see it coming. The upstream creek gauge jumps from dry to 6 ft (start #1).
-- **Clock:** flood front reaches Eli in ~30 min, "maybe less" (start #2). Running to the exit = 1.2 miles of downclimbs, ~30 min (start #12). A coin flip by design.
-- **Flood line:** logs jammed 20 ft up the walls = how high the last flood went. Get above it or get out (start #6–7).
-- **High ground:** the chockstone, 30 ft up a chimney, back upcanyon (toward the flood, past Jo) (start #10). Near the mouth: a 15-ft sand bench in a wider stretch, but driftwood is stuck on the wall *above* it (jump/line #6) — wide canyon spreads water (choice text), but the debris says it may go over.
-- **Warning signs:** wind blowing down canyon (air pushed ahead of the water, run #4–5); water turns brown (run #7, back #8); the roar. Once you hear it, a minute, maybe two (jump/line #8).
-- **People:** Jo, a stranger from the trailhead, ~10 min behind Eli; her phone can't do satellite, so only Eli can warn her (start #8–9). The white pickup (prologue) = a third hiker further up.
-- **Rescue:** Wes calls Sorrel County sheriff; nobody can go in until the water drops (run #3 / back #3). Helicopter / SAR only at first light.
-- **Webbing rule:** Jo (a climber): throw it, but never wrap it on your hand — if he goes, you go (light/keep #8). Pays off in Never Wrap It.
-- **Why texting:** no signal in the canyon; satellite texting only (prologue). Delivery delay is real and pays off in Daylight.
+- **What:** a storm on the plateau 10 miles upcanyon. The sky in the canyon is blue. The gauge jumps from dry to 6 ft (start #1).
+- **Clock:** ~30 min to Eli (start #2). Running to the mouth = 1.2 miles, ~30 min (start #13).
+- **Flood line:** logs 20 ft up = last flood (start #6–7). Chockstone 30 ft (start #10–12). Sand bench 15 ft with driftwood *above* it = water goes over the bench; a juniper grows out of the rock above it (jump/line #6).
+- **Warning signs:** wind down canyon (run #5–6), brown water (run #7, back #8), the roar: then a minute, maybe two (jump/line #7–8).
+- **Satellite delay (planted before C2 in both branches):** run #3–4 "your last one took 4 min" / back #3 "that one took 3 min". Pays off in Daylight ("sent 4:11", arrives 30 min late). Also explains why Eli finds Jo right after the choice in `back`.
+- **The trailhead lot is right past the mouth** (jump/line #5): that's why "I can see the car" works both from the bench top and on the run.
+- **Rescue:** sheriff — nobody goes in till it drops (run #2 / back #2). Helicopter / SAR at first light.
+- **Webbing rule:** never wrap it on your hand; if he goes, you go (light/keep #8).
 
-## Branch map
-- `start` (12) — C1
-  - "Run. That's your 30 minutes. If Jo hears it she can climb." → `run` (8) — C2: the Spout, 12-ft pour-off, brown pool
-    - "Jump" → `jump` (8): log under water, bad ankle, fast — C3
-    - "Take the line" → `line` (8): slow, shaking, late — C3
-    - C3 (both): "Get up on the bench" → **driftwood: Driftwood** (survives the night chest-deep holding a juniper root; Jo's hatchback still at the trailhead; last line throws the reader's own C1 words back: "you said if Jo hears it she can climb")
-    - C3 (both): "Run for the daylight. 300 yards." → **daylight: Daylight** (BAD: silence; "I can see the car" arrives late, stamped 4:11; the deputy says the water came out of the mouth at 4:11)
-  - "Go back for Jo. Both of you up on that chockstone." → `back` (8) — C2: Eli can't climb, the pack drags him off the wall
-    - "Drop the pack" → `light` (8): fast but soaked, no jacket — C3
-    - "Keep it on" → `keep` (8): slow, water to his knees, loses a shoe, Jo hauls him by the pack strap — C3
-    - C3 (both): man yelling on a log 15 ft away (the white pickup)
-      - "Throw it" → **never_wrap: Never Wrap It** (BAD: he saves the man; the webbing ends up around Eli's wrist; Jo texts from Eli's phone left on the rock; "the guy keeps saying thank you. to the water")
-      - "Stay down, hold the rock" → **high_water: High Water** (GOOD: water stops a foot under the rock; helicopter at morning; the pickup guy is found alive on a logjam — chill: "he saw our light all night. he yelled till he couldn't")
+## Branch map (5 endings)
+- `start` (13) — C1: "Run…" → `run` / "Go back for Jo…" → `back`
+- `run` (8) — C2 at the Spout:
+  - "Jump" → `jump` (8): **cost = ankle** ("it holds. it's bad. slow"), hands fine
+    - "Get up on the bench… grab that juniper" → **driftwood: Driftwood** (lives)
+    - "Run for the daylight" → **daylight: Daylight** (can't do 300 yd on the ankle)
+  - "Take the line" → `line` (8): **cost = hands** (wet rope, slid, "can't close my left one"), legs fine
+    - "Get up on the bench… grab that juniper" → **daylight: Daylight** (can't hold on when it comes over)
+    - "Run for the daylight" → **driftwood: Driftwood** (whole legs make 300 yd)
+  - Same C3 wording on both routes: the reader must remember what C2 cost him. The C2 swaps which option saves him.
+- `back` (8) — C2 in the chimney (pack = jacket, headlamp, water):
+  - "Drop the pack" → `light` (8): **cost = jacket + anchor** (soaked, shaking; nothing to tie the webbing to, Jo holds his belt)
+    - "Throw it" → **never_wrap: Never Wrap It** (no anchor, numb hands: webbing ends up round his wrist)
+    - "Stay down" → **high_water: High Water**
+  - "Keep it on" → `keep` (8): **cost = shoe** (water at knees); **gain = anchor** (Jo jams the pack behind the chockstone, webbing on the hip belt)
+    - "Throw it. The pack's your anchor." → **anchor: Anchor** (BEST: he slips on the bare foot, goes in to the waist, the pack holds, all three live; chill: hip belt torn halfway through)
+    - "Stay down" → **high_water: High Water**
+  - C2 changes where "Throw it" leads (death vs everyone lives). The lost shoe pays off in Anchor (the slip), the lost jacket in `light` (shaking, numb hands before the throw).
 
-C1 = save yourself vs go back toward the flood for a stranger. C2 = time vs safety (run) / speed vs warmth (climb). C3 = bench vs sprint (by the "minute or two" and driftwood rules) / help vs hold (by the webbing rule). 4 endings with different final notes: guilt-chill relief, sacrifice, survivor's guilt, delayed message.
+Why 5, not 4: with 4 endings the `back` C2 could only be cosmetic or illogical (an anchored throw can't end in Never Wrap, and staying down can't kill him). The 5th ending (Anchor) is the one the review sketched for the `keep` route.
+
+Final notes (all different): Driftwood — "you said if Jo hears it she can climb" (reader's own C1 words, to his father); Daylight — 4:11 timestamp; Never Wrap It — "thank you. to the water"; High Water — "he saw Jo's headlamp all night. he yelled till he couldn't"; Anchor — torn hip belt.
+Good endings: High Water, Anchor.
 
 ## Message counts per path (choice taps included)
-All 8 paths = 39 (12 + 1 + 8 + 1 + 8 + 1 + 8). 12 messages before the first choice. `messages` = start → run → jump → driftwood (39).
+All 8 paths = 40 (13 + 1 + 8 + 1 + 8 + 1 + 8). 13 before the first choice. `messages` = start → run → jump → driftwood (40).
 
 ## Wallpaper
-Common: rock, drop, clock, phone. high_water: lamp, moon · never_wrap: people · driftwood: tree, car · daylight: sms, road.
+Common: rock, drop, clock, phone. high_water: lamp, moon · never_wrap: people · anchor: backpack · driftwood: tree, car · daylight: sms, road.
 
-## Variety check
-New threat type for the catalog (natural disaster, no villain). Reader = online friend never met (not sibling/coworker/partner). Setting = desert slot canyon in daylight. Male protagonist. Ending mechanics differ from Pull to the Right (no live-location pin) and Do Not Disturb (no name check).
+## Round 2 fixes (review numbering)
+1. C2 now pivotal in both branches (see map). 2. Reader: Wes → **Dad**, Eli's father, holds the trip plan (no other parent reader in the catalog; "Dad" unused). 3. Satellite delay planted in `run` and `back` before C2. 4. "Jo's headlamp" in High Water (route-neutral). 5. never_wrap #2 is just "he's got it". 6. Sheriff line shortened in both branches. 7. Chockstone facts split with "how high". 8. "woman from the trailhead"; Eli's age (27) in the prologue.
+Also: start "ok" cut to fit ≤13; Driftwood/Daylight ending texts made route-neutral ("made it", "SAR found me", "going / almost").
 
 ## Names
-Eli, Wes, Jo, Kettle Wash, Sorrel County, the Spout — not found in content/stories/en or content/drafts.
+Eli, Jo, Kettle Wash, Sorrel County, the Spout — invented. No brands.
 
 ## Телефонный приём (REVIEW_RULES правило 2)
+daylight #6–7: спутниковая задержка — «I can see the car» приходит через 30 минут с отметкой «отправлено 4:11». В never_wrap #5 пишет Jo с телефона Эли.
 
-Место: daylight #6–7. Спутниковая задержка: после долгой тишины приходит сообщение Эли «I can see the car», а Уэс видит, что оно отправлено в 4:11 — полчаса назад. В приложении можно показать его с меткой «отправлено через спутник · 4:11» (вне очереди), без отдельного описания. Дополнительно в never_wrap #5 — «this is Jo»: с телефона Эли пишет спасшая его спутница (не угроза).
-
-Голос/видео на будущее (платно, только с «да» владельца): видеокружок в start или run — узкая щель неба, ветер вниз по каньону, вода у ботинок становится бурой.
+Голос/видео на будущее (платно, только с «да» владельца): видеокружок в `run` — узкая щель неба, ветер вниз по каньону, вода у ботинок становится бурой.

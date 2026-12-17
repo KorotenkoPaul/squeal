@@ -1,11 +1,10 @@
-# Prodigal — notes (Mara Quinn), draft 1, 2026-12-17
+# Prodigal — notes (Mara Quinn), draft 2, 2026-12-17 (after review round 1)
 
 **Pitch:** Fourth of July cookout outside Macon, Georgia, in broad daylight. Celia's brother Wes vanished nine years ago during a salmon season in Alaska. He is back, and the whole yard claps. Her mother recognised him the moment she saw him. He knows every family story, but he just hugged Celia and called her by their mother's pet name, not the one Wes used. The horror is in the person closest to her, and the reader spots the inconsistencies before Celia does.
 
 - **Left:** Celia Ware, 30, from Atlanta, staying the night in her childhood home.
-- **Right (reader):** Bex, Celia's online gaming friend in Portland, Oregon. They play together every night and have never met. Portland is 3 hours behind, so the story opens at 4:10 p.m. in Georgia and 1:10 p.m. for Bex.
-  - The reader is not a sibling, cousin, coworker or love interest. No role in the catalogue repeats this one.
-- **Why texting:** Celia is hiding in an upstairs bathroom over a yard of 30 people, then in a closet. Bex is 2,500 miles away, and the two of them have only ever typed. Celia picks Bex because Bex has never met anyone in the family ("you've never met any of us").
+- **Right (reader):** Bex, Wes's best friend all through high school. Bex moved away the year Wes disappeared and never came back to see the family. Bex knew Wes was left-handed and called Celia "Pickle", but never knew about the hayloft. Not an online/gaming friend (that's Odd Sock / Blue Sky), not a sibling, cousin, coworker or love interest.
+- **Why texting:** Celia is hiding in an upstairs bathroom over a yard of 30 people, then in a closet; she can't be heard talking. She picks Bex because Bex knew the real Wes better than anyone ("you knew him better than anybody. tell me I'm crazy"), and Bex is far away and outside the family, so Mom can't be told.
 - **Differs from my earlier stories:**
   - No husband, fiancé or partner.
   - Not an apartment at night: the main action is a daytime cookout, and the danger only grows as the light goes.
@@ -27,9 +26,10 @@
 
 Every fact is set up before the choice that uses it:
 - Pickle, the hayloft, the left hand, the knife, the DUI prints, Mom's cover and the Monday signing are all in `start`.
-- The fireworks at the lake and "just family tonight" are in `test`, before C2.
+- The fireworks at the lake are in `sample` 1 and `test`; "just family tonight" is in `test`, before C2.
+- Keys gone: `test` and `hall`. The ride out: Mr. Haddock waiting at the end of the drive (`loud`), Ray's "his wife fell on the dock" excuse to get Mom out (`lake`).
 - Mom being separated from him is in `loud` and `lake`, before C3.
-- The smoothed sheet is in `closet`, before C3.
+- The smoothed sheet ("ran his hand over it twice. like he'd know") is in `closet`, before C3.
 
 ## Branch map
 - **start** (C1). Hook in 3 messages: "came back from the dead… called me Cece" / "the Alaska brother??". Then Pickle, the right hand, the hospital and the lost knife, Mom refusing the prints, Monday, and the hayloft secret.
@@ -71,16 +71,16 @@ Every fact is set up before the choice that uses it:
 ## Counts (choice taps included). Checked by script (`next` targets, doodles, the 4 endings in `wallpaperEndings`)
 | Path | Ending | Msgs |
 |---|---|---|
-| test → loud → walk | No Match | 39 |
-| test → loud → lock | Pickle | 39 |
-| test → lake → stay | Left Hand | 38 |
-| test → lake → back | No Match | 39 |
-| sample → closet → take | No Match | 40 |
-| sample → closet → photo | Pickle | 40 |
+| test → loud → walk | No Match | 40 |
+| test → loud → lock | Pickle | 40 |
+| test → lake → stay | Left Hand | 39 |
+| test → lake → back | No Match | 40 |
+| sample → closet → take | No Match | 39 |
+| sample → closet → photo | Pickle | 39 |
 | sample → hall → yes | Let It Lie | 40 |
 | sample → hall → no | Left Hand | 40 |
 
-`messages` holds the longest path (40, sample → closet → take → No Match). Every path has 3 choices. Fear: 3.
+`messages` holds the longest path (40, test → loud → walk → No Match). Every path has 3 choices. Fear: 3.
 
 ## Wallpaper
 - Shared: house, people, cutlery, star (the cookout and the fireworks).
@@ -92,7 +92,7 @@ Every fact is set up before the choice that uses it:
 ## Names and App Store
 - Names are checked by grep against content/stories/en and content/drafts: Celia, Bex, Wes, Ware, Haddock and Ray are not used anywhere else.
   - I dropped "Pruitt" (Call Light) and "Creek Road" (Tally Ridge).
-- No brands or messenger names. The towns and regions are real but general (Macon, Seward, Portland, New Mexico). There are no addresses or real institutions; it's just "the sheriff" and "the lawyer's".
+- No brands or messenger names. The towns and regions are real but general (Macon, Seward, New Mexico). There are no addresses or real institutions; it's just "the sheriff" and "the lawyer's".
 - There is no child in the story, no romance with the reader, and nothing sexual.
   - Violence is never shown: a turning doorknob, and someone who "went in the water" nine years ago.
   - The knife is evidence, not a weapon.
@@ -105,3 +105,14 @@ Fallback option: in `closet`, after "are you out??", Bex's message is "delivered
 Voice/video for later (paid, only with the owner's "yes"):
 - A video circle in `closet`: the view through the slats of a closet door, a man's back on the bed, a whisper. No face, daylight through the blinds.
 - A voice note in `pickle`: fireworks booming through the glass, and a man's soft voice at the door saying "Pickle". 10 seconds or less.
+
+## Draft 2 changes (review round 1, all 8 fixes)
+1. Bex is now Wes's high-school best friend (prologue, `start` 4–5: "you knew him better than anybody" / "he called you Pickle in front of the whole school bus"). Gaming, online and Portland removed.
+2. `lake`: Ray will tell Mom his wife fell on the dock, so she'd come; gives the "get her out" option a plan.
+3. `loud`: Mr. Haddock waits at the end of the drive till the deputy comes (the ride to the sheriff's).
+4. `closet` 3: "ran his hand over it twice. like he'd know".
+5. `hall`: "can't leave. Mom won't go anywhere without him and my car keys are gone".
+6. `hall`: the deal split into his quoted words with Bex's "what" between; Bex's "that's a confession" cut for length.
+7. `sample` 1: "they're leaving for the lake fireworks at 8".
+8. `no_match`: "the deputy has Wes's journal now"; the overboard line merged into the deckhand line.
+Length trims: stairs + "bathroom's where it's always been" merged in `hall`; duffel knife + journal merged in `sample`.
