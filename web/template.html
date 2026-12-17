@@ -126,7 +126,7 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 @keyframes noteOut { to { opacity: 0; transform: translateX(6px); } }
 .pv-cover div { position: relative; display: flex; flex-direction: column; gap: 4px; }
 .pv-cover small { color: var(--muted); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; }
-.pv-cover h1 { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.1; text-wrap: balance; }
+.pv-cover h1 { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.1; text-wrap: balance; letter-spacing: -.01em; }
 .pv-body > * { animation: up .5s cubic-bezier(.2,.9,.2,1) both; }
 .pv-body > *:nth-child(2) { animation-delay: .06s } .pv-body > *:nth-child(3) { animation-delay: .12s } .pv-body > *:nth-child(n+4) { animation-delay: .18s }
 @keyframes up { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
@@ -135,7 +135,7 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .stat { background: var(--field); border-radius: 12px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
 .stat b { font-size: 17px; font-variant-numeric: tabular-nums; }
 .stat span { color: var(--muted); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
-.desc { margin: 0; line-height: 1.55; color: #dcd9ea; max-width: 60ch; }
+.desc { margin: 0; line-height: 1.55; color: #dcd9ea; max-width: 60ch; text-wrap: pretty; }   /* no lonely last word (P10, 2026-12-17; descriptions and intros only — never messages or answers, whose lines are fixed) */
 .by { color: var(--muted); font-size: 14px; }
 .parts { display: flex; flex-direction: column; gap: 8px; }
 .part { display: flex; justify-content: space-between; align-items: center; background: var(--field); border-radius: 12px; padding: 12px 14px; text-align: left; }
@@ -179,6 +179,7 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .hero .shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(23,18,44,.95) 10%, rgba(23,18,44,0) 75%); }
 .hero div { position: relative; display: flex; flex-direction: column; gap: 4px; }
 .hero b { font-size: 26px; font-weight: 600; text-wrap: balance; }
+.hero b:not(.art) { letter-spacing: -.01em; }   /* a plain title; the slider's lettering keeps its own (P10) */
 /* slider: the title is lettering, not a label; no rating, genre or time */
 .hero b.art { font-weight: 400; line-height: 1.05; text-shadow: 0 2px 12px rgba(0,0,0,.6); white-space: nowrap; }
 .hero .lt { position: absolute; display: block; }           /* lettering block, placed per story */
@@ -188,7 +189,7 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .chips::-webkit-scrollbar { display: none; }
 .turn::after { content: ""; position: absolute; inset: -6px 0; }   /* a taller target (≈45 px) with the same look (2026-11-12) */
 .turn { position: relative; }
-.chip { flex: none; padding: 7px 16px; border-radius: 999px; background: var(--field); color: var(--muted); font-size: 14px; font-weight: 600; transition: color .15s; }
+.chip { flex: none; padding: 7px 16px; border-radius: 999px; background: var(--field); color: #aaa6c4; font-size: 14px; font-weight: 600; transition: color .15s; }
 /* the genre pill (like the part disc in the chat): one oval that slides along the chips under the words,
    taking on each chip's width as it nears it; drag it with a finger or tap a chip (2026-11-09) */
 .chip > span { position: relative; z-index: 1; }
@@ -209,7 +210,8 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .tile div { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .tile b { font-size: 17px; font-weight: 600; line-height: 1.2; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; }   /* whole words, as many lines as needed, never a hyphen (2026-11-09) */
 .pills { display: flex; gap: 6px; flex-wrap: wrap; }
-.pill { font-size: 11px; color: var(--muted); background: rgba(52,49,90,.85); padding: 4px 8px 2px; border-radius: 999px; }   /* 1px more on top: the letters sit high in their line, this centres them in the pill */
+/* pills and the genres not chosen: #aaa6c4 instead of #9b97b3 — readable on their dark fill (contrast 4.2 → about 4.9; P10) */
+.pill { font-size: 11px; color: #aaa6c4; background: rgba(52,49,90,.85); padding: 4px 8px 2px; border-radius: 999px; }   /* 1px more on top: the letters sit high in their line, this centres them in the pill */
 .tile .fav { position: absolute; top: 9px; right: 9px; width: 39px; height: 39px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }   /* 1.5x (2026-11-09) */
 .tile .fav svg { width: 21px; height: 21px; overflow: visible; }
 .tile .fav .hs { stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -336,7 +338,7 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .row-card .face svg.cover { left: 40%; width: 60%; }
 .row-card .face .shade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--deep) 42%, rgba(23,18,44,0) 85%); }
 .row-card .face div { position: relative; display: flex; flex-direction: column; gap: 4px; }
-.row-card b { font-size: 24px; font-weight: 600; }
+.row-card b { font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
 .row-card small { color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
 
 /* Search */
@@ -527,7 +529,7 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 
 .sheet .cap { position: absolute; left: 18px; bottom: 18px; right: 18px; display: flex; flex-direction: column; gap: 10px; transform-origin: 0 100%; }
 .sheet .cap small { color: var(--muted); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; }
-.sheet .cap h1 { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.1; text-wrap: balance; }
+.sheet .cap h1 { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.1; text-wrap: balance; letter-spacing: -.01em; }   /* big titles a touch tighter (P10) */
 .sheet .chrome { position: absolute; inset: 0 0 auto; height: 64px; pointer-events: none; }
 .sheet .chrome > * { pointer-events: auto; }
 .sheet .cap.one h1 { white-space: nowrap; text-wrap: nowrap; }
@@ -616,7 +618,7 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .view.rubber { overscroll-behavior-y: contain; scrollbar-width: none; } .view.rubber::-webkit-scrollbar { display: none; width: 0; }   /* Favourites as Search: a fling into the top or the end bounces with the phone's own spring; a finger pull springs by our own (2026-11-11) */
 .log { isolation: isolate; flex: 1; overflow-y: auto; overflow-x: hidden;   /* one stacking context: messages are not layered one by one over the doodles (iPhone memory, 2026-11-12) */   /* never scrolls sideways: messages sliding in from off the edge must not make it pannable (2026-11-10: a swipe back during a part switch scrolled the chat sideways instead) */
    padding: 16px max(18px, env(safe-area-inset-right, 0px)) 8px max(18px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 6px; }
-.intro { align-self: center; color: var(--muted); font-size: 13px; text-align: center; max-width: 34ch; line-height: 1.5; margin-bottom: 10px; }
+.intro { align-self: center; color: var(--muted); font-size: 13px; text-align: center; max-width: 34ch; line-height: 1.5; margin-bottom: 10px; text-wrap: pretty; }
 /* a new message (or the typing / recording bubble) grows out of its own bottom corner, like WhatsApp */
 .msg { max-width: 78%; padding: 9px 14px; border-radius: 18px; line-height: 1.38; overflow-wrap: anywhere; transform-origin: 0 100%; }
 .msg.me { transform-origin: 100% 100%; }
@@ -624,8 +626,13 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .them { align-self: flex-start; background: var(--them); border-bottom-left-radius: 5px; }
 .me { align-self: flex-end; background: var(--me); border-bottom-right-radius: 5px; }
 .typing { align-self: flex-start; background: var(--them); border-radius: 18px 18px 18px 5px; padding: 12px 14px; display: flex; gap: 4px; }
-.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+/* typing dots (polish 2026-12-17, P6): a gentle wave instead of a flat blink — each dot rises 3 px and brightens
+   (0.4 → 1) and settles back, 1.2 s, the next one 0.15 s later; the bubble itself (size, corner, its turning into
+   the message) is untouched. Reduce motion: the brightening only. */
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: dotWave 1.2s ease-in-out infinite; }
 .typing i:nth-child(2) { animation-delay: .15s } .typing i:nth-child(3) { animation-delay: .3s }
+@keyframes dotWave { 0%, 60%, 100% { transform: none; opacity: .4; } 30% { transform: translateY(-3px); opacity: 1; } }
+@keyframes dotGlow { 0%, 60%, 100% { opacity: .4; } 30% { opacity: 1; } }
 .typing.rec { align-items: center; gap: 8px; padding: 9px 14px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .typing.rec svg { width: 18px; height: 18px; fill: currentColor; color: var(--red); animation: blink 1.2s infinite; }
 .typing.rec.sending svg { animation: none; color: var(--muted); }
@@ -673,7 +680,7 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .toast { position: absolute; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; animation: toastIn .28s cubic-bezier(.25,.8,.25,1) both; background: var(--field); color: var(--text); padding: 10px 16px; border-radius: 12px; font-size: 14px; white-space: nowrap; max-width: calc(100% - 32px); box-sizing: border-box; width: max-content; white-space: normal; text-align: center; }   /* long toasts (ru) wrap instead of running off both edges (2026-11-12) */
 @keyframes msgIn { from { opacity: 0; transform: translateY(8px) scale(.9) } to { opacity: 1; transform: none } }   /* was "rise", which clashed with the water's "rise" */
 @keyframes blink { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
-@media (prefers-reduced-motion: reduce) { .pv-body > * { animation: none } .dots i.on::after { animation: none; transform: scaleX(1) } .msg, .typing { animation: none } .typing i { animation: none; opacity: .7 } .row-card .face { transition: none }
+@media (prefers-reduced-motion: reduce) { .pv-body > * { animation: none } .dots i.on::after { animation: none; transform: scaleX(1) } .msg, .typing { animation: none } .typing i { animation-name: dotGlow } .row-card .face { transition: none }
   /* nothing else slides, rises or pulses either (2026-11-13) */
   .choice, .ask, .grid.swap .tile, .toast, .chrome .note, .typing.rec svg, .foot.idle .cont { animation: none !important; } }
 </style>

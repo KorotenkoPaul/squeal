@@ -165,6 +165,54 @@ for st in stories:
 if problems:
     raise SystemExit("Broken story text, fix content/ first:\n  " + "\n  ".join(problems[:40]))
 
+# Typography (polish 2026-12-17, P10): real quotes, apostrophes and ellipses in what is read — descriptions, chat
+# intros, messages and answers — each language its own way. Done here, after the content versions above, so saved
+# progress is kept; content/ itself is not changed. Titles are already typeset by hand.
+NBSP = "\u00a0"
+QUOTES = {  # (double open, double close, single open, single close)
+    "en": ("\u201c", "\u201d", "\u2018", "\u2019"),
+    "de": ("\u201e", "\u201c", "\u201a", "\u2018"),
+    "fr": ("\u00ab" + NBSP, NBSP + "\u00bb", "\u201c", "\u201d"),
+    "es": ("\u00ab", "\u00bb", "\u201c", "\u201d"),
+    "ru": ("\u00ab", "\u00bb", "\u201e", "\u201c"),
+}
+OPENERS = set(" \t\n([{\u2014\u2013-/\u00ab\u201e\u201c\u2018\u201a\u00a0")
+def typeset(t, lang):
+    dq_o, dq_c, sq_o, sq_c = QUOTES[lang]
+    t = t.replace("...", "\u2026")
+    out, single_open = [], False
+    for i, c in enumerate(t):
+        prev = t[i - 1] if i else " "
+        nxt = t[i + 1] if i + 1 < len(t) else " "
+        if c == '"':
+            out.append(dq_o if prev in OPENERS else dq_c)
+        elif c == "'":
+            if prev.isalnum() and nxt.isalnum():
+                out.append("\u2019")                                   # it's, aujourd'hui
+            elif prev in OPENERS and nxt.isdigit():
+                out.append("\u2019")                                   # '91
+            elif prev in OPENERS and (nxt.isalpha() or nxt in "\u00bf\u00a1"):
+                out.append(sq_o); single_open = True                   # 'Mom, where is Josie'
+            elif single_open and not nxt.isalnum():
+                out.append(sq_c); single_open = False
+            else:
+                out.append("\u2019")                                   # boys' room
+        else:
+            out.append(c)
+    s = "".join(out)
+    if lang == "fr":   # a quote already set with « » keeps its own spacing; ours get a no-break space inside
+        s = s.replace(NBSP + NBSP, NBSP).replace("\u00ab" + NBSP + " ", "\u00ab" + NBSP).replace(" " + NBSP + "\u00bb", NBSP + "\u00bb")
+    return s
+for lang, lst in ALL.items():
+    for st in lst:
+        st["description"] = typeset(st["description"], lang)
+        for ep in st["episodes"]:
+            ep["prologue"] = typeset(ep["prologue"], lang)
+            ep["messages"] = [dict(m, text=typeset(m["text"], lang)) for m in ep["messages"]]
+            for node in (ep.get("nodes") or {}).values():
+                node["messages"] = [dict(m, text=typeset(m["text"], lang)) for m in node["messages"]]
+                if node.get("choices"): node["choices"] = [dict(c, text=typeset(c["text"], lang)) for c in node["choices"]]
+
 html = (ROOT / "web" / "template.html").read_text().replace("/*STORIES*/{}", json.dumps(ALL, ensure_ascii=False))
 (ROOT / "web" / "squeal-preview.html").write_text(html)
 print(len(stories), "stories in", len(ALL), "languages (" + ", ".join(ALL) + "),", len(html) // 1024, "KB")

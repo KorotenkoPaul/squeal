@@ -179,6 +179,49 @@ const fails = [], notes = [];
     if (end.c < 40) bad(name, `Cancel is not shown while searching (${end.c} px)`);
     await done(t, name); });
 
+  /* ---------- P10: typography ---------- */
+  test('type: real quotes in every language, balanced lines only on descriptions and intros, tighter titles, lighter pills', async () => { const name = 'typography', t = await open();
+    const q = await t.p.evaluate(() => { const bad = {}, fr = []; for (const [lang, list] of Object.entries(STORIES_ALL)) for (const s of list) {
+        const texts = [s.description, ...s.episodes.flatMap(e => [e.prologue, ...e.messages.map(m => m.text), ...Object.values(e.nodes || {}).flatMap(n => [...n.messages.map(m => m.text), ...(n.choices || []).map(c => c.text)])])];
+        for (const x of texts) { if (/['"]|\.\.\./.test(x)) (bad[lang] = bad[lang] || []).push(x.slice(0, 50)); if (lang === 'fr' && /«(?!\u00a0)|(?<!\u00a0)»/.test(x)) fr.push(x.slice(0, 50)); } }
+      return { bad, fr: fr.length, sample: STORIES_ALL.de.flatMap(s => s.episodes.flatMap(e => e.messages.map(m => m.text))).find(x => x.includes('\u201e')) }; });
+    for (const [lang, l] of Object.entries(q.bad)) bad(name, `${lang}: ${l.length} texts still with straight quotes or "...", e.g. ${l[0]}`);
+    if (!q.sample) bad(name, 'German texts have no „…“ quotes');
+    await t.p.evaluate(() => preview('two-knocks')); await sleep(900);
+    const pv = await t.p.evaluate(() => { const cs = s => getComputedStyle(document.querySelector(s)); return { desc: cs('.sheet .desc').textWrap || cs('.sheet .desc').textWrapStyle, h1: cs('.sheet .cap h1').letterSpacing }; });
+    if (!/pretty/.test(pv.desc)) bad(name, `description wrap: ${pv.desc}`);
+    if (pv.h1 !== '-0.32px') bad(name, `story title letter-spacing ${pv.h1}, -0.32px expected`);
+    await t.p.evaluate(() => { document.querySelectorAll('#layer > *').forEach(e => e.remove()); const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0];
+      localStorage.setItem('squeal:p:two-knocks', JSON.stringify({ ep: 0, pos: [e.nodes[e.start].messages.length], path: [e.start], v: s.v })); openStory('two-knocks', 0); }); await sleep(2600);
+    const ch = await t.p.evaluate(() => { const w = el => el ? (getComputedStyle(el).textWrap || getComputedStyle(el).textWrapStyle) : null;
+      return { intro: w(document.querySelector('.screen .intro')), msg: w(document.querySelector('.screen .msg:not(.draft)')), draft: w(document.querySelector('.screen .draft, .screen .opt')) }; });
+    if (!/pretty/.test(ch.intro)) bad(name, `chat intro wrap: ${ch.intro}`);
+    if (/pretty|balance/.test(ch.msg) || /pretty|balance/.test(ch.draft)) bad(name, `messages or answers re-wrapped (message ${ch.msg}, answer ${ch.draft})`);
+    await t.p.evaluate(() => document.querySelector('#back').click()); await sleep(800);
+    await t.p.evaluate(() => document.querySelectorAll('#layer > *').forEach(e => e.remove()));
+    const col = await t.p.evaluate(() => ({ pill: getComputedStyle(document.querySelector('.tile .pill')).color, chip: getComputedStyle(document.querySelector('.chip:not(.near)')).color, near: getComputedStyle(document.querySelector('.chip.near')).color }));
+    if (col.pill !== 'rgb(170, 166, 196)' || col.chip !== 'rgb(170, 166, 196)') bad(name, `pill ${col.pill}, chip ${col.chip} (#aaa6c4 expected)`);
+    if (col.near !== 'rgb(255, 255, 255)') bad(name, `the chosen genre is ${col.near}`);
+    await done(t, name); });
+
+  /* ---------- P6: typing dots ---------- */
+  for (const rm of [false, true]) test(`typing: the dots ${rm ? 'only brighten (reduce motion)' : 'wave 3 px, 1.2 s, 0.15 s apart'}; the bubble never changes size`, async () => {
+    const name = 'typing' + (rm ? ' reduce' : ''), t = await open(rm ? { extra: { reducedMotion: 'reduce' } } : {});
+    await t.p.evaluate(() => openStory('nobodys-home', 0)); await sleep(1500);
+    for (let i = 0; i < 8 && !(await t.p.$('.screen .typing:not(.rec)')); i++) { await t.p.tap('.screen #foot'); await sleep(120); }
+    const r = await t.p.evaluate(async () => { const b = document.querySelector('.screen .typing:not(.rec)'); if (!b) return null;
+      const dots = [...b.querySelectorAll('i')], cs0 = getComputedStyle(dots[0]), out = { name: cs0.animationName, dur: cs0.animationDuration, delays: dots.map(d => getComputedStyle(d).animationDelay).join(' ') };
+      const hs = new Set(); let lo = 0, hi = 0; const t0 = performance.now();
+      while (performance.now() - t0 < 900 && b.isConnected && b.matches('.typing') && b.querySelector('i')) { await new Promise(r => requestAnimationFrame(r)); if (b.offsetWidth) hs.add(b.offsetWidth + 'x' + b.offsetHeight);
+        for (const d of dots) { const y = new DOMMatrix(getComputedStyle(d).transform).f; lo = Math.min(lo, y); hi = Math.max(hi, y); } }
+      return { ...out, sizes: hs.size, list: [...hs], rise: hi - lo, ms: performance.now() - t0 }; });
+    if (!r) { bad(name, 'no typing bubble appeared'); return done(t, name); }
+    if (r.name !== (rm ? 'dotGlow' : 'dotWave') || r.dur !== '1.2s' || r.delays !== '0s 0.15s 0.3s') bad(name, `animation ${r.name} ${r.dur} ${r.delays}`);
+    if (r.sizes > 1) bad(name, `the bubble changed size while typing (${[...r.list].join(' | ')})`);
+    if (!rm && (r.rise < 2 || r.rise > 3.5)) bad(name, `the dots rose ${r.rise.toFixed(1)} px (3 expected)`);
+    if (rm && r.rise > .1) bad(name, `the dots move under reduce motion (${r.rise.toFixed(1)} px)`);
+    await done(t, name); });
+
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
     console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }
