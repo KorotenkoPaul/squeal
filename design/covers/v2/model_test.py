@@ -7,11 +7,15 @@ import base64, json, pathlib, subprocess, sys, time, concurrent.futures
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import generate as G
 
-OUT = pathlib.Path(__file__).resolve().parent / "model-test"
+LOOK = sys.argv[2] if len(sys.argv) > 2 else "AC"   # "AC" = round 1 short prompts, "S" = detailed spec
+OUT = pathlib.Path(__file__).resolve().parent / ("model-test" if LOOK == "AC" else "model-test-2")
 OUT.mkdir(exist_ok=True)
 cards = {c["id"]: c for c in json.loads((G.HERE / "cards.json").read_text())}
-SCENES = {"haunted": G.prompt(cards["haunted"], "A", None),               # no face
-          "unwanted-guest": G.prompt(cards["unwanted-guest"], "C", None)}  # with a face
+SCENES = ({"haunted": G.prompt(cards["haunted"], "A", None),               # no face
+           "unwanted-guest": G.prompt(cards["unwanted-guest"], "C", None)}  # with a face
+          if LOOK == "AC" else
+          {"haunted": G.prompt(cards["haunted"], "S", None),
+           "unwanted-guest": G.prompt(cards["unwanted-guest"], "S", None)})
 
 
 def curl(args, timeout=900):
@@ -75,7 +79,7 @@ def job(t):
 
 
 if __name__ == "__main__":
-    want = sys.argv[1].split(",") if len(sys.argv) > 1 else list(MODELS)
+    want = sys.argv[1].split(",") if len(sys.argv) > 1 and sys.argv[1] != "all" else list(MODELS)
     jobs = [(s, m, k) for m in want for s in SCENES for k in (1, 2)]
     with concurrent.futures.ThreadPoolExecutor(6) as ex:
         for res in ex.map(job, jobs):

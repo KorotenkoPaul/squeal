@@ -61,7 +61,51 @@ REF_NOTE = ("\n\nImage 1 is a style reference only: match its lighting, colour g
             "Do not copy its objects, place or layout.")
 
 
+# ---- v3: shot spec (2026-12-17, owner: "maximally detailed, no room for the model's fantasy") ----
+# A card with a "spec" object is rendered with SPEC_TEMPLATE: every element is pinned down
+# (camera height/angle/distance/lens, what sits in each third of the frame, architecture and
+# materials, the person's exact look and pose, the single light with position and colour
+# temperature, the palette, and a list of things that must not appear).
+SPEC_TEMPLATE = """A real, unretouched photograph: one frame of 35mm motion-picture film (Kodak Vision3 500T) from a modern psychological thriller. Not a render, not an illustration, not a poster: no text of any kind.
+
+CAMERA: {camera}
+
+FRAME, exactly as follows (3:2 landscape):
+- Left third: {left}
+- Centre third: {centre}
+- Right third: {right}
+- Top quarter: {top}
+- Bottom quarter: {bottom}
+
+PLACE AND MATERIALS: {setting}
+{people}
+LIGHT: {light} There is no other light source of any kind.
+
+COLOUR: {palette}. Restrained, slightly desaturated, true blacks; shadows stay dark and are not lifted.
+
+FILM LOOK: fine natural film grain over the whole frame, gentle halation around the light source, soft lens vignetting, no digital sharpening, no HDR, real materials with small natural imperfections.
+
+MUST NOT CONTAIN: text, letters, numbers, logos, watermarks, film borders or frame markings, readable screens, blood or gore, recognisable real people, CGI or 3D-render look, plastic or waxy surfaces, oversaturated colour, lens flares, fog or smoke, {avoid}."""
+
+PEOPLE_BLOCK = """
+PERSON: {person}
+EMOTION AND GAZE (exactly this, restrained, never overacted or theatrical; no wide-open eyes, no open mouth, no exaggerated fear): {emotion}
+An ordinary, believable person, not a model: real skin texture with visible pores and small imperfections, no retouching, no glamour makeup, natural unposed expression caught mid-moment, never looking into the camera.
+"""
+
+
+def prompt_spec(card):
+    sp = card["spec"]
+    return SPEC_TEMPLATE.format(
+        camera=sp["camera"], left=sp["left"], centre=sp["centre"], right=sp["right"],
+        top=sp["top"], bottom=sp["bottom"], setting=sp["setting"],
+        people=PEOPLE_BLOCK.format(person=sp["person"], emotion=sp.get("emotion", "calm, natural, true to the moment")) if sp.get("person") else "\nPEOPLE: nobody is in the frame.\n",
+        light=sp["light"], palette=sp["palette"], avoid=sp["avoid"])
+
+
 def prompt(card, look, ref):
+    if card.get("spec") and look == "S":
+        return prompt_spec(card) + (REF_NOTE if ref else "")
     face = look == "C"
     p = TEMPLATE.format(
         scene=card["scene_face"] if face else card["scene"],
@@ -100,7 +144,7 @@ def generate(card, look, ref, take):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ids", help="comma-separated story ids (default: all without keep=true)")
-    ap.add_argument("--look", default="A", choices=LOOK)
+    ap.add_argument("--look", default="S", choices=list(LOOK) + ["S"], help="S = detailed shot spec (v3, default); A/B/C = old short prompts")
     ap.add_argument("--ref", help="approved cover to use as a style reference")
     ap.add_argument("--take", default="1")
     ap.add_argument("--go", action="store_true", help="really call the paid API (owner approved this run)")
