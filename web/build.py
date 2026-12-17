@@ -30,12 +30,12 @@ COVERS = {  # web/covers/*.jpg from the owner's "Messed images" folder
     "clinical-love": "clinical-love", "frenemy": "frenemy", "perfect-match": "perfect-match",
     "the-crushing-love": "the-crushing-love", "mystery-girlfriend": "mystery-girlfriend",
     "the-reunion-affair": "the-reunion-affair", "under-wrong-hands": "under-wrong-hands",
-    # new stories (content/WRITERS_ROOM.md): temporary photos until the owner picks a cover style for all covers
-    "seventy-six": "smoke-head", "pull-to-the-right": "parking-garage", "tally-ridge": "foggy-cabin",
-    "sublet": "behind-blinds", "do-not-disturb": "half-lit-face", "call-light": "teal-face",
-    "birdie": "night-couple", "lake-talks": "foggy-cabin",
-    "pink-boots": "forest-path", "prodigal": "streetlight-man", "blue-sky": "night-train", "odd-sock": "clown-hands",
-    "grounded": "laptop-dark", "roof-access": "parking-garage",
+    # new stories (content/WRITERS_ROOM.md): covers v2 (design/covers/v2/final, approved by the owner 2026-12-17); grounded and odd-sock still temporary
+    "seventy-six": "seventy-six", "pull-to-the-right": "pull-to-the-right", "tally-ridge": "tally-ridge",
+    "sublet": "sublet", "do-not-disturb": "do-not-disturb", "call-light": "call-light",
+    "birdie": "birdie", "lake-talks": "lake-talks",
+    "pink-boots": "pink-boots", "prodigal": "prodigal", "blue-sky": "blue-sky", "odd-sock": "clown-hands",
+    "grounded": "laptop-dark", "roof-access": "roof-access",
     "two-knocks": "two-knocks",   # OpenAI photo, two doors (design/covers/openai-clean/two-knocks-2-two-doors-openai.png)
 }
 # content version: a short fingerprint of what the reader actually reads (messages, branches). When a story's
@@ -50,20 +50,8 @@ COVER_FIX = {
     "clinical-love": "a recognisable real person in a professional (magazine/film-style) photo, not free stock: likeness and copyright",
     "perfect-match": "same photo as First Impressions",
     "under-wrong-hands": "same photo as Unwanted Guest",
-    "seventy-six": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
-    "pull-to-the-right": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
-    "tally-ridge": "temporary photo (same as Haunted); all covers get one new style later (owner, 2026-12-17)",
-    "sublet": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
-    "do-not-disturb": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
-    "call-light": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
-    "birdie": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
-    "lake-talks": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
-    "pink-boots": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
-    "prodigal": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
-    "blue-sky": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
     "odd-sock": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
     "grounded": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
-    "roof-access": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
 }
 # stories added by the writers' room without the owner: a temporary NEW badge on the tile until he reads them
 NEW = set(json.loads((ROOT / "content" / "new-stories.json").read_text()))
