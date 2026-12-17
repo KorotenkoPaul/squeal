@@ -541,7 +541,9 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .view.settle { transition: transform .38s cubic-bezier(.32,.72,0,1); }
 .refreshed > * { animation: refreshIn .3s ease-out both; }   /* fresh content fades in right where it is: nothing rides up at the end (2026-11-10) */
 @keyframes refreshIn { from { opacity: 0; } }
-.refreshed > .chips { animation: none; }   /* the genre row stays put through a refresh: the chosen genre never blinks (2026-11-09) */
+.refreshed > .chips, .refreshed > .ptr-room { animation: none; }
+/* while the page refreshes, the eyes' room is the first thing on the page itself and scrolls with it (#176) */
+.ptr-room { flex: none; position: relative; pointer-events: none; }   /* the genre row stays put through a refresh: the chosen genre never blinks (2026-11-09) */
 /* Chat */
 .chat { flex: 1; display: flex; flex-direction: column; min-height: 0; position: relative; }
 .head { display: flex; align-items: center; gap: 12px; padding: 12px max(18px, env(safe-area-inset-right, 0px)) 12px max(18px, env(safe-area-inset-left, 0px)); background: var(--tabbar); }
@@ -1031,10 +1033,10 @@ function refreshHome(view) {
   if (keep) {                         /* the row never even leaves the page: everything around it is replaced (2026-11-09) */
     const tmp = document.createElement("div"); tmp.innerHTML = homeContent();
     const fresh = tmp.querySelector(".chips"), kids = [...tmp.childNodes], at = kids.indexOf(fresh);
-    [...view.childNodes].forEach(n => { if (n !== keep) n.remove(); });
+    [...view.childNodes].forEach(n => { if (n !== keep && !n.classList?.contains("ptr-room")) n.remove(); });   // (the eyes' room at the top stays too, #176)
     kids.slice(0, at).forEach(n => view.insertBefore(n, keep));
     kids.slice(at + 1).forEach(n => view.appendChild(n));
-  } else view.innerHTML = homeContent();
+  } else { const room = view.querySelector(".ptr-room"); view.innerHTML = homeContent(); if (room) view.prepend(room); }
   view.classList.remove("refreshed"); void view.offsetWidth; view.classList.add("refreshed");
   setTimeout(() => view.classList.remove("refreshed"), 700);
   wireHome();
@@ -1226,6 +1228,14 @@ function owlEyes() {
 }
 
 let REEL_BYE = null, SLIDER_BYE = null;
+/* The last finger has left the screen — wherever it was (#175, 2026-12-17). A pull or a swipe used to hear the lift only
+   on its own page: with a second finger resting on the tab bar (or on the home page showing beside a half-swiped chat)
+   the last lift came from outside, nobody heard it, and the page stayed pulled for good. Now every such gesture also
+   ends here: one listener on the whole window, and "fingersup" for a finger whose element was taken away under it. */
+const LIFTS = { refresh: null, reel: null, chat: null };
+["touchend", "touchcancel"].forEach(n => window.addEventListener(n, e => { if (e.touches.length) return;
+  for (const k in LIFTS) LIFTS[k]?.(n === "touchcancel", e); }, { capture: true, passive: true }));
+window.addEventListener("fingersup", () => { for (const k in LIFTS) LIFTS[k]?.(true); });
 function pullForRandom() {
   const view = document.getElementById("view"), tabs = app.querySelector(".tabs");
   /* Home and the phone's own bounce (2026-11-10, last): a fling into the top or the bottom bounces natively, as
@@ -1379,6 +1389,7 @@ function pullForRandom() {
   view.addEventListener("touchstart", e => { if (e.touches.length === 1) start(e.touches[0].clientY); }, { passive: true });
   view.addEventListener("touchmove", e => move(e.touches[0].clientY, e), { passive: false });
   view.addEventListener("touchend", e => { if (!e.touches.length) end(); }); view.addEventListener("touchcancel", () => end(true));
+  LIFTS.reel = cancel => end(cancel === true ? true : undefined);    // the last finger lifted somewhere else (the tab bar): the pull ends all the same (#175)
   view.addEventListener("mousedown", e => start(e.clientY));
   REEL_BYE?.abort(); REEL_BYE = new AbortController();               // only the current home page listens (2026-11-10: they piled up)
   window.addEventListener("mousemove", e => move(e.clientY, e), { signal: REEL_BYE.signal }); window.addEventListener("mouseup", end, { signal: REEL_BYE.signal });
@@ -1457,7 +1468,28 @@ function pullToRefresh() {
     }
     busy = true;
     const lidNow = 1 - Math.min(1, d / LINE) ** 2;
-    show(d = REST);
+    /* #176 (2026-12-17, the owner: swiping up before the refresh was over, the stories slid "under the eyes" into a strip
+       of the screen). While it refreshes, the page is no longer held 76 px down as a whole (it scrolled inside itself,
+       cut off at its lowered top edge). As on iPhone, the eyes' room becomes the first thing ON the page: swipe up and
+       the phone scrolls the page as always, the eyes go up and away with it, nothing is squeezed. */
+    const cs = getComputedStyle(view), pad = parseFloat(cs.paddingTop) || 0, gap = parseFloat(cs.rowGap) || 0;
+    const room = document.createElement("div"); room.className = "ptr-room"; room.setAttribute("aria-hidden", "true");
+    room.style.cssText = `height:${REST}px;margin:${-pad}px 0 ${pad - gap}px`;
+    let hosted = false;
+    /* the eyes move into their room without moving on screen */
+    const host = () => { if (hosted || !room.isConnected) return; hosted = true; view.removeEventListener("scroll", follow);
+      const a = eyes.el.getBoundingClientRect().top; eyes.el.classList.remove("settle"); room.append(eyes.el);
+      Object.assign(eyes.el.style, { transform: "none", top: "0px", zIndex: "" });
+      eyes.el.style.top = (a - eyes.el.getBoundingClientRect().top) + "px"; };
+    const follow = () => { if (!hosted) eyes.el.style.transform = `translateY(${-view.scrollTop}px)`; };
+    view.classList.remove("settle"); eyes.el.classList.remove("settle");
+    view.prepend(room); view.style.transform = `translateY(${d - REST}px)`;   // exactly where the finger left it
+    if (d <= REST) host();                                         // the eyes ride up to their place with the page
+    else {                                                         // pulled lower than the eyes go: they wait in their place while the page glides up to them
+      eyes.el.style.transform = "translateY(0px)"; eyes.el.style.zIndex = 2;
+      view.addEventListener("scroll", follow, { passive: true });  // (a swipe up within this 0.38 s: they go with the page)
+      setTimeout(host, 400); }
+    void view.offsetWidth; view.classList.add("settle"); view.style.transform = ""; d = REST;
     /* reload now, in the background of the animation */
     const loaded = reloadStories();
     let from = lidNow;
@@ -1471,9 +1503,20 @@ function pullToRefresh() {
        already turning it, 2026-11-11) */
     /* a finger resting on the screen holds the page down; the eyes wait with it, and both go up together
        once the finger lifts (2026-11-09) */
-    while (FINGERS) await new Promise(r => { const go = () => { if (!FINGERS) { ["touchend", "touchcancel", "pointerup", "fingersup"].forEach(n => window.removeEventListener(n, go, true)); r(); } };
-      ["touchend", "touchcancel", "pointerup", "fingersup"].forEach(n => window.addEventListener(n, go, true)); });
-    show(0);
+    /* …and a page being scrolled (the finger's swipe and the phone's own glide after it) is left alone until it stands still */
+    { let last = 0; const on = () => { last = performance.now(); }; view.addEventListener("scroll", on, { passive: true });
+      while (view.isConnected && (FINGERS || performance.now() - last < 140)) await wait(40);
+      view.removeEventListener("scroll", on); }
+    /* the room is taken out again. Scrolled past it: nothing on screen changes. Still (partly) in sight: what is seen of
+       it becomes the page's offset, and page and eyes glide up together as before */
+    host();
+    const sT = view.scrollTop, seen = Math.max(0, Math.min(REST, REST - sT));
+    view.classList.remove("settle"); eyes.el.classList.remove("settle");
+    if (view.isConnected) app.prepend(eyes.el);
+    eyes.el.style.top = ""; room.remove(); view.scrollTop = Math.max(0, sT - REST);
+    view.style.transform = seen ? `translateY(${seen}px)` : ""; eyes.el.style.transform = `translateY(${seen - REST}px)`;
+    void view.offsetWidth; view.classList.add("settle");
+    show(d = 0);
     await wait(380);
     eyes.reset();
     busy = false; PULLING = false;
@@ -1481,6 +1524,7 @@ function pullToRefresh() {
   view.addEventListener("touchstart", e => { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });   // a second finger never restarts the pull (2026-11-10)
   view.addEventListener("touchmove", e => move(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
   view.addEventListener("touchend", e => { if (!e.touches.length) end(); }); view.addEventListener("touchcancel", () => end(true));
+  LIFTS.refresh = cancel => end(cancel === true ? true : undefined);   // the last finger lifted somewhere else (the tab bar): the pull ends all the same (#175)
   view.addEventListener("mousedown", e => start(e.clientX, e.clientY));
   window.onmousemove = e => move(e.clientX, e.clientY, e); window.onmouseup = end;
 }
@@ -3663,6 +3707,7 @@ function swipeBack(scr) {
   scr.addEventListener("touchstart", e => { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });   // a second finger never restarts the swipe (2026-11-10)
   scr.addEventListener("touchmove", e => move(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
   scr.addEventListener("touchend", e => { if (!e.touches.length) end(false, e); }); scr.addEventListener("touchcancel", () => end(true));   // ends with the last finger
+  LIFTS.chat = (cancel, e) => end(cancel === true, e);               // …wherever it lifts: on the home page showing beside the half-swiped chat too (#175)
   /* the mouse ends only a drag made with the mouse (2026-11-10): a finger swipe was cut short when the chat slid away
      from under a resting mouse pointer ("mouseleave") */
   let byMouse = false;
