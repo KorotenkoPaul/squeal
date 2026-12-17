@@ -1,0 +1,582 @@
+{
+ "id": "pink-boots",
+ "title": "Botas rosas",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 3,
+ "description": "Sábado por la tarde en el laberinto de maíz de la granja Haverkamp. Por los altavoces llaman a los padres de una niña de seis años perdida, con botas rosas. Gabby está sola en la segunda mitad cuando oye a un hombre, una fila más allá, decir el nombre de la niña en voz baja, como si no quisiera que nadie más lo oyera.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Cada otoño, la granja Haverkamp, en el centro de Ohio, corta ocho acres de maíz en forma de laberinto con doce postes numerados. Sella los doce en el pasaporte de tu equipo y entras en el sorteo de una tarta. Gabby escribió su propio móvil detrás. Andre se saltó la salida de equipo de Brightline Dental por el partido de fútbol de su hijo, y ella lleva toda la tarde mandándole fotos.",
+   "left": "Gabby",
+   "right": "Andre",
+   "wallpaper": [
+    "compass",
+    "clock",
+    "hat"
+   ],
+   "wallpaperEndings": {
+    "all_twelve": [
+     "passport",
+     "sms"
+    ],
+    "other_boot": [
+     "people",
+     "phone"
+    ],
+    "plate_only": [
+     "camera",
+     "car"
+    ],
+    "maze_crew": [
+     "heart",
+     "road"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "Andre llama al 911"
+      },
+      {
+       "from": "Gabby",
+       "text": "están llamando a los padres de una niña perdida. Harper, 6 años, botas rosas, impermeable amarillo"
+      },
+      {
+       "from": "Andre",
+       "text": "¿estás bien??"
+      },
+      {
+       "from": "Gabby",
+       "text": "hay un hombre una fila más allá buscándola. no grita su nombre. lo dice bajito, como si no quisiera que nadie lo oyera"
+      },
+      {
+       "from": "Andre",
+       "text": "quizá es su padre"
+      },
+      {
+       "from": "Gabby",
+       "text": "una señora le preguntó. «mi hija. se le pasó la hora de la siesta.» ella se rio y se fue. luego él volvió a callarse. «Harper. sal ya, bichito. vamos a perder la camioneta»"
+      },
+      {
+       "from": "Andre",
+       "text": "llamo al 911. dónde estás. llámame"
+      },
+      {
+       "from": "Gabby",
+       "text": "no puedo. me oiría a través del maíz. segunda mitad, poste 7. encontré una bota rosa clavada en el barro junto al camino. como si hubiera salido corriendo y la hubiera dejado. la tengo en la mano"
+      },
+      {
+       "from": "Andre",
+       "text": "el 911 ya lo sabe. un agente va hacia ustedes. 15 min. están llamando a la granja"
+      },
+      {
+       "from": "Gabby",
+       "text": "nunca mira el mapa. nunca baja el paso en una bifurcación. y se baja la gorra cada vez que pasamos bajo el puente mirador. hay un chico del personal arriba con una radio"
+      },
+      {
+       "from": "Andre",
+       "text": "la granja devolvió la llamada. la madre dice que el padre de Harper intentó llevársela fuera del estado el año pasado. orden judicial de alejamiento. camioneta blanca"
+      },
+      {
+       "from": "Gabby",
+       "text": "y si no es él y grito delante de todos"
+      },
+      {
+       "from": "Gabby",
+       "text": "tengo la bandera de nuestro equipo. si la agito sobre el maíz, el chico del puente avisa al personal por radio. él también la vería"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Levanta la bandera. Que el personal vaya ya hacia ti, aunque él la vea.",
+       "next": "flag"
+      },
+      {
+       "text": "Mantenla baja para que no lo sepa. Sigue detrás de él y dime cada poste.",
+       "next": "follow"
+      }
+     ]
+    },
+    "flag": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "la bandera está arriba. el chico del puente está hablando por radio"
+      },
+      {
+       "from": "Gabby",
+       "text": "la vio"
+      },
+      {
+       "from": "Gabby",
+       "text": "se salió del camino. entró en el maíz. rápido. hacia el fondo"
+      },
+      {
+       "from": "Andre",
+       "text": "¿Gabby?"
+      },
+      {
+       "from": "Andre",
+       "text": "la granja dice que el personal viene desde la entrada con chalecos naranjas. Harper sabe que tiene que esconderse de él y solo salir por un chaleco naranja. es un laberinto. 5 min como mínimo"
+      },
+      {
+       "from": "Gabby",
+       "text": "no huye de mí. está escuchando. como si hubiera oído algo allá atrás"
+      },
+      {
+       "from": "Gabby",
+       "text": "la camioneta blanca. estaba en el camino de atrás cuando aparcamos. justo detrás de mi coche. junto a la salida de emergencia pasado el poste 11"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Entra tras él. Sigue el sonido.",
+       "next": "post11"
+      },
+      {
+       "text": "Ve por los caminos hasta la salida del 11. Llega a su camioneta antes que él.",
+       "next": "road"
+      }
+     ]
+    },
+    "follow": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "ok. la bandera sigue baja. poste 8"
+      },
+      {
+       "from": "Andre",
+       "text": "la granja dice que Harper sabe que tiene que esconderse de él. solo sale por un chaleco naranja. el personal busca desde la entrada"
+      },
+      {
+       "from": "Gabby",
+       "text": "poste 9. está mirando bajo el maíz. muy agachado. como buscando a alguien pequeño"
+      },
+      {
+       "from": "Gabby",
+       "text": "se paró"
+      },
+      {
+       "from": "Andre",
+       "text": "¿¿Gabby??"
+      },
+      {
+       "from": "Gabby",
+       "text": "en el maíz. me colé de lado. está donde yo estaba. mirando mis huellas de zapatos en el barro"
+      },
+      {
+       "from": "Gabby",
+       "text": "siguió. más rápido. hacia el 11. había una camioneta blanca en el camino de atrás cuando aparcamos. justo detrás de mi coche. junto a la salida de emergencia pasado el 11"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Quédate pegada a él. Tan cerca que lo oigas respirar.",
+       "next": "post11"
+      },
+      {
+       "text": "Adelántate por los caminos hasta la salida del 11. Espera en su camioneta.",
+       "next": "road"
+      }
+     ]
+    },
+    "post11": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "poste 11. está ahí mismo. a 6 metros. la salida está justo después de él"
+      },
+      {
+       "from": "Gabby",
+       "text": "selló el poste. como si fuera un juego"
+      },
+      {
+       "from": "Andre",
+       "text": "el agente está a 6 min"
+      },
+      {
+       "from": "Gabby",
+       "text": "oí un sollozo en el maíz detrás del poste. él no. todavía"
+      },
+      {
+       "from": "Gabby",
+       "text": "una familia está una fila atrás. oigo a sus niños"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Llega a ese sonido antes que él. Ve ahora, mientras te da la espalda.",
+       "next": "all_twelve"
+      },
+      {
+       "text": "Grita. Trae a la familia. No puede hacer nada delante de la gente.",
+       "next": "other_boot"
+      }
+     ]
+    },
+    "road": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "fuera. camino de atrás. la camioneta blanca está a 15 metros de la salida. justo detrás de mi coche"
+      },
+      {
+       "from": "Gabby",
+       "text": "silla de coche nueva atrás. con las etiquetas aún puestas"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby aléjate de esa camioneta. el agente está a 6 min"
+      },
+      {
+       "from": "Gabby",
+       "text": "de vuelta en el maíz junto a la salida. veo el camino y los dos coches"
+      },
+      {
+       "from": "Gabby",
+       "text": "el maíz se mueve. es él. solo. sin Harper"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Sigue escondida. Grábale la matrícula y la cara. Dale todo al agente.",
+       "next": "plate_only"
+      },
+      {
+       "text": "Sal con la bandera en alto. Se esconde del puente. Que lo haga a la vista de todos.",
+       "next": "maze_crew"
+      }
+     ]
+    },
+    "all_twelve": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "voy"
+      },
+      {
+       "from": "Andre",
+       "text": "¿Gabby?"
+      },
+      {
+       "from": "Gabby",
+       "text": "la encontré. impermeable amarillo, una sola bota. le dije chalecos naranjas en el puente y salió corriendo. él me agarró la chaqueta. me solté y me quedé sin ella"
+      },
+      {
+       "from": "Gabby",
+       "text": "corriendo. puente. chalecos naranjas. fue directa hacia ellos. está bien"
+      },
+      {
+       "from": "Gabby",
+       "text": "el agente por fin llegó. él salió por detrás. están peinando el camino"
+      },
+      {
+       "from": "Gabby",
+       "text": "mi chaqueta ya no está. el pasaporte estaba en el bolsillo. mi móvil está escrito detrás"
+      },
+      {
+       "from": "Gabby",
+       "text": "ya en casa. Andre acaba de llegar un mensaje. un número que no conozco"
+      },
+      {
+       "from": "Gabby",
+       "text": "es una foto de nuestro pasaporte. los doce sellos"
+      }
+     ],
+     "ending": "Los doce"
+    },
+    "other_boot": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "ESTÁ AQUÍ. lo grité. lo señalé directamente"
+      },
+      {
+       "from": "Gabby",
+       "text": "la familia está aquí. levantó las manos. «oye. estoy buscando a mi hija. esta señora me persigue desde el poste 7»"
+      },
+      {
+       "from": "Andre",
+       "text": "cuéntales lo de la orden"
+      },
+      {
+       "from": "Gabby",
+       "text": "lo hice. dijo «entonces pregúntenle por qué tiene la bota de mi hija»"
+      },
+      {
+       "from": "Gabby",
+       "text": "un padre me sujeta del brazo. «esperemos al personal.» salió por la salida. nadie lo detuvo"
+      },
+      {
+       "from": "Gabby",
+       "text": "chalecos naranjas encontraron a Harper. corrió hacia ellos cuando empezaron los gritos. está bien"
+      },
+      {
+       "from": "Gabby",
+       "text": "el agente tomó mi declaración en su coche. la madre de Harper respondió por mí. puedo irme"
+      },
+      {
+       "from": "Gabby",
+       "text": "Andre su hijo me grabó. alguien ya lo subió. «señora pierde los papeles en el laberinto Haverkamp»"
+      },
+      {
+       "from": "Gabby",
+       "text": "salgo yo gritando, con una bota rosa en la mano. él no sale en ni un solo fotograma"
+      }
+     ],
+     "ending": "La otra bota"
+    },
+    "plate_only": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "grabando"
+      },
+      {
+       "from": "Gabby",
+       "text": "está en su camioneta. mirando mi coche. luego el maíz"
+      },
+      {
+       "from": "Andre",
+       "text": "no te muevas"
+      },
+      {
+       "from": "Gabby",
+       "text": "me miró directamente. saludó con la mano. luego se fue"
+      },
+      {
+       "from": "Andre",
+       "text": "la granja dice que un chaleco naranja encontró a Harper bajo el puente mirador. está bien"
+      },
+      {
+       "from": "Gabby",
+       "text": "el agente sacó la matrícula de mi vídeo. de alquiler. la encontraron en una gasolinera junto a la autopista. vacía"
+      },
+      {
+       "from": "Gabby",
+       "text": "la madre de Harper vino a verme. me preguntó cómo es él ahora. hace un año que no lo ve"
+      },
+      {
+       "from": "Gabby",
+       "text": "lo observé durante 40 minutos. con la gorra baja todo el rato. no pude decirle nada"
+      }
+     ],
+     "ending": "Solo la matrícula"
+    },
+    "maze_crew": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "salgo. bandera arriba. lo más alto que da"
+      },
+      {
+       "from": "Gabby",
+       "text": "la vio. viene hacia mí"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby corre"
+      },
+      {
+       "from": "Gabby",
+       "text": "retrocedo hacia el puente. la bandera sigue arriba. no deja de mirar al chico de arriba"
+      },
+      {
+       "from": "Gabby",
+       "text": "el chico del puente está gritando por radio. «¡es Wade! ¡del equipo!» oyó su nombre. se paró"
+      },
+      {
+       "from": "Gabby",
+       "text": "un tipo de la granja acaba de salir por la salida. dice que Wade consiguió el trabajo en agosto. dijo que su hijo venía aquí"
+      },
+      {
+       "from": "Gabby",
+       "text": "vuelve a su camioneta. el tipo de la granja atravesó el carro de heno en el camino. está atrapado"
+      },
+      {
+       "from": "Gabby",
+       "text": "sirenas. el agente está aquí. lo tiene en su camioneta. manos sobre el capó"
+      },
+      {
+       "from": "Andre",
+       "text": "¿Harper??"
+      },
+      {
+       "from": "Gabby",
+       "text": "un chaleco naranja la encontró bajo el puente. está bien. su madre baja corriendo por el camino"
+      },
+      {
+       "from": "Gabby",
+       "text": "su madre cogió la bota y me abrazó. Andre no puedo parar de temblar. pero el que va en la parte de atrás de ese coche es él. no yo"
+      }
+     ],
+     "ending": "El equipo del laberinto"
+    }
+   },
+   "messages": [
+    {
+     "from": "Gabby",
+     "text": "Andre llama al 911"
+    },
+    {
+     "from": "Gabby",
+     "text": "están llamando a los padres de una niña perdida. Harper, 6 años, botas rosas, impermeable amarillo"
+    },
+    {
+     "from": "Andre",
+     "text": "¿estás bien??"
+    },
+    {
+     "from": "Gabby",
+     "text": "hay un hombre una fila más allá buscándola. no grita su nombre. lo dice bajito, como si no quisiera que nadie lo oyera"
+    },
+    {
+     "from": "Andre",
+     "text": "quizá es su padre"
+    },
+    {
+     "from": "Gabby",
+     "text": "una señora le preguntó. «mi hija. se le pasó la hora de la siesta.» ella se rio y se fue. luego él volvió a callarse. «Harper. sal ya, bichito. vamos a perder la camioneta»"
+    },
+    {
+     "from": "Andre",
+     "text": "llamo al 911. dónde estás. llámame"
+    },
+    {
+     "from": "Gabby",
+     "text": "no puedo. me oiría a través del maíz. segunda mitad, poste 7. encontré una bota rosa clavada en el barro junto al camino. como si hubiera salido corriendo y la hubiera dejado. la tengo en la mano"
+    },
+    {
+     "from": "Andre",
+     "text": "el 911 ya lo sabe. un agente va hacia ustedes. 15 min. están llamando a la granja"
+    },
+    {
+     "from": "Gabby",
+     "text": "nunca mira el mapa. nunca baja el paso en una bifurcación. y se baja la gorra cada vez que pasamos bajo el puente mirador. hay un chico del personal arriba con una radio"
+    },
+    {
+     "from": "Andre",
+     "text": "la granja devolvió la llamada. la madre dice que el padre de Harper intentó llevársela fuera del estado el año pasado. orden judicial de alejamiento. camioneta blanca"
+    },
+    {
+     "from": "Gabby",
+     "text": "y si no es él y grito delante de todos"
+    },
+    {
+     "from": "Gabby",
+     "text": "tengo la bandera de nuestro equipo. si la agito sobre el maíz, el chico del puente avisa al personal por radio. él también la vería"
+    },
+    {
+     "from": "Andre",
+     "text": "Levanta la bandera. Que el personal vaya ya hacia ti, aunque él la vea."
+    },
+    {
+     "from": "Gabby",
+     "text": "la bandera está arriba. el chico del puente está hablando por radio"
+    },
+    {
+     "from": "Gabby",
+     "text": "la vio"
+    },
+    {
+     "from": "Gabby",
+     "text": "se salió del camino. entró en el maíz. rápido. hacia el fondo"
+    },
+    {
+     "from": "Andre",
+     "text": "¿Gabby?"
+    },
+    {
+     "from": "Andre",
+     "text": "la granja dice que el personal viene desde la entrada con chalecos naranjas. Harper sabe que tiene que esconderse de él y solo salir por un chaleco naranja. es un laberinto. 5 min como mínimo"
+    },
+    {
+     "from": "Gabby",
+     "text": "no huye de mí. está escuchando. como si hubiera oído algo allá atrás"
+    },
+    {
+     "from": "Gabby",
+     "text": "la camioneta blanca. estaba en el camino de atrás cuando aparcamos. justo detrás de mi coche. junto a la salida de emergencia pasado el poste 11"
+    },
+    {
+     "from": "Andre",
+     "text": "Ve por los caminos hasta la salida del 11. Llega a su camioneta antes que él."
+    },
+    {
+     "from": "Gabby",
+     "text": "fuera. camino de atrás. la camioneta blanca está a 15 metros de la salida. justo detrás de mi coche"
+    },
+    {
+     "from": "Gabby",
+     "text": "silla de coche nueva atrás. con las etiquetas aún puestas"
+    },
+    {
+     "from": "Andre",
+     "text": "Gabby aléjate de esa camioneta. el agente está a 6 min"
+    },
+    {
+     "from": "Gabby",
+     "text": "de vuelta en el maíz junto a la salida. veo el camino y los dos coches"
+    },
+    {
+     "from": "Gabby",
+     "text": "el maíz se mueve. es él. solo. sin Harper"
+    },
+    {
+     "from": "Andre",
+     "text": "Sal con la bandera en alto. Se esconde del puente. Que lo haga a la vista de todos."
+    },
+    {
+     "from": "Gabby",
+     "text": "salgo. bandera arriba. lo más alto que da"
+    },
+    {
+     "from": "Gabby",
+     "text": "la vio. viene hacia mí"
+    },
+    {
+     "from": "Andre",
+     "text": "Gabby corre"
+    },
+    {
+     "from": "Gabby",
+     "text": "retrocedo hacia el puente. la bandera sigue arriba. no deja de mirar al chico de arriba"
+    },
+    {
+     "from": "Gabby",
+     "text": "el chico del puente está gritando por radio. «¡es Wade! ¡del equipo!» oyó su nombre. se paró"
+    },
+    {
+     "from": "Gabby",
+     "text": "un tipo de la granja acaba de salir por la salida. dice que Wade consiguió el trabajo en agosto. dijo que su hijo venía aquí"
+    },
+    {
+     "from": "Gabby",
+     "text": "vuelve a su camioneta. el tipo de la granja atravesó el carro de heno en el camino. está atrapado"
+    },
+    {
+     "from": "Gabby",
+     "text": "sirenas. el agente está aquí. lo tiene en su camioneta. manos sobre el capó"
+    },
+    {
+     "from": "Andre",
+     "text": "¿Harper??"
+    },
+    {
+     "from": "Gabby",
+     "text": "un chaleco naranja la encontró bajo el puente. está bien. su madre baja corriendo por el camino"
+    },
+    {
+     "from": "Gabby",
+     "text": "su madre cogió la bota y me abrazó. Andre no puedo parar de temblar. pero el que va en la parte de atrás de ese coche es él. no yo"
+    }
+   ]
+  }
+ ]
+}

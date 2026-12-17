@@ -1,0 +1,668 @@
+{
+ "id": "sublet",
+ "title": "Realquilada",
+ "author": "Mara Quinn",
+ "genre": "horror",
+ "fear": 4,
+ "description": "Priya le realquila a Dana su piso de Chicago para el verano: amueblado, barato, con champú de manzana verde esperándola en la ducha. Esta noche ha encontrado una puertecita en el armario del dormitorio, cerrada con gancho por el otro lado. Dana lleva dos años viviendo ahí. Nunca la ha visto.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Dana alquila un piso amueblado en la segunda planta de un edificio viejo de tres viviendas en Logan Square, Chicago; el casero, el señor Ostrowski, vive en la planta baja. Este verano trabaja en Seattle, dos horas menos, así que le realquiló el piso a Priya, una cocinera que encontró por un anuncio. Se vieron una vez, para darle las llaves. Priya vuelve de sus turnos de noche pasada la medianoche.",
+   "left": "Priya",
+   "right": "Dana",
+   "wallpaper": [
+    "door",
+    "key",
+    "house",
+    "moon"
+   ],
+   "wallpaperEndings": {
+    "sleep_tight": [
+     "bath",
+     "clock"
+    ],
+    "lamp": [
+     "lamp",
+     "lock"
+    ],
+    "deposit": [
+     "sms",
+     "dollar"
+    ],
+    "upstairs": [
+     "stairs",
+     "suitcase",
+     "pill"
+    ]
+   },
+   "messages": [
+    {
+     "from": "Priya",
+     "text": "hola perdona, es tarde. ¿qué es la puertecita del armario de tu cuarto?"
+    },
+    {
+     "from": "Priya",
+     "text": "estaba detrás de tu zapatero. lo moví para colgar mi ropa de cocina"
+    },
+    {
+     "from": "Dana",
+     "text": "¿qué puertecita? llevo dos años viviendo ahí. nunca he quitado ese zapatero"
+    },
+    {
+     "from": "Priya",
+     "text": "a la altura de la rodilla. pintada igual que la pared. sin pomo, solo un agujero para el dedo. está cerrada con gancho por el otro lado"
+    },
+    {
+     "from": "Priya",
+     "text": "pregunta rara. tu champú es el de manzana verde, ¿no? el agujero huele igual"
+    },
+    {
+     "from": "Dana",
+     "text": "vale. escribe, no llames. en ese armario se oye todo. antes oía los dibujos de los Kowalski a través de él"
+    },
+    {
+     "from": "Priya",
+     "text": "vale me estás asustando"
+    },
+    {
+     "from": "Dana",
+     "text": "me duermo todas las noches con la lámpara encendida. cada mañana estaba apagada. pensé que la apagaba medio dormida"
+    },
+    {
+     "from": "Priya",
+     "text": "anoche la dejé encendida. cuando desperté estaba apagada"
+    },
+    {
+     "from": "Dana",
+     "text": "mi sudadera de la universidad desapareció en marzo. le eché la culpa a la lavandería"
+    },
+    {
+     "from": "Priya",
+     "text": "¿Dana?"
+    },
+    {
+     "from": "Dana",
+     "text": "el verano pasado mi realquilada Kayla me preguntó si alguna vez oía cosas en las paredes. dos días después se fue. último mensaje: \"¡todo bien! me voy antes. quédate con la fianza.\" nunca volvió a contestar"
+    },
+    {
+     "from": "Priya",
+     "text": "¿y no te pareció raro?"
+    },
+    {
+     "from": "Dana",
+     "text": "ahora sí. y el tipo de antes. Glen. dejó de pagar el alquiler y dejó todos sus muebles. nadie lo vio irse"
+    },
+    {
+     "from": "Priya",
+     "text": "la policía no va a venir por una puerta en un armario. ¿la abro?"
+    },
+    {
+     "from": "Dana",
+     "text": "Ábrela. Necesitamos algo real que contarle a la policía."
+    },
+    {
+     "from": "Priya",
+     "text": "vale. cuchillo de untar bajo el gancho"
+    },
+    {
+     "from": "Priya",
+     "text": "está abierta. un viejo montaplatos. peldaños de metal que bajan"
+    },
+    {
+     "from": "Priya",
+     "text": "justo dentro hay una repisa. tu champú. un cepillo de dientes. tu sudadera de la universidad"
+    },
+    {
+     "from": "Priya",
+     "text": "sobres. Glen Harker"
+    },
+    {
+     "from": "Priya",
+     "text": "se acaba de apagar una luz allá abajo"
+    },
+    {
+     "from": "Priya",
+     "text": "ha visto mi luz. los peldaños crujen"
+    },
+    {
+     "from": "Dana",
+     "text": "Ciérrala, pon el gancho y empuja la cómoda contra ella. Voy a llamar a la policía."
+    },
+    {
+     "from": "Priya",
+     "text": "hecho. la cómoda está contra ella"
+    },
+    {
+     "from": "Dana",
+     "text": "la policía de Chicago manda un coche. noche movida, puede tardar una hora"
+    },
+    {
+     "from": "Priya",
+     "text": "está empujando. la cómoda se ha movido"
+    },
+    {
+     "from": "Priya",
+     "text": "ha parado"
+    },
+    {
+     "from": "Priya",
+     "text": "se fue la luz"
+    },
+    {
+     "from": "Dana",
+     "text": "el cuadro eléctrico está en el sótano. él está ahí abajo"
+    },
+    {
+     "from": "Priya",
+     "text": "no. el porche de atrás. una llave en la puerta trasera"
+    },
+    {
+     "from": "Priya",
+     "text": "la escalera de delante pasa justo junto a la puerta del sótano"
+    },
+    {
+     "from": "Dana",
+     "text": "Empuja la cama contra la puerta del dormitorio y sujétala. La policía está en camino."
+    },
+    {
+     "from": "Priya",
+     "text": "está en el piso"
+    },
+    {
+     "from": "Priya",
+     "text": "linterna apagada. la vería"
+    },
+    {
+     "from": "Dana",
+     "text": "priya aguanta. han pasado 40 min, están cerca"
+    },
+    {
+     "from": "Priya",
+     "text": "está en la habitación"
+    },
+    {
+     "from": "Priya",
+     "text": "manzana verde"
+    },
+    {
+     "from": "Dana",
+     "text": "ha llamado la policía. están ahí. nadie contesta"
+    },
+    {
+     "from": "Dana",
+     "text": "Ostrowski los dejó entrar. luces encendidas. cama hecha. tu maleta ha desaparecido"
+    },
+    {
+     "from": "Priya",
+     "text": "¡todo bien! me voy antes. quédate con la fianza."
+    }
+   ],
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Priya",
+       "text": "hola perdona, es tarde. ¿qué es la puertecita del armario de tu cuarto?"
+      },
+      {
+       "from": "Priya",
+       "text": "estaba detrás de tu zapatero. lo moví para colgar mi ropa de cocina"
+      },
+      {
+       "from": "Dana",
+       "text": "¿qué puertecita? llevo dos años viviendo ahí. nunca he quitado ese zapatero"
+      },
+      {
+       "from": "Priya",
+       "text": "a la altura de la rodilla. pintada igual que la pared. sin pomo, solo un agujero para el dedo. está cerrada con gancho por el otro lado"
+      },
+      {
+       "from": "Priya",
+       "text": "pregunta rara. tu champú es el de manzana verde, ¿no? el agujero huele igual"
+      },
+      {
+       "from": "Dana",
+       "text": "vale. escribe, no llames. en ese armario se oye todo. antes oía los dibujos de los Kowalski a través de él"
+      },
+      {
+       "from": "Priya",
+       "text": "vale me estás asustando"
+      },
+      {
+       "from": "Dana",
+       "text": "me duermo todas las noches con la lámpara encendida. cada mañana estaba apagada. pensé que la apagaba medio dormida"
+      },
+      {
+       "from": "Priya",
+       "text": "anoche la dejé encendida. cuando desperté estaba apagada"
+      },
+      {
+       "from": "Dana",
+       "text": "mi sudadera de la universidad desapareció en marzo. le eché la culpa a la lavandería"
+      },
+      {
+       "from": "Priya",
+       "text": "¿Dana?"
+      },
+      {
+       "from": "Dana",
+       "text": "el verano pasado mi realquilada Kayla me preguntó si alguna vez oía cosas en las paredes. dos días después se fue. último mensaje: \"¡todo bien! me voy antes. quédate con la fianza.\" nunca volvió a contestar"
+      },
+      {
+       "from": "Priya",
+       "text": "¿y no te pareció raro?"
+      },
+      {
+       "from": "Dana",
+       "text": "ahora sí. y el tipo de antes. Glen. dejó de pagar el alquiler y dejó todos sus muebles. nadie lo vio irse"
+      },
+      {
+       "from": "Priya",
+       "text": "la policía no va a venir por una puerta en un armario. ¿la abro?"
+      }
+     ],
+     "choices": [
+      {
+       "text": "No la toques. Deja la lámpara encendida y no te duermas. Voy a llamar a la policía de Chicago.",
+       "next": "wait"
+      },
+      {
+       "text": "Ábrela. Necesitamos algo real que contarle a la policía.",
+       "next": "open"
+      }
+     ]
+    },
+    "wait": {
+     "messages": [
+      {
+       "from": "Priya",
+       "text": "vale. no la toco"
+      },
+      {
+       "from": "Dana",
+       "text": "llamé al 911 de aquí y me pasaron con Chicago. viene un coche. noche movida, puede tardar una hora"
+      },
+      {
+       "from": "Priya",
+       "text": "lámpara encendida. sentada, mirando el armario. no duermo"
+      },
+      {
+       "from": "Priya",
+       "text": "se acaba de ir la luz"
+      },
+      {
+       "from": "Dana",
+       "text": "el cuadro eléctrico está en el sótano"
+      },
+      {
+       "from": "Priya",
+       "text": "el gancho. acabo de oír el gancho"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Túmbate. Haz como que duermes. En dos años nunca me hizo daño mientras dormía.",
+       "next": "sleep"
+      },
+      {
+       "text": "Apunta la linterna del móvil a esa puerta. Nadie lo ha visto nunca. Demuéstrale que estás despierta.",
+       "next": "watch"
+      }
+     ]
+    },
+    "sleep": {
+     "messages": [
+      {
+       "from": "Priya",
+       "text": "tumbada. de cara a la pared. el móvil bajo la manta, con el brillo al mínimo"
+      },
+      {
+       "from": "Priya",
+       "text": "la puerta del armario"
+      },
+      {
+       "from": "Priya",
+       "text": "está sentado al pie de la cama"
+      },
+      {
+       "from": "Priya",
+       "text": "el baño. la ducha está abierta"
+      },
+      {
+       "from": "Priya",
+       "text": "manzana verde. está usando tu champú"
+      },
+      {
+       "from": "Priya",
+       "text": "la puerta de la calle está justo después del baño. podría irme"
+      }
+     ],
+     "choices": [
+      {
+       "text": "No te muevas. Cuando termine, vuelve a meterse en la pared. Siempre lo ha hecho.",
+       "next": "sleep_tight"
+      },
+      {
+       "text": "Vete ya, mientras corre el agua. Espera a la policía fuera.",
+       "next": "lamp"
+      }
+     ]
+    },
+    "watch": {
+     "messages": [
+      {
+       "from": "Priya",
+       "text": "se está abriendo"
+      },
+      {
+       "from": "Priya",
+       "text": "dedos"
+      },
+      {
+       "from": "Priya",
+       "text": "se han parado. en la luz"
+      },
+      {
+       "from": "Priya",
+       "text": "cerrada. el gancho"
+      },
+      {
+       "from": "Priya",
+       "text": "me ha visto. lo he visto"
+      },
+      {
+       "from": "Priya",
+       "text": "la puerta de atrás está en la cocina, la escalera del porche baja al callejón. la escalera de delante pasa justo al lado de la puerta del sótano"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Quédate. Sigue apuntando la luz a esa puerta hasta que llegue la policía.",
+       "next": "deposit"
+      },
+      {
+       "text": "Vete. Sal por atrás, baja al callejón y camina hasta la farmacia 24 horas de la avenida.",
+       "next": "upstairs"
+      }
+     ]
+    },
+    "open": {
+     "messages": [
+      {
+       "from": "Priya",
+       "text": "vale. cuchillo de untar bajo el gancho"
+      },
+      {
+       "from": "Priya",
+       "text": "está abierta. un viejo montaplatos. peldaños de metal que bajan"
+      },
+      {
+       "from": "Priya",
+       "text": "justo dentro hay una repisa. tu champú. un cepillo de dientes. tu sudadera de la universidad"
+      },
+      {
+       "from": "Priya",
+       "text": "sobres. Glen Harker"
+      },
+      {
+       "from": "Priya",
+       "text": "se acaba de apagar una luz allá abajo"
+      },
+      {
+       "from": "Priya",
+       "text": "ha visto mi luz. los peldaños crujen"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ciérrala, pon el gancho y empuja la cómoda contra ella. Voy a llamar a la policía.",
+       "next": "blocked"
+      },
+      {
+       "text": "Déjala. Coge las llaves y sal por la puerta principal. Ya.",
+       "next": "stairs"
+      }
+     ]
+    },
+    "blocked": {
+     "messages": [
+      {
+       "from": "Priya",
+       "text": "hecho. la cómoda está contra ella"
+      },
+      {
+       "from": "Dana",
+       "text": "la policía de Chicago manda un coche. noche movida, puede tardar una hora"
+      },
+      {
+       "from": "Priya",
+       "text": "está empujando. la cómoda se ha movido"
+      },
+      {
+       "from": "Priya",
+       "text": "ha parado"
+      },
+      {
+       "from": "Priya",
+       "text": "se fue la luz"
+      },
+      {
+       "from": "Dana",
+       "text": "el cuadro eléctrico está en el sótano. él está ahí abajo"
+      },
+      {
+       "from": "Priya",
+       "text": "no. el porche de atrás. una llave en la puerta trasera"
+      },
+      {
+       "from": "Priya",
+       "text": "la escalera de delante pasa justo junto a la puerta del sótano"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Empuja la cama contra la puerta del dormitorio y sujétala. La policía está en camino.",
+       "next": "deposit"
+      },
+      {
+       "text": "Está atrás. Sal por delante, pasa junto al sótano y camina hasta la farmacia 24 horas de la avenida.",
+       "next": "upstairs"
+      }
+     ]
+    },
+    "stairs": {
+     "messages": [
+      {
+       "from": "Priya",
+       "text": "voy"
+      },
+      {
+       "from": "Dana",
+       "text": "¿Priya?"
+      },
+      {
+       "from": "Priya",
+       "text": "la escalera. oscuro"
+      },
+      {
+       "from": "Priya",
+       "text": "la puerta del sótano está abierta de par en par"
+      },
+      {
+       "from": "Priya",
+       "text": "fuera. en la acera"
+      },
+      {
+       "from": "Dana",
+       "text": "tengo a la policía de Chicago en la otra línea. viene un coche"
+      },
+      {
+       "from": "Priya",
+       "text": "Dana, se acaba de apagar la lámpara del dormitorio. la dejé encendida"
+      },
+      {
+       "from": "Priya",
+       "text": "puedo esperar aquí bajo la farola. o ir andando a la farmacia 24 horas. pero si me voy, él tiene toda la noche para limpiar"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Quédate bajo la farola. Cuando llegue la policía, llévalos directos arriba.",
+       "next": "lamp"
+      },
+      {
+       "text": "Ve andando a la farmacia 24 horas. No te quedes donde él pueda verte.",
+       "next": "upstairs"
+      }
+     ]
+    },
+    "sleep_tight": {
+     "messages": [
+      {
+       "from": "Priya",
+       "text": "se ha cerrado el agua"
+      },
+      {
+       "from": "Priya",
+       "text": "ha vuelto. sentado"
+      },
+      {
+       "from": "Dana",
+       "text": "¿Priya?"
+      },
+      {
+       "from": "Priya",
+       "text": "se fue. el gancho hizo clic"
+      },
+      {
+       "from": "Priya",
+       "text": "la policía está aquí. la puertecita está clavada por el lado del hueco. creen que me lo inventé"
+      },
+      {
+       "from": "Priya",
+       "text": "Dana, estuvo sentado en esa cama 41 minutos. los conté"
+      },
+      {
+       "from": "Priya",
+       "text": "dormiste ahí dos años"
+      }
+     ],
+     "ending": "Que duermas bien"
+    },
+    "lamp": {
+     "messages": [
+      {
+       "from": "Dana",
+       "text": "¿Priya? han pasado 40 min. ¿algo?"
+      },
+      {
+       "from": "Priya",
+       "text": "coche de policía. sin sirena"
+      },
+      {
+       "from": "Priya",
+       "text": "les hablé de la puertecita. dos han subido"
+      },
+      {
+       "from": "Priya",
+       "text": "lo tienen"
+      },
+      {
+       "from": "Priya",
+       "text": "ni siquiera huyó. estaba sentado en tu cama"
+      },
+      {
+       "from": "Priya",
+       "text": "flaco. descalzo. con tu sudadera de la universidad"
+      },
+      {
+       "from": "Priya",
+       "text": "no para de decirles que vive ahí. que tú lo sabes"
+      },
+      {
+       "from": "Priya",
+       "text": "Dana. dice que siempre le dejas la lámpara encendida"
+      }
+     ],
+     "ending": "Deja la luz encendida"
+    },
+    "deposit": {
+     "messages": [
+      {
+       "from": "Priya",
+       "text": "está en el piso"
+      },
+      {
+       "from": "Priya",
+       "text": "linterna apagada. la vería"
+      },
+      {
+       "from": "Dana",
+       "text": "priya aguanta. han pasado 40 min, están cerca"
+      },
+      {
+       "from": "Priya",
+       "text": "está en la habitación"
+      },
+      {
+       "from": "Priya",
+       "text": "manzana verde"
+      },
+      {
+       "from": "Dana",
+       "text": "ha llamado la policía. están ahí. nadie contesta"
+      },
+      {
+       "from": "Dana",
+       "text": "Ostrowski los dejó entrar. luces encendidas. cama hecha. tu maleta ha desaparecido"
+      },
+      {
+       "from": "Priya",
+       "text": "¡todo bien! me voy antes. quédate con la fianza."
+      }
+     ],
+     "ending": "Quédate con la fianza"
+    },
+    "upstairs": {
+     "messages": [
+      {
+       "from": "Dana",
+       "text": "¿Priya? han pasado 20 min"
+      },
+      {
+       "from": "Priya",
+       "text": "la farmacia 24 horas de la avenida. junto al mostrador. hay gente"
+      },
+      {
+       "from": "Priya",
+       "text": "acaba de llamar un policía. están en tu armario"
+      },
+      {
+       "from": "Priya",
+       "text": "tu champú. correo para Glen. y una maleta morada. la etiqueta dice Kayla Brandt"
+      },
+      {
+       "from": "Dana",
+       "text": "¿y él?"
+      },
+      {
+       "from": "Priya",
+       "text": "se fue. el hueco baja hasta el sótano y sube más allá de la tercera planta"
+      },
+      {
+       "from": "Priya",
+       "text": "hay otra puertecita. en el armario de la hija de los Kowalski"
+      },
+      {
+       "from": "Priya",
+       "text": "cerrada con gancho. por el otro lado"
+      }
+     ],
+     "ending": "Arriba"
+    }
+   }
+  }
+ ]
+}

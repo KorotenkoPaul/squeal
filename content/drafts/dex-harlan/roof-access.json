@@ -1,0 +1,694 @@
+{
+ "id": "roof-access",
+ "title": "Roof Access",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 3,
+ "description": "Luis is on the roof of a Tucson jewelry store, fixing the air conditioning, when two men walk in through the back door he propped open. The safe below him is on a ten-minute time lock. The hatch over the office is wide open, and they don't know he's up there. Yet.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Bellamy & Rowe Jewelers lost its air conditioning overnight, and Dee, the dispatcher at Luis's shop, sent him over at 8:30. A chewed wire, he figured. He spliced it fast and didn't look close: it's July in Tucson, already 98 degrees, and the store opens at ten.",
+   "left": "Luis",
+   "right": "Dee",
+   "wallpaper": [
+    "lock",
+    "clock",
+    "ring"
+   ],
+   "wallpaperEndings": {
+    "cut_clean": [
+     "car",
+     "star"
+    ],
+    "scroll_up": [
+     "magnifier",
+     "sms"
+    ],
+    "insurance": [
+     "phone",
+     "heart"
+    ],
+    "fourteen_feet": [
+     "bandage",
+     "road"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "Dee call 911. don't call me"
+      },
+      {
+       "from": "Luis",
+       "text": "the jewelry store under me is getting robbed. I'm on the roof"
+      },
+      {
+       "from": "Luis",
+       "text": "two guys, one gun. they've got Renata at the safe. it's on a 10 min time lock"
+      },
+      {
+       "from": "Dee",
+       "text": "calling. are you ok??"
+      },
+      {
+       "from": "Luis",
+       "text": "hatch is open right over the office. I can hear all of it. safe opens 9:41"
+      },
+      {
+       "from": "Luis",
+       "text": "they came in the back. I propped that door open for my tools"
+      },
+      {
+       "from": "Dee",
+       "text": "911 says 8 min. what are they driving?"
+      },
+      {
+       "from": "Luis",
+       "text": "silver SUV at the end of the alley. guy in it, engine running"
+      },
+      {
+       "from": "Dee",
+       "text": "told them. stay put ok"
+      },
+      {
+       "from": "Luis",
+       "text": "that buzzed on the metal. phone's on silent now. keep texting"
+      },
+      {
+       "from": "Luis",
+       "text": "he asked what that was. Renata said the AC"
+      },
+      {
+       "from": "Luis",
+       "text": "then he asked if anybody else is here. she said no"
+      },
+      {
+       "from": "Luis",
+       "text": "now the short one's coming back here. my ladder's standing right under the hatch. he sees it, he knows she lied"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Pull it up. Slow. Every inch.",
+       "next": "ladder"
+      },
+      {
+       "text": "Leave it. Get away from that hatch.",
+       "next": "roofs"
+      }
+     ]
+    },
+    "ladder": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "pulling"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Luis",
+       "text": "it's up. clanked once. he stopped right under me"
+      },
+      {
+       "from": "Luis",
+       "text": "then he went to the back door. kicked my block out. saw my van. my name and cell are on the side"
+      },
+      {
+       "from": "Luis",
+       "text": "tall one says if anybody shows up, she comes with them"
+      },
+      {
+       "from": "Luis",
+       "text": "my screen just lit up. unknown number. no sound"
+      },
+      {
+       "from": "Luis",
+       "text": "it's him. I can hear him through the hatch. come on, pick up"
+      },
+      {
+       "from": "Luis",
+       "text": "condenser fan's going right next to me. he'd hear it on the phone and over his head"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Answer. Tell him you're out on a parts run.",
+       "next": "answer"
+      },
+      {
+       "text": "Let it ring. Don't make a sound.",
+       "next": "ring"
+      }
+     ]
+    },
+    "answer": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "crawled to the front edge. answered. said a buddy picked me up for a parts run, van stays till I'm back"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis??"
+      },
+      {
+       "from": "Luis",
+       "text": "he bought it. said thanks Luis. he read my name off the van"
+      },
+      {
+       "from": "Luis",
+       "text": "he told the tall one the AC guy's gone. they're leaving her here"
+      },
+      {
+       "from": "Dee",
+       "text": "cops are out front. no lights. they don't have the back yet"
+      },
+      {
+       "from": "Luis",
+       "text": "back door opens out. van's parked right by it. keys are in my pocket"
+      },
+      {
+       "from": "Luis",
+       "text": "9:40. I could get the ladder down the back and jam that door. or stay flat and let them walk"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Jam the door with the van.",
+       "next": "cut_clean"
+      },
+      {
+       "text": "Stay flat. Let them walk.",
+       "next": "scroll_up"
+      }
+     ]
+    },
+    "ring": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "let it ring out. screen just glowed in my hand"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Luis",
+       "text": "he says van's here, guy's not answering. tall one asked Renata where I am"
+      },
+      {
+       "from": "Luis",
+       "text": "she said she doesn't know. she's crying"
+      },
+      {
+       "from": "Luis",
+       "text": "they're taking her. short one's dragging a desk under the hatch to look up here"
+      },
+      {
+       "from": "Luis",
+       "text": "9:40. back door opens out. van's right by it. keys in my pocket"
+      },
+      {
+       "from": "Luis",
+       "text": "no time to set the ladder. back edge is 14 ft. dumpster under it"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Stay flat. The safe opens in a minute.",
+       "next": "insurance"
+      },
+      {
+       "text": "Go over the back edge. Get to the van.",
+       "next": "fourteen_feet"
+      }
+     ]
+    },
+    "roofs": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "going"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Luis",
+       "text": "two roofs over. flat behind the pizza place's cooler"
+      },
+      {
+       "from": "Luis",
+       "text": "he found the ladder. he's yelling"
+      },
+      {
+       "from": "Luis",
+       "text": "tall one says she lied. if anybody shows up, she comes with them"
+      },
+      {
+       "from": "Luis",
+       "text": "steel ladder down to the alley right here. SUV's at the far end. driver can see the whole alley"
+      },
+      {
+       "from": "Luis",
+       "text": "he's climbing my ladder"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Climb down. Now, before his head's up.",
+       "next": "down"
+      },
+      {
+       "text": "Stay behind the cooler. Flat.",
+       "next": "stay"
+      }
+     ]
+    },
+    "down": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "going"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Luis",
+       "text": "down. behind a dumpster at the end of the alley"
+      },
+      {
+       "from": "Luis",
+       "text": "back door's still propped. I can hear in. Renata locked herself in the restroom when they went up after me"
+      },
+      {
+       "from": "Luis",
+       "text": "short one just dropped back through the hatch. tall one's yelling it's almost open"
+      },
+      {
+       "from": "Dee",
+       "text": "cops are out front. they don't have the back yet"
+      },
+      {
+       "from": "Luis",
+       "text": "9:40. door opens out. van's right by it, keys in my pocket. kick the block, park on it, they can't get to the SUV"
+      },
+      {
+       "from": "Luis",
+       "text": "but it's 40 yards and the driver's facing me"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Do it. Jam the door with the van.",
+       "next": "cut_clean"
+      },
+      {
+       "text": "Get out of the alley. Run to the cops.",
+       "next": "scroll_up"
+      }
+     ]
+    },
+    "stay": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "behind the cooler"
+      },
+      {
+       "from": "Luis",
+       "text": "he's up. I can hear him on the gravel"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Dee",
+       "text": "cops are pulling in out front"
+      },
+      {
+       "from": "Luis",
+       "text": "he's checking behind every unit. two more before mine"
+      },
+      {
+       "from": "Luis",
+       "text": "back edge is right behind me. 14 ft. dumpster under it, lid half open"
+      },
+      {
+       "from": "Luis",
+       "text": "9:40"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Don't move. He'll get called down when it opens.",
+       "next": "insurance"
+      },
+      {
+       "text": "Go over the edge. Aim for the dumpster.",
+       "next": "fourteen_feet"
+      }
+     ]
+    },
+    "cut_clean": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "in the van"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Luis",
+       "text": "it's against the door. engine off. I'm down on the floor"
+      },
+      {
+       "from": "Luis",
+       "text": "they're slamming it from inside. it won't open"
+      },
+      {
+       "from": "Dee",
+       "text": "cops are going in the front"
+      },
+      {
+       "from": "Luis",
+       "text": "it's over. they're on the ground out front. driver too"
+      },
+      {
+       "from": "Luis",
+       "text": "Renata's ok. she's in a cruiser with the AC blasting"
+      },
+      {
+       "from": "Luis",
+       "text": "detective just came down off the roof. he says that wire wasn't chewed. somebody cut it"
+      },
+      {
+       "from": "Luis",
+       "text": "they killed the AC so whoever you sent would prop that door"
+      }
+     ],
+     "ending": "Cut Clean"
+    },
+    "scroll_up": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "they're gone"
+      },
+      {
+       "from": "Dee",
+       "text": "gone??"
+      },
+      {
+       "from": "Luis",
+       "text": "out the back. SUV went out the west end. no cops on that side"
+      },
+      {
+       "from": "Luis",
+       "text": "Renata's ok. they left her"
+      },
+      {
+       "from": "Luis",
+       "text": "cops have me in the back of a car. not cuffed. door's shut though"
+      },
+      {
+       "from": "Luis",
+       "text": "detective asked who sent me here. I said my dispatcher. he wrote your name down"
+      },
+      {
+       "from": "Luis",
+       "text": "then how they knew the back door would be open. and why the wire I fixed was cut clean. not chewed"
+      },
+      {
+       "from": "Luis",
+       "text": "he wants the work order. who called it in. he wants our texts"
+      },
+      {
+       "from": "Luis",
+       "text": "Dee scroll up. the first thing I told you after 911 was that I propped that door"
+      }
+     ],
+     "ending": "Scroll Up"
+    },
+    "insurance": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "tall one yelled it's open"
+      },
+      {
+       "from": "Luis",
+       "text": "the short one went back down"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis??"
+      },
+      {
+       "from": "Luis",
+       "text": "they're going out the back. they've got Renata"
+      },
+      {
+       "from": "Luis",
+       "text": "they put her in the SUV. it's gone"
+      },
+      {
+       "from": "Dee",
+       "text": "cops??"
+      },
+      {
+       "from": "Luis",
+       "text": "chasing it. sirens everywhere now"
+      },
+      {
+       "from": "Luis",
+       "text": "cops got me off the roof. her purse is still on the office floor"
+      },
+      {
+       "from": "Luis",
+       "text": "her phone keeps lighting up. her husband. 9 missed calls"
+      }
+     ],
+     "ending": "Insurance"
+    },
+    "fourteen_feet": {
+     "messages": [
+      {
+       "from": "Luis",
+       "text": "down"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis?"
+      },
+      {
+       "from": "Dee",
+       "text": "Luis answer me"
+      },
+      {
+       "from": "Luis",
+       "text": "ankle's wrong. can't stand"
+      },
+      {
+       "from": "Luis",
+       "text": "they're out the back. they've got Renata"
+      },
+      {
+       "from": "Luis",
+       "text": "SUV's backing up the alley. tall one's looking right at me"
+      },
+      {
+       "from": "Dee",
+       "text": "crawl. anywhere"
+      },
+      {
+       "from": "Luis",
+       "text": "he's crouched next to me"
+      },
+      {
+       "from": "Luis",
+       "text": "asking which pocket my van keys are in"
+      }
+     ],
+     "ending": "Fourteen Feet"
+    }
+   },
+   "messages": [
+    {
+     "from": "Luis",
+     "text": "Dee call 911. don't call me"
+    },
+    {
+     "from": "Luis",
+     "text": "the jewelry store under me is getting robbed. I'm on the roof"
+    },
+    {
+     "from": "Luis",
+     "text": "two guys, one gun. they've got Renata at the safe. it's on a 10 min time lock"
+    },
+    {
+     "from": "Dee",
+     "text": "calling. are you ok??"
+    },
+    {
+     "from": "Luis",
+     "text": "hatch is open right over the office. I can hear all of it. safe opens 9:41"
+    },
+    {
+     "from": "Luis",
+     "text": "they came in the back. I propped that door open for my tools"
+    },
+    {
+     "from": "Dee",
+     "text": "911 says 8 min. what are they driving?"
+    },
+    {
+     "from": "Luis",
+     "text": "silver SUV at the end of the alley. guy in it, engine running"
+    },
+    {
+     "from": "Dee",
+     "text": "told them. stay put ok"
+    },
+    {
+     "from": "Luis",
+     "text": "that buzzed on the metal. phone's on silent now. keep texting"
+    },
+    {
+     "from": "Luis",
+     "text": "he asked what that was. Renata said the AC"
+    },
+    {
+     "from": "Luis",
+     "text": "then he asked if anybody else is here. she said no"
+    },
+    {
+     "from": "Luis",
+     "text": "now the short one's coming back here. my ladder's standing right under the hatch. he sees it, he knows she lied"
+    },
+    {
+     "from": "Dee",
+     "text": "Pull it up. Slow. Every inch."
+    },
+    {
+     "from": "Luis",
+     "text": "pulling"
+    },
+    {
+     "from": "Dee",
+     "text": "Luis?"
+    },
+    {
+     "from": "Luis",
+     "text": "it's up. clanked once. he stopped right under me"
+    },
+    {
+     "from": "Luis",
+     "text": "then he went to the back door. kicked my block out. saw my van. my name and cell are on the side"
+    },
+    {
+     "from": "Luis",
+     "text": "tall one says if anybody shows up, she comes with them"
+    },
+    {
+     "from": "Luis",
+     "text": "my screen just lit up. unknown number. no sound"
+    },
+    {
+     "from": "Luis",
+     "text": "it's him. I can hear him through the hatch. come on, pick up"
+    },
+    {
+     "from": "Luis",
+     "text": "condenser fan's going right next to me. he'd hear it on the phone and over his head"
+    },
+    {
+     "from": "Dee",
+     "text": "Answer. Tell him you're out on a parts run."
+    },
+    {
+     "from": "Luis",
+     "text": "crawled to the front edge. answered. said a buddy picked me up for a parts run, van stays till I'm back"
+    },
+    {
+     "from": "Dee",
+     "text": "Luis??"
+    },
+    {
+     "from": "Luis",
+     "text": "he bought it. said thanks Luis. he read my name off the van"
+    },
+    {
+     "from": "Luis",
+     "text": "he told the tall one the AC guy's gone. they're leaving her here"
+    },
+    {
+     "from": "Dee",
+     "text": "cops are out front. no lights. they don't have the back yet"
+    },
+    {
+     "from": "Luis",
+     "text": "back door opens out. van's parked right by it. keys are in my pocket"
+    },
+    {
+     "from": "Luis",
+     "text": "9:40. I could get the ladder down the back and jam that door. or stay flat and let them walk"
+    },
+    {
+     "from": "Dee",
+     "text": "Jam the door with the van."
+    },
+    {
+     "from": "Luis",
+     "text": "in the van"
+    },
+    {
+     "from": "Dee",
+     "text": "Luis?"
+    },
+    {
+     "from": "Luis",
+     "text": "it's against the door. engine off. I'm down on the floor"
+    },
+    {
+     "from": "Luis",
+     "text": "they're slamming it from inside. it won't open"
+    },
+    {
+     "from": "Dee",
+     "text": "cops are going in the front"
+    },
+    {
+     "from": "Luis",
+     "text": "it's over. they're on the ground out front. driver too"
+    },
+    {
+     "from": "Luis",
+     "text": "Renata's ok. she's in a cruiser with the AC blasting"
+    },
+    {
+     "from": "Luis",
+     "text": "detective just came down off the roof. he says that wire wasn't chewed. somebody cut it"
+    },
+    {
+     "from": "Luis",
+     "text": "they killed the AC so whoever you sent would prop that door"
+    }
+   ]
+  }
+ ]
+}

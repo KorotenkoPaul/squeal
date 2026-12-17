@@ -1,0 +1,669 @@
+{
+ "id": "tally-ridge",
+ "title": "Tally Ridge",
+ "author": "Wren Ashby",
+ "genre": "horror",
+ "fear": 4,
+ "description": "El coche de Maggie se muere en una carretera de montaña de Virginia Occidental, una hora antes del amanecer, a una milla de la casa de su abuela. Un hombre sube por el camino detrás de ella, deteniéndose en cada poste de la cerca para apoyar la mano. Va contando en voz alta. Y acaba de llegar a su coche.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Tally Ridge Road baja serpenteando por la hondonada hasta Hollins Creek, y la casa de la abuela está justo después del viejo puente de madera. Cuando Maggie y su primo Theo pasaban allí los veranos de niños, la abuela les hacía tirar un puñado de frijoles secos en los escalones del porche cada noche antes de acostarse. Nunca dijo por qué. Maggie llega sola, antes del amanecer, para mudarse con ella.",
+   "left": "Maggie",
+   "right": "Theo",
+   "wallpaper": [
+    "road",
+    "car",
+    "moon",
+    "tree"
+   ],
+   "wallpaperEndings": {
+    "water": [
+     "drop",
+     "rock"
+    ],
+    "counted": [
+     "lock",
+     "nostar"
+    ],
+    "count": [
+     "dollar",
+     "hourglass"
+    ],
+    "gran": [
+     "book",
+     "lamp"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "Theo. mi coche acaba de morirse en Tally Ridge Road"
+      },
+      {
+       "from": "Maggie",
+       "text": "hay un hombre subiendo por la carretera detrás de mí"
+      },
+      {
+       "from": "Maggie",
+       "text": "va contando en voz alta"
+      },
+      {
+       "from": "Theo",
+       "text": "son las 5 de la mañana. contando qué?? llama a la abuela, está a una milla de ti"
+      },
+      {
+       "from": "Maggie",
+       "text": "una raya de cobertura. las llamadas no entran, los mensajes apenas. LLÁMALA TÚ"
+      },
+      {
+       "from": "Maggie",
+       "text": "cuenta los postes de la cerca. se para en cada uno y pone la mano plana encima. «ochenta y uno.» «ochenta y dos.»"
+      },
+      {
+       "from": "Maggie",
+       "text": "ahora está en mi coche. mano en la luz trasera. está contando mis intermitentes. cada parpadeo. ya va por más de doscientos"
+      },
+      {
+       "from": "Theo",
+       "text": "hablé con la abuela por el fijo. contestó al primer tono. ni hola dijo. solo «¿está en la cresta?»"
+      },
+      {
+       "from": "Theo",
+       "text": "dice que lo que él cuenta es suyo. todo lo que toca. NO dejes que te toque"
+      },
+      {
+       "from": "Theo",
+       "text": "tiene un libro. todos los que ha contado en esta cresta desde 1950. cuarenta y un nombres"
+      },
+      {
+       "from": "Maggie",
+       "text": "los frijoles. nos hacía tirarlos en los escalones del porche cada noche. «algo para que cuente el Contador»"
+      },
+      {
+       "from": "Maggie",
+       "text": "la batería se está muriendo. cuando se apaguen los intermitentes, lo siguiente que cuente soy yo"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ir ya, mientras sigue atascado en los parpadeos. Correr a casa de la abuela.",
+       "next": "run"
+      },
+      {
+       "text": "Quedarte en el coche con los seguros puestos. Hacer que los intermitentes duren.",
+       "next": "wait"
+      }
+     ]
+    },
+    "run": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "voy"
+      },
+      {
+       "from": "Theo",
+       "text": "¿Maggie?"
+      },
+      {
+       "from": "Maggie",
+       "text": "corro. cuesta abajo"
+      },
+      {
+       "from": "Maggie",
+       "text": "los intermitentes se acaban de apagar detrás de mí. lo oigo. ha vuelto a los postes"
+      },
+      {
+       "from": "Theo",
+       "text": "la abuela dice que cruce el arroyo. al agua no entra. «el agua no se puede contar, nunca se queda quieta»"
+      },
+      {
+       "from": "Maggie",
+       "text": "en el puente. el viejo de madera. de pequeña contaba las tablas. cuarenta y cuatro"
+      },
+      {
+       "from": "Maggie",
+       "text": "su voz se acerca"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Cruzar el puente. La luz del porche de la abuela está ahí mismo.",
+       "next": "bridge"
+      },
+      {
+       "text": "Saltarte el puente. Vadear el arroyo.",
+       "next": "creek"
+      }
+     ]
+    },
+    "wait": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "me quedo. seguros puestos"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie la abuela dice que los seguros no aguantan. si cuenta una cerradura, se le abre"
+      },
+      {
+       "from": "Theo",
+       "text": "y la abuela dice que los cuarenta y uno de su libro no murieron. caminan por la cresta con él. contando"
+      },
+      {
+       "from": "Maggie",
+       "text": "los intermitentes acaban de parar"
+      },
+      {
+       "from": "Maggie",
+       "text": "se mueve. «doscientos setenta y nueve.» ese fue mi maletero"
+      },
+      {
+       "from": "Theo",
+       "text": "la abuela dice que vayas al arroyo. no puede cruzar agua corriente"
+      },
+      {
+       "from": "Maggie",
+       "text": "está a media milla. él está AHÍ"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Tirarte al suelo. No dejarte ver.",
+       "next": "car"
+      },
+      {
+       "text": "Salir por el lado del copiloto. Correr al arroyo. Ya.",
+       "next": "creek"
+      }
+     ]
+    },
+    "car": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "estoy en el suelo"
+      },
+      {
+       "from": "Maggie",
+       "text": "está contando las ventanillas. con la palma en cada una"
+      },
+      {
+       "from": "Maggie",
+       "text": "«doscientos ochenta y tres.» la que está justo encima de mi cabeza"
+      },
+      {
+       "from": "Maggie",
+       "text": "el seguro de la puerta del conductor acaba de subirse. solo"
+      },
+      {
+       "from": "Maggie",
+       "text": "lo contó. así que es suyo"
+      },
+      {
+       "from": "Maggie",
+       "text": "está rodeando el coche"
+      },
+      {
+       "from": "Maggie",
+       "text": "tengo mis monedas de la lavandería en la consola. un bote entero"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Abrir un poco la ventanilla y tirarlas todas. Hasta la última.",
+       "next": "count"
+      },
+      {
+       "text": "Salir por la otra puerta y correr antes de que dé la vuelta.",
+       "next": "counted"
+      }
+     ]
+    },
+    "creek": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "corro"
+      },
+      {
+       "from": "Theo",
+       "text": "¿Maggie?"
+      },
+      {
+       "from": "Maggie",
+       "text": "en el arroyo. agua hasta las rodillas. dios mío qué fría. hay un banco de grava en medio. estoy encima"
+      },
+      {
+       "from": "Maggie",
+       "text": "está en la orilla. metió la mano en el agua y la sacó como si le hubiera mordido"
+      },
+      {
+       "from": "Theo",
+       "text": "la abuela dice que se va de la cresta con la primera luz. el sol sale a las 7:24. pero empezó contigo en el coche. dice que volverá cada noche hasta que termine"
+      },
+      {
+       "from": "Maggie",
+       "text": "eso es hora y media. estoy empapada. no puedo parar de temblar"
+      },
+      {
+       "from": "Maggie",
+       "text": "va por la orilla hacia el puente. veo la luz del porche de la abuela. podría llegar antes que él"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Quedarte en el banco de grava. Agua por todas partes. Esperar al amanecer.",
+       "next": "water"
+      },
+      {
+       "text": "Correr a casa de la abuela mientras él está en el puente.",
+       "next": "gran"
+      }
+     ]
+    },
+    "bridge": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "al otro lado. subo corriendo por el patio"
+      },
+      {
+       "from": "Maggie",
+       "text": "la abuela estaba en el porche con un farol. me metió dentro de un tirón"
+      },
+      {
+       "from": "Maggie",
+       "text": "está en el puente. lo oigo. contando las tablas"
+      },
+      {
+       "from": "Maggie",
+       "text": "se está abotonando el abrigo. lleva un bote de frijoles bajo el brazo"
+      },
+      {
+       "from": "Maggie",
+       "text": "dice que empezó conmigo en el coche. con quien empieza, vuelve a por él. cada noche hasta que termine"
+      },
+      {
+       "from": "Maggie",
+       "text": "dice que las puertas de aquí son suyas, las contó hace años. «esta noche alguien sale a su encuentro y no vas a ser tú»"
+      },
+      {
+       "from": "Maggie",
+       "text": "Theo tiene 88 años"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Dejarla ir. Es su decisión. Quedarte dentro.",
+       "next": "gran"
+      },
+      {
+       "text": "No dejarla salir. Quitarle el bote y tirar tú misma los frijoles por la ventana, las dos pegadas al cristal.",
+       "next": "count"
+      }
+     ]
+    },
+    "water": {
+     "ending": "Agua corriente",
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "me quedo. no siento los pies"
+      },
+      {
+       "from": "Maggie",
+       "text": "ha vuelto. en la orilla. ahora del lado de la abuela"
+      },
+      {
+       "from": "Maggie",
+       "text": "no cuenta. solo está ahí parado"
+      },
+      {
+       "from": "Theo",
+       "text": "sigue hablándome"
+      },
+      {
+       "from": "Theo",
+       "text": "¿Maggie?"
+      },
+      {
+       "from": "Maggie",
+       "text": "el cielo se está poniendo gris"
+      },
+      {
+       "from": "Maggie",
+       "text": "se ha ido"
+      },
+      {
+       "from": "Maggie",
+       "text": "la abuela baja la colina con una manta. dice que el agua le rompió la cuenta. perdió su número ahí afuera"
+      },
+      {
+       "from": "Maggie",
+       "text": "dice que deje el coche allá arriba. él lo contó, es suyo. a por eso va a volver. no a por mí"
+      },
+      {
+       "from": "Maggie",
+       "text": "Theo. otra vez es de noche. estoy en el porche de la abuela. desde aquí veo la cresta"
+      },
+      {
+       "from": "Maggie",
+       "text": "allá arriba en la cresta. mis intermitentes se acaban de encender"
+      }
+     ]
+    },
+    "counted": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "voy"
+      },
+      {
+       "from": "Maggie",
+       "text": "la puerta está abierta"
+      },
+      {
+       "from": "Maggie",
+       "text": "él"
+      },
+      {
+       "from": "Theo",
+       "text": "¿Maggie?"
+      },
+      {
+       "from": "Theo",
+       "text": "CORRE"
+      },
+      {
+       "from": "Theo",
+       "text": "contéstame"
+      },
+      {
+       "from": "Maggie",
+       "text": "doscientos ochenta y seis"
+      },
+      {
+       "from": "Maggie",
+       "text": "doscientos ochenta y siete"
+      },
+      {
+       "from": "Theo",
+       "text": "quién es"
+      },
+      {
+       "from": "Maggie",
+       "text": "doscientos ochenta y ocho"
+      }
+     ],
+     "ending": "Contada"
+    },
+    "count": {
+     "ending": "Algo que Contar",
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "está fuera. todo"
+      },
+      {
+       "from": "Maggie",
+       "text": "se paró"
+      },
+      {
+       "from": "Maggie",
+       "text": "está de rodillas en la oscuridad. recogiéndolos uno por uno. al bolsillo del abrigo"
+      },
+      {
+       "from": "Theo",
+       "text": "cuántos hay"
+      },
+      {
+       "from": "Maggie",
+       "text": "no los conté"
+      },
+      {
+       "from": "Maggie",
+       "text": "sigue. el cielo se pone gris"
+      },
+      {
+       "from": "Maggie",
+       "text": "se paró. me miró fijo y dijo un número. despacio. como un punto de libro"
+      },
+      {
+       "from": "Maggie",
+       "text": "luego volvió a subir por la cresta"
+      },
+      {
+       "from": "Theo",
+       "text": "eso está en el libro de la abuela. cuando se queda a medias en una cuenta, vuelve a por el resto. mismo número, mismo sitio"
+      },
+      {
+       "from": "Maggie",
+       "text": "así que esta noche vuelve y termina"
+      },
+      {
+       "from": "Maggie",
+       "text": "y después del último, lo siguiente que cuente soy yo"
+      }
+     ]
+    },
+    "gran": {
+     "ending": "El turno de la abuela",
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "estoy dentro. la abuela salió y me cerró la puerta. dijo que sus cerraduras ya son suyas, que las contó hace años"
+      },
+      {
+       "from": "Maggie",
+       "text": "y los frijoles solo compran una noche. volvería por mí mañana. y todas las noches después"
+      },
+      {
+       "from": "Maggie",
+       "text": "está sentada en el último escalón con un bote en el regazo. como esperando el autobús"
+      },
+      {
+       "from": "Maggie",
+       "text": "está en el patio"
+      },
+      {
+       "from": "Theo",
+       "text": "métela dentro"
+      },
+      {
+       "from": "Maggie",
+       "text": "le está tendiendo la mano"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie qué pasó"
+      },
+      {
+       "from": "Maggie",
+       "text": "se fue. el bote está en el escalón. ni un frijol derramado"
+      },
+      {
+       "from": "Maggie",
+       "text": "volvió al puente. ni miró la casa"
+      },
+      {
+       "from": "Maggie",
+       "text": "su libro está abierto en la mesa de la cocina. cuarenta y un nombres. y un cuarenta y dos, con su letra. la tinta aún está húmeda"
+      },
+      {
+       "from": "Maggie",
+       "text": "«Ruth Kessler. Yo. Dejen en paz a la muchacha.»"
+      }
+     ]
+    }
+   },
+   "messages": [
+    {
+     "from": "Maggie",
+     "text": "Theo. mi coche acaba de morirse en Tally Ridge Road"
+    },
+    {
+     "from": "Maggie",
+     "text": "hay un hombre subiendo por la carretera detrás de mí"
+    },
+    {
+     "from": "Maggie",
+     "text": "va contando en voz alta"
+    },
+    {
+     "from": "Theo",
+     "text": "son las 5 de la mañana. contando qué?? llama a la abuela, está a una milla de ti"
+    },
+    {
+     "from": "Maggie",
+     "text": "una raya de cobertura. las llamadas no entran, los mensajes apenas. LLÁMALA TÚ"
+    },
+    {
+     "from": "Maggie",
+     "text": "cuenta los postes de la cerca. se para en cada uno y pone la mano plana encima. «ochenta y uno.» «ochenta y dos.»"
+    },
+    {
+     "from": "Maggie",
+     "text": "ahora está en mi coche. mano en la luz trasera. está contando mis intermitentes. cada parpadeo. ya va por más de doscientos"
+    },
+    {
+     "from": "Theo",
+     "text": "hablé con la abuela por el fijo. contestó al primer tono. ni hola dijo. solo «¿está en la cresta?»"
+    },
+    {
+     "from": "Theo",
+     "text": "dice que lo que él cuenta es suyo. todo lo que toca. NO dejes que te toque"
+    },
+    {
+     "from": "Theo",
+     "text": "tiene un libro. todos los que ha contado en esta cresta desde 1950. cuarenta y un nombres"
+    },
+    {
+     "from": "Maggie",
+     "text": "los frijoles. nos hacía tirarlos en los escalones del porche cada noche. «algo para que cuente el Contador»"
+    },
+    {
+     "from": "Maggie",
+     "text": "la batería se está muriendo. cuando se apaguen los intermitentes, lo siguiente que cuente soy yo"
+    },
+    {
+     "from": "Theo",
+     "text": "Ir ya, mientras sigue atascado en los parpadeos. Correr a casa de la abuela."
+    },
+    {
+     "from": "Maggie",
+     "text": "voy"
+    },
+    {
+     "from": "Theo",
+     "text": "¿Maggie?"
+    },
+    {
+     "from": "Maggie",
+     "text": "corro. cuesta abajo"
+    },
+    {
+     "from": "Maggie",
+     "text": "los intermitentes se acaban de apagar detrás de mí. lo oigo. ha vuelto a los postes"
+    },
+    {
+     "from": "Theo",
+     "text": "la abuela dice que cruce el arroyo. al agua no entra. «el agua no se puede contar, nunca se queda quieta»"
+    },
+    {
+     "from": "Maggie",
+     "text": "en el puente. el viejo de madera. de pequeña contaba las tablas. cuarenta y cuatro"
+    },
+    {
+     "from": "Maggie",
+     "text": "su voz se acerca"
+    },
+    {
+     "from": "Theo",
+     "text": "Cruzar el puente. La luz del porche de la abuela está ahí mismo."
+    },
+    {
+     "from": "Maggie",
+     "text": "al otro lado. subo corriendo por el patio"
+    },
+    {
+     "from": "Maggie",
+     "text": "la abuela estaba en el porche con un farol. me metió dentro de un tirón"
+    },
+    {
+     "from": "Maggie",
+     "text": "está en el puente. lo oigo. contando las tablas"
+    },
+    {
+     "from": "Maggie",
+     "text": "se está abotonando el abrigo. lleva un bote de frijoles bajo el brazo"
+    },
+    {
+     "from": "Maggie",
+     "text": "dice que empezó conmigo en el coche. con quien empieza, vuelve a por él. cada noche hasta que termine"
+    },
+    {
+     "from": "Maggie",
+     "text": "dice que las puertas de aquí son suyas, las contó hace años. «esta noche alguien sale a su encuentro y no vas a ser tú»"
+    },
+    {
+     "from": "Maggie",
+     "text": "Theo tiene 88 años"
+    },
+    {
+     "from": "Theo",
+     "text": "Dejarla ir. Es su decisión. Quedarte dentro."
+    },
+    {
+     "from": "Maggie",
+     "text": "estoy dentro. la abuela salió y me cerró la puerta. dijo que sus cerraduras ya son suyas, que las contó hace años"
+    },
+    {
+     "from": "Maggie",
+     "text": "y los frijoles solo compran una noche. volvería por mí mañana. y todas las noches después"
+    },
+    {
+     "from": "Maggie",
+     "text": "está sentada en el último escalón con un bote en el regazo. como esperando el autobús"
+    },
+    {
+     "from": "Maggie",
+     "text": "está en el patio"
+    },
+    {
+     "from": "Theo",
+     "text": "métela dentro"
+    },
+    {
+     "from": "Maggie",
+     "text": "le está tendiendo la mano"
+    },
+    {
+     "from": "Theo",
+     "text": "Maggie qué pasó"
+    },
+    {
+     "from": "Maggie",
+     "text": "se fue. el bote está en el escalón. ni un frijol derramado"
+    },
+    {
+     "from": "Maggie",
+     "text": "volvió al puente. ni miró la casa"
+    },
+    {
+     "from": "Maggie",
+     "text": "su libro está abierto en la mesa de la cocina. cuarenta y un nombres. y un cuarenta y dos, con su letra. la tinta aún está húmeda"
+    },
+    {
+     "from": "Maggie",
+     "text": "«Ruth Kessler. Yo. Dejen en paz a la muchacha.»"
+    }
+   ]
+  }
+ ]
+}

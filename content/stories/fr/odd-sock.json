@@ -1,0 +1,629 @@
+{
+ "id": "odd-sock",
+ "title": "Chaussette orpheline",
+ "author": "Wren Ashby",
+ "genre": "horror",
+ "fear": 3,
+ "description": "1 h du matin, dans une petite laverie de l'Oklahoma : tous les sèche-linge démarrent en même temps, alors que Caleb n'en a payé qu'un. Ils sont tous vides. Près du monnayeur pend une liste de règles écrite à la main et, juste à côté, un panneau de liège couvert de centaines de chaussettes orphelines, chacune avec un nom et une date.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Caleb et Bea jouent au même jeu en ligne presque tous les soirs depuis deux ans. Ils ne se sont jamais rencontrés : lui vit dans une petite ville de l'Oklahoma, elle à Portland. À Noël dernier, pour rire, elle lui a envoyé des chaussettes avec des petites grenouilles sur les talons, et il les porte tout le temps. Les sèche-linge de son immeuble sont toujours en panne, alors entre deux parties il est au Fennimore's Wash & Dry, le seul endroit de Main Street ouvert toute la nuit.",
+   "left": "Caleb",
+   "right": "Bea",
+   "wallpaper": [
+    "moon",
+    "clock",
+    "document",
+    "dollar"
+   ],
+   "wallpaperEndings": {
+    "matched": [
+     "key",
+     "house"
+    ],
+    "folded": [
+     "wind",
+     "window"
+    ],
+    "other": [
+     "door",
+     "couch"
+    ],
+    "paired": [
+     "music",
+     "stairs"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "Bea. tous les sèche-linge viennent de démarrer"
+      },
+      {
+       "from": "Caleb",
+       "text": "j'en ai payé qu'un"
+      },
+      {
+       "from": "Bea",
+       "text": "mdr quoi. t'es encore à la laverie ?"
+      },
+      {
+       "from": "Caleb",
+       "text": "au Fennimore's. les sèche-linge de l'immeuble sont toujours en panne. je suis tout seul"
+      },
+      {
+       "from": "Caleb",
+       "text": "quatorze sèche-linge et ils tournent tous. vides. je vois à travers le hublot"
+      },
+      {
+       "from": "Caleb",
+       "text": "même le 13, avec HORS SERVICE scotché en travers de la porte"
+      },
+      {
+       "from": "Bea",
+       "text": "ok c'est flippant. appelle-moi"
+      },
+      {
+       "from": "Caleb",
+       "text": "j'entends rien ici. c'est comme être dans un réacteur d'avion"
+      },
+      {
+       "from": "Caleb",
+       "text": "y a une pancarte près du monnayeur. au feutre sur du carton. APRÈS MINUIT"
+      },
+      {
+       "from": "Caleb",
+       "text": "« 1. si les sèche-linge démarrent tout seuls, n'ouvre aucune porte avant qu'ils s'arrêtent. »"
+      },
+      {
+       "from": "Bea",
+       "text": "qui fait une règle pour ça"
+      },
+      {
+       "from": "Caleb",
+       "text": "mon linge est dans le 6. il vient de sonner. mes clés sont dans mon jean"
+      },
+      {
+       "from": "Caleb",
+       "text": "la pancarte dit pas combien de temps ils tournent"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Laisse le 6 fermé. Attends que ça s'arrête.",
+       "next": "wait"
+      },
+      {
+       "text": "Ouvre le 6, prends tes clés, sors.",
+       "next": "grab"
+      }
+     ]
+    },
+    "wait": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "ok. j'attends. la suite sur la pancarte : « 2. compte tes chaussettes. 3. s'il en manque une, ne la cherche pas. »"
+      },
+      {
+       "from": "Bea",
+       "text": "la chercher où ??"
+      },
+      {
+       "from": "Caleb",
+       "text": "« 4. épingle l'autre au tableau et rentre chez toi. » le tableau est à côté du 13. des centaines de chaussettes seules. un bout de scotch sur chacune. un nom et une date"
+      },
+      {
+       "from": "Bea",
+       "text": "attends. je cherche ta laverie"
+      },
+      {
+       "from": "Caleb",
+       "text": "Bea. le 7 est vide mais y a une chaussette qui tourne dedans. grise. grenouille sur le talon"
+      },
+      {
+       "from": "Caleb",
+       "text": "ils se sont arrêtés. tous d'un coup. j'ai sorti mes affaires du 6. une seule chaussette grenouille. et la porte du 13 est entrouverte"
+      },
+      {
+       "from": "Bea",
+       "text": "2009. un homme est retourné tard au Fennimore's pour une chaussette. on a retrouvé ses vêtements dans un sèche-linge. pliés"
+      },
+      {
+       "from": "Caleb",
+       "text": "pliés ?"
+      },
+      {
+       "from": "Bea",
+       "text": "2014. une femme a ramené l'autre chez elle. ses vêtements étaient pliés dans son propre sèche-linge. qui tournait encore"
+      },
+      {
+       "from": "Caleb",
+       "text": "la mienne est collée contre le hublot du 7. rien ne bouge ici"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Laisse-la. Épingle l'autre et pars.",
+       "next": "pin"
+      },
+      {
+       "text": "Prends-la. Rien ne bouge.",
+       "next": "reach"
+      }
+     ]
+    },
+    "grab": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "ok. j'y vais"
+      },
+      {
+       "from": "Caleb",
+       "text": "ça a tiré dans l'autre sens"
+      },
+      {
+       "from": "Bea",
+       "text": "quoi ça ??"
+      },
+      {
+       "from": "Caleb",
+       "text": "un truc dans le tambour tenait mes fringues. j'ai tiré d'un coup. claqué la porte"
+      },
+      {
+       "from": "Caleb",
+       "text": "ils se sont tous arrêtés. silence de mort. j'ai mes clés"
+      },
+      {
+       "from": "Caleb",
+       "text": "le reste de la pancarte : « 2. compte tes chaussettes. 3. s'il en manque une, ne la cherche pas. »"
+      },
+      {
+       "from": "Caleb",
+       "text": "j'ai compté. neuf chaussettes. une des chaussettes grenouille que tu m'as envoyées a disparu"
+      },
+      {
+       "from": "Caleb",
+       "text": "« 4. épingle l'autre au tableau et rentre chez toi. » le tableau est à côté du 13. des centaines de chaussettes seules épinglées. un nom et une date sur chacune"
+      },
+      {
+       "from": "Bea",
+       "text": "à côté du 13 ? celui qui est hors service ?"
+      },
+      {
+       "from": "Caleb",
+       "text": "sa porte est entrouverte maintenant. chez moi c'est à quatre rues"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Épingle l'autre. Fais ce qui est écrit.",
+       "next": "pin"
+      },
+      {
+       "text": "Laisse tomber le tableau. Rentre.",
+       "next": "home"
+      }
+     ]
+    },
+    "pin": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "au tableau. épinglée. j'ai écrit CALEB sur le scotch"
+      },
+      {
+       "from": "Caleb",
+       "text": "ils redémarrent. tous"
+      },
+      {
+       "from": "Caleb",
+       "text": "la porte du 13 vient de s'ouvrir en grand"
+      },
+      {
+       "from": "Caleb",
+       "text": "une manche. vide. elle tâtonne par terre vers le tableau"
+      },
+      {
+       "from": "Caleb",
+       "text": "elle a touché une lingette assouplissante par terre. la lingette a disparu. aspirée"
+      },
+      {
+       "from": "Bea",
+       "text": "la laisse pas te toucher. c'est la chaussette qu'elle veut, pas toi"
+      },
+      {
+       "from": "Caleb",
+       "text": "elle est juste à côté de mon pied. je pourrais refermer le 13 dessus d'un coup de pied"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ne la touche pas. Sors.",
+       "next": "matched"
+      },
+      {
+       "text": "Referme la porte dessus d'un coup de pied.",
+       "next": "folded"
+      }
+     ]
+    },
+    "reach": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "j'ouvre le 7"
+      },
+      {
+       "from": "Caleb",
+       "text": "je l'ai. elle vient pas. un truc tient l'autre bout"
+      },
+      {
+       "from": "Bea",
+       "text": "Caleb lâche"
+      },
+      {
+       "from": "Caleb",
+       "text": "s'il garde celle-là il viendra chercher l'autre. comme pour cette femme"
+      },
+      {
+       "from": "Caleb",
+       "text": "c'est TA chaussette. elle est presque sortie"
+      },
+      {
+       "from": "Caleb",
+       "text": "le 1 vient de démarrer. puis le 2. ils remontent la rangée"
+      },
+      {
+       "from": "Caleb",
+       "text": "j'ai le bras dans le 7 jusqu'au coude"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Lâche et cours.",
+       "next": "other"
+      },
+      {
+       "text": "Tire. Finis-en ici.",
+       "next": "folded"
+      }
+     ]
+    },
+    "home": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "chez moi. l'autre chaussette grenouille est sur ma table"
+      },
+      {
+       "from": "Caleb",
+       "text": "écouteurs dans les oreilles, rien qui joue. j'appelle pas. faut que je les entende s'ils démarrent"
+      },
+      {
+       "from": "Bea",
+       "text": "j'ai trouvé deux histoires. 2009, un homme est retourné au Fennimore's pour une chaussette. on a retrouvé ses vêtements dans un sèche-linge. pliés"
+      },
+      {
+       "from": "Bea",
+       "text": "2014, une femme a ramené l'autre chez elle. on a retrouvé ses vêtements pliés dans son propre sèche-linge. qui tournait encore"
+      },
+      {
+       "from": "Caleb",
+       "text": "nos sèche-linge sont à la cave. en panne. débranchés depuis un mois"
+      },
+      {
+       "from": "Caleb",
+       "text": "je les entends à travers le sol. juste sous moi"
+      },
+      {
+       "from": "Caleb",
+       "text": "ils tournent"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Descends lui donner la chaussette.",
+       "next": "paired"
+      },
+      {
+       "text": "Reste en haut. Ne t'approche pas.",
+       "next": "other"
+      }
+     ]
+    },
+    "matched": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "je marche. je me retourne pas"
+      },
+      {
+       "from": "Caleb",
+       "text": "dehors. c'est tellement calme ici"
+      },
+      {
+       "from": "Bea",
+       "text": "ça va ??"
+      },
+      {
+       "from": "Caleb",
+       "text": "chez moi. j'ai tout compté deux fois. rien ne manque"
+      },
+      {
+       "from": "Caleb",
+       "text": "dormi jusqu'à midi. le proprio m'a écrit. la cave a enfin des sèche-linge"
+      },
+      {
+       "from": "Caleb",
+       "text": "d'occasion. du Fennimore's. ils en mettent des neufs"
+      },
+      {
+       "from": "Caleb",
+       "text": "y en a un qui a encore le numéro sur la porte. 13"
+      }
+     ],
+     "ending": "Assorties"
+    },
+    "folded": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "c'est chaud"
+      },
+      {
+       "from": "Bea",
+       "text": "Caleb ??"
+      },
+      {
+       "from": "Caleb",
+       "text": "c'est tellement délicat. comme si ça pliait une chemise"
+      },
+      {
+       "from": "Bea",
+       "text": "CALEB"
+      },
+      {
+       "from": "Bea",
+       "text": "réponds-moi"
+      }
+     ],
+     "ending": "Plié"
+    },
+    "other": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "la chaîne est mise. je suis par terre contre la porte"
+      },
+      {
+       "from": "Caleb",
+       "text": "silence de mort. j'appelle pas. je veux entendre si quelque chose bouge"
+      },
+      {
+       "from": "Caleb",
+       "text": "un truc vient de glisser sous ma porte"
+      },
+      {
+       "from": "Caleb",
+       "text": "la chaussette grenouille. celle qu'il a prise. elle est chaude"
+      },
+      {
+       "from": "Bea",
+       "text": "donc il l'a rendue ?? c'est fini ?"
+      },
+      {
+       "from": "Caleb",
+       "text": "celle que j'avais a disparu. elle était juste là sur la table"
+      },
+      {
+       "from": "Caleb",
+       "text": "Bea. je les porte. les deux. je les ai jamais enfilées"
+      }
+     ],
+     "ending": "L'autre"
+    },
+    "paired": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "je descends"
+      },
+      {
+       "from": "Caleb",
+       "text": "trois sèche-linge tournent. tous vides"
+      },
+      {
+       "from": "Caleb",
+       "text": "j'ai ouvert celui du milieu, jeté la chaussette, claqué la porte"
+      },
+      {
+       "from": "Caleb",
+       "text": "ils se sont arrêtés"
+      },
+      {
+       "from": "Bea",
+       "text": "il l'a prise ? c'est fini ?"
+      },
+      {
+       "from": "Caleb",
+       "text": "mon écouteur gauche a disparu. il était dans mon oreille"
+      },
+      {
+       "from": "Caleb",
+       "text": "dans le droit j'entends le sèche-linge"
+      }
+     ],
+     "ending": "Appairé"
+    }
+   },
+   "messages": [
+    {
+     "from": "Caleb",
+     "text": "Bea. tous les sèche-linge viennent de démarrer"
+    },
+    {
+     "from": "Caleb",
+     "text": "j'en ai payé qu'un"
+    },
+    {
+     "from": "Bea",
+     "text": "mdr quoi. t'es encore à la laverie ?"
+    },
+    {
+     "from": "Caleb",
+     "text": "au Fennimore's. les sèche-linge de l'immeuble sont toujours en panne. je suis tout seul"
+    },
+    {
+     "from": "Caleb",
+     "text": "quatorze sèche-linge et ils tournent tous. vides. je vois à travers le hublot"
+    },
+    {
+     "from": "Caleb",
+     "text": "même le 13, avec HORS SERVICE scotché en travers de la porte"
+    },
+    {
+     "from": "Bea",
+     "text": "ok c'est flippant. appelle-moi"
+    },
+    {
+     "from": "Caleb",
+     "text": "j'entends rien ici. c'est comme être dans un réacteur d'avion"
+    },
+    {
+     "from": "Caleb",
+     "text": "y a une pancarte près du monnayeur. au feutre sur du carton. APRÈS MINUIT"
+    },
+    {
+     "from": "Caleb",
+     "text": "« 1. si les sèche-linge démarrent tout seuls, n'ouvre aucune porte avant qu'ils s'arrêtent. »"
+    },
+    {
+     "from": "Bea",
+     "text": "qui fait une règle pour ça"
+    },
+    {
+     "from": "Caleb",
+     "text": "mon linge est dans le 6. il vient de sonner. mes clés sont dans mon jean"
+    },
+    {
+     "from": "Caleb",
+     "text": "la pancarte dit pas combien de temps ils tournent"
+    },
+    {
+     "from": "Bea",
+     "text": "Laisse le 6 fermé. Attends que ça s'arrête."
+    },
+    {
+     "from": "Caleb",
+     "text": "ok. j'attends. la suite sur la pancarte : « 2. compte tes chaussettes. 3. s'il en manque une, ne la cherche pas. »"
+    },
+    {
+     "from": "Bea",
+     "text": "la chercher où ??"
+    },
+    {
+     "from": "Caleb",
+     "text": "« 4. épingle l'autre au tableau et rentre chez toi. » le tableau est à côté du 13. des centaines de chaussettes seules. un bout de scotch sur chacune. un nom et une date"
+    },
+    {
+     "from": "Bea",
+     "text": "attends. je cherche ta laverie"
+    },
+    {
+     "from": "Caleb",
+     "text": "Bea. le 7 est vide mais y a une chaussette qui tourne dedans. grise. grenouille sur le talon"
+    },
+    {
+     "from": "Caleb",
+     "text": "ils se sont arrêtés. tous d'un coup. j'ai sorti mes affaires du 6. une seule chaussette grenouille. et la porte du 13 est entrouverte"
+    },
+    {
+     "from": "Bea",
+     "text": "2009. un homme est retourné tard au Fennimore's pour une chaussette. on a retrouvé ses vêtements dans un sèche-linge. pliés"
+    },
+    {
+     "from": "Caleb",
+     "text": "pliés ?"
+    },
+    {
+     "from": "Bea",
+     "text": "2014. une femme a ramené l'autre chez elle. ses vêtements étaient pliés dans son propre sèche-linge. qui tournait encore"
+    },
+    {
+     "from": "Caleb",
+     "text": "la mienne est collée contre le hublot du 7. rien ne bouge ici"
+    },
+    {
+     "from": "Bea",
+     "text": "Laisse-la. Épingle l'autre et pars."
+    },
+    {
+     "from": "Caleb",
+     "text": "au tableau. épinglée. j'ai écrit CALEB sur le scotch"
+    },
+    {
+     "from": "Caleb",
+     "text": "ils redémarrent. tous"
+    },
+    {
+     "from": "Caleb",
+     "text": "la porte du 13 vient de s'ouvrir en grand"
+    },
+    {
+     "from": "Caleb",
+     "text": "une manche. vide. elle tâtonne par terre vers le tableau"
+    },
+    {
+     "from": "Caleb",
+     "text": "elle a touché une lingette assouplissante par terre. la lingette a disparu. aspirée"
+    },
+    {
+     "from": "Bea",
+     "text": "la laisse pas te toucher. c'est la chaussette qu'elle veut, pas toi"
+    },
+    {
+     "from": "Caleb",
+     "text": "elle est juste à côté de mon pied. je pourrais refermer le 13 dessus d'un coup de pied"
+    },
+    {
+     "from": "Bea",
+     "text": "Ne la touche pas. Sors."
+    },
+    {
+     "from": "Caleb",
+     "text": "je marche. je me retourne pas"
+    },
+    {
+     "from": "Caleb",
+     "text": "dehors. c'est tellement calme ici"
+    },
+    {
+     "from": "Bea",
+     "text": "ça va ??"
+    },
+    {
+     "from": "Caleb",
+     "text": "chez moi. j'ai tout compté deux fois. rien ne manque"
+    },
+    {
+     "from": "Caleb",
+     "text": "dormi jusqu'à midi. le proprio m'a écrit. la cave a enfin des sèche-linge"
+    },
+    {
+     "from": "Caleb",
+     "text": "d'occasion. du Fennimore's. ils en mettent des neufs"
+    },
+    {
+     "from": "Caleb",
+     "text": "y en a un qui a encore le numéro sur la porte. 13"
+    }
+   ]
+  }
+ ]
+}

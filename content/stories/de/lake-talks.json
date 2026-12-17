@@ -1,0 +1,617 @@
+{
+  "id": "lake-talks",
+  "title": "Der See spricht",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 4,
+  "description": "Zwei Meilen draußen auf einem zugefrorenen See in North Dakota leuchtet Dannys Angelloch plötzlich von unten. Da unten sollte niemand sein. Der Mann, der ihm die Fischerhütte vermietet hat, ließ drei Regeln da, bevor er wegfuhr, und heute Nacht hört das Eis nicht auf zu dröhnen.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Jeden Februar entsteht zwei Meilen draußen auf dem Devils Lake in North Dakota ein Dorf aus Fischerhütten: Sperrholzbuden mit Löchern im Boden und im Eis, nachtweise zu mieten. Danny hat sich das erste freie Wochenende seit Monaten genommen, um allein in einer davon zu sitzen. Es sind zweiundzwanzig Grad unter null, nach Fahrenheit. Seine Kollegin Tasha arbeitet drüben in der Stadt die Nachtschicht bei der Güterbahn und macht um 2 Uhr nachts Mittag.",
+      "left": "Danny",
+      "right": "Tasha",
+      "wallpaper": [
+        "lamp",
+        "moon",
+        "tent",
+        "wind"
+      ],
+      "wallpaperEndings": {
+        "bare": [
+          "bulb",
+          "hourglass"
+        ],
+        "sleeper": [
+          "couch",
+          "door"
+        ],
+        "reeled": [
+          "rattle",
+          "lock"
+        ],
+        "delivered": [
+          "sms",
+          "phone"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "Tasha hast du noch Pause?"
+            },
+            {
+              "from": "Tasha",
+              "text": "2 Uhr Mittagspause im Pausenraum. Traumleben. wie ist der See"
+            },
+            {
+              "from": "Danny",
+              "text": "unter dem Eis ist ein Licht. mein Angelloch hat gerade von unten angefangen zu leuchten"
+            },
+            {
+              "from": "Tasha",
+              "text": "lol das ist deine Laterne die sich spiegelt"
+            },
+            {
+              "from": "Danny",
+              "text": "die Laterne ist hinter mir. das kommt von ganz tief unten. und es bewegt sich"
+            },
+            {
+              "from": "Danny",
+              "text": "kann dich nicht anrufen. Gus meinte, Schall trägt unter dem Eis meilenweit. nach Einbruch der Dunkelheit nicht laut reden"
+            },
+            {
+              "from": "Tasha",
+              "text": "wer ist Gus"
+            },
+            {
+              "from": "Danny",
+              "text": "der Typ, von dem ich die Fischerhütte gemietet hab. hat mich um 6 zwei Meilen draußen abgesetzt, holt mich um 7 Uhr früh wieder ab. die einzige andere Hütte hier gehört einem alten Kerl, Walt, 50 Yards weiter"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus hat mir 3 Regeln dagelassen. ich hab ihn ausgelacht. eins: Löcher abdecken, wenn du schläfst"
+            },
+            {
+              "from": "Tasha",
+              "text": "warum"
+            },
+            {
+              "from": "Danny",
+              "text": "hat er nicht gesagt. zwei: wenn eine Schnur schwer wird und tot hängt, kappen. niemals einholen"
+            },
+            {
+              "from": "Danny",
+              "text": "vor 20 Min. wurde meine schwer. kein Biss. nur Gewicht. als würde jemand am anderen Ende halten. hab sie gekappt. dann hat das Loch angefangen zu leuchten"
+            },
+            {
+              "from": "Tasha",
+              "text": "danny was ist drei"
+            },
+            {
+              "from": "Danny",
+              "text": "wenn der See anfängt zu sprechen, mach dein Licht aus"
+            },
+            {
+              "from": "Tasha",
+              "text": "der See SPRICHT??"
+            },
+            {
+              "from": "Danny",
+              "text": "es dröhnt. wie Donner unter dir. Gus sagte, so spricht er nur alle paar Jahre, und in solchen Nächten lässt man kein Licht an. das letzte Mal war '98"
+            },
+            {
+              "from": "Danny",
+              "text": "das Licht ist jetzt direkt unter meinem Loch. die Abdeckung ist ein Stück Sperrholz. liegt drauf wie ein Topfdeckel"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Tu, was Gus gesagt hat. Löcher zu, Laterne aus.",
+              "next": "dark"
+            },
+            {
+              "text": "Setz dich nicht über dieses Loch. Raus hier und zu Walt.",
+              "next": "walk"
+            }
+          ]
+        },
+        "dark": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "Abdeckungen drauf. Sperrholz über dem Speerloch an der Tür, das ist 2 mal 3 Fuß groß. kleiner Deckel auf dem runden bei der Pritsche. Laterne aus"
+            },
+            {
+              "from": "Danny",
+              "text": "sitze im Dunkeln. der Schein dringt oben um das Sperrholz herum. jetzt zieht er weg"
+            },
+            {
+              "from": "Danny",
+              "text": "ich seh es durchs Fenster. gleitet unter dem Eis auf Walts Hütte zu. seine Laterne ist das einzige Licht auf dem See"
+            },
+            {
+              "from": "Tasha",
+              "text": "danny. ich hab nachgeschaut. 1998. ein Mann ist da draußen verschwunden, in einer Nacht, in der der See gedröhnt hat. seine Hütte war von innen verriegelt. Laterne brannte. niemand drin"
+            },
+            {
+              "from": "Tasha",
+              "text": "Rolle bis zum Anschlag aufgewickelt. Haken weg"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus meinte, Walt hält sich nicht an Regeln. seit 40 Jahren hier draußen, Laterne an, Schnüre unten. so eine Nacht hat er noch nie erlebt"
+            },
+            {
+              "from": "Danny",
+              "text": "das Licht ist jetzt unter Walts Hütte. und seine Löcher sind offen"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Schalt deine Laterne wieder an. Zieh es zu dir zurück. Deine Löcher sind abgedeckt.",
+              "next": "lure"
+            },
+            {
+              "text": "Weck Walt. Geh leise.",
+              "next": "walt"
+            }
+          ]
+        },
+        "walk": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "ich gehe. lasse die Laterne drinnen an, damit es vielleicht dort bleibt"
+            },
+            {
+              "from": "Danny",
+              "text": "draußen. 22 unter null. Stirnlampe steckt in der Tasche, aus. das Eis ist hier blankgefegt. schwarz. ich kann tief hineinsehen"
+            },
+            {
+              "from": "Danny",
+              "text": "Tasha es ist unter meiner Hütte rausgekommen. es ist unter mir"
+            },
+            {
+              "from": "Danny",
+              "text": "es hat die Laterne verlassen. die Schritte will es mehr. ich bleibe stehen, es bleibt stehen"
+            },
+            {
+              "from": "Tasha",
+              "text": "es hört dich. geh nicht weiter"
+            },
+            {
+              "from": "Danny",
+              "text": "Walts Laterne ist 25 Yards weit weg. ich könnte rennen"
+            },
+            {
+              "from": "Danny",
+              "text": "oder ich bleibe hier auf schwarzem Eis im Dunkeln bei 22 unter null stehen, bis es mich verliert"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Lauf zu Walt. 25 Yards, das schaffst du.",
+              "next": "walt"
+            },
+            {
+              "text": "Erstarre. Beweg dich nicht, bis es dich verliert.",
+              "next": "still"
+            }
+          ]
+        },
+        "lure": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "Laterne ist wieder an"
+            },
+            {
+              "from": "Danny",
+              "text": "es ist zurückgekommen. direkt unter meinen Boden gerutscht. Walts Laterne brennt noch und unter ihr ist nichts. ihm geht's gut"
+            },
+            {
+              "from": "Danny",
+              "text": "es ist unter dem Pritschenloch. der kleine Deckel stößt. bumm. bumm"
+            },
+            {
+              "from": "Tasha",
+              "text": "es will nach oben, dahin wo das Licht ist"
+            },
+            {
+              "from": "Danny",
+              "text": "wenn ich die Laterne ausmache, geht es zurück zu Walt. ich könnte bis 7 auf dem Deckel sitzen. ich wiege 190 Pfund"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Mach die Laterne aus. Wirf deine Stirnlampe, angeschaltet, weit hinaus aufs blanke Eis. Dort ist kein Loch.",
+              "next": "bare"
+            },
+            {
+              "text": "Setz dich auf den Deckel. Lass die Laterne für Walt an.",
+              "next": "sleeper"
+            }
+          ]
+        },
+        "walt": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "bei Walt. Tür war nicht abgeschlossen"
+            },
+            {
+              "from": "Danny",
+              "text": "er schläft im Klappstuhl. Hörgeräte liegen auf dem Tisch. Radio läuft leise. beide Löcher offen, eins ist ein großes Speerloch"
+            },
+            {
+              "from": "Danny",
+              "text": "das große Loch direkt unter seiner Laterne leuchtet von unten. es ist schnurstracks zum Licht gegangen"
+            },
+            {
+              "from": "Danny",
+              "text": "seine Rolle dreht sich. langsam. Schnur geht nach unten"
+            },
+            {
+              "from": "Danny",
+              "text": "hab sie mit seinem Filetiermesser gekappt. Rolle steht. das Licht nicht. es kommt hoch"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Mach seine Laterne und das Radio aus. Wirf deine Stirnlampe, angeschaltet, aus der Tür aufs blanke Eis.",
+              "next": "bare"
+            },
+            {
+              "text": "Weck Walt auf. Vierzig Jahre hier draußen, er weiß bestimmt, was zu tun ist.",
+              "next": "reeled"
+            }
+          ]
+        },
+        "still": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "stehe still"
+            },
+            {
+              "from": "Danny",
+              "text": "es auch. direkt unter meinen Stiefeln. spüre mein Gesicht nicht mehr"
+            },
+            {
+              "from": "Tasha",
+              "text": "ist dein Handy lautlos?"
+            },
+            {
+              "from": "Danny",
+              "text": "Vibration. Display ganz runter gedimmt. Tasha der See hat gerade gedröhnt. ein Riss ist direkt an mir vorbeigelaufen. 15 Fuß. Wasser kommt darin hoch"
+            },
+            {
+              "from": "Danny",
+              "text": "das Licht gleitet auf den Riss zu"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Schalt deine Stirnlampe an und wirf sie, so weit du kannst, in die andere Richtung. Wenn es dem Licht nachgeht, lauf.",
+              "next": "bare"
+            },
+            {
+              "text": "Beweg dich nicht. Gib keinen Laut von dir. Es ist dunkel. Es kann dich nicht sehen.",
+              "next": "delivered"
+            }
+          ]
+        },
+        "bare": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "hab sie geworfen. ist weit aufs blanke Eis geschlittert. immer noch an"
+            },
+            {
+              "from": "Danny",
+              "text": "der Schein ist direkt unter mir durch. darauf zu. langsam"
+            },
+            {
+              "from": "Danny",
+              "text": "es ist unter der Stirnlampe. da draußen ist kein Loch. ich höre es von unten gegen das Eis hämmern"
+            },
+            {
+              "from": "Danny",
+              "text": "wieder drin. dunkel. kein Laut bis 7"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus ist da. Sonne ist auf. Walt hat alles verschlafen"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus ist meine Stirnlampe holen gegangen. da ist eine Hand unter dem Eis, wo sie lag. Finger gespreizt. die ganze Nacht ans Licht gepresst"
+            },
+            {
+              "from": "Danny",
+              "text": "das Eis drumherum ist weiß zerkratzt. von unten. Gus sagt, Eisaufbruch ist im April"
+            },
+            {
+              "from": "Danny",
+              "text": "er sagt, danach braucht es keine Löcher mehr"
+            }
+          ],
+          "ending": "Blankes Eis"
+        },
+        "sleeper": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "auf dem Deckel. Laterne an"
+            },
+            {
+              "from": "Danny",
+              "text": "das Stoßen hat aufgehört"
+            },
+            {
+              "from": "Danny",
+              "text": "das Sperrholz auf dem Bodenloch an der Tür ist gerade verrutscht"
+            },
+            {
+              "from": "Tasha",
+              "text": "DANNY"
+            },
+            {
+              "from": "Danny",
+              "text": "Licht kommt durch den Spalt hoch. Finger am Rand"
+            },
+            {
+              "from": "Danny",
+              "text": "es steht zwischen mir und der Tür"
+            },
+            {
+              "from": "Danny",
+              "text": "es ist so groß, dass die Laterne ihm bis zur Brust reicht"
+            }
+          ],
+          "ending": "Schlafhütte"
+        },
+        "reeled": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "hab ihn geschüttelt. er ist aufgewacht und hat geschrien WER IST DA. so laut"
+            },
+            {
+              "from": "Danny",
+              "text": "er hat seine gekappte Schnur gesehen und ist ausgerastet. hat mich einen Dieb genannt. er lässt eine neue runter"
+            },
+            {
+              "from": "Danny",
+              "text": "Tasha es hat sie genommen, bevor sie den Grund berührt hat"
+            },
+            {
+              "from": "Danny",
+              "text": "er hat angeschlagen. er lacht. der größte seines Lebens"
+            },
+            {
+              "from": "Danny",
+              "text": "das Licht kommt das Loch hoch. ich bin gerannt"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus ist da. Sonne ist auf. wir sind rübergegangen. Walts Laterne brennt noch. Tür ist von innen verriegelt"
+            },
+            {
+              "from": "Danny",
+              "text": "durchs Fenster sieht man seine Rolle bis zum Anschlag aufgewickelt. niemand im Stuhl"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus macht nicht auf. er sagt, was auch immer sie verriegelt hat, mag das Licht"
+            }
+          ],
+          "ending": "Eingeholt"
+        },
+        "delivered": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "bewege mich nicht"
+            },
+            {
+              "from": "Danny",
+              "text": "das Licht ist in den Riss gegangen. es kommt hoch"
+            },
+            {
+              "from": "Danny",
+              "text": "es ist draußen. auf dem Eis. sein Licht ist ausgegangen"
+            },
+            {
+              "from": "Danny",
+              "text": "ich seh es nicht. ich hör es. nass. klatschend. wie nackte Füße"
+            },
+            {
+              "from": "Danny",
+              "text": "es ist direkt neben mir. tropft. lauscht"
+            },
+            {
+              "from": "Danny",
+              "text": "lege das Handy aufs Eis. die Hände sind taub"
+            },
+            {
+              "from": "Danny",
+              "text": "schreib nicht zurück"
+            },
+            {
+              "from": "Tasha",
+              "text": "ok"
+            }
+          ],
+          "ending": "Zugestellt"
+        }
+      },
+      "messages": [
+        {
+          "from": "Danny",
+          "text": "Tasha hast du noch Pause?"
+        },
+        {
+          "from": "Tasha",
+          "text": "2 Uhr Mittagspause im Pausenraum. Traumleben. wie ist der See"
+        },
+        {
+          "from": "Danny",
+          "text": "unter dem Eis ist ein Licht. mein Angelloch hat gerade von unten angefangen zu leuchten"
+        },
+        {
+          "from": "Tasha",
+          "text": "lol das ist deine Laterne die sich spiegelt"
+        },
+        {
+          "from": "Danny",
+          "text": "die Laterne ist hinter mir. das kommt von ganz tief unten. und es bewegt sich"
+        },
+        {
+          "from": "Danny",
+          "text": "kann dich nicht anrufen. Gus meinte, Schall trägt unter dem Eis meilenweit. nach Einbruch der Dunkelheit nicht laut reden"
+        },
+        {
+          "from": "Tasha",
+          "text": "wer ist Gus"
+        },
+        {
+          "from": "Danny",
+          "text": "der Typ, von dem ich die Fischerhütte gemietet hab. hat mich um 6 zwei Meilen draußen abgesetzt, holt mich um 7 Uhr früh wieder ab. die einzige andere Hütte hier gehört einem alten Kerl, Walt, 50 Yards weiter"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus hat mir 3 Regeln dagelassen. ich hab ihn ausgelacht. eins: Löcher abdecken, wenn du schläfst"
+        },
+        {
+          "from": "Tasha",
+          "text": "warum"
+        },
+        {
+          "from": "Danny",
+          "text": "hat er nicht gesagt. zwei: wenn eine Schnur schwer wird und tot hängt, kappen. niemals einholen"
+        },
+        {
+          "from": "Danny",
+          "text": "vor 20 Min. wurde meine schwer. kein Biss. nur Gewicht. als würde jemand am anderen Ende halten. hab sie gekappt. dann hat das Loch angefangen zu leuchten"
+        },
+        {
+          "from": "Tasha",
+          "text": "danny was ist drei"
+        },
+        {
+          "from": "Danny",
+          "text": "wenn der See anfängt zu sprechen, mach dein Licht aus"
+        },
+        {
+          "from": "Tasha",
+          "text": "der See SPRICHT??"
+        },
+        {
+          "from": "Danny",
+          "text": "es dröhnt. wie Donner unter dir. Gus sagte, so spricht er nur alle paar Jahre, und in solchen Nächten lässt man kein Licht an. das letzte Mal war '98"
+        },
+        {
+          "from": "Danny",
+          "text": "das Licht ist jetzt direkt unter meinem Loch. die Abdeckung ist ein Stück Sperrholz. liegt drauf wie ein Topfdeckel"
+        },
+        {
+          "from": "Tasha",
+          "text": "Tu, was Gus gesagt hat. Löcher zu, Laterne aus."
+        },
+        {
+          "from": "Danny",
+          "text": "Abdeckungen drauf. Sperrholz über dem Speerloch an der Tür, das ist 2 mal 3 Fuß groß. kleiner Deckel auf dem runden bei der Pritsche. Laterne aus"
+        },
+        {
+          "from": "Danny",
+          "text": "sitze im Dunkeln. der Schein dringt oben um das Sperrholz herum. jetzt zieht er weg"
+        },
+        {
+          "from": "Danny",
+          "text": "ich seh es durchs Fenster. gleitet unter dem Eis auf Walts Hütte zu. seine Laterne ist das einzige Licht auf dem See"
+        },
+        {
+          "from": "Tasha",
+          "text": "danny. ich hab nachgeschaut. 1998. ein Mann ist da draußen verschwunden, in einer Nacht, in der der See gedröhnt hat. seine Hütte war von innen verriegelt. Laterne brannte. niemand drin"
+        },
+        {
+          "from": "Tasha",
+          "text": "Rolle bis zum Anschlag aufgewickelt. Haken weg"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus meinte, Walt hält sich nicht an Regeln. seit 40 Jahren hier draußen, Laterne an, Schnüre unten. so eine Nacht hat er noch nie erlebt"
+        },
+        {
+          "from": "Danny",
+          "text": "das Licht ist jetzt unter Walts Hütte. und seine Löcher sind offen"
+        },
+        {
+          "from": "Tasha",
+          "text": "Schalt deine Laterne wieder an. Zieh es zu dir zurück. Deine Löcher sind abgedeckt."
+        },
+        {
+          "from": "Danny",
+          "text": "Laterne ist wieder an"
+        },
+        {
+          "from": "Danny",
+          "text": "es ist zurückgekommen. direkt unter meinen Boden gerutscht. Walts Laterne brennt noch und unter ihr ist nichts. ihm geht's gut"
+        },
+        {
+          "from": "Danny",
+          "text": "es ist unter dem Pritschenloch. der kleine Deckel stößt. bumm. bumm"
+        },
+        {
+          "from": "Tasha",
+          "text": "es will nach oben, dahin wo das Licht ist"
+        },
+        {
+          "from": "Danny",
+          "text": "wenn ich die Laterne ausmache, geht es zurück zu Walt. ich könnte bis 7 auf dem Deckel sitzen. ich wiege 190 Pfund"
+        },
+        {
+          "from": "Tasha",
+          "text": "Mach die Laterne aus. Wirf deine Stirnlampe, angeschaltet, weit hinaus aufs blanke Eis. Dort ist kein Loch."
+        },
+        {
+          "from": "Danny",
+          "text": "hab sie geworfen. ist weit aufs blanke Eis geschlittert. immer noch an"
+        },
+        {
+          "from": "Danny",
+          "text": "der Schein ist direkt unter mir durch. darauf zu. langsam"
+        },
+        {
+          "from": "Danny",
+          "text": "es ist unter der Stirnlampe. da draußen ist kein Loch. ich höre es von unten gegen das Eis hämmern"
+        },
+        {
+          "from": "Danny",
+          "text": "wieder drin. dunkel. kein Laut bis 7"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus ist da. Sonne ist auf. Walt hat alles verschlafen"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus ist meine Stirnlampe holen gegangen. da ist eine Hand unter dem Eis, wo sie lag. Finger gespreizt. die ganze Nacht ans Licht gepresst"
+        },
+        {
+          "from": "Danny",
+          "text": "das Eis drumherum ist weiß zerkratzt. von unten. Gus sagt, Eisaufbruch ist im April"
+        },
+        {
+          "from": "Danny",
+          "text": "er sagt, danach braucht es keine Löcher mehr"
+        }
+      ]
+    }
+  ]
+}

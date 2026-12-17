@@ -1,0 +1,703 @@
+{
+ "id": "grounded",
+ "title": "Privée de sortie",
+ "author": "Mara Quinn",
+ "genre": "horror",
+ "fear": 3,
+ "description": "Josie ne répond plus depuis dix-neuf jours. Sa mère dit qu'elle est partie à Denver, et il y a une carte postale sur le frigo pour le prouver. Aujourd'hui, maman fête ses soixante ans, toutes les photos de Josie ont disparu de la maison, et maman vient de descendre un plateau-repas au sous-sol.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Josie, 24 ans, ne répond plus au téléphone depuis dix-neuf jours. Sa mère dit qu'elle est partie à Denver ; le bureau du shérif l'a crue et a classé le dossier. Ruben, son voisin de palier à Indianapolis, à deux heures de route au sud, nourrit son chat depuis. Aujourd'hui, sa mère fête ses soixante ans dans la maison familiale près de Fort Wayne, et Nell, la grande sœur de Josie, est venue de Chicago pour le déjeuner.",
+   "left": "Nell",
+   "right": "Ruben",
+   "wallpaper": [
+    "gift",
+    "key",
+    "envelope",
+    "stairs"
+   ],
+   "wallpaperEndings": {
+    "no_postmark": [
+     "magnifier",
+     "heart"
+    ],
+    "her_word": [
+     "car",
+     "phone"
+    ],
+    "denver": [
+     "plane",
+     "camera"
+    ],
+    "visiting": [
+     "pill",
+     "clock"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "Ruben. toutes les photos de Josie ont disparu de cette maison"
+      },
+      {
+       "from": "Nell",
+       "text": "pas déplacées. disparues. les clous sont encore dans les murs"
+      },
+      {
+       "from": "Ruben",
+       "text": "attends, t'es déjà chez ta mère ? ça va ?"
+      },
+      {
+       "from": "Nell",
+       "text": "cachée dans sa salle de bain. à table elle oblige tout le monde à mettre son téléphone dans un panier"
+      },
+      {
+       "from": "Nell",
+       "text": "la grande photo de famille dans l'escalier a un nouveau cadre. elle a découpé Josie. on voit encore sa manche sur le bord"
+      },
+      {
+       "from": "Ruben",
+       "text": "Nell, l'adjoint du shérif m'a dit un truc au téléphone. ta mère les a appelés elle-même. la veille du jour où j'ai signalé la disparition de Josie"
+      },
+      {
+       "from": "Nell",
+       "text": "elle m'a montré la carte postale. sur le frigo. 'Denver c'est magnifique, vous en faites pas pour moi ! J'"
+      },
+      {
+       "from": "Ruben",
+       "text": "il y a un cachet de la poste ?"
+      },
+      {
+       "from": "Nell",
+       "text": "non. pas de timbre non plus. rien"
+      },
+      {
+       "from": "Nell",
+       "text": "elle a fait deux déjeuners. le deuxième est sur un plateau. sans les croûtes. un petit gobelet en papier avec des cachets"
+      },
+      {
+       "from": "Ruben",
+       "text": "Josie mange pas les croûtes. elle les garde pour Pretzel"
+      },
+      {
+       "from": "Nell",
+       "text": "maman vient de le descendre au sous-sol. elle a une clé au poignet maintenant. sur un de ces bracelets spirale. elle porte jamais rien aux poignets"
+      },
+      {
+       "from": "Nell",
+       "text": "Ruben, quand j'avais 16 ans elle m'a enfermée toute une nuit en bas dans l'ancienne salle de batterie de papa. elle est insonorisée. elle a ouvert seulement quand j'ai demandé pardon"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Demande-lui où est Josie. Franchement, à table. Regarde son visage.",
+       "next": "ask"
+      },
+      {
+       "text": "Demande rien. Fais comme si de rien n'était, aide à la vaisselle et trouve où va cette clé.",
+       "next": "normal"
+      }
+     ]
+    },
+    "ask": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "ok. je lui ai demandé. 'maman, où est Josie'"
+      },
+      {
+       "from": "Nell",
+       "text": "elle a même pas arrêté de glacer le gâteau. 'pas aujourd'hui, ma chérie. c'est mon anniversaire'"
+      },
+      {
+       "from": "Nell",
+       "text": "puis elle a fait glisser la spirale de son poignet et m'a mis la clé dans la main"
+      },
+      {
+       "from": "Nell",
+       "text": "elle a dit 'les chaises pliantes sont en bas, pour quand les Pike arriveront à quatre heures. autant que tu voies.'"
+      },
+      {
+       "from": "Ruben",
+       "text": "elle VEUT que tu descendes ?"
+      },
+      {
+       "from": "Nell",
+       "text": "après la salle de batterie elle m'a fait des pancakes et on en a jamais reparlé. moi j'étais la sage. elle pense que je vais comprendre"
+      },
+      {
+       "from": "Ruben",
+       "text": "c'est elle qui a écrit la carte. elle a appelé les flics avant que quiconque demande quoi que ce soit. elle prévoit tout. alors pourquoi elle te donne la clé ?"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Prends la clé et descends. Si Josie est là, sors-la. Garde ton téléphone à la main.",
+       "next": "down"
+      },
+      {
+       "text": "Pose la clé et sors par la porte d'entrée. Appelle le 911 depuis l'allée. Rentre pas dans son jeu.",
+       "next": "driveway"
+      }
+     ]
+    },
+    "down": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "je descends"
+      },
+      {
+       "from": "Nell",
+       "text": "la salle de batterie a un nouveau verrou. la petite fenêtre de papa dans la porte est toujours là"
+      },
+      {
+       "from": "Nell",
+       "text": "elle est la dedans"
+      },
+      {
+       "from": "Ruben",
+       "text": "Josie ??"
+      },
+      {
+       "from": "Nell",
+       "text": "sur un lit de camp. elle a posé la main sur la vitre"
+      },
+      {
+       "from": "Nell",
+       "text": "j'ai ouvert. elle tient à peine sa tête. ses lèvres sont toutes pâles"
+      },
+      {
+       "from": "Nell",
+       "text": "elle arrête pas de murmurer pardon. pas à moi. à l'escalier"
+      },
+      {
+       "from": "Nell",
+       "text": "maman est assise sur la dernière marche en haut. elle tient la porte, c'est tout"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Remonte-la par l'escalier et mets-la dans ta voiture. Emmène-la toi-même aux urgences. N'attends personne.",
+       "next": "her_word"
+      },
+      {
+       "text": "Reste en bas avec elle. Appelle le 911 depuis le sous-sol et bouge pas tant qu'un adjoint est pas à côté de toi.",
+       "next": "no_postmark"
+      }
+     ]
+    },
+    "driveway": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "j'ai posé la clé sur le comptoir et je suis sortie"
+      },
+      {
+       "from": "Nell",
+       "text": "elle a rien dit. elle a juste remis la spirale à son poignet"
+      },
+      {
+       "from": "Nell",
+       "text": "au 911 ils disent qu'un adjoint arrive dans 25 min environ. le même bureau du shérif qui a classé l'affaire"
+      },
+      {
+       "from": "Ruben",
+       "text": "reste dans ta voiture. verrouille les portes"
+      },
+      {
+       "from": "Nell",
+       "text": "elle me regardait depuis la fenêtre de la cuisine. maintenant le rideau est fermé"
+      },
+      {
+       "from": "Nell",
+       "text": "la lumière du sous-sol vient de s'allumer. je la vois par le soupirail"
+      },
+      {
+       "from": "Ruben",
+       "text": "qu'est-ce qu'elle fait en bas ?"
+      },
+      {
+       "from": "Nell",
+       "text": "ce qu'elle a fait avec moi. elle s'assoit devant la porte et elle parle. tellement douce. pendant des heures. jusqu'à ce que tu demandes pardon. ensuite des pancakes, et plus personne n'en parle jamais"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Reste dans la voiture et attends l'adjoint. Retourne pas seule dans sa maison. C'est ce qu'elle veut.",
+       "next": "denver"
+      },
+      {
+       "text": "Retourne à l'intérieur. Reste devant cette porte jusqu'à ce qu'elle l'ouvre. Laisse pas Josie seule avec elle pendant 25 minutes.",
+       "next": "no_postmark"
+      }
+     ]
+    },
+    "normal": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "ok. je fais comme si de rien n'était. j'essuie la vaisselle à côté d'elle"
+      },
+      {
+       "from": "Nell",
+       "text": "elle a enlevé la spirale pour récurer le plat à rôti. elle a laissé tomber la clé dans la poule en céramique sur le rebord de la fenêtre. là où elle range ses bagues depuis toujours"
+      },
+      {
+       "from": "Ruben",
+       "text": "elle est juste là ?"
+      },
+      {
+       "from": "Nell",
+       "text": "à 50 cm de moi. elle fredonne"
+      },
+      {
+       "from": "Nell",
+       "text": "un sac de pharmacie sur le comptoir. ses somnifères. troisième renouvellement ce mois-ci"
+      },
+      {
+       "from": "Ruben",
+       "text": "le gobelet sur le plateau"
+      },
+      {
+       "from": "Nell",
+       "text": "elle monte se changer avant que tante Lorraine et les Pike arrivent à 4h. elle dit dix minutes. le panier à téléphones est déjà sur la table"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Prends la clé dès qu'elle est en haut. Descends et vois de tes propres yeux.",
+       "next": "hen"
+      },
+      {
+       "text": "Laisse la clé. Attends quatre heures. Une maison pleine d'invités, et devant les invités elle est toujours parfaite.",
+       "next": "party"
+      }
+     ]
+    },
+    "hen": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "elle est en haut. je l'ai"
+      },
+      {
+       "from": "Nell",
+       "text": "la salle de batterie a un verrou tout neuf. la petite fenêtre de papa est encore dans la porte"
+      },
+      {
+       "from": "Nell",
+       "text": "oh mon dieu"
+      },
+      {
+       "from": "Ruben",
+       "text": "quoi"
+      },
+      {
+       "from": "Nell",
+       "text": "Josie. sur un lit de camp. elle essaie de s'asseoir"
+      },
+      {
+       "from": "Nell",
+       "text": "la porte est ouverte. elle est complètement dans le gaz. elle m'a demandé si maman était fâchée"
+      },
+      {
+       "from": "Nell",
+       "text": "la vieille trappe de la cave est juste là près de la chaudière. elle donne sur le côté du jardin. ma voiture est garée juste là"
+      },
+      {
+       "from": "Nell",
+       "text": "le plancher a craqué. 'Nell ? ma chérie, t'as pas vu ma clé ?'"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Sors Josie par la trappe de la cave et roule. Tout de suite, tant qu'elle est encore en haut.",
+       "next": "her_word"
+      },
+      {
+       "text": "Referme, remets la clé dans la poule avant qu'elle descende, et appelle le 911 depuis ta voiture. Maintenant tu l'as vue.",
+       "next": "visiting"
+      }
+     ]
+    },
+    "party": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "ils sont là. tante Lorraine et les Pike. j'ai dit que mon téléphone était mort dans la voiture. il est sur mes genoux sous ma serviette"
+      },
+      {
+       "from": "Nell",
+       "text": "tout le monde a demandé où était Josie. maman a dit Denver et ils ont tous hoché la tête"
+      },
+      {
+       "from": "Ruben",
+       "text": "personne trouve ça bizarre ??"
+      },
+      {
+       "from": "Nell",
+       "text": "tante Lorraine a dit 'cette petite a toujours fugué'"
+      },
+      {
+       "from": "Nell",
+       "text": "maman vient de s'excuser pour 'aller voir un truc en bas.' une part de gâteau sur une assiette. et le flacon de cachets"
+      },
+      {
+       "from": "Ruben",
+       "text": "Nell"
+      },
+      {
+       "from": "Nell",
+       "text": "j'ai voulu me lever. tante Lorraine m'a fait rasseoir. 'laisse ta mère profiter de son moment'"
+      },
+      {
+       "from": "Nell",
+       "text": "puis j'ai entendu le loquet de la porte du sous-sol. de l'intérieur"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Lève-toi, dis à toute la table que Josie est au sous-sol, et appelle le 911 sur place. Qu'ils entendent tous.",
+       "next": "denver"
+      },
+      {
+       "text": "Excuse-toi, soulève ce loquet avec un couteau à beurre et descends derrière elle. Vois ce qu'elle donne à Josie.",
+       "next": "visiting"
+      }
+     ]
+    },
+    "her_word": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "elle est dans la voiture. ceinture attachée. elle pleure"
+      },
+      {
+       "from": "Nell",
+       "text": "maman a pas essayé de nous arrêter. le temps que je démarre elle était au téléphone. tellement calme"
+      },
+      {
+       "from": "Ruben",
+       "text": "elle appelle qui ?"
+      },
+      {
+       "from": "Nell",
+       "text": "presque ar"
+      },
+      {
+       "from": "Ruben",
+       "text": "Nell ?"
+      },
+      {
+       "from": "Ruben",
+       "text": "??"
+      },
+      {
+       "from": "Nell",
+       "text": "un adjoint attendait déjà devant les urgences. elle a appelé la première. elle appelle toujours la première"
+      },
+      {
+       "from": "Nell",
+       "text": "elle leur a dit que je 'vais pas bien.' Josie a dit au médecin qu'elle avait pris les cachets elle-même. elle arrête pas de demander pardon"
+      },
+      {
+       "from": "Nell",
+       "text": "je suis à l'arrière de sa voiture. maman vient d'arriver. il lui a rendu la clé, couverte de mes empreintes. elle a remis la spirale à son poignet"
+      }
+     ],
+     "ending": "Sa parole"
+    },
+    "no_postmark": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "je suis par terre dans la salle de batterie avec la tête de Josie sur mes genoux. je bouge pas avant qu'ils arrivent"
+      },
+      {
+       "from": "Nell",
+       "text": "maman a dit 'vas-y. regarde ce que tu m'as obligée à faire' et elle est remontée. je l'entends fredonner"
+      },
+      {
+       "from": "Nell",
+       "text": "ils sont là. des bottes sur le carrelage de la cuisine"
+      },
+      {
+       "from": "Nell",
+       "text": "elle leur propose du gâteau"
+      },
+      {
+       "from": "Nell",
+       "text": "il y en a un qui descend. il regarde le verrou. le lit de camp. le flacon de cachets sur le plateau. le nom de maman sur l'étiquette"
+      },
+      {
+       "from": "Ruben",
+       "text": "Josie va bien ?"
+      },
+      {
+       "from": "Nell",
+       "text": "l'ambulance l'a prise. elle m'a tenu la main tout le long de l'escalier"
+      },
+      {
+       "from": "Nell",
+       "text": "maman lui a écrit de la prison du comté. une ligne"
+      },
+      {
+       "from": "Nell",
+       "text": "'Je ne suis pas fâchée. Reviens à la maison quand tu demanderas pardon.'"
+      }
+     ],
+     "ending": "Sans cachet"
+    },
+    "denver": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "Josie vient de remonter l'escalier du sous-sol au bras de maman"
+      },
+      {
+       "from": "Nell",
+       "text": "cheveux brossés. dans le gilet bleu de maman"
+      },
+      {
+       "from": "Ruben",
+       "text": "JOSIE ?"
+      },
+      {
+       "from": "Nell",
+       "text": "elle a souri à tout le monde et elle a dit 'pardon. je suis rentrée de Denver hier soir. j'étais juste en train de dormir'"
+      },
+      {
+       "from": "Nell",
+       "text": "elle me regarde pas"
+      },
+      {
+       "from": "Nell",
+       "text": "l'adjoint s'est excusé. auprès de maman"
+      },
+      {
+       "from": "Nell",
+       "text": "Josie vit chez maman maintenant. elle dit que c'est plus simple. elle décroche pas quand j'appelle"
+      },
+      {
+       "from": "Nell",
+       "text": "ce matin elle m'a envoyé une photo de l'escalier. la photo de famille est raccrochée. nouveau cadre"
+      },
+      {
+       "from": "Nell",
+       "text": "elle est dessus. moi je suis la manche"
+      }
+     ],
+     "ending": "Denver"
+    },
+    "visiting": {
+     "messages": [
+      {
+       "from": "Nell",
+       "text": "elle a regardé mes genoux. la poussière du sous-sol. elle a su"
+      },
+      {
+       "from": "Nell",
+       "text": "Josie se réveille pas"
+      },
+      {
+       "from": "Ruben",
+       "text": "elle respire ??"
+      },
+      {
+       "from": "Nell",
+       "text": "à peine. les secouristes la remontent par l'escalier du sous-sol. le flacon du sac de pharmacie est presque vide"
+      },
+      {
+       "from": "Nell",
+       "text": "maman pleure. de vraies larmes. 'elle allait si mal depuis Denver. elle a dû trouver mes cachets'"
+      },
+      {
+       "from": "Nell",
+       "text": "réa. ils disent qu'elle peut mettre des jours à se réveiller. si elle se réveille"
+      },
+      {
+       "from": "Nell",
+       "text": "un inspecteur m'a appelée deux fois. je lui ai tout raconté"
+      },
+      {
+       "from": "Nell",
+       "text": "mais on n'a le droit d'être qu'une à la fois à son chevet. maman est arrivée la première"
+      },
+      {
+       "from": "Nell",
+       "text": "l'infirmière dit qu'elle lui lit la carte postale. encore et encore"
+      }
+     ],
+     "ending": "Heures de visite"
+    }
+   },
+   "messages": [
+    {
+     "from": "Nell",
+     "text": "Ruben. toutes les photos de Josie ont disparu de cette maison"
+    },
+    {
+     "from": "Nell",
+     "text": "pas déplacées. disparues. les clous sont encore dans les murs"
+    },
+    {
+     "from": "Ruben",
+     "text": "attends, t'es déjà chez ta mère ? ça va ?"
+    },
+    {
+     "from": "Nell",
+     "text": "cachée dans sa salle de bain. à table elle oblige tout le monde à mettre son téléphone dans un panier"
+    },
+    {
+     "from": "Nell",
+     "text": "la grande photo de famille dans l'escalier a un nouveau cadre. elle a découpé Josie. on voit encore sa manche sur le bord"
+    },
+    {
+     "from": "Ruben",
+     "text": "Nell, l'adjoint du shérif m'a dit un truc au téléphone. ta mère les a appelés elle-même. la veille du jour où j'ai signalé la disparition de Josie"
+    },
+    {
+     "from": "Nell",
+     "text": "elle m'a montré la carte postale. sur le frigo. 'Denver c'est magnifique, vous en faites pas pour moi ! J'"
+    },
+    {
+     "from": "Ruben",
+     "text": "il y a un cachet de la poste ?"
+    },
+    {
+     "from": "Nell",
+     "text": "non. pas de timbre non plus. rien"
+    },
+    {
+     "from": "Nell",
+     "text": "elle a fait deux déjeuners. le deuxième est sur un plateau. sans les croûtes. un petit gobelet en papier avec des cachets"
+    },
+    {
+     "from": "Ruben",
+     "text": "Josie mange pas les croûtes. elle les garde pour Pretzel"
+    },
+    {
+     "from": "Nell",
+     "text": "maman vient de le descendre au sous-sol. elle a une clé au poignet maintenant. sur un de ces bracelets spirale. elle porte jamais rien aux poignets"
+    },
+    {
+     "from": "Nell",
+     "text": "Ruben, quand j'avais 16 ans elle m'a enfermée toute une nuit en bas dans l'ancienne salle de batterie de papa. elle est insonorisée. elle a ouvert seulement quand j'ai demandé pardon"
+    },
+    {
+     "from": "Ruben",
+     "text": "Demande-lui où est Josie. Franchement, à table. Regarde son visage."
+    },
+    {
+     "from": "Nell",
+     "text": "ok. je lui ai demandé. 'maman, où est Josie'"
+    },
+    {
+     "from": "Nell",
+     "text": "elle a même pas arrêté de glacer le gâteau. 'pas aujourd'hui, ma chérie. c'est mon anniversaire'"
+    },
+    {
+     "from": "Nell",
+     "text": "puis elle a fait glisser la spirale de son poignet et m'a mis la clé dans la main"
+    },
+    {
+     "from": "Nell",
+     "text": "elle a dit 'les chaises pliantes sont en bas, pour quand les Pike arriveront à quatre heures. autant que tu voies.'"
+    },
+    {
+     "from": "Ruben",
+     "text": "elle VEUT que tu descendes ?"
+    },
+    {
+     "from": "Nell",
+     "text": "après la salle de batterie elle m'a fait des pancakes et on en a jamais reparlé. moi j'étais la sage. elle pense que je vais comprendre"
+    },
+    {
+     "from": "Ruben",
+     "text": "c'est elle qui a écrit la carte. elle a appelé les flics avant que quiconque demande quoi que ce soit. elle prévoit tout. alors pourquoi elle te donne la clé ?"
+    },
+    {
+     "from": "Ruben",
+     "text": "Prends la clé et descends. Si Josie est là, sors-la. Garde ton téléphone à la main."
+    },
+    {
+     "from": "Nell",
+     "text": "je descends"
+    },
+    {
+     "from": "Nell",
+     "text": "la salle de batterie a un nouveau verrou. la petite fenêtre de papa dans la porte est toujours là"
+    },
+    {
+     "from": "Nell",
+     "text": "elle est la dedans"
+    },
+    {
+     "from": "Ruben",
+     "text": "Josie ??"
+    },
+    {
+     "from": "Nell",
+     "text": "sur un lit de camp. elle a posé la main sur la vitre"
+    },
+    {
+     "from": "Nell",
+     "text": "j'ai ouvert. elle tient à peine sa tête. ses lèvres sont toutes pâles"
+    },
+    {
+     "from": "Nell",
+     "text": "elle arrête pas de murmurer pardon. pas à moi. à l'escalier"
+    },
+    {
+     "from": "Nell",
+     "text": "maman est assise sur la dernière marche en haut. elle tient la porte, c'est tout"
+    },
+    {
+     "from": "Ruben",
+     "text": "Remonte-la par l'escalier et mets-la dans ta voiture. Emmène-la toi-même aux urgences. N'attends personne."
+    },
+    {
+     "from": "Nell",
+     "text": "elle est dans la voiture. ceinture attachée. elle pleure"
+    },
+    {
+     "from": "Nell",
+     "text": "maman a pas essayé de nous arrêter. le temps que je démarre elle était au téléphone. tellement calme"
+    },
+    {
+     "from": "Ruben",
+     "text": "elle appelle qui ?"
+    },
+    {
+     "from": "Nell",
+     "text": "presque ar"
+    },
+    {
+     "from": "Ruben",
+     "text": "Nell ?"
+    },
+    {
+     "from": "Ruben",
+     "text": "??"
+    },
+    {
+     "from": "Nell",
+     "text": "un adjoint attendait déjà devant les urgences. elle a appelé la première. elle appelle toujours la première"
+    },
+    {
+     "from": "Nell",
+     "text": "elle leur a dit que je 'vais pas bien.' Josie a dit au médecin qu'elle avait pris les cachets elle-même. elle arrête pas de demander pardon"
+    },
+    {
+     "from": "Nell",
+     "text": "je suis à l'arrière de sa voiture. maman vient d'arriver. il lui a rendu la clé, couverte de mes empreintes. elle a remis la spirale à son poignet"
+    }
+   ]
+  }
+ ]
+}

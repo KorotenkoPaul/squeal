@@ -1,0 +1,629 @@
+{
+ "id": "odd-sock",
+ "title": "Odd Sock",
+ "author": "Wren Ashby",
+ "genre": "horror",
+ "fear": 3,
+ "description": "At 1 a.m. in a small Oklahoma laundromat, every dryer starts at once, though Caleb only paid for one. They're all empty. By the change machine hangs a handwritten list of rules, and next to it a corkboard covered in hundreds of single socks, each with a name and a date.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Caleb and Bea have played the same online game almost every night for two years. They've never met: he lives in a small Oklahoma town, she's in Portland. Last Christmas she mailed him socks with little frogs on the heels as a joke, and he wears them all the time. Tonight his building's dryers are still broken, so between rounds he's at Fennimore's Wash & Dry, the only place on Main Street open all night.",
+   "left": "Caleb",
+   "right": "Bea",
+   "wallpaper": [
+    "moon",
+    "clock",
+    "document",
+    "dollar"
+   ],
+   "wallpaperEndings": {
+    "matched": [
+     "key",
+     "house"
+    ],
+    "folded": [
+     "wind",
+     "window"
+    ],
+    "other": [
+     "door",
+     "couch"
+    ],
+    "paired": [
+     "music",
+     "stairs"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "Bea. every dryer in here just turned on"
+      },
+      {
+       "from": "Caleb",
+       "text": "I only paid for one"
+      },
+      {
+       "from": "Bea",
+       "text": "lol what. you're still at the laundromat?"
+      },
+      {
+       "from": "Caleb",
+       "text": "Fennimore's. building's dryers are still broken. I'm the only one here"
+      },
+      {
+       "from": "Caleb",
+       "text": "fourteen dryers and they're all going. empty. I can see through the glass"
+      },
+      {
+       "from": "Caleb",
+       "text": "even 13, and it's got OUT OF ORDER taped across the door"
+      },
+      {
+       "from": "Bea",
+       "text": "ok that's creepy. call me"
+      },
+      {
+       "from": "Caleb",
+       "text": "can't hear a thing in here. it's like standing inside a jet engine"
+      },
+      {
+       "from": "Caleb",
+       "text": "there's a sign by the change machine. marker on cardboard. AFTER MIDNIGHT"
+      },
+      {
+       "from": "Caleb",
+       "text": "\"1. if the dryers start on their own, don't open any door till they stop.\""
+      },
+      {
+       "from": "Bea",
+       "text": "who makes a rule for that"
+      },
+      {
+       "from": "Caleb",
+       "text": "my load's in 6. it just buzzed. my keys are in my jeans"
+      },
+      {
+       "from": "Caleb",
+       "text": "sign doesn't say how long they run"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Keep 6 shut. Wait them out.",
+       "next": "wait"
+      },
+      {
+       "text": "Open 6, grab your keys, get out.",
+       "next": "grab"
+      }
+     ]
+    },
+    "wait": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "ok. waiting. more on the sign: \"2. count your socks. 3. if one is missing, don't look for it.\""
+      },
+      {
+       "from": "Bea",
+       "text": "look for it where??"
+      },
+      {
+       "from": "Caleb",
+       "text": "\"4. pin the other one to the board and go home.\" the board's by 13. hundreds of single socks. masking tape on each one. a name and a date"
+      },
+      {
+       "from": "Bea",
+       "text": "hang on. looking up your laundromat"
+      },
+      {
+       "from": "Caleb",
+       "text": "Bea. 7's empty but there's a sock going around in it. gray. frog on the heel"
+      },
+      {
+       "from": "Caleb",
+       "text": "they stopped. all at once. got my stuff out of 6. only one frog sock. and 13's door is open an inch"
+      },
+      {
+       "from": "Bea",
+       "text": "2009. a man went back into Fennimore's late for a sock. they found his clothes in a dryer. folded"
+      },
+      {
+       "from": "Caleb",
+       "text": "folded?"
+      },
+      {
+       "from": "Bea",
+       "text": "2014. a woman took the other one home. her clothes were folded in her own dryer. still running"
+      },
+      {
+       "from": "Caleb",
+       "text": "mine's right up against 7's glass. nothing's moving in here"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Let it go. Pin the other one and leave.",
+       "next": "pin"
+      },
+      {
+       "text": "Grab it. Nothing's moving.",
+       "next": "reach"
+      }
+     ]
+    },
+    "grab": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "ok. going"
+      },
+      {
+       "from": "Caleb",
+       "text": "it pulled back"
+      },
+      {
+       "from": "Bea",
+       "text": "what did??"
+      },
+      {
+       "from": "Caleb",
+       "text": "something in the drum had hold of my clothes. I yanked. slammed the door"
+      },
+      {
+       "from": "Caleb",
+       "text": "they all stopped. dead quiet. I've got my keys"
+      },
+      {
+       "from": "Caleb",
+       "text": "rest of the sign: \"2. count your socks. 3. if one is missing, don't look for it.\""
+      },
+      {
+       "from": "Caleb",
+       "text": "counted. nine socks. one of the frog socks you sent me is gone"
+      },
+      {
+       "from": "Caleb",
+       "text": "\"4. pin the other one to the board and go home.\" board's by 13. hundreds of single socks pinned up. a name and a date on each"
+      },
+      {
+       "from": "Bea",
+       "text": "by 13? the out of order one?"
+      },
+      {
+       "from": "Caleb",
+       "text": "its door's open an inch now. home's four blocks"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Pin the other one. Do what it says.",
+       "next": "pin"
+      },
+      {
+       "text": "Forget the board. Go home.",
+       "next": "home"
+      }
+     ]
+    },
+    "pin": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "at the board. pinned it. wrote CALEB on the tape"
+      },
+      {
+       "from": "Caleb",
+       "text": "they're starting up again. all of them"
+      },
+      {
+       "from": "Caleb",
+       "text": "13's door just swung open"
+      },
+      {
+       "from": "Caleb",
+       "text": "a sleeve. empty. feeling along the floor toward the board"
+      },
+      {
+       "from": "Caleb",
+       "text": "it touched a dryer sheet on the floor. the sheet's gone. pulled in"
+      },
+      {
+       "from": "Bea",
+       "text": "don't let it touch you. it wants the sock, not you"
+      },
+      {
+       "from": "Caleb",
+       "text": "it's right by my foot. I could kick 13 shut on it"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Don't touch it. Walk out.",
+       "next": "matched"
+      },
+      {
+       "text": "Kick the door shut on it.",
+       "next": "folded"
+      }
+     ]
+    },
+    "reach": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "opening 7"
+      },
+      {
+       "from": "Caleb",
+       "text": "got it. it won't come. something's holding the other end"
+      },
+      {
+       "from": "Bea",
+       "text": "Caleb let go"
+      },
+      {
+       "from": "Caleb",
+       "text": "if it keeps this one it comes for the other one. like that woman"
+      },
+      {
+       "from": "Caleb",
+       "text": "it's YOUR sock. it's almost out"
+      },
+      {
+       "from": "Caleb",
+       "text": "1 just started. now 2. they're coming down the row"
+      },
+      {
+       "from": "Caleb",
+       "text": "my arm's in 7 up to the elbow"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Let go and run.",
+       "next": "other"
+      },
+      {
+       "text": "Pull. End it here.",
+       "next": "folded"
+      }
+     ]
+    },
+    "home": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "home. the other frog sock's on my table"
+      },
+      {
+       "from": "Caleb",
+       "text": "earbuds in, nothing playing. not calling. I need to hear it if they start"
+      },
+      {
+       "from": "Bea",
+       "text": "found two stories. 2009, a man went back into Fennimore's for a sock. they found his clothes in a dryer. folded"
+      },
+      {
+       "from": "Bea",
+       "text": "2014, a woman took the other one home. they found her clothes folded in her own dryer. still running"
+      },
+      {
+       "from": "Caleb",
+       "text": "our dryers are in the basement. broken. unplugged for a month"
+      },
+      {
+       "from": "Caleb",
+       "text": "I can hear them through the floor. right under me"
+      },
+      {
+       "from": "Caleb",
+       "text": "they're running"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Go down and feed it the sock.",
+       "next": "paired"
+      },
+      {
+       "text": "Stay upstairs. Don't go near them.",
+       "next": "other"
+      }
+     ]
+    },
+    "matched": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "walking. not looking back"
+      },
+      {
+       "from": "Caleb",
+       "text": "outside. it's so quiet out here"
+      },
+      {
+       "from": "Bea",
+       "text": "are you ok??"
+      },
+      {
+       "from": "Caleb",
+       "text": "home. counted everything twice. nothing's missing"
+      },
+      {
+       "from": "Caleb",
+       "text": "slept till noon. landlord texted. the basement finally got dryers"
+      },
+      {
+       "from": "Caleb",
+       "text": "used ones. from Fennimore's. they're putting in new"
+      },
+      {
+       "from": "Caleb",
+       "text": "one still has the number on the door. 13"
+      }
+     ],
+     "ending": "Matched"
+    },
+    "folded": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "it's warm"
+      },
+      {
+       "from": "Bea",
+       "text": "Caleb??"
+      },
+      {
+       "from": "Caleb",
+       "text": "it's so careful. like it's folding a shirt"
+      },
+      {
+       "from": "Bea",
+       "text": "CALEB"
+      },
+      {
+       "from": "Bea",
+       "text": "answer me"
+      }
+     ],
+     "ending": "Folded"
+    },
+    "other": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "chain's on. I'm on the floor against the door"
+      },
+      {
+       "from": "Caleb",
+       "text": "it's dead quiet. not calling. I want to hear it if anything moves"
+      },
+      {
+       "from": "Caleb",
+       "text": "something just slid under my door"
+      },
+      {
+       "from": "Caleb",
+       "text": "the frog sock. the one it took. it's warm"
+      },
+      {
+       "from": "Bea",
+       "text": "so it gave it back?? is it over?"
+      },
+      {
+       "from": "Caleb",
+       "text": "the one I had is gone. it was right on the table"
+      },
+      {
+       "from": "Caleb",
+       "text": "Bea. I'm wearing them. both. I never put them on"
+      }
+     ],
+     "ending": "The Other One"
+    },
+    "paired": {
+     "messages": [
+      {
+       "from": "Caleb",
+       "text": "going down"
+      },
+      {
+       "from": "Caleb",
+       "text": "three dryers running. all empty"
+      },
+      {
+       "from": "Caleb",
+       "text": "opened the middle one, threw the sock in, slammed it"
+      },
+      {
+       "from": "Caleb",
+       "text": "they stopped"
+      },
+      {
+       "from": "Bea",
+       "text": "it took it? you're done?"
+      },
+      {
+       "from": "Caleb",
+       "text": "my left earbud's gone. it was in my ear"
+      },
+      {
+       "from": "Caleb",
+       "text": "I can hear the dryer in the right one"
+      }
+     ],
+     "ending": "Paired"
+    }
+   },
+   "messages": [
+    {
+     "from": "Caleb",
+     "text": "Bea. every dryer in here just turned on"
+    },
+    {
+     "from": "Caleb",
+     "text": "I only paid for one"
+    },
+    {
+     "from": "Bea",
+     "text": "lol what. you're still at the laundromat?"
+    },
+    {
+     "from": "Caleb",
+     "text": "Fennimore's. building's dryers are still broken. I'm the only one here"
+    },
+    {
+     "from": "Caleb",
+     "text": "fourteen dryers and they're all going. empty. I can see through the glass"
+    },
+    {
+     "from": "Caleb",
+     "text": "even 13, and it's got OUT OF ORDER taped across the door"
+    },
+    {
+     "from": "Bea",
+     "text": "ok that's creepy. call me"
+    },
+    {
+     "from": "Caleb",
+     "text": "can't hear a thing in here. it's like standing inside a jet engine"
+    },
+    {
+     "from": "Caleb",
+     "text": "there's a sign by the change machine. marker on cardboard. AFTER MIDNIGHT"
+    },
+    {
+     "from": "Caleb",
+     "text": "\"1. if the dryers start on their own, don't open any door till they stop.\""
+    },
+    {
+     "from": "Bea",
+     "text": "who makes a rule for that"
+    },
+    {
+     "from": "Caleb",
+     "text": "my load's in 6. it just buzzed. my keys are in my jeans"
+    },
+    {
+     "from": "Caleb",
+     "text": "sign doesn't say how long they run"
+    },
+    {
+     "from": "Bea",
+     "text": "Keep 6 shut. Wait them out."
+    },
+    {
+     "from": "Caleb",
+     "text": "ok. waiting. more on the sign: \"2. count your socks. 3. if one is missing, don't look for it.\""
+    },
+    {
+     "from": "Bea",
+     "text": "look for it where??"
+    },
+    {
+     "from": "Caleb",
+     "text": "\"4. pin the other one to the board and go home.\" the board's by 13. hundreds of single socks. masking tape on each one. a name and a date"
+    },
+    {
+     "from": "Bea",
+     "text": "hang on. looking up your laundromat"
+    },
+    {
+     "from": "Caleb",
+     "text": "Bea. 7's empty but there's a sock going around in it. gray. frog on the heel"
+    },
+    {
+     "from": "Caleb",
+     "text": "they stopped. all at once. got my stuff out of 6. only one frog sock. and 13's door is open an inch"
+    },
+    {
+     "from": "Bea",
+     "text": "2009. a man went back into Fennimore's late for a sock. they found his clothes in a dryer. folded"
+    },
+    {
+     "from": "Caleb",
+     "text": "folded?"
+    },
+    {
+     "from": "Bea",
+     "text": "2014. a woman took the other one home. her clothes were folded in her own dryer. still running"
+    },
+    {
+     "from": "Caleb",
+     "text": "mine's right up against 7's glass. nothing's moving in here"
+    },
+    {
+     "from": "Bea",
+     "text": "Let it go. Pin the other one and leave."
+    },
+    {
+     "from": "Caleb",
+     "text": "at the board. pinned it. wrote CALEB on the tape"
+    },
+    {
+     "from": "Caleb",
+     "text": "they're starting up again. all of them"
+    },
+    {
+     "from": "Caleb",
+     "text": "13's door just swung open"
+    },
+    {
+     "from": "Caleb",
+     "text": "a sleeve. empty. feeling along the floor toward the board"
+    },
+    {
+     "from": "Caleb",
+     "text": "it touched a dryer sheet on the floor. the sheet's gone. pulled in"
+    },
+    {
+     "from": "Bea",
+     "text": "don't let it touch you. it wants the sock, not you"
+    },
+    {
+     "from": "Caleb",
+     "text": "it's right by my foot. I could kick 13 shut on it"
+    },
+    {
+     "from": "Bea",
+     "text": "Don't touch it. Walk out."
+    },
+    {
+     "from": "Caleb",
+     "text": "walking. not looking back"
+    },
+    {
+     "from": "Caleb",
+     "text": "outside. it's so quiet out here"
+    },
+    {
+     "from": "Bea",
+     "text": "are you ok??"
+    },
+    {
+     "from": "Caleb",
+     "text": "home. counted everything twice. nothing's missing"
+    },
+    {
+     "from": "Caleb",
+     "text": "slept till noon. landlord texted. the basement finally got dryers"
+    },
+    {
+     "from": "Caleb",
+     "text": "used ones. from Fennimore's. they're putting in new"
+    },
+    {
+     "from": "Caleb",
+     "text": "one still has the number on the door. 13"
+    }
+   ]
+  }
+ ]
+}

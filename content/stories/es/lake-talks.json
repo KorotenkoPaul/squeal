@@ -1,0 +1,617 @@
+{
+  "id": "lake-talks",
+  "title": "El lago habla",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 4,
+  "description": "A dos millas de la orilla, en un lago helado de Dakota del Norte, el agujero de pesca de Danny se ilumina desde abajo. No debería haber nadie ahí abajo. El hombre que le alquiló la cabaña dejó tres reglas antes de irse, y esta noche el hielo no deja de retumbar.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Cada febrero se levanta un pueblo de cabañas de pesca a dos millas de la orilla en el Devils Lake, en Dakota del Norte: casetas de contrachapado con agujeros en el suelo y en el hielo, que se alquilan por noches. Danny se tomó su primer fin de semana libre en meses para pasarlo solo en una. Hace veintidós grados bajo cero, Fahrenheit. Su compañera Tasha trabaja el turno de noche de carga en la ciudad y almuerza a las 2 de la madrugada.",
+      "left": "Danny",
+      "right": "Tasha",
+      "wallpaper": [
+        "lamp",
+        "moon",
+        "tent",
+        "wind"
+      ],
+      "wallpaperEndings": {
+        "bare": [
+          "bulb",
+          "hourglass"
+        ],
+        "sleeper": [
+          "couch",
+          "door"
+        ],
+        "reeled": [
+          "rattle",
+          "lock"
+        ],
+        "delivered": [
+          "sms",
+          "phone"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "Tasha ¿sigues en el descanso?"
+            },
+            {
+              "from": "Tasha",
+              "text": "almuerzo de las 2 en la sala de descanso. vidorra. ¿qué tal el lago?"
+            },
+            {
+              "from": "Danny",
+              "text": "hay una luz bajo el hielo. mi agujero de pesca acaba de encenderse desde abajo"
+            },
+            {
+              "from": "Tasha",
+              "text": "jaja es el reflejo de tu lámpara"
+            },
+            {
+              "from": "Danny",
+              "text": "la lámpara está detrás de mí. esto sube desde muy hondo. y se mueve"
+            },
+            {
+              "from": "Danny",
+              "text": "no puedo llamarte. Gus dijo que el sonido viaja millas bajo el hielo. nada de hablar en voz alta después de oscurecer"
+            },
+            {
+              "from": "Tasha",
+              "text": "¿quién es Gus?"
+            },
+            {
+              "from": "Danny",
+              "text": "el tipo que me alquiló la cabaña. me dejó a 2 millas a las 6, vuelve por mí a las 7 de la mañana. la única otra cabaña de aquí es de un viejo, Walt, a 50 yardas"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus me dejó 3 reglas. me reí de él. una: tapa tus agujeros cuando duermas"
+            },
+            {
+              "from": "Tasha",
+              "text": "¿por qué?"
+            },
+            {
+              "from": "Danny",
+              "text": "no lo dijo. dos: si una línea se pone pesada y muerta, córtala. nunca la recojas"
+            },
+            {
+              "from": "Danny",
+              "text": "hace 20 min la mía se puso pesada. sin picada. solo peso. como si alguien sujetara el otro extremo. la corté. entonces el agujero se encendió"
+            },
+            {
+              "from": "Tasha",
+              "text": "danny ¿cuál es la tercera?"
+            },
+            {
+              "from": "Danny",
+              "text": "si el lago empieza a hablar, apaga tu luz"
+            },
+            {
+              "from": "Tasha",
+              "text": "¿¿el lago HABLA??"
+            },
+            {
+              "from": "Danny",
+              "text": "retumba. como un trueno bajo tus pies. Gus dijo que solo habla así cada pocos años, y esas noches no se deja ninguna luz encendida. la última vez fue en el '98"
+            },
+            {
+              "from": "Danny",
+              "text": "la luz está justo debajo de mi agujero ahora. la tapa es un cuadrado de contrachapado. encima, como la tapa de una olla"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Haz lo que dijo Gus. Tapas puestas, lámpara apagada.",
+              "next": "dark"
+            },
+            {
+              "text": "No te sientes sobre ese agujero. Sal y ve con Walt.",
+              "next": "walk"
+            }
+          ]
+        },
+        "dark": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "tapas puestas. contrachapado sobre el agujero de arpón junto a la puerta, ese mide 2 pies por 3. tapita en el redondo junto a la litera. lámpara apagada"
+            },
+            {
+              "from": "Danny",
+              "text": "sentado a oscuras. el resplandor se cuela alrededor del contrachapado. ahora se está alejando"
+            },
+            {
+              "from": "Danny",
+              "text": "lo veo por la ventana. se desliza bajo el hielo hacia la cabaña de Walt. su lámpara es la única luz en el lago"
+            },
+            {
+              "from": "Tasha",
+              "text": "danny. lo busqué. 1998. un tipo desapareció allá una noche en que el lago retumbaba. su cabaña estaba cerrada por dentro. lámpara encendida. nadie dentro"
+            },
+            {
+              "from": "Tasha",
+              "text": "carrete enrollado hasta el fondo. sin anzuelo"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus dijo que Walt no sigue reglas. 40 años aquí, lámpara encendida, líneas al agua. nunca ha vivido una noche como esta"
+            },
+            {
+              "from": "Danny",
+              "text": "la luz está bajo la cabaña de Walt ahora. y sus agujeros están abiertos"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Vuelve a encender tu lámpara. Atráela hacia ti. Tus agujeros están tapados.",
+              "next": "lure"
+            },
+            {
+              "text": "Ve a despertar a Walt. Camina despacio.",
+              "next": "walt"
+            }
+          ]
+        },
+        "walk": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "voy. dejo mi lámpara encendida ahí dentro por si se queda"
+            },
+            {
+              "from": "Danny",
+              "text": "afuera. 22 bajo cero. la linterna frontal está en mi bolsillo, apagada. el hielo está barrido aquí. negro. puedo ver hacia dentro"
+            },
+            {
+              "from": "Danny",
+              "text": "Tasha salió de debajo de mi cabaña. está debajo de mí"
+            },
+            {
+              "from": "Danny",
+              "text": "dejó la lámpara. quiere más los pasos. me paro, se para"
+            },
+            {
+              "from": "Tasha",
+              "text": "te oye. deja de caminar"
+            },
+            {
+              "from": "Danny",
+              "text": "la lámpara de Walt está a 25 yardas. podría correr"
+            },
+            {
+              "from": "Danny",
+              "text": "o me quedo aquí sobre hielo negro a oscuras a 22 bajo cero hasta que me pierda"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Corre hacia Walt. 25 yardas, puedes lograrlo.",
+              "next": "walt"
+            },
+            {
+              "text": "Quédate quieto. No te muevas hasta que te pierda.",
+              "next": "still"
+            }
+          ]
+        },
+        "lure": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "lámpara encendida otra vez"
+            },
+            {
+              "from": "Danny",
+              "text": "volvió. se deslizó justo bajo mi suelo. la lámpara de Walt sigue encendida y no hay nada debajo. está bien"
+            },
+            {
+              "from": "Danny",
+              "text": "está bajo el agujero de la litera. la tapita golpea. toc. toc"
+            },
+            {
+              "from": "Tasha",
+              "text": "quiere subir adonde está la luz"
+            },
+            {
+              "from": "Danny",
+              "text": "si apago la lámpara vuelve con Walt. podría sentarme en la tapa hasta las 7. peso 190 libras"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Apaga la lámpara. Lanza tu linterna frontal, encendida, por la puerta, lejos, sobre el hielo liso. Allí no hay ningún agujero.",
+              "next": "bare"
+            },
+            {
+              "text": "Siéntate en la tapa. Deja la lámpara encendida por Walt.",
+              "next": "sleeper"
+            }
+          ]
+        },
+        "walt": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "en casa de Walt. la puerta no estaba cerrada con llave"
+            },
+            {
+              "from": "Danny",
+              "text": "duerme en una silla plegable. los audífonos están en la mesa. radio bajita. los dos agujeros abiertos, uno es un agujero grande de arpón"
+            },
+            {
+              "from": "Danny",
+              "text": "el agujero grande justo bajo su lámpara está iluminado desde abajo. fue directo a la luz"
+            },
+            {
+              "from": "Danny",
+              "text": "su carrete está girando. despacio. la línea baja"
+            },
+            {
+              "from": "Danny",
+              "text": "la corté con su cuchillo de filetear. el carrete se paró. la luz no. está subiendo"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Apaga su lámpara y su radio. Lanza tu linterna frontal, encendida, por la puerta sobre el hielo liso.",
+              "next": "bare"
+            },
+            {
+              "text": "Despierta a Walt. Cuarenta años aquí, sabrá qué hacer.",
+              "next": "reeled"
+            }
+          ]
+        },
+        "still": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "parado"
+            },
+            {
+              "from": "Danny",
+              "text": "ella también se paró. justo bajo mis botas. no siento la cara"
+            },
+            {
+              "from": "Tasha",
+              "text": "¿tu teléfono está en silencio?"
+            },
+            {
+              "from": "Danny",
+              "text": "vibración. pantalla al mínimo. Tasha el lago acaba de retumbar. una grieta pasó corriendo justo a mi lado. 15 pies. sube agua por ella"
+            },
+            {
+              "from": "Danny",
+              "text": "la luz se desliza hacia la grieta"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Enciende tu linterna frontal y lánzala lo más lejos que puedas hacia el otro lado. Cuando vaya por la luz, camina.",
+              "next": "bare"
+            },
+            {
+              "text": "No te muevas. No hagas ruido. Está oscuro. No puede verte.",
+              "next": "delivered"
+            }
+          ]
+        },
+        "bare": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "la lancé. patinó muy lejos sobre el hielo liso. sigue encendida"
+            },
+            {
+              "from": "Danny",
+              "text": "el resplandor pasó justo bajo mí. hacia ella. despacio"
+            },
+            {
+              "from": "Danny",
+              "text": "está bajo la linterna. allí no hay agujero. lo oigo golpear el hielo desde abajo"
+            },
+            {
+              "from": "Danny",
+              "text": "de vuelta adentro. oscuro. sin hacer ruido hasta las 7"
+            },
+            {
+              "from": "Danny",
+              "text": "llegó Gus. ya salió el sol. Walt se durmió durante todo"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus fue a buscar mi linterna frontal. hay una mano bajo el hielo donde estaba. dedos extendidos. pegada a la luz toda la noche"
+            },
+            {
+              "from": "Danny",
+              "text": "el hielo alrededor está rayado de blanco. desde abajo. Gus dice que el deshielo es en abril"
+            },
+            {
+              "from": "Danny",
+              "text": "dice que después de eso ya no necesitará agujeros"
+            }
+          ],
+          "ending": "Hielo liso"
+        },
+        "sleeper": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "sobre la tapa. lámpara encendida"
+            },
+            {
+              "from": "Danny",
+              "text": "los golpes pararon"
+            },
+            {
+              "from": "Danny",
+              "text": "el contrachapado del agujero del suelo junto a la puerta acaba de deslizarse"
+            },
+            {
+              "from": "Tasha",
+              "text": "DANNY"
+            },
+            {
+              "from": "Danny",
+              "text": "sube luz por la rendija. dedos en el borde"
+            },
+            {
+              "from": "Danny",
+              "text": "está entre la puerta y yo"
+            },
+            {
+              "from": "Danny",
+              "text": "es tan alto que la lámpara le llega al pecho"
+            }
+          ],
+          "ending": "La cabaña del durmiente"
+        },
+        "reeled": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "lo sacudí. se despertó gritando ¿QUIÉN ES? tan fuerte"
+            },
+            {
+              "from": "Danny",
+              "text": "vio su línea cortada y se puso furioso. me llamó ladrón. está echando otra"
+            },
+            {
+              "from": "Danny",
+              "text": "Tasha se la llevó antes de tocar el fondo"
+            },
+            {
+              "from": "Danny",
+              "text": "clavó el anzuelo. se ríe. el más grande de su vida"
+            },
+            {
+              "from": "Danny",
+              "text": "la luz sube por el agujero. corrí"
+            },
+            {
+              "from": "Danny",
+              "text": "llegó Gus. ya salió el sol. fuimos hasta allá. la lámpara de Walt sigue encendida. la puerta está cerrada por dentro"
+            },
+            {
+              "from": "Danny",
+              "text": "por la ventana su carrete está enrollado hasta el fondo. nadie en la silla"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus no quiere abrirla. dice que lo que la cerró quiere la luz"
+            }
+          ],
+          "ending": "Recogido"
+        },
+        "delivered": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "no me muevo"
+            },
+            {
+              "from": "Danny",
+              "text": "la luz entró en la grieta. está subiendo"
+            },
+            {
+              "from": "Danny",
+              "text": "salió. sobre el hielo. su luz se apagó"
+            },
+            {
+              "from": "Danny",
+              "text": "no la veo. la oigo. mojada. chasqueando. como pies descalzos"
+            },
+            {
+              "from": "Danny",
+              "text": "está justo a mi lado. goteando. escuchando"
+            },
+            {
+              "from": "Danny",
+              "text": "dejo el teléfono sobre el hielo. las manos están muertas"
+            },
+            {
+              "from": "Danny",
+              "text": "no contestes"
+            },
+            {
+              "from": "Tasha",
+              "text": "ok"
+            }
+          ],
+          "ending": "Entregado"
+        }
+      },
+      "messages": [
+        {
+          "from": "Danny",
+          "text": "Tasha ¿sigues en el descanso?"
+        },
+        {
+          "from": "Tasha",
+          "text": "almuerzo de las 2 en la sala de descanso. vidorra. ¿qué tal el lago?"
+        },
+        {
+          "from": "Danny",
+          "text": "hay una luz bajo el hielo. mi agujero de pesca acaba de encenderse desde abajo"
+        },
+        {
+          "from": "Tasha",
+          "text": "jaja es el reflejo de tu lámpara"
+        },
+        {
+          "from": "Danny",
+          "text": "la lámpara está detrás de mí. esto sube desde muy hondo. y se mueve"
+        },
+        {
+          "from": "Danny",
+          "text": "no puedo llamarte. Gus dijo que el sonido viaja millas bajo el hielo. nada de hablar en voz alta después de oscurecer"
+        },
+        {
+          "from": "Tasha",
+          "text": "¿quién es Gus?"
+        },
+        {
+          "from": "Danny",
+          "text": "el tipo que me alquiló la cabaña. me dejó a 2 millas a las 6, vuelve por mí a las 7 de la mañana. la única otra cabaña de aquí es de un viejo, Walt, a 50 yardas"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus me dejó 3 reglas. me reí de él. una: tapa tus agujeros cuando duermas"
+        },
+        {
+          "from": "Tasha",
+          "text": "¿por qué?"
+        },
+        {
+          "from": "Danny",
+          "text": "no lo dijo. dos: si una línea se pone pesada y muerta, córtala. nunca la recojas"
+        },
+        {
+          "from": "Danny",
+          "text": "hace 20 min la mía se puso pesada. sin picada. solo peso. como si alguien sujetara el otro extremo. la corté. entonces el agujero se encendió"
+        },
+        {
+          "from": "Tasha",
+          "text": "danny ¿cuál es la tercera?"
+        },
+        {
+          "from": "Danny",
+          "text": "si el lago empieza a hablar, apaga tu luz"
+        },
+        {
+          "from": "Tasha",
+          "text": "¿¿el lago HABLA??"
+        },
+        {
+          "from": "Danny",
+          "text": "retumba. como un trueno bajo tus pies. Gus dijo que solo habla así cada pocos años, y esas noches no se deja ninguna luz encendida. la última vez fue en el '98"
+        },
+        {
+          "from": "Danny",
+          "text": "la luz está justo debajo de mi agujero ahora. la tapa es un cuadrado de contrachapado. encima, como la tapa de una olla"
+        },
+        {
+          "from": "Tasha",
+          "text": "Haz lo que dijo Gus. Tapas puestas, lámpara apagada."
+        },
+        {
+          "from": "Danny",
+          "text": "tapas puestas. contrachapado sobre el agujero de arpón junto a la puerta, ese mide 2 pies por 3. tapita en el redondo junto a la litera. lámpara apagada"
+        },
+        {
+          "from": "Danny",
+          "text": "sentado a oscuras. el resplandor se cuela alrededor del contrachapado. ahora se está alejando"
+        },
+        {
+          "from": "Danny",
+          "text": "lo veo por la ventana. se desliza bajo el hielo hacia la cabaña de Walt. su lámpara es la única luz en el lago"
+        },
+        {
+          "from": "Tasha",
+          "text": "danny. lo busqué. 1998. un tipo desapareció allá una noche en que el lago retumbaba. su cabaña estaba cerrada por dentro. lámpara encendida. nadie dentro"
+        },
+        {
+          "from": "Tasha",
+          "text": "carrete enrollado hasta el fondo. sin anzuelo"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus dijo que Walt no sigue reglas. 40 años aquí, lámpara encendida, líneas al agua. nunca ha vivido una noche como esta"
+        },
+        {
+          "from": "Danny",
+          "text": "la luz está bajo la cabaña de Walt ahora. y sus agujeros están abiertos"
+        },
+        {
+          "from": "Tasha",
+          "text": "Vuelve a encender tu lámpara. Atráela hacia ti. Tus agujeros están tapados."
+        },
+        {
+          "from": "Danny",
+          "text": "lámpara encendida otra vez"
+        },
+        {
+          "from": "Danny",
+          "text": "volvió. se deslizó justo bajo mi suelo. la lámpara de Walt sigue encendida y no hay nada debajo. está bien"
+        },
+        {
+          "from": "Danny",
+          "text": "está bajo el agujero de la litera. la tapita golpea. toc. toc"
+        },
+        {
+          "from": "Tasha",
+          "text": "quiere subir adonde está la luz"
+        },
+        {
+          "from": "Danny",
+          "text": "si apago la lámpara vuelve con Walt. podría sentarme en la tapa hasta las 7. peso 190 libras"
+        },
+        {
+          "from": "Tasha",
+          "text": "Apaga la lámpara. Lanza tu linterna frontal, encendida, por la puerta, lejos, sobre el hielo liso. Allí no hay ningún agujero."
+        },
+        {
+          "from": "Danny",
+          "text": "la lancé. patinó muy lejos sobre el hielo liso. sigue encendida"
+        },
+        {
+          "from": "Danny",
+          "text": "el resplandor pasó justo bajo mí. hacia ella. despacio"
+        },
+        {
+          "from": "Danny",
+          "text": "está bajo la linterna. allí no hay agujero. lo oigo golpear el hielo desde abajo"
+        },
+        {
+          "from": "Danny",
+          "text": "de vuelta adentro. oscuro. sin hacer ruido hasta las 7"
+        },
+        {
+          "from": "Danny",
+          "text": "llegó Gus. ya salió el sol. Walt se durmió durante todo"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus fue a buscar mi linterna frontal. hay una mano bajo el hielo donde estaba. dedos extendidos. pegada a la luz toda la noche"
+        },
+        {
+          "from": "Danny",
+          "text": "el hielo alrededor está rayado de blanco. desde abajo. Gus dice que el deshielo es en abril"
+        },
+        {
+          "from": "Danny",
+          "text": "dice que después de eso ya no necesitará agujeros"
+        }
+      ]
+    }
+  ]
+}

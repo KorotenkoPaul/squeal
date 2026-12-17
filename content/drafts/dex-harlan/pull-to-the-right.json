@@ -1,0 +1,686 @@
+{
+ "id": "pull-to-the-right",
+ "title": "Pull to the Right",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 4,
+ "description": "Police lights flash in Nora's mirror on the darkest stretch of Route 47. The car behind her says it's the law. Her 911 call keeps dropping, her gas light is on, and her brother is thirty miles away with nothing but a phone.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Nora closes the bar in Granger at one in the morning and drives home on Route 47: thirteen miles of state forest, one bar of signal if you're lucky. Her brother Cal makes her text him when she gets in. Tonight she texts him early.",
+   "left": "Nora",
+   "right": "Cal",
+   "wallpaper": [
+    "car",
+    "road",
+    "phone",
+    "moon"
+   ],
+   "wallpaperEndings": {
+    "back_seat": [
+     "lock"
+    ],
+    "real_badge": [
+     "star",
+     "shards"
+    ],
+    "mile38": [
+     "compass",
+     "tree"
+    ],
+    "house_key": [
+     "key",
+     "house"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "Cal there are police lights behind me"
+      },
+      {
+       "from": "Nora",
+       "text": "I'm not pulling over"
+      },
+      {
+       "from": "Cal",
+       "text": "what?? why not"
+      },
+      {
+       "from": "Nora",
+       "text": "it's not a cop car. gray sedan, like an old cop car, light stuck on the dash, no front plate"
+      },
+      {
+       "from": "Nora",
+       "text": "mile 34 on route 47. middle of the forest. 911 dropped twice"
+      },
+      {
+       "from": "Cal",
+       "text": "I'm calling them from here. keep driving"
+      },
+      {
+       "from": "Nora",
+       "text": "he's on the loudspeaker. \"rear light out. pull to the right\""
+      },
+      {
+       "from": "Nora",
+       "text": "I fixed that taillight on Monday"
+      },
+      {
+       "from": "Nora",
+       "text": "and the gas light's on. 9 miles left. the Gas-N-Go is 13. phone's at 11%"
+      },
+      {
+       "from": "Cal",
+       "text": "911 says no county car on 47. could be state police, they're checking. hazards on, drive slow"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora remember the woman who went missing on 47 in March? car at the mile 38 pull-off. keys in it"
+      },
+      {
+       "from": "Nora",
+       "text": "spotlight in my mirror. I can't see. what do I do"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Don't stop. Hazards on, keep it at 40, head for the Gas-N-Go.",
+       "next": "drive"
+      },
+      {
+       "text": "Pull over. Doors locked, window down one inch. Make him show a badge.",
+       "next": "stop"
+      }
+     ]
+    },
+    "drive": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "hazards on. 40"
+      },
+      {
+       "from": "Nora",
+       "text": "he pulled up next to me"
+      },
+      {
+       "from": "Nora",
+       "text": "just looking at me"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora?"
+      },
+      {
+       "from": "Nora",
+       "text": "he dropped back. killed his lights. turned around"
+      },
+      {
+       "from": "Cal",
+       "text": "state police has nobody on 47. he's fake. a deputy named Haines is coming from Granger. 20 min"
+      },
+      {
+       "from": "Nora",
+       "text": "car's dying. mile 42. I'm on the shoulder"
+      },
+      {
+       "from": "Nora",
+       "text": "headlights behind me. crawling. no police lights"
+      },
+      {
+       "from": "Nora",
+       "text": "Cal"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Lock it, lights off, get down low. Don't open for anyone but the deputy.",
+       "next": "knock_d"
+      },
+      {
+       "text": "Get out and run into the trees. Now, before he gets there.",
+       "next": "woods_d"
+      }
+     ]
+    },
+    "stop": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "stopped. doors locked. window down an inch"
+      },
+      {
+       "from": "Nora",
+       "text": "his radio's going. I can hear dispatch. a woman saying route 47"
+      },
+      {
+       "from": "Nora",
+       "text": "he's at my window. badge on the glass. Deputy Rourke"
+      },
+      {
+       "from": "Cal",
+       "text": "hold on"
+      },
+      {
+       "from": "Cal",
+       "text": "there's no Deputy Rourke. one deputy on tonight, Haines, and he's 20 min out"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora it's not a cop"
+      },
+      {
+       "from": "Nora",
+       "text": "he says step out of the vehicle"
+      },
+      {
+       "from": "Nora",
+       "text": "he's pulling my door handle"
+      },
+      {
+       "from": "Nora",
+       "text": "6%"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Floor it. Go. Right now.",
+       "next": "woods_s"
+      },
+      {
+       "text": "Tell him you're on with 911 and a deputy's coming. Don't move.",
+       "next": "knock_s"
+      }
+     ]
+    },
+    "knock_d": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "locked. lights off. lying across the seats"
+      },
+      {
+       "from": "Nora",
+       "text": "he stopped behind me. NOW the lights come on"
+      },
+      {
+       "from": "Nora",
+       "text": "knocking on my window. says he's Deputy Haines. dispatch sent him"
+      },
+      {
+       "from": "Cal",
+       "text": "Haines is the name dispatch gave me"
+      },
+      {
+       "from": "Nora",
+       "text": "spotlight's in my eyes. can't see his car. but his radio's on. same dispatcher"
+      },
+      {
+       "from": "Nora",
+       "text": "he says \"ma'am, the guy who was following you is in the trees. I need you in my car NOW\""
+      },
+      {
+       "from": "Nora",
+       "text": "2%. if I wait for dispatch my phone dies"
+      }
+     ],
+     "choices": [
+      {
+       "text": "It's Haines. Get in his car before your phone dies.",
+       "next": "back_seat"
+      },
+      {
+       "text": "Don't open. Hold on, I'm getting dispatch to radio Haines and ask where he is.",
+       "next": "real_badge"
+      }
+     ]
+    },
+    "knock_s": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "told him. he just stood there. then \"drive safe, ma'am.\" walked back and drove off south"
+      },
+      {
+       "from": "Nora",
+       "text": "driving. hazards on. shaking"
+      },
+      {
+       "from": "Nora",
+       "text": "car died at mile 42"
+      },
+      {
+       "from": "Nora",
+       "text": "lights pulling up behind me. a man knocking. says he's Deputy Haines"
+      },
+      {
+       "from": "Nora",
+       "text": "he's talking low. spotlight right in my face"
+      },
+      {
+       "from": "Nora",
+       "text": "Cal I can't tell if it's the same voice"
+      },
+      {
+       "from": "Nora",
+       "text": "he says \"ma'am, the man who stopped you is in the trees. I need you in my car NOW\""
+      },
+      {
+       "from": "Nora",
+       "text": "2%. if I wait for dispatch my phone dies"
+      }
+     ],
+     "choices": [
+      {
+       "text": "It's Haines. Get in his car before your phone dies.",
+       "next": "back_seat"
+      },
+      {
+       "text": "Don't open. Hold on, I'm getting dispatch to radio Haines and ask where he is.",
+       "next": "real_badge"
+      }
+     ]
+    },
+    "woods_d": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "out. in the trees"
+      },
+      {
+       "from": "Nora",
+       "text": "he stopped by my car"
+      },
+      {
+       "from": "Nora",
+       "text": "he's inside it. he took my purse"
+      },
+      {
+       "from": "Nora",
+       "text": "he's calling my name. read it off my license"
+      },
+      {
+       "from": "Nora",
+       "text": "his flashlight's sweeping the trees. slow. like he's waiting for something to shine back"
+      },
+      {
+       "from": "Nora",
+       "text": "3%. it's so dark. they'll never find me here"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Drop me your location. I'll send it to 911 so they find you.",
+       "next": "mile38"
+      },
+      {
+       "text": "Phone face down in the dirt. Don't move. Don't text me back.",
+       "next": "house_key"
+      }
+     ]
+    },
+    "woods_s": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "GOING"
+      },
+      {
+       "from": "Cal",
+       "text": "??"
+      },
+      {
+       "from": "Nora",
+       "text": "he's behind me. lights back on"
+      },
+      {
+       "from": "Nora",
+       "text": "car died. 42. I ran. I'm in the trees"
+      },
+      {
+       "from": "Nora",
+       "text": "he's in my car. took my purse. now he's calling my name"
+      },
+      {
+       "from": "Nora",
+       "text": "his flashlight's sweeping the trees. slow. like he's waiting for something to shine back"
+      },
+      {
+       "from": "Nora",
+       "text": "3%. it's so dark. they'll never find me here"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Drop me your location. I'll send it to 911 so they find you.",
+       "next": "mile38"
+      },
+      {
+       "text": "Phone face down in the dirt. Don't move. Don't text me back.",
+       "next": "house_key"
+      }
+     ]
+    },
+    "back_seat": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "ok. unlocking"
+      },
+      {
+       "from": "Nora",
+       "text": "he says get in the back, it's warm. he'll drive me to the Gas-N-Go"
+      },
+      {
+       "from": "Cal",
+       "text": "dispatch just radioed Haines"
+      },
+      {
+       "from": "Cal",
+       "text": "he says he's still 8 minutes out"
+      },
+      {
+       "from": "Cal",
+       "text": "NORA GET OUT"
+      },
+      {
+       "from": "Nora",
+       "text": "the back doors don't open from inside"
+      },
+      {
+       "from": "Nora",
+       "text": "it's an old police car. there's a cage"
+      },
+      {
+       "from": "Nora",
+       "text": "he's turning onto a dirt road"
+      }
+     ],
+     "ending": "Back Seat"
+    },
+    "real_badge": {
+     "messages": [
+      {
+       "from": "Cal",
+       "text": "dispatch says Haines is 6 minutes away. that's not him"
+      },
+      {
+       "from": "Nora",
+       "text": "he's hitting the glass with the flashlight"
+      },
+      {
+       "from": "Cal",
+       "text": "lean on the horn. don't let go"
+      },
+      {
+       "from": "Nora",
+       "text": "it cracked"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora??"
+      },
+      {
+       "from": "Nora",
+       "text": "siren. blue lights. he ran back to his car. gone"
+      },
+      {
+       "from": "Nora",
+       "text": "Haines is here. real car, real badge. I'm ok Cal"
+      },
+      {
+       "from": "Nora",
+       "text": "come get me? I'm out of gas"
+      }
+     ],
+     "ending": "Real Badge"
+    },
+    "mile38": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "📍 Sharing live location: Route 47, mile 42"
+      },
+      {
+       "from": "Cal",
+       "text": "got it. sending it to dispatch"
+      },
+      {
+       "from": "Nora",
+       "text": "the flashlight stopped moving"
+      },
+      {
+       "from": "Nora",
+       "text": "it's on me"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora run"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora answer me"
+      },
+      {
+       "from": "Nora",
+       "text": "📍 Live location: Route 47, mile 40 · moving"
+      },
+      {
+       "from": "Nora",
+       "text": "📍 Live location: Route 47, pull-off at mile 38 · stopped"
+      }
+     ],
+     "ending": "Mile 38"
+    },
+    "house_key": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "ok"
+      },
+      {
+       "from": "Nora",
+       "text": "cal"
+      },
+      {
+       "from": "Nora",
+       "text": "he's gone. I waited till I couldn't hear the engine. then I waited more"
+      },
+      {
+       "from": "Nora",
+       "text": "Haines is here. the real one. my car door's open, my purse is gone"
+      },
+      {
+       "from": "Cal",
+       "text": "you're alive. that's all I care about"
+      },
+      {
+       "from": "Nora",
+       "text": "he took the keys too. out of the ignition"
+      },
+      {
+       "from": "Nora",
+       "text": "my house key's on that ring. and my address is on my license"
+      },
+      {
+       "from": "Cal",
+       "text": "you're staying with me tonight"
+      },
+      {
+       "from": "Nora",
+       "text": "and tomorrow?"
+      }
+     ],
+     "ending": "House Key"
+    }
+   },
+   "messages": [
+    {
+     "from": "Nora",
+     "text": "Cal there are police lights behind me"
+    },
+    {
+     "from": "Nora",
+     "text": "I'm not pulling over"
+    },
+    {
+     "from": "Cal",
+     "text": "what?? why not"
+    },
+    {
+     "from": "Nora",
+     "text": "it's not a cop car. gray sedan, like an old cop car, light stuck on the dash, no front plate"
+    },
+    {
+     "from": "Nora",
+     "text": "mile 34 on route 47. middle of the forest. 911 dropped twice"
+    },
+    {
+     "from": "Cal",
+     "text": "I'm calling them from here. keep driving"
+    },
+    {
+     "from": "Nora",
+     "text": "he's on the loudspeaker. \"rear light out. pull to the right\""
+    },
+    {
+     "from": "Nora",
+     "text": "I fixed that taillight on Monday"
+    },
+    {
+     "from": "Nora",
+     "text": "and the gas light's on. 9 miles left. the Gas-N-Go is 13. phone's at 11%"
+    },
+    {
+     "from": "Cal",
+     "text": "911 says no county car on 47. could be state police, they're checking. hazards on, drive slow"
+    },
+    {
+     "from": "Cal",
+     "text": "Nora remember the woman who went missing on 47 in March? car at the mile 38 pull-off. keys in it"
+    },
+    {
+     "from": "Nora",
+     "text": "spotlight in my mirror. I can't see. what do I do"
+    },
+    {
+     "from": "Cal",
+     "text": "Pull over. Doors locked, window down one inch. Make him show a badge."
+    },
+    {
+     "from": "Nora",
+     "text": "stopped. doors locked. window down an inch"
+    },
+    {
+     "from": "Nora",
+     "text": "his radio's going. I can hear dispatch. a woman saying route 47"
+    },
+    {
+     "from": "Nora",
+     "text": "he's at my window. badge on the glass. Deputy Rourke"
+    },
+    {
+     "from": "Cal",
+     "text": "hold on"
+    },
+    {
+     "from": "Cal",
+     "text": "there's no Deputy Rourke. one deputy on tonight, Haines, and he's 20 min out"
+    },
+    {
+     "from": "Cal",
+     "text": "Nora it's not a cop"
+    },
+    {
+     "from": "Nora",
+     "text": "he says step out of the vehicle"
+    },
+    {
+     "from": "Nora",
+     "text": "he's pulling my door handle"
+    },
+    {
+     "from": "Nora",
+     "text": "6%"
+    },
+    {
+     "from": "Cal",
+     "text": "Tell him you're on with 911 and a deputy's coming. Don't move."
+    },
+    {
+     "from": "Nora",
+     "text": "told him. he just stood there. then \"drive safe, ma'am.\" walked back and drove off south"
+    },
+    {
+     "from": "Nora",
+     "text": "driving. hazards on. shaking"
+    },
+    {
+     "from": "Nora",
+     "text": "car died at mile 42"
+    },
+    {
+     "from": "Nora",
+     "text": "lights pulling up behind me. a man knocking. says he's Deputy Haines"
+    },
+    {
+     "from": "Nora",
+     "text": "he's talking low. spotlight right in my face"
+    },
+    {
+     "from": "Nora",
+     "text": "Cal I can't tell if it's the same voice"
+    },
+    {
+     "from": "Nora",
+     "text": "he says \"ma'am, the man who stopped you is in the trees. I need you in my car NOW\""
+    },
+    {
+     "from": "Nora",
+     "text": "2%. if I wait for dispatch my phone dies"
+    },
+    {
+     "from": "Cal",
+     "text": "Don't open. Hold on, I'm getting dispatch to radio Haines and ask where he is."
+    },
+    {
+     "from": "Cal",
+     "text": "dispatch says Haines is 6 minutes away. that's not him"
+    },
+    {
+     "from": "Nora",
+     "text": "he's hitting the glass with the flashlight"
+    },
+    {
+     "from": "Cal",
+     "text": "lean on the horn. don't let go"
+    },
+    {
+     "from": "Nora",
+     "text": "it cracked"
+    },
+    {
+     "from": "Cal",
+     "text": "Nora??"
+    },
+    {
+     "from": "Nora",
+     "text": "siren. blue lights. he ran back to his car. gone"
+    },
+    {
+     "from": "Nora",
+     "text": "Haines is here. real car, real badge. I'm ok Cal"
+    },
+    {
+     "from": "Nora",
+     "text": "come get me? I'm out of gas"
+    }
+   ]
+  }
+ ]
+}

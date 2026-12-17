@@ -1,0 +1,734 @@
+{
+ "id": "blue-sky",
+ "title": "Blauer Himmel",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 4,
+ "description": "Blauer Himmel über dem Kettle Wash, keine einzige Wolke. Zehn Meilen weiter oben hat sich ein Gewitter längst über dem Plateau entleert, und jeder Tropfen ist unterwegs in den einen Felsspalt, in dem Eli steht. Seine einzige Verbindung nach draußen ist eine Satellitennachricht, langsam, eine nach der anderen.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Kettle Wash ist ein Slot Canyon im Süden Utahs, an manchen Stellen so eng, dass man beide Wände berühren kann. Eli, 27, hat seinen Tourenplan bei seinem Vater gelassen, der vom Küchentisch aus den Pegel am Bach beobachtet, sobald sein Sohn in eine Schlucht geht. Dort unten gibt es kein Netz, also schreibt Elis Handy über Satellit – langsam und nur dort, wo er Himmel sieht. Heute früh standen drei Autos am Ausgangspunkt: seins, ein blauer Kleinwagen und ein weißer Pickup. Die Maße sind amerikanisch: ein Fuß (ft) sind etwa 30 cm, ein Yard etwa 90 cm, eine Meile etwa 1,6 km.",
+   "left": "Eli",
+   "right": "Papa",
+   "wallpaper": [
+    "rock",
+    "drop",
+    "clock",
+    "phone"
+   ],
+   "wallpaperEndings": {
+    "high_water": [
+     "lamp",
+     "moon"
+    ],
+    "never_wrap": [
+     "people"
+    ],
+    "anchor": [
+     "backpack"
+    ],
+    "driftwood": [
+     "tree",
+     "car"
+    ],
+    "daylight": [
+     "sms",
+     "road"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Papa",
+       "text": "Eli. der Pegel am Bach über dir ist gerade von trocken auf 6 Fuß gesprungen"
+      },
+      {
+       "from": "Papa",
+       "text": "Sturzflut kommt den Kettle Wash runter. 30 Min bis zu dir. vielleicht weniger"
+      },
+      {
+       "from": "Eli",
+       "text": "hier ist der Himmel blau"
+      },
+      {
+       "from": "Papa",
+       "text": "das Gewitter ist auf dem Plateau, 10 Meilen weiter oben. von da unten siehst du's nicht"
+      },
+      {
+       "from": "Eli",
+       "text": "bin eine Meile drin in der Klamm. bis zum Ausgang noch 1,2"
+      },
+      {
+       "from": "Eli",
+       "text": "über mir klemmen Baumstämme zwischen den Wänden. 20 ft hoch"
+      },
+      {
+       "from": "Papa",
+       "text": "das ist die Marke vom letzten Hochwasser. komm da drüber oder komm raus"
+      },
+      {
+       "from": "Eli",
+       "text": "Jo ist hinter mir. Frau vom Parkplatz. ist vor 10 Min für Fotos stehen geblieben"
+      },
+      {
+       "from": "Eli",
+       "text": "ihr Handy kann kein Satellit. sie weiß nichts"
+      },
+      {
+       "from": "Eli",
+       "text": "der Klemmblock ist da hinten. noch hinter ihr"
+      },
+      {
+       "from": "Papa",
+       "text": "wie hoch"
+      },
+      {
+       "from": "Eli",
+       "text": "30 ft. eine Gruppe ist heute früh rauf"
+      },
+      {
+       "from": "Eli",
+       "text": "oder ich renne. 1,2 Meilen mit Abklettern. 30 Min, wenn ich nicht stürze"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Renn. Das sind deine 30 Minuten. Wenn Jo es hört, kann sie klettern.",
+       "next": "run"
+      },
+      {
+       "text": "Geh zurück zu Jo. Ihr beide rauf auf den Klemmblock.",
+       "next": "back"
+      }
+     ]
+    },
+    "run": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "renne. hab nach hinten nach Jo gerufen. nichts"
+      },
+      {
+       "from": "Papa",
+       "text": "hab den Sheriff angerufen. keiner geht rein, bevor es sinkt"
+      },
+      {
+       "from": "Papa",
+       "text": "deine letzte hat 4 Min gebraucht"
+      },
+      {
+       "from": "Eli",
+       "text": "Himmel ist nur noch ein Spalt. schreib kurz"
+      },
+      {
+       "from": "Eli",
+       "text": "Wind kommt auf. bläst die Schlucht runter. kalt"
+      },
+      {
+       "from": "Papa",
+       "text": "das ist Luft, die das Wasser vor sich herschiebt"
+      },
+      {
+       "from": "Eli",
+       "text": "am Spout. 12 ft Stufe. das Becken ist braun. seh keinen Grund"
+      },
+      {
+       "from": "Eli",
+       "text": "am Handseil runter dauert 5 Min. oder ich springe"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Spring. Füße zuerst, Knie locker. Du brauchst die 5 Minuten.",
+       "next": "jump"
+      },
+      {
+       "text": "Nimm das Seil. Brichst du dir da unten den Knöchel, ist es vorbei.",
+       "next": "line"
+      }
+     ]
+    },
+    "jump": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "gesprungen"
+      },
+      {
+       "from": "Papa",
+       "text": "Eli?"
+      },
+      {
+       "from": "Eli",
+       "text": "Stamm unterm Wasser. hat meinen Knöchel erwischt"
+      },
+      {
+       "from": "Eli",
+       "text": "hält. ist übel. langsam"
+      },
+      {
+       "from": "Eli",
+       "text": "Schlucht wird weiter. ich seh den Ausgang. 300 Yards. Parkplatz gleich dahinter"
+      },
+      {
+       "from": "Eli",
+       "text": "Sandbank seitlich oben. 15 ft. Treibholz an der Wand drüber. ein Wacholder wächst aus dem Fels"
+      },
+      {
+       "from": "Eli",
+       "text": "ich hör es. wie ein Zug im Tunnel"
+      },
+      {
+       "from": "Papa",
+       "text": "wenn du's hörst, hast du eine Minute. vielleicht zwei"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Rauf auf die Sandbank. Wenn es drüber kommt, pack den Wacholder und lass nicht los.",
+       "next": "driftwood"
+      },
+      {
+       "text": "Renn ins Tageslicht. 300 Yards. Los.",
+       "next": "daylight"
+      }
+     ]
+    },
+    "line": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "am Seil"
+      },
+      {
+       "from": "Eli",
+       "text": "Seil ist nass. bin gerutscht"
+      },
+      {
+       "from": "Papa",
+       "text": "Eli?"
+      },
+      {
+       "from": "Eli",
+       "text": "unten. das Seil hat mir an beiden Händen die Haut abgezogen. krieg die linke nicht zu"
+      },
+      {
+       "from": "Eli",
+       "text": "Beine sind okay. Schlucht wird weiter. ich seh den Ausgang. 300 Yards. Parkplatz gleich dahinter"
+      },
+      {
+       "from": "Eli",
+       "text": "Sandbank seitlich oben. 15 ft. Treibholz an der Wand drüber. ein Wacholder wächst aus dem Fels"
+      },
+      {
+       "from": "Eli",
+       "text": "ich hör es. wie ein Zug im Tunnel"
+      },
+      {
+       "from": "Papa",
+       "text": "wenn du's hörst, hast du eine Minute. vielleicht zwei"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Rauf auf die Sandbank. Wenn es drüber kommt, pack den Wacholder und lass nicht los.",
+       "next": "daylight"
+      },
+      {
+       "text": "Renn ins Tageslicht. 300 Yards. Los.",
+       "next": "driftwood"
+      }
+     ]
+    },
+    "back": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "Jo gefunden. sie hat mein Gesicht gesehen und nichts gefragt"
+      },
+      {
+       "from": "Papa",
+       "text": "hab den Sheriff angerufen. keiner geht rein, bevor es sinkt"
+      },
+      {
+       "from": "Papa",
+       "text": "die hat 3 Min zu mir gebraucht. schreib kurz"
+      },
+      {
+       "from": "Eli",
+       "text": "zum Klemmblock geht's durch einen Kamin. Rücken an eine Wand, Füße an die andere"
+      },
+      {
+       "from": "Eli",
+       "text": "Jo ist schon halb oben. sie klettert. ich nicht"
+      },
+      {
+       "from": "Eli",
+       "text": "auf einem Absatz auf halber Höhe. der Rucksack bleibt dauernd hängen. hätt mich fast runtergezogen"
+      },
+      {
+       "from": "Eli",
+       "text": "Jacke, Stirnlampe, Wasser. alles für heute Nacht"
+      },
+      {
+       "from": "Eli",
+       "text": "unten ist das Wasser jetzt braun. es fließt"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Lass den Rucksack fallen. Kletter leicht. Die Kälte ist ein Problem für später.",
+       "next": "light"
+      },
+      {
+       "text": "Behalt ihn an. Langsam. Die Jacke brauchst du heute Nacht.",
+       "next": "keep"
+      }
+     ]
+    },
+    "light": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "fallen lassen"
+      },
+      {
+       "from": "Eli",
+       "text": "oben. Jo hat mich über die Kante gezogen. nass bis zu den Knien. keine Jacke. hör nicht auf zu zittern"
+      },
+      {
+       "from": "Eli",
+       "text": "es ist da"
+      },
+      {
+       "from": "Papa",
+       "text": "Eli?"
+      },
+      {
+       "from": "Eli",
+       "text": "es hat die Stämme mitgenommen. 5 ft unter uns. steigt noch"
+      },
+      {
+       "from": "Eli",
+       "text": "Typ auf einem Stamm an der Wand. 15 ft von uns. schreit. der vom weißen Pickup, muss er sein"
+      },
+      {
+       "from": "Eli",
+       "text": "Jo hat eine Bandschlinge. hier oben nichts zum Festmachen. sie hält meinen Gürtel"
+      },
+      {
+       "from": "Eli",
+       "text": "sie sagt, nie um die Hand wickeln. wenn er geht, gehst du mit"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Wirf sie. Er ist 15 Fuß weg. Du kannst nicht nur zusehen.",
+       "next": "never_wrap"
+      },
+      {
+       "text": "Bleib unten und halt dich am Fels fest. Das Wasser holt jeden, der sich rauslehnt.",
+       "next": "high_water"
+      }
+     ]
+    },
+    "keep": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "langsam"
+      },
+      {
+       "from": "Eli",
+       "text": "geht mir bis zu den Knien. hat meinen Schuh geholt"
+      },
+      {
+       "from": "Papa",
+       "text": "KLETTER"
+      },
+      {
+       "from": "Eli",
+       "text": "oben. Jo hat mich am Rucksackgurt reingezogen"
+      },
+      {
+       "from": "Eli",
+       "text": "es hat die Stämme mitgenommen. 5 ft unter uns. steigt noch"
+      },
+      {
+       "from": "Eli",
+       "text": "Typ auf einem Stamm an der Wand. 15 ft von uns. schreit. der vom weißen Pickup, muss er sein"
+      },
+      {
+       "from": "Eli",
+       "text": "Jo hat meinen Rucksack hinter den Klemmblock geklemmt. ihre Schlinge am Hüftgurt eingehängt"
+      },
+      {
+       "from": "Eli",
+       "text": "sie sagt, nie um die Hand wickeln. wenn er geht und der Rucksack nicht hält, gehst du mit"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Wirf sie. Der Rucksack ist dein Anker.",
+       "next": "anchor"
+      },
+      {
+       "text": "Bleib unten und halt dich am Fels fest. Ein Schuh auf nassem Fels. Lehn dich nicht raus.",
+       "next": "high_water"
+      }
+     ]
+    },
+    "high_water": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "wir bleiben unten"
+      },
+      {
+       "from": "Eli",
+       "text": "er schreit immer noch. ich kann nicht hinsehen"
+      },
+      {
+       "from": "Eli",
+       "text": "Wasser ist einen Fuß unterm Fels. steigt nicht mehr"
+      },
+      {
+       "from": "Papa",
+       "text": "Eli?"
+      },
+      {
+       "from": "Eli",
+       "text": "jetzt dunkel. es sinkt. Jo sagt, das bleibt die ganze Nacht laut"
+      },
+      {
+       "from": "Eli",
+       "text": "Morgen. der Hubschrauber hat uns. wir sind raus"
+      },
+      {
+       "from": "Eli",
+       "text": "den Pickup-Typen haben sie eine Meile weiter unten auf einem Holzstau gefunden. lebt"
+      },
+      {
+       "from": "Eli",
+       "text": "er sagt, er hat die ganze Nacht Jos Stirnlampe gesehen. hat geschrien, bis es nicht mehr ging"
+      }
+     ],
+     "ending": "Hochwasser"
+    },
+    "never_wrap": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "geworfen"
+      },
+      {
+       "from": "Eli",
+       "text": "er hat sie"
+      },
+      {
+       "from": "Papa",
+       "text": "Eli?"
+      },
+      {
+       "from": "Papa",
+       "text": "Eli antworte"
+      },
+      {
+       "from": "Eli",
+       "text": "hier ist Jo. Elis Handy lag auf dem Fels"
+      },
+      {
+       "from": "Eli",
+       "text": "der Typ ist hier oben bei mir. Eli hat ihn reingezogen"
+      },
+      {
+       "from": "Eli",
+       "text": "dann war die Schlinge um Elis Handgelenk. ich hatte seinen Gürtel. dann nicht mehr"
+      },
+      {
+       "from": "Eli",
+       "text": "der Typ sagt immer wieder danke. zum Wasser"
+      }
+     ],
+     "ending": "Nie um die Hand"
+    },
+    "anchor": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "geworfen"
+      },
+      {
+       "from": "Eli",
+       "text": "er hat sie"
+      },
+      {
+       "from": "Papa",
+       "text": "Eli?"
+      },
+      {
+       "from": "Papa",
+       "text": "Eli antworte"
+      },
+      {
+       "from": "Eli",
+       "text": "abgerutscht. der Fuß ohne Schuh. bis zur Hüfte drin"
+      },
+      {
+       "from": "Eli",
+       "text": "der Rucksack hat gehalten. Jo hat uns beide hochgezogen"
+      },
+      {
+       "from": "Eli",
+       "text": "Morgen. der Hubschrauber hat alle drei geholt"
+      },
+      {
+       "from": "Eli",
+       "text": "die Bergrettung hat meinen Rucksack aus dem Spalt gezogen. der Hüftgurt war halb durchgerissen"
+      }
+     ],
+     "ending": "Anker"
+    },
+    "driftwood": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "geschafft"
+      },
+      {
+       "from": "Eli",
+       "text": "es ist d"
+      },
+      {
+       "from": "Papa",
+       "text": "Eli"
+      },
+      {
+       "from": "Papa",
+       "text": "Sheriff sagt, der Pegel sinkt. antworte mir"
+      },
+      {
+       "from": "Eli",
+       "text": "hier"
+      },
+      {
+       "from": "Eli",
+       "text": "ging mir bis zur Brust. hat gezogen und gezogen. dann hat es mich losgelassen"
+      },
+      {
+       "from": "Eli",
+       "text": "Morgen. ein Deputy ist bei mir. Jos Kleinwagen steht noch am Parkplatz"
+      },
+      {
+       "from": "Eli",
+       "text": "du hast gesagt, wenn Jo es hört, kann sie klettern"
+      }
+     ],
+     "ending": "Treibholz"
+    },
+    "daylight": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "so komm ich nirgends hoch. ich lauf zum Ausgang"
+      },
+      {
+       "from": "Eli",
+       "text": "fast"
+      },
+      {
+       "from": "Papa",
+       "text": "Eli??"
+      },
+      {
+       "from": "Papa",
+       "text": "Eli antworte mir"
+      },
+      {
+       "from": "Papa",
+       "text": "es sind 30 Min. sag irgendwas"
+      },
+      {
+       "from": "Eli",
+       "text": "ich seh das Auto"
+      },
+      {
+       "from": "Papa",
+       "text": "das kam gerade an. da steht gesendet 16:11"
+      },
+      {
+       "from": "Papa",
+       "text": "der Deputy am Parkplatz sagt, das Wasser kam um 16:11 aus dem Ausgang"
+      }
+     ],
+     "ending": "Tageslicht"
+    }
+   },
+   "messages": [
+    {
+     "from": "Papa",
+     "text": "Eli. der Pegel am Bach über dir ist gerade von trocken auf 6 Fuß gesprungen"
+    },
+    {
+     "from": "Papa",
+     "text": "Sturzflut kommt den Kettle Wash runter. 30 Min bis zu dir. vielleicht weniger"
+    },
+    {
+     "from": "Eli",
+     "text": "hier ist der Himmel blau"
+    },
+    {
+     "from": "Papa",
+     "text": "das Gewitter ist auf dem Plateau, 10 Meilen weiter oben. von da unten siehst du's nicht"
+    },
+    {
+     "from": "Eli",
+     "text": "bin eine Meile drin in der Klamm. bis zum Ausgang noch 1,2"
+    },
+    {
+     "from": "Eli",
+     "text": "über mir klemmen Baumstämme zwischen den Wänden. 20 ft hoch"
+    },
+    {
+     "from": "Papa",
+     "text": "das ist die Marke vom letzten Hochwasser. komm da drüber oder komm raus"
+    },
+    {
+     "from": "Eli",
+     "text": "Jo ist hinter mir. Frau vom Parkplatz. ist vor 10 Min für Fotos stehen geblieben"
+    },
+    {
+     "from": "Eli",
+     "text": "ihr Handy kann kein Satellit. sie weiß nichts"
+    },
+    {
+     "from": "Eli",
+     "text": "der Klemmblock ist da hinten. noch hinter ihr"
+    },
+    {
+     "from": "Papa",
+     "text": "wie hoch"
+    },
+    {
+     "from": "Eli",
+     "text": "30 ft. eine Gruppe ist heute früh rauf"
+    },
+    {
+     "from": "Eli",
+     "text": "oder ich renne. 1,2 Meilen mit Abklettern. 30 Min, wenn ich nicht stürze"
+    },
+    {
+     "from": "Papa",
+     "text": "Renn. Das sind deine 30 Minuten. Wenn Jo es hört, kann sie klettern."
+    },
+    {
+     "from": "Eli",
+     "text": "renne. hab nach hinten nach Jo gerufen. nichts"
+    },
+    {
+     "from": "Papa",
+     "text": "hab den Sheriff angerufen. keiner geht rein, bevor es sinkt"
+    },
+    {
+     "from": "Papa",
+     "text": "deine letzte hat 4 Min gebraucht"
+    },
+    {
+     "from": "Eli",
+     "text": "Himmel ist nur noch ein Spalt. schreib kurz"
+    },
+    {
+     "from": "Eli",
+     "text": "Wind kommt auf. bläst die Schlucht runter. kalt"
+    },
+    {
+     "from": "Papa",
+     "text": "das ist Luft, die das Wasser vor sich herschiebt"
+    },
+    {
+     "from": "Eli",
+     "text": "am Spout. 12 ft Stufe. das Becken ist braun. seh keinen Grund"
+    },
+    {
+     "from": "Eli",
+     "text": "am Handseil runter dauert 5 Min. oder ich springe"
+    },
+    {
+     "from": "Papa",
+     "text": "Spring. Füße zuerst, Knie locker. Du brauchst die 5 Minuten."
+    },
+    {
+     "from": "Eli",
+     "text": "gesprungen"
+    },
+    {
+     "from": "Papa",
+     "text": "Eli?"
+    },
+    {
+     "from": "Eli",
+     "text": "Stamm unterm Wasser. hat meinen Knöchel erwischt"
+    },
+    {
+     "from": "Eli",
+     "text": "hält. ist übel. langsam"
+    },
+    {
+     "from": "Eli",
+     "text": "Schlucht wird weiter. ich seh den Ausgang. 300 Yards. Parkplatz gleich dahinter"
+    },
+    {
+     "from": "Eli",
+     "text": "Sandbank seitlich oben. 15 ft. Treibholz an der Wand drüber. ein Wacholder wächst aus dem Fels"
+    },
+    {
+     "from": "Eli",
+     "text": "ich hör es. wie ein Zug im Tunnel"
+    },
+    {
+     "from": "Papa",
+     "text": "wenn du's hörst, hast du eine Minute. vielleicht zwei"
+    },
+    {
+     "from": "Papa",
+     "text": "Rauf auf die Sandbank. Wenn es drüber kommt, pack den Wacholder und lass nicht los."
+    },
+    {
+     "from": "Eli",
+     "text": "geschafft"
+    },
+    {
+     "from": "Eli",
+     "text": "es ist d"
+    },
+    {
+     "from": "Papa",
+     "text": "Eli"
+    },
+    {
+     "from": "Papa",
+     "text": "Sheriff sagt, der Pegel sinkt. antworte mir"
+    },
+    {
+     "from": "Eli",
+     "text": "hier"
+    },
+    {
+     "from": "Eli",
+     "text": "ging mir bis zur Brust. hat gezogen und gezogen. dann hat es mich losgelassen"
+    },
+    {
+     "from": "Eli",
+     "text": "Morgen. ein Deputy ist bei mir. Jos Kleinwagen steht noch am Parkplatz"
+    },
+    {
+     "from": "Eli",
+     "text": "du hast gesagt, wenn Jo es hört, kann sie klettern"
+    }
+   ]
+  }
+ ]
+}

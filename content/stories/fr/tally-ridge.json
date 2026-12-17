@@ -1,0 +1,669 @@
+{
+ "id": "tally-ridge",
+ "title": "Tally Ridge",
+ "author": "Wren Ashby",
+ "genre": "horror",
+ "fear": 4,
+ "description": "En pleine montagne de Virginie-Occidentale, une heure avant l'aube, la voiture de Maggie tombe en panne à un mile de chez sa grand-mère. Derrière elle, un homme remonte la route en posant la main sur chaque poteau de clôture. Il compte à voix haute. Et il vient d'arriver à sa voiture.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "La route de Tally Ridge descend la combe jusqu'à Hollins Creek, et la maison de Mamie se trouve juste après le vieux pont de bois. Quand Maggie et son cousin Théo passaient leurs étés là-bas, petits, Mamie leur faisait jeter une poignée de haricots secs sur les marches du perron chaque soir avant de se coucher. Elle n'a jamais dit pourquoi. Maggie arrive seule, avant le lever du soleil, pour emménager chez elle.",
+   "left": "Maggie",
+   "right": "Théo",
+   "wallpaper": [
+    "road",
+    "car",
+    "moon",
+    "tree"
+   ],
+   "wallpaperEndings": {
+    "water": [
+     "drop",
+     "rock"
+    ],
+    "counted": [
+     "lock",
+     "nostar"
+    ],
+    "count": [
+     "dollar",
+     "hourglass"
+    ],
+    "gran": [
+     "book",
+     "lamp"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "Théo. ma voiture vient de tomber en panne sur Tally Ridge Road"
+      },
+      {
+       "from": "Maggie",
+       "text": "il y a un homme qui remonte la route derrière moi"
+      },
+      {
+       "from": "Maggie",
+       "text": "il compte à voix haute"
+      },
+      {
+       "from": "Théo",
+       "text": "il est 5h du mat. il compte quoi?? appelle Mamie, elle est à un mile de toi"
+      },
+      {
+       "from": "Maggie",
+       "text": "une barre. les appels passent pas, les sms à peine. APPELLE-LA TOI"
+      },
+      {
+       "from": "Maggie",
+       "text": "il compte les poteaux de clôture. il s'arrête à chacun et pose la main à plat dessus. « quatre-vingt-un. » « quatre-vingt-deux. »"
+      },
+      {
+       "from": "Maggie",
+       "text": "là il est à ma voiture. main sur le feu arrière. il compte mes warnings. chaque clignotement. il est déjà à plus de deux cents"
+      },
+      {
+       "from": "Théo",
+       "text": "j'ai eu Mamie sur son fixe. elle a décroché à la première sonnerie. même pas un allô. juste « il est sur la crête »"
+      },
+      {
+       "from": "Théo",
+       "text": "elle dit que ce qu'il compte est à lui. tout ce qu'il touche. ne le laisse SURTOUT PAS te toucher"
+      },
+      {
+       "from": "Théo",
+       "text": "elle tient un livre. tous ceux qu'il a comptés sur cette crête depuis 1950. quarante et un noms"
+      },
+      {
+       "from": "Maggie",
+       "text": "les haricots. elle nous faisait les jeter sur les marches du perron chaque soir. « de quoi occuper le Compteur »"
+      },
+      {
+       "from": "Maggie",
+       "text": "la batterie lâche. quand les warnings s'arrêtent, la prochaine chose qu'il compte, c'est moi"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Y aller maintenant, pendant qu'il est bloqué sur les clignotants. Courir jusque chez Mamie.",
+       "next": "run"
+      },
+      {
+       "text": "Rester dans la voiture, portes verrouillées. Faire durer les warnings.",
+       "next": "wait"
+      }
+     ]
+    },
+    "run": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "j'y vais"
+      },
+      {
+       "from": "Théo",
+       "text": "Maggie?"
+      },
+      {
+       "from": "Maggie",
+       "text": "je cours. en descente"
+      },
+      {
+       "from": "Maggie",
+       "text": "les warnings viennent de s'éteindre derrière moi. je l'entends. il est reparti sur les poteaux"
+      },
+      {
+       "from": "Théo",
+       "text": "Mamie dit de traverser le ruisseau. il n'ira pas dans l'eau. « l'eau, on peut pas la compter, elle ne reste jamais en place »"
+      },
+      {
+       "from": "Maggie",
+       "text": "au pont. le vieux en bois. petite, je comptais les planches. quarante-quatre"
+      },
+      {
+       "from": "Maggie",
+       "text": "sa voix se rapproche"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Traverser le pont. La lumière du perron de Mamie est juste là.",
+       "next": "bridge"
+      },
+      {
+       "text": "Éviter le pont. Traverser le ruisseau à gué.",
+       "next": "creek"
+      }
+     ]
+    },
+    "wait": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "je reste. portes verrouillées"
+      },
+      {
+       "from": "Théo",
+       "text": "Maggie Mamie dit que les serrures tiendront pas. il compte une serrure, elle s'ouvre pour lui"
+      },
+      {
+       "from": "Théo",
+       "text": "et Mamie dit que les quarante et un de son livre ne sont pas morts. ils marchent sur la crête avec lui. en comptant"
+      },
+      {
+       "from": "Maggie",
+       "text": "les warnings viennent de s'arrêter"
+      },
+      {
+       "from": "Maggie",
+       "text": "il avance. « deux cent soixante-dix-neuf. » ça, c'était mon coffre"
+      },
+      {
+       "from": "Théo",
+       "text": "Mamie dit d'aller au ruisseau. il ne peut pas traverser l'eau vive"
+      },
+      {
+       "from": "Maggie",
+       "text": "c'est à un demi-mile. il est juste LÀ"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Se coucher par terre. Rester hors de vue.",
+       "next": "car"
+      },
+      {
+       "text": "Sortir côté passager. Courir au ruisseau. Maintenant.",
+       "next": "creek"
+      }
+     ]
+    },
+    "car": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "je suis par terre"
+      },
+      {
+       "from": "Maggie",
+       "text": "il compte les vitres. la paume sur chacune"
+      },
+      {
+       "from": "Maggie",
+       "text": "« deux cent quatre-vingt-trois. » celle juste au-dessus de ma tête"
+      },
+      {
+       "from": "Maggie",
+       "text": "le verrou de la portière conducteur vient de se relever. tout seul"
+      },
+      {
+       "from": "Maggie",
+       "text": "il l'a compté. donc il est à lui"
+      },
+      {
+       "from": "Maggie",
+       "text": "il fait le tour de la voiture"
+      },
+      {
+       "from": "Maggie",
+       "text": "j'ai mes pièces pour la laverie dans la console. un bocal entier"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Entrouvrir la vitre et tout vider dehors. Jusqu'à la dernière.",
+       "next": "count"
+      },
+      {
+       "text": "Sortir par l'autre portière et courir avant qu'il ait fait le tour.",
+       "next": "counted"
+      }
+     ]
+    },
+    "creek": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "je cours"
+      },
+      {
+       "from": "Théo",
+       "text": "Maggie?"
+      },
+      {
+       "from": "Maggie",
+       "text": "dans le ruisseau. de l'eau jusqu'aux genoux. oh mon dieu qu'est-ce que c'est froid. il y a un banc de gravier au milieu. je suis dessus"
+      },
+      {
+       "from": "Maggie",
+       "text": "il est sur la berge. il a mis la main dans l'eau et l'a retirée comme si ça l'avait mordu"
+      },
+      {
+       "from": "Théo",
+       "text": "Mamie dit qu'il quitte la crête aux premières lueurs. le soleil se lève à 7 h 24. mais il a commencé par toi à la voiture. elle dit qu'il reviendra chaque nuit jusqu'à ce qu'il ait fini"
+      },
+      {
+       "from": "Maggie",
+       "text": "ça fait une heure et demie. je suis trempée. j'arrête pas de trembler"
+      },
+      {
+       "from": "Maggie",
+       "text": "il longe la berge vers le pont. je vois la lumière du perron de Mamie. je pourrais arriver avant lui"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Rester sur le banc de gravier. L'eau tout autour de toi. Attendre le lever du soleil.",
+       "next": "water"
+      },
+      {
+       "text": "Courir jusqu'à la maison de Mamie pendant qu'il est sur le pont.",
+       "next": "gran"
+      }
+     ]
+    },
+    "bridge": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "de l'autre côté. je cours dans la cour"
+      },
+      {
+       "from": "Maggie",
+       "text": "Mamie était sur le perron avec une lanterne. elle m'a tirée à l'intérieur"
+      },
+      {
+       "from": "Maggie",
+       "text": "il est sur le pont. je l'entends. il compte les planches"
+      },
+      {
+       "from": "Maggie",
+       "text": "elle boutonne son manteau. elle a un bocal de haricots sous le bras"
+      },
+      {
+       "from": "Maggie",
+       "text": "elle dit qu'il a commencé par moi à la voiture. celui qu'il commence, il revient le chercher. chaque nuit jusqu'à ce qu'il ait fini"
+      },
+      {
+       "from": "Maggie",
+       "text": "elle dit que les portes ici sont à lui, il les a comptées il y a des années. « quelqu'un va sortir le rejoindre cette nuit et ce sera pas toi »"
+      },
+      {
+       "from": "Maggie",
+       "text": "Théo elle a 88 ans"
+      }
+     ],
+     "choices": [
+      {
+       "text": "La laisser partir. C'est son choix. Rester à l'intérieur.",
+       "next": "gran"
+      },
+      {
+       "text": "Ne pas la laisser sortir. Prendre son bocal et jeter les haricots par la fenêtre vous-mêmes, toutes les deux collées à la vitre.",
+       "next": "count"
+      }
+     ]
+    },
+    "water": {
+     "ending": "L'eau vive",
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "je reste. je sens plus mes pieds"
+      },
+      {
+       "from": "Maggie",
+       "text": "il est revenu. sur la berge. du côté de Mamie maintenant"
+      },
+      {
+       "from": "Maggie",
+       "text": "il compte pas. il reste là, debout"
+      },
+      {
+       "from": "Théo",
+       "text": "continue de me parler"
+      },
+      {
+       "from": "Théo",
+       "text": "Maggie?"
+      },
+      {
+       "from": "Maggie",
+       "text": "le ciel devient gris"
+      },
+      {
+       "from": "Maggie",
+       "text": "il est parti"
+      },
+      {
+       "from": "Maggie",
+       "text": "Mamie descend la colline avec une couverture. elle dit que l'eau a cassé son compte. il a perdu son chiffre là-bas"
+      },
+      {
+       "from": "Maggie",
+       "text": "elle dit de laisser la voiture là-haut. il l'a comptée, elle est à lui. c'est pour ça qu'il reviendra. pas pour moi"
+      },
+      {
+       "from": "Maggie",
+       "text": "Théo. il fait nuit de nouveau. je suis sur le perron de Mamie. je vois la crête d'ici"
+      },
+      {
+       "from": "Maggie",
+       "text": "là-haut sur la crête. mes warnings viennent de se rallumer"
+      }
+     ]
+    },
+    "counted": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "j'y vais"
+      },
+      {
+       "from": "Maggie",
+       "text": "la porte est ouverte"
+      },
+      {
+       "from": "Maggie",
+       "text": "il"
+      },
+      {
+       "from": "Théo",
+       "text": "Maggie?"
+      },
+      {
+       "from": "Théo",
+       "text": "COURS"
+      },
+      {
+       "from": "Théo",
+       "text": "réponds-moi"
+      },
+      {
+       "from": "Maggie",
+       "text": "deux cent quatre-vingt-six"
+      },
+      {
+       "from": "Maggie",
+       "text": "deux cent quatre-vingt-sept"
+      },
+      {
+       "from": "Théo",
+       "text": "c'est qui"
+      },
+      {
+       "from": "Maggie",
+       "text": "deux cent quatre-vingt-huit"
+      }
+     ],
+     "ending": "Compté"
+    },
+    "count": {
+     "ending": "De quoi compter",
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "c'est dehors. tout"
+      },
+      {
+       "from": "Maggie",
+       "text": "il s'est arrêté"
+      },
+      {
+       "from": "Maggie",
+       "text": "il est à genoux dans le noir. il les ramasse une par une. dans la poche de son manteau"
+      },
+      {
+       "from": "Théo",
+       "text": "il y en a combien"
+      },
+      {
+       "from": "Maggie",
+       "text": "j'ai pas compté"
+      },
+      {
+       "from": "Maggie",
+       "text": "il continue. le ciel devient gris"
+      },
+      {
+       "from": "Maggie",
+       "text": "il s'est arrêté. m'a regardée droit dans les yeux et a dit un chiffre. lentement. comme un marque-page"
+      },
+      {
+       "from": "Maggie",
+       "text": "puis il est remonté sur la crête"
+      },
+      {
+       "from": "Théo",
+       "text": "c'est dans le carnet de Mamie. quand il interrompt un compte, il revient pour le reste. même chiffre, même endroit"
+      },
+      {
+       "from": "Maggie",
+       "text": "donc cette nuit il revient et il finit"
+      },
+      {
+       "from": "Maggie",
+       "text": "et après la dernière, la prochaine chose à compter, c'est moi"
+      }
+     ]
+    },
+    "gran": {
+     "ending": "Le tour de Mamie",
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "je suis à l'intérieur. Mamie est sortie et m'a fermé la porte au nez. elle a dit que ses serrures sont à lui de toute façon, il les a comptées il y a des années"
+      },
+      {
+       "from": "Maggie",
+       "text": "et les haricots achètent une nuit, pas plus. il reviendrait pour moi demain. et toutes les nuits après"
+      },
+      {
+       "from": "Maggie",
+       "text": "elle est assise sur la dernière marche avec un bocal sur les genoux. comme si elle attendait le bus"
+      },
+      {
+       "from": "Maggie",
+       "text": "il est dans la cour"
+      },
+      {
+       "from": "Théo",
+       "text": "fais-la rentrer"
+      },
+      {
+       "from": "Maggie",
+       "text": "elle lui tend la main"
+      },
+      {
+       "from": "Théo",
+       "text": "Maggie qu'est-ce qui s'est passé"
+      },
+      {
+       "from": "Maggie",
+       "text": "elle a disparu. le bocal est sur la marche. pas un seul haricot renversé"
+      },
+      {
+       "from": "Maggie",
+       "text": "il est reparti vers le pont. il a même pas regardé la maison"
+      },
+      {
+       "from": "Maggie",
+       "text": "son livre est ouvert sur la table de la cuisine. quarante et un noms. et un quarante-deuxième, de sa main. l'encre est encore fraîche"
+      },
+      {
+       "from": "Maggie",
+       "text": "« Ruth Kessler. Moi. Laissez la petite tranquille. »"
+      }
+     ]
+    }
+   },
+   "messages": [
+    {
+     "from": "Maggie",
+     "text": "Théo. ma voiture vient de tomber en panne sur Tally Ridge Road"
+    },
+    {
+     "from": "Maggie",
+     "text": "il y a un homme qui remonte la route derrière moi"
+    },
+    {
+     "from": "Maggie",
+     "text": "il compte à voix haute"
+    },
+    {
+     "from": "Théo",
+     "text": "il est 5h du mat. il compte quoi?? appelle Mamie, elle est à un mile de toi"
+    },
+    {
+     "from": "Maggie",
+     "text": "une barre. les appels passent pas, les sms à peine. APPELLE-LA TOI"
+    },
+    {
+     "from": "Maggie",
+     "text": "il compte les poteaux de clôture. il s'arrête à chacun et pose la main à plat dessus. « quatre-vingt-un. » « quatre-vingt-deux. »"
+    },
+    {
+     "from": "Maggie",
+     "text": "là il est à ma voiture. main sur le feu arrière. il compte mes warnings. chaque clignotement. il est déjà à plus de deux cents"
+    },
+    {
+     "from": "Théo",
+     "text": "j'ai eu Mamie sur son fixe. elle a décroché à la première sonnerie. même pas un allô. juste « il est sur la crête »"
+    },
+    {
+     "from": "Théo",
+     "text": "elle dit que ce qu'il compte est à lui. tout ce qu'il touche. ne le laisse SURTOUT PAS te toucher"
+    },
+    {
+     "from": "Théo",
+     "text": "elle tient un livre. tous ceux qu'il a comptés sur cette crête depuis 1950. quarante et un noms"
+    },
+    {
+     "from": "Maggie",
+     "text": "les haricots. elle nous faisait les jeter sur les marches du perron chaque soir. « de quoi occuper le Compteur »"
+    },
+    {
+     "from": "Maggie",
+     "text": "la batterie lâche. quand les warnings s'arrêtent, la prochaine chose qu'il compte, c'est moi"
+    },
+    {
+     "from": "Théo",
+     "text": "Y aller maintenant, pendant qu'il est bloqué sur les clignotants. Courir jusque chez Mamie."
+    },
+    {
+     "from": "Maggie",
+     "text": "j'y vais"
+    },
+    {
+     "from": "Théo",
+     "text": "Maggie?"
+    },
+    {
+     "from": "Maggie",
+     "text": "je cours. en descente"
+    },
+    {
+     "from": "Maggie",
+     "text": "les warnings viennent de s'éteindre derrière moi. je l'entends. il est reparti sur les poteaux"
+    },
+    {
+     "from": "Théo",
+     "text": "Mamie dit de traverser le ruisseau. il n'ira pas dans l'eau. « l'eau, on peut pas la compter, elle ne reste jamais en place »"
+    },
+    {
+     "from": "Maggie",
+     "text": "au pont. le vieux en bois. petite, je comptais les planches. quarante-quatre"
+    },
+    {
+     "from": "Maggie",
+     "text": "sa voix se rapproche"
+    },
+    {
+     "from": "Théo",
+     "text": "Traverser le pont. La lumière du perron de Mamie est juste là."
+    },
+    {
+     "from": "Maggie",
+     "text": "de l'autre côté. je cours dans la cour"
+    },
+    {
+     "from": "Maggie",
+     "text": "Mamie était sur le perron avec une lanterne. elle m'a tirée à l'intérieur"
+    },
+    {
+     "from": "Maggie",
+     "text": "il est sur le pont. je l'entends. il compte les planches"
+    },
+    {
+     "from": "Maggie",
+     "text": "elle boutonne son manteau. elle a un bocal de haricots sous le bras"
+    },
+    {
+     "from": "Maggie",
+     "text": "elle dit qu'il a commencé par moi à la voiture. celui qu'il commence, il revient le chercher. chaque nuit jusqu'à ce qu'il ait fini"
+    },
+    {
+     "from": "Maggie",
+     "text": "elle dit que les portes ici sont à lui, il les a comptées il y a des années. « quelqu'un va sortir le rejoindre cette nuit et ce sera pas toi »"
+    },
+    {
+     "from": "Maggie",
+     "text": "Théo elle a 88 ans"
+    },
+    {
+     "from": "Théo",
+     "text": "La laisser partir. C'est son choix. Rester à l'intérieur."
+    },
+    {
+     "from": "Maggie",
+     "text": "je suis à l'intérieur. Mamie est sortie et m'a fermé la porte au nez. elle a dit que ses serrures sont à lui de toute façon, il les a comptées il y a des années"
+    },
+    {
+     "from": "Maggie",
+     "text": "et les haricots achètent une nuit, pas plus. il reviendrait pour moi demain. et toutes les nuits après"
+    },
+    {
+     "from": "Maggie",
+     "text": "elle est assise sur la dernière marche avec un bocal sur les genoux. comme si elle attendait le bus"
+    },
+    {
+     "from": "Maggie",
+     "text": "il est dans la cour"
+    },
+    {
+     "from": "Théo",
+     "text": "fais-la rentrer"
+    },
+    {
+     "from": "Maggie",
+     "text": "elle lui tend la main"
+    },
+    {
+     "from": "Théo",
+     "text": "Maggie qu'est-ce qui s'est passé"
+    },
+    {
+     "from": "Maggie",
+     "text": "elle a disparu. le bocal est sur la marche. pas un seul haricot renversé"
+    },
+    {
+     "from": "Maggie",
+     "text": "il est reparti vers le pont. il a même pas regardé la maison"
+    },
+    {
+     "from": "Maggie",
+     "text": "son livre est ouvert sur la table de la cuisine. quarante et un noms. et un quarante-deuxième, de sa main. l'encre est encore fraîche"
+    },
+    {
+     "from": "Maggie",
+     "text": "« Ruth Kessler. Moi. Laissez la petite tranquille. »"
+    }
+   ]
+  }
+ ]
+}

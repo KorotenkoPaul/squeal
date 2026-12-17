@@ -1,0 +1,686 @@
+{
+ "id": "pull-to-the-right",
+ "title": "Rechts ranfahren",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 4,
+ "description": "Im Rückspiegel blitzen Polizeilichter auf, auf dem dunkelsten Stück der Route 47. Der Wagen hinter Nora gibt sich als Polizei aus. Der Notruf bricht immer wieder ab, die Tankleuchte brennt, und ihr Bruder ist dreißig Meilen entfernt – mit nichts als einem Handy.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Nora schließt um eins nachts die Bar in Granger und fährt über die Route 47 nach Hause: dreizehn Meilen Staatsforst, mit Glück ein Balken Empfang. Ihr Bruder Cal besteht darauf, dass sie ihm schreibt, wenn sie daheim ist. Heute Nacht schreibt sie früher.",
+   "left": "Nora",
+   "right": "Cal",
+   "wallpaper": [
+    "car",
+    "road",
+    "phone",
+    "moon"
+   ],
+   "wallpaperEndings": {
+    "back_seat": [
+     "lock"
+    ],
+    "real_badge": [
+     "star",
+     "shards"
+    ],
+    "mile38": [
+     "compass",
+     "tree"
+    ],
+    "house_key": [
+     "key",
+     "house"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "Cal, hinter mir sind Polizeilichter"
+      },
+      {
+       "from": "Nora",
+       "text": "ich fahre nicht ran"
+      },
+      {
+       "from": "Cal",
+       "text": "was?? warum nicht"
+      },
+      {
+       "from": "Nora",
+       "text": "das ist kein Polizeiwagen. graue Limousine, wie ein alter Streifenwagen, Licht aufs Armaturenbrett geklebt, kein vorderes Kennzeichen"
+      },
+      {
+       "from": "Nora",
+       "text": "Meile 34 auf der Route 47. mitten im Wald. der Notruf ist zweimal abgebrochen"
+      },
+      {
+       "from": "Cal",
+       "text": "ich rufe sie von hier aus an. fahr weiter"
+      },
+      {
+       "from": "Nora",
+       "text": "er spricht über Lautsprecher. \"Rücklicht defekt. Fahren Sie rechts ran\""
+      },
+      {
+       "from": "Nora",
+       "text": "das Rücklicht habe ich am Montag repariert"
+      },
+      {
+       "from": "Nora",
+       "text": "und die Tankleuchte brennt. noch 9 Meilen Reichweite. die Gas-N-Go ist 13 entfernt. Handy bei 11%"
+      },
+      {
+       "from": "Cal",
+       "text": "911 sagt, auf der 47 ist kein Streifenwagen vom County. könnte die Staatspolizei sein, die prüfen das. Warnblinker an, fahr langsam"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora, erinnerst du dich an die Frau, die im März auf der 47 verschwunden ist? Auto auf dem Parkstreifen bei Meile 38. Schlüssel steckte"
+      },
+      {
+       "from": "Nora",
+       "text": "Scheinwerfer im Spiegel. ich sehe nichts. was mache ich"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Nicht anhalten. Warnblinker an, bei 40 bleiben, weiter zur Gas-N-Go.",
+       "next": "drive"
+      },
+      {
+       "text": "Fahr ran. Türen verriegelt, Fenster nur einen Spalt offen. Er soll seine Marke zeigen.",
+       "next": "stop"
+      }
+     ]
+    },
+    "drive": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "warnblinker an. 40"
+      },
+      {
+       "from": "Nora",
+       "text": "er ist neben mich gefahren"
+      },
+      {
+       "from": "Nora",
+       "text": "guckt mich nur an"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora?"
+      },
+      {
+       "from": "Nora",
+       "text": "er ist zurückgefallen. Licht aus. hat gewendet"
+      },
+      {
+       "from": "Cal",
+       "text": "die Staatspolizei hat niemanden auf der 47. der ist falsch. ein Deputy namens Haines kommt aus Granger. 20 Min"
+      },
+      {
+       "from": "Nora",
+       "text": "das Auto geht aus. Meile 42. ich stehe am Seitenstreifen"
+      },
+      {
+       "from": "Nora",
+       "text": "Scheinwerfer hinter mir. schleichend. keine Polizeilichter"
+      },
+      {
+       "from": "Nora",
+       "text": "Cal"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Abschließen, Licht aus, duck dich weg. Mach nur dem Deputy auf.",
+       "next": "knock_d"
+      },
+      {
+       "text": "Raus und ab in den Wald. Jetzt, bevor er da ist.",
+       "next": "woods_d"
+      }
+     ]
+    },
+    "stop": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "angehalten. Türen verriegelt. Fenster einen Spalt offen"
+      },
+      {
+       "from": "Nora",
+       "text": "sein Funkgerät läuft. ich höre die Leitstelle. eine Frau sagt Route 47"
+      },
+      {
+       "from": "Nora",
+       "text": "er steht an meinem Fenster. Marke an der Scheibe. Deputy Rourke"
+      },
+      {
+       "from": "Cal",
+       "text": "warte"
+      },
+      {
+       "from": "Cal",
+       "text": "es gibt keinen Deputy Rourke. heute Nacht ist nur ein Deputy im Dienst, Haines, und der ist 20 Min entfernt"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora, das ist kein Polizist"
+      },
+      {
+       "from": "Nora",
+       "text": "er sagt, ich soll aussteigen"
+      },
+      {
+       "from": "Nora",
+       "text": "er reißt an meinem Türgriff"
+      },
+      {
+       "from": "Nora",
+       "text": "6%"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Gas geben. Los. Sofort.",
+       "next": "woods_s"
+      },
+      {
+       "text": "Sag ihm, du bist mit dem Notruf verbunden und ein Deputy ist unterwegs. Beweg dich nicht.",
+       "next": "knock_s"
+      }
+     ]
+    },
+    "knock_d": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "abgeschlossen. Licht aus. liege quer über den Sitzen"
+      },
+      {
+       "from": "Nora",
+       "text": "er hat hinter mir gehalten. JETZT gehen die Lichter an"
+      },
+      {
+       "from": "Nora",
+       "text": "klopft an meine Scheibe. sagt, er ist Deputy Haines. die Leitstelle hat ihn geschickt"
+      },
+      {
+       "from": "Cal",
+       "text": "Haines ist der Name, den mir die Leitstelle genannt hat"
+      },
+      {
+       "from": "Nora",
+       "text": "der Scheinwerfer blendet mich. sehe sein Auto nicht. aber sein Funk läuft. dieselbe Disponentin"
+      },
+      {
+       "from": "Nora",
+       "text": "er sagt: \"Ma'am, der Typ, der Ihnen gefolgt ist, ist im Wald. Sie müssen JETZT in mein Auto\""
+      },
+      {
+       "from": "Nora",
+       "text": "2%. wenn ich auf die Leitstelle warte, ist mein Handy tot"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Das ist Haines. Steig in sein Auto, bevor dein Handy ausgeht.",
+       "next": "back_seat"
+      },
+      {
+       "text": "Nicht aufmachen. Warte, ich lasse die Leitstelle Haines funken und fragen, wo er ist.",
+       "next": "real_badge"
+      }
+     ]
+    },
+    "knock_s": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "hab's ihm gesagt. er stand nur da. dann \"Fahren Sie vorsichtig, Ma'am.\" ist zurückgegangen und nach Süden weggefahren"
+      },
+      {
+       "from": "Nora",
+       "text": "fahre. Warnblinker an. zittere"
+      },
+      {
+       "from": "Nora",
+       "text": "Auto ist bei Meile 42 ausgegangen"
+      },
+      {
+       "from": "Nora",
+       "text": "Lichter fahren hinter mir heran. ein Mann klopft. sagt, er ist Deputy Haines"
+      },
+      {
+       "from": "Nora",
+       "text": "er redet leise. Scheinwerfer direkt im Gesicht"
+      },
+      {
+       "from": "Nora",
+       "text": "Cal, ich kann nicht sagen, ob das dieselbe Stimme ist"
+      },
+      {
+       "from": "Nora",
+       "text": "er sagt: \"Ma'am, der Mann, der Sie angehalten hat, ist im Wald. Sie müssen JETZT in mein Auto\""
+      },
+      {
+       "from": "Nora",
+       "text": "2%. wenn ich auf die Leitstelle warte, ist mein Handy tot"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Das ist Haines. Steig in sein Auto, bevor dein Handy ausgeht.",
+       "next": "back_seat"
+      },
+      {
+       "text": "Nicht aufmachen. Warte, ich lasse die Leitstelle Haines funken und fragen, wo er ist.",
+       "next": "real_badge"
+      }
+     ]
+    },
+    "woods_d": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "raus. im Wald"
+      },
+      {
+       "from": "Nora",
+       "text": "er hat an meinem Auto gehalten"
+      },
+      {
+       "from": "Nora",
+       "text": "er sitzt drin. er hat meine Handtasche genommen"
+      },
+      {
+       "from": "Nora",
+       "text": "er ruft meinen Namen. hat ihn von meinem Führerschein abgelesen"
+      },
+      {
+       "from": "Nora",
+       "text": "seine Taschenlampe streicht durch die Bäume. langsam. als wartete er darauf, dass etwas zurückglänzt"
+      },
+      {
+       "from": "Nora",
+       "text": "3%. es ist so dunkel. hier findet mich niemand"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Schick mir deinen Standort. Ich gebe ihn an den Notruf weiter, damit sie dich finden.",
+       "next": "mile38"
+      },
+      {
+       "text": "Handy mit dem Display nach unten in den Dreck. Beweg dich nicht. Schreib mir nicht zurück.",
+       "next": "house_key"
+      }
+     ]
+    },
+    "woods_s": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "FAHR LOS"
+      },
+      {
+       "from": "Cal",
+       "text": "??"
+      },
+      {
+       "from": "Nora",
+       "text": "er ist hinter mir. Lichter wieder an"
+      },
+      {
+       "from": "Nora",
+       "text": "Auto ausgegangen. 42. ich bin gerannt. ich bin im Wald"
+      },
+      {
+       "from": "Nora",
+       "text": "er sitzt in meinem Auto. hat meine Handtasche genommen. jetzt ruft er meinen Namen"
+      },
+      {
+       "from": "Nora",
+       "text": "seine Taschenlampe streicht durch die Bäume. langsam. als wartete er darauf, dass etwas zurückglänzt"
+      },
+      {
+       "from": "Nora",
+       "text": "3%. es ist so dunkel. hier findet mich niemand"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Schick mir deinen Standort. Ich gebe ihn an den Notruf weiter, damit sie dich finden.",
+       "next": "mile38"
+      },
+      {
+       "text": "Handy mit dem Display nach unten in den Dreck. Beweg dich nicht. Schreib mir nicht zurück.",
+       "next": "house_key"
+      }
+     ]
+    },
+    "back_seat": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "ok. mache auf"
+      },
+      {
+       "from": "Nora",
+       "text": "er sagt, ich soll hinten einsteigen, da ist es warm. er fährt mich zur Gas-N-Go"
+      },
+      {
+       "from": "Cal",
+       "text": "die Leitstelle hat Haines gerade angefunkt"
+      },
+      {
+       "from": "Cal",
+       "text": "er sagt, er ist noch 8 Minuten weg"
+      },
+      {
+       "from": "Cal",
+       "text": "NORA, STEIG AUS"
+      },
+      {
+       "from": "Nora",
+       "text": "die hinteren Türen gehen von innen nicht auf"
+      },
+      {
+       "from": "Nora",
+       "text": "das ist ein altes Polizeiauto. da ist ein Gitter"
+      },
+      {
+       "from": "Nora",
+       "text": "er biegt auf einen Feldweg ab"
+      }
+     ],
+     "ending": "Rücksitz"
+    },
+    "real_badge": {
+     "messages": [
+      {
+       "from": "Cal",
+       "text": "die Leitstelle sagt, Haines ist 6 Minuten entfernt. das ist nicht er"
+      },
+      {
+       "from": "Nora",
+       "text": "er schlägt mit der Taschenlampe gegen die Scheibe"
+      },
+      {
+       "from": "Cal",
+       "text": "hau auf die Hupe. nicht loslassen"
+      },
+      {
+       "from": "Nora",
+       "text": "es hat einen Riss"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora??"
+      },
+      {
+       "from": "Nora",
+       "text": "Sirene. blaues Licht. er ist zu seinem Auto gerannt. weg"
+      },
+      {
+       "from": "Nora",
+       "text": "Haines ist da. echtes Auto, echte Marke. mir geht's gut, Cal"
+      },
+      {
+       "from": "Nora",
+       "text": "holst du mich ab? mir ist das Benzin ausgegangen"
+      }
+     ],
+     "ending": "Echte Marke"
+    },
+    "mile38": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "📍 Live-Standort wird geteilt: Route 47, Meile 42"
+      },
+      {
+       "from": "Cal",
+       "text": "hab ich. schicke ich an die Leitstelle"
+      },
+      {
+       "from": "Nora",
+       "text": "die Taschenlampe bewegt sich nicht mehr"
+      },
+      {
+       "from": "Nora",
+       "text": "sie ist auf mich gerichtet"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora, lauf"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora, antworte mir"
+      },
+      {
+       "from": "Nora",
+       "text": "📍 Live-Standort: Route 47, Meile 40 · in Bewegung"
+      },
+      {
+       "from": "Nora",
+       "text": "📍 Live-Standort: Route 47, Parkstreifen bei Meile 38 · steht"
+      }
+     ],
+     "ending": "Meile 38"
+    },
+    "house_key": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "ok"
+      },
+      {
+       "from": "Nora",
+       "text": "cal"
+      },
+      {
+       "from": "Nora",
+       "text": "er ist weg. ich habe gewartet, bis ich den Motor nicht mehr gehört habe. dann noch länger"
+      },
+      {
+       "from": "Nora",
+       "text": "Haines ist da. der echte. meine Autotür steht offen, meine Handtasche ist weg"
+      },
+      {
+       "from": "Cal",
+       "text": "du lebst. nur das zählt"
+      },
+      {
+       "from": "Nora",
+       "text": "die Schlüssel hat er auch genommen. aus dem Zündschloss"
+      },
+      {
+       "from": "Nora",
+       "text": "mein Haustürschlüssel hängt an dem Bund. und meine Adresse steht auf meinem Führerschein"
+      },
+      {
+       "from": "Cal",
+       "text": "du bleibst heute Nacht bei mir"
+      },
+      {
+       "from": "Nora",
+       "text": "und morgen?"
+      }
+     ],
+     "ending": "Hausschlüssel"
+    }
+   },
+   "messages": [
+    {
+     "from": "Nora",
+     "text": "Cal, hinter mir sind Polizeilichter"
+    },
+    {
+     "from": "Nora",
+     "text": "ich fahre nicht ran"
+    },
+    {
+     "from": "Cal",
+     "text": "was?? warum nicht"
+    },
+    {
+     "from": "Nora",
+     "text": "das ist kein Polizeiwagen. graue Limousine, wie ein alter Streifenwagen, Licht aufs Armaturenbrett geklebt, kein vorderes Kennzeichen"
+    },
+    {
+     "from": "Nora",
+     "text": "Meile 34 auf der Route 47. mitten im Wald. der Notruf ist zweimal abgebrochen"
+    },
+    {
+     "from": "Cal",
+     "text": "ich rufe sie von hier aus an. fahr weiter"
+    },
+    {
+     "from": "Nora",
+     "text": "er spricht über Lautsprecher. \"Rücklicht defekt. Fahren Sie rechts ran\""
+    },
+    {
+     "from": "Nora",
+     "text": "das Rücklicht habe ich am Montag repariert"
+    },
+    {
+     "from": "Nora",
+     "text": "und die Tankleuchte brennt. noch 9 Meilen Reichweite. die Gas-N-Go ist 13 entfernt. Handy bei 11%"
+    },
+    {
+     "from": "Cal",
+     "text": "911 sagt, auf der 47 ist kein Streifenwagen vom County. könnte die Staatspolizei sein, die prüfen das. Warnblinker an, fahr langsam"
+    },
+    {
+     "from": "Cal",
+     "text": "Nora, erinnerst du dich an die Frau, die im März auf der 47 verschwunden ist? Auto auf dem Parkstreifen bei Meile 38. Schlüssel steckte"
+    },
+    {
+     "from": "Nora",
+     "text": "Scheinwerfer im Spiegel. ich sehe nichts. was mache ich"
+    },
+    {
+     "from": "Cal",
+     "text": "Fahr ran. Türen verriegelt, Fenster nur einen Spalt offen. Er soll seine Marke zeigen."
+    },
+    {
+     "from": "Nora",
+     "text": "angehalten. Türen verriegelt. Fenster einen Spalt offen"
+    },
+    {
+     "from": "Nora",
+     "text": "sein Funkgerät läuft. ich höre die Leitstelle. eine Frau sagt Route 47"
+    },
+    {
+     "from": "Nora",
+     "text": "er steht an meinem Fenster. Marke an der Scheibe. Deputy Rourke"
+    },
+    {
+     "from": "Cal",
+     "text": "warte"
+    },
+    {
+     "from": "Cal",
+     "text": "es gibt keinen Deputy Rourke. heute Nacht ist nur ein Deputy im Dienst, Haines, und der ist 20 Min entfernt"
+    },
+    {
+     "from": "Cal",
+     "text": "Nora, das ist kein Polizist"
+    },
+    {
+     "from": "Nora",
+     "text": "er sagt, ich soll aussteigen"
+    },
+    {
+     "from": "Nora",
+     "text": "er reißt an meinem Türgriff"
+    },
+    {
+     "from": "Nora",
+     "text": "6%"
+    },
+    {
+     "from": "Cal",
+     "text": "Sag ihm, du bist mit dem Notruf verbunden und ein Deputy ist unterwegs. Beweg dich nicht."
+    },
+    {
+     "from": "Nora",
+     "text": "hab's ihm gesagt. er stand nur da. dann \"Fahren Sie vorsichtig, Ma'am.\" ist zurückgegangen und nach Süden weggefahren"
+    },
+    {
+     "from": "Nora",
+     "text": "fahre. Warnblinker an. zittere"
+    },
+    {
+     "from": "Nora",
+     "text": "Auto ist bei Meile 42 ausgegangen"
+    },
+    {
+     "from": "Nora",
+     "text": "Lichter fahren hinter mir heran. ein Mann klopft. sagt, er ist Deputy Haines"
+    },
+    {
+     "from": "Nora",
+     "text": "er redet leise. Scheinwerfer direkt im Gesicht"
+    },
+    {
+     "from": "Nora",
+     "text": "Cal, ich kann nicht sagen, ob das dieselbe Stimme ist"
+    },
+    {
+     "from": "Nora",
+     "text": "er sagt: \"Ma'am, der Mann, der Sie angehalten hat, ist im Wald. Sie müssen JETZT in mein Auto\""
+    },
+    {
+     "from": "Nora",
+     "text": "2%. wenn ich auf die Leitstelle warte, ist mein Handy tot"
+    },
+    {
+     "from": "Cal",
+     "text": "Nicht aufmachen. Warte, ich lasse die Leitstelle Haines funken und fragen, wo er ist."
+    },
+    {
+     "from": "Cal",
+     "text": "die Leitstelle sagt, Haines ist 6 Minuten entfernt. das ist nicht er"
+    },
+    {
+     "from": "Nora",
+     "text": "er schlägt mit der Taschenlampe gegen die Scheibe"
+    },
+    {
+     "from": "Cal",
+     "text": "hau auf die Hupe. nicht loslassen"
+    },
+    {
+     "from": "Nora",
+     "text": "es hat einen Riss"
+    },
+    {
+     "from": "Cal",
+     "text": "Nora??"
+    },
+    {
+     "from": "Nora",
+     "text": "Sirene. blaues Licht. er ist zu seinem Auto gerannt. weg"
+    },
+    {
+     "from": "Nora",
+     "text": "Haines ist da. echtes Auto, echte Marke. mir geht's gut, Cal"
+    },
+    {
+     "from": "Nora",
+     "text": "holst du mich ab? mir ist das Benzin ausgegangen"
+    }
+   ]
+  }
+ ]
+}

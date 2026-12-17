@@ -1,0 +1,582 @@
+{
+ "id": "pink-boots",
+ "title": "Bottes roses",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 3,
+ "description": "Samedi après-midi au labyrinthe de maïs de la ferme Haverkamp. Les haut-parleurs appellent les parents d'une fillette de six ans, perdue, en bottes roses. Gabby est seule dans la seconde moitié quand elle entend un homme, une rangée plus loin, dire le prénom de la petite à voix basse, comme s'il ne voulait pas que quelqu'un d'autre l'entende.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Chaque automne, la ferme Haverkamp, dans le centre de l'Ohio, taille huit acres de maïs en labyrinthe avec douze bornes numérotées. Tamponnez les douze sur le passeport de votre équipe et vous participez au tirage d'une tarte. Gabby a écrit son propre portable au dos. Andre a séché la sortie d'équipe de Brightline Dental pour le match de foot de son fils, et elle lui envoie des photos depuis ce matin.",
+   "left": "Gabby",
+   "right": "Andre",
+   "wallpaper": [
+    "compass",
+    "clock",
+    "hat"
+   ],
+   "wallpaperEndings": {
+    "all_twelve": [
+     "passport",
+     "sms"
+    ],
+    "other_boot": [
+     "people",
+     "phone"
+    ],
+    "plate_only": [
+     "camera",
+     "car"
+    ],
+    "maze_crew": [
+     "heart",
+     "road"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "Andre appelle le 911"
+      },
+      {
+       "from": "Gabby",
+       "text": "ils appellent les parents d'une enfant perdue. Harper, 6 ans, bottes roses, ciré jaune"
+      },
+      {
+       "from": "Andre",
+       "text": "ça va ??"
+      },
+      {
+       "from": "Gabby",
+       "text": "il y a un homme une rangée plus loin qui la cherche. il ne crie pas son prénom. il le dit tout bas, comme s'il ne voulait pas qu'on l'entende"
+      },
+      {
+       "from": "Andre",
+       "text": "c'est peut-être son père"
+      },
+      {
+       "from": "Gabby",
+       "text": "une dame lui a demandé. « ma fille. elle a raté sa sieste. » elle a ri et elle est partie. puis il s'est remis à parler bas. « Harper. sors de là, ma puce. on va rater le camion »"
+      },
+      {
+       "from": "Andre",
+       "text": "j'appelle le 911. t'es où. appelle-moi"
+      },
+      {
+       "from": "Gabby",
+       "text": "impossible. il m'entendrait à travers le maïs. seconde moitié, borne 7. j'ai trouvé une botte rose coincée dans la boue, à côté du chemin. comme si elle en était sortie en courant. je l'ai dans la main"
+      },
+      {
+       "from": "Andre",
+       "text": "le 911 est prévenu. un shérif adjoint arrive vers vous. 15 min. ils appellent la ferme"
+      },
+      {
+       "from": "Gabby",
+       "text": "il ne regarde jamais le plan. il ne ralentit à aucune bifurcation. et il baisse sa casquette chaque fois qu'on passe sous la passerelle d'observation. un gamin du personnel y est posté avec une radio"
+      },
+      {
+       "from": "Andre",
+       "text": "la ferme a rappelé. la mère dit que le père de Harper a essayé de l'emmener hors de l'État l'an dernier. interdiction de l'approcher par décision de justice. pick-up blanc"
+      },
+      {
+       "from": "Gabby",
+       "text": "et si ce n'est pas lui et que je hurle devant tout le monde"
+      },
+      {
+       "from": "Gabby",
+       "text": "j'ai le drapeau de notre équipe. si je l'agite au-dessus du maïs, le gamin de la passerelle prévient le personnel par radio. lui aussi le verrait"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Lève le drapeau. Que le personnel arrive maintenant, même s'il le voit.",
+       "next": "flag"
+      },
+      {
+       "text": "Garde-le baissé pour qu'il ne se doute de rien. Reste derrière lui et donne-moi chaque borne.",
+       "next": "follow"
+      }
+     ]
+    },
+    "flag": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "le drapeau est levé. le gamin de la passerelle est à la radio"
+      },
+      {
+       "from": "Gabby",
+       "text": "il l'a vu"
+      },
+      {
+       "from": "Gabby",
+       "text": "il a quitté le chemin. il file dans le maïs. vers le fond"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby ?"
+      },
+      {
+       "from": "Andre",
+       "text": "la ferme dit que le personnel arrive de l'entrée en gilets orange. Harper sait qu'elle doit se cacher de lui et ne sortir que pour un gilet orange. c'est un labyrinthe. 5 min minimum"
+      },
+      {
+       "from": "Gabby",
+       "text": "il ne fuit pas devant moi. il écoute. comme s'il avait entendu quelque chose là-bas"
+      },
+      {
+       "from": "Gabby",
+       "text": "le pick-up blanc. il était sur la route de derrière quand on s'est garés. juste derrière ma voiture. près de la sortie de secours après la borne 11"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Suis-le. Va vers le bruit.",
+       "next": "post11"
+      },
+      {
+       "text": "Prends les chemins vers la sortie de la 11. Arrive à son camion avant lui.",
+       "next": "road"
+      }
+     ]
+    },
+    "follow": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "ok. le drapeau reste baissé. borne 8"
+      },
+      {
+       "from": "Andre",
+       "text": "la ferme dit que Harper sait qu'elle doit se cacher de lui. elle ne sort que pour un gilet orange. le personnel cherche depuis l'entrée"
+      },
+      {
+       "from": "Gabby",
+       "text": "borne 9. il regarde sous le maïs. tout en bas. comme pour quelqu'un de petit"
+      },
+      {
+       "from": "Gabby",
+       "text": "il s'est arrêté"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby ??"
+      },
+      {
+       "from": "Gabby",
+       "text": "dans le maïs. je me suis faufilée de côté. il est là où j'étais. il regarde mes traces de pas dans la boue"
+      },
+      {
+       "from": "Gabby",
+       "text": "il est reparti. plus vite. vers la 11. il y avait un pick-up blanc sur la route de derrière quand on s'est garés. juste derrière ma voiture. près de la sortie de secours après la 11"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Reste sur lui. Assez près pour l'entendre respirer.",
+       "next": "post11"
+      },
+      {
+       "text": "Prends de l'avance par les chemins vers la sortie de la 11. Attends à son camion.",
+       "next": "road"
+      }
+     ]
+    },
+    "post11": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "borne 11. il est juste là. 6 mètres. la sortie est juste après lui"
+      },
+      {
+       "from": "Gabby",
+       "text": "il a tamponné la borne. comme si c'était un jeu"
+      },
+      {
+       "from": "Andre",
+       "text": "le shérif adjoint est à 6 min"
+      },
+      {
+       "from": "Gabby",
+       "text": "j'ai entendu un reniflement dans le maïs derrière la borne. pas lui. pas encore"
+      },
+      {
+       "from": "Gabby",
+       "text": "une famille est une rangée derrière. j'entends leurs enfants"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Va vers ce bruit avant lui. Vas-y maintenant, pendant qu'il tourne le dos.",
+       "next": "all_twelve"
+      },
+      {
+       "text": "Crie. Fais venir la famille. Il ne peut rien faire devant des gens.",
+       "next": "other_boot"
+      }
+     ]
+    },
+    "road": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "sortie. route de derrière. le pick-up blanc est à 15 mètres de la sortie. juste derrière ma voiture"
+      },
+      {
+       "from": "Gabby",
+       "text": "siège auto neuf à l'arrière. les étiquettes y sont encore"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby éloigne-toi de ce camion. le shérif adjoint est à 6 min"
+      },
+      {
+       "from": "Gabby",
+       "text": "retour dans le maïs près de la sortie. je vois l'allée et les deux voitures"
+      },
+      {
+       "from": "Gabby",
+       "text": "le maïs bouge. c'est lui. seul. pas de Harper"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Reste cachée. Filme sa plaque et son visage. Donne tout au shérif adjoint.",
+       "next": "plate_only"
+      },
+      {
+       "text": "Sors, drapeau haut. Il se cache de la passerelle. Qu'il le fasse à la vue de tous.",
+       "next": "maze_crew"
+      }
+     ]
+    },
+    "all_twelve": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "j'y vais"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby ?"
+      },
+      {
+       "from": "Gabby",
+       "text": "je l'ai trouvée. ciré jaune, une seule botte. je lui ai dit gilets orange à la passerelle et elle a couru. il a attrapé ma veste. je m'en suis dégagée"
+      },
+      {
+       "from": "Gabby",
+       "text": "je cours. passerelle. gilets orange. elle est allée droit vers eux. elle va bien"
+      },
+      {
+       "from": "Gabby",
+       "text": "le shérif adjoint est enfin là. il est parti par l'arrière. ils ratissent la route"
+      },
+      {
+       "from": "Gabby",
+       "text": "ma veste a disparu. notre passeport était dans la poche. mon portable est écrit au dos"
+      },
+      {
+       "from": "Gabby",
+       "text": "je suis rentrée. Andre un message vient d'arriver. un numéro que je ne connais pas"
+      },
+      {
+       "from": "Gabby",
+       "text": "c'est une photo de notre passeport. les douze tampons"
+      }
+     ],
+     "ending": "Les douze"
+    },
+    "other_boot": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "IL EST LÀ. j'ai crié. je l'ai montré du doigt"
+      },
+      {
+       "from": "Gabby",
+       "text": "la famille est là. il a levé les mains. « holà. je cherche ma fille. cette dame me colle depuis la borne 7 »"
+      },
+      {
+       "from": "Andre",
+       "text": "parle-leur de la décision de justice"
+      },
+      {
+       "from": "Gabby",
+       "text": "c'est fait. il a dit « alors demandez-lui pourquoi elle tient la botte de ma fille »"
+      },
+      {
+       "from": "Gabby",
+       "text": "un père me tient le bras. « attendons le personnel. » il est sorti par la sortie. personne ne l'a arrêté"
+      },
+      {
+       "from": "Gabby",
+       "text": "des gilets orange ont trouvé Harper. elle a couru vers eux quand les cris ont commencé. elle va bien"
+      },
+      {
+       "from": "Gabby",
+       "text": "le shérif adjoint a pris ma déposition à l'arrière de sa voiture. la mère de Harper s'est portée garante pour moi. je peux partir"
+      },
+      {
+       "from": "Gabby",
+       "text": "Andre leur enfant m'a filmée. quelqu'un l'a déjà posté. « une dame pète les plombs au labyrinthe Haverkamp »"
+      },
+      {
+       "from": "Gabby",
+       "text": "on me voit hurler en tenant une botte rose. lui n'apparaît dans aucune image"
+      }
+     ],
+     "ending": "L'autre botte"
+    },
+    "plate_only": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "je filme"
+      },
+      {
+       "from": "Gabby",
+       "text": "il est à son camion. il regarde ma voiture. puis le maïs"
+      },
+      {
+       "from": "Andre",
+       "text": "ne bouge pas"
+      },
+      {
+       "from": "Gabby",
+       "text": "il m'a regardée droit dans les yeux. il a fait un signe de la main. puis il est parti"
+      },
+      {
+       "from": "Andre",
+       "text": "la ferme dit qu'un gilet orange a trouvé Harper sous la passerelle d'observation. elle va bien"
+      },
+      {
+       "from": "Gabby",
+       "text": "le shérif adjoint a passé la plaque de ma vidéo. voiture de location. ils l'ont retrouvée à une station-service près de l'autoroute. vide"
+      },
+      {
+       "from": "Gabby",
+       "text": "la mère de Harper est venue me voir. elle m'a demandé à quoi il ressemble maintenant. elle ne l'a pas vu depuis un an"
+      },
+      {
+       "from": "Gabby",
+       "text": "je l'ai observé pendant 40 minutes. casquette baissée tout le temps. je n'ai rien pu lui dire"
+      }
+     ],
+     "ending": "Juste la plaque"
+    },
+    "maze_crew": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "je sors. drapeau levé. aussi haut que possible"
+      },
+      {
+       "from": "Gabby",
+       "text": "il l'a vu. il marche vers moi"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby cours"
+      },
+      {
+       "from": "Gabby",
+       "text": "je recule vers la passerelle. le drapeau est toujours levé. il ne cesse de regarder le gamin là-haut"
+      },
+      {
+       "from": "Gabby",
+       "text": "le gamin de la passerelle crie dans sa radio. « c'est Wade ! de l'équipe ! » il a entendu son nom. il s'est arrêté"
+      },
+      {
+       "from": "Gabby",
+       "text": "un gars de la ferme vient de sortir par la sortie. il dit que Wade a été embauché en août. il dit que son enfant venait ici"
+      },
+      {
+       "from": "Gabby",
+       "text": "il retourne à son camion. le gars de la ferme a mis la remorque à foin en travers de l'allée. il est bloqué"
+      },
+      {
+       "from": "Gabby",
+       "text": "sirènes. le shérif adjoint est là. il le tient à son camion. mains sur le capot"
+      },
+      {
+       "from": "Andre",
+       "text": "Harper ??"
+      },
+      {
+       "from": "Gabby",
+       "text": "un gilet orange l'a trouvée sous la passerelle. elle va bien. sa mère remonte l'allée en courant"
+      },
+      {
+       "from": "Gabby",
+       "text": "sa mère a pris la botte et m'a serrée dans ses bras. Andre je n'arrive pas à arrêter de trembler. mais c'est lui qui est à l'arrière de cette voiture. pas moi"
+      }
+     ],
+     "ending": "L'équipe du labyrinthe"
+    }
+   },
+   "messages": [
+    {
+     "from": "Gabby",
+     "text": "Andre appelle le 911"
+    },
+    {
+     "from": "Gabby",
+     "text": "ils appellent les parents d'une enfant perdue. Harper, 6 ans, bottes roses, ciré jaune"
+    },
+    {
+     "from": "Andre",
+     "text": "ça va ??"
+    },
+    {
+     "from": "Gabby",
+     "text": "il y a un homme une rangée plus loin qui la cherche. il ne crie pas son prénom. il le dit tout bas, comme s'il ne voulait pas qu'on l'entende"
+    },
+    {
+     "from": "Andre",
+     "text": "c'est peut-être son père"
+    },
+    {
+     "from": "Gabby",
+     "text": "une dame lui a demandé. « ma fille. elle a raté sa sieste. » elle a ri et elle est partie. puis il s'est remis à parler bas. « Harper. sors de là, ma puce. on va rater le camion »"
+    },
+    {
+     "from": "Andre",
+     "text": "j'appelle le 911. t'es où. appelle-moi"
+    },
+    {
+     "from": "Gabby",
+     "text": "impossible. il m'entendrait à travers le maïs. seconde moitié, borne 7. j'ai trouvé une botte rose coincée dans la boue, à côté du chemin. comme si elle en était sortie en courant. je l'ai dans la main"
+    },
+    {
+     "from": "Andre",
+     "text": "le 911 est prévenu. un shérif adjoint arrive vers vous. 15 min. ils appellent la ferme"
+    },
+    {
+     "from": "Gabby",
+     "text": "il ne regarde jamais le plan. il ne ralentit à aucune bifurcation. et il baisse sa casquette chaque fois qu'on passe sous la passerelle d'observation. un gamin du personnel y est posté avec une radio"
+    },
+    {
+     "from": "Andre",
+     "text": "la ferme a rappelé. la mère dit que le père de Harper a essayé de l'emmener hors de l'État l'an dernier. interdiction de l'approcher par décision de justice. pick-up blanc"
+    },
+    {
+     "from": "Gabby",
+     "text": "et si ce n'est pas lui et que je hurle devant tout le monde"
+    },
+    {
+     "from": "Gabby",
+     "text": "j'ai le drapeau de notre équipe. si je l'agite au-dessus du maïs, le gamin de la passerelle prévient le personnel par radio. lui aussi le verrait"
+    },
+    {
+     "from": "Andre",
+     "text": "Lève le drapeau. Que le personnel arrive maintenant, même s'il le voit."
+    },
+    {
+     "from": "Gabby",
+     "text": "le drapeau est levé. le gamin de la passerelle est à la radio"
+    },
+    {
+     "from": "Gabby",
+     "text": "il l'a vu"
+    },
+    {
+     "from": "Gabby",
+     "text": "il a quitté le chemin. il file dans le maïs. vers le fond"
+    },
+    {
+     "from": "Andre",
+     "text": "Gabby ?"
+    },
+    {
+     "from": "Andre",
+     "text": "la ferme dit que le personnel arrive de l'entrée en gilets orange. Harper sait qu'elle doit se cacher de lui et ne sortir que pour un gilet orange. c'est un labyrinthe. 5 min minimum"
+    },
+    {
+     "from": "Gabby",
+     "text": "il ne fuit pas devant moi. il écoute. comme s'il avait entendu quelque chose là-bas"
+    },
+    {
+     "from": "Gabby",
+     "text": "le pick-up blanc. il était sur la route de derrière quand on s'est garés. juste derrière ma voiture. près de la sortie de secours après la borne 11"
+    },
+    {
+     "from": "Andre",
+     "text": "Prends les chemins vers la sortie de la 11. Arrive à son camion avant lui."
+    },
+    {
+     "from": "Gabby",
+     "text": "sortie. route de derrière. le pick-up blanc est à 15 mètres de la sortie. juste derrière ma voiture"
+    },
+    {
+     "from": "Gabby",
+     "text": "siège auto neuf à l'arrière. les étiquettes y sont encore"
+    },
+    {
+     "from": "Andre",
+     "text": "Gabby éloigne-toi de ce camion. le shérif adjoint est à 6 min"
+    },
+    {
+     "from": "Gabby",
+     "text": "retour dans le maïs près de la sortie. je vois l'allée et les deux voitures"
+    },
+    {
+     "from": "Gabby",
+     "text": "le maïs bouge. c'est lui. seul. pas de Harper"
+    },
+    {
+     "from": "Andre",
+     "text": "Sors, drapeau haut. Il se cache de la passerelle. Qu'il le fasse à la vue de tous."
+    },
+    {
+     "from": "Gabby",
+     "text": "je sors. drapeau levé. aussi haut que possible"
+    },
+    {
+     "from": "Gabby",
+     "text": "il l'a vu. il marche vers moi"
+    },
+    {
+     "from": "Andre",
+     "text": "Gabby cours"
+    },
+    {
+     "from": "Gabby",
+     "text": "je recule vers la passerelle. le drapeau est toujours levé. il ne cesse de regarder le gamin là-haut"
+    },
+    {
+     "from": "Gabby",
+     "text": "le gamin de la passerelle crie dans sa radio. « c'est Wade ! de l'équipe ! » il a entendu son nom. il s'est arrêté"
+    },
+    {
+     "from": "Gabby",
+     "text": "un gars de la ferme vient de sortir par la sortie. il dit que Wade a été embauché en août. il dit que son enfant venait ici"
+    },
+    {
+     "from": "Gabby",
+     "text": "il retourne à son camion. le gars de la ferme a mis la remorque à foin en travers de l'allée. il est bloqué"
+    },
+    {
+     "from": "Gabby",
+     "text": "sirènes. le shérif adjoint est là. il le tient à son camion. mains sur le capot"
+    },
+    {
+     "from": "Andre",
+     "text": "Harper ??"
+    },
+    {
+     "from": "Gabby",
+     "text": "un gilet orange l'a trouvée sous la passerelle. elle va bien. sa mère remonte l'allée en courant"
+    },
+    {
+     "from": "Gabby",
+     "text": "sa mère a pris la botte et m'a serrée dans ses bras. Andre je n'arrive pas à arrêter de trembler. mais c'est lui qui est à l'arrière de cette voiture. pas moi"
+    }
+   ]
+  }
+ ]
+}

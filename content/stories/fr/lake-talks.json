@@ -1,0 +1,617 @@
+{
+  "id": "lake-talks",
+  "title": "Le lac parle",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 4,
+  "description": "À deux miles au large, sur un lac gelé du Dakota du Nord, le trou de pêche de Danny s'illumine par en dessous. Il ne devrait y avoir personne là-dessous. L'homme qui lui a loué la cabane a laissé trois règles avant de repartir, et ce soir la glace n'arrête pas de gronder.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Chaque février, un village de cabanes de pêche s'installe à deux miles au large sur le Devils Lake, dans le Dakota du Nord : des baraques en contreplaqué percées de trous dans le plancher et dans la glace, louées à la nuit. Danny a pris son premier week-end de repos depuis des mois pour s'asseoir seul dans l'une d'elles. Il fait vingt-deux degrés sous zéro, en Fahrenheit. Sa collègue Tasha fait le poste de nuit au fret, en ville, et prend sa pause déjeuner à 2 h du matin.",
+      "left": "Danny",
+      "right": "Tasha",
+      "wallpaper": [
+        "lamp",
+        "moon",
+        "tent",
+        "wind"
+      ],
+      "wallpaperEndings": {
+        "bare": [
+          "bulb",
+          "hourglass"
+        ],
+        "sleeper": [
+          "couch",
+          "door"
+        ],
+        "reeled": [
+          "rattle",
+          "lock"
+        ],
+        "delivered": [
+          "sms",
+          "phone"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "Tasha t'es encore en pause ?"
+            },
+            {
+              "from": "Tasha",
+              "text": "déj de 2h dans la salle de pause. la belle vie. et le lac ?"
+            },
+            {
+              "from": "Danny",
+              "text": "il y a une lumière sous la glace. mon trou de pêche vient de s'allumer par en dessous"
+            },
+            {
+              "from": "Tasha",
+              "text": "mdr c'est le reflet de ta lanterne"
+            },
+            {
+              "from": "Danny",
+              "text": "la lanterne est derrière moi. ça remonte de tout au fond. et ça bouge"
+            },
+            {
+              "from": "Danny",
+              "text": "je peux pas t'appeler. Gus a dit que le son porte sous la glace sur des miles. interdit de parler à voix haute après la tombée de la nuit"
+            },
+            {
+              "from": "Tasha",
+              "text": "c'est qui Gus"
+            },
+            {
+              "from": "Danny",
+              "text": "le type à qui j'ai loué la cabane. il m'a déposé à 2 miles au large à 6h, il revient me chercher à 7h du matin. la seule autre cabane ici, c'est celle d'un vieux, Walt, à 50 yards"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus m'a laissé 3 règles. j'ai rigolé. une : couvre tes trous quand tu dors"
+            },
+            {
+              "from": "Tasha",
+              "text": "pourquoi"
+            },
+            {
+              "from": "Danny",
+              "text": "il n'a pas dit. deux : si une ligne devient lourde et morte, tu la coupes. jamais tu la remontes"
+            },
+            {
+              "from": "Danny",
+              "text": "il y a 20 min la mienne est devenue lourde. pas de touche. juste du poids. comme si quelqu'un tenait l'autre bout. je l'ai coupée. et puis le trou s'est allumé"
+            },
+            {
+              "from": "Tasha",
+              "text": "danny c'est quoi la trois"
+            },
+            {
+              "from": "Danny",
+              "text": "si le lac se met à parler, éteins ta lumière"
+            },
+            {
+              "from": "Tasha",
+              "text": "le lac PARLE ??"
+            },
+            {
+              "from": "Danny",
+              "text": "il gronde. comme un tonnerre sous tes pieds. Gus a dit qu'il ne parle comme ça que tous les quelques années, et ces nuits-là on ne garde aucune lumière. la dernière fois c'était en '98"
+            },
+            {
+              "from": "Danny",
+              "text": "la lumière est juste sous mon trou maintenant. le couvercle c'est un carré de contreplaqué. posé dessus comme un couvercle de casserole"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Fais ce que Gus a dit. Couvre les trous, éteins la lanterne.",
+              "next": "dark"
+            },
+            {
+              "text": "Ne reste pas assis au-dessus de ce trou. Sors et va chez Walt.",
+              "next": "walk"
+            }
+          ]
+        },
+        "dark": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "trous couverts. contreplaqué sur le trou de harpon près de la porte, il fait 2 pieds sur 3. petit couvercle sur le rond près de la couchette. lanterne éteinte"
+            },
+            {
+              "from": "Danny",
+              "text": "assis dans le noir. la lueur filtre tout autour du contreplaqué. là elle s'éloigne"
+            },
+            {
+              "from": "Danny",
+              "text": "je la vois par la fenêtre. elle glisse sous la glace vers chez Walt. sa lanterne est la seule lumière sur le lac"
+            },
+            {
+              "from": "Tasha",
+              "text": "danny. j'ai cherché. 1998. un type a disparu là-bas une nuit où le lac grondait. sa cabane était verrouillée de l'intérieur. lanterne allumée. personne dedans"
+            },
+            {
+              "from": "Tasha",
+              "text": "moulinet enroulé jusqu'au bout. hameçon disparu"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus a dit que Walt ne fait pas de règles. 40 ans ici, lanterne allumée, lignes à l'eau. il n'a jamais vécu une nuit comme celle-ci"
+            },
+            {
+              "from": "Danny",
+              "text": "la lumière est sous la cabane de Walt maintenant. et ses trous sont ouverts"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Rallume ta lanterne. Ramène-la vers toi. Tes trous sont couverts.",
+              "next": "lure"
+            },
+            {
+              "text": "Va réveiller Walt. Marche doucement.",
+              "next": "walt"
+            }
+          ]
+        },
+        "walk": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "j'y vais. je laisse ma lanterne allumée là-dedans pour que ça reste peut-être"
+            },
+            {
+              "from": "Danny",
+              "text": "dehors. -22. lampe frontale dans ma poche, éteinte. la glace est balayée ici. noire. je vois loin dedans"
+            },
+            {
+              "from": "Danny",
+              "text": "Tasha c'est sorti de sous ma cabane. c'est sous moi"
+            },
+            {
+              "from": "Danny",
+              "text": "ça a quitté la lanterne. ça veut les pas davantage. je m'arrête, ça s'arrête"
+            },
+            {
+              "from": "Tasha",
+              "text": "ça t'entend. arrête de marcher"
+            },
+            {
+              "from": "Danny",
+              "text": "la lanterne de Walt est à 25 yards. je pourrais courir"
+            },
+            {
+              "from": "Danny",
+              "text": "ou je reste là sur la glace noire dans le noir par -22 jusqu'à ce que ça me perde"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Cours chez Walt. 25 yards, tu peux y arriver.",
+              "next": "walt"
+            },
+            {
+              "text": "Fige-toi. Ne bouge plus jusqu'à ce que ça te perde.",
+              "next": "still"
+            }
+          ]
+        },
+        "lure": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "lanterne rallumée"
+            },
+            {
+              "from": "Danny",
+              "text": "c'est revenu. passé juste sous mon plancher. la lanterne de Walt est toujours allumée et il n'y a rien dessous. il va bien"
+            },
+            {
+              "from": "Danny",
+              "text": "c'est sous le trou de la couchette. le petit couvercle cogne. toc. toc"
+            },
+            {
+              "from": "Tasha",
+              "text": "ça veut monter là où est la lumière"
+            },
+            {
+              "from": "Danny",
+              "text": "si j'éteins la lanterne ça retourne chez Walt. je pourrais m'asseoir sur le couvercle jusqu'à 7h. je fais 190 livres"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Éteins la lanterne. Lance ta lampe frontale, allumée, par la porte, loin sur la glace nue. Il n'y a pas de trou là-bas.",
+              "next": "bare"
+            },
+            {
+              "text": "Assieds-toi sur le couvercle. Garde la lanterne allumée pour Walt.",
+              "next": "sleeper"
+            }
+          ]
+        },
+        "walt": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "chez Walt. la porte n'était pas fermée"
+            },
+            {
+              "from": "Danny",
+              "text": "il dort dans un fauteuil de camping. ses prothèses auditives sont sur la table. radio en sourdine. les deux trous sont ouverts, dont un grand trou de harpon"
+            },
+            {
+              "from": "Danny",
+              "text": "le grand trou juste sous sa lanterne est éclairé par en dessous. c'est allé droit vers la lumière"
+            },
+            {
+              "from": "Danny",
+              "text": "son moulinet tourne. lentement. la ligne descend"
+            },
+            {
+              "from": "Danny",
+              "text": "je l'ai coupée avec son couteau à fileter. le moulinet s'est arrêté. pas la lumière. elle monte"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Éteins sa lanterne et sa radio. Lance ta lampe frontale, allumée, par la porte sur la glace nue.",
+              "next": "bare"
+            },
+            {
+              "text": "Réveille Walt. Quarante ans ici, il saura quoi faire.",
+              "next": "reeled"
+            }
+          ]
+        },
+        "still": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "arrêté"
+            },
+            {
+              "from": "Danny",
+              "text": "ça s'est arrêté aussi. juste sous mes bottes. je ne sens plus mon visage"
+            },
+            {
+              "from": "Tasha",
+              "text": "ton téléphone est en silencieux ?"
+            },
+            {
+              "from": "Danny",
+              "text": "vibreur. écran au minimum. Tasha le lac vient de gronder. une fissure est passée juste à côté de moi. 15 pieds. de l'eau y remonte"
+            },
+            {
+              "from": "Danny",
+              "text": "la lumière glisse vers la fissure"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Allume ta lampe frontale et lance-la le plus loin possible de l'autre côté. Quand ça la suit, marche.",
+              "next": "bare"
+            },
+            {
+              "text": "Ne bouge pas. Ne fais pas un bruit. Il fait noir. Ça ne peut pas te voir.",
+              "next": "delivered"
+            }
+          ]
+        },
+        "bare": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "lancée. elle a glissé loin sur la glace nue. toujours allumée"
+            },
+            {
+              "from": "Danny",
+              "text": "la lueur est passée juste sous moi. vers elle. lentement"
+            },
+            {
+              "from": "Danny",
+              "text": "c'est sous la lampe frontale. pas de trou là-bas. je l'entends cogner contre la glace par en dessous"
+            },
+            {
+              "from": "Danny",
+              "text": "retour à l'intérieur. noir. pas un bruit jusqu'à 7h"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus est là. le soleil est levé. Walt a dormi pendant tout ça"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus est allé chercher ma lampe frontale. il y a une main sous la glace là où elle était. doigts écartés. collée contre la lumière toute la nuit"
+            },
+            {
+              "from": "Danny",
+              "text": "la glace autour est rayée de blanc. par en dessous. Gus dit que la débâcle est en avril"
+            },
+            {
+              "from": "Danny",
+              "text": "il dit qu'après ça, elle n'aura plus besoin de trous"
+            }
+          ],
+          "ending": "Glace nue"
+        },
+        "sleeper": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "sur le couvercle. lanterne allumée"
+            },
+            {
+              "from": "Danny",
+              "text": "les cognements se sont arrêtés"
+            },
+            {
+              "from": "Danny",
+              "text": "le contreplaqué sur le trou du plancher près de la porte vient de glisser"
+            },
+            {
+              "from": "Tasha",
+              "text": "DANNY"
+            },
+            {
+              "from": "Danny",
+              "text": "de la lumière monte par l'interstice. des doigts sur le bord"
+            },
+            {
+              "from": "Danny",
+              "text": "c'est entre moi et la porte"
+            },
+            {
+              "from": "Danny",
+              "text": "c'est si grand que la lanterne lui arrive à la poitrine"
+            }
+          ],
+          "ending": "La cabane du dormeur"
+        },
+        "reeled": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "je l'ai secoué. il s'est réveillé en hurlant C'EST QUI. si fort"
+            },
+            {
+              "from": "Danny",
+              "text": "il a vu sa ligne coupée et a pété les plombs. m'a traité de voleur. il en remet une à l'eau"
+            },
+            {
+              "from": "Danny",
+              "text": "Tasha ça l'a prise avant qu'elle touche le fond"
+            },
+            {
+              "from": "Danny",
+              "text": "il a ferré. il rit. le plus gros de sa vie"
+            },
+            {
+              "from": "Danny",
+              "text": "la lumière remonte par le trou. j'ai couru"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus est là. le soleil est levé. on est allés voir. la lanterne de Walt brûle toujours. la porte est verrouillée de l'intérieur"
+            },
+            {
+              "from": "Danny",
+              "text": "par la fenêtre son moulinet est enroulé jusqu'au bout. personne dans le fauteuil"
+            },
+            {
+              "from": "Danny",
+              "text": "Gus ne veut pas ouvrir. il dit que ce qui l'a verrouillée aime la lumière"
+            }
+          ],
+          "ending": "Remonté"
+        },
+        "delivered": {
+          "messages": [
+            {
+              "from": "Danny",
+              "text": "je ne bouge pas"
+            },
+            {
+              "from": "Danny",
+              "text": "la lumière est entrée dans la fissure. ça remonte"
+            },
+            {
+              "from": "Danny",
+              "text": "c'est sorti. sur la glace. sa lumière s'est éteinte"
+            },
+            {
+              "from": "Danny",
+              "text": "je ne le vois pas. je l'entends. mouillé. claquant. comme des pieds nus"
+            },
+            {
+              "from": "Danny",
+              "text": "c'est juste à côté de moi. ça goutte. ça écoute"
+            },
+            {
+              "from": "Danny",
+              "text": "je pose le téléphone sur la glace. mes mains sont mortes"
+            },
+            {
+              "from": "Danny",
+              "text": "ne réponds pas"
+            },
+            {
+              "from": "Tasha",
+              "text": "ok"
+            }
+          ],
+          "ending": "Livré"
+        }
+      },
+      "messages": [
+        {
+          "from": "Danny",
+          "text": "Tasha t'es encore en pause ?"
+        },
+        {
+          "from": "Tasha",
+          "text": "déj de 2h dans la salle de pause. la belle vie. et le lac ?"
+        },
+        {
+          "from": "Danny",
+          "text": "il y a une lumière sous la glace. mon trou de pêche vient de s'allumer par en dessous"
+        },
+        {
+          "from": "Tasha",
+          "text": "mdr c'est le reflet de ta lanterne"
+        },
+        {
+          "from": "Danny",
+          "text": "la lanterne est derrière moi. ça remonte de tout au fond. et ça bouge"
+        },
+        {
+          "from": "Danny",
+          "text": "je peux pas t'appeler. Gus a dit que le son porte sous la glace sur des miles. interdit de parler à voix haute après la tombée de la nuit"
+        },
+        {
+          "from": "Tasha",
+          "text": "c'est qui Gus"
+        },
+        {
+          "from": "Danny",
+          "text": "le type à qui j'ai loué la cabane. il m'a déposé à 2 miles au large à 6h, il revient me chercher à 7h du matin. la seule autre cabane ici, c'est celle d'un vieux, Walt, à 50 yards"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus m'a laissé 3 règles. j'ai rigolé. une : couvre tes trous quand tu dors"
+        },
+        {
+          "from": "Tasha",
+          "text": "pourquoi"
+        },
+        {
+          "from": "Danny",
+          "text": "il n'a pas dit. deux : si une ligne devient lourde et morte, tu la coupes. jamais tu la remontes"
+        },
+        {
+          "from": "Danny",
+          "text": "il y a 20 min la mienne est devenue lourde. pas de touche. juste du poids. comme si quelqu'un tenait l'autre bout. je l'ai coupée. et puis le trou s'est allumé"
+        },
+        {
+          "from": "Tasha",
+          "text": "danny c'est quoi la trois"
+        },
+        {
+          "from": "Danny",
+          "text": "si le lac se met à parler, éteins ta lumière"
+        },
+        {
+          "from": "Tasha",
+          "text": "le lac PARLE ??"
+        },
+        {
+          "from": "Danny",
+          "text": "il gronde. comme un tonnerre sous tes pieds. Gus a dit qu'il ne parle comme ça que tous les quelques années, et ces nuits-là on ne garde aucune lumière. la dernière fois c'était en '98"
+        },
+        {
+          "from": "Danny",
+          "text": "la lumière est juste sous mon trou maintenant. le couvercle c'est un carré de contreplaqué. posé dessus comme un couvercle de casserole"
+        },
+        {
+          "from": "Tasha",
+          "text": "Fais ce que Gus a dit. Couvre les trous, éteins la lanterne."
+        },
+        {
+          "from": "Danny",
+          "text": "trous couverts. contreplaqué sur le trou de harpon près de la porte, il fait 2 pieds sur 3. petit couvercle sur le rond près de la couchette. lanterne éteinte"
+        },
+        {
+          "from": "Danny",
+          "text": "assis dans le noir. la lueur filtre tout autour du contreplaqué. là elle s'éloigne"
+        },
+        {
+          "from": "Danny",
+          "text": "je la vois par la fenêtre. elle glisse sous la glace vers chez Walt. sa lanterne est la seule lumière sur le lac"
+        },
+        {
+          "from": "Tasha",
+          "text": "danny. j'ai cherché. 1998. un type a disparu là-bas une nuit où le lac grondait. sa cabane était verrouillée de l'intérieur. lanterne allumée. personne dedans"
+        },
+        {
+          "from": "Tasha",
+          "text": "moulinet enroulé jusqu'au bout. hameçon disparu"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus a dit que Walt ne fait pas de règles. 40 ans ici, lanterne allumée, lignes à l'eau. il n'a jamais vécu une nuit comme celle-ci"
+        },
+        {
+          "from": "Danny",
+          "text": "la lumière est sous la cabane de Walt maintenant. et ses trous sont ouverts"
+        },
+        {
+          "from": "Tasha",
+          "text": "Rallume ta lanterne. Ramène-la vers toi. Tes trous sont couverts."
+        },
+        {
+          "from": "Danny",
+          "text": "lanterne rallumée"
+        },
+        {
+          "from": "Danny",
+          "text": "c'est revenu. passé juste sous mon plancher. la lanterne de Walt est toujours allumée et il n'y a rien dessous. il va bien"
+        },
+        {
+          "from": "Danny",
+          "text": "c'est sous le trou de la couchette. le petit couvercle cogne. toc. toc"
+        },
+        {
+          "from": "Tasha",
+          "text": "ça veut monter là où est la lumière"
+        },
+        {
+          "from": "Danny",
+          "text": "si j'éteins la lanterne ça retourne chez Walt. je pourrais m'asseoir sur le couvercle jusqu'à 7h. je fais 190 livres"
+        },
+        {
+          "from": "Tasha",
+          "text": "Éteins la lanterne. Lance ta lampe frontale, allumée, par la porte, loin sur la glace nue. Il n'y a pas de trou là-bas."
+        },
+        {
+          "from": "Danny",
+          "text": "lancée. elle a glissé loin sur la glace nue. toujours allumée"
+        },
+        {
+          "from": "Danny",
+          "text": "la lueur est passée juste sous moi. vers elle. lentement"
+        },
+        {
+          "from": "Danny",
+          "text": "c'est sous la lampe frontale. pas de trou là-bas. je l'entends cogner contre la glace par en dessous"
+        },
+        {
+          "from": "Danny",
+          "text": "retour à l'intérieur. noir. pas un bruit jusqu'à 7h"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus est là. le soleil est levé. Walt a dormi pendant tout ça"
+        },
+        {
+          "from": "Danny",
+          "text": "Gus est allé chercher ma lampe frontale. il y a une main sous la glace là où elle était. doigts écartés. collée contre la lumière toute la nuit"
+        },
+        {
+          "from": "Danny",
+          "text": "la glace autour est rayée de blanc. par en dessous. Gus dit que la débâcle est en avril"
+        },
+        {
+          "from": "Danny",
+          "text": "il dit qu'après ça, elle n'aura plus besoin de trous"
+        }
+      ]
+    }
+  ]
+}

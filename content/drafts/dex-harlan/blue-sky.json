@@ -1,0 +1,734 @@
+{
+ "id": "blue-sky",
+ "title": "Blue Sky",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 4,
+ "description": "Blue sky over Kettle Wash, not a cloud in it. Ten miles upstream a storm has already emptied itself onto the plateau, and every drop is headed down the one crack in the rock where Eli is standing. His only line out is a satellite text, one slow message at a time.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Kettle Wash is a slot canyon in southern Utah, so narrow in places you can touch both walls. Eli, 27, left his trip plan with his dad, who watches the county creek gauge from the kitchen table whenever his son goes into a canyon. Down there there's no signal, so Eli's phone texts by satellite, slowly, and only where he can see sky. Three cars were at the trailhead this morning: his, a blue hatchback, and a white pickup.",
+   "left": "Eli",
+   "right": "Dad",
+   "wallpaper": [
+    "rock",
+    "drop",
+    "clock",
+    "phone"
+   ],
+   "wallpaperEndings": {
+    "high_water": [
+     "lamp",
+     "moon"
+    ],
+    "never_wrap": [
+     "people"
+    ],
+    "anchor": [
+     "backpack"
+    ],
+    "driftwood": [
+     "tree",
+     "car"
+    ],
+    "daylight": [
+     "sms",
+     "road"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Dad",
+       "text": "Eli. the creek gauge above you just went from dry to 6 feet"
+      },
+      {
+       "from": "Dad",
+       "text": "flash flood coming down Kettle Wash. 30 min to you. maybe less"
+      },
+      {
+       "from": "Eli",
+       "text": "sky's blue here"
+      },
+      {
+       "from": "Dad",
+       "text": "storm's on the plateau 10 miles up. you can't see it from down there"
+      },
+      {
+       "from": "Eli",
+       "text": "I'm a mile into the narrows. exit's 1.2 more"
+      },
+      {
+       "from": "Eli",
+       "text": "logs jammed in the walls over my head. 20 ft up"
+      },
+      {
+       "from": "Dad",
+       "text": "that's the last flood line. get above it or get out"
+      },
+      {
+       "from": "Eli",
+       "text": "Jo's behind me. woman from the trailhead. stopped for photos 10 min back"
+      },
+      {
+       "from": "Eli",
+       "text": "her phone can't do satellite. she doesn't know"
+      },
+      {
+       "from": "Eli",
+       "text": "chockstone's back there. past her"
+      },
+      {
+       "from": "Dad",
+       "text": "how high"
+      },
+      {
+       "from": "Eli",
+       "text": "30 ft. a group climbed it this morning"
+      },
+      {
+       "from": "Eli",
+       "text": "or I run. 1.2 miles of downclimbs. 30 min if I don't fall"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Run. That's your 30 minutes. If Jo hears it she can climb.",
+       "next": "run"
+      },
+      {
+       "text": "Go back for Jo. Both of you up on that chockstone.",
+       "next": "back"
+      }
+     ]
+    },
+    "run": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "running. yelled back for Jo. nothing"
+      },
+      {
+       "from": "Dad",
+       "text": "called the sheriff. nobody goes in till it drops"
+      },
+      {
+       "from": "Dad",
+       "text": "your last one took 4 min to get here"
+      },
+      {
+       "from": "Eli",
+       "text": "sky's a crack. keep it short"
+      },
+      {
+       "from": "Eli",
+       "text": "wind just started. blowing down canyon. cold"
+      },
+      {
+       "from": "Dad",
+       "text": "that's air getting shoved ahead of the water"
+      },
+      {
+       "from": "Eli",
+       "text": "at the Spout. 12 ft pour-off. pool's brown. can't see the bottom"
+      },
+      {
+       "from": "Eli",
+       "text": "hand line down takes 5 min. or I jump"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Jump. Feet first, knees soft. You need those 5 minutes.",
+       "next": "jump"
+      },
+      {
+       "text": "Take the line. Break an ankle down there and you're done.",
+       "next": "line"
+      }
+     ]
+    },
+    "jump": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "jumped"
+      },
+      {
+       "from": "Dad",
+       "text": "Eli?"
+      },
+      {
+       "from": "Eli",
+       "text": "log under the water. caught my ankle"
+      },
+      {
+       "from": "Eli",
+       "text": "it holds. it's bad. slow"
+      },
+      {
+       "from": "Eli",
+       "text": "canyon opens up. I can see the mouth. 300 yards. the lot's right past it"
+      },
+      {
+       "from": "Eli",
+       "text": "sand bench up the side. 15 ft. driftwood stuck on the wall above it. a juniper growing out of the rock"
+      },
+      {
+       "from": "Eli",
+       "text": "I hear it. like a train in a tunnel"
+      },
+      {
+       "from": "Dad",
+       "text": "once you hear it you've got a minute. maybe two"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Get up on the bench. If it comes over, grab that juniper and don't let go.",
+       "next": "driftwood"
+      },
+      {
+       "text": "Run for the daylight. 300 yards. Go.",
+       "next": "daylight"
+      }
+     ]
+    },
+    "line": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "on the line"
+      },
+      {
+       "from": "Eli",
+       "text": "rope's wet. I slid"
+      },
+      {
+       "from": "Dad",
+       "text": "Eli?"
+      },
+      {
+       "from": "Eli",
+       "text": "down. rope took the skin off both hands. can't close my left one"
+      },
+      {
+       "from": "Eli",
+       "text": "legs are fine. canyon opens up. I can see the mouth. 300 yards. the lot's right past it"
+      },
+      {
+       "from": "Eli",
+       "text": "sand bench up the side. 15 ft. driftwood stuck on the wall above it. a juniper growing out of the rock"
+      },
+      {
+       "from": "Eli",
+       "text": "I hear it. like a train in a tunnel"
+      },
+      {
+       "from": "Dad",
+       "text": "once you hear it you've got a minute. maybe two"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Get up on the bench. If it comes over, grab that juniper and don't let go.",
+       "next": "daylight"
+      },
+      {
+       "text": "Run for the daylight. 300 yards. Go.",
+       "next": "driftwood"
+      }
+     ]
+    },
+    "back": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "found Jo. she saw my face and didn't ask"
+      },
+      {
+       "from": "Dad",
+       "text": "called the sheriff. nobody goes in till it drops"
+      },
+      {
+       "from": "Dad",
+       "text": "that one took 3 min to get to me. keep them short"
+      },
+      {
+       "from": "Eli",
+       "text": "chockstone's up a chimney. back on one wall, feet on the other"
+      },
+      {
+       "from": "Eli",
+       "text": "Jo's halfway up already. she climbs. I don't"
+      },
+      {
+       "from": "Eli",
+       "text": "on a ledge halfway. my pack keeps catching. nearly pulled me off"
+      },
+      {
+       "from": "Eli",
+       "text": "jacket, headlamp, water. everything for tonight"
+      },
+      {
+       "from": "Eli",
+       "text": "water's brown at the bottom now. moving"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Drop the pack. Climb light. Cold is a problem for later.",
+       "next": "light"
+      },
+      {
+       "text": "Keep it on. Go slow. You'll need that jacket tonight.",
+       "next": "keep"
+      }
+     ]
+    },
+    "light": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "dropped it"
+      },
+      {
+       "from": "Eli",
+       "text": "up. Jo pulled me over the top. wet to the knees. no jacket. can't stop shaking"
+      },
+      {
+       "from": "Eli",
+       "text": "it's here"
+      },
+      {
+       "from": "Dad",
+       "text": "Eli?"
+      },
+      {
+       "from": "Eli",
+       "text": "it took the logs. it's 5 ft under us. still rising"
+      },
+      {
+       "from": "Eli",
+       "text": "guy on a log against the wall. 15 ft from us. yelling. the white pickup, has to be"
+      },
+      {
+       "from": "Eli",
+       "text": "Jo has webbing. nothing up here to tie it to. she'll hold my belt"
+      },
+      {
+       "from": "Eli",
+       "text": "she says never wrap it on your hand. if he goes, you go"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Throw it. He's 15 feet away. You can't just watch.",
+       "next": "never_wrap"
+      },
+      {
+       "text": "Stay down and hold the rock. That water takes anyone who reaches.",
+       "next": "high_water"
+      }
+     ]
+    },
+    "keep": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "going slow"
+      },
+      {
+       "from": "Eli",
+       "text": "it's at my knees. took my shoe"
+      },
+      {
+       "from": "Dad",
+       "text": "CLIMB"
+      },
+      {
+       "from": "Eli",
+       "text": "up. Jo hauled me in by the pack strap"
+      },
+      {
+       "from": "Eli",
+       "text": "it took the logs. it's 5 ft under us. still rising"
+      },
+      {
+       "from": "Eli",
+       "text": "guy on a log against the wall. 15 ft from us. yelling. the white pickup, has to be"
+      },
+      {
+       "from": "Eli",
+       "text": "Jo jammed my pack behind the chockstone. clipped her webbing to the hip belt"
+      },
+      {
+       "from": "Eli",
+       "text": "she says never wrap it on your hand. if he goes and the pack doesn't hold, you go"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Throw it. The pack's your anchor.",
+       "next": "anchor"
+      },
+      {
+       "text": "Stay down and hold the rock. One shoe on wet rock. Don't reach.",
+       "next": "high_water"
+      }
+     ]
+    },
+    "high_water": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "we're staying down"
+      },
+      {
+       "from": "Eli",
+       "text": "he's still yelling. I can't look"
+      },
+      {
+       "from": "Eli",
+       "text": "water's a foot under the rock. it quit rising"
+      },
+      {
+       "from": "Dad",
+       "text": "Eli?"
+      },
+      {
+       "from": "Eli",
+       "text": "dark now. it's dropping. Jo says it'll be loud all night"
+      },
+      {
+       "from": "Eli",
+       "text": "morning. helicopter's got us. we're out"
+      },
+      {
+       "from": "Eli",
+       "text": "they found the pickup guy on a logjam a mile down. alive"
+      },
+      {
+       "from": "Eli",
+       "text": "he says he saw Jo's headlamp all night. he yelled till he couldn't"
+      }
+     ],
+     "ending": "High Water"
+    },
+    "never_wrap": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "threw it"
+      },
+      {
+       "from": "Eli",
+       "text": "he's got it"
+      },
+      {
+       "from": "Dad",
+       "text": "Eli?"
+      },
+      {
+       "from": "Dad",
+       "text": "Eli answer"
+      },
+      {
+       "from": "Eli",
+       "text": "this is Jo. Eli's phone was on the rock"
+      },
+      {
+       "from": "Eli",
+       "text": "the guy's up here with me. Eli pulled him in"
+      },
+      {
+       "from": "Eli",
+       "text": "then the webbing was around Eli's wrist. I had his belt. then I didn't"
+      },
+      {
+       "from": "Eli",
+       "text": "the guy keeps saying thank you. to the water"
+      }
+     ],
+     "ending": "Never Wrap It"
+    },
+    "anchor": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "threw it"
+      },
+      {
+       "from": "Eli",
+       "text": "he's got it"
+      },
+      {
+       "from": "Dad",
+       "text": "Eli?"
+      },
+      {
+       "from": "Dad",
+       "text": "Eli answer"
+      },
+      {
+       "from": "Eli",
+       "text": "slipped. the foot with no shoe. went in to my waist"
+      },
+      {
+       "from": "Eli",
+       "text": "the pack held. Jo hauled us both up"
+      },
+      {
+       "from": "Eli",
+       "text": "morning. helicopter took all three of us"
+      },
+      {
+       "from": "Eli",
+       "text": "SAR pulled my pack out of the crack. the hip belt was torn halfway through"
+      }
+     ],
+     "ending": "Anchor"
+    },
+    "driftwood": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "made it"
+      },
+      {
+       "from": "Eli",
+       "text": "it's he"
+      },
+      {
+       "from": "Dad",
+       "text": "Eli"
+      },
+      {
+       "from": "Dad",
+       "text": "sheriff says the gauge is dropping. answer me"
+      },
+      {
+       "from": "Eli",
+       "text": "here"
+      },
+      {
+       "from": "Eli",
+       "text": "it came up to my chest. pulled and pulled. then it let go of me"
+      },
+      {
+       "from": "Eli",
+       "text": "morning. a deputy's with me. Jo's hatchback is still at the trailhead"
+      },
+      {
+       "from": "Eli",
+       "text": "you said if Jo hears it she can climb"
+      }
+     ],
+     "ending": "Driftwood"
+    },
+    "daylight": {
+     "messages": [
+      {
+       "from": "Eli",
+       "text": "can't climb like this. going for the mouth"
+      },
+      {
+       "from": "Eli",
+       "text": "almost"
+      },
+      {
+       "from": "Dad",
+       "text": "Eli??"
+      },
+      {
+       "from": "Dad",
+       "text": "Eli answer me"
+      },
+      {
+       "from": "Dad",
+       "text": "it's been 30 min. say anything"
+      },
+      {
+       "from": "Eli",
+       "text": "I can see the car"
+      },
+      {
+       "from": "Dad",
+       "text": "that just came in. it says sent 4:11"
+      },
+      {
+       "from": "Dad",
+       "text": "deputy at the trailhead says the water came out of the mouth at 4:11"
+      }
+     ],
+     "ending": "Daylight"
+    }
+   },
+   "messages": [
+    {
+     "from": "Dad",
+     "text": "Eli. the creek gauge above you just went from dry to 6 feet"
+    },
+    {
+     "from": "Dad",
+     "text": "flash flood coming down Kettle Wash. 30 min to you. maybe less"
+    },
+    {
+     "from": "Eli",
+     "text": "sky's blue here"
+    },
+    {
+     "from": "Dad",
+     "text": "storm's on the plateau 10 miles up. you can't see it from down there"
+    },
+    {
+     "from": "Eli",
+     "text": "I'm a mile into the narrows. exit's 1.2 more"
+    },
+    {
+     "from": "Eli",
+     "text": "logs jammed in the walls over my head. 20 ft up"
+    },
+    {
+     "from": "Dad",
+     "text": "that's the last flood line. get above it or get out"
+    },
+    {
+     "from": "Eli",
+     "text": "Jo's behind me. woman from the trailhead. stopped for photos 10 min back"
+    },
+    {
+     "from": "Eli",
+     "text": "her phone can't do satellite. she doesn't know"
+    },
+    {
+     "from": "Eli",
+     "text": "chockstone's back there. past her"
+    },
+    {
+     "from": "Dad",
+     "text": "how high"
+    },
+    {
+     "from": "Eli",
+     "text": "30 ft. a group climbed it this morning"
+    },
+    {
+     "from": "Eli",
+     "text": "or I run. 1.2 miles of downclimbs. 30 min if I don't fall"
+    },
+    {
+     "from": "Dad",
+     "text": "Run. That's your 30 minutes. If Jo hears it she can climb."
+    },
+    {
+     "from": "Eli",
+     "text": "running. yelled back for Jo. nothing"
+    },
+    {
+     "from": "Dad",
+     "text": "called the sheriff. nobody goes in till it drops"
+    },
+    {
+     "from": "Dad",
+     "text": "your last one took 4 min to get here"
+    },
+    {
+     "from": "Eli",
+     "text": "sky's a crack. keep it short"
+    },
+    {
+     "from": "Eli",
+     "text": "wind just started. blowing down canyon. cold"
+    },
+    {
+     "from": "Dad",
+     "text": "that's air getting shoved ahead of the water"
+    },
+    {
+     "from": "Eli",
+     "text": "at the Spout. 12 ft pour-off. pool's brown. can't see the bottom"
+    },
+    {
+     "from": "Eli",
+     "text": "hand line down takes 5 min. or I jump"
+    },
+    {
+     "from": "Dad",
+     "text": "Jump. Feet first, knees soft. You need those 5 minutes."
+    },
+    {
+     "from": "Eli",
+     "text": "jumped"
+    },
+    {
+     "from": "Dad",
+     "text": "Eli?"
+    },
+    {
+     "from": "Eli",
+     "text": "log under the water. caught my ankle"
+    },
+    {
+     "from": "Eli",
+     "text": "it holds. it's bad. slow"
+    },
+    {
+     "from": "Eli",
+     "text": "canyon opens up. I can see the mouth. 300 yards. the lot's right past it"
+    },
+    {
+     "from": "Eli",
+     "text": "sand bench up the side. 15 ft. driftwood stuck on the wall above it. a juniper growing out of the rock"
+    },
+    {
+     "from": "Eli",
+     "text": "I hear it. like a train in a tunnel"
+    },
+    {
+     "from": "Dad",
+     "text": "once you hear it you've got a minute. maybe two"
+    },
+    {
+     "from": "Dad",
+     "text": "Get up on the bench. If it comes over, grab that juniper and don't let go."
+    },
+    {
+     "from": "Eli",
+     "text": "made it"
+    },
+    {
+     "from": "Eli",
+     "text": "it's he"
+    },
+    {
+     "from": "Dad",
+     "text": "Eli"
+    },
+    {
+     "from": "Dad",
+     "text": "sheriff says the gauge is dropping. answer me"
+    },
+    {
+     "from": "Eli",
+     "text": "here"
+    },
+    {
+     "from": "Eli",
+     "text": "it came up to my chest. pulled and pulled. then it let go of me"
+    },
+    {
+     "from": "Eli",
+     "text": "morning. a deputy's with me. Jo's hatchback is still at the trailhead"
+    },
+    {
+     "from": "Eli",
+     "text": "you said if Jo hears it she can climb"
+    }
+   ]
+  }
+ ]
+}

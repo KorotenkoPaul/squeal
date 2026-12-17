@@ -1,0 +1,582 @@
+{
+ "id": "pink-boots",
+ "title": "Pinke Stiefel",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 3,
+ "description": "Samstagnachmittag im Maislabyrinth auf dem Haverkamp-Hof. Aus den Lautsprechern wird nach den Eltern eines vermissten sechsjährigen Mädchens in pinken Gummistiefeln gerufen. Gabby ist allein in der hinteren Hälfte, als sie einen Mann eine Reihe weiter den Namen des Mädchens sagen hört, leise, als sollte es sonst niemand mitbekommen.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Jeden Herbst schneidet der Haverkamp-Hof in Zentral-Ohio acht Morgen Mais zu einem Labyrinth mit zwölf nummerierten Pfosten. Wer alle zwölf im Teampass abstempelt, kommt in die Verlosung für einen Kuchen. Gabby hat hinten ihre eigene Handynummer draufgeschrieben. Andre hat den Teamausflug von Brightline Dental sausen lassen, wegen des Fußballspiels seines Sohnes, und sie schickt ihm den ganzen Nachmittag Fotos.",
+   "left": "Gabby",
+   "right": "Andre",
+   "wallpaper": [
+    "compass",
+    "clock",
+    "hat"
+   ],
+   "wallpaperEndings": {
+    "all_twelve": [
+     "passport",
+     "sms"
+    ],
+    "other_boot": [
+     "people",
+     "phone"
+    ],
+    "plate_only": [
+     "camera",
+     "car"
+    ],
+    "maze_crew": [
+     "heart",
+     "road"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "Andre ruf 911 an"
+      },
+      {
+       "from": "Gabby",
+       "text": "sie rufen ein vermisstes Kind aus. Harper, 6, pinke Stiefel, gelbe Regenjacke"
+      },
+      {
+       "from": "Andre",
+       "text": "alles ok??"
+      },
+      {
+       "from": "Gabby",
+       "text": "eine Reihe weiter ist ein Mann und sucht sie. er ruft ihren Namen nicht. er sagt ihn leise, als sollte es keiner hören"
+      },
+      {
+       "from": "Andre",
+       "text": "vielleicht ist er ihr Vater"
+      },
+      {
+       "from": "Gabby",
+       "text": "eine Frau hat ihn angesprochen. „meine Tochter. sie hat ihren Mittagsschlaf verpasst.\" sie hat gelacht und ist weitergegangen. dann wurde er wieder leise. „Harper. komm raus, Mäuschen. wir verpassen den Truck\""
+      },
+      {
+       "from": "Andre",
+       "text": "ich rufe 911 an. wo bist du. ruf mich an"
+      },
+      {
+       "from": "Gabby",
+       "text": "kann nicht. er würde mich durch den Mais hören. hintere Hälfte, Pfosten 7. hab einen pinken Stiefel im Matsch neben dem Weg gefunden. als wäre sie einfach rausgeschlüpft. ich halte ihn in der Hand"
+      },
+      {
+       "from": "Andre",
+       "text": "911 hat's. ein Deputy ist zu euch unterwegs. 15 Min. sie rufen auf dem Hof an"
+      },
+      {
+       "from": "Gabby",
+       "text": "er schaut nie auf den Plan. wird an keiner Gabelung langsamer. und er zieht sich die Kappe tiefer, jedes Mal wenn wir unter der Aussichtsbrücke durchgehen. da oben steht ein Junge vom Personal mit Funkgerät"
+      },
+      {
+       "from": "Andre",
+       "text": "der Hof hat zurückgerufen. die Mutter sagt, Harpers Vater wollte sie letztes Jahr außer Landes bringen. Kontaktverbot per Gerichtsbeschluss. weißer Pickup"
+      },
+      {
+       "from": "Gabby",
+       "text": "was wenn er es nicht ist und ich schreie vor allen Leuten"
+      },
+      {
+       "from": "Gabby",
+       "text": "ich hab unsere Teamfahne. wenn ich sie über dem Mais schwenke, funkt der Brückenjunge das Personal an. er würde sie auch sehen"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Hol die Fahne raus. Das Personal soll jetzt zu dir kommen, auch wenn er sie sieht.",
+       "next": "flag"
+      },
+      {
+       "text": "Halt sie unten, damit er nichts merkt. Bleib hinter ihm und sag mir jeden Pfosten.",
+       "next": "follow"
+      }
+     ]
+    },
+    "flag": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "Fahne ist oben. Brückenjunge funkt"
+      },
+      {
+       "from": "Gabby",
+       "text": "er hat sie gesehen"
+      },
+      {
+       "from": "Gabby",
+       "text": "er ist vom Weg runter. in den Mais. schnell. nach hinten"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby?"
+      },
+      {
+       "from": "Andre",
+       "text": "der Hof sagt, das Personal kommt vom Eingang in orangen Westen. Harper weiß, dass sie sich vor ihm verstecken soll und nur für eine orange Weste rauskommt. es ist ein Labyrinth. mindestens 5 Min"
+      },
+      {
+       "from": "Gabby",
+       "text": "er läuft nicht vor mir weg. er lauscht. als hätte er da hinten was gehört"
+      },
+      {
+       "from": "Gabby",
+       "text": "der weiße Pickup. der stand an der Hinterstraße, als wir geparkt haben. direkt hinter meinem Auto. beim Notausgang hinter Pfosten 11"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Geh ihm nach. Folge dem Geräusch.",
+       "next": "post11"
+      },
+      {
+       "text": "Nimm die Wege zum Ausgang bei 11. Sei vor ihm an seinem Truck.",
+       "next": "road"
+      }
+     ]
+    },
+    "follow": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "ok. Fahne bleibt unten. Pfosten 8"
+      },
+      {
+       "from": "Andre",
+       "text": "der Hof sagt, Harper weiß, dass sie sich vor ihm verstecken soll. sie kommt nur für eine orange Weste raus. das Personal sucht vom Eingang aus"
+      },
+      {
+       "from": "Gabby",
+       "text": "Pfosten 9. er schaut unter den Mais. ganz tief. als würde er nach jemand Kleinem suchen"
+      },
+      {
+       "from": "Gabby",
+       "text": "er ist stehen geblieben"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby??"
+      },
+      {
+       "from": "Gabby",
+       "text": "im Mais. seitlich reingedrückt. er steht da, wo ich eben war. schaut auf meine Schuhabdrücke im Matsch"
+      },
+      {
+       "from": "Gabby",
+       "text": "er ist weitergegangen. schneller. Richtung 11. an der Hinterstraße stand ein weißer Pickup, als wir geparkt haben. direkt hinter meinem Auto. beim Notausgang hinter 11"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Bleib an ihm dran. So nah, dass du ihn atmen hörst.",
+       "next": "post11"
+      },
+      {
+       "text": "Kürz über die Wege ab zum Ausgang bei 11. Warte an seinem Truck.",
+       "next": "road"
+      }
+     ]
+    },
+    "post11": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "Pfosten 11. er ist direkt da. 6 Meter. der Ausgang ist gleich hinter ihm"
+      },
+      {
+       "from": "Gabby",
+       "text": "er hat den Pfosten abgestempelt. als wär das ein Spiel"
+      },
+      {
+       "from": "Andre",
+       "text": "Deputy in 6 Min da"
+      },
+      {
+       "from": "Gabby",
+       "text": "ich hab im Mais hinter dem Pfosten ein Schniefen gehört. er nicht. noch nicht"
+      },
+      {
+       "from": "Gabby",
+       "text": "eine Familie ist eine Reihe hinter mir. ich höre ihre Kinder"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Sei vor ihm bei dem Geräusch. Los jetzt, solange er dir den Rücken zukehrt.",
+       "next": "all_twelve"
+      },
+      {
+       "text": "Schrei. Hol die Familie her. Vor Leuten kann er nichts machen.",
+       "next": "other_boot"
+      }
+     ]
+    },
+    "road": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "raus. Hinterstraße. weißer Pickup 15 Meter vom Ausgang. direkt hinter meinem Auto"
+      },
+      {
+       "from": "Gabby",
+       "text": "neuer Kindersitz hinten. Etiketten noch dran"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby geh weg von dem Truck. Deputy in 6 Min da"
+      },
+      {
+       "from": "Gabby",
+       "text": "zurück im Mais beim Ausgang. ich sehe den Weg und beide Autos"
+      },
+      {
+       "from": "Gabby",
+       "text": "der Mais bewegt sich. er ist es. allein. kein Harper"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Bleib versteckt. Filme sein Kennzeichen und sein Gesicht. Gib dem Deputy alles.",
+       "next": "plate_only"
+      },
+      {
+       "text": "Tritt raus, Fahne hoch. Vor der Brücke versteckt er sich. Er soll es vor aller Augen tun.",
+       "next": "maze_crew"
+      }
+     ]
+    },
+    "all_twelve": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "ich geh"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby?"
+      },
+      {
+       "from": "Gabby",
+       "text": "hab sie gefunden. gelbe Regenjacke, ein Stiefel. ich hab ihr gesagt, orange Westen an der Brücke, und sie ist losgerannt. er hat meine Jacke gepackt. ich bin rausgeschlüpft"
+      },
+      {
+       "from": "Gabby",
+       "text": "ich renne. Brücke. orange Westen. sie ist direkt zu ihnen gelaufen. es geht ihr gut"
+      },
+      {
+       "from": "Gabby",
+       "text": "der Deputy ist endlich da. er ist hinten raus. sie durchkämmen die Straße"
+      },
+      {
+       "from": "Gabby",
+       "text": "meine Jacke ist weg. unser Pass steckte in der Tasche. hinten steht meine Handynummer"
+      },
+      {
+       "from": "Gabby",
+       "text": "jetzt zu Hause. Andre, grad kam eine SMS. eine Nummer, die ich nicht kenne"
+      },
+      {
+       "from": "Gabby",
+       "text": "es ist ein Foto von unserem Pass. alle zwölf abgestempelt"
+      }
+     ],
+     "ending": "Alle zwölf"
+    },
+    "other_boot": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "ER IST HIER. ich hab geschrien. hab direkt auf ihn gezeigt"
+      },
+      {
+       "from": "Gabby",
+       "text": "die Familie ist da. er hat die Hände gehoben. „Moment. ich suche meine Tochter. die Dame hängt mir seit Pfosten 7 an den Fersen\""
+      },
+      {
+       "from": "Andre",
+       "text": "sag ihnen von dem Beschluss"
+      },
+      {
+       "from": "Gabby",
+       "text": "hab ich. er sagte „dann fragen Sie sie, warum sie den Stiefel meiner Tochter in der Hand hält\""
+      },
+      {
+       "from": "Gabby",
+       "text": "ein Vater hält meinen Arm. „warten wir einfach aufs Personal.\" er ist zum Ausgang raus. keiner hat ihn aufgehalten"
+      },
+      {
+       "from": "Gabby",
+       "text": "orange Westen haben Harper gefunden. sie ist zu ihnen gerannt, als das Geschrei losging. es geht ihr gut"
+      },
+      {
+       "from": "Gabby",
+       "text": "der Deputy hat meine Aussage hinten in seinem Wagen aufgenommen. Harpers Mutter hat für mich gebürgt. ich darf gehen"
+      },
+      {
+       "from": "Gabby",
+       "text": "Andre, ihr Kind hat mich gefilmt. jemand hat es schon gepostet. „Frau dreht im Haverkamp-Labyrinth durch\""
+      },
+      {
+       "from": "Gabby",
+       "text": "ich bin zu sehen, wie ich schreie und einen pinken Stiefel halte. er ist auf keinem einzigen Bild"
+      }
+     ],
+     "ending": "Der andere Stiefel"
+    },
+    "plate_only": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "ich filme"
+      },
+      {
+       "from": "Gabby",
+       "text": "er ist an seinem Truck. schaut auf mein Auto. dann in den Mais"
+      },
+      {
+       "from": "Andre",
+       "text": "beweg dich nicht"
+      },
+      {
+       "from": "Gabby",
+       "text": "er hat mich direkt angesehen. gewinkt. dann ist er gefahren"
+      },
+      {
+       "from": "Andre",
+       "text": "der Hof sagt, eine orange Weste hat Harper unter der Aussichtsbrücke gefunden. es geht ihr gut"
+      },
+      {
+       "from": "Gabby",
+       "text": "der Deputy hat das Kennzeichen aus meinem Video geprüft. Mietwagen. sie haben ihn an einer Tankstelle an der Autobahn gefunden. leer"
+      },
+      {
+       "from": "Gabby",
+       "text": "Harpers Mutter kam zu mir. wollte wissen, wie er jetzt aussieht. sie hat ihn seit einem Jahr nicht gesehen"
+      },
+      {
+       "from": "Gabby",
+       "text": "ich habe ihn 40 Minuten lang beobachtet. die ganze Zeit die Kappe tief. ich konnte ihr nichts sagen"
+      }
+     ],
+     "ending": "Nur das Kennzeichen"
+    },
+    "maze_crew": {
+     "messages": [
+      {
+       "from": "Gabby",
+       "text": "ich trete raus. Fahne oben. so hoch es geht"
+      },
+      {
+       "from": "Gabby",
+       "text": "er hat sie gesehen. er kommt auf mich zu"
+      },
+      {
+       "from": "Andre",
+       "text": "Gabby lauf"
+      },
+      {
+       "from": "Gabby",
+       "text": "ich gehe rückwärts zur Brücke. Fahne noch oben. er schaut immer wieder zu dem Jungen da oben"
+      },
+      {
+       "from": "Gabby",
+       "text": "der Brückenjunge schreit in sein Funkgerät. „das ist Wade! von der Crew!\" er hat seinen Namen gehört. er ist stehen geblieben"
+      },
+      {
+       "from": "Gabby",
+       "text": "ein Mann vom Hof ist gerade aus dem Ausgang gekommen. sagt, Wade hat den Job im August bekommen. sagte, sein Kind sei hier gewesen"
+      },
+      {
+       "from": "Gabby",
+       "text": "er geht zurück zu seinem Truck. der Mann vom Hof hat den Heuwagen quer über den Weg gezogen. er sitzt fest"
+      },
+      {
+       "from": "Gabby",
+       "text": "Sirenen. der Deputy ist da. er hat ihn an seinem Truck. Hände auf der Motorhaube"
+      },
+      {
+       "from": "Andre",
+       "text": "Harper??"
+      },
+      {
+       "from": "Gabby",
+       "text": "eine orange Weste hat sie unter der Brücke gefunden. es geht ihr gut. ihre Mutter rennt den Weg runter"
+      },
+      {
+       "from": "Gabby",
+       "text": "ihre Mutter hat den Stiefel genommen und mich umarmt. Andre, ich hör nicht auf zu zittern. aber er sitzt hinten in dem Wagen. nicht ich"
+      }
+     ],
+     "ending": "Das Labyrinth-Team"
+    }
+   },
+   "messages": [
+    {
+     "from": "Gabby",
+     "text": "Andre ruf 911 an"
+    },
+    {
+     "from": "Gabby",
+     "text": "sie rufen ein vermisstes Kind aus. Harper, 6, pinke Stiefel, gelbe Regenjacke"
+    },
+    {
+     "from": "Andre",
+     "text": "alles ok??"
+    },
+    {
+     "from": "Gabby",
+     "text": "eine Reihe weiter ist ein Mann und sucht sie. er ruft ihren Namen nicht. er sagt ihn leise, als sollte es keiner hören"
+    },
+    {
+     "from": "Andre",
+     "text": "vielleicht ist er ihr Vater"
+    },
+    {
+     "from": "Gabby",
+     "text": "eine Frau hat ihn angesprochen. „meine Tochter. sie hat ihren Mittagsschlaf verpasst.\" sie hat gelacht und ist weitergegangen. dann wurde er wieder leise. „Harper. komm raus, Mäuschen. wir verpassen den Truck\""
+    },
+    {
+     "from": "Andre",
+     "text": "ich rufe 911 an. wo bist du. ruf mich an"
+    },
+    {
+     "from": "Gabby",
+     "text": "kann nicht. er würde mich durch den Mais hören. hintere Hälfte, Pfosten 7. hab einen pinken Stiefel im Matsch neben dem Weg gefunden. als wäre sie einfach rausgeschlüpft. ich halte ihn in der Hand"
+    },
+    {
+     "from": "Andre",
+     "text": "911 hat's. ein Deputy ist zu euch unterwegs. 15 Min. sie rufen auf dem Hof an"
+    },
+    {
+     "from": "Gabby",
+     "text": "er schaut nie auf den Plan. wird an keiner Gabelung langsamer. und er zieht sich die Kappe tiefer, jedes Mal wenn wir unter der Aussichtsbrücke durchgehen. da oben steht ein Junge vom Personal mit Funkgerät"
+    },
+    {
+     "from": "Andre",
+     "text": "der Hof hat zurückgerufen. die Mutter sagt, Harpers Vater wollte sie letztes Jahr außer Landes bringen. Kontaktverbot per Gerichtsbeschluss. weißer Pickup"
+    },
+    {
+     "from": "Gabby",
+     "text": "was wenn er es nicht ist und ich schreie vor allen Leuten"
+    },
+    {
+     "from": "Gabby",
+     "text": "ich hab unsere Teamfahne. wenn ich sie über dem Mais schwenke, funkt der Brückenjunge das Personal an. er würde sie auch sehen"
+    },
+    {
+     "from": "Andre",
+     "text": "Hol die Fahne raus. Das Personal soll jetzt zu dir kommen, auch wenn er sie sieht."
+    },
+    {
+     "from": "Gabby",
+     "text": "Fahne ist oben. Brückenjunge funkt"
+    },
+    {
+     "from": "Gabby",
+     "text": "er hat sie gesehen"
+    },
+    {
+     "from": "Gabby",
+     "text": "er ist vom Weg runter. in den Mais. schnell. nach hinten"
+    },
+    {
+     "from": "Andre",
+     "text": "Gabby?"
+    },
+    {
+     "from": "Andre",
+     "text": "der Hof sagt, das Personal kommt vom Eingang in orangen Westen. Harper weiß, dass sie sich vor ihm verstecken soll und nur für eine orange Weste rauskommt. es ist ein Labyrinth. mindestens 5 Min"
+    },
+    {
+     "from": "Gabby",
+     "text": "er läuft nicht vor mir weg. er lauscht. als hätte er da hinten was gehört"
+    },
+    {
+     "from": "Gabby",
+     "text": "der weiße Pickup. der stand an der Hinterstraße, als wir geparkt haben. direkt hinter meinem Auto. beim Notausgang hinter Pfosten 11"
+    },
+    {
+     "from": "Andre",
+     "text": "Nimm die Wege zum Ausgang bei 11. Sei vor ihm an seinem Truck."
+    },
+    {
+     "from": "Gabby",
+     "text": "raus. Hinterstraße. weißer Pickup 15 Meter vom Ausgang. direkt hinter meinem Auto"
+    },
+    {
+     "from": "Gabby",
+     "text": "neuer Kindersitz hinten. Etiketten noch dran"
+    },
+    {
+     "from": "Andre",
+     "text": "Gabby geh weg von dem Truck. Deputy in 6 Min da"
+    },
+    {
+     "from": "Gabby",
+     "text": "zurück im Mais beim Ausgang. ich sehe den Weg und beide Autos"
+    },
+    {
+     "from": "Gabby",
+     "text": "der Mais bewegt sich. er ist es. allein. kein Harper"
+    },
+    {
+     "from": "Andre",
+     "text": "Tritt raus, Fahne hoch. Vor der Brücke versteckt er sich. Er soll es vor aller Augen tun."
+    },
+    {
+     "from": "Gabby",
+     "text": "ich trete raus. Fahne oben. so hoch es geht"
+    },
+    {
+     "from": "Gabby",
+     "text": "er hat sie gesehen. er kommt auf mich zu"
+    },
+    {
+     "from": "Andre",
+     "text": "Gabby lauf"
+    },
+    {
+     "from": "Gabby",
+     "text": "ich gehe rückwärts zur Brücke. Fahne noch oben. er schaut immer wieder zu dem Jungen da oben"
+    },
+    {
+     "from": "Gabby",
+     "text": "der Brückenjunge schreit in sein Funkgerät. „das ist Wade! von der Crew!\" er hat seinen Namen gehört. er ist stehen geblieben"
+    },
+    {
+     "from": "Gabby",
+     "text": "ein Mann vom Hof ist gerade aus dem Ausgang gekommen. sagt, Wade hat den Job im August bekommen. sagte, sein Kind sei hier gewesen"
+    },
+    {
+     "from": "Gabby",
+     "text": "er geht zurück zu seinem Truck. der Mann vom Hof hat den Heuwagen quer über den Weg gezogen. er sitzt fest"
+    },
+    {
+     "from": "Gabby",
+     "text": "Sirenen. der Deputy ist da. er hat ihn an seinem Truck. Hände auf der Motorhaube"
+    },
+    {
+     "from": "Andre",
+     "text": "Harper??"
+    },
+    {
+     "from": "Gabby",
+     "text": "eine orange Weste hat sie unter der Brücke gefunden. es geht ihr gut. ihre Mutter rennt den Weg runter"
+    },
+    {
+     "from": "Gabby",
+     "text": "ihre Mutter hat den Stiefel genommen und mich umarmt. Andre, ich hör nicht auf zu zittern. aber er sitzt hinten in dem Wagen. nicht ich"
+    }
+   ]
+  }
+ ]
+}

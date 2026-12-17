@@ -1,0 +1,669 @@
+{
+ "id": "tally-ridge",
+ "title": "Tally Ridge",
+ "author": "Wren Ashby",
+ "genre": "horror",
+ "fear": 4,
+ "description": "Maggie's car dies on a West Virginia ridge road an hour before dawn, a mile from her grandmother's house. A man is walking up the road behind her, stopping at every fence post to lay his hand on it. He's counting out loud. And he's just reached her car.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Tally Ridge Road winds down the hollow to Hollins Creek, and Gran's house sits just past the old wooden bridge. When Maggie and her cousin Theo spent summers there as kids, Gran made them toss a handful of dried beans on her porch steps every night before bed. She never said why. Maggie is driving in alone, before sunrise, to move back in with her.",
+   "left": "Maggie",
+   "right": "Theo",
+   "wallpaper": [
+    "road",
+    "car",
+    "moon",
+    "tree"
+   ],
+   "wallpaperEndings": {
+    "water": [
+     "drop",
+     "rock"
+    ],
+    "counted": [
+     "lock",
+     "nostar"
+    ],
+    "count": [
+     "dollar",
+     "hourglass"
+    ],
+    "gran": [
+     "book",
+     "lamp"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "Theo. my car just died on Tally Ridge Road"
+      },
+      {
+       "from": "Maggie",
+       "text": "there's a man walking up the road behind me"
+      },
+      {
+       "from": "Maggie",
+       "text": "he's counting out loud"
+      },
+      {
+       "from": "Theo",
+       "text": "it's 5am. counting what?? call Gran, she's a mile from you"
+      },
+      {
+       "from": "Maggie",
+       "text": "one bar. calls won't go through, texts barely. YOU call her"
+      },
+      {
+       "from": "Maggie",
+       "text": "he's counting fence posts. stops at every one and puts his hand flat on it. \"eighty-one.\" \"eighty-two.\""
+      },
+      {
+       "from": "Maggie",
+       "text": "now he's at my car. hand on the taillight. he's counting my hazard lights. every blink. he's past two hundred"
+      },
+      {
+       "from": "Theo",
+       "text": "got Gran on her landline. she picked up on the first ring. didn't say hello. just \"is he on the ridge\""
+      },
+      {
+       "from": "Theo",
+       "text": "she says what he counts is his. whatever he touches. do NOT let him touch you"
+      },
+      {
+       "from": "Theo",
+       "text": "she keeps a book. everybody he's counted on this ridge since 1950. forty-one names"
+      },
+      {
+       "from": "Maggie",
+       "text": "the beans. she made us throw beans on her porch steps every night. \"something for the tallyman to count\""
+      },
+      {
+       "from": "Maggie",
+       "text": "battery's dying. when those hazards stop, the next thing he counts is me"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Go now, while he's stuck on the blinks. Run for Gran's.",
+       "next": "run"
+      },
+      {
+       "text": "Stay in the car, doors locked. Make those hazards last.",
+       "next": "wait"
+      }
+     ]
+    },
+    "run": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "going"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie?"
+      },
+      {
+       "from": "Maggie",
+       "text": "running. downhill"
+      },
+      {
+       "from": "Maggie",
+       "text": "hazards just died behind me. I can hear him. he's back on the fence posts"
+      },
+      {
+       "from": "Theo",
+       "text": "Gran says get across the creek. he won't go in the water. \"you can't count water, it never holds still\""
+      },
+      {
+       "from": "Maggie",
+       "text": "at the bridge. the old wooden one. I used to count the planks when I was little. forty-four"
+      },
+      {
+       "from": "Maggie",
+       "text": "his voice is getting closer"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Cross the bridge. Gran's porch light is right there.",
+       "next": "bridge"
+      },
+      {
+       "text": "Skip the bridge. Wade across the creek.",
+       "next": "creek"
+      }
+     ]
+    },
+    "wait": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "staying. doors locked"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie Gran says locks won't hold. he counts a lock, it opens for him"
+      },
+      {
+       "from": "Theo",
+       "text": "and Gran says the forty-one in her book didn't die. they walk the ridge with him. counting"
+      },
+      {
+       "from": "Maggie",
+       "text": "hazards just stopped"
+      },
+      {
+       "from": "Maggie",
+       "text": "he's moving. \"two hundred and seventy-nine.\" that was my trunk"
+      },
+      {
+       "from": "Theo",
+       "text": "Gran says get to the creek. he can't cross running water"
+      },
+      {
+       "from": "Maggie",
+       "text": "it's half a mile. he's right THERE"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Get down on the floor. Stay out of sight.",
+       "next": "car"
+      },
+      {
+       "text": "Out the passenger side. Run for the creek. Now.",
+       "next": "creek"
+      }
+     ]
+    },
+    "car": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "on the floor"
+      },
+      {
+       "from": "Maggie",
+       "text": "he's counting the windows. palm on each one"
+      },
+      {
+       "from": "Maggie",
+       "text": "\"two hundred and eighty-three.\" the one right over my head"
+      },
+      {
+       "from": "Maggie",
+       "text": "the driver's door lock just popped up. by itself"
+      },
+      {
+       "from": "Maggie",
+       "text": "he counted it. so it's his"
+      },
+      {
+       "from": "Maggie",
+       "text": "he's coming around the car"
+      },
+      {
+       "from": "Maggie",
+       "text": "I've got my laundry quarters in the console. a whole jar"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Crack the window and dump them out. Every last one.",
+       "next": "count"
+      },
+      {
+       "text": "Get out the other door and run before he's around.",
+       "next": "counted"
+      }
+     ]
+    },
+    "creek": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "running"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie?"
+      },
+      {
+       "from": "Maggie",
+       "text": "in the creek. knee deep. oh my god it's cold. there's a gravel bar in the middle. I'm on it"
+      },
+      {
+       "from": "Maggie",
+       "text": "he's on the bank. he put his hand in the water and pulled it back like it bit him"
+      },
+      {
+       "from": "Theo",
+       "text": "Gran says he's off the ridge by first light. sunrise is 7:24. but he started on you at the car. she says he'll come back every night till he's done"
+      },
+      {
+       "from": "Maggie",
+       "text": "that's an hour and a half. I'm soaked. I can't stop shaking"
+      },
+      {
+       "from": "Maggie",
+       "text": "he's walking down the bank toward the bridge. I can see Gran's porch light. I could beat him there"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Stay on the gravel bar. Water all around you. Wait for sunrise.",
+       "next": "water"
+      },
+      {
+       "text": "Run for Gran's house while he's on the bridge.",
+       "next": "gran"
+      }
+     ]
+    },
+    "bridge": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "across. running up the yard"
+      },
+      {
+       "from": "Maggie",
+       "text": "Gran was on the porch with a lantern. she pulled me inside"
+      },
+      {
+       "from": "Maggie",
+       "text": "he's on the bridge. I can hear him. counting the planks"
+      },
+      {
+       "from": "Maggie",
+       "text": "she's buttoning her coat. she's got one bean jar under her arm"
+      },
+      {
+       "from": "Maggie",
+       "text": "she says he started on me at the car. whoever he starts on, he comes back for. every night till he's done"
+      },
+      {
+       "from": "Maggie",
+       "text": "she says the doors here are his, he counted them years ago. \"somebody's going out to him tonight and it ain't gonna be you\""
+      },
+      {
+       "from": "Maggie",
+       "text": "Theo she's 88"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Let her go. It's her choice. Stay inside.",
+       "next": "gran"
+      },
+      {
+       "text": "Don't let her out. Take her jar and throw the beans out the window yourself, both of you at the glass.",
+       "next": "count"
+      }
+     ]
+    },
+    "water": {
+     "ending": "Running Water",
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "staying. can't feel my feet"
+      },
+      {
+       "from": "Maggie",
+       "text": "he's back. on the bank. Gran's side now"
+      },
+      {
+       "from": "Maggie",
+       "text": "not counting. just standing there"
+      },
+      {
+       "from": "Theo",
+       "text": "keep talking to me"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie?"
+      },
+      {
+       "from": "Maggie",
+       "text": "sky's going gray"
+      },
+      {
+       "from": "Maggie",
+       "text": "he's gone"
+      },
+      {
+       "from": "Maggie",
+       "text": "Gran's coming down the hill with a blanket. she says the water broke his count. he lost his number out there"
+      },
+      {
+       "from": "Maggie",
+       "text": "she says leave the car up there. he counted it, it's his. that's what he'll come back for. not me"
+      },
+      {
+       "from": "Maggie",
+       "text": "Theo. it's dark again. I'm on Gran's porch. I can see the ridge from here"
+      },
+      {
+       "from": "Maggie",
+       "text": "up on the ridge. my hazards just came on"
+      }
+     ]
+    },
+    "counted": {
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "going"
+      },
+      {
+       "from": "Maggie",
+       "text": "door's open"
+      },
+      {
+       "from": "Maggie",
+       "text": "he"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie?"
+      },
+      {
+       "from": "Theo",
+       "text": "RUN"
+      },
+      {
+       "from": "Theo",
+       "text": "answer me"
+      },
+      {
+       "from": "Maggie",
+       "text": "two hundred and eighty-six"
+      },
+      {
+       "from": "Maggie",
+       "text": "two hundred and eighty-seven"
+      },
+      {
+       "from": "Theo",
+       "text": "who is this"
+      },
+      {
+       "from": "Maggie",
+       "text": "two hundred and eighty-eight"
+      }
+     ],
+     "ending": "Counted In"
+    },
+    "count": {
+     "ending": "Something to Count",
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "it's out. all of it"
+      },
+      {
+       "from": "Maggie",
+       "text": "he stopped"
+      },
+      {
+       "from": "Maggie",
+       "text": "he's on his knees in the dark. picking them up one at a time. into his coat pocket"
+      },
+      {
+       "from": "Theo",
+       "text": "how many are there"
+      },
+      {
+       "from": "Maggie",
+       "text": "I didn't count"
+      },
+      {
+       "from": "Maggie",
+       "text": "still going. sky's getting gray"
+      },
+      {
+       "from": "Maggie",
+       "text": "he stopped. looked right at me and said a number. slowly. like a bookmark"
+      },
+      {
+       "from": "Maggie",
+       "text": "then he walked back up the ridge"
+      },
+      {
+       "from": "Theo",
+       "text": "that's in Gran's book. he stops a count, he comes back for the rest. same number, same spot"
+      },
+      {
+       "from": "Maggie",
+       "text": "so tonight he comes back and finishes"
+      },
+      {
+       "from": "Maggie",
+       "text": "and after the last one, the next thing to count is me"
+      }
+     ]
+    },
+    "gran": {
+     "ending": "Gran's Turn",
+     "messages": [
+      {
+       "from": "Maggie",
+       "text": "I'm inside. Gran went out and shut the door on me. said her locks are his anyway, he counted them years ago"
+      },
+      {
+       "from": "Maggie",
+       "text": "and beans only buy a night. he'd be back for me tomorrow. and every night after"
+      },
+      {
+       "from": "Maggie",
+       "text": "she's sitting on the top step with a jar in her lap. like she's waiting for a bus"
+      },
+      {
+       "from": "Maggie",
+       "text": "he's in the yard"
+      },
+      {
+       "from": "Theo",
+       "text": "get her inside"
+      },
+      {
+       "from": "Maggie",
+       "text": "she's holding her hand out to him"
+      },
+      {
+       "from": "Theo",
+       "text": "Maggie what happened"
+      },
+      {
+       "from": "Maggie",
+       "text": "she's gone. the jar's on the step. not one bean spilled"
+      },
+      {
+       "from": "Maggie",
+       "text": "he walked back to the bridge. didn't even look at the house"
+      },
+      {
+       "from": "Maggie",
+       "text": "her book is open on the kitchen table. forty-one names. and a forty-second, in her handwriting. ink's still wet"
+      },
+      {
+       "from": "Maggie",
+       "text": "\"Ruth Kessler. Me. Leave the girl be.\""
+      }
+     ]
+    }
+   },
+   "messages": [
+    {
+     "from": "Maggie",
+     "text": "Theo. my car just died on Tally Ridge Road"
+    },
+    {
+     "from": "Maggie",
+     "text": "there's a man walking up the road behind me"
+    },
+    {
+     "from": "Maggie",
+     "text": "he's counting out loud"
+    },
+    {
+     "from": "Theo",
+     "text": "it's 5am. counting what?? call Gran, she's a mile from you"
+    },
+    {
+     "from": "Maggie",
+     "text": "one bar. calls won't go through, texts barely. YOU call her"
+    },
+    {
+     "from": "Maggie",
+     "text": "he's counting fence posts. stops at every one and puts his hand flat on it. \"eighty-one.\" \"eighty-two.\""
+    },
+    {
+     "from": "Maggie",
+     "text": "now he's at my car. hand on the taillight. he's counting my hazard lights. every blink. he's past two hundred"
+    },
+    {
+     "from": "Theo",
+     "text": "got Gran on her landline. she picked up on the first ring. didn't say hello. just \"is he on the ridge\""
+    },
+    {
+     "from": "Theo",
+     "text": "she says what he counts is his. whatever he touches. do NOT let him touch you"
+    },
+    {
+     "from": "Theo",
+     "text": "she keeps a book. everybody he's counted on this ridge since 1950. forty-one names"
+    },
+    {
+     "from": "Maggie",
+     "text": "the beans. she made us throw beans on her porch steps every night. \"something for the tallyman to count\""
+    },
+    {
+     "from": "Maggie",
+     "text": "battery's dying. when those hazards stop, the next thing he counts is me"
+    },
+    {
+     "from": "Theo",
+     "text": "Go now, while he's stuck on the blinks. Run for Gran's."
+    },
+    {
+     "from": "Maggie",
+     "text": "going"
+    },
+    {
+     "from": "Theo",
+     "text": "Maggie?"
+    },
+    {
+     "from": "Maggie",
+     "text": "running. downhill"
+    },
+    {
+     "from": "Maggie",
+     "text": "hazards just died behind me. I can hear him. he's back on the fence posts"
+    },
+    {
+     "from": "Theo",
+     "text": "Gran says get across the creek. he won't go in the water. \"you can't count water, it never holds still\""
+    },
+    {
+     "from": "Maggie",
+     "text": "at the bridge. the old wooden one. I used to count the planks when I was little. forty-four"
+    },
+    {
+     "from": "Maggie",
+     "text": "his voice is getting closer"
+    },
+    {
+     "from": "Theo",
+     "text": "Cross the bridge. Gran's porch light is right there."
+    },
+    {
+     "from": "Maggie",
+     "text": "across. running up the yard"
+    },
+    {
+     "from": "Maggie",
+     "text": "Gran was on the porch with a lantern. she pulled me inside"
+    },
+    {
+     "from": "Maggie",
+     "text": "he's on the bridge. I can hear him. counting the planks"
+    },
+    {
+     "from": "Maggie",
+     "text": "she's buttoning her coat. she's got one bean jar under her arm"
+    },
+    {
+     "from": "Maggie",
+     "text": "she says he started on me at the car. whoever he starts on, he comes back for. every night till he's done"
+    },
+    {
+     "from": "Maggie",
+     "text": "she says the doors here are his, he counted them years ago. \"somebody's going out to him tonight and it ain't gonna be you\""
+    },
+    {
+     "from": "Maggie",
+     "text": "Theo she's 88"
+    },
+    {
+     "from": "Theo",
+     "text": "Let her go. It's her choice. Stay inside."
+    },
+    {
+     "from": "Maggie",
+     "text": "I'm inside. Gran went out and shut the door on me. said her locks are his anyway, he counted them years ago"
+    },
+    {
+     "from": "Maggie",
+     "text": "and beans only buy a night. he'd be back for me tomorrow. and every night after"
+    },
+    {
+     "from": "Maggie",
+     "text": "she's sitting on the top step with a jar in her lap. like she's waiting for a bus"
+    },
+    {
+     "from": "Maggie",
+     "text": "he's in the yard"
+    },
+    {
+     "from": "Theo",
+     "text": "get her inside"
+    },
+    {
+     "from": "Maggie",
+     "text": "she's holding her hand out to him"
+    },
+    {
+     "from": "Theo",
+     "text": "Maggie what happened"
+    },
+    {
+     "from": "Maggie",
+     "text": "she's gone. the jar's on the step. not one bean spilled"
+    },
+    {
+     "from": "Maggie",
+     "text": "he walked back to the bridge. didn't even look at the house"
+    },
+    {
+     "from": "Maggie",
+     "text": "her book is open on the kitchen table. forty-one names. and a forty-second, in her handwriting. ink's still wet"
+    },
+    {
+     "from": "Maggie",
+     "text": "\"Ruth Kessler. Me. Leave the girl be.\""
+    }
+   ]
+  }
+ ]
+}

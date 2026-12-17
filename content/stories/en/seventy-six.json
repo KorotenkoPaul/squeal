@@ -1,0 +1,673 @@
+{
+  "id": "seventy-six",
+  "title": "Seventy-Six",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 4,
+  "description": "Tess has the farmhouse to herself this weekend. The heat is set to seventy-six, just the way Greg asked, and the house has never felt so cozy. So why is there a note on the fridge, in her own handwriting, telling her not to go to sleep?",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Tess and Greg bought the old farmhouse outside Duluth, Minnesota, three winters ago. This weekend Greg is at a conference in Minneapolis, and he took their dog, Biscuit, to his mother's so Tess wouldn't have to walk him in the cold. Her sister Nina lives in Phoenix and is always up late.",
+      "left": "Tess",
+      "right": "Nina",
+      "wallpaper": [
+        "house",
+        "clock",
+        "moon",
+        "ring"
+      ],
+      "wallpaperEndings": {
+        "neighbors": [
+          "wind",
+          "coffee",
+          "road"
+        ],
+        "line": [
+          "phone",
+          "music"
+        ],
+        "warm": [
+          "candle",
+          "hourglass"
+        ],
+        "nothing": [
+          "pill",
+          "bandage",
+          "flower"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "nina are you up"
+            },
+            {
+              "from": "Tess",
+              "text": "there's a note on the fridge. my handwriting. it says DON'T GO TO SLEEP"
+            },
+            {
+              "from": "Tess",
+              "text": "I don't remember writing it"
+            },
+            {
+              "from": "Nina",
+              "text": "it's 12:40 here, I'm up. what do you mean you don't remember?"
+            },
+            {
+              "from": "Tess",
+              "text": "I came down for water and it's just there. under the pizza magnet. all caps. underlined twice"
+            },
+            {
+              "from": "Nina",
+              "text": "is Greg messing with you?"
+            },
+            {
+              "from": "Tess",
+              "text": "he's in minneapolis till sunday. took biscuit to his mom's so I wouldn't have to walk him in this. it's -14 out"
+            },
+            {
+              "from": "Tess",
+              "text": "house is a sauna tho. he made me promise to keep the heat at 76 so the pipes don't freeze"
+            },
+            {
+              "from": "Nina",
+              "text": "Greg?? Mr. Put-On-A-Sweater-It's-64?"
+            },
+            {
+              "from": "Tess",
+              "text": "I know. he's been so sweet lately. got up on the roof saturday. ice on the chimney"
+            },
+            {
+              "from": "Tess",
+              "text": "took one of the lavender trash bags up with him. idk"
+            },
+            {
+              "from": "Nina",
+              "text": "since when does Greg do roofs"
+            },
+            {
+              "from": "Tess",
+              "text": "and he took the battery out of the hall thing. it kept chirping"
+            },
+            {
+              "from": "Tess",
+              "text": "put in a doorbell cam. pings his phone every time the front door opens. so he knows I'm home safe"
+            },
+            {
+              "from": "Tess",
+              "text": "sorry. rambling. greg says I started sleepwalking this winter, maybe I wrote it then. my head is killing me. gonna take two ibuprofen and lie down"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Don't lie down. Stay up and talk to me.",
+              "next": "awake"
+            },
+            {
+              "text": "Take the ibuprofen and lie on the couch. I'll call you in 20 so you don't fall asleep.",
+              "next": "nap"
+            }
+          ]
+        },
+        "awake": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "ok. bossy. looking up my headache first"
+            },
+            {
+              "from": "Tess",
+              "text": "wait. I typed \"why\" and it autofilled. \"why would someone take the battery out of a carbon monoxide detector\""
+            },
+            {
+              "from": "Tess",
+              "text": "I searched that. tonight at 11:38. I don't remember it"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess. headache, memory gaps, a note telling you to stay awake. you figured this out two hours ago and forgot. it's the air"
+            },
+            {
+              "from": "Tess",
+              "text": "greg wouldnt. but I turned the heat down to 62. just in case"
+            },
+            {
+              "from": "Tess",
+              "text": "its back at 76. the app says changed by Greg"
+            },
+            {
+              "from": "Tess",
+              "text": "greg just texted. \"leave it at 76 babe 😘 why are you up?\""
+            },
+            {
+              "from": "Tess",
+              "text": "its 2am nina. why is HE up"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Front door. Get out right now.",
+              "next": "front"
+            },
+            {
+              "text": "Not the front, the camera pings him. Go out the back.",
+              "next": "back"
+            }
+          ]
+        },
+        "nap": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "ok. couch. call me in 20"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess, I looked it up. headache, forgetting things, a detector with no battery. that's carbon monoxide"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess. I've called you 6 times. PICK UP"
+            },
+            {
+              "from": "Tess",
+              "text": "sorry. bathroom floor. threw up"
+            },
+            {
+              "from": "Tess",
+              "text": "greg texted while I was out. \"you asleep babe?\" \"babe?\" and then \"good. sleep tight\""
+            },
+            {
+              "from": "Nina",
+              "text": "it's the air in the house. you have to get out NOW"
+            },
+            {
+              "from": "Tess",
+              "text": "legs wont work rigth. so tired"
+            },
+            {
+              "from": "Tess",
+              "text": "front doors closest. the camera will ping him"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Crawl to the front door. I don't care if he sees.",
+              "next": "porch"
+            },
+            {
+              "text": "Don't move. I'm calling 911, they'll come in for you.",
+              "next": "stay"
+            }
+          ]
+        },
+        "front": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "out"
+            },
+            {
+              "from": "Tess",
+              "text": "grabbed greg's parka off the hook. no socks under the boots. so cold it hurts to breathe"
+            },
+            {
+              "from": "Tess",
+              "text": "heads clearing a little. lindqvists porch light is on down the road"
+            },
+            {
+              "from": "Tess",
+              "text": "greg's calling. he got the ping. what do I say"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Don't answer. Walk to the Lindqvists'. I'm calling 911.",
+              "next": "neighbors"
+            },
+            {
+              "text": "Answer. Act normal so he doesn't come.",
+              "next": "line"
+            }
+          ]
+        },
+        "back": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "back door sticks in winter"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess?"
+            },
+            {
+              "from": "Tess",
+              "text": "out. grabbed greg's parka off the hook. no socks under the boots. snow to my knees"
+            },
+            {
+              "from": "Tess",
+              "text": "so cold it hurts to breathe but my heads clearing"
+            },
+            {
+              "from": "Tess",
+              "text": "I can walk to the lindqvists, its a quarter mile. or the garage, the trucks in there. big doors frozen shut but I can get in the side"
+            },
+            {
+              "from": "Tess",
+              "text": "greg doesnt know im out. which one"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Walk to the Lindqvists'. I'm calling 911.",
+              "next": "neighbors"
+            },
+            {
+              "text": "Get in the truck and run the heat. I'm calling 911.",
+              "next": "warm"
+            }
+          ]
+        },
+        "porch": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "crawlign"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess?"
+            },
+            {
+              "from": "Tess",
+              "text": "porch. door open. lying on the welcome mat. air hurts but head is clearer"
+            },
+            {
+              "from": "Tess",
+              "text": "greg's calling. he saw. he could get someone here faster than you can"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Don't answer. Stay out in the air. I'm calling 911.",
+              "next": "nothing"
+            },
+            {
+              "text": "Answer. Let him get you help.",
+              "next": "line"
+            }
+          ]
+        },
+        "stay": {
+          "messages": [
+            {
+              "from": "Nina",
+              "text": "called 911. fire and ambulance. 35 minutes, the roads are bad"
+            },
+            {
+              "from": "Tess",
+              "text": "ok. so warm in here"
+            },
+            {
+              "from": "Tess",
+              "text": "window over the tub is iced shut. could break it with the tank lid"
+            },
+            {
+              "from": "Tess",
+              "text": "or just wait. so sleepy"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Break the window. Get your face in the cold air.",
+              "next": "nothing"
+            },
+            {
+              "text": "Don't move. Just keep talking to me till they get there.",
+              "next": "warm"
+            }
+          ]
+        },
+        "neighbors": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "walking"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess?"
+            },
+            {
+              "from": "Tess",
+              "text": "made it. mr lindqvist opened the door in his robe. he's making coffee. fire trucks just went past toward our house"
+            },
+            {
+              "from": "Tess",
+              "text": "they measured the air inside. the firefighter said at that number most people don't wake up"
+            },
+            {
+              "from": "Tess",
+              "text": "one of them went up on the roof. the chimney was stuffed shut. he brought it down to show me"
+            },
+            {
+              "from": "Tess",
+              "text": "a trash bag. the lavender ones from under our sink"
+            },
+            {
+              "from": "Tess",
+              "text": "the deputy asked who else has a key. I said just my husband. he wrote it down"
+            },
+            {
+              "from": "Tess",
+              "text": "greg's calling. I'm letting it ring"
+            }
+          ],
+          "ending": "Fresh Air"
+        },
+        "line": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "hes so calm nina. he says the doorbell woke him up"
+            },
+            {
+              "from": "Tess",
+              "text": "but he was texting me like 10 min ago??"
+            },
+            {
+              "from": "Tess",
+              "text": "he says that was hours ago. he says im mixing things up again"
+            },
+            {
+              "from": "Tess",
+              "text": "he says the furnace guy checked everything in november. he says im sleepwalking and ill freeze out here"
+            },
+            {
+              "from": "Nina",
+              "text": "NO. stay outside. Tess it's the HOUSE"
+            },
+            {
+              "from": "Tess",
+              "text": "he says youre being dramatic. he says I write all kinds of things in my sleep"
+            },
+            {
+              "from": "Tess",
+              "text": "im inside on the couch. hes staying on till I fall asleep. its so warm"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess get up"
+            },
+            {
+              "from": "Tess",
+              "text": "hes humming. the song from our wedding"
+            },
+            {
+              "from": "Tess",
+              "text": "night nina"
+            }
+          ],
+          "ending": "Stay on the Line"
+        },
+        "warm": {
+          "messages": [
+            {
+              "from": "Tess",
+              "text": "ok"
+            },
+            {
+              "from": "Nina",
+              "text": "talk to me. how do you feel?"
+            },
+            {
+              "from": "Tess",
+              "text": "warm. finally warm. my head doesnt even hurt anymore"
+            },
+            {
+              "from": "Nina",
+              "text": "they're 20 minutes out. keep typing. anything"
+            },
+            {
+              "from": "Tess",
+              "text": "tell biscuit"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess?"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess answer me"
+            },
+            {
+              "from": "Nina",
+              "text": "they're at the house"
+            },
+            {
+              "from": "Tess",
+              "text": "Nina, this is Greg, on Tess's phone. I came home as soon as they called me. I never should have gone to that conference."
+            },
+            {
+              "from": "Tess",
+              "text": "They're saying it was an accident. The furnace."
+            }
+          ],
+          "ending": "Somewhere Warm"
+        },
+        "nothing": {
+          "messages": [
+            {
+              "from": "Nina",
+              "text": "Tess? the dispatcher says they're at the house"
+            },
+            {
+              "from": "Nina",
+              "text": "Tess please"
+            },
+            {
+              "from": "Tess",
+              "text": "hi. sorry. im at Lakeview General in duluth. they said carbon monoxide, the furnace. I don't remember anything after dinner"
+            },
+            {
+              "from": "Tess",
+              "text": "greg was here when I woke up. he left minneapolis early to surprise me. lucky right"
+            },
+            {
+              "from": "Tess",
+              "text": "he already had the chimney checked. he says it was a bird's nest"
+            },
+            {
+              "from": "Tess",
+              "text": "he read me your texts. nina you said awful things about him. he cried"
+            },
+            {
+              "from": "Tess",
+              "text": "maybe don't text for a while ok? I need rest"
+            },
+            {
+              "from": "Tess",
+              "text": "he brought my pillow from home. it smells like lavender"
+            }
+          ],
+          "ending": "Nothing to Remember"
+        }
+      },
+      "messages": [
+        {
+          "from": "Tess",
+          "text": "nina are you up"
+        },
+        {
+          "from": "Tess",
+          "text": "there's a note on the fridge. my handwriting. it says DON'T GO TO SLEEP"
+        },
+        {
+          "from": "Tess",
+          "text": "I don't remember writing it"
+        },
+        {
+          "from": "Nina",
+          "text": "it's 12:40 here, I'm up. what do you mean you don't remember?"
+        },
+        {
+          "from": "Tess",
+          "text": "I came down for water and it's just there. under the pizza magnet. all caps. underlined twice"
+        },
+        {
+          "from": "Nina",
+          "text": "is Greg messing with you?"
+        },
+        {
+          "from": "Tess",
+          "text": "he's in minneapolis till sunday. took biscuit to his mom's so I wouldn't have to walk him in this. it's -14 out"
+        },
+        {
+          "from": "Tess",
+          "text": "house is a sauna tho. he made me promise to keep the heat at 76 so the pipes don't freeze"
+        },
+        {
+          "from": "Nina",
+          "text": "Greg?? Mr. Put-On-A-Sweater-It's-64?"
+        },
+        {
+          "from": "Tess",
+          "text": "I know. he's been so sweet lately. got up on the roof saturday. ice on the chimney"
+        },
+        {
+          "from": "Tess",
+          "text": "took one of the lavender trash bags up with him. idk"
+        },
+        {
+          "from": "Nina",
+          "text": "since when does Greg do roofs"
+        },
+        {
+          "from": "Tess",
+          "text": "and he took the battery out of the hall thing. it kept chirping"
+        },
+        {
+          "from": "Tess",
+          "text": "put in a doorbell cam. pings his phone every time the front door opens. so he knows I'm home safe"
+        },
+        {
+          "from": "Tess",
+          "text": "sorry. rambling. greg says I started sleepwalking this winter, maybe I wrote it then. my head is killing me. gonna take two ibuprofen and lie down"
+        },
+        {
+          "from": "Nina",
+          "text": "Don't lie down. Stay up and talk to me."
+        },
+        {
+          "from": "Tess",
+          "text": "ok. bossy. looking up my headache first"
+        },
+        {
+          "from": "Tess",
+          "text": "wait. I typed \"why\" and it autofilled. \"why would someone take the battery out of a carbon monoxide detector\""
+        },
+        {
+          "from": "Tess",
+          "text": "I searched that. tonight at 11:38. I don't remember it"
+        },
+        {
+          "from": "Nina",
+          "text": "Tess. headache, memory gaps, a note telling you to stay awake. you figured this out two hours ago and forgot. it's the air"
+        },
+        {
+          "from": "Tess",
+          "text": "greg wouldnt. but I turned the heat down to 62. just in case"
+        },
+        {
+          "from": "Tess",
+          "text": "its back at 76. the app says changed by Greg"
+        },
+        {
+          "from": "Tess",
+          "text": "greg just texted. \"leave it at 76 babe 😘 why are you up?\""
+        },
+        {
+          "from": "Tess",
+          "text": "its 2am nina. why is HE up"
+        },
+        {
+          "from": "Nina",
+          "text": "Not the front, the camera pings him. Go out the back."
+        },
+        {
+          "from": "Tess",
+          "text": "back door sticks in winter"
+        },
+        {
+          "from": "Nina",
+          "text": "Tess?"
+        },
+        {
+          "from": "Tess",
+          "text": "out. grabbed greg's parka off the hook. no socks under the boots. snow to my knees"
+        },
+        {
+          "from": "Tess",
+          "text": "so cold it hurts to breathe but my heads clearing"
+        },
+        {
+          "from": "Tess",
+          "text": "I can walk to the lindqvists, its a quarter mile. or the garage, the trucks in there. big doors frozen shut but I can get in the side"
+        },
+        {
+          "from": "Tess",
+          "text": "greg doesnt know im out. which one"
+        },
+        {
+          "from": "Nina",
+          "text": "Get in the truck and run the heat. I'm calling 911."
+        },
+        {
+          "from": "Tess",
+          "text": "ok"
+        },
+        {
+          "from": "Nina",
+          "text": "talk to me. how do you feel?"
+        },
+        {
+          "from": "Tess",
+          "text": "warm. finally warm. my head doesnt even hurt anymore"
+        },
+        {
+          "from": "Nina",
+          "text": "they're 20 minutes out. keep typing. anything"
+        },
+        {
+          "from": "Tess",
+          "text": "tell biscuit"
+        },
+        {
+          "from": "Nina",
+          "text": "Tess?"
+        },
+        {
+          "from": "Nina",
+          "text": "Tess answer me"
+        },
+        {
+          "from": "Nina",
+          "text": "they're at the house"
+        },
+        {
+          "from": "Tess",
+          "text": "Nina, this is Greg, on Tess's phone. I came home as soon as they called me. I never should have gone to that conference."
+        },
+        {
+          "from": "Tess",
+          "text": "They're saying it was an accident. The furnace."
+        }
+      ]
+    }
+  ]
+}

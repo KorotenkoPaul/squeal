@@ -216,6 +216,8 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .chrome .like .hf { transform-box: fill-box; transform-origin: 50% 60%; }
 /* prototype only: a cover that must be replaced before release (build.py COVER_FIX) */
 .tile .fix { position: absolute; top: 9px; left: 9px; z-index: 2; width: 30px; height: 30px; border-radius: 50%; background: #e0233b; color: #fff; display: grid; place-items: center; pointer-events: none; }
+.tile .new { position: absolute; top: 15px; left: 10px; z-index: 2; padding: 3px 7px; border-radius: 6px; background: #e0233b; color: #fff; font: 800 11px/1.2 -apple-system, system-ui, sans-serif; letter-spacing: .06em; pointer-events: none; }   /* temporary: stories added without the owner (content/new-stories.json) */
+.tile .fix ~ .new { left: 46px; }
 .tile .fix svg { width: 16px; height: 16px; }
 .tile .fav.pop { animation: favPop .34s cubic-bezier(.3,1.6,.5,1) both; }
 .tile .fav.out { animation: favOut .2s ease-in both; }
@@ -780,7 +782,7 @@ function countRead(id) { const r = weekReads(); r.n[id] = (r.n[id] || 0) + 1; st
 const enTitle = s => (STORIES_ALL.en || []).find(x => x.id === s.id)?.title || s.title;
 function topOfWeek() {
   const n = weekReads().n;
-  const top = [...STORIES].sort((a, b) => (n[b.id] || 0) - (n[a.id] || 0) || rating(b) - rating(a) || enTitle(a).localeCompare(enTitle(b), "en"));   // ties by the English title: the same five in every language (2026-11-12)
+  const top = [...STORIES].sort((a, b) => (n[b.id] || 0) - (n[a.id] || 0) || !!a.isNew - !!b.isNew || rating(b) - rating(a) || enTitle(a).localeCompare(enTitle(b), "en"));   // NEW stories (no title lettering yet) don't fill an empty week; ties by the English title: the same five in every language (2026-11-12)
   const pinned = STORIES.filter(s => s.featured);                 // a new story we feature always has a slide
   return [...pinned, ...top.filter(s => !s.featured)].slice(0, 5);
 }
@@ -915,7 +917,7 @@ function syncBars(root = document) {
   });
 }
 function tilesHTML(list, f) {
-  return list.map(s => `<button class="tile" id="t-${s.id}" data-id="${s.id}">${cover(s)}<span class="shade"></span>${tileProgress(s)}${s.coverFix ? `<span class="fix" title="Replace this cover before release: ${esc(s.coverFix)}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>` : ""}
+  return list.map(s => `<button class="tile" id="t-${s.id}" data-id="${s.id}">${cover(s)}<span class="shade"></span>${tileProgress(s)}${s.coverFix ? `<span class="fix" title="Replace this cover before release: ${esc(s.coverFix)}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>` : ""}${s.isNew ? `<span class="new">NEW</span>` : ""}
       ${f.includes(s.id) ? `<span class="fav">${ICON.heartDrawn}</span>` : ""}
       <div><b>${esc(s.title)}</b><span class="pills"><span class="pill">${GENRES[s.genre]}</span><span class="pill">${readMin(s)}</span>${padPill(s)}</span></div></button>`).join("");
 }

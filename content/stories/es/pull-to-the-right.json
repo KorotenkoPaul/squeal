@@ -1,0 +1,686 @@
+{
+ "id": "pull-to-the-right",
+ "title": "Oríllate a la derecha",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 4,
+ "description": "Luces de policía en el retrovisor de Nora, en el tramo más oscuro de la ruta 47. El coche de atrás dice ser la ley. Su llamada al 911 se corta una y otra vez, el piloto de gasolina está encendido y su hermano está a cincuenta kilómetros con un móvil como única arma.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Nora cierra el bar de Granger a la una de la madrugada y vuelve a casa por la ruta 47: veinte kilómetros de bosque estatal, una raya de cobertura si hay suerte. Su hermano Cal le exige que le escriba al llegar. Esta noche le escribe antes.",
+   "left": "Nora",
+   "right": "Cal",
+   "wallpaper": [
+    "car",
+    "road",
+    "phone",
+    "moon"
+   ],
+   "wallpaperEndings": {
+    "back_seat": [
+     "lock"
+    ],
+    "real_badge": [
+     "star",
+     "shards"
+    ],
+    "mile38": [
+     "compass",
+     "tree"
+    ],
+    "house_key": [
+     "key",
+     "house"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "Cal hay luces de policía detrás de mí"
+      },
+      {
+       "from": "Nora",
+       "text": "no voy a parar"
+      },
+      {
+       "from": "Cal",
+       "text": "¿¿qué?? ¿por qué no?"
+      },
+      {
+       "from": "Nora",
+       "text": "no es un coche de policía. sedán gris, como un viejo coche de policía, la luz pegada al salpicadero, sin matrícula delantera"
+      },
+      {
+       "from": "Nora",
+       "text": "milla 34 de la ruta 47. en medio del bosque. el 911 se ha cortado dos veces"
+      },
+      {
+       "from": "Cal",
+       "text": "los llamo yo desde aquí. sigue conduciendo"
+      },
+      {
+       "from": "Nora",
+       "text": "habla por megafonía. \"luz trasera fundida. oríllese a la derecha\""
+      },
+      {
+       "from": "Nora",
+       "text": "ese piloto lo arreglé el lunes"
+      },
+      {
+       "from": "Nora",
+       "text": "y el piloto de gasolina está encendido. quedan 9 millas. la Gas-N-Go está a 13. el móvil al 11%"
+      },
+      {
+       "from": "Cal",
+       "text": "el 911 dice que no hay ningún coche del condado en la 47. puede ser la policía estatal, lo están comprobando. luces de emergencia y despacio"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora, ¿te acuerdas de la mujer que desapareció en la 47 en marzo? el coche en el apartadero de la milla 38. con las llaves puestas"
+      },
+      {
+       "from": "Nora",
+       "text": "foco en el retrovisor. no veo nada. ¿qué hago?"
+      }
+     ],
+     "choices": [
+      {
+       "text": "No pares. Luces de emergencia, a 40, rumbo a la Gas-N-Go.",
+       "next": "drive"
+      },
+      {
+       "text": "Para. Puertas cerradas, ventanilla bajada un dedo. Que enseñe la placa.",
+       "next": "stop"
+      }
+     ]
+    },
+    "drive": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "emergencia puesta. a 40"
+      },
+      {
+       "from": "Nora",
+       "text": "se ha puesto a mi lado"
+      },
+      {
+       "from": "Nora",
+       "text": "solo me mira"
+      },
+      {
+       "from": "Cal",
+       "text": "¿Nora?"
+      },
+      {
+       "from": "Nora",
+       "text": "se ha rezagado. ha apagado las luces. ha dado la vuelta"
+      },
+      {
+       "from": "Cal",
+       "text": "la policía estatal no tiene a nadie en la 47. es falso. un agente, Haines, viene desde Granger. 20 min"
+      },
+      {
+       "from": "Nora",
+       "text": "el coche se muere. milla 42. estoy en el arcén"
+      },
+      {
+       "from": "Nora",
+       "text": "faros detrás de mí. avanzando muy despacio. sin luces de policía"
+      },
+      {
+       "from": "Nora",
+       "text": "Cal"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Cierra con seguro, luces fuera, agáchate. No abras a nadie salvo al agente.",
+       "next": "knock_d"
+      },
+      {
+       "text": "Sal y corre al bosque. Ya, antes de que llegue.",
+       "next": "woods_d"
+      }
+     ]
+    },
+    "stop": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "parada. puertas cerradas. ventanilla bajada un dedo"
+      },
+      {
+       "from": "Nora",
+       "text": "su radio está sonando. oigo a la central. una mujer dice ruta 47"
+      },
+      {
+       "from": "Nora",
+       "text": "está en mi ventanilla. placa contra el cristal. agente Rourke"
+      },
+      {
+       "from": "Cal",
+       "text": "espera"
+      },
+      {
+       "from": "Cal",
+       "text": "no hay ningún agente Rourke. esta noche solo hay uno de guardia, Haines, y está a 20 min"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora, no es un poli"
+      },
+      {
+       "from": "Nora",
+       "text": "dice que salga del vehículo"
+      },
+      {
+       "from": "Nora",
+       "text": "está tirando de mi manija"
+      },
+      {
+       "from": "Nora",
+       "text": "6%"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Acelera. Vete. Ya.",
+       "next": "woods_s"
+      },
+      {
+       "text": "Dile que estás hablando con el 911 y que viene un agente. No te muevas.",
+       "next": "knock_s"
+      }
+     ]
+    },
+    "knock_d": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "con seguro. luces apagadas. tumbada sobre los asientos"
+      },
+      {
+       "from": "Nora",
+       "text": "ha parado detrás de mí. AHORA se encienden las luces"
+      },
+      {
+       "from": "Nora",
+       "text": "golpea mi ventanilla. dice que es el agente Haines. lo envía la central"
+      },
+      {
+       "from": "Cal",
+       "text": "Haines es el nombre que me dio la central"
+      },
+      {
+       "from": "Nora",
+       "text": "el foco me da en los ojos. no veo su coche. pero tiene la radio puesta. la misma operadora"
+      },
+      {
+       "from": "Nora",
+       "text": "dice \"señora, el tipo que la seguía está en el bosque. necesito que suba a mi coche YA\""
+      },
+      {
+       "from": "Nora",
+       "text": "2%. si espero a la central, el móvil se muere"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Es Haines. Sube a su coche antes de que se muera el móvil.",
+       "next": "back_seat"
+      },
+      {
+       "text": "No abras. Espera, voy a hacer que la central llame a Haines por radio y pregunte dónde está.",
+       "next": "real_badge"
+      }
+     ]
+    },
+    "knock_s": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "se lo dije. se quedó plantado. luego \"conduzca con cuidado, señora.\" volvió a su coche y se fue hacia el sur"
+      },
+      {
+       "from": "Nora",
+       "text": "conduciendo. emergencia puesta. temblando"
+      },
+      {
+       "from": "Nora",
+       "text": "el coche se ha muerto en la milla 42"
+      },
+      {
+       "from": "Nora",
+       "text": "unas luces paran detrás de mí. un hombre golpea. dice que es el agente Haines"
+      },
+      {
+       "from": "Nora",
+       "text": "habla bajito. el foco directo a la cara"
+      },
+      {
+       "from": "Nora",
+       "text": "Cal no sé si es la misma voz"
+      },
+      {
+       "from": "Nora",
+       "text": "dice \"señora, el hombre que la paró está en el bosque. necesito que suba a mi coche YA\""
+      },
+      {
+       "from": "Nora",
+       "text": "2%. si espero a la central, el móvil se muere"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Es Haines. Sube a su coche antes de que se muera el móvil.",
+       "next": "back_seat"
+      },
+      {
+       "text": "No abras. Espera, voy a hacer que la central llame a Haines por radio y pregunte dónde está.",
+       "next": "real_badge"
+      }
+     ]
+    },
+    "woods_d": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "fuera. entre los árboles"
+      },
+      {
+       "from": "Nora",
+       "text": "ha parado junto a mi coche"
+      },
+      {
+       "from": "Nora",
+       "text": "está dentro. se ha llevado mi bolso"
+      },
+      {
+       "from": "Nora",
+       "text": "está gritando mi nombre. lo ha leído en mi carné"
+      },
+      {
+       "from": "Nora",
+       "text": "su linterna barre los árboles. despacio. como si esperara que algo brillase de vuelta"
+      },
+      {
+       "from": "Nora",
+       "text": "3%. está tan oscuro. aquí no me van a encontrar nunca"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Mándame tu ubicación. Se la paso al 911 para que te encuentren.",
+       "next": "mile38"
+      },
+      {
+       "text": "Móvil boca abajo en la tierra. No te muevas. No me escribas.",
+       "next": "house_key"
+      }
+     ]
+    },
+    "woods_s": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "VOY"
+      },
+      {
+       "from": "Cal",
+       "text": "??"
+      },
+      {
+       "from": "Nora",
+       "text": "está detrás de mí. ha vuelto a encender las luces"
+      },
+      {
+       "from": "Nora",
+       "text": "el coche se ha muerto. 42. he corrido. estoy en el bosque"
+      },
+      {
+       "from": "Nora",
+       "text": "está en mi coche. se ha llevado mi bolso. ahora grita mi nombre"
+      },
+      {
+       "from": "Nora",
+       "text": "su linterna barre los árboles. despacio. como si esperara que algo brillase de vuelta"
+      },
+      {
+       "from": "Nora",
+       "text": "3%. está tan oscuro. aquí no me van a encontrar nunca"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Mándame tu ubicación. Se la paso al 911 para que te encuentren.",
+       "next": "mile38"
+      },
+      {
+       "text": "Móvil boca abajo en la tierra. No te muevas. No me escribas.",
+       "next": "house_key"
+      }
+     ]
+    },
+    "back_seat": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "vale. abro"
+      },
+      {
+       "from": "Nora",
+       "text": "dice que suba atrás, que hace calor. me lleva a la Gas-N-Go"
+      },
+      {
+       "from": "Cal",
+       "text": "la central acaba de llamar a Haines por radio"
+      },
+      {
+       "from": "Cal",
+       "text": "dice que aún está a 8 minutos"
+      },
+      {
+       "from": "Cal",
+       "text": "NORA SAL"
+      },
+      {
+       "from": "Nora",
+       "text": "las puertas de atrás no se abren por dentro"
+      },
+      {
+       "from": "Nora",
+       "text": "es un viejo coche de policía. hay una reja"
+      },
+      {
+       "from": "Nora",
+       "text": "está girando hacia un camino de tierra"
+      }
+     ],
+     "ending": "Asiento trasero"
+    },
+    "real_badge": {
+     "messages": [
+      {
+       "from": "Cal",
+       "text": "la central dice que Haines está a 6 minutos. ese no es él"
+      },
+      {
+       "from": "Nora",
+       "text": "está golpeando el cristal con la linterna"
+      },
+      {
+       "from": "Cal",
+       "text": "aprieta el claxon. no lo sueltes"
+      },
+      {
+       "from": "Nora",
+       "text": "se ha rajado"
+      },
+      {
+       "from": "Cal",
+       "text": "¿¿Nora??"
+      },
+      {
+       "from": "Nora",
+       "text": "sirena. luces azules. ha corrido a su coche. se fue"
+      },
+      {
+       "from": "Nora",
+       "text": "Haines está aquí. coche de verdad, placa de verdad. estoy bien, Cal"
+      },
+      {
+       "from": "Nora",
+       "text": "¿vienes a por mí? me he quedado sin gasolina"
+      }
+     ],
+     "ending": "Placa de verdad"
+    },
+    "mile38": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "📍 Compartiendo ubicación en tiempo real: ruta 47, milla 42"
+      },
+      {
+       "from": "Cal",
+       "text": "la tengo. se la mando a la central"
+      },
+      {
+       "from": "Nora",
+       "text": "la linterna ha dejado de moverse"
+      },
+      {
+       "from": "Nora",
+       "text": "me está apuntando"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora corre"
+      },
+      {
+       "from": "Cal",
+       "text": "Nora, contéstame"
+      },
+      {
+       "from": "Nora",
+       "text": "📍 Ubicación en tiempo real: ruta 47, milla 40 · en movimiento"
+      },
+      {
+       "from": "Nora",
+       "text": "📍 Ubicación en tiempo real: ruta 47, apartadero de la milla 38 · detenido"
+      }
+     ],
+     "ending": "Milla 38"
+    },
+    "house_key": {
+     "messages": [
+      {
+       "from": "Nora",
+       "text": "vale"
+      },
+      {
+       "from": "Nora",
+       "text": "cal"
+      },
+      {
+       "from": "Nora",
+       "text": "se ha ido. esperé hasta no oír el motor. y luego esperé más"
+      },
+      {
+       "from": "Nora",
+       "text": "Haines está aquí. el de verdad. la puerta de mi coche está abierta, mi bolso ha desaparecido"
+      },
+      {
+       "from": "Cal",
+       "text": "estás viva. es lo único que me importa"
+      },
+      {
+       "from": "Nora",
+       "text": "se ha llevado también las llaves. del contacto"
+      },
+      {
+       "from": "Nora",
+       "text": "la llave de mi casa está en ese llavero. y mi dirección está en mi carné"
+      },
+      {
+       "from": "Cal",
+       "text": "esta noche te quedas conmigo"
+      },
+      {
+       "from": "Nora",
+       "text": "¿y mañana?"
+      }
+     ],
+     "ending": "Llave de casa"
+    }
+   },
+   "messages": [
+    {
+     "from": "Nora",
+     "text": "Cal hay luces de policía detrás de mí"
+    },
+    {
+     "from": "Nora",
+     "text": "no voy a parar"
+    },
+    {
+     "from": "Cal",
+     "text": "¿¿qué?? ¿por qué no?"
+    },
+    {
+     "from": "Nora",
+     "text": "no es un coche de policía. sedán gris, como un viejo coche de policía, la luz pegada al salpicadero, sin matrícula delantera"
+    },
+    {
+     "from": "Nora",
+     "text": "milla 34 de la ruta 47. en medio del bosque. el 911 se ha cortado dos veces"
+    },
+    {
+     "from": "Cal",
+     "text": "los llamo yo desde aquí. sigue conduciendo"
+    },
+    {
+     "from": "Nora",
+     "text": "habla por megafonía. \"luz trasera fundida. oríllese a la derecha\""
+    },
+    {
+     "from": "Nora",
+     "text": "ese piloto lo arreglé el lunes"
+    },
+    {
+     "from": "Nora",
+     "text": "y el piloto de gasolina está encendido. quedan 9 millas. la Gas-N-Go está a 13. el móvil al 11%"
+    },
+    {
+     "from": "Cal",
+     "text": "el 911 dice que no hay ningún coche del condado en la 47. puede ser la policía estatal, lo están comprobando. luces de emergencia y despacio"
+    },
+    {
+     "from": "Cal",
+     "text": "Nora, ¿te acuerdas de la mujer que desapareció en la 47 en marzo? el coche en el apartadero de la milla 38. con las llaves puestas"
+    },
+    {
+     "from": "Nora",
+     "text": "foco en el retrovisor. no veo nada. ¿qué hago?"
+    },
+    {
+     "from": "Cal",
+     "text": "Para. Puertas cerradas, ventanilla bajada un dedo. Que enseñe la placa."
+    },
+    {
+     "from": "Nora",
+     "text": "parada. puertas cerradas. ventanilla bajada un dedo"
+    },
+    {
+     "from": "Nora",
+     "text": "su radio está sonando. oigo a la central. una mujer dice ruta 47"
+    },
+    {
+     "from": "Nora",
+     "text": "está en mi ventanilla. placa contra el cristal. agente Rourke"
+    },
+    {
+     "from": "Cal",
+     "text": "espera"
+    },
+    {
+     "from": "Cal",
+     "text": "no hay ningún agente Rourke. esta noche solo hay uno de guardia, Haines, y está a 20 min"
+    },
+    {
+     "from": "Cal",
+     "text": "Nora, no es un poli"
+    },
+    {
+     "from": "Nora",
+     "text": "dice que salga del vehículo"
+    },
+    {
+     "from": "Nora",
+     "text": "está tirando de mi manija"
+    },
+    {
+     "from": "Nora",
+     "text": "6%"
+    },
+    {
+     "from": "Cal",
+     "text": "Dile que estás hablando con el 911 y que viene un agente. No te muevas."
+    },
+    {
+     "from": "Nora",
+     "text": "se lo dije. se quedó plantado. luego \"conduzca con cuidado, señora.\" volvió a su coche y se fue hacia el sur"
+    },
+    {
+     "from": "Nora",
+     "text": "conduciendo. emergencia puesta. temblando"
+    },
+    {
+     "from": "Nora",
+     "text": "el coche se ha muerto en la milla 42"
+    },
+    {
+     "from": "Nora",
+     "text": "unas luces paran detrás de mí. un hombre golpea. dice que es el agente Haines"
+    },
+    {
+     "from": "Nora",
+     "text": "habla bajito. el foco directo a la cara"
+    },
+    {
+     "from": "Nora",
+     "text": "Cal no sé si es la misma voz"
+    },
+    {
+     "from": "Nora",
+     "text": "dice \"señora, el hombre que la paró está en el bosque. necesito que suba a mi coche YA\""
+    },
+    {
+     "from": "Nora",
+     "text": "2%. si espero a la central, el móvil se muere"
+    },
+    {
+     "from": "Cal",
+     "text": "No abras. Espera, voy a hacer que la central llame a Haines por radio y pregunte dónde está."
+    },
+    {
+     "from": "Cal",
+     "text": "la central dice que Haines está a 6 minutos. ese no es él"
+    },
+    {
+     "from": "Nora",
+     "text": "está golpeando el cristal con la linterna"
+    },
+    {
+     "from": "Cal",
+     "text": "aprieta el claxon. no lo sueltes"
+    },
+    {
+     "from": "Nora",
+     "text": "se ha rajado"
+    },
+    {
+     "from": "Cal",
+     "text": "¿¿Nora??"
+    },
+    {
+     "from": "Nora",
+     "text": "sirena. luces azules. ha corrido a su coche. se fue"
+    },
+    {
+     "from": "Nora",
+     "text": "Haines está aquí. coche de verdad, placa de verdad. estoy bien, Cal"
+    },
+    {
+     "from": "Nora",
+     "text": "¿vienes a por mí? me he quedado sin gasolina"
+    }
+   ]
+  }
+ ]
+}
