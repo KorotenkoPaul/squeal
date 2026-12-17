@@ -222,6 +222,31 @@ const fails = [], notes = [];
     if (rm && r.rise > .1) bad(name, `the dots move under reduce motion (${r.rise.toFixed(1)} px)`);
     await done(t, name); });
 
+  /* ---------- P3: covers ---------- */
+  test('covers: each card filled with its cover colour, a new photo fades in over 180 ms, a known one is just there', async () => { const name = 'covers', t = await open();
+    const c = await t.p.evaluate(() => { const hex = h => 'rgb(' + [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', ') + ')';
+      const tiles = [...document.querySelectorAll('#grid .tile')].map(el => ({ want: hex(STORIES.find(s => s.id === el.dataset.id).tint || '#17122c'), got: getComputedStyle(el).backgroundColor }));
+      return { tiles: tiles.length, wrong: tiles.filter(x => x.want !== x.got).length, distinct: new Set(tiles.map(x => x.got)).size }; });
+    if (!c.tiles || c.wrong) bad(name, `${c.wrong} of ${c.tiles} tiles not in their cover's colour`);
+    if (c.distinct < 10) bad(name, `only ${c.distinct} different card colours`);
+    const f = await t.p.evaluate(async () => { const old = document.querySelector('#grid .tile img.cover'), im = old.cloneNode(); im.classList.add('ld'); im.removeAttribute('loading');
+      /* a picture the browser has never seen (a file's copy can come straight from its cache) */
+      const cv = document.createElement('canvas'); cv.width = cv.height = 900; const g = cv.getContext('2d'); for (let k = 0; k < 400; k++) { g.fillStyle = `hsl(${k},60%,40%)`; g.fillRect(Math.random() * 900, Math.random() * 900, 60, 60); }
+      const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .9));
+      im.removeAttribute('src'); old.replaceWith(im); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); im.src = URL.createObjectURL(blob);
+      const ops = []; const t0 = performance.now(); let first = null;
+      while (performance.now() - t0 < 1500) { await new Promise(r => requestAnimationFrame(r)); const o = +getComputedStyle(im).opacity; if (o > 0 && first == null) first = performance.now(); ops.push(o); if (o >= 1 && first) break; }
+      return { mid: ops.filter(o => o > 0 && o < 1).length, start: ops[0], ms: first ? performance.now() - first : null, ops: ops.slice(-8).map(x => x.toFixed(2)).join(' '), tr: getComputedStyle(im).transition }; });
+    if (f.start !== 0) bad(name, `a new photo did not start hidden (opacity ${f.start})`);
+    if (f.mid < 3 || f.ms == null || f.ms < 120 || f.ms > 320) bad(name, `the fade-in: ${f.mid} frames between, ${f.ms?.toFixed(0)} ms (about 180 expected) [${f.ops}] ${f.tr}`);
+    await t.p.click('#tab-search'); await sleep(400); await t.p.click('#tab-home'); await sleep(30);
+    const again = await t.p.evaluate(() => [...document.querySelectorAll('#grid .tile img.cover')].slice(0, 6).filter(i => i.classList.contains('ld') || +getComputedStyle(i).opacity < 1).length);
+    if (again) bad(name, `${again} known photos faded in again on returning to Home`);
+    await t.p.evaluate(() => preview('two-knocks')); await sleep(30);
+    const pv = await t.p.evaluate(() => ({ bg: getComputedStyle(document.querySelector('#layer .sheet .pv-cover')).backgroundColor, sheet: !!document.querySelector('#layer .sheet') }));
+    if (!pv.sheet || pv.bg === 'rgba(0, 0, 0, 0)') bad(name, `the story page's top has no cover colour (${pv.bg})`);
+    await done(t, name); });
+
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
     console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }

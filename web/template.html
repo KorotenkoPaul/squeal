@@ -475,13 +475,12 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .hero.press, .read.press { scale: .985; transition-duration: .3s, .08s; transition-timing-function: cubic-bezier(.25,.8,.25,1), ease-out; }
 .tile.press.deep { scale: .96; transition-duration: .3s, .5s; transition-timing-function: cubic-bezier(.25,.8,.25,1); }
 .row-card.snap .face { transition: transform .34s cubic-bezier(.32,.72,0,1), scale .22s cubic-bezier(.3,1.4,.5,1); }
-.tile::after, .hero::after, .read::after, .row-card .face::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; background: #000; opacity: 0; pointer-events: none; transition: opacity .22s ease-out; }
-.tile.press::after, .hero.press::after, .read.press::after, .row-card .face.press::after { opacity: .08; transition-duration: .08s; }
-.item .thumb { transition: filter .22s ease-out; } .item.press .thumb { filter: brightness(.92); transition-duration: .08s; }
+/* the 8 % darkening: a filter only while pressed (no extra layer on every card) */
+.tile.press, .hero.press, .read.press, .row-card .face.press, .item.press .thumb { filter: brightness(.92); }
 .tabs button svg { transition: scale .22s cubic-bezier(.3,1.4,.5,1); }
 .view.tab-ghost { position: absolute; left: 0; right: 0; top: 0; z-index: 5; background: var(--bg); pointer-events: none; }   /* the tab being left, fading out on top (P16) */
 .tabs button.press svg { scale: .88; transition: scale .08s ease-out; }
-.press-now, .press-now::after { transition: none !important; }
+.press-now { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .tile.press, .hero.press, .read.press, .row-card .face.press, .item.press, .tile.press.deep, .tabs button.press svg { scale: none; } }
 .tile .fav { z-index: 2; }
 /* progress, the same everywhere: one thin line along the bottom edge of a cover (tiles, the slider,
@@ -498,6 +497,12 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 @keyframes favIn { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .empty > * { animation: none; } .tile .fav.pop { animation: none; } }
 
+/* covers (P3, 2026-12-17): each card is filled with its cover's own colour until the photo is there; the photo fades in */
+.tile, .hero, .row-card .face, .thumb, .reel .row .th { background-color: var(--tint, var(--deep)); }
+.sheet .pv-cover { background-color: var(--tint, transparent); }
+img.cover.photo { transition: opacity .18s ease-out; }
+img.cover.photo.ld { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { img.cover.photo { transition: none; } }
 /* Overlay layers: the story sheet grows out of its card; the chat slides in over it. */
 #layer { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
 #layer > * { pointer-events: auto; }
@@ -790,8 +795,24 @@ const OWL_SIT = '<svg viewBox="0 0 150 195" aria-hidden="true"><path d="M60 132l
 
 /* Procedural cover scenes, so no third-party film stills are used. */
 const DECODED = new Set();                            // cover pictures already decoded: shown at once, never faded in again
+/* Covers never pop in (polish 2026-12-17, P3): every card is first filled with its own cover's colour (worked out by
+   build.py: the picture's average, at most 25 % light), and a photo not yet decoded starts invisible and fades in over
+   180 ms once it is. A photo already decoded (seen before, or prepared ahead, P15) is simply there. The story page
+   never waits for its photo: the colour fills its top meanwhile. */
+document.head.insertAdjacentHTML("beforeend", `<style>${(STORIES_ALL.en || []).filter(s => s.tint).map(s => `[data-id="${s.id}"],[data-tint="${s.id}"]{--tint:${s.tint}}`).join("")}</style>`);
+function coverShown(im) {
+  const src = im.getAttribute("src"), go = () => { DECODED.add(src); im.classList.remove("ld"); };
+  if (im.decode) im.decode().then(go, go); else go();
+}
+document.addEventListener("load", e => { if (e.target?.classList?.contains("ld")) coverShown(e.target); }, true);
+document.addEventListener("error", e => { if (e.target?.classList?.contains("ld")) e.target.classList.remove("ld"); }, true);
+/* a photo the browser already holds is shown in the very frame it is put on the page, without a fade */
+new MutationObserver(recs => { for (const r of recs) for (const n of r.addedNodes) {
+  if (n.nodeType !== 1) continue;
+  for (const im of n.matches("img.ld") ? [n] : n.querySelectorAll("img.ld")) if (im.complete && im.naturalWidth) { DECODED.add(im.getAttribute("src")); im.classList.remove("ld"); } } })
+  .observe(document.documentElement, { childList: true, subtree: true });
 function cover(story) {
-  if (story.cover) return `<img class="cover photo" src="${story.cover}" alt="" loading="lazy" decoding="async">`;
+  if (story.cover) return `<img class="cover photo${DECODED.has(story.cover) ? "" : " ld"}" src="${story.cover}" alt="" loading="lazy" decoding="async">`;
   let seed = [...story.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
   const sky = story.genre === "thriller" ? ["#1c2a3d", "#0f1220"] : ["#2b1b44", "#0d0a1c"];
@@ -1336,7 +1357,7 @@ function pullForRandom() {
     /* the reel holds the candidates: whatever row is in the window when you let go is the story */
     list = [...(pool.length > 2 ? pool : shelf.length > 2 ? shelf : STORIES)].sort(() => Math.random() - .5);
     const rows = Array.from({ length: LOOPS }, () => list).flat();
-    strip.innerHTML = rows.map(s => `<div class="row"><span class="th">${cover(s)}${tileProgress(s)}</span><span class="tx"><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${padMark(s)}</small></span></div>`).join("");
+    strip.innerHTML = rows.map(s => `<div class="row"><span class="th" data-tint="${s.id}">${cover(s).replace("cover photo ld", "cover photo")}${tileProgress(s)}</span><span class="tx"><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${padMark(s)}</small></span></div>`).join("");
     offset = 0; setStrip(0);
   };
   /* #178: the rows are made ahead — in the phone's idle time, soon after the page is shown — not in the first
@@ -2364,7 +2385,7 @@ function sheetHTML(s) {
   const AGAIN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5V5h2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const readLabel = tr("read");   // the part is chosen above; the button just reads
   return `<div class="scroll">
-    <div class="pv-cover">${cover(s)}<span class="shade"></span>
+    <div class="pv-cover" data-tint="${s.id}">${cover(s)}<span class="shade"></span>
       <div class="cap"><small>${GENRES[s.genre]}<span class="dot" aria-hidden="true"></span><span id="pv-time">${readMin(s)}</span>${padMark(s, true)}</small><h1>${esc(s.title)}</h1></div></div>
     <div class="pv-body">
       <p class="desc">${esc(s.description)}</p>

@@ -55,9 +55,26 @@ COVER_FIX = {
 }
 # stories added by the writers' room without the owner: a temporary NEW badge on the tile until he reads them
 NEW = set(json.loads((ROOT / "content" / "new-stories.json").read_text()))
+# each cover's own colour (polish 2026-12-17, P3): the average of the picture (8 x 8), kept to at most 25 % lightness.
+# The card shows it while its photo loads, and the photo fades in over it — no empty dark boxes, no pop.
+import colorsys
+_TINTS = {}
+def tint(name):
+    if name in _TINTS: return _TINTS[name]
+    try:
+        from PIL import Image, ImageStat
+        im = Image.open(ROOT / "web" / "covers" / ("%s.jpg" % name)).convert("RGB").resize((8, 8), Image.BOX)
+        r, g, b = (v / 255 for v in ImageStat.Stat(im).mean)
+        h, l, sat = colorsys.rgb_to_hls(r, g, b); l = min(l, .25); sat = min(sat, .6)
+        out = "#%02x%02x%02x" % tuple(round(v * 255) for v in colorsys.hls_to_rgb(h, l, sat))
+    except Exception:
+        out = None   # no Pillow: the cards keep the plain dark shade
+    _TINTS[name] = out; return out
 for st in stories:
     if st["id"] in COVERS:
         st["cover"] = "covers/%s.jpg" % COVERS[st["id"]]
+        t = tint(COVERS[st["id"]])
+        if t: st["tint"] = t
     if st["id"] in COVER_FIX:
         st["coverFix"] = COVER_FIX[st["id"]]
     if st["id"] in NEW:
@@ -72,7 +89,7 @@ for lang in LANGS[1:]:
     bad = [l for l in r.stdout.splitlines() if r.returncode and not l.endswith(": missing")]   # not translated yet: English is shown
     if bad: raise SystemExit("Translation %s does not match the English stories:\n%s" % (lang, "\n".join(bad)))
     en_by = {s["id"]: s for s in stories}
-    ALL[lang] = [dict(s, **{k: en_by[s["id"]][k] for k in ("v", "cover", "coverFix", "isNew") if k in en_by[s["id"]]}) for s in load(lang)]
+    ALL[lang] = [dict(s, **{k: en_by[s["id"]][k] for k in ("v", "cover", "tint", "coverFix", "isNew") if k in en_by[s["id"]]}) for s in load(lang)]
 # Guard: no story may reach the app with broken chat text (table pipes, Markdown escapes, a speaker's
 # name glued to the message, unknown speakers, empty lines). The build stops and says where.
 import re
