@@ -627,6 +627,9 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .foot.endfoot { flex-direction: column; flex-wrap: nowrap; }
 .foot.endfoot .tap, .foot.endfoot .turns { flex: none; width: 100%; }
 .foot.endfoot .tap.primary { padding-block: 12.5px; }               /* "Next part" now stands where "Tap to continue" stood (#177): as tall as "Read again" (47 px), so its words are on the very same line */
+.foot.endfoot > .tap.again { transition-duration: .25s; }
+.foot.endfoot > .tap.again.lock { opacity: .45; }
+@media (prefers-reduced-motion: reduce) { .foot.endfoot > .tap.again { transition: none; } }
 .tap.again { padding: 14px; line-height: normal; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .tap.primary { background: var(--accent); color: var(--text); }
 .end { align-self: center; text-align: center; padding: 16px 8px 4px; display: flex; flex-direction: column; gap: 4px; }
@@ -3619,6 +3622,9 @@ function openStory(id, epIndex, opt) {
          3. and even then nothing is wiped until the reader has really read on (see "again" in openStory). */
       foot.innerHTML = `<button class="tap again" id="again">${path ? tr("startOver") : tr("readAgain")}</button>${last ? "" : `<button class="tap primary" id="next">${tr("next")}</button>`}`;
       const next = foot.querySelector("#next");
+      /* dimmed (.45) while it takes no tap, then 0.25 s to full; reduced motion: just switched (see .lock in the CSS) */
+      const againBtn = foot.querySelector("#again"); againBtn.classList.add("lock");
+      setTimeout(() => { if (againBtn.isConnected) againBtn.classList.remove("lock"); }, Math.max(0, scr._endShown + 1200 - performance.now()));
       if (next) next.onclick = () => { if (!early() && !endEarly()) openStory(id, st.ep + 1); };   // the second tap of the tap that opened this chat never skips a part (2026-11-11)
       foot.querySelector("#again").onclick = () => {
         if (early() || endEarly()) return;

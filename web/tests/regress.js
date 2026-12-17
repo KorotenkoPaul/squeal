@@ -164,6 +164,18 @@ const fails = [], notes = [];
     await sleep(2500); st = await state(p, id);
     if (!(st.ep === 0 && st.pos[0] > 3 && st.pos[0] < st.len[0] && st.pos[1] === 0 && st.pos[2] === 0)) bad(name, 'reading on after "Read again" did not start the story anew: ' + JSON.stringify(st));
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
+  test('end buttons: "Read again" dimmed for 1.2 s, then full over 0.25 s; a calm tap after the lock works', async () => { const name = 'read again, dim and gap', t = await open(), { p } = t, id = 'the-crossroad';
+    await nearEnd(p, id, 2, 1); await sleep(1500); const c = await t.box('.screen .cont'); await t.tap(c.x, c.y);
+    await p.waitForSelector('.screen #again', { timeout: 8000 }); await sleep(500);
+    const op = () => p.evaluate(() => +getComputedStyle(document.querySelector('.screen #again')).opacity);
+    const o1 = await op(); if (Math.abs(o1 - .45) > .05) bad(name, `during the first 1.2 s "Read again" is not dimmed (opacity ${o1})`);
+    const a = await t.box('.screen #again'); await t.tap(a.x, a.y); await sleep(100);
+    if ((await state(p, id)).again === false) bad(name, 'a tap in the first 1.2 s was not ignored');
+    await sleep(1400); const o2 = await op(); if (o2 < .99) bad(name, `after the lock "Read again" is not at full opacity (${o2})`);
+    const tr = await p.evaluate(() => getComputedStyle(document.querySelector('.screen #again')).transitionDuration); if (tr !== '0.25s') bad(name, 'fade is not 0.25 s: ' + tr);
+    await t.tap(a.x, a.y); await sleep(1800); const st = await state(p, id);   // one calm tap after the lock (the tap before it was > 0.8 s ago) works
+    if (st.again || st.shown > 3) bad(name, 'a calm tap on "Read again" after the lock was swallowed: ' + JSON.stringify(st));
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
   test('end of an interactive story: tapping on never starts it over', async () => { const name = 'interactive end, tapping on', t = await open(), { p } = t;
     /* the shortest way to an ending of Two Knocks: saved one message before the end */
     const ok = await p.evaluate(() => { const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0]; const walk = (n, path) => { const N = e.nodes[n]; if (N.ending) return path; for (const c of N.choices || []) { const r = walk(c.next, [...path, c.next]); if (r) return r; } return null; };
