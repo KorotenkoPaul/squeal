@@ -33,3 +33,37 @@ This is the most tender story Wren has written. A miner comes home every dusk as
 10. **Optional:** the "Unknown, three rings" call shows up in `dark`, `porch` and `forwarding`. It's a good motif and a real phone-native beat. Keep it, but build it as a genuine missed-call card in at least one place, not just text.
 
 Checked and fine: one good ending (Wait for Me) with a cold last note that follows the deal (an Ada Pell still answers). Every C2/C3 fact comes before its choice: the yes-rule, the 1971 Ruth letter (deliberately ambiguous, so both C3a options are fair), and the 1994 "all you know now is the porch and my name" (sets up Say Your Name). Each C3 option has its own reason and its own cost. Dusk at 6:10 in late October in Pennsylvania is right. Fragments come at the danger points. Path lengths are 36–40. All names are invented (Larkin Hollow, Hatcher, Carrick, Harrisport, Number 4). There's no violence, and the kids only get a passing mention. All the doodles are valid. Reader role and setting are new.
+
+## Round 2
+
+| Criterion | R1 | R2 |
+|---|---|---|
+| Hook | 7.5 | 8.5 |
+| Chills | 8.5 | 8.5 |
+| Threat logic (facts before choices) | 7.5 | 9 |
+| Pivotal choices | 6 | 8.5 |
+| Endings | 8.5 | 8.5 |
+| Chat realism | 8 | 8 |
+| Natural American English | 8.5 | 8.5 |
+| Author style fit | 9 | 9 |
+| App Store safety | 10 | 10 |
+| Variety (rule 15) | 7 | 8 |
+| **Overall** | **7.5** | **8.5: PASS** |
+
+All 10 round-1 fixes landed. The author took the recommended single-part structure and added a fork of their own (`glass` / `run`) that holds up. C1 now decides something real. The dark house never offers the reader the "answer him" option: silence is not answering, so he climbs to the glass, which the prints predicted ("every one turns around there… like… nobody was home", then "Wes, I'm home"). The porch costs Ada her face and buys the reader C2. I walked all 10 routes (start → dark|porch → … → 4 endings). Every route has 3–4 forks and runs 41–42 messages with taps. The flattened `messages` matches the longest route (porch → unanswered → glass → wait_for_me, 42). All 12 doodles exist and every ending has `wallpaperEndings`.
+
+Fix by fix:
+1. Done. One part, no "Ending 1 of 2", and C1 routes the tree. The answered route can't reach the good ending (your yes binds you), and that is a good, traceable consequence.
+2. Done. "I heard her a hundred times and never once tried" (`start`) / "it's right there in my throat now" (`dark`, `porch`).
+3. Done. "Humor me." reads as a skeptic giving in after the prints.
+4. Done. The only rule line left is "it told me that was my yes". Ada works out the climb from the prints. "she never once went down those steps after dark. not even for the mail" (`glass`) is a feeling, and it pays off in "Ada, don't go down the steps".
+5. Done. "the screen door just opened. he didn't touch it" comes before C3b on both routes, so the latch in `say_your_name` is earned.
+6–9. Done as specified.
+10. Done as a standalone line. STORY_FORMAT has no missed-call or pause message type, so the call card and the silences in the notes are design wishes, not data. That's fine for now.
+
+Facts before choices, re-checked: `run` puts the 1971 Ruth letter before "Get in and drive", so the drive's cost is planted on that route too. "Say her last letter" leans on the hook's own last line and on "I answered and you went back down" (1974), and both come before every C3. `forwarding` and `wait_for_me` read correctly from both of their entry routes ("I signed Friday… never went back up the lane", "nobody's answered him since I left", "he's going down the steps").
+
+Small polish, non-blocking (structure unchanged):
+1. Hat continuity. `wait_for_me` 3: "he put his hat on". On the dark routes (`dark` → `glass`/`run` → `wait_for_me`), nobody ever says he took it off. Add it in `dark` 13: "he's at the glass. hat off. he said "Ada?" he sounds so tired".
+2. `dark` / `unanswered` choice "Stay put. He hasn't touched the knob." comes right after "the screen door just opened. he didn't touch it", so the line before has just undercut Wes's reassurance. → "Stay put. He's still outside. Let's figure out what she'd say to him." Update the flattened `messages` to match.
+3. Optional: `forwarding` 2 "quiet every night" blurs which night this is. → "two nights quiet. tonight at ten after six I sat by the window and nothing".
