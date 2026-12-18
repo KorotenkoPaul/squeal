@@ -57,3 +57,41 @@ PART 2  start (он у нижней ступеньки) ─┬─ C2 "Answer him
 - Списка правил нет: сделка всплывает обрывками писем мужу, и никто не пишет инструкций следующему владельцу. Ночной дороги и попутчика нет. Полиции нет вообще, отсчёта «N минут» нет. Ритуала молчания нет (Ада один раз молчит, потому что её голос, как у тёти). Злодея, убеждающего полицию, нет. Счёта нет.
 - **Флаг для критика:** письма покойной — не «старик выдаёт правила». Это дневник жены мужу, правила сделки Ада и Уэс выводят сами. Если критик всё же увидит тут повтор, письма можно сократить до двух.
 - Детей в опасности нет («Gorman girl/kids» упомянуты мимоходом). Ничего сексуального, романтики с читателем нет. Не квартира, не мороз, не машина ночью.
+
+## Round 2 changes (2026-12-18, по ревью критика, круг 1)
+
+**Главное (правка 1, рекомендованный вариант):** история теперь **одна часть**, без «Next part». C1 решает, будет ли у читателя вообще шанс ответить.
+
+```
+start (6:02) ─┬─ C1 "Humor me. Kill the lights…" ─► dark (никто не отвечает, он поднимается) ─┬─ "Stay put…"   ─► glass
+              │                                                                              └─ "Back door…"  ─► run
+              └─ C1 "Go out on the porch…" ─► porch (видит её лицо, снимает шляпу; она убегает в дом)
+                     ├─ C2 "Answer him…"    ─► answered ─┬─ C3a "Then don't sign…" ─► NOT TONIGHT
+                     │                                   └─ C3a "Sign Friday and go…" ─► FORWARDING ADDRESS
+                     └─ C2 "Don't answer…"  ─► unanswered ─┬─ "Stay put…"  ─► glass
+                                                           └─ "Back door…" ─► run
+glass (письмо 1994) ─┬─ C3b "Read him her last letter…" ─► WAIT FOR ME (хорошая)
+                     └─ C3b "Tell him the truth…"       ─► SAY YOUR NAME
+run (у машины, письмо 1971) ─┬─ "Get in and drive…"          ─► FORWARDING ADDRESS
+                             └─ "Say her last letter to him…" ─► WAIT FOR ME
+```
+- Развилок на пути: **4** на самых длинных (porch → unanswered → glass/run), **3** на всех остальных. 4 концовки с названиями; Wait for Me и Forwarding Address достижимы двумя дорогами (тексты концовок написаны так, чтобы подходить обеим: «I said it. in her voice», «I'm at my mom's… never went back up the lane», «nobody's answered him since I left»).
+- Цена тёмного дома: молчание = не ответить, ответа в этой ветке нет вовсе. Цена крыльца: он увидел её лицо.
+- Новая развилка у стекла: остаться (он не трогает ручку, но сетчатая дверь открылась сама) или бежать к машине (машина у крыльца, он её видит; письмо про Рут — до выбора «уехать/сказать письмо»).
+- Длина путей: 41–42 сообщения с тапами. `messages` = самый длинный путь (start → porch → unanswered → glass → wait_for_me, 42, с 4 тапами). До первого выбора 15 сообщений.
+
+**Остальные правки:**
+2. «I've never heard it in my life» убрано. Теперь в `start`: «I heard her a hundred times and never once tried», а в `dark`/`porch`: «it's right there in my throat now».
+3. Вариант C1 начинается с «Humor me.» (вариант про крыльцо без изменений).
+4. Письма больше не читают правила: от письма «неделю спустя» осталось только «it told me that was my yes». Что без ответа он поднимается, Ада выводит сама по следам («three weeks nobody answered and he came right up to the door», «the prints stopped at the door because nobody was home to find. Wes, I'm home»). «Сойти по ступенькам = уйти с ним» теперь чувство: «she never once went down those steps after dark. not even for the mail» (в `glass`, до C3b), отзывается в последнем «Ada, don't go down the steps».
+5. Щеколда подготовлена до C3b: в `dark` и `unanswered` «the screen door just opened. he didn't touch it». Строка «he's not trying the door» убрана.
+6. «no, thank you. really.» → «oh. thank you. really.»
+7. Крючок короче: 15 сообщений до выбора (было 23). Wes представляется в первом сообщении, «sorry, who is this?» и «she never remarried» убраны. Строка про последнее письмо стоит отдельно, после «Sorry, this is strange.»
+8. Not Tonight: «Ada! I was hoping you'd write» → «Ada! Right on time. How are you?»
+9. «he sounds so cold» → «he sounds so tired». «Cold» осталось только в «his hand is so cold» (Say Your Name).
+10. Пропущенный звонок стал отдельной ясной строкой.
+
+**phone trick: missed call:** строка «missed call. Unknown. three rings. 6:10» в `dark` (сразу за ней «Wes. ten after. that's when he called to say he was walking up», то есть звонок с шахтного телефона из письма 1962 года), в `porch` («…three rings and it quit. 6:10») и в `forwarding`. Для дизайна: в `dark` это просится настоящей карточкой пропущенного звонка на экране (Unknown, 18:10).
+- Тишина: в `say_your_name` между «Back door. Go. NOW.» и «it's ok», и после последнего «Ada?». В `wait_for_me` перед «Ada? You okay?».
+- Фон: общие `envelope, hat, house, moon`; `not_tonight` → `camera, chair`; `forwarding` → `suitcase, phone`; `wait_for_me` → `cross, flower`; `say_your_name` → `keyhole, stairs`. Все имена есть в DOODLE.
+- Без изменений: fear 2, списка правил нет, полиции нет, голосовых нет.

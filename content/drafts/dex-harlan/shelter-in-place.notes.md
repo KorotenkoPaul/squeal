@@ -1,6 +1,6 @@
 # Shelter in Place — notes (Dex Harlan, draft 1, 2026-12-18)
 
-**Setting:** Fairhaven, Ohio (invented town). It's an October Tuesday, raining, about 9:10 p.m., at Holloway Lanes (an invented bowling alley) on league night. The motel is across Delmar Pike (an invented road). All business and place names are invented, and there are no brands.
+**Setting:** Fairhaven, Ohio (invented town). It's a March Tuesday, raining, about 9:10 p.m., at Holloway Billiards (an invented pool hall) on league night. The motel is across Delmar Pike (an invented road). All business and place names are invented, and there are no brands.
 **Protagonist (left):** Nico, 30s, beard, in town for three days of work. He walked over from the motel in a green jacket and a ball cap.
 **Reader (right):** Joelle, his friend since college, a public defender 70 miles away in Columbus. A lawyer friend is new to the catalog (it is not a relative, neighbor, coworker, dispatcher, stranger or online friend), and there is no romance. She can't get there. All she can do is advise him and call the police.
 **Fear:** 3. A gun is mentioned, but no shot is fired anywhere in the story; the trooper shooting happened offscreen before it starts. The worst physical harm is bruised ribs in one ending. No children are involved and nothing is sexual.
