@@ -9,7 +9,7 @@
  "featured": true,
  "parts": [
   {
-   "prologue": "Lily und Sam haben seit ihrer Kindheit ein geheimes Klopfzeichen: zwei schnelle Klopfer, sonst nichts. Niemand sonst hat es je gekannt. Lily wohnt im vierten Stock, neben der Wohnung von Mrs Hale – leer seit Juni.",
+   "prologue": "Lily und Sam haben seit ihrer Kindheit ein geheimes Klopfzeichen: zwei schnelle Klopfer, sonst nichts. Niemand sonst hat es je gekannt. Lily wohnt im vierten Stock, neben der Wohnung von Mrs. Hale – leer seit Juni.",
    "left": "Lily",
    "right": "Sam",
    "wallpaper": [
@@ -32,6 +32,10 @@
      "drop",
      "phone",
      "lock"
+    ],
+    "ortiz": [
+     "people",
+     "question"
     ]
    },
    "start": "start",
@@ -80,7 +84,7 @@
       },
       {
        "from": "Sam",
-       "text": "die wohnung nebenan ist leer. Mrs Hale ist im juni ausgezogen"
+       "text": "die wohnung nebenan ist leer. Mrs. Hale ist im juni ausgezogen"
       },
       {
        "from": "Lily",
@@ -128,7 +132,7 @@
       },
       {
        "from": "Lily",
-       "text": "die tür von Mrs Hale steht offen. riecht nach nasser erde"
+       "text": "die tür von Mrs. Hale steht offen. riecht nach nasser erde"
       },
       {
        "from": "Lily",
@@ -177,7 +181,7 @@
       },
       {
        "from": "Lily",
-       "text": "jetzt ist es die stimme von meiner mum. dann ein kleines kind, das weint. dann wieder du"
+       "text": "jetzt ist es die stimme von meiner mom. dann ein kleines kind, das weint. dann wieder du"
       },
       {
        "from": "Lily",
@@ -185,7 +189,7 @@
       },
       {
        "from": "Lily",
-       "text": "Sam, das kratzen ist gewandert. es ist in der wand. der wand zwischen mir und der wohnung von Mrs Hale"
+       "text": "Sam, das kratzen ist gewandert. es ist in der wand. der wand zwischen mir und der wohnung von Mrs. Hale"
       },
       {
        "from": "Lily",
@@ -199,11 +203,41 @@
      "choices": [
       {
        "text": "Lauf. Raus aus dem Haus, sofort.",
-       "next": "run"
+       "next": "hall"
       },
       {
        "text": "Schließ dich im Bad ein und ruf die Polizei.",
        "next": "hide"
+      }
+     ]
+    },
+    "hall": {
+     "messages": [
+      {
+       "from": "Lily",
+       "text": "bin im flur. ihre tür steht sperrangelweit offen. stockdunkel da drin"
+      },
+      {
+       "from": "Sam",
+       "text": "wo ist das treppenhaus"
+      },
+      {
+       "from": "Lily",
+       "text": "direkt hinter ihrer tür"
+      },
+      {
+       "from": "Lily",
+       "text": "Mr. Ortiz in 4C ist noch wach, ich hör seinen fernseher. der ist in der anderen richtung. aber ich müsste hier draußen stehen und klopfen, bis er aufmacht"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Nimm die Treppe. Lauf an ihrer Tür vorbei und bleib nicht stehen.",
+       "next": "run"
+      },
+      {
+       "text": "Geh zu Mr. Ortiz. Hinter eine abgeschlossene Tür, mit jemandem.",
+       "next": "ortiz"
       }
      ]
     },
@@ -239,7 +273,7 @@
       },
       {
        "from": "Sam",
-       "text": "geh zum spätkauf an der ecke. ich komme"
+       "text": "geh zum 24-stunden-laden an der ecke. ich komme"
       },
       {
        "from": "Lily",
@@ -268,7 +302,7 @@
       },
       {
        "from": "Lily",
-       "text": "hab den notruf gewählt. eine frau ist rangegangen. sie ist so ruhig"
+       "text": "hab 911 gewählt. eine frau ist rangegangen. sie ist so ruhig"
       },
       {
        "from": "Lily",
@@ -292,7 +326,7 @@
       },
       {
        "from": "Lily",
-       "text": "es ist Mrs Hale"
+       "text": "es ist Mrs. Hale"
       },
       {
        "from": "Lily",
@@ -302,6 +336,59 @@
       }
      ],
      "ending": "Der Anruf"
+    },
+    "ortiz": {
+     "messages": [
+      {
+       "from": "Lily",
+       "text": "klopfe bei 4C"
+      },
+      {
+       "from": "Lily",
+       "text": "er ist an der tür. hat gefragt, wer da ist"
+      },
+      {
+       "from": "Lily",
+       "text": "ich hab gesagt, ich bin's, Lily aus 4B, bitte machen Sie auf"
+      },
+      {
+       "from": "Lily",
+       "text": "dann hat jemand hinter mir das gleiche gesagt. meine stimme. dieselben worte"
+      },
+      {
+       "from": "Sam",
+       "text": "dreh dich nicht um"
+      },
+      {
+       "from": "Lily",
+       "text": "er hat gefragt, wie sein hund heißt"
+      },
+      {
+       "from": "Lily",
+       "text": "es hat zuerst geantwortet. Biscuit"
+      },
+      {
+       "from": "Sam",
+       "text": "von Biscuit hast du mir erzählt. am telefon"
+      },
+      {
+       "from": "Lily",
+       "text": "die kette ist ab. er schaut an mir vorbei"
+      },
+      {
+       "from": "Lily",
+       "text": "er hat gesagt, komm rein, Lily"
+      },
+      {
+       "from": "Lily",
+       "text": "es ist reingegangen. seine tür ist zu. ich steh immer noch draußen"
+      },
+      {
+       "from": "Lily",
+       "text": "meine mom hat gerade geschrieben. „schatz, warum rufst du mich von einer nummer an, die ich nicht kenne?“"
+      }
+     ],
+     "ending": "Wort für Wort"
     }
    },
    "messages": [
@@ -347,7 +434,7 @@
     },
     {
      "from": "Sam",
-     "text": "die wohnung nebenan ist leer. Mrs Hale ist im juni ausgezogen"
+     "text": "die wohnung nebenan ist leer. Mrs. Hale ist im juni ausgezogen"
     },
     {
      "from": "Lily",
@@ -385,7 +472,7 @@
     },
     {
      "from": "Lily",
-     "text": "jetzt ist es die stimme von meiner mum. dann ein kleines kind, das weint. dann wieder du"
+     "text": "jetzt ist es die stimme von meiner mom. dann ein kleines kind, das weint. dann wieder du"
     },
     {
      "from": "Lily",
@@ -393,7 +480,7 @@
     },
     {
      "from": "Lily",
-     "text": "Sam, das kratzen ist gewandert. es ist in der wand. der wand zwischen mir und der wohnung von Mrs Hale"
+     "text": "Sam, das kratzen ist gewandert. es ist in der wand. der wand zwischen mir und der wohnung von Mrs. Hale"
     },
     {
      "from": "Lily",
@@ -406,6 +493,26 @@
     {
      "from": "Sam",
      "text": "Lauf. Raus aus dem Haus, sofort."
+    },
+    {
+     "from": "Lily",
+     "text": "bin im flur. ihre tür steht sperrangelweit offen. stockdunkel da drin"
+    },
+    {
+     "from": "Sam",
+     "text": "wo ist das treppenhaus"
+    },
+    {
+     "from": "Lily",
+     "text": "direkt hinter ihrer tür"
+    },
+    {
+     "from": "Lily",
+     "text": "Mr. Ortiz in 4C ist noch wach, ich hör seinen fernseher. der ist in der anderen richtung. aber ich müsste hier draußen stehen und klopfen, bis er aufmacht"
+    },
+    {
+     "from": "Sam",
+     "text": "Nimm die Treppe. Lauf an ihrer Tür vorbei und bleib nicht stehen."
     },
     {
      "from": "Lily",
@@ -437,7 +544,7 @@
     },
     {
      "from": "Sam",
-     "text": "geh zum spätkauf an der ecke. ich komme"
+     "text": "geh zum 24-stunden-laden an der ecke. ich komme"
     },
     {
      "from": "Lily",

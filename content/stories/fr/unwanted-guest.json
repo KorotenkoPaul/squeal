@@ -5,22 +5,36 @@
  "genre": "thriller",
  "fear": 4,
  "description": "Sharon n’aime pas rester seule la nuit. Quand elle découvre que sa porte d’entrée n’est pas verrouillée, elle s’imagine que quelqu’un d’autre est dans la maison avec elle.",
+ "interactive": true,
  "parts": [
   {
    "prologue": "Sharon dort seule depuis que Darrell travaille de nuit. Elle vérifie chaque serrure avant d’aller se coucher. Ce soir, elle ne se souvient plus si elle l’a fait.",
    "left": "Darrell",
    "right": "Sharon",
    "wallpaper": [
-    "door",
-    "key",
-    "lock",
-    "bulb",
-    "moon",
     "house",
-    "phone",
-    "clock",
-    "stairs"
+    "moon",
+    "key",
+    "phone"
    ],
+   "wallpaperEndings": {
+    "not_me": [
+     "door",
+     "question"
+    ],
+    "still_here": [
+     "lock",
+     "clock"
+    ],
+    "spare_key": [
+     "car",
+     "keyhole"
+    ],
+    "raccoon": [
+     "stairs",
+     "bulb"
+    ]
+   },
    "messages": [
     {
      "from": "Darrell",
@@ -65,6 +79,18 @@
     {
      "from": "Darrell",
      "text": "Alors t’inquiète pas."
+    },
+    {
+     "from": "Sharon",
+     "text": "si j'entends un seul bruit, j'appelle le 911."
+    },
+    {
+     "from": "Darrell",
+     "text": "Et ils vont encore envoyer un adjoint du shérif jusqu'ici pour se moquer de nous. Comme pour le raton laveur en mars."
+    },
+    {
+     "from": "Sharon",
+     "text": "il faisait du BRUIT, ce raton laveur. il est resté des semaines dans le grenier."
     },
     {
      "from": "Darrell",
@@ -156,7 +182,7 @@
     },
     {
      "from": "Sharon",
-     "text": "Non ! La porte d’entrée, c’est la PREMIÈRE chose que je vréifie."
+     "text": "Non ! La porte d’entrée, c’est la PREMIÈRE chose que je vérifie."
     },
     {
      "from": "Darrell",
@@ -173,6 +199,22 @@
     {
      "from": "Darrell",
      "text": "Bon, tu l’as fermée à clé ?"
+    },
+    {
+     "from": "Sharon",
+     "text": "là, je l'ai fermée."
+    },
+    {
+     "from": "Darrell",
+     "text": "Le double est toujours sous la grenouille ?"
+    },
+    {
+     "from": "Sharon",
+     "text": "la grenouille est là. le trousseau a disparu. maison ET voiture."
+    },
+    {
+     "from": "Darrell",
+     "text": "Je l'ai sûrement laissé dans mon pick-up."
     },
     {
      "from": "Sharon",
@@ -212,7 +254,7 @@
     },
     {
      "from": "Sharon",
-     "text": "Et si c’était pas moi ? Et si c’était EUX qui l’avaient ouverte ???"
+     "text": "Et si je l’avais BIEN fermée ? Et si c’était EUX qui l’avaient ouverte ???"
     },
     {
      "from": "Darrell",
@@ -221,6 +263,18 @@
     {
      "from": "Sharon",
      "text": "Je crois que j’ai entendu un truc."
+    },
+    {
+     "from": "Sharon",
+     "text": "dans la cuisine. comme un tiroir qu'on ferme."
+    },
+    {
+     "from": "Darrell",
+     "text": "Si t'as si peur, va chez les Pruitt. Ou enferme-toi dans notre chambre. Mais appelle pas le 911 pour un tiroir."
+    },
+    {
+     "from": "Sharon",
+     "text": "je monte dans notre chambre. je ferme à clé."
     },
     {
      "from": "Darrell",
@@ -256,69 +310,762 @@
     },
     {
      "from": "Sharon",
-     "text": "Je suis cachée sous mon lit."
-    },
-    {
-     "from": "Sharon",
-     "text": "Je crois qu’il est dans ma chambre !"
+     "text": "je suis dans notre chambre. ce verrou c'est une blague. ça s'ouvre avec une pièce."
     },
     {
      "from": "Darrell",
-     "text": "Y a personne !"
+     "text": "C'est une vieille maison. Ça craque."
     },
     {
      "from": "Sharon",
-     "text": "PHOTO : LES JAMBES D’UN HOMME DANS UNE CHAMBRE, PRISES DE SOUS LE LIT"
+     "text": "des pas dans l'escalier."
     },
     {
      "from": "Sharon",
-     "text": "Maintenant, tu me crois ?"
+     "text": "la fenêtre donne sur le toit du porche."
     },
     {
      "from": "Sharon",
-     "text": "Darrell ?"
+     "text": "je sors par la fenêtre. sur le toit du porche."
     },
     {
      "from": "Sharon",
-     "text": "Tu me crois, maintenant ?"
+     "text": "je suis sur le toit du porche."
     },
     {
      "from": "Sharon",
-     "text": "Réponds-moi !"
-    },
-    {
-     "from": "Sharon",
-     "text": "Attends... c’est toi ?"
-    },
-    {
-     "from": "Sharon",
-     "text": "C’est une grosse blague ? Je me cache pour rien ?"
+     "text": "j'ai sauté. je suis dans le jardin. ma cheville ça va."
     },
     {
      "from": "Darrell",
-     "text": "Désolé, j’avais un client."
+     "text": "Vas-y vas-y vas-y."
+    },
+    {
+     "from": "Sharon",
+     "text": "la lumière de notre chambre vient de s'allumer"
+    },
+    {
+     "from": "Sharon",
+     "text": "il est à la fenêtre. il regarde le jardin"
+    },
+    {
+     "from": "Sharon",
+     "text": "je suis derrière la voiture. il m'a pas vue"
     },
     {
      "from": "Darrell",
-     "text": "Attends… QUOI ?"
+     "text": "Les Garza sont à 800 mètres en remontant la route. Leur lumière de porche est toujours allumée."
+    },
+    {
+     "from": "Sharon",
+     "text": "chez les Garza. je cours."
+    },
+    {
+     "from": "Sharon",
+     "text": "ils sont là. deux adjoints du shérif."
     },
     {
      "from": "Darrell",
-     "text": "Sharon, t’es là ?"
+     "text": "Dieu merci. Je suis à dix minutes."
+    },
+    {
+     "from": "Sharon",
+     "text": "ils ont fouillé toute la maison. personne."
+    },
+    {
+     "from": "Sharon",
+     "text": "la porte de derrière est ouverte. ils pensent qu'il s'est enfui dans le champ."
+    },
+    {
+     "from": "Sharon",
+     "text": "Darrell, la trappe du grenier est ouverte."
+    },
+    {
+     "from": "Sharon",
+     "text": "y a un sac de couchage là-haut. des emballages de bouffe. ma brosse à cheveux."
+    },
+    {
+     "from": "Sharon",
+     "text": "et un petit trou percé dans le plafond. pile au-dessus de notre lit."
     },
     {
      "from": "Darrell",
-     "text": "Sharon ?"
+     "text": "Depuis quand ?"
     },
     {
-     "from": "Darrell",
-     "text": "Réponds-moi !"
-    },
-    {
-     "from": "Darrell",
-     "text": "C’EST PAS MOI !"
+     "from": "Sharon",
+     "text": "l'adjoint m'a demandé depuis combien de temps on a le raton laveur."
     }
-   ]
+   ],
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Darrell",
+       "text": "T’as toujours tellement peur !"
+      },
+      {
+       "from": "Sharon",
+       "text": "J’aime pas être seule, c’est tout. Surtout la nuit."
+      },
+      {
+       "from": "Darrell",
+       "text": "Écoute, y a pas de quoi s’inquiéter."
+      },
+      {
+       "from": "Sharon",
+       "text": "Viens, c’est tout."
+      },
+      {
+       "from": "Darrell",
+       "text": "Je suis au boulot, tu sais bien que je peux pas."
+      },
+      {
+       "from": "Sharon",
+       "text": "Dis que t’es malade."
+      },
+      {
+       "from": "Darrell",
+       "text": "Je vais pas faire ça."
+      },
+      {
+       "from": "Sharon",
+       "text": "S’il te plaît ?"
+      },
+      {
+       "from": "Darrell",
+       "text": "Allume toutes les lumières, ça va aller."
+      },
+      {
+       "from": "Sharon",
+       "text": "J’ai déjà allumé toutes les lumières."
+      },
+      {
+       "from": "Darrell",
+       "text": "Alors t’inquiète pas."
+      },
+      {
+       "from": "Sharon",
+       "text": "si j'entends un seul bruit, j'appelle le 911."
+      },
+      {
+       "from": "Darrell",
+       "text": "Et ils vont encore envoyer un adjoint du shérif jusqu'ici pour se moquer de nous. Comme pour le raton laveur en mars."
+      },
+      {
+       "from": "Sharon",
+       "text": "il faisait du BRUIT, ce raton laveur. il est resté des semaines dans le grenier."
+      },
+      {
+       "from": "Darrell",
+       "text": "T’as fermé les portes à clé, hein ?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Oui."
+      },
+      {
+       "from": "Sharon",
+       "text": "Je crois."
+      },
+      {
+       "from": "Sharon",
+       "text": "J’essaie de me rappeler."
+      },
+      {
+       "from": "Darrell",
+       "text": "Je suis sûr que oui."
+      },
+      {
+       "from": "Sharon",
+       "text": "Je ferais mieux de vérifier."
+      },
+      {
+       "from": "Sharon",
+       "text": "La porte de derrière est fermée à clé."
+      },
+      {
+       "from": "Darrell",
+       "text": "C’est toi-même qui l’as fermée."
+      },
+      {
+       "from": "Sharon",
+       "text": "La baie vitrée de la véranda, c’est bon."
+      },
+      {
+       "from": "Sharon",
+       "text": "Les fenêtres du salon télé, c’est bon"
+      },
+      {
+       "from": "Darrell",
+       "text": "Tu vois, ça va aller."
+      },
+      {
+       "from": "Sharon",
+       "text": "Darrell ?"
+      },
+      {
+       "from": "Darrell",
+       "text": "Quoi ?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Faut que tu viennes."
+      },
+      {
+       "from": "Sharon",
+       "text": "Vite."
+      },
+      {
+       "from": "Darrell",
+       "text": "Pourquoi ?"
+      },
+      {
+       "from": "Sharon",
+       "text": "La porte d’entrée."
+      },
+      {
+       "from": "Darrell",
+       "text": "Elle était pas fermée à clé ?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Elle était ouverte."
+      },
+      {
+       "from": "Darrell",
+       "text": "Grande ouverte ?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Assez ouverte."
+      },
+      {
+       "from": "Darrell",
+       "text": "T’as juste oublié de la vérifier, c’est tout."
+      },
+      {
+       "from": "Sharon",
+       "text": "Non ! La porte d’entrée, c’est la PREMIÈRE chose que je vérifie."
+      },
+      {
+       "from": "Darrell",
+       "text": "T’étais peut-être distraite."
+      },
+      {
+       "from": "Sharon",
+       "text": "J’étais pas distraite."
+      },
+      {
+       "from": "Sharon",
+       "text": "Elle était ouverte"
+      },
+      {
+       "from": "Darrell",
+       "text": "Bon, tu l’as fermée à clé ?"
+      },
+      {
+       "from": "Sharon",
+       "text": "là, je l'ai fermée."
+      },
+      {
+       "from": "Darrell",
+       "text": "Le double est toujours sous la grenouille ?"
+      },
+      {
+       "from": "Sharon",
+       "text": "la grenouille est là. le trousseau a disparu. maison ET voiture."
+      },
+      {
+       "from": "Darrell",
+       "text": "Je l'ai sûrement laissé dans mon pick-up."
+      },
+      {
+       "from": "Sharon",
+       "text": "Et s’il y a quelqu’un dans la maison ?"
+      },
+      {
+       "from": "Darrell",
+       "text": "Y a personne dans la maison."
+      },
+      {
+       "from": "Sharon",
+       "text": "Et s’il y a quelqu’un ?"
+      },
+      {
+       "from": "Darrell",
+       "text": "Je sais pas… va chez un voisin ou un truc comme ça."
+      },
+      {
+       "from": "Sharon",
+       "text": "Il fait tout noir dehors."
+      },
+      {
+       "from": "Sharon",
+       "text": "Je sais pas quoi faire."
+      },
+      {
+       "from": "Darrell",
+       "text": "T’inquiète pas."
+      },
+      {
+       "from": "Sharon",
+       "text": "Je M’INQUIÈTE !"
+      },
+      {
+       "from": "Darrell",
+       "text": "Écoute, quelles sont les chances qu’un cambrioleur ait vu que la porte était pas fermée à clé ?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Et si je l’avais BIEN fermée ? Et si c’était EUX qui l’avaient ouverte ???"
+      },
+      {
+       "from": "Darrell",
+       "text": "T’es ridicule."
+      },
+      {
+       "from": "Sharon",
+       "text": "Je crois que j’ai entendu un truc."
+      },
+      {
+       "from": "Sharon",
+       "text": "dans la cuisine. comme un tiroir qu'on ferme."
+      },
+      {
+       "from": "Darrell",
+       "text": "Si t'as si peur, va chez les Pruitt. Ou enferme-toi dans notre chambre. Mais appelle pas le 911 pour un tiroir."
+      }
+     ],
+     "choices": [
+      {
+       "text": "je monte dans notre chambre. je ferme à clé.",
+       "next": "hide"
+      },
+      {
+       "text": "je sors par devant. chez les Pruitt.",
+       "next": "out"
+      }
+     ]
+    },
+    "hide": {
+     "messages": [
+      {
+       "from": "Darrell",
+       "text": "C’était ton imagination."
+      },
+      {
+       "from": "Sharon",
+       "text": "Non…"
+      },
+      {
+       "from": "Darrell",
+       "text": "SI."
+      },
+      {
+       "from": "Sharon",
+       "text": "Y a quelqu’un dans la maison !"
+      },
+      {
+       "from": "Darrell",
+       "text": "Y a personne dans la maison."
+      },
+      {
+       "from": "Sharon",
+       "text": "Faut que tu viennes ici."
+      },
+      {
+       "from": "Darrell",
+       "text": "Je bosse."
+      },
+      {
+       "from": "Sharon",
+       "text": "Je dis la vérité."
+      },
+      {
+       "from": "Sharon",
+       "text": "je suis dans notre chambre. ce verrou c'est une blague. ça s'ouvre avec une pièce."
+      },
+      {
+       "from": "Darrell",
+       "text": "C'est une vieille maison. Ça craque."
+      },
+      {
+       "from": "Sharon",
+       "text": "des pas dans l'escalier."
+      },
+      {
+       "from": "Sharon",
+       "text": "la fenêtre donne sur le toit du porche."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Je suis cachée sous mon lit.",
+       "next": "under_bed"
+      },
+      {
+       "text": "je sors par la fenêtre. sur le toit du porche.",
+       "next": "roof"
+      }
+     ]
+    },
+    "out": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "je suis dehors. sur la pelouse. pieds nus."
+      },
+      {
+       "from": "Sharon",
+       "text": "chez les Pruitt c'est tout noir. leur pick-up est pas là."
+      },
+      {
+       "from": "Darrell",
+       "text": "Ils vont chez sa sœur le week-end."
+      },
+      {
+       "from": "Sharon",
+       "text": "Darrell, la lumière de notre cuisine vient de s'allumer."
+      },
+      {
+       "from": "Sharon",
+       "text": "il y a quelqu'un dans notre cuisine."
+      },
+      {
+       "from": "Darrell",
+       "text": "Ok. Ok. La voiture est pas fermée. Monte, verrouille, appelle le 911."
+      },
+      {
+       "from": "Sharon",
+       "text": "les clés sont au crochet dans la cuisine. je peux aller nulle part avec."
+      },
+      {
+       "from": "Sharon",
+       "text": "la cabane est plus près. il fait noir dedans. il saurait jamais que je suis sortie."
+      }
+     ],
+     "choices": [
+      {
+       "text": "la voiture. je verrouille et j'appelle le 911.",
+       "next": "car"
+      },
+      {
+       "text": "la cabane. pas un bruit.",
+       "next": "shed"
+      }
+     ]
+    },
+    "under_bed": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "Je crois qu’il est dans ma chambre !"
+      },
+      {
+       "from": "Darrell",
+       "text": "Y a personne !"
+      },
+      {
+       "from": "Sharon",
+       "text": "Je vois ses pieds. des bottes. juste à côté du lit"
+      },
+      {
+       "from": "Sharon",
+       "text": "on dirait tes vieilles bottes de travail."
+      },
+      {
+       "from": "Sharon",
+       "text": "Maintenant, tu me crois ?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Darrell ?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Tu me crois, maintenant ?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Réponds-moi !"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Attends... c’est toi ?",
+       "next": "not_me"
+      },
+      {
+       "text": "pas un bruit. je reste là-dessous.",
+       "next": "still_here"
+      }
+     ]
+    },
+    "roof": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "je suis sur le toit du porche."
+      },
+      {
+       "from": "Sharon",
+       "text": "j'ai sauté. je suis dans le jardin. ma cheville ça va."
+      },
+      {
+       "from": "Darrell",
+       "text": "Vas-y vas-y vas-y."
+      },
+      {
+       "from": "Sharon",
+       "text": "la lumière de notre chambre vient de s'allumer"
+      },
+      {
+       "from": "Sharon",
+       "text": "il est à la fenêtre. il regarde le jardin"
+      },
+      {
+       "from": "Sharon",
+       "text": "je suis derrière la voiture. il m'a pas vue"
+      },
+      {
+       "from": "Darrell",
+       "text": "Les Garza sont à 800 mètres en remontant la route. Leur lumière de porche est toujours allumée."
+      }
+     ],
+     "choices": [
+      {
+       "text": "la voiture. je m'enferme et j'appelle le 911.",
+       "next": "spare_key"
+      },
+      {
+       "text": "chez les Garza. je cours.",
+       "next": "raccoon"
+      }
+     ]
+    },
+    "car": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "dans la voiture. verrouillée."
+      },
+      {
+       "from": "Sharon",
+       "text": "le 911 dit vingt minutes. le comté est immense."
+      },
+      {
+       "from": "Darrell",
+       "text": "Je pars du boulot. Trente minutes."
+      },
+      {
+       "from": "Sharon",
+       "text": "la lumière du porche vient de s'éteindre."
+      },
+      {
+       "from": "Sharon",
+       "text": "il y a quelqu'un sur le porche."
+      },
+      {
+       "from": "Sharon",
+       "text": "des bottes. il est juste planté là. il regarde la voiture."
+      }
+     ],
+     "choices": [
+      {
+       "text": "je reste baissée. les portières sont verrouillées.",
+       "next": "spare_key"
+      },
+      {
+       "text": "j'appuie sur le klaxon. toute la route va entendre.",
+       "next": "raccoon"
+      }
+     ]
+    },
+    "shed": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "dans la cabane. porte fermée. y a pas de verrou."
+      },
+      {
+       "from": "Sharon",
+       "text": "ça sent l'essence et l'herbe coupée."
+      },
+      {
+       "from": "Sharon",
+       "text": "la porte de derrière vient de s'ouvrir."
+      },
+      {
+       "from": "Sharon",
+       "text": "des pas dans l'herbe. lents."
+      },
+      {
+       "from": "Sharon",
+       "text": "il est à la cabane."
+      },
+      {
+       "from": "Sharon",
+       "text": "je vois ses bottes sous la porte."
+      },
+      {
+       "from": "Sharon",
+       "text": "on dirait tes vieilles bottes de travail."
+      },
+      {
+       "from": "Sharon",
+       "text": "Darrell ?"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Attends... c’est toi ?",
+       "next": "not_me"
+      },
+      {
+       "text": "pas un bruit. je reste là-dedans.",
+       "next": "still_here"
+      }
+     ]
+    },
+    "not_me": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "C’est une grosse blague ? Je me cache pour rien ?"
+      },
+      {
+       "from": "Darrell",
+       "text": "Désolé, j’avais un client."
+      },
+      {
+       "from": "Darrell",
+       "text": "Attends… QUOI ?"
+      },
+      {
+       "from": "Darrell",
+       "text": "Sharon, t’es là ?"
+      },
+      {
+       "from": "Darrell",
+       "text": "Sharon ?"
+      },
+      {
+       "from": "Darrell",
+       "text": "Réponds-moi !"
+      },
+      {
+       "from": "Darrell",
+       "text": "C’EST PAS MOI !"
+      }
+     ],
+     "ending": "C'est pas moi"
+    },
+    "still_here": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "il s'en va."
+      },
+      {
+       "from": "Sharon",
+       "text": "parti."
+      },
+      {
+       "from": "Darrell",
+       "text": "Shar ? Désolé, un client. Bouge pas. Je pars du boulot tout de suite."
+      },
+      {
+       "from": "Sharon",
+       "text": "je bouge pas tant que t'es pas là."
+      },
+      {
+       "from": "Darrell",
+       "text": "Je suis à la maison."
+      },
+      {
+       "from": "Darrell",
+       "text": "La porte d'entrée est fermée. La chaîne est mise."
+      },
+      {
+       "from": "Darrell",
+       "text": "De l'intérieur, Shar."
+      }
+     ],
+     "ending": "La chaîne"
+    },
+    "spare_key": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "il vient vers la voiture."
+      },
+      {
+       "from": "Sharon",
+       "text": "il est à ma vitre."
+      },
+      {
+       "from": "Sharon",
+       "text": "il essaie même pas la poignée."
+      },
+      {
+       "from": "Sharon",
+       "text": "il colle quelque chose contre la vitre."
+      },
+      {
+       "from": "Sharon",
+       "text": "nos doubles de clés."
+      },
+      {
+       "from": "Sharon",
+       "text": "Darrell les portières viennent de"
+      }
+     ],
+     "ending": "Le double"
+    },
+    "raccoon": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "ils sont là. deux adjoints du shérif."
+      },
+      {
+       "from": "Darrell",
+       "text": "Dieu merci. Je suis à dix minutes."
+      },
+      {
+       "from": "Sharon",
+       "text": "ils ont fouillé toute la maison. personne."
+      },
+      {
+       "from": "Sharon",
+       "text": "la porte de derrière est ouverte. ils pensent qu'il s'est enfui dans le champ."
+      },
+      {
+       "from": "Sharon",
+       "text": "Darrell, la trappe du grenier est ouverte."
+      },
+      {
+       "from": "Sharon",
+       "text": "y a un sac de couchage là-haut. des emballages de bouffe. ma brosse à cheveux."
+      },
+      {
+       "from": "Sharon",
+       "text": "et un petit trou percé dans le plafond. pile au-dessus de notre lit."
+      },
+      {
+       "from": "Darrell",
+       "text": "Depuis quand ?"
+      },
+      {
+       "from": "Sharon",
+       "text": "l'adjoint m'a demandé depuis combien de temps on a le raton laveur."
+      }
+     ],
+     "ending": "Le raton laveur"
+    }
+   }
   }
  ]
 }

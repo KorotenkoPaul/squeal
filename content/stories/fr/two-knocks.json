@@ -32,6 +32,10 @@
      "drop",
      "phone",
      "lock"
+    ],
+    "ortiz": [
+     "people",
+     "question"
     ]
    },
    "start": "start",
@@ -199,11 +203,41 @@
      "choices": [
       {
        "text": "Cours. Sors de l'immeuble, maintenant.",
-       "next": "run"
+       "next": "hall"
       },
       {
        "text": "Enferme-toi dans la salle de bain et appelle la police.",
        "next": "hide"
+      }
+     ]
+    },
+    "hall": {
+     "messages": [
+      {
+       "from": "Lily",
+       "text": "je suis dans le couloir. sa porte est grande ouverte. il fait noir complet là-dedans"
+      },
+      {
+       "from": "Sam",
+       "text": "il est où, l'escalier"
+      },
+      {
+       "from": "Lily",
+       "text": "juste après sa porte"
+      },
+      {
+       "from": "Lily",
+       "text": "M. Ortiz au 4C est encore debout, j'entends sa télé. c'est de l'autre côté. mais il faudrait que je reste là à frapper jusqu'à ce qu'il ouvre"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Prends l'escalier. Passe devant sa porte en courant et ne t'arrête pas.",
+       "next": "run"
+      },
+      {
+       "text": "Va chez M. Ortiz. Mets-toi derrière une porte fermée à clé, avec quelqu'un.",
+       "next": "ortiz"
       }
      ]
     },
@@ -268,7 +302,7 @@
       },
       {
        "from": "Lily",
-       "text": "j'ai appelé le 17. une femme a répondu. elle est tellement calme"
+       "text": "j'ai appelé le 911. une femme a répondu. elle est tellement calme"
       },
       {
        "from": "Lily",
@@ -302,6 +336,59 @@
       }
      ],
      "ending": "L'Appel"
+    },
+    "ortiz": {
+     "messages": [
+      {
+       "from": "Lily",
+       "text": "je frappe au 4C"
+      },
+      {
+       "from": "Lily",
+       "text": "il est à la porte. il a demandé qui c'est"
+      },
+      {
+       "from": "Lily",
+       "text": "j'ai dit c'est Lily du 4B, ouvrez s'il vous plaît"
+      },
+      {
+       "from": "Lily",
+       "text": "et quelqu'un derrière moi l'a dit aussi. ma voix. les mêmes mots"
+      },
+      {
+       "from": "Sam",
+       "text": "te retourne pas"
+      },
+      {
+       "from": "Lily",
+       "text": "il a demandé comment s'appelle son chien"
+      },
+      {
+       "from": "Lily",
+       "text": "ça a répondu avant moi. Biscuit"
+      },
+      {
+       "from": "Sam",
+       "text": "tu m'as parlé de Biscuit. au téléphone"
+      },
+      {
+       "from": "Lily",
+       "text": "il a enlevé la chaîne. il regarde derrière moi"
+      },
+      {
+       "from": "Lily",
+       "text": "il a dit entre, Lily"
+      },
+      {
+       "from": "Lily",
+       "text": "c'est entré. sa porte est fermée. je suis toujours dehors"
+      },
+      {
+       "from": "Lily",
+       "text": "ma mère vient de m'écrire. « ma chérie, pourquoi tu m'appelles d'un numéro que je connais pas ? »"
+      }
+     ],
+     "ending": "Mot pour mot"
     }
    },
    "messages": [
@@ -406,6 +493,26 @@
     {
      "from": "Sam",
      "text": "Cours. Sors de l'immeuble, maintenant."
+    },
+    {
+     "from": "Lily",
+     "text": "je suis dans le couloir. sa porte est grande ouverte. il fait noir complet là-dedans"
+    },
+    {
+     "from": "Sam",
+     "text": "il est où, l'escalier"
+    },
+    {
+     "from": "Lily",
+     "text": "juste après sa porte"
+    },
+    {
+     "from": "Lily",
+     "text": "M. Ortiz au 4C est encore debout, j'entends sa télé. c'est de l'autre côté. mais il faudrait que je reste là à frapper jusqu'à ce qu'il ouvre"
+    },
+    {
+     "from": "Sam",
+     "text": "Prends l'escalier. Passe devant sa porte en courant et ne t'arrête pas."
     },
     {
      "from": "Lily",

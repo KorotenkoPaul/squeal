@@ -5,22 +5,36 @@
  "genre": "horror",
  "fear": 4,
  "description": "For two hundred dollars, Carl and David decide to take up the challenge and spent the night in a haunted house. After all, haunted houses aren’t real—and they have nothing to worry about…do they?",
+ "interactive": true,
  "parts": [
   {
    "prologue": "The house on Marlowe Hill has stood empty for forty years. Every autumn somebody bets somebody else they can't last a night inside. Nobody has ever collected.",
    "left": "David",
    "right": "Carl",
    "wallpaper": [
-    "door",
     "house",
-    "candle",
     "moon",
-    "key",
     "dollar",
-    "clock",
-    "stairs",
-    "wind"
+    "clock"
    ],
+   "wallpaperEndings": {
+    "say_something": [
+     "door",
+     "question"
+    ],
+    "flashlight": [
+     "stairs",
+     "lamp"
+    ],
+    "follow_me": [
+     "keyhole",
+     "wind"
+    ],
+    "collected": [
+     "star",
+     "tree"
+    ]
+   },
    "messages": [
     {
      "from": "David",
@@ -32,7 +46,7 @@
     },
     {
      "from": "Carl",
-     "text": "PIC: EXTERIOR OF HAUNTED HOUSE"
+     "text": "look at this place. half the windows are boarded."
     },
     {
      "from": "David",
@@ -55,8 +69,20 @@
      "text": "I hope not."
     },
     {
+     "from": "Carl",
+     "text": "the Kessler brothers tried it in '98. Ray walked out at sunrise. Tommy never came out."
+    },
+    {
      "from": "David",
-     "text": "Do you see anything."
+     "text": "Eddie's uncle made that up to sell the bet."
+    },
+    {
+     "from": "Carl",
+     "text": "they found Tommy's flashlight on the stairs. still on."
+    },
+    {
+     "from": "David",
+     "text": "Do you see anything?"
     },
     {
      "from": "Carl",
@@ -73,6 +99,14 @@
     {
      "from": "Carl",
      "text": "Fun? I don’t think so."
+    },
+    {
+     "from": "David",
+     "text": "And it's Eddie's rules, not mine. Attic and basement. Stay in your room till sunrise, 6:41. Leave it and we both lose."
+    },
+    {
+     "from": "Carl",
+     "text": "fine. but I've got one bar down here. calls keep dropping. so text me."
     },
     {
      "from": "David",
@@ -124,6 +158,10 @@
     },
     {
      "from": "David",
+     "text": "Phone's at 40% btw. Forgot my charger lol"
+    },
+    {
+     "from": "David",
      "text": "I’ve got some nice moonlight coming through the window. Kind of cool."
     },
     {
@@ -137,6 +175,10 @@
     {
      "from": "Carl",
      "text": "Except for the phone, it’s totally dark."
+    },
+    {
+     "from": "David",
+     "text": "Watch the third step on your stairs, btw. It's rotten."
     },
     {
      "from": "David",
@@ -156,11 +198,27 @@
     },
     {
      "from": "Carl",
-     "text": "And I haven’t seen any rates, just so you know."
+     "text": "And I haven’t seen any rats, just so you know."
     },
     {
      "from": "David",
      "text": "$200, just remember."
+    },
+    {
+     "from": "Carl",
+     "text": "I talked to Ray Kessler last week. He works at the hardware store now."
+    },
+    {
+     "from": "David",
+     "text": "And?"
+    },
+    {
+     "from": "Carl",
+     "text": "He said one thing. Don't go looking for each other."
+    },
+    {
+     "from": "David",
+     "text": "Spooky. Go to sleep."
     },
     {
      "from": "David",
@@ -188,7 +246,7 @@
     },
     {
      "from": "Carl",
-     "text": "Very funny."
+     "text": "Define weird."
     },
     {
      "from": "David",
@@ -335,6 +393,22 @@
      "text": "You’re imagining it."
     },
     {
+     "from": "Carl",
+     "text": "I'm not imagining it. it's on my neck right now. warm."
+    },
+    {
+     "from": "Carl",
+     "text": "the basement window's right over my cot. I could be outside in ten seconds."
+    },
+    {
+     "from": "David",
+     "text": "Go ahead. Climb out and lose us $200."
+    },
+    {
+     "from": "Carl",
+     "text": "Fine. I'm lying still till 6:41. Whatever it is, I'm not moving."
+    },
+    {
      "from": "David",
      "text": "2:25 am"
     },
@@ -376,7 +450,7 @@
     },
     {
      "from": "Carl",
-     "text": "Nothing"
+     "text": "I’m not saying anything."
     },
     {
      "from": "David",
@@ -480,41 +554,1042 @@
     },
     {
      "from": "Carl",
-     "text": "Yeah, that would be a good idea."
+     "text": "No! Stay in your room. Remember what Ray said."
+    },
+    {
+     "from": "David",
+     "text": "ok"
+    },
+    {
+     "from": "David",
+     "text": "ok. I'm staying."
+    },
+    {
+     "from": "David",
+     "text": "Door's shut. I'm sitting with my back against it."
     },
     {
      "from": "Carl",
-     "text": "$200 isn’t worth this."
+     "text": "6:41. four hours. we can do four hours."
+    },
+    {
+     "from": "David",
+     "text": "3:10 am"
+    },
+    {
+     "from": "David",
+     "text": "It's back."
+    },
+    {
+     "from": "David",
+     "text": "It's whispering under the door."
+    },
+    {
+     "from": "David",
+     "text": "It's your voice, Carl."
     },
     {
      "from": "Carl",
-     "text": "David?"
+     "text": "I'm on my cot. I haven't moved."
+    },
+    {
+     "from": "David",
+     "text": "It says you fell on the basement stairs. It says your leg's broken and you can't get up."
+    },
+    {
+     "from": "David",
+     "text": "Now it's crying. It cries exactly like you."
+    },
+    {
+     "from": "David",
+     "text": "I can't listen to this for three more hours. I'm going to open it and look."
     },
     {
      "from": "Carl",
-     "text": "Where are you, David?"
+     "text": "It's not me. Don't open it. Pillow over your ears. Wait for the sun."
+    },
+    {
+     "from": "David",
+     "text": "6:41"
+    },
+    {
+     "from": "David",
+     "text": "Sun's on my wall."
     },
     {
      "from": "Carl",
-     "text": "Is that you?"
+     "text": "go. walk, don't run."
+    },
+    {
+     "from": "David",
+     "text": "Walking."
+    },
+    {
+     "from": "David",
+     "text": "I'm out. Front lawn."
+    },
+    {
+     "from": "David",
+     "text": "Eddie's here. He's counting out twenties. Says nobody's ever collected."
     },
     {
      "from": "Carl",
-     "text": "David? Say something."
+     "text": "tell him never again."
     },
     {
-     "from": "Carl",
-     "text": "Don’t just knock."
+     "from": "David",
+     "text": "Carl."
     },
     {
-     "from": "Carl",
-     "text": "Say something."
+     "from": "David",
+     "text": "He wants to know who the third guy is."
     },
     {
-     "from": "Carl",
-     "text": "Please."
+     "from": "David",
+     "text": "The one who walked out the door behind me."
     }
-   ]
+   ],
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "How hard could it be? It’s just an old house."
+      },
+      {
+       "from": "Carl",
+       "text": "A haunted house."
+      },
+      {
+       "from": "Carl",
+       "text": "look at this place. half the windows are boarded."
+      },
+      {
+       "from": "David",
+       "text": "It’s just an old house. If we stay all night, we get $200."
+      },
+      {
+       "from": "Carl",
+       "text": "Nobody’s ever stayed here all night"
+      },
+      {
+       "from": "David",
+       "text": "That’s because they’re scared."
+      },
+      {
+       "from": "David",
+       "text": "And there’s nothing to be scared of."
+      },
+      {
+       "from": "Carl",
+       "text": "I hope not."
+      },
+      {
+       "from": "Carl",
+       "text": "the Kessler brothers tried it in '98. Ray walked out at sunrise. Tommy never came out."
+      },
+      {
+       "from": "David",
+       "text": "Eddie's uncle made that up to sell the bet."
+      },
+      {
+       "from": "Carl",
+       "text": "they found Tommy's flashlight on the stairs. still on."
+      },
+      {
+       "from": "David",
+       "text": "Do you see anything?"
+      },
+      {
+       "from": "Carl",
+       "text": "It’s not nighttime yet."
+      },
+      {
+       "from": "Carl",
+       "text": "I don’t see why we can’t be together. Why do you have to be all the way upstairs?"
+      },
+      {
+       "from": "David",
+       "text": "It makes it fun."
+      },
+      {
+       "from": "Carl",
+       "text": "Fun? I don’t think so."
+      },
+      {
+       "from": "David",
+       "text": "And it's Eddie's rules, not mine. Attic and basement. Stay in your room till sunrise, 6:41. Leave it and we both lose."
+      },
+      {
+       "from": "Carl",
+       "text": "fine. but I've got one bar down here. calls keep dropping. so text me."
+      },
+      {
+       "from": "David",
+       "text": "You really do think it’s haunted, don’t you?"
+      },
+      {
+       "from": "Carl",
+       "text": "I don’t want to take any chances."
+      },
+      {
+       "from": "David",
+       "text": "Well, don’t worry."
+      },
+      {
+       "from": "Carl",
+       "text": "I’ll worry if I want."
+      },
+      {
+       "from": "David",
+       "text": "You’re going to feel really stupid in the morning."
+      },
+      {
+       "from": "Carl",
+       "text": "If there is a morning."
+      },
+      {
+       "from": "Carl",
+       "text": "9pm"
+      },
+      {
+       "from": "David",
+       "text": "Still alive"
+      },
+      {
+       "from": "Carl",
+       "text": "Shut up."
+      },
+      {
+       "from": "David",
+       "text": "I told you."
+      },
+      {
+       "from": "Carl",
+       "text": "It’s only nine o’clock."
+      },
+      {
+       "from": "Carl",
+       "text": "A long way to go."
+      },
+      {
+       "from": "David",
+       "text": "Phone's at 40% btw. Forgot my charger lol"
+      },
+      {
+       "from": "David",
+       "text": "I’ve got some nice moonlight coming through the window. Kind of cool."
+      },
+      {
+       "from": "Carl",
+       "text": "You put me in the basement, so it’s totally dark."
+      },
+      {
+       "from": "David",
+       "text": "I didn’t put you anywhere."
+      },
+      {
+       "from": "Carl",
+       "text": "Except for the phone, it’s totally dark."
+      },
+      {
+       "from": "David",
+       "text": "Watch the third step on your stairs, btw. It's rotten."
+      },
+      {
+       "from": "David",
+       "text": "I hear there are rats in the basement."
+      },
+      {
+       "from": "Carl",
+       "text": "Don’t say that."
+      },
+      {
+       "from": "David",
+       "text": "Probably true."
+      },
+      {
+       "from": "Carl",
+       "text": "Well, don’t remind me."
+      },
+      {
+       "from": "Carl",
+       "text": "And I haven’t seen any rats, just so you know."
+      },
+      {
+       "from": "David",
+       "text": "$200, just remember."
+      },
+      {
+       "from": "Carl",
+       "text": "I talked to Ray Kessler last week. He works at the hardware store now."
+      },
+      {
+       "from": "David",
+       "text": "And?"
+      },
+      {
+       "from": "Carl",
+       "text": "He said one thing. Don't go looking for each other."
+      },
+      {
+       "from": "David",
+       "text": "Spooky. Go to sleep."
+      },
+      {
+       "from": "David",
+       "text": "12 Midnight"
+      },
+      {
+       "from": "David",
+       "text": "It’s midnight Carl."
+      },
+      {
+       "from": "Carl",
+       "text": "I know."
+      },
+      {
+       "from": "David",
+       "text": "Still alive?"
+      },
+      {
+       "from": "Carl",
+       "text": "Very funny."
+      },
+      {
+       "from": "David",
+       "text": "Anything weird happen?"
+      },
+      {
+       "from": "Carl",
+       "text": "Define weird."
+      },
+      {
+       "from": "David",
+       "text": "See, nothing weird."
+      },
+      {
+       "from": "Carl",
+       "text": "Except your little pranks."
+      },
+      {
+       "from": "Carl",
+       "text": "You think I don’t know?"
+      },
+      {
+       "from": "David",
+       "text": "Know what?"
+      },
+      {
+       "from": "Carl",
+       "text": "That it’s you?"
+      },
+      {
+       "from": "David",
+       "text": "That what’s me?"
+      },
+      {
+       "from": "Carl",
+       "text": "All the noises, the tapping."
+      },
+      {
+       "from": "David",
+       "text": "You’re imagining things."
+      },
+      {
+       "from": "Carl",
+       "text": "Yeah, right. Whatever you say."
+      },
+      {
+       "from": "David",
+       "text": "You’re really spooked about this."
+      },
+      {
+       "from": "Carl",
+       "text": "You’re not going to scare me."
+      },
+      {
+       "from": "David",
+       "text": "Looks like you’re doing that yourself lol."
+      },
+      {
+       "from": "Carl",
+       "text": "Hardly. Your pranks don’t scare me."
+      },
+      {
+       "from": "David",
+       "text": "You’re so pathetic."
+      },
+      {
+       "from": "David",
+       "text": "2 am"
+      },
+      {
+       "from": "Carl",
+       "text": "Okay, you can stop now."
+      },
+      {
+       "from": "Carl",
+       "text": "David?"
+      },
+      {
+       "from": "David",
+       "text": "What? I’m trying to sleep."
+      },
+      {
+       "from": "Carl",
+       "text": "Sure you are."
+      },
+      {
+       "from": "David",
+       "text": "What else would I do? It’s two in the morning."
+      },
+      {
+       "from": "Carl",
+       "text": "Oh, I don’t know. Sneak downstairs. Knock on my door. Blow on me."
+      },
+      {
+       "from": "David",
+       "text": "That would be funny, but no lol"
+      },
+      {
+       "from": "Carl",
+       "text": "Don’t even try to pretend."
+      },
+      {
+       "from": "David",
+       "text": "I’m not pretending. You really should calm down."
+      },
+      {
+       "from": "Carl",
+       "text": "Don’t you get bored?"
+      },
+      {
+       "from": "David",
+       "text": "That’s why I’m sleeping."
+      },
+      {
+       "from": "Carl",
+       "text": "I mean, trying to scare me all night."
+      },
+      {
+       "from": "David",
+       "text": "Why would I do that? $200, remember? You leave, we both lose."
+      },
+      {
+       "from": "Carl",
+       "text": "Though, I don’t know how you’re blowing on me."
+      },
+      {
+       "from": "David",
+       "text": "I’m not blowing on you."
+      },
+      {
+       "from": "Carl",
+       "text": "The door’s locked."
+      },
+      {
+       "from": "David",
+       "text": "I’m not blowing on you."
+      },
+      {
+       "from": "Carl",
+       "text": "Maybe there’s a secret passageway."
+      },
+      {
+       "from": "Carl",
+       "text": "Is there?"
+      },
+      {
+       "from": "David",
+       "text": "You’re making me laugh up here. I’m not doing anything to you."
+      },
+      {
+       "from": "David",
+       "text": "You’re imagining it."
+      },
+      {
+       "from": "Carl",
+       "text": "I'm not imagining it. it's on my neck right now. warm."
+      },
+      {
+       "from": "Carl",
+       "text": "the basement window's right over my cot. I could be outside in ten seconds."
+      },
+      {
+       "from": "David",
+       "text": "Go ahead. Climb out and lose us $200."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fine. I'm lying still till 6:41. Whatever it is, I'm not moving.",
+       "next": "whisper"
+      },
+      {
+       "text": "Forget the money. I'm going out the window.",
+       "next": "yard"
+      }
+     ]
+    },
+    "whisper": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "2:25 am"
+      },
+      {
+       "from": "David",
+       "text": "Very funny."
+      },
+      {
+       "from": "Carl",
+       "text": "What?"
+      },
+      {
+       "from": "David",
+       "text": "Now I get it, saying all that was a set up."
+      },
+      {
+       "from": "Carl",
+       "text": "What are you talking about?"
+      },
+      {
+       "from": "David",
+       "text": "Everything that you said I was doing, now you’re doing to me."
+      },
+      {
+       "from": "Carl",
+       "text": "I am not. Stop pranking me, already."
+      },
+      {
+       "from": "David",
+       "text": "What’s all the whispering?"
+      },
+      {
+       "from": "Carl",
+       "text": "The what?"
+      },
+      {
+       "from": "David",
+       "text": "The scary whispering. I can hear what you’re saying."
+      },
+      {
+       "from": "Carl",
+       "text": "I’m not saying anything."
+      },
+      {
+       "from": "David",
+       "text": "You’re right outside my door."
+      },
+      {
+       "from": "David",
+       "text": "Trying to act like a ghost, obviously."
+      },
+      {
+       "from": "Carl",
+       "text": "I’m downstairs. In the basement, remember?"
+      },
+      {
+       "from": "Carl",
+       "text": "Unlike you, I’m not sneaking around this creepy house."
+      },
+      {
+       "from": "David",
+       "text": "Don’t even try."
+      },
+      {
+       "from": "David",
+       "text": "You’re doing it right now."
+      },
+      {
+       "from": "Carl",
+       "text": "Doing what?"
+      },
+      {
+       "from": "David",
+       "text": "Whispering."
+      },
+      {
+       "from": "Carl",
+       "text": "I’m not."
+      },
+      {
+       "from": "David",
+       "text": "We’ll see."
+      },
+      {
+       "from": "Carl",
+       "text": "Fine."
+      },
+      {
+       "from": "David",
+       "text": "How did you do that?"
+      },
+      {
+       "from": "Carl",
+       "text": "Do what?"
+      },
+      {
+       "from": "David",
+       "text": "How did you move that fast?"
+      },
+      {
+       "from": "Carl",
+       "text": "What are you talking about?"
+      },
+      {
+       "from": "David",
+       "text": "I opened the door."
+      },
+      {
+       "from": "David",
+       "text": "You were whispering, right on the other side."
+      },
+      {
+       "from": "David",
+       "text": "And there’s nothing there."
+      },
+      {
+       "from": "David",
+       "text": "How did you even know I was going to open it?"
+      },
+      {
+       "from": "Carl",
+       "text": "I wasn’t up there."
+      },
+      {
+       "from": "Carl",
+       "text": "And I couldn’t be whispering outside your door at the same second you’re blowing on me."
+      },
+      {
+       "from": "David",
+       "text": "I wasn’t blowing on you."
+      },
+      {
+       "from": "Carl",
+       "text": "And I wasn’t whispering outside your door."
+      },
+      {
+       "from": "David",
+       "text": "Well SOMEBODY was!"
+      },
+      {
+       "from": "David",
+       "text": "I’m coming down there."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Yeah, that would be a good idea.",
+       "next": "knock"
+      },
+      {
+       "text": "No! Stay in your room. Remember what Ray said.",
+       "next": "stay_up"
+      }
+     ]
+    },
+    "yard": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "window's open. squeezing out."
+      },
+      {
+       "from": "Carl",
+       "text": "I'm out. backyard. the moon's out."
+      },
+      {
+       "from": "Carl",
+       "text": "come out, David. your window's right over the porch roof."
+      },
+      {
+       "from": "David",
+       "text": "You QUIT? Eddie's camera is right on the porch."
+      },
+      {
+       "from": "David",
+       "text": "I'm not losing $200 because you got spooked. I'm staying."
+      },
+      {
+       "from": "Carl",
+       "text": "then I'm waiting out here."
+      },
+      {
+       "from": "David",
+       "text": "2:25 am"
+      },
+      {
+       "from": "David",
+       "text": "Very funny."
+      },
+      {
+       "from": "David",
+       "text": "You’re right outside my door."
+      },
+      {
+       "from": "David",
+       "text": "Trying to act like a ghost, obviously."
+      },
+      {
+       "from": "Carl",
+       "text": "I'm in the backyard, David. look out your window."
+      },
+      {
+       "from": "David",
+       "text": "Hang on."
+      },
+      {
+       "from": "David",
+       "text": "You're under the tree."
+      },
+      {
+       "from": "David",
+       "text": "Then who's whispering at my door?"
+      },
+      {
+       "from": "David",
+       "text": "It's saying my name. In your voice."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Don't open it. Stay in bed. I'll watch your window till sunrise.",
+       "next": "vigil"
+      },
+      {
+       "text": "Don't open it. I'm coming back in to get you.",
+       "next": "back_in"
+      }
+     ]
+    },
+    "knock": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "$200 isn’t worth this."
+      },
+      {
+       "from": "Carl",
+       "text": "David?"
+      },
+      {
+       "from": "Carl",
+       "text": "Where are you, David?"
+      },
+      {
+       "from": "Carl",
+       "text": "something cracked on the stairs. then nothing. now someone's knocking on my door."
+      },
+      {
+       "from": "Carl",
+       "text": "Is that you?"
+      },
+      {
+       "from": "Carl",
+       "text": "David? Say something."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Don’t just knock.",
+       "next": "say_something"
+      },
+      {
+       "text": "He fell on that rotten step. He's hurt. I'm opening the door.",
+       "next": "flashlight"
+      }
+     ]
+    },
+    "stay_up": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "ok"
+      },
+      {
+       "from": "David",
+       "text": "ok. I'm staying."
+      },
+      {
+       "from": "David",
+       "text": "Door's shut. I'm sitting with my back against it."
+      },
+      {
+       "from": "Carl",
+       "text": "6:41. four hours. we can do four hours."
+      },
+      {
+       "from": "David",
+       "text": "3:10 am"
+      },
+      {
+       "from": "David",
+       "text": "It's back."
+      },
+      {
+       "from": "David",
+       "text": "It's whispering under the door."
+      },
+      {
+       "from": "David",
+       "text": "It's your voice, Carl."
+      },
+      {
+       "from": "Carl",
+       "text": "I'm on my cot. I haven't moved."
+      },
+      {
+       "from": "David",
+       "text": "It says you fell on the basement stairs. It says your leg's broken and you can't get up."
+      },
+      {
+       "from": "David",
+       "text": "Now it's crying. It cries exactly like you."
+      },
+      {
+       "from": "David",
+       "text": "I can't listen to this for three more hours. I'm going to open it and look."
+      }
+     ],
+     "choices": [
+      {
+       "text": "It's not me. Don't open it. Pillow over your ears. Wait for the sun.",
+       "next": "collected"
+      },
+      {
+       "text": "Don't open it. I'm coming up, so you're not alone.",
+       "next": "flashlight"
+      }
+     ]
+    },
+    "vigil": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "I'm under the tree. I can see your window."
+      },
+      {
+       "from": "David",
+       "text": "It's still whispering."
+      },
+      {
+       "from": "David",
+       "text": "4:30 am"
+      },
+      {
+       "from": "David",
+       "text": "It stopped."
+      },
+      {
+       "from": "David",
+       "text": "Twenty minutes. Nothing."
+      },
+      {
+       "from": "David",
+       "text": "I think it went back downstairs."
+      },
+      {
+       "from": "David",
+       "text": "Phone's at 8%. When it dies, I'm up here alone in the dark."
+      },
+      {
+       "from": "David",
+       "text": "I'm coming out while it's quiet. Front door's thirty seconds."
+      }
+     ],
+     "choices": [
+      {
+       "text": "No. Wait for the sun. It's two hours.",
+       "next": "collected"
+      },
+      {
+       "text": "Okay. Run. I'll hold the front door open.",
+       "next": "follow_me"
+      }
+     ]
+    },
+    "back_in": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "front door's unlocked. I'm in."
+      },
+      {
+       "from": "Carl",
+       "text": "hall's pitch black."
+      },
+      {
+       "from": "David",
+       "text": "Hurry."
+      },
+      {
+       "from": "David",
+       "text": "Wait."
+      },
+      {
+       "from": "David",
+       "text": "I hear you on the stairs."
+      },
+      {
+       "from": "Carl",
+       "text": "I'm not on the stairs. I'm in the hall."
+      },
+      {
+       "from": "David",
+       "text": "Something's coming up. One step at a time."
+      },
+      {
+       "from": "David",
+       "text": "Now it's knocking. On my door."
+      }
+     ],
+     "choices": [
+      {
+       "text": "I'm coming up behind it. Light on. Don't open till I'm there.",
+       "next": "flashlight"
+      },
+      {
+       "text": "Open it and run past it. I'm holding the front door open.",
+       "next": "follow_me"
+      }
+     ]
+    },
+    "say_something": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "Say something."
+      },
+      {
+       "from": "Carl",
+       "text": "Please."
+      }
+     ],
+     "ending": "Don't Just Knock"
+    },
+    "flashlight": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "nobody out here"
+      },
+      {
+       "from": "Carl",
+       "text": "going up"
+      },
+      {
+       "from": "Carl",
+       "text": "there's a flashlight on the stairs"
+      },
+      {
+       "from": "Carl",
+       "text": "old. metal. it's on, pointing down at me"
+      },
+      {
+       "from": "Carl",
+       "text": "it's not yours is it"
+      },
+      {
+       "from": "Carl",
+       "text": "someone's breathing on the step above it"
+      }
+     ],
+     "ending": "The Flashlight on the Stairs"
+    },
+    "follow_me": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "Door's open. Nothing out here."
+      },
+      {
+       "from": "David",
+       "text": "Running."
+      },
+      {
+       "from": "David",
+       "text": "Stairs."
+      },
+      {
+       "from": "Carl",
+       "text": "I see your light on the landing."
+      },
+      {
+       "from": "David",
+       "text": "Carl, why'd you come in? You're right ahead of me."
+      },
+      {
+       "from": "Carl",
+       "text": "I'm not. I'm at the front door."
+      },
+      {
+       "from": "David",
+       "text": "You're going down to the basement. Wait up."
+      },
+      {
+       "from": "Carl",
+       "text": "David that's not me"
+      },
+      {
+       "from": "Carl",
+       "text": "David the front door is HERE"
+      },
+      {
+       "from": "Carl",
+       "text": "your light's going down the basement stairs"
+      }
+     ],
+     "ending": "Follow Me"
+    },
+    "collected": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "6:41"
+      },
+      {
+       "from": "David",
+       "text": "Sun's on my wall."
+      },
+      {
+       "from": "Carl",
+       "text": "go. walk, don't run."
+      },
+      {
+       "from": "David",
+       "text": "Walking."
+      },
+      {
+       "from": "David",
+       "text": "I'm out. Front lawn."
+      },
+      {
+       "from": "David",
+       "text": "Eddie's here. He's counting out twenties. Says nobody's ever collected."
+      },
+      {
+       "from": "Carl",
+       "text": "tell him never again."
+      },
+      {
+       "from": "David",
+       "text": "Carl."
+      },
+      {
+       "from": "David",
+       "text": "He wants to know who the third guy is."
+      },
+      {
+       "from": "David",
+       "text": "The one who walked out the door behind me."
+      }
+     ],
+     "ending": "Collected"
+    }
+   }
   }
  ]
 }

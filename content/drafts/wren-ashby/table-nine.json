@@ -1,0 +1,695 @@
+{
+  "id": "table-nine",
+  "title": "Table Nine",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 3,
+  "description": "Every September, the little town of Carver's Ford, Iowa, eats supper in total silence, with one empty chair at every table, set for the Guest. Cole came to record it for his folklore podcast. They gave him the seat at the end of table 9, right next to the empty chair. Halfway through supper, it slides out.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Cole first heard about the Vacant Chair Supper in Maya's folklore seminar, back when she was his professor. Now he records small-town folklore for his own podcast, and she still does his archive digging from her office in Chicago. He drove to Carver's Ford, Iowa, alone, for the Supper, held on Main Street every September since 1889. The town paper, the Carver's Ford Courier, is scanned online back to the 1940s.",
+      "left": "Cole",
+      "right": "Maya",
+      "wallpaper": [
+        "chair",
+        "cutlery",
+        "bulb",
+        "hat"
+      ],
+      "wallpaperEndings": {
+        "bell": [
+          "clock",
+          "star"
+        ],
+        "walked": [
+          "road",
+          "moon"
+        ],
+        "plusone": [
+          "key",
+          "lock"
+        ],
+        "vacant": [
+          "wineglass",
+          "drop"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Cole",
+              "text": "Maya. the empty chair next to me just moved"
+            },
+            {
+              "from": "Maya",
+              "text": "the Guest's chair? moved how"
+            },
+            {
+              "from": "Cole",
+              "text": "slid out from the table. like someone pulled it out to sit. I'm alone at this end of table 9"
+            },
+            {
+              "from": "Maya",
+              "text": "can you call? if not, record everything"
+            },
+            {
+              "from": "Cole",
+              "text": "can't. first bell rang. nobody talks till the second one"
+            },
+            {
+              "from": "Cole",
+              "text": "all of Main Street. 300 people at long tables and all you can hear is forks"
+            },
+            {
+              "from": "Cole",
+              "text": "recorder's in my lap, headphones on. the rules are printed right on the placemat"
+            },
+            {
+              "from": "Cole",
+              "text": "1. From the first bell to the second, no one speaks and no one rises."
+            },
+            {
+              "from": "Maya",
+              "text": "that's the oldest form of the rule. keep going"
+            },
+            {
+              "from": "Cole",
+              "text": "2. If the Guest asks, pass it what it asks for."
+            },
+            {
+              "from": "Cole",
+              "text": "its plate was full when I sat down. half the potatoes are gone"
+            },
+            {
+              "from": "Cole",
+              "text": "everybody at my table has their chair pushed in tight. knees under the table"
+            },
+            {
+              "from": "Cole",
+              "text": "to me it's just an empty chair"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Look at it through your camera. Nobody notices a phone.",
+              "next": "cam"
+            },
+            {
+              "text": "Don't look. Do what the locals do.",
+              "next": "down"
+            }
+          ]
+        },
+        "cam": {
+          "messages": [
+            {
+              "from": "Cole",
+              "text": "ok. phone up. like I'm filming the string lights"
+            },
+            {
+              "from": "Cole",
+              "text": "Maya there's a man in the chair"
+            },
+            {
+              "from": "Maya",
+              "text": "on the screen??"
+            },
+            {
+              "from": "Cole",
+              "text": "only on the screen. gray suit. hat. soaking wet. it hasn't rained here in a month"
+            },
+            {
+              "from": "Cole",
+              "text": "he's looking right into the lens. he just pushed his empty glass at me"
+            },
+            {
+              "from": "Maya",
+              "text": "hang on. Courier archive, 1951. a visitor named Harold Beam:"
+            },
+            {
+              "from": "Maya",
+              "text": "\"Mr. Beam passed the vacant chair the salt. He was not seen after the second bell.\""
+            },
+            {
+              "from": "Cole",
+              "text": "the water pitcher's right by my hand. he's waiting"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Rule 2. Pour him the water.",
+              "next": "poured"
+            },
+            {
+              "text": "Harold passed it something and vanished. Don't give it anything.",
+              "next": "refuse"
+            }
+          ]
+        },
+        "poured": {
+          "messages": [
+            {
+              "from": "Cole",
+              "text": "poured. spilled half"
+            },
+            {
+              "from": "Cole",
+              "text": "on the screen his glass is empty again. on the table it's still full"
+            },
+            {
+              "from": "Cole",
+              "text": "now he's taking his hat off. setting it down on my side. by my plate"
+            },
+            {
+              "from": "Maya",
+              "text": "same article: \"Mr. Beam was seen to pick up something from the vacant place.\""
+            },
+            {
+              "from": "Cole",
+              "text": "placemat. 3. Take nothing from the Guest."
+            },
+            {
+              "from": "Cole",
+              "text": "the hat's sliding closer. it's touching my hand. wet"
+            },
+            {
+              "from": "Cole",
+              "text": "if it's sitting at my place when the bell rings, is it mine?"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Push it back to his side, so it's not yours.",
+              "next": "walked"
+            },
+            {
+              "text": "Don't touch it. Not even to push it away.",
+              "next": "bell"
+            }
+          ]
+        },
+        "refuse": {
+          "messages": [
+            {
+              "from": "Cole",
+              "text": "ok. not pouring"
+            },
+            {
+              "from": "Cole",
+              "text": "he's still holding the glass out. arm straight. not moving"
+            },
+            {
+              "from": "Cole",
+              "text": "cold on my left side. there's frost on my water glass. only on the side facing him"
+            },
+            {
+              "from": "Maya",
+              "text": "found another one. 1977: \"Mrs. Edna Ruckel, who refused the vacant chair its bread, reports a guest at her kitchen table every night since.\""
+            },
+            {
+              "from": "Maya",
+              "text": "Cole. it went home with her"
+            },
+            {
+              "from": "Cole",
+              "text": "bell's in 4 min. I can hold out 4 min"
+            },
+            {
+              "from": "Cole",
+              "text": "he's leaning in. his chair just creaked"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Pour it now. Late is better than never.",
+              "next": "bell"
+            },
+            {
+              "text": "Hold out. Four minutes and the bell ends it.",
+              "next": "plusone"
+            }
+          ]
+        },
+        "down": {
+          "messages": [
+            {
+              "from": "Cole",
+              "text": "ok. eyes down. eating my corn like a normal person"
+            },
+            {
+              "from": "Cole",
+              "text": "I can hear a fork on the plate next to me. slow"
+            },
+            {
+              "from": "Cole",
+              "text": "the lady across from me keeps staring at my chest. at my VISITOR sticker"
+            },
+            {
+              "from": "Cole",
+              "text": "every Guest chair on this street has a visitor next to it. I just checked"
+            },
+            {
+              "from": "Maya",
+              "text": "Courier archive, 1951: \"Visitor Harold Beam was seated, as is customary for visitors, beside the vacant chair. He was not seen after the second bell.\""
+            },
+            {
+              "from": "Maya",
+              "text": "Cole they seat outsiders next to it on purpose"
+            },
+            {
+              "from": "Cole",
+              "text": "small print at the bottom of the placemat: \"An empty chair is the Guest's.\""
+            },
+            {
+              "from": "Cole",
+              "text": "I want to get up and leave"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Get up and walk. The town is feeding you to it.",
+              "next": "rise"
+            },
+            {
+              "text": "Stay in your seat. No one rises.",
+              "next": "stay"
+            }
+          ]
+        },
+        "rise": {
+          "messages": [
+            {
+              "from": "Cole",
+              "text": "standing"
+            },
+            {
+              "from": "Cole",
+              "text": "300 forks just stopped. nobody says a word. they can't"
+            },
+            {
+              "from": "Cole",
+              "text": "the chair next to mine scraped back. by itself"
+            },
+            {
+              "from": "Cole",
+              "text": "walking. motel's 3 blocks"
+            },
+            {
+              "from": "Cole",
+              "text": "footsteps behind me. they stop when I stop"
+            },
+            {
+              "from": "Maya",
+              "text": "your seat's empty now. \"an empty chair is the Guest's\""
+            },
+            {
+              "from": "Cole",
+              "text": "looked back. the lady across from me is pointing at my chair. like get back here"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Go back and sit down. Fix it before the bell.",
+              "next": "vacant"
+            },
+            {
+              "text": "Keep walking. Lock yourself in your room.",
+              "next": "plusone"
+            }
+          ]
+        },
+        "stay": {
+          "messages": [
+            {
+              "from": "Cole",
+              "text": "staying"
+            },
+            {
+              "from": "Cole",
+              "text": "screen went dark. there's someone behind me in the black glass"
+            },
+            {
+              "from": "Cole",
+              "text": "hat. soaking wet. his chair's empty. he got up"
+            },
+            {
+              "from": "Cole",
+              "text": "his hand's on the back of my chair. it's tipping back"
+            },
+            {
+              "from": "Maya",
+              "text": "he needs your chair empty. he can't take it while you're in it"
+            },
+            {
+              "from": "Cole",
+              "text": "his chair's empty. right there"
+            },
+            {
+              "from": "Cole",
+              "text": "pulling harder"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Slide into his chair. If you're in it, he has nowhere to sit.",
+              "next": "vacant"
+            },
+            {
+              "text": "Grab the table. Don't rise, don't move.",
+              "next": "bell"
+            }
+          ]
+        },
+        "bell": {
+          "messages": [
+            {
+              "from": "Cole",
+              "text": "BELL"
+            },
+            {
+              "from": "Cole",
+              "text": "second bell. everybody's talking at once like nothing happened"
+            },
+            {
+              "from": "Cole",
+              "text": "camera: just a chair, pushed in. nothing at my place but my own plate"
+            },
+            {
+              "from": "Maya",
+              "text": "are you ok??"
+            },
+            {
+              "from": "Cole",
+              "text": "yeah. the lady across from me just spoke to me. first words all night"
+            },
+            {
+              "from": "Cole",
+              "text": "\"He liked you. We'll save you the same seat next year.\""
+            },
+            {
+              "from": "Maya",
+              "text": "you are never going back there"
+            },
+            {
+              "from": "Maya",
+              "text": "Cole. last line of that 1951 article"
+            },
+            {
+              "from": "Maya",
+              "text": "\"Mr. Beam had come to the Supper the year before. He sat in the same seat.\""
+            }
+          ],
+          "ending": "Second Bell"
+        },
+        "walked": {
+          "messages": [
+            {
+              "from": "Cole",
+              "text": "pushed it back"
+            },
+            {
+              "from": "Cole",
+              "text": "my fingers are stuck in the brim. so cold"
+            },
+            {
+              "from": "Maya",
+              "text": "drop it. COLE"
+            },
+            {
+              "from": "Cole",
+              "text": "bell"
+            },
+            {
+              "from": "Cole",
+              "text": "everybody's standing. he's standing. he put his hat back on"
+            },
+            {
+              "from": "Cole",
+              "text": "it's ok. I'm just going to walk him home"
+            },
+            {
+              "from": "Maya",
+              "text": "cole where is home"
+            },
+            {
+              "from": "Maya",
+              "text": "Cole, it's been an hour. answer me"
+            },
+            {
+              "from": "Cole",
+              "text": "it's a long walk. he says it's not far now"
+            }
+          ],
+          "ending": "Walked Home"
+        },
+        "plusone": {
+          "messages": [
+            {
+              "from": "Cole",
+              "text": "made it to the motel. I dragged the dresser in front of the door"
+            },
+            {
+              "from": "Maya",
+              "text": "is it gone?"
+            },
+            {
+              "from": "Cole",
+              "text": "there's a little table by the window. two chairs. one's pulled out"
+            },
+            {
+              "from": "Cole",
+              "text": "I didn't pull it out"
+            },
+            {
+              "from": "Maya",
+              "text": "camera"
+            },
+            {
+              "from": "Cole",
+              "text": "him. hat in his lap. waiting"
+            },
+            {
+              "from": "Cole",
+              "text": "the ice bucket just slid across the table at me"
+            },
+            {
+              "from": "Maya",
+              "text": "he never finished his supper"
+            },
+            {
+              "from": "Cole",
+              "text": "Maya he's going to ask every night"
+            }
+          ],
+          "ending": "Plus One"
+        },
+        "vacant": {
+          "messages": [
+            {
+              "from": "Cole",
+              "text": "the only empty chair at table 9 was his. I'm in it. the seat's soaking wet"
+            },
+            {
+              "from": "Maya",
+              "text": "where is he"
+            },
+            {
+              "from": "Cole",
+              "text": "in my seat. eating off my plate"
+            },
+            {
+              "from": "Cole",
+              "text": "the lady across from me just filled my glass. she poured for the Guest"
+            },
+            {
+              "from": "Maya",
+              "text": "cole get up"
+            },
+            {
+              "from": "Cole",
+              "text": "can't feel my legs"
+            },
+            {
+              "from": "Cole",
+              "text": "bell. someone pushed my chair in. nobody can see me"
+            },
+            {
+              "from": "Maya",
+              "text": "I'm getting in the car"
+            },
+            {
+              "from": "Cole",
+              "text": "come next September. sit at table 9"
+            }
+          ],
+          "ending": "Vacant"
+        }
+      },
+      "messages": [
+        {
+          "from": "Cole",
+          "text": "Maya. the empty chair next to me just moved"
+        },
+        {
+          "from": "Maya",
+          "text": "the Guest's chair? moved how"
+        },
+        {
+          "from": "Cole",
+          "text": "slid out from the table. like someone pulled it out to sit. I'm alone at this end of table 9"
+        },
+        {
+          "from": "Maya",
+          "text": "can you call? if not, record everything"
+        },
+        {
+          "from": "Cole",
+          "text": "can't. first bell rang. nobody talks till the second one"
+        },
+        {
+          "from": "Cole",
+          "text": "all of Main Street. 300 people at long tables and all you can hear is forks"
+        },
+        {
+          "from": "Cole",
+          "text": "recorder's in my lap, headphones on. the rules are printed right on the placemat"
+        },
+        {
+          "from": "Cole",
+          "text": "1. From the first bell to the second, no one speaks and no one rises."
+        },
+        {
+          "from": "Maya",
+          "text": "that's the oldest form of the rule. keep going"
+        },
+        {
+          "from": "Cole",
+          "text": "2. If the Guest asks, pass it what it asks for."
+        },
+        {
+          "from": "Cole",
+          "text": "its plate was full when I sat down. half the potatoes are gone"
+        },
+        {
+          "from": "Cole",
+          "text": "everybody at my table has their chair pushed in tight. knees under the table"
+        },
+        {
+          "from": "Cole",
+          "text": "to me it's just an empty chair"
+        },
+        {
+          "from": "Maya",
+          "text": "Look at it through your camera. Nobody notices a phone."
+        },
+        {
+          "from": "Cole",
+          "text": "ok. phone up. like I'm filming the string lights"
+        },
+        {
+          "from": "Cole",
+          "text": "Maya there's a man in the chair"
+        },
+        {
+          "from": "Maya",
+          "text": "on the screen??"
+        },
+        {
+          "from": "Cole",
+          "text": "only on the screen. gray suit. hat. soaking wet. it hasn't rained here in a month"
+        },
+        {
+          "from": "Cole",
+          "text": "he's looking right into the lens. he just pushed his empty glass at me"
+        },
+        {
+          "from": "Maya",
+          "text": "hang on. Courier archive, 1951. a visitor named Harold Beam:"
+        },
+        {
+          "from": "Maya",
+          "text": "\"Mr. Beam passed the vacant chair the salt. He was not seen after the second bell.\""
+        },
+        {
+          "from": "Cole",
+          "text": "the water pitcher's right by my hand. he's waiting"
+        },
+        {
+          "from": "Maya",
+          "text": "Rule 2. Pour him the water."
+        },
+        {
+          "from": "Cole",
+          "text": "poured. spilled half"
+        },
+        {
+          "from": "Cole",
+          "text": "on the screen his glass is empty again. on the table it's still full"
+        },
+        {
+          "from": "Cole",
+          "text": "now he's taking his hat off. setting it down on my side. by my plate"
+        },
+        {
+          "from": "Maya",
+          "text": "same article: \"Mr. Beam was seen to pick up something from the vacant place.\""
+        },
+        {
+          "from": "Cole",
+          "text": "placemat. 3. Take nothing from the Guest."
+        },
+        {
+          "from": "Cole",
+          "text": "the hat's sliding closer. it's touching my hand. wet"
+        },
+        {
+          "from": "Cole",
+          "text": "if it's sitting at my place when the bell rings, is it mine?"
+        },
+        {
+          "from": "Maya",
+          "text": "Push it back to his side, so it's not yours."
+        },
+        {
+          "from": "Cole",
+          "text": "pushed it back"
+        },
+        {
+          "from": "Cole",
+          "text": "my fingers are stuck in the brim. so cold"
+        },
+        {
+          "from": "Maya",
+          "text": "drop it. COLE"
+        },
+        {
+          "from": "Cole",
+          "text": "bell"
+        },
+        {
+          "from": "Cole",
+          "text": "everybody's standing. he's standing. he put his hat back on"
+        },
+        {
+          "from": "Cole",
+          "text": "it's ok. I'm just going to walk him home"
+        },
+        {
+          "from": "Maya",
+          "text": "cole where is home"
+        },
+        {
+          "from": "Maya",
+          "text": "Cole, it's been an hour. answer me"
+        },
+        {
+          "from": "Cole",
+          "text": "it's a long walk. he says it's not far now"
+        }
+      ]
+    }
+  ]
+}

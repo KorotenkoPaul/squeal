@@ -9,7 +9,7 @@
  "featured": true,
  "parts": [
   {
-   "prologue": "Lily and Sam have had a secret knock since they were kids: two quick taps, nothing more. Nobody else has ever known it. Lily lives on the fourth floor, next to Mrs Hale's flat — empty since June.",
+   "prologue": "Lily and Sam have had a secret knock since they were kids: two quick taps, nothing more. Nobody else has ever known it. Lily lives on the fourth floor, next to Mrs. Hale's apartment — empty since June.",
    "left": "Lily",
    "right": "Sam",
    "wallpaper": [
@@ -19,9 +19,24 @@
     "clock"
    ],
    "wallpaperEndings": {
-    "open": ["keyhole", "sms"],
-    "run": ["stairs", "window"],
-    "hide": ["bath", "drop", "phone", "lock"]
+    "open": [
+     "keyhole",
+     "sms"
+    ],
+    "run": [
+     "stairs",
+     "window"
+    ],
+    "hide": [
+     "bath",
+     "drop",
+     "phone",
+     "lock"
+    ],
+    "ortiz": [
+     "people",
+     "question"
+    ]
    },
    "start": "start",
    "nodes": {
@@ -69,7 +84,7 @@
       },
       {
        "from": "Sam",
-       "text": "the flat next door's empty. Mrs Hale moved out in June"
+       "text": "the apartment next door's empty. Mrs. Hale moved out in June"
       },
       {
        "from": "Lily",
@@ -117,7 +132,7 @@
       },
       {
        "from": "Lily",
-       "text": "Mrs Hale's door is open. smells like wet soil"
+       "text": "Mrs. Hale's door is open. smells like wet soil"
       },
       {
        "from": "Lily",
@@ -166,7 +181,7 @@
       },
       {
        "from": "Lily",
-       "text": "now it's my mum's voice. then a little kid crying. then you again"
+       "text": "now it's my mom's voice. then a little kid crying. then you again"
       },
       {
        "from": "Lily",
@@ -174,11 +189,11 @@
       },
       {
        "from": "Lily",
-       "text": "Sam the scratching moved. it's in the wall. the wall between me and Mrs Hale's flat"
+       "text": "Sam the scratching moved. it's in the wall. the wall between me and Mrs. Hale's apartment"
       },
       {
        "from": "Lily",
-       "text": "they put that wall up in June. it's just plasterboard"
+       "text": "they put that wall up in June. it's just drywall"
       },
       {
        "from": "Lily",
@@ -188,11 +203,41 @@
      "choices": [
       {
        "text": "Run. Get out of the building, now.",
-       "next": "run"
+       "next": "hall"
       },
       {
        "text": "Lock yourself in the bathroom and call the police.",
        "next": "hide"
+      }
+     ]
+    },
+    "hall": {
+     "messages": [
+      {
+       "from": "Lily",
+       "text": "in the hall. her door's wide open. pitch black in there"
+      },
+      {
+       "from": "Sam",
+       "text": "where are the stairs"
+      },
+      {
+       "from": "Lily",
+       "text": "right past her door"
+      },
+      {
+       "from": "Lily",
+       "text": "Mr. Ortiz in 4C is still up, I can hear his TV. he's the other way. but I'd have to stand out here and knock till he opens"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Take the stairs. Run past her door and don't stop.",
+       "next": "run"
+      },
+      {
+       "text": "Go to Mr. Ortiz. Get behind a locked door, with someone.",
+       "next": "ortiz"
       }
      ]
     },
@@ -228,7 +273,7 @@
       },
       {
        "from": "Sam",
-       "text": "go to the all-night shop on the corner. I'm coming"
+       "text": "go to the 24-hour store on the corner. I'm coming"
       },
       {
        "from": "Lily",
@@ -240,7 +285,7 @@
       },
       {
        "from": "Lily",
-       "text": "the light just came on in my flat"
+       "text": "the light just came on in my apartment"
       },
       {
        "from": "Lily",
@@ -257,7 +302,7 @@
       },
       {
        "from": "Lily",
-       "text": "called 999. a woman answered. she's so calm"
+       "text": "called 911. a woman answered. she's so calm"
       },
       {
        "from": "Lily",
@@ -281,7 +326,7 @@
       },
       {
        "from": "Lily",
-       "text": "it's Mrs Hale"
+       "text": "it's Mrs. Hale"
       },
       {
        "from": "Lily",
@@ -291,6 +336,59 @@
       }
      ],
      "ending": "The Call"
+    },
+    "ortiz": {
+     "messages": [
+      {
+       "from": "Lily",
+       "text": "knocking on 4C"
+      },
+      {
+       "from": "Lily",
+       "text": "he's at the door. asked who it is"
+      },
+      {
+       "from": "Lily",
+       "text": "I said it's Lily from 4B, please open"
+      },
+      {
+       "from": "Lily",
+       "text": "then someone behind me said it too. my voice. same words"
+      },
+      {
+       "from": "Sam",
+       "text": "don't turn around"
+      },
+      {
+       "from": "Lily",
+       "text": "he asked what his dog's name is"
+      },
+      {
+       "from": "Lily",
+       "text": "it answered first. Biscuit"
+      },
+      {
+       "from": "Sam",
+       "text": "you told me about Biscuit. on the phone"
+      },
+      {
+       "from": "Lily",
+       "text": "the chain's off. he's looking past me"
+      },
+      {
+       "from": "Lily",
+       "text": "he said come on in, Lily"
+      },
+      {
+       "from": "Lily",
+       "text": "it went in. his door's shut. I'm still out here"
+      },
+      {
+       "from": "Lily",
+       "text": "my mom just texted. \"honey, why are you calling me from a number I don't know?\""
+      }
+     ],
+     "ending": "Word for Word"
     }
    },
    "messages": [
@@ -336,7 +434,7 @@
     },
     {
      "from": "Sam",
-     "text": "the flat next door's empty. Mrs Hale moved out in June"
+     "text": "the apartment next door's empty. Mrs. Hale moved out in June"
     },
     {
      "from": "Lily",
@@ -374,7 +472,7 @@
     },
     {
      "from": "Lily",
-     "text": "now it's my mum's voice. then a little kid crying. then you again"
+     "text": "now it's my mom's voice. then a little kid crying. then you again"
     },
     {
      "from": "Lily",
@@ -382,11 +480,11 @@
     },
     {
      "from": "Lily",
-     "text": "Sam the scratching moved. it's in the wall. the wall between me and Mrs Hale's flat"
+     "text": "Sam the scratching moved. it's in the wall. the wall between me and Mrs. Hale's apartment"
     },
     {
      "from": "Lily",
-     "text": "they put that wall up in June. it's just plasterboard"
+     "text": "they put that wall up in June. it's just drywall"
     },
     {
      "from": "Lily",
@@ -395,6 +493,26 @@
     {
      "from": "Sam",
      "text": "Run. Get out of the building, now."
+    },
+    {
+     "from": "Lily",
+     "text": "in the hall. her door's wide open. pitch black in there"
+    },
+    {
+     "from": "Sam",
+     "text": "where are the stairs"
+    },
+    {
+     "from": "Lily",
+     "text": "right past her door"
+    },
+    {
+     "from": "Lily",
+     "text": "Mr. Ortiz in 4C is still up, I can hear his TV. he's the other way. but I'd have to stand out here and knock till he opens"
+    },
+    {
+     "from": "Sam",
+     "text": "Take the stairs. Run past her door and don't stop."
     },
     {
      "from": "Lily",
@@ -426,7 +544,7 @@
     },
     {
      "from": "Sam",
-     "text": "go to the all-night shop on the corner. I'm coming"
+     "text": "go to the 24-hour store on the corner. I'm coming"
     },
     {
      "from": "Lily",
@@ -438,7 +556,7 @@
     },
     {
      "from": "Lily",
-     "text": "the light just came on in my flat"
+     "text": "the light just came on in my apartment"
     },
     {
      "from": "Lily",

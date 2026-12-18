@@ -5,22 +5,36 @@
  "genre": "thriller",
  "fear": 4,
  "description": "Sharon doesn’t like to be left alone at night. When she discovers her front door unlocked, she imagines that someone else is in the house with her.",
+ "interactive": true,
  "parts": [
   {
    "prologue": "Sharon has slept alone since Darrell started working nights. She checks every lock before bed. Tonight she can't remember if she did.",
    "left": "Darrell",
    "right": "Sharon",
    "wallpaper": [
-    "door",
-    "key",
-    "lock",
-    "bulb",
-    "moon",
     "house",
-    "phone",
-    "clock",
-    "stairs"
+    "moon",
+    "key",
+    "phone"
    ],
+   "wallpaperEndings": {
+    "not_me": [
+     "door",
+     "question"
+    ],
+    "still_here": [
+     "lock",
+     "clock"
+    ],
+    "spare_key": [
+     "car",
+     "keyhole"
+    ],
+    "raccoon": [
+     "stairs",
+     "bulb"
+    ]
+   },
    "messages": [
     {
      "from": "Darrell",
@@ -67,6 +81,18 @@
      "text": "Then don’t worry."
     },
     {
+     "from": "Sharon",
+     "text": "if I hear one thing, I'm calling 911."
+    },
+    {
+     "from": "Darrell",
+     "text": "And they'll send a deputy all the way out here to laugh at us again. Like the raccoon in March."
+    },
+    {
+     "from": "Sharon",
+     "text": "that raccoon was LOUD. it was in the attic for weeks."
+    },
+    {
      "from": "Darrell",
      "text": "You locked the doors, right?"
     },
@@ -104,7 +130,7 @@
     },
     {
      "from": "Sharon",
-     "text": "The windows in the tv room are good"
+     "text": "The windows in the TV room are good"
     },
     {
      "from": "Darrell",
@@ -156,7 +182,7 @@
     },
     {
      "from": "Sharon",
-     "text": "No! the front door is the FIRST thing I ehck."
+     "text": "No! The front door is the FIRST thing I check."
     },
     {
      "from": "Darrell",
@@ -173,6 +199,22 @@
     {
      "from": "Darrell",
      "text": "Well, did you lock it?"
+    },
+    {
+     "from": "Sharon",
+     "text": "I locked it now."
+    },
+    {
+     "from": "Darrell",
+     "text": "Is the spare still under the frog?"
+    },
+    {
+     "from": "Sharon",
+     "text": "the frog's there. the key ring's gone. house AND car."
+    },
+    {
+     "from": "Darrell",
+     "text": "I probably left it in my truck."
     },
     {
      "from": "Sharon",
@@ -212,7 +254,7 @@
     },
     {
      "from": "Sharon",
-     "text": "What if I didn’t? What if THEY unlocked it???"
+     "text": "What if I DID lock it? What if THEY unlocked it???"
     },
     {
      "from": "Darrell",
@@ -221,6 +263,18 @@
     {
      "from": "Sharon",
      "text": "I think I heard something."
+    },
+    {
+     "from": "Sharon",
+     "text": "in the kitchen. like a drawer closing."
+    },
+    {
+     "from": "Darrell",
+     "text": "If you're that scared, go to the Pruitts'. Or lock yourself in our room. Just don't call 911 over a drawer."
+    },
+    {
+     "from": "Sharon",
+     "text": "I'm going up to our room. Locking the door."
     },
     {
      "from": "Darrell",
@@ -244,7 +298,7 @@
     },
     {
      "from": "Sharon",
-     "text": "You have to over here."
+     "text": "You have to get over here."
     },
     {
      "from": "Darrell",
@@ -256,69 +310,762 @@
     },
     {
      "from": "Sharon",
-     "text": "I’m hiding under my bed."
-    },
-    {
-     "from": "Sharon",
-     "text": "I think he’s in my room!"
+     "text": "I'm in our room. that lock is a joke. you can open it with a coin."
     },
     {
      "from": "Darrell",
-     "text": "There’s nobody there!"
+     "text": "It's an old house. It creaks."
     },
     {
      "from": "Sharon",
-     "text": "PIC: A MAN’S LEGS IN A BEDROOM TAKEN FROM UNDER THE BED"
+     "text": "footsteps on the stairs."
     },
     {
      "from": "Sharon",
-     "text": "Now do you believe me?"
+     "text": "the window opens onto the porch roof."
     },
     {
      "from": "Sharon",
-     "text": "Darrell?"
+     "text": "I'm going out the window. Onto the porch roof."
     },
     {
      "from": "Sharon",
-     "text": "Do you believe me now?"
+     "text": "I'm on the porch roof."
     },
     {
      "from": "Sharon",
-     "text": "Answer me!"
-    },
-    {
-     "from": "Sharon",
-     "text": "Wait...is that you?"
-    },
-    {
-     "from": "Sharon",
-     "text": "Is this a big joke? I’m hiding for nothing?"
+     "text": "dropped. I'm in the yard. ankle's ok."
     },
     {
      "from": "Darrell",
-     "text": "Sorry, I had to deal with a customer."
+     "text": "Go go go."
+    },
+    {
+     "from": "Sharon",
+     "text": "our bedroom light just went on"
+    },
+    {
+     "from": "Sharon",
+     "text": "he's at the window. looking down at the yard"
+    },
+    {
+     "from": "Sharon",
+     "text": "I'm behind the car. he hasn't seen me"
     },
     {
      "from": "Darrell",
-     "text": "Wait…WHAT?"
+     "text": "The Garzas are half a mile up the road. Their porch light's always on."
+    },
+    {
+     "from": "Sharon",
+     "text": "The Garzas'. Running."
+    },
+    {
+     "from": "Sharon",
+     "text": "they're here. two deputies."
     },
     {
      "from": "Darrell",
-     "text": "Sharon, are you there?"
+     "text": "Thank god. I'm ten minutes out."
+    },
+    {
+     "from": "Sharon",
+     "text": "they went through the whole house. nobody."
+    },
+    {
+     "from": "Sharon",
+     "text": "back door's open. they think he ran into the field."
+    },
+    {
+     "from": "Sharon",
+     "text": "Darrell, the attic hatch is open."
+    },
+    {
+     "from": "Sharon",
+     "text": "there's a sleeping bag up there. food wrappers. my hairbrush."
+    },
+    {
+     "from": "Sharon",
+     "text": "and a little hole drilled in the ceiling. right over our bed."
     },
     {
      "from": "Darrell",
-     "text": "Sharon?"
+     "text": "Since when?"
     },
     {
-     "from": "Darrell",
-     "text": "Answer me!"
-    },
-    {
-     "from": "Darrell",
-     "text": "THAT’S NOT ME!"
+     "from": "Sharon",
+     "text": "the deputy asked how long we've had the raccoon."
     }
-   ]
+   ],
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Darrell",
+       "text": "You always get so scared!"
+      },
+      {
+       "from": "Sharon",
+       "text": "I just don’t like being alone. Especially at night."
+      },
+      {
+       "from": "Darrell",
+       "text": "Look, there’s nothing to be worried about."
+      },
+      {
+       "from": "Sharon",
+       "text": "Just come over."
+      },
+      {
+       "from": "Darrell",
+       "text": "I’m at work, you know I can’t."
+      },
+      {
+       "from": "Sharon",
+       "text": "Just say you’re sick."
+      },
+      {
+       "from": "Darrell",
+       "text": "I’m not doing that."
+      },
+      {
+       "from": "Sharon",
+       "text": "Please?"
+      },
+      {
+       "from": "Darrell",
+       "text": "Just turn on all the lights, it’s going to be okay."
+      },
+      {
+       "from": "Sharon",
+       "text": "I did turn on all the lights."
+      },
+      {
+       "from": "Darrell",
+       "text": "Then don’t worry."
+      },
+      {
+       "from": "Sharon",
+       "text": "if I hear one thing, I'm calling 911."
+      },
+      {
+       "from": "Darrell",
+       "text": "And they'll send a deputy all the way out here to laugh at us again. Like the raccoon in March."
+      },
+      {
+       "from": "Sharon",
+       "text": "that raccoon was LOUD. it was in the attic for weeks."
+      },
+      {
+       "from": "Darrell",
+       "text": "You locked the doors, right?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Yes."
+      },
+      {
+       "from": "Sharon",
+       "text": "I think so."
+      },
+      {
+       "from": "Sharon",
+       "text": "I’m trying to remember."
+      },
+      {
+       "from": "Darrell",
+       "text": "I’m sure you did."
+      },
+      {
+       "from": "Sharon",
+       "text": "I better check."
+      },
+      {
+       "from": "Sharon",
+       "text": "Back door is locked."
+      },
+      {
+       "from": "Darrell",
+       "text": "You locked it yourself."
+      },
+      {
+       "from": "Sharon",
+       "text": "The sliding door to the porch is good."
+      },
+      {
+       "from": "Sharon",
+       "text": "The windows in the TV room are good"
+      },
+      {
+       "from": "Darrell",
+       "text": "It’s going to be okay, see?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Darrell?"
+      },
+      {
+       "from": "Darrell",
+       "text": "What?"
+      },
+      {
+       "from": "Sharon",
+       "text": "You need to come here."
+      },
+      {
+       "from": "Sharon",
+       "text": "Quick."
+      },
+      {
+       "from": "Darrell",
+       "text": "Why?"
+      },
+      {
+       "from": "Sharon",
+       "text": "The front door."
+      },
+      {
+       "from": "Darrell",
+       "text": "Was it unlocked?"
+      },
+      {
+       "from": "Sharon",
+       "text": "It was open."
+      },
+      {
+       "from": "Darrell",
+       "text": "Wide open?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Open enough."
+      },
+      {
+       "from": "Darrell",
+       "text": "You just forgot to check it, that’s all."
+      },
+      {
+       "from": "Sharon",
+       "text": "No! The front door is the FIRST thing I check."
+      },
+      {
+       "from": "Darrell",
+       "text": "Maybe you were distracted."
+      },
+      {
+       "from": "Sharon",
+       "text": "I wasn’t distracted."
+      },
+      {
+       "from": "Sharon",
+       "text": "It was open"
+      },
+      {
+       "from": "Darrell",
+       "text": "Well, did you lock it?"
+      },
+      {
+       "from": "Sharon",
+       "text": "I locked it now."
+      },
+      {
+       "from": "Darrell",
+       "text": "Is the spare still under the frog?"
+      },
+      {
+       "from": "Sharon",
+       "text": "the frog's there. the key ring's gone. house AND car."
+      },
+      {
+       "from": "Darrell",
+       "text": "I probably left it in my truck."
+      },
+      {
+       "from": "Sharon",
+       "text": "What if there’s someone in the house?"
+      },
+      {
+       "from": "Darrell",
+       "text": "There’s no one in the house."
+      },
+      {
+       "from": "Sharon",
+       "text": "What if there is?"
+      },
+      {
+       "from": "Darrell",
+       "text": "I don’t know…why don’t you go to a neighbor’s house or something."
+      },
+      {
+       "from": "Sharon",
+       "text": "It’s totally dark outside."
+      },
+      {
+       "from": "Sharon",
+       "text": "I don’t know what to do."
+      },
+      {
+       "from": "Darrell",
+       "text": "Don’t worry."
+      },
+      {
+       "from": "Sharon",
+       "text": "I am worrying!"
+      },
+      {
+       "from": "Darrell",
+       "text": "Look, what are the chances some robber discovered the door was unlocked?"
+      },
+      {
+       "from": "Sharon",
+       "text": "What if I DID lock it? What if THEY unlocked it???"
+      },
+      {
+       "from": "Darrell",
+       "text": "You’re being ridiculous."
+      },
+      {
+       "from": "Sharon",
+       "text": "I think I heard something."
+      },
+      {
+       "from": "Sharon",
+       "text": "in the kitchen. like a drawer closing."
+      },
+      {
+       "from": "Darrell",
+       "text": "If you're that scared, go to the Pruitts'. Or lock yourself in our room. Just don't call 911 over a drawer."
+      }
+     ],
+     "choices": [
+      {
+       "text": "I'm going up to our room. Locking the door.",
+       "next": "hide"
+      },
+      {
+       "text": "I'm going out the front. To the Pruitts'.",
+       "next": "out"
+      }
+     ]
+    },
+    "hide": {
+     "messages": [
+      {
+       "from": "Darrell",
+       "text": "It was your imagination."
+      },
+      {
+       "from": "Sharon",
+       "text": "No…"
+      },
+      {
+       "from": "Darrell",
+       "text": "YES."
+      },
+      {
+       "from": "Sharon",
+       "text": "There’s somebody in the house!"
+      },
+      {
+       "from": "Darrell",
+       "text": "There’s nobody in the house."
+      },
+      {
+       "from": "Sharon",
+       "text": "You have to get over here."
+      },
+      {
+       "from": "Darrell",
+       "text": "I’m working."
+      },
+      {
+       "from": "Sharon",
+       "text": "I’m telling the truth."
+      },
+      {
+       "from": "Sharon",
+       "text": "I'm in our room. that lock is a joke. you can open it with a coin."
+      },
+      {
+       "from": "Darrell",
+       "text": "It's an old house. It creaks."
+      },
+      {
+       "from": "Sharon",
+       "text": "footsteps on the stairs."
+      },
+      {
+       "from": "Sharon",
+       "text": "the window opens onto the porch roof."
+      }
+     ],
+     "choices": [
+      {
+       "text": "I’m hiding under my bed.",
+       "next": "under_bed"
+      },
+      {
+       "text": "I'm going out the window. Onto the porch roof.",
+       "next": "roof"
+      }
+     ]
+    },
+    "out": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "I'm out. on the lawn. barefoot."
+      },
+      {
+       "from": "Sharon",
+       "text": "the Pruitts' house is dark. their truck's gone."
+      },
+      {
+       "from": "Darrell",
+       "text": "They go to her sister's on weekends."
+      },
+      {
+       "from": "Sharon",
+       "text": "Darrell, our kitchen light just went on."
+      },
+      {
+       "from": "Sharon",
+       "text": "someone's in our kitchen."
+      },
+      {
+       "from": "Darrell",
+       "text": "Okay. Okay. The car's unlocked. Get in, lock it, call 911."
+      },
+      {
+       "from": "Sharon",
+       "text": "the keys are on the hook in the kitchen. I can't drive it anywhere."
+      },
+      {
+       "from": "Sharon",
+       "text": "the shed's closer. it's dark in there. he'd never know I'm out."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Car. I'll lock it and call 911.",
+       "next": "car"
+      },
+      {
+       "text": "Shed. Not a sound.",
+       "next": "shed"
+      }
+     ]
+    },
+    "under_bed": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "I think he’s in my room!"
+      },
+      {
+       "from": "Darrell",
+       "text": "There’s nobody there!"
+      },
+      {
+       "from": "Sharon",
+       "text": "I can see his feet. boots. right by the bed"
+      },
+      {
+       "from": "Sharon",
+       "text": "they look like your old work boots."
+      },
+      {
+       "from": "Sharon",
+       "text": "Now do you believe me?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Darrell?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Do you believe me now?"
+      },
+      {
+       "from": "Sharon",
+       "text": "Answer me!"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Wait...is that you?",
+       "next": "not_me"
+      },
+      {
+       "text": "Not a sound. I'm staying under here.",
+       "next": "still_here"
+      }
+     ]
+    },
+    "roof": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "I'm on the porch roof."
+      },
+      {
+       "from": "Sharon",
+       "text": "dropped. I'm in the yard. ankle's ok."
+      },
+      {
+       "from": "Darrell",
+       "text": "Go go go."
+      },
+      {
+       "from": "Sharon",
+       "text": "our bedroom light just went on"
+      },
+      {
+       "from": "Sharon",
+       "text": "he's at the window. looking down at the yard"
+      },
+      {
+       "from": "Sharon",
+       "text": "I'm behind the car. he hasn't seen me"
+      },
+      {
+       "from": "Darrell",
+       "text": "The Garzas are half a mile up the road. Their porch light's always on."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Car. I'll lock myself in and call 911.",
+       "next": "spare_key"
+      },
+      {
+       "text": "The Garzas'. Running.",
+       "next": "raccoon"
+      }
+     ]
+    },
+    "car": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "in the car. locked."
+      },
+      {
+       "from": "Sharon",
+       "text": "911 says twenty minutes. the county's huge."
+      },
+      {
+       "from": "Darrell",
+       "text": "I'm leaving work. Thirty minutes."
+      },
+      {
+       "from": "Sharon",
+       "text": "the porch light just went off."
+      },
+      {
+       "from": "Sharon",
+       "text": "someone's on the porch."
+      },
+      {
+       "from": "Sharon",
+       "text": "boots. he's just standing there. looking at the car."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Staying down. The doors are locked.",
+       "next": "spare_key"
+      },
+      {
+       "text": "I'm leaning on the horn. The whole road will hear.",
+       "next": "raccoon"
+      }
+     ]
+    },
+    "shed": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "in the shed. door's shut. there's no lock."
+      },
+      {
+       "from": "Sharon",
+       "text": "it smells like gas and cut grass."
+      },
+      {
+       "from": "Sharon",
+       "text": "the back door just opened."
+      },
+      {
+       "from": "Sharon",
+       "text": "footsteps on the grass. slow."
+      },
+      {
+       "from": "Sharon",
+       "text": "he's at the shed."
+      },
+      {
+       "from": "Sharon",
+       "text": "I can see his boots under the door."
+      },
+      {
+       "from": "Sharon",
+       "text": "they look like your old work boots."
+      },
+      {
+       "from": "Sharon",
+       "text": "Darrell?"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Wait...is that you?",
+       "next": "not_me"
+      },
+      {
+       "text": "Not a sound. I'm staying in here.",
+       "next": "still_here"
+      }
+     ]
+    },
+    "not_me": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "Is this a big joke? I’m hiding for nothing?"
+      },
+      {
+       "from": "Darrell",
+       "text": "Sorry, I had to deal with a customer."
+      },
+      {
+       "from": "Darrell",
+       "text": "Wait…WHAT?"
+      },
+      {
+       "from": "Darrell",
+       "text": "Sharon, are you there?"
+      },
+      {
+       "from": "Darrell",
+       "text": "Sharon?"
+      },
+      {
+       "from": "Darrell",
+       "text": "Answer me!"
+      },
+      {
+       "from": "Darrell",
+       "text": "THAT’S NOT ME!"
+      }
+     ],
+     "ending": "That's Not Me"
+    },
+    "still_here": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "he's walking away."
+      },
+      {
+       "from": "Sharon",
+       "text": "gone."
+      },
+      {
+       "from": "Darrell",
+       "text": "Shar? Sorry, a customer. Stay where you are. I'm leaving work right now."
+      },
+      {
+       "from": "Sharon",
+       "text": "I'm not moving till you're here."
+      },
+      {
+       "from": "Darrell",
+       "text": "I'm home."
+      },
+      {
+       "from": "Darrell",
+       "text": "The front door's locked. The chain's on."
+      },
+      {
+       "from": "Darrell",
+       "text": "From the inside, Shar."
+      }
+     ],
+     "ending": "The Chain"
+    },
+    "spare_key": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "he's walking to the car."
+      },
+      {
+       "from": "Sharon",
+       "text": "he's at my window."
+      },
+      {
+       "from": "Sharon",
+       "text": "he's not even trying the handle."
+      },
+      {
+       "from": "Sharon",
+       "text": "he's holding something up to the glass."
+      },
+      {
+       "from": "Sharon",
+       "text": "our spare keys."
+      },
+      {
+       "from": "Sharon",
+       "text": "Darrell the locks just"
+      }
+     ],
+     "ending": "Spare Key"
+    },
+    "raccoon": {
+     "messages": [
+      {
+       "from": "Sharon",
+       "text": "they're here. two deputies."
+      },
+      {
+       "from": "Darrell",
+       "text": "Thank god. I'm ten minutes out."
+      },
+      {
+       "from": "Sharon",
+       "text": "they went through the whole house. nobody."
+      },
+      {
+       "from": "Sharon",
+       "text": "back door's open. they think he ran into the field."
+      },
+      {
+       "from": "Sharon",
+       "text": "Darrell, the attic hatch is open."
+      },
+      {
+       "from": "Sharon",
+       "text": "there's a sleeping bag up there. food wrappers. my hairbrush."
+      },
+      {
+       "from": "Sharon",
+       "text": "and a little hole drilled in the ceiling. right over our bed."
+      },
+      {
+       "from": "Darrell",
+       "text": "Since when?"
+      },
+      {
+       "from": "Sharon",
+       "text": "the deputy asked how long we've had the raccoon."
+      }
+     ],
+     "ending": "The Raccoon"
+    }
+   }
   }
  ]
 }

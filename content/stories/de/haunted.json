@@ -5,22 +5,36 @@
  "genre": "horror",
  "fear": 4,
  "description": "Für zweihundert Dollar nehmen Carl und David die Wette an, eine Nacht in einem Spukhaus zu verbringen. Spukhäuser gibt es schließlich nicht – sie haben also nichts zu befürchten … oder?",
+ "interactive": true,
  "parts": [
   {
    "prologue": "Das Haus auf dem Marlowe Hill steht seit vierzig Jahren leer. Jeden Herbst wettet irgendwer mit irgendwem, dass er keine Nacht darin durchhält. Kassiert hat noch nie jemand.",
    "left": "David",
    "right": "Carl",
    "wallpaper": [
-    "door",
     "house",
-    "candle",
     "moon",
-    "key",
     "dollar",
-    "clock",
-    "stairs",
-    "wind"
+    "clock"
    ],
+   "wallpaperEndings": {
+    "say_something": [
+     "door",
+     "question"
+    ],
+    "flashlight": [
+     "stairs",
+     "lamp"
+    ],
+    "follow_me": [
+     "keyhole",
+     "wind"
+    ],
+    "collected": [
+     "star",
+     "tree"
+    ]
+   },
    "messages": [
     {
      "from": "David",
@@ -32,7 +46,7 @@
     },
     {
      "from": "Carl",
-     "text": "BILD: SPUKHAUS VON AUSSEN"
+     "text": "schau dir das Haus an. die Hälfte der Fenster ist mit Brettern vernagelt."
     },
     {
      "from": "David",
@@ -55,8 +69,20 @@
      "text": "Hoffentlich."
     },
     {
+     "from": "Carl",
+     "text": "Die Kessler-Brüder haben's '98 versucht. Ray ist bei Sonnenaufgang rausgekommen. Tommy nie."
+    },
+    {
      "from": "David",
-     "text": "Siehst du was."
+     "text": "Das hat sich Eddies Onkel ausgedacht, damit die Wette zieht."
+    },
+    {
+     "from": "Carl",
+     "text": "Sie haben Tommys Taschenlampe auf der Treppe gefunden. Sie war noch an."
+    },
+    {
+     "from": "David",
+     "text": "Siehst du was?"
     },
     {
      "from": "Carl",
@@ -73,6 +99,14 @@
     {
      "from": "Carl",
      "text": "Spaß? Find ich nicht."
+    },
+    {
+     "from": "David",
+     "text": "Und das sind Eddies Regeln, nicht meine. Dachboden und Keller. Bis Sonnenaufgang bleibt jeder in seinem Zimmer, 6:41 Uhr. Wer rausgeht, und wir haben beide verloren."
+    },
+    {
+     "from": "Carl",
+     "text": "Na gut. Aber ich hab hier unten einen Balken. Anrufe brechen dauernd ab. Also schreib mir."
     },
     {
      "from": "David",
@@ -124,6 +158,10 @@
     },
     {
      "from": "David",
+     "text": "Handy hat übrigens 40 %. Ladekabel vergessen lol"
+    },
+    {
+     "from": "David",
      "text": "Bei mir scheint schön der Mond durchs Fenster. Ziemlich cool."
     },
     {
@@ -137,6 +175,10 @@
     {
      "from": "Carl",
      "text": "Bis aufs Handy ist es stockdunkel."
+    },
+    {
+     "from": "David",
+     "text": "Pass übrigens auf die dritte Stufe auf deiner Treppe auf. Die ist morsch."
     },
     {
      "from": "David",
@@ -161,6 +203,22 @@
     {
      "from": "David",
      "text": "200 Dollar, denk dran."
+    },
+    {
+     "from": "Carl",
+     "text": "Ich hab letzte Woche mit Ray Kessler geredet. Er arbeitet jetzt im Baumarkt."
+    },
+    {
+     "from": "David",
+     "text": "Und?"
+    },
+    {
+     "from": "Carl",
+     "text": "Er hat nur eins gesagt. Sucht nicht nacheinander."
+    },
+    {
+     "from": "David",
+     "text": "Gruselig. Schlaf jetzt."
     },
     {
      "from": "David",
@@ -188,7 +246,7 @@
     },
     {
      "from": "Carl",
-     "text": "Sehr witzig."
+     "text": "Was heißt schon komisch."
     },
     {
      "from": "David",
@@ -335,6 +393,22 @@
      "text": "Du bildest dir das ein."
     },
     {
+     "from": "Carl",
+     "text": "Ich bilde mir das nicht ein. Es ist gerade an meinem Hals. warm."
+    },
+    {
+     "from": "Carl",
+     "text": "Das Kellerfenster ist direkt über meiner Pritsche. In zehn Sekunden wär ich draußen."
+    },
+    {
+     "from": "David",
+     "text": "Bitte. Kletter raus, dann sind die 200 Dollar weg."
+    },
+    {
+     "from": "Carl",
+     "text": "Gut. Ich bleib bis 6:41 Uhr liegen. Egal was das ist, ich rühr mich nicht."
+    },
+    {
      "from": "David",
      "text": "2:25 Uhr nachts"
     },
@@ -376,7 +450,7 @@
     },
     {
      "from": "Carl",
-     "text": "Nichts"
+     "text": "Ich sag gar nichts."
     },
     {
      "from": "David",
@@ -480,41 +554,1042 @@
     },
     {
      "from": "Carl",
-     "text": "Ja, gute Idee."
+     "text": "Nein! Bleib in deinem Zimmer. Denk dran, was Ray gesagt hat."
+    },
+    {
+     "from": "David",
+     "text": "ok"
+    },
+    {
+     "from": "David",
+     "text": "ok. Ich bleibe."
+    },
+    {
+     "from": "David",
+     "text": "Tür ist zu. Ich sitz mit dem Rücken dagegen."
     },
     {
      "from": "Carl",
-     "text": "200 Dollar sind das nicht wert."
+     "text": "6:41 Uhr. Vier Stunden. Vier Stunden schaffen wir."
+    },
+    {
+     "from": "David",
+     "text": "3:10 Uhr nachts"
+    },
+    {
+     "from": "David",
+     "text": "Es ist wieder da."
+    },
+    {
+     "from": "David",
+     "text": "Es flüstert unter der Tür durch."
+    },
+    {
+     "from": "David",
+     "text": "Es ist deine Stimme, Carl."
     },
     {
      "from": "Carl",
-     "text": "David?"
+     "text": "Ich lieg auf meiner Pritsche. Ich hab mich nicht bewegt."
+    },
+    {
+     "from": "David",
+     "text": "Es sagt, du bist auf der Kellertreppe gestürzt. Dein Bein ist gebrochen und du kommst nicht hoch."
+    },
+    {
+     "from": "David",
+     "text": "Jetzt weint es. Es weint genau wie du."
+    },
+    {
+     "from": "David",
+     "text": "Ich halt das keine drei Stunden mehr aus. Ich mach auf und schau nach."
     },
     {
      "from": "Carl",
-     "text": "Wo bist du, David?"
+     "text": "Das bin nicht ich. Mach nicht auf. Kissen über die Ohren. Warte auf die Sonne."
+    },
+    {
+     "from": "David",
+     "text": "6:41 Uhr"
+    },
+    {
+     "from": "David",
+     "text": "Die Sonne ist an meiner Wand."
     },
     {
      "from": "Carl",
-     "text": "Bist du das?"
+     "text": "Geh. Langsam, nicht rennen."
+    },
+    {
+     "from": "David",
+     "text": "Ich geh."
+    },
+    {
+     "from": "David",
+     "text": "Bin draußen. Vorgarten."
+    },
+    {
+     "from": "David",
+     "text": "Eddie ist da. Er zählt Zwanziger ab. Sagt, es hat noch nie jemand kassiert."
     },
     {
      "from": "Carl",
-     "text": "David? Sag was."
+     "text": "Sag ihm: nie wieder."
     },
     {
-     "from": "Carl",
-     "text": "Klopf nicht einfach nur."
+     "from": "David",
+     "text": "Carl."
     },
     {
-     "from": "Carl",
-     "text": "Sag was."
+     "from": "David",
+     "text": "Er will wissen, wer der Dritte ist."
     },
     {
-     "from": "Carl",
-     "text": "Bitte."
+     "from": "David",
+     "text": "Der, der hinter mir aus der Tür gekommen ist."
     }
-   ]
+   ],
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "Wie schwer kann das schon sein? Ist doch nur ein altes Haus."
+      },
+      {
+       "from": "Carl",
+       "text": "Ein Spukhaus."
+      },
+      {
+       "from": "Carl",
+       "text": "schau dir das Haus an. die Hälfte der Fenster ist mit Brettern vernagelt."
+      },
+      {
+       "from": "David",
+       "text": "Ist nur ein altes Haus. Wenn wir die ganze Nacht bleiben, kriegen wir 200 Dollar."
+      },
+      {
+       "from": "Carl",
+       "text": "Hier ist noch nie jemand die ganze Nacht geblieben"
+      },
+      {
+       "from": "David",
+       "text": "Weil die Schiss haben."
+      },
+      {
+       "from": "David",
+       "text": "Und es gibt nichts, wovor man Schiss haben muss."
+      },
+      {
+       "from": "Carl",
+       "text": "Hoffentlich."
+      },
+      {
+       "from": "Carl",
+       "text": "Die Kessler-Brüder haben's '98 versucht. Ray ist bei Sonnenaufgang rausgekommen. Tommy nie."
+      },
+      {
+       "from": "David",
+       "text": "Das hat sich Eddies Onkel ausgedacht, damit die Wette zieht."
+      },
+      {
+       "from": "Carl",
+       "text": "Sie haben Tommys Taschenlampe auf der Treppe gefunden. Sie war noch an."
+      },
+      {
+       "from": "David",
+       "text": "Siehst du was?"
+      },
+      {
+       "from": "Carl",
+       "text": "Es ist noch nicht mal Nacht."
+      },
+      {
+       "from": "Carl",
+       "text": "Ich versteh nicht, wieso wir nicht zusammenbleiben können. Wieso musst du ganz oben sein?"
+      },
+      {
+       "from": "David",
+       "text": "So macht’s mehr Spaß."
+      },
+      {
+       "from": "Carl",
+       "text": "Spaß? Find ich nicht."
+      },
+      {
+       "from": "David",
+       "text": "Und das sind Eddies Regeln, nicht meine. Dachboden und Keller. Bis Sonnenaufgang bleibt jeder in seinem Zimmer, 6:41 Uhr. Wer rausgeht, und wir haben beide verloren."
+      },
+      {
+       "from": "Carl",
+       "text": "Na gut. Aber ich hab hier unten einen Balken. Anrufe brechen dauernd ab. Also schreib mir."
+      },
+      {
+       "from": "David",
+       "text": "Du glaubst echt, dass es hier spukt, oder?"
+      },
+      {
+       "from": "Carl",
+       "text": "Ich will einfach kein Risiko eingehen."
+      },
+      {
+       "from": "David",
+       "text": "Na ja, keine Sorge."
+      },
+      {
+       "from": "Carl",
+       "text": "Ich mach mir Sorgen, wenn ich will."
+      },
+      {
+       "from": "David",
+       "text": "Morgen früh kommst du dir richtig blöd vor."
+      },
+      {
+       "from": "Carl",
+       "text": "Falls es ein Morgen gibt."
+      },
+      {
+       "from": "Carl",
+       "text": "21 Uhr"
+      },
+      {
+       "from": "David",
+       "text": "Lebe noch"
+      },
+      {
+       "from": "Carl",
+       "text": "Halt die Klappe."
+      },
+      {
+       "from": "David",
+       "text": "Hab ich dir doch gesagt."
+      },
+      {
+       "from": "Carl",
+       "text": "Es ist erst neun."
+      },
+      {
+       "from": "Carl",
+       "text": "Noch ein langer Weg."
+      },
+      {
+       "from": "David",
+       "text": "Handy hat übrigens 40 %. Ladekabel vergessen lol"
+      },
+      {
+       "from": "David",
+       "text": "Bei mir scheint schön der Mond durchs Fenster. Ziemlich cool."
+      },
+      {
+       "from": "Carl",
+       "text": "Du hast mich in den Keller gesteckt, hier ist es stockdunkel."
+      },
+      {
+       "from": "David",
+       "text": "Ich hab dich nirgendwohin gesteckt."
+      },
+      {
+       "from": "Carl",
+       "text": "Bis aufs Handy ist es stockdunkel."
+      },
+      {
+       "from": "David",
+       "text": "Pass übrigens auf die dritte Stufe auf deiner Treppe auf. Die ist morsch."
+      },
+      {
+       "from": "David",
+       "text": "Ich hab gehört, im Keller gibt’s Ratten."
+      },
+      {
+       "from": "Carl",
+       "text": "Sag so was nicht."
+      },
+      {
+       "from": "David",
+       "text": "Stimmt wahrscheinlich."
+      },
+      {
+       "from": "Carl",
+       "text": "Na, dann erinner mich nicht dran."
+      },
+      {
+       "from": "Carl",
+       "text": "Und ich hab keine Ratten gesehen, nur damit du’s weißt."
+      },
+      {
+       "from": "David",
+       "text": "200 Dollar, denk dran."
+      },
+      {
+       "from": "Carl",
+       "text": "Ich hab letzte Woche mit Ray Kessler geredet. Er arbeitet jetzt im Baumarkt."
+      },
+      {
+       "from": "David",
+       "text": "Und?"
+      },
+      {
+       "from": "Carl",
+       "text": "Er hat nur eins gesagt. Sucht nicht nacheinander."
+      },
+      {
+       "from": "David",
+       "text": "Gruselig. Schlaf jetzt."
+      },
+      {
+       "from": "David",
+       "text": "24 Uhr"
+      },
+      {
+       "from": "David",
+       "text": "Es ist Mitternacht, Carl."
+      },
+      {
+       "from": "Carl",
+       "text": "Ich weiß."
+      },
+      {
+       "from": "David",
+       "text": "Lebst du noch?"
+      },
+      {
+       "from": "Carl",
+       "text": "Sehr witzig."
+      },
+      {
+       "from": "David",
+       "text": "Irgendwas Komisches passiert?"
+      },
+      {
+       "from": "Carl",
+       "text": "Was heißt schon komisch."
+      },
+      {
+       "from": "David",
+       "text": "Siehst du, nichts Komisches."
+      },
+      {
+       "from": "Carl",
+       "text": "Außer deinen kleinen Streichen."
+      },
+      {
+       "from": "Carl",
+       "text": "Glaubst du, ich merk das nicht?"
+      },
+      {
+       "from": "David",
+       "text": "Merkst was nicht?"
+      },
+      {
+       "from": "Carl",
+       "text": "Dass du das bist?"
+      },
+      {
+       "from": "David",
+       "text": "Dass was ich bin?"
+      },
+      {
+       "from": "Carl",
+       "text": "Die ganzen Geräusche, das Klopfen."
+      },
+      {
+       "from": "David",
+       "text": "Du bildest dir was ein."
+      },
+      {
+       "from": "Carl",
+       "text": "Ja, klar. Wie du meinst."
+      },
+      {
+       "from": "David",
+       "text": "Dich nimmt das echt mit."
+      },
+      {
+       "from": "Carl",
+       "text": "Du jagst mir keine Angst ein."
+      },
+      {
+       "from": "David",
+       "text": "Sieht so aus, als würdest du das selber erledigen lol."
+      },
+      {
+       "from": "Carl",
+       "text": "Wohl kaum. Deine Streiche machen mir keine Angst."
+      },
+      {
+       "from": "David",
+       "text": "Du bist so erbärmlich."
+      },
+      {
+       "from": "David",
+       "text": "2 Uhr nachts"
+      },
+      {
+       "from": "Carl",
+       "text": "Okay, du kannst jetzt aufhören."
+      },
+      {
+       "from": "Carl",
+       "text": "David?"
+      },
+      {
+       "from": "David",
+       "text": "Was? Ich versuch zu schlafen."
+      },
+      {
+       "from": "Carl",
+       "text": "Na klar."
+      },
+      {
+       "from": "David",
+       "text": "Was soll ich sonst machen? Es ist zwei Uhr nachts."
+      },
+      {
+       "from": "Carl",
+       "text": "Ach, keine Ahnung. Runterschleichen. An meine Tür klopfen. Mich anpusten."
+      },
+      {
+       "from": "David",
+       "text": "Wär lustig, aber nein lol"
+      },
+      {
+       "from": "Carl",
+       "text": "Tu gar nicht erst so."
+      },
+      {
+       "from": "David",
+       "text": "Ich tu nicht so. Du solltest dich echt mal beruhigen."
+      },
+      {
+       "from": "Carl",
+       "text": "Wird dir das nicht langweilig?"
+      },
+      {
+       "from": "David",
+       "text": "Deshalb schlaf ich ja."
+      },
+      {
+       "from": "Carl",
+       "text": "Ich meine, die ganze Nacht zu versuchen, mir Angst zu machen."
+      },
+      {
+       "from": "David",
+       "text": "Wieso sollte ich das tun? 200 Dollar, weißt du noch? Wenn du gehst, verlieren wir beide."
+      },
+      {
+       "from": "Carl",
+       "text": "Wobei ich nicht weiß, wie du mich anpustest."
+      },
+      {
+       "from": "David",
+       "text": "Ich puste dich nicht an."
+      },
+      {
+       "from": "Carl",
+       "text": "Die Tür ist abgeschlossen."
+      },
+      {
+       "from": "David",
+       "text": "Ich puste dich nicht an."
+      },
+      {
+       "from": "Carl",
+       "text": "Vielleicht gibt’s einen Geheimgang."
+      },
+      {
+       "from": "Carl",
+       "text": "Gibt’s einen?"
+      },
+      {
+       "from": "David",
+       "text": "Du bringst mich hier oben echt zum Lachen. Ich mach gar nichts mit dir."
+      },
+      {
+       "from": "David",
+       "text": "Du bildest dir das ein."
+      },
+      {
+       "from": "Carl",
+       "text": "Ich bilde mir das nicht ein. Es ist gerade an meinem Hals. warm."
+      },
+      {
+       "from": "Carl",
+       "text": "Das Kellerfenster ist direkt über meiner Pritsche. In zehn Sekunden wär ich draußen."
+      },
+      {
+       "from": "David",
+       "text": "Bitte. Kletter raus, dann sind die 200 Dollar weg."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Gut. Ich bleib bis 6:41 Uhr liegen. Egal was das ist, ich rühr mich nicht.",
+       "next": "whisper"
+      },
+      {
+       "text": "Scheiß aufs Geld. Ich geh durchs Fenster.",
+       "next": "yard"
+      }
+     ]
+    },
+    "whisper": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "2:25 Uhr nachts"
+      },
+      {
+       "from": "David",
+       "text": "Sehr witzig."
+      },
+      {
+       "from": "Carl",
+       "text": "Was?"
+      },
+      {
+       "from": "David",
+       "text": "Jetzt kapier ich’s, das ganze Gerede war nur Vorbereitung."
+      },
+      {
+       "from": "Carl",
+       "text": "Wovon redest du?"
+      },
+      {
+       "from": "David",
+       "text": "Alles, was ich angeblich gemacht hab, machst du jetzt mit mir."
+      },
+      {
+       "from": "Carl",
+       "text": "Mach ich nicht. Hör endlich auf mit den Streichen."
+      },
+      {
+       "from": "David",
+       "text": "Was soll das Geflüster?"
+      },
+      {
+       "from": "Carl",
+       "text": "Das was?"
+      },
+      {
+       "from": "David",
+       "text": "Das unheimliche Geflüster. Ich kann hören, was du sagst."
+      },
+      {
+       "from": "Carl",
+       "text": "Ich sag gar nichts."
+      },
+      {
+       "from": "David",
+       "text": "Du stehst direkt vor meiner Tür."
+      },
+      {
+       "from": "David",
+       "text": "Willst offensichtlich einen auf Geist machen."
+      },
+      {
+       "from": "Carl",
+       "text": "Ich bin unten. Im Keller, schon vergessen?"
+      },
+      {
+       "from": "Carl",
+       "text": "Im Gegensatz zu dir schleich ich nicht durch dieses gruselige Haus."
+      },
+      {
+       "from": "David",
+       "text": "Versuch’s gar nicht erst."
+      },
+      {
+       "from": "David",
+       "text": "Du machst es genau jetzt."
+      },
+      {
+       "from": "Carl",
+       "text": "Was mach ich?"
+      },
+      {
+       "from": "David",
+       "text": "Flüstern."
+      },
+      {
+       "from": "Carl",
+       "text": "Tu ich nicht."
+      },
+      {
+       "from": "David",
+       "text": "Das werden wir ja sehen."
+      },
+      {
+       "from": "Carl",
+       "text": "Na gut."
+      },
+      {
+       "from": "David",
+       "text": "Wie hast du das gemacht?"
+      },
+      {
+       "from": "Carl",
+       "text": "Was gemacht?"
+      },
+      {
+       "from": "David",
+       "text": "Wie warst du so schnell weg?"
+      },
+      {
+       "from": "Carl",
+       "text": "Wovon redest du?"
+      },
+      {
+       "from": "David",
+       "text": "Ich hab die Tür aufgemacht."
+      },
+      {
+       "from": "David",
+       "text": "Du hast geflüstert, direkt auf der anderen Seite."
+      },
+      {
+       "from": "David",
+       "text": "Und da ist nichts."
+      },
+      {
+       "from": "David",
+       "text": "Woher wusstest du überhaupt, dass ich aufmache?"
+      },
+      {
+       "from": "Carl",
+       "text": "Ich war nicht da oben."
+      },
+      {
+       "from": "Carl",
+       "text": "Und ich kann nicht vor deiner Tür flüstern, in derselben Sekunde, in der du mich anpustest."
+      },
+      {
+       "from": "David",
+       "text": "Ich hab dich nicht angepustet."
+      },
+      {
+       "from": "Carl",
+       "text": "Und ich hab nicht vor deiner Tür geflüstert."
+      },
+      {
+       "from": "David",
+       "text": "Na, IRGENDWER hat’s getan!"
+      },
+      {
+       "from": "David",
+       "text": "Ich komm runter."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ja, gute Idee.",
+       "next": "knock"
+      },
+      {
+       "text": "Nein! Bleib in deinem Zimmer. Denk dran, was Ray gesagt hat.",
+       "next": "stay_up"
+      }
+     ]
+    },
+    "yard": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "Fenster ist offen. Ich quetsch mich durch."
+      },
+      {
+       "from": "Carl",
+       "text": "Bin draußen. Garten hinterm Haus. Der Mond scheint."
+      },
+      {
+       "from": "Carl",
+       "text": "Komm raus, David. Dein Fenster ist direkt über dem Verandadach."
+      },
+      {
+       "from": "David",
+       "text": "Du gibst AUF? Eddies Kamera hängt direkt an der Veranda."
+      },
+      {
+       "from": "David",
+       "text": "Ich verlier keine 200 Dollar, nur weil du Schiss hast. Ich bleibe."
+      },
+      {
+       "from": "Carl",
+       "text": "Dann wart ich hier draußen."
+      },
+      {
+       "from": "David",
+       "text": "2:25 Uhr nachts"
+      },
+      {
+       "from": "David",
+       "text": "Sehr witzig."
+      },
+      {
+       "from": "David",
+       "text": "Du stehst direkt vor meiner Tür."
+      },
+      {
+       "from": "David",
+       "text": "Willst offensichtlich einen auf Geist machen."
+      },
+      {
+       "from": "Carl",
+       "text": "Ich bin im Garten, David. Schau aus deinem Fenster."
+      },
+      {
+       "from": "David",
+       "text": "Moment."
+      },
+      {
+       "from": "David",
+       "text": "Du stehst unter dem Baum."
+      },
+      {
+       "from": "David",
+       "text": "Wer flüstert dann an meiner Tür?"
+      },
+      {
+       "from": "David",
+       "text": "Es sagt meinen Namen. Mit deiner Stimme."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Mach nicht auf. Bleib im Bett. Ich behalt dein Fenster bis Sonnenaufgang im Auge.",
+       "next": "vigil"
+      },
+      {
+       "text": "Mach nicht auf. Ich komm wieder rein und hol dich.",
+       "next": "back_in"
+      }
+     ]
+    },
+    "knock": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "200 Dollar sind das nicht wert."
+      },
+      {
+       "from": "Carl",
+       "text": "David?"
+      },
+      {
+       "from": "Carl",
+       "text": "Wo bist du, David?"
+      },
+      {
+       "from": "Carl",
+       "text": "Auf der Treppe hat was geknackt. Dann nichts. Jetzt klopft jemand an meine Tür."
+      },
+      {
+       "from": "Carl",
+       "text": "Bist du das?"
+      },
+      {
+       "from": "Carl",
+       "text": "David? Sag was."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Klopf nicht einfach nur.",
+       "next": "say_something"
+      },
+      {
+       "text": "Er ist auf der morschen Stufe gestürzt. Er ist verletzt. Ich mach die Tür auf.",
+       "next": "flashlight"
+      }
+     ]
+    },
+    "stay_up": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "ok"
+      },
+      {
+       "from": "David",
+       "text": "ok. Ich bleibe."
+      },
+      {
+       "from": "David",
+       "text": "Tür ist zu. Ich sitz mit dem Rücken dagegen."
+      },
+      {
+       "from": "Carl",
+       "text": "6:41 Uhr. Vier Stunden. Vier Stunden schaffen wir."
+      },
+      {
+       "from": "David",
+       "text": "3:10 Uhr nachts"
+      },
+      {
+       "from": "David",
+       "text": "Es ist wieder da."
+      },
+      {
+       "from": "David",
+       "text": "Es flüstert unter der Tür durch."
+      },
+      {
+       "from": "David",
+       "text": "Es ist deine Stimme, Carl."
+      },
+      {
+       "from": "Carl",
+       "text": "Ich lieg auf meiner Pritsche. Ich hab mich nicht bewegt."
+      },
+      {
+       "from": "David",
+       "text": "Es sagt, du bist auf der Kellertreppe gestürzt. Dein Bein ist gebrochen und du kommst nicht hoch."
+      },
+      {
+       "from": "David",
+       "text": "Jetzt weint es. Es weint genau wie du."
+      },
+      {
+       "from": "David",
+       "text": "Ich halt das keine drei Stunden mehr aus. Ich mach auf und schau nach."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Das bin nicht ich. Mach nicht auf. Kissen über die Ohren. Warte auf die Sonne.",
+       "next": "collected"
+      },
+      {
+       "text": "Mach nicht auf. Ich komm hoch, dann bist du nicht allein.",
+       "next": "flashlight"
+      }
+     ]
+    },
+    "vigil": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "Ich steh unterm Baum. Ich seh dein Fenster."
+      },
+      {
+       "from": "David",
+       "text": "Es flüstert immer noch."
+      },
+      {
+       "from": "David",
+       "text": "4:30 Uhr"
+      },
+      {
+       "from": "David",
+       "text": "Es hat aufgehört."
+      },
+      {
+       "from": "David",
+       "text": "Zwanzig Minuten. Nichts."
+      },
+      {
+       "from": "David",
+       "text": "Ich glaub, es ist wieder runter."
+      },
+      {
+       "from": "David",
+       "text": "Handy hat 8 %. Wenn es ausgeht, sitz ich hier oben allein im Dunkeln."
+      },
+      {
+       "from": "David",
+       "text": "Ich komm raus, solange es still ist. Bis zur Haustür sind's dreißig Sekunden."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Nein. Warte auf die Sonne. Das sind zwei Stunden.",
+       "next": "collected"
+      },
+      {
+       "text": "Okay. Lauf. Ich halt dir die Haustür auf.",
+       "next": "follow_me"
+      }
+     ]
+    },
+    "back_in": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "Die Haustür ist offen. Ich bin drin."
+      },
+      {
+       "from": "Carl",
+       "text": "Im Flur ist es stockdunkel."
+      },
+      {
+       "from": "David",
+       "text": "Beeil dich."
+      },
+      {
+       "from": "David",
+       "text": "Warte."
+      },
+      {
+       "from": "David",
+       "text": "Ich hör dich auf der Treppe."
+      },
+      {
+       "from": "Carl",
+       "text": "Ich bin nicht auf der Treppe. Ich bin im Flur."
+      },
+      {
+       "from": "David",
+       "text": "Irgendwas kommt hoch. Stufe für Stufe."
+      },
+      {
+       "from": "David",
+       "text": "Jetzt klopft es. An meiner Tür."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ich komm hinter ihm hoch. Licht an. Mach erst auf, wenn ich da bin.",
+       "next": "flashlight"
+      },
+      {
+       "text": "Mach auf und renn dran vorbei. Ich halt die Haustür auf.",
+       "next": "follow_me"
+      }
+     ]
+    },
+    "say_something": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "Sag was."
+      },
+      {
+       "from": "Carl",
+       "text": "Bitte."
+      }
+     ],
+     "ending": "Klopf nicht nur"
+    },
+    "flashlight": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "Hier ist niemand."
+      },
+      {
+       "from": "Carl",
+       "text": "Ich geh hoch."
+      },
+      {
+       "from": "Carl",
+       "text": "Auf der Treppe liegt eine Taschenlampe."
+      },
+      {
+       "from": "Carl",
+       "text": "Alt. Aus Metall. Sie ist an und leuchtet zu mir runter."
+      },
+      {
+       "from": "Carl",
+       "text": "Das ist nicht deine, oder?"
+      },
+      {
+       "from": "Carl",
+       "text": "Auf der Stufe darüber atmet jemand."
+      }
+     ],
+     "ending": "Die Taschenlampe auf der Treppe"
+    },
+    "follow_me": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "Tür ist offen. Hier draußen ist nichts."
+      },
+      {
+       "from": "David",
+       "text": "Ich renne."
+      },
+      {
+       "from": "David",
+       "text": "Treppe."
+      },
+      {
+       "from": "Carl",
+       "text": "Ich seh dein Licht auf dem Absatz."
+      },
+      {
+       "from": "David",
+       "text": "Carl, wieso bist du reingekommen? Du bist direkt vor mir."
+      },
+      {
+       "from": "Carl",
+       "text": "Bin ich nicht. Ich steh an der Haustür."
+      },
+      {
+       "from": "David",
+       "text": "Du gehst runter in den Keller. Warte."
+      },
+      {
+       "from": "Carl",
+       "text": "David, das bin nicht ich"
+      },
+      {
+       "from": "Carl",
+       "text": "David, die Haustür ist HIER"
+      },
+      {
+       "from": "Carl",
+       "text": "Dein Licht geht die Kellertreppe runter."
+      }
+     ],
+     "ending": "Komm mit"
+    },
+    "collected": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "6:41 Uhr"
+      },
+      {
+       "from": "David",
+       "text": "Die Sonne ist an meiner Wand."
+      },
+      {
+       "from": "Carl",
+       "text": "Geh. Langsam, nicht rennen."
+      },
+      {
+       "from": "David",
+       "text": "Ich geh."
+      },
+      {
+       "from": "David",
+       "text": "Bin draußen. Vorgarten."
+      },
+      {
+       "from": "David",
+       "text": "Eddie ist da. Er zählt Zwanziger ab. Sagt, es hat noch nie jemand kassiert."
+      },
+      {
+       "from": "Carl",
+       "text": "Sag ihm: nie wieder."
+      },
+      {
+       "from": "David",
+       "text": "Carl."
+      },
+      {
+       "from": "David",
+       "text": "Er will wissen, wer der Dritte ist."
+      },
+      {
+       "from": "David",
+       "text": "Der, der hinter mir aus der Tür gekommen ist."
+      }
+     ],
+     "ending": "Kassiert"
+    }
+   }
   }
  ]
 }

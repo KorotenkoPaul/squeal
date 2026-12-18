@@ -15,7 +15,7 @@ Rule 8: Harper is never with him on screen. She is found and safe in every endin
 ---
 # Draft 3 (history)
 
-**Setting:** a corn maze at Haverkamp Farm, central Ohio, on a Saturday at about 4:10 p.m. in October, in daylight. Gabby (front desk, Brightline Dental) is in the maze. The reader is Andre, her coworker, who is at his son's soccer game.
+**Setting:** a corn maze at Haverkamp Farm, central Ohio, on a Saturday at about 4:10 p.m. in October, in daylight. Gabby (front desk, Clearwater Dental) is in the maze. The reader is Andre, her coworker, who is at his son's soccer game.
 **Fear:** 3. The threat is to Gabby. Harper (6) is never seen with him, never touched, and is found safe in all 4 endings.
 
 ## Draft 3 — reworked for REVIEW_RULES rule 8 (clarified 2026-12-17)
@@ -70,7 +70,7 @@ start (C1: flag up / follow quietly)
 In `post11`: a shot through the corn stalks at a man's hand pressing the stamp on post 11. No child in frame. Around 5 seconds, daylight.
 
 ## Checked against the batch's avoid-list
-No battery countdown, no dead zone, no fake police, no threat texting from the victim's phone (in *All Twelve* an unknown number texts a photo), no car at night. The reader is a coworker. Brands are fictional (Haverkamp Farm, Brightline Dental).
+No battery countdown, no dead zone, no fake police, no threat texting from the victim's phone (in *All Twelve* an unknown number texts a photo), no car at night. The reader is a coworker. Brands are fictional (Haverkamp Farm, Clearwater Dental).
 
 ---
 ## Earlier drafts (history)

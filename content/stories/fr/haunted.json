@@ -5,22 +5,36 @@
  "genre": "horror",
  "fear": 4,
  "description": "Pour deux cents dollars, Carl et David relèvent le défi de passer la nuit dans une maison hantée. Après tout, les maisons hantées, ça n’existe pas — et ils n’ont rien à craindre… pas vrai ?",
+ "interactive": true,
  "parts": [
   {
    "prologue": "La maison de Marlowe Hill est vide depuis quarante ans. Chaque automne, quelqu’un parie avec quelqu’un d’autre qu’il ne tiendra pas une nuit à l’intérieur. Personne n’a jamais encaissé le pari.",
    "left": "David",
    "right": "Carl",
    "wallpaper": [
-    "door",
     "house",
-    "candle",
     "moon",
-    "key",
     "dollar",
-    "clock",
-    "stairs",
-    "wind"
+    "clock"
    ],
+   "wallpaperEndings": {
+    "say_something": [
+     "door",
+     "question"
+    ],
+    "flashlight": [
+     "stairs",
+     "lamp"
+    ],
+    "follow_me": [
+     "keyhole",
+     "wind"
+    ],
+    "collected": [
+     "star",
+     "tree"
+    ]
+   },
    "messages": [
     {
      "from": "David",
@@ -32,7 +46,7 @@
     },
     {
      "from": "Carl",
-     "text": "PHOTO : EXTÉRIEUR DE LA MAISON HANTÉE"
+     "text": "regarde-moi cette baraque. la moitié des fenêtres sont condamnées."
     },
     {
      "from": "David",
@@ -55,8 +69,20 @@
      "text": "J’espère."
     },
     {
+     "from": "Carl",
+     "text": "Les frères Kessler ont essayé en 98. Ray est ressorti au lever du soleil. Tommy, jamais."
+    },
+    {
      "from": "David",
-     "text": "Tu vois quelque chose."
+     "text": "C'est l'oncle d'Eddie qui a inventé ça pour vendre son pari."
+    },
+    {
+     "from": "Carl",
+     "text": "On a retrouvé la lampe torche de Tommy dans l'escalier. encore allumée."
+    },
+    {
+     "from": "David",
+     "text": "Tu vois quelque chose ?"
     },
     {
      "from": "Carl",
@@ -73,6 +99,14 @@
     {
      "from": "Carl",
      "text": "Marrant ? Je trouve pas."
+    },
+    {
+     "from": "David",
+     "text": "Et c'est les règles d'Eddie, pas les miennes. Grenier et cave. Chacun reste dans sa pièce jusqu'au lever du soleil, 6 h 41. Tu sors, on perd tous les deux."
+    },
+    {
+     "from": "Carl",
+     "text": "ok. mais j'ai une barre de réseau ici. les appels coupent tout le temps. donc écris-moi."
     },
     {
      "from": "David",
@@ -124,6 +158,10 @@
     },
     {
      "from": "David",
+     "text": "Au fait, mon tel est à 40 %. J'ai oublié mon chargeur mdr"
+    },
+    {
+     "from": "David",
      "text": "J’ai un joli clair de lune qui passe par la fenêtre. Plutôt cool."
     },
     {
@@ -137,6 +175,10 @@
     {
      "from": "Carl",
      "text": "À part le téléphone, il fait complètement noir."
+    },
+    {
+     "from": "David",
+     "text": "Au fait, fais gaffe à la troisième marche de ton escalier. Elle est pourrie."
     },
     {
      "from": "David",
@@ -156,11 +198,27 @@
     },
     {
      "from": "Carl",
-     "text": "Et j’ai vu aucun rta, pour info."
+     "text": "Et j’ai vu aucun rat, pour info."
     },
     {
      "from": "David",
      "text": "200 $, oublie pas."
+    },
+    {
+     "from": "Carl",
+     "text": "J'ai parlé à Ray Kessler la semaine dernière. Il bosse à la quincaillerie maintenant."
+    },
+    {
+     "from": "David",
+     "text": "Et ?"
+    },
+    {
+     "from": "Carl",
+     "text": "Il a dit une seule chose. Ne vous cherchez pas l'un l'autre."
+    },
+    {
+     "from": "David",
+     "text": "Flippant. Dors."
     },
     {
      "from": "David",
@@ -188,7 +246,7 @@
     },
     {
      "from": "Carl",
-     "text": "Très drôle."
+     "text": "Définis « bizarre »."
     },
     {
      "from": "David",
@@ -335,6 +393,22 @@
      "text": "Tu te l’imagines."
     },
     {
+     "from": "Carl",
+     "text": "J'imagine rien. c'est sur ma nuque, là, maintenant. tiède."
+    },
+    {
+     "from": "Carl",
+     "text": "le soupirail est juste au-dessus de mon lit de camp. je pourrais être dehors en dix secondes."
+    },
+    {
+     "from": "David",
+     "text": "Vas-y. Sors par là et on perd 200 $."
+    },
+    {
+     "from": "Carl",
+     "text": "Ok. Je reste allongé jusqu'à 6 h 41. Quoi que ce soit, je bouge pas."
+    },
+    {
      "from": "David",
      "text": "2 h 25"
     },
@@ -376,7 +450,7 @@
     },
     {
      "from": "Carl",
-     "text": "Rien"
+     "text": "Je dis rien du tout."
     },
     {
      "from": "David",
@@ -480,41 +554,1042 @@
     },
     {
      "from": "Carl",
-     "text": "Ouais, bonne idée."
+     "text": "Non ! Reste dans ta chambre. Rappelle-toi ce qu'a dit Ray."
+    },
+    {
+     "from": "David",
+     "text": "ok"
+    },
+    {
+     "from": "David",
+     "text": "ok. Je reste."
+    },
+    {
+     "from": "David",
+     "text": "Porte fermée. Je suis assis le dos contre elle."
     },
     {
      "from": "Carl",
-     "text": "200 $, ça vaut pas ça."
+     "text": "6 h 41. quatre heures. on peut tenir quatre heures."
+    },
+    {
+     "from": "David",
+     "text": "3 h 10"
+    },
+    {
+     "from": "David",
+     "text": "C'est revenu."
+    },
+    {
+     "from": "David",
+     "text": "Ça chuchote sous la porte."
+    },
+    {
+     "from": "David",
+     "text": "C'est ta voix, Carl."
     },
     {
      "from": "Carl",
-     "text": "David ?"
+     "text": "Je suis sur mon lit de camp. J'ai pas bougé."
+    },
+    {
+     "from": "David",
+     "text": "Ça dit que t'es tombé dans l'escalier de la cave. Que t'as la jambe cassée et que tu peux pas te relever."
+    },
+    {
+     "from": "David",
+     "text": "Maintenant ça pleure. Ça pleure exactement comme toi."
+    },
+    {
+     "from": "David",
+     "text": "Je peux pas écouter ça trois heures de plus. Je vais ouvrir et regarder."
     },
     {
      "from": "Carl",
-     "text": "T’es où, David ?"
+     "text": "C'est pas moi. N'ouvre pas. Oreiller sur les oreilles. Attends le soleil."
+    },
+    {
+     "from": "David",
+     "text": "6 h 41"
+    },
+    {
+     "from": "David",
+     "text": "Le soleil est sur mon mur."
     },
     {
      "from": "Carl",
-     "text": "C’est toi ?"
+     "text": "vas-y. marche, cours pas."
+    },
+    {
+     "from": "David",
+     "text": "Je marche."
+    },
+    {
+     "from": "David",
+     "text": "Je suis dehors. Pelouse devant."
+    },
+    {
+     "from": "David",
+     "text": "Eddie est là. Il compte des billets de vingt. Il dit que personne a jamais encaissé."
     },
     {
      "from": "Carl",
-     "text": "David ? Dis quelque chose."
+     "text": "dis-lui plus jamais."
     },
     {
-     "from": "Carl",
-     "text": "Frappe pas comme ça."
+     "from": "David",
+     "text": "Carl."
     },
     {
-     "from": "Carl",
-     "text": "Dis quelque chose."
+     "from": "David",
+     "text": "Il veut savoir c'est qui, le troisième."
     },
     {
-     "from": "Carl",
-     "text": "S’il te plaît."
+     "from": "David",
+     "text": "Celui qui est sorti juste derrière moi."
     }
-   ]
+   ],
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "Ça peut pas être si dur. C’est juste une vieille maison."
+      },
+      {
+       "from": "Carl",
+       "text": "Une maison hantée."
+      },
+      {
+       "from": "Carl",
+       "text": "regarde-moi cette baraque. la moitié des fenêtres sont condamnées."
+      },
+      {
+       "from": "David",
+       "text": "C’est juste une vieille maison. Si on reste toute la nuit, on touche 200 $."
+      },
+      {
+       "from": "Carl",
+       "text": "Personne n’est jamais resté ici toute la nuit"
+      },
+      {
+       "from": "David",
+       "text": "Parce qu’ils ont la trouille."
+      },
+      {
+       "from": "David",
+       "text": "Et y a rien à craindre."
+      },
+      {
+       "from": "Carl",
+       "text": "J’espère."
+      },
+      {
+       "from": "Carl",
+       "text": "Les frères Kessler ont essayé en 98. Ray est ressorti au lever du soleil. Tommy, jamais."
+      },
+      {
+       "from": "David",
+       "text": "C'est l'oncle d'Eddie qui a inventé ça pour vendre son pari."
+      },
+      {
+       "from": "Carl",
+       "text": "On a retrouvé la lampe torche de Tommy dans l'escalier. encore allumée."
+      },
+      {
+       "from": "David",
+       "text": "Tu vois quelque chose ?"
+      },
+      {
+       "from": "Carl",
+       "text": "Il fait même pas encore nuit."
+      },
+      {
+       "from": "Carl",
+       "text": "Je vois pas pourquoi on peut pas rester ensemble. Pourquoi faut que tu sois tout là-haut ?"
+      },
+      {
+       "from": "David",
+       "text": "C’est plus marrant."
+      },
+      {
+       "from": "Carl",
+       "text": "Marrant ? Je trouve pas."
+      },
+      {
+       "from": "David",
+       "text": "Et c'est les règles d'Eddie, pas les miennes. Grenier et cave. Chacun reste dans sa pièce jusqu'au lever du soleil, 6 h 41. Tu sors, on perd tous les deux."
+      },
+      {
+       "from": "Carl",
+       "text": "ok. mais j'ai une barre de réseau ici. les appels coupent tout le temps. donc écris-moi."
+      },
+      {
+       "from": "David",
+       "text": "Tu crois vraiment qu’elle est hantée, hein ?"
+      },
+      {
+       "from": "Carl",
+       "text": "Je veux pas prendre de risques."
+      },
+      {
+       "from": "David",
+       "text": "Bon, t’inquiète pas."
+      },
+      {
+       "from": "Carl",
+       "text": "Je m’inquiète si je veux."
+      },
+      {
+       "from": "David",
+       "text": "Tu vas te sentir vraiment con demain matin."
+      },
+      {
+       "from": "Carl",
+       "text": "S’il y a un demain matin."
+      },
+      {
+       "from": "Carl",
+       "text": "21 h"
+      },
+      {
+       "from": "David",
+       "text": "Toujours vivant"
+      },
+      {
+       "from": "Carl",
+       "text": "La ferme."
+      },
+      {
+       "from": "David",
+       "text": "Je te l’avais dit."
+      },
+      {
+       "from": "Carl",
+       "text": "Il est que neuf heures."
+      },
+      {
+       "from": "Carl",
+       "text": "Y a encore du chemin."
+      },
+      {
+       "from": "David",
+       "text": "Au fait, mon tel est à 40 %. J'ai oublié mon chargeur mdr"
+      },
+      {
+       "from": "David",
+       "text": "J’ai un joli clair de lune qui passe par la fenêtre. Plutôt cool."
+      },
+      {
+       "from": "Carl",
+       "text": "Tu m’as mis à la cave, alors ici il fait complètement noir."
+      },
+      {
+       "from": "David",
+       "text": "Je t’ai mis nulle part."
+      },
+      {
+       "from": "Carl",
+       "text": "À part le téléphone, il fait complètement noir."
+      },
+      {
+       "from": "David",
+       "text": "Au fait, fais gaffe à la troisième marche de ton escalier. Elle est pourrie."
+      },
+      {
+       "from": "David",
+       "text": "Il paraît qu’il y a des rats à la cave."
+      },
+      {
+       "from": "Carl",
+       "text": "Dis pas ça."
+      },
+      {
+       "from": "David",
+       "text": "C’est sûrement vrai."
+      },
+      {
+       "from": "Carl",
+       "text": "Bah, me le rappelle pas."
+      },
+      {
+       "from": "Carl",
+       "text": "Et j’ai vu aucun rat, pour info."
+      },
+      {
+       "from": "David",
+       "text": "200 $, oublie pas."
+      },
+      {
+       "from": "Carl",
+       "text": "J'ai parlé à Ray Kessler la semaine dernière. Il bosse à la quincaillerie maintenant."
+      },
+      {
+       "from": "David",
+       "text": "Et ?"
+      },
+      {
+       "from": "Carl",
+       "text": "Il a dit une seule chose. Ne vous cherchez pas l'un l'autre."
+      },
+      {
+       "from": "David",
+       "text": "Flippant. Dors."
+      },
+      {
+       "from": "David",
+       "text": "Minuit"
+      },
+      {
+       "from": "David",
+       "text": "Il est minuit, Carl."
+      },
+      {
+       "from": "Carl",
+       "text": "Je sais."
+      },
+      {
+       "from": "David",
+       "text": "Toujours vivant ?"
+      },
+      {
+       "from": "Carl",
+       "text": "Très drôle."
+      },
+      {
+       "from": "David",
+       "text": "Il s’est passé un truc bizarre ?"
+      },
+      {
+       "from": "Carl",
+       "text": "Définis « bizarre »."
+      },
+      {
+       "from": "David",
+       "text": "Tu vois, rien de bizarre."
+      },
+      {
+       "from": "Carl",
+       "text": "À part tes petites blagues."
+      },
+      {
+       "from": "Carl",
+       "text": "Tu crois que je sais pas ?"
+      },
+      {
+       "from": "David",
+       "text": "Que tu sais pas quoi ?"
+      },
+      {
+       "from": "Carl",
+       "text": "Que c’est toi ?"
+      },
+      {
+       "from": "David",
+       "text": "Que c’est moi quoi ?"
+      },
+      {
+       "from": "Carl",
+       "text": "Tous les bruits, les petits coups."
+      },
+      {
+       "from": "David",
+       "text": "Tu te fais des films."
+      },
+      {
+       "from": "Carl",
+       "text": "Ouais, c’est ça. Si tu le dis."
+      },
+      {
+       "from": "David",
+       "text": "T’as vraiment la frousse."
+      },
+      {
+       "from": "Carl",
+       "text": "Tu vas pas me faire peur."
+      },
+      {
+       "from": "David",
+       "text": "On dirait que tu t’en charges tout seul mdr."
+      },
+      {
+       "from": "Carl",
+       "text": "Tu parles. Tes blagues me font pas peur."
+      },
+      {
+       "from": "David",
+       "text": "T’es trop pathétique."
+      },
+      {
+       "from": "David",
+       "text": "2 h"
+      },
+      {
+       "from": "Carl",
+       "text": "OK, tu peux arrêter maintenant."
+      },
+      {
+       "from": "Carl",
+       "text": "David ?"
+      },
+      {
+       "from": "David",
+       "text": "Quoi ? J’essaie de dormir."
+      },
+      {
+       "from": "Carl",
+       "text": "Mais oui, bien sûr."
+      },
+      {
+       "from": "David",
+       "text": "Qu’est-ce que je ferais d’autre ? Il est deux heures du matin."
+      },
+      {
+       "from": "Carl",
+       "text": "Oh, je sais pas. Descendre en douce. Frapper à ma porte. Me souffler dessus."
+      },
+      {
+       "from": "David",
+       "text": "Ce serait drôle, mais non mdr"
+      },
+      {
+       "from": "Carl",
+       "text": "Fais même pas semblant."
+      },
+      {
+       "from": "David",
+       "text": "Je fais pas semblant. Tu devrais vraiment te calmer."
+      },
+      {
+       "from": "Carl",
+       "text": "Tu t’ennuies pas ?"
+      },
+      {
+       "from": "David",
+       "text": "C’est pour ça que je dors."
+      },
+      {
+       "from": "Carl",
+       "text": "Je veux dire, à essayer de me faire peur toute la nuit."
+      },
+      {
+       "from": "David",
+       "text": "Pourquoi je ferais ça ? 200 $, tu te souviens ? Si tu pars, on perd tous les deux."
+      },
+      {
+       "from": "Carl",
+       "text": "Par contre, je sais pas comment tu fais pour me souffler dessus."
+      },
+      {
+       "from": "David",
+       "text": "Je te souffle pas dessus."
+      },
+      {
+       "from": "Carl",
+       "text": "La porte est fermée à clé."
+      },
+      {
+       "from": "David",
+       "text": "Je te souffle pas dessus."
+      },
+      {
+       "from": "Carl",
+       "text": "Il y a peut-être un passage secret."
+      },
+      {
+       "from": "Carl",
+       "text": "Y en a un ?"
+      },
+      {
+       "from": "David",
+       "text": "Tu me fais rire, là-haut. Je te fais rien du tout."
+      },
+      {
+       "from": "David",
+       "text": "Tu te l’imagines."
+      },
+      {
+       "from": "Carl",
+       "text": "J'imagine rien. c'est sur ma nuque, là, maintenant. tiède."
+      },
+      {
+       "from": "Carl",
+       "text": "le soupirail est juste au-dessus de mon lit de camp. je pourrais être dehors en dix secondes."
+      },
+      {
+       "from": "David",
+       "text": "Vas-y. Sors par là et on perd 200 $."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ok. Je reste allongé jusqu'à 6 h 41. Quoi que ce soit, je bouge pas.",
+       "next": "whisper"
+      },
+      {
+       "text": "Laisse tomber l'argent. Je sors par la fenêtre.",
+       "next": "yard"
+      }
+     ]
+    },
+    "whisper": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "2 h 25"
+      },
+      {
+       "from": "David",
+       "text": "Très drôle."
+      },
+      {
+       "from": "Carl",
+       "text": "Quoi ?"
+      },
+      {
+       "from": "David",
+       "text": "Je comprends maintenant, tout ce que t’as dit, c’était un coup monté."
+      },
+      {
+       "from": "Carl",
+       "text": "De quoi tu parles ?"
+      },
+      {
+       "from": "David",
+       "text": "Tout ce que tu disais que je te faisais, maintenant c’est toi qui me le fais."
+      },
+      {
+       "from": "Carl",
+       "text": "N’importe quoi. Arrête de me faire des blagues, à la fin."
+      },
+      {
+       "from": "David",
+       "text": "C’est quoi, tous ces chuchotements ?"
+      },
+      {
+       "from": "Carl",
+       "text": "Ces quoi ?"
+      },
+      {
+       "from": "David",
+       "text": "Les chuchotements flippants. J’entends ce que tu dis."
+      },
+      {
+       "from": "Carl",
+       "text": "Je dis rien du tout."
+      },
+      {
+       "from": "David",
+       "text": "T’es juste derrière ma porte."
+      },
+      {
+       "from": "David",
+       "text": "À essayer de faire le fantôme, évidemment."
+      },
+      {
+       "from": "Carl",
+       "text": "Je suis en bas. À la cave, tu te souviens ?"
+      },
+      {
+       "from": "Carl",
+       "text": "Moi, contrairement à toi, je me balade pas en douce dans cette maison glauque."
+      },
+      {
+       "from": "David",
+       "text": "Essaie même pas."
+      },
+      {
+       "from": "David",
+       "text": "T’es en train de le faire, là."
+      },
+      {
+       "from": "Carl",
+       "text": "De faire quoi ?"
+      },
+      {
+       "from": "David",
+       "text": "De chuchoter."
+      },
+      {
+       "from": "Carl",
+       "text": "Pas du tout."
+      },
+      {
+       "from": "David",
+       "text": "On va voir."
+      },
+      {
+       "from": "Carl",
+       "text": "Très bien."
+      },
+      {
+       "from": "David",
+       "text": "Comment t’as fait ça ?"
+      },
+      {
+       "from": "Carl",
+       "text": "Fait quoi ?"
+      },
+      {
+       "from": "David",
+       "text": "Comment t’as pu bouger aussi vite ?"
+      },
+      {
+       "from": "Carl",
+       "text": "De quoi tu parles ?"
+      },
+      {
+       "from": "David",
+       "text": "J’ai ouvert la porte."
+      },
+      {
+       "from": "David",
+       "text": "Tu chuchotais, juste de l’autre côté."
+      },
+      {
+       "from": "David",
+       "text": "Et y a rien."
+      },
+      {
+       "from": "David",
+       "text": "Comment tu savais seulement que j’allais l’ouvrir ?"
+      },
+      {
+       "from": "Carl",
+       "text": "J’étais pas là-haut."
+      },
+      {
+       "from": "Carl",
+       "text": "Et je pouvais pas chuchoter derrière ta porte à la seconde même où tu me soufflais dessus."
+      },
+      {
+       "from": "David",
+       "text": "Je te soufflais pas dessus."
+      },
+      {
+       "from": "Carl",
+       "text": "Et moi, je chuchotais pas derrière ta porte."
+      },
+      {
+       "from": "David",
+       "text": "Ben QUELQU’UN le faisait !"
+      },
+      {
+       "from": "David",
+       "text": "Je descends."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ouais, bonne idée.",
+       "next": "knock"
+      },
+      {
+       "text": "Non ! Reste dans ta chambre. Rappelle-toi ce qu'a dit Ray.",
+       "next": "stay_up"
+      }
+     ]
+    },
+    "yard": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "fenêtre ouverte. je me faufile."
+      },
+      {
+       "from": "Carl",
+       "text": "je suis dehors. dans le jardin derrière. y a la lune."
+      },
+      {
+       "from": "Carl",
+       "text": "sors, David. ta fenêtre donne sur le toit du porche."
+      },
+      {
+       "from": "David",
+       "text": "Tu ABANDONNES ? La caméra d'Eddie est juste sur le porche."
+      },
+      {
+       "from": "David",
+       "text": "Je vais pas perdre 200 $ parce que t'as eu la trouille. Je reste."
+      },
+      {
+       "from": "Carl",
+       "text": "alors j'attends dehors."
+      },
+      {
+       "from": "David",
+       "text": "2 h 25"
+      },
+      {
+       "from": "David",
+       "text": "Très drôle."
+      },
+      {
+       "from": "David",
+       "text": "T’es juste derrière ma porte."
+      },
+      {
+       "from": "David",
+       "text": "À essayer de faire le fantôme, évidemment."
+      },
+      {
+       "from": "Carl",
+       "text": "je suis dans le jardin, David. regarde par ta fenêtre."
+      },
+      {
+       "from": "David",
+       "text": "Attends."
+      },
+      {
+       "from": "David",
+       "text": "T'es sous l'arbre."
+      },
+      {
+       "from": "David",
+       "text": "Alors qui chuchote derrière ma porte ?"
+      },
+      {
+       "from": "David",
+       "text": "Ça dit mon nom. Avec ta voix."
+      }
+     ],
+     "choices": [
+      {
+       "text": "N'ouvre pas. Reste au lit. Je surveille ta fenêtre jusqu'au lever du soleil.",
+       "next": "vigil"
+      },
+      {
+       "text": "N'ouvre pas. Je rentre te chercher.",
+       "next": "back_in"
+      }
+     ]
+    },
+    "knock": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "200 $, ça vaut pas ça."
+      },
+      {
+       "from": "Carl",
+       "text": "David ?"
+      },
+      {
+       "from": "Carl",
+       "text": "T’es où, David ?"
+      },
+      {
+       "from": "Carl",
+       "text": "un craquement dans l'escalier. puis plus rien. maintenant quelqu'un frappe à ma porte."
+      },
+      {
+       "from": "Carl",
+       "text": "C’est toi ?"
+      },
+      {
+       "from": "Carl",
+       "text": "David ? Dis quelque chose."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Frappe pas comme ça.",
+       "next": "say_something"
+      },
+      {
+       "text": "Il est tombé sur la marche pourrie. Il est blessé. J'ouvre la porte.",
+       "next": "flashlight"
+      }
+     ]
+    },
+    "stay_up": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "ok"
+      },
+      {
+       "from": "David",
+       "text": "ok. Je reste."
+      },
+      {
+       "from": "David",
+       "text": "Porte fermée. Je suis assis le dos contre elle."
+      },
+      {
+       "from": "Carl",
+       "text": "6 h 41. quatre heures. on peut tenir quatre heures."
+      },
+      {
+       "from": "David",
+       "text": "3 h 10"
+      },
+      {
+       "from": "David",
+       "text": "C'est revenu."
+      },
+      {
+       "from": "David",
+       "text": "Ça chuchote sous la porte."
+      },
+      {
+       "from": "David",
+       "text": "C'est ta voix, Carl."
+      },
+      {
+       "from": "Carl",
+       "text": "Je suis sur mon lit de camp. J'ai pas bougé."
+      },
+      {
+       "from": "David",
+       "text": "Ça dit que t'es tombé dans l'escalier de la cave. Que t'as la jambe cassée et que tu peux pas te relever."
+      },
+      {
+       "from": "David",
+       "text": "Maintenant ça pleure. Ça pleure exactement comme toi."
+      },
+      {
+       "from": "David",
+       "text": "Je peux pas écouter ça trois heures de plus. Je vais ouvrir et regarder."
+      }
+     ],
+     "choices": [
+      {
+       "text": "C'est pas moi. N'ouvre pas. Oreiller sur les oreilles. Attends le soleil.",
+       "next": "collected"
+      },
+      {
+       "text": "N'ouvre pas. Je monte, comme ça t'es pas tout seul.",
+       "next": "flashlight"
+      }
+     ]
+    },
+    "vigil": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "je suis sous l'arbre. je vois ta fenêtre."
+      },
+      {
+       "from": "David",
+       "text": "Ça chuchote toujours."
+      },
+      {
+       "from": "David",
+       "text": "4 h 30"
+      },
+      {
+       "from": "David",
+       "text": "Ça s'est arrêté."
+      },
+      {
+       "from": "David",
+       "text": "Vingt minutes. Rien."
+      },
+      {
+       "from": "David",
+       "text": "Je crois que c'est redescendu."
+      },
+      {
+       "from": "David",
+       "text": "Mon tel est à 8 %. Quand il s'éteint, je suis seul là-haut dans le noir."
+      },
+      {
+       "from": "David",
+       "text": "Je sors tant que c'est calme. La porte d'entrée, c'est trente secondes."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Non. Attends le soleil. C'est deux heures.",
+       "next": "collected"
+      },
+      {
+       "text": "Ok. Cours. Je te tiens la porte d'entrée.",
+       "next": "follow_me"
+      }
+     ]
+    },
+    "back_in": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "la porte d'entrée est pas fermée. je suis dedans."
+      },
+      {
+       "from": "Carl",
+       "text": "le couloir est noir complet."
+      },
+      {
+       "from": "David",
+       "text": "Dépêche."
+      },
+      {
+       "from": "David",
+       "text": "Attends."
+      },
+      {
+       "from": "David",
+       "text": "Je t'entends dans l'escalier."
+      },
+      {
+       "from": "Carl",
+       "text": "je suis pas dans l'escalier. je suis dans le couloir."
+      },
+      {
+       "from": "David",
+       "text": "Quelque chose monte. Une marche à la fois."
+      },
+      {
+       "from": "David",
+       "text": "Maintenant ça frappe. À ma porte."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Je monte derrière. Lampe allumée. N'ouvre pas avant que j'arrive.",
+       "next": "flashlight"
+      },
+      {
+       "text": "Ouvre et cours. Je tiens la porte d'entrée ouverte.",
+       "next": "follow_me"
+      }
+     ]
+    },
+    "say_something": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "Dis quelque chose."
+      },
+      {
+       "from": "Carl",
+       "text": "S’il te plaît."
+      }
+     ],
+     "ending": "Frappe pas comme ça"
+    },
+    "flashlight": {
+     "messages": [
+      {
+       "from": "Carl",
+       "text": "y a personne"
+      },
+      {
+       "from": "Carl",
+       "text": "je monte"
+      },
+      {
+       "from": "Carl",
+       "text": "y a une lampe torche dans l'escalier"
+      },
+      {
+       "from": "Carl",
+       "text": "vieille. en métal. allumée, tournée vers moi"
+      },
+      {
+       "from": "Carl",
+       "text": "c'est pas la tienne hein"
+      },
+      {
+       "from": "Carl",
+       "text": "quelqu'un respire sur la marche au-dessus"
+      }
+     ],
+     "ending": "La lampe dans l'escalier"
+    },
+    "follow_me": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "Porte ouverte. Rien dehors."
+      },
+      {
+       "from": "David",
+       "text": "Je cours."
+      },
+      {
+       "from": "David",
+       "text": "Escalier."
+      },
+      {
+       "from": "Carl",
+       "text": "je vois ta lumière sur le palier."
+      },
+      {
+       "from": "David",
+       "text": "Carl, pourquoi t'es rentré ? T'es juste devant moi."
+      },
+      {
+       "from": "Carl",
+       "text": "non. je suis à la porte d'entrée."
+      },
+      {
+       "from": "David",
+       "text": "Tu descends à la cave. Attends-moi."
+      },
+      {
+       "from": "Carl",
+       "text": "David c'est pas moi"
+      },
+      {
+       "from": "Carl",
+       "text": "David la porte d'entrée est ICI"
+      },
+      {
+       "from": "Carl",
+       "text": "ta lumière descend l'escalier de la cave"
+      }
+     ],
+     "ending": "Suis-moi"
+    },
+    "collected": {
+     "messages": [
+      {
+       "from": "David",
+       "text": "6 h 41"
+      },
+      {
+       "from": "David",
+       "text": "Le soleil est sur mon mur."
+      },
+      {
+       "from": "Carl",
+       "text": "vas-y. marche, cours pas."
+      },
+      {
+       "from": "David",
+       "text": "Je marche."
+      },
+      {
+       "from": "David",
+       "text": "Je suis dehors. Pelouse devant."
+      },
+      {
+       "from": "David",
+       "text": "Eddie est là. Il compte des billets de vingt. Il dit que personne a jamais encaissé."
+      },
+      {
+       "from": "Carl",
+       "text": "dis-lui plus jamais."
+      },
+      {
+       "from": "David",
+       "text": "Carl."
+      },
+      {
+       "from": "David",
+       "text": "Il veut savoir c'est qui, le troisième."
+      },
+      {
+       "from": "David",
+       "text": "Celui qui est sorti juste derrière moi."
+      }
+     ],
+     "ending": "Encaissé"
+    }
+   }
   }
  ]
 }
