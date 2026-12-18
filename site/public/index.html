@@ -33,7 +33,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
 
 /* top bar */
-.top { position: sticky; top: 0; z-index: 20; background: rgba(31,29,54,.94); border-bottom: 1px solid rgba(255,255,255,.05); padding-top: env(safe-area-inset-top, 0px); }
+.top { position: sticky; top: 0; z-index: 20; background: rgba(31,29,54,.94); border-bottom: 1px solid rgba(255,255,255,.05); padding-top: env(safe-area-inset-top, 0px); transition: background-color .35s, border-color .35s; }
+/* over the first screen the bar is see-through, so the eyes have the whole screen */
+.top.clear { background: rgba(31,29,54,0); border-color: transparent; }
 .top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
 .logo img { width: 32px; height: 32px; border-radius: 8px; }
@@ -114,14 +116,22 @@ h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -.02e
 @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
 
 .shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+@media (hover: hover) { .shelf .cover { transition: transform .35s var(--ease), box-shadow .35s; } .shelf .cover:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.35); } }
+/* sections rise in gently as they come into view */
+.rise { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.rise.in { opacity: 1; transform: none; }
 @media (max-width: 900px) { .shelf { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .shelf { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scrollbar-width: none; } .shelf::-webkit-scrollbar { display: none; } .shelf .cover { flex: 0 0 78%; scroll-snap-align: center; } }
 
 .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; color: #cfcbe3; font-weight: 600; }
 .facts span { display: inline-flex; align-items: center; gap: 8px; } .facts span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-.closing { text-align: center; background: var(--deep); }
-.closing .eyes { margin: 0 auto 28px; max-width: 280px; }
+/* the end: the lights go out, only the eyes are left */
+.closing { text-align: center; background: #0d0b19; padding: clamp(90px, 16vw, 170px) 0; }
+.closing .eyes { margin: 0 auto 34px; max-width: min(360px, 76vw); }
+.closing h2, .closing .sub { opacity: 0; transform: translateY(14px); transition: opacity .9s var(--ease) .5s, transform .9s var(--ease) .5s; }
+.closing.lit h2, .closing.lit .sub { opacity: 1; transform: none; }
+.closing.lit .sub { transition-delay: .75s; }
 .closing .cta { justify-content: center; }
 
 footer { background: var(--deep); padding: 36px 0 calc(36px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(255,255,255,.06); color: var(--muted); font-size: 14px; }
@@ -131,43 +141,37 @@ footer .copy { margin-left: auto; }
 
 /* ---------- hero variants ---------- */
 /* B: the owl is watching */
-.hero { min-height: calc(100svh - 60px); display: grid; place-items: center; text-align: center; padding: 40px 0; background: radial-gradient(60% 50% at 50% 38%, #2f2c52, var(--deep) 75%); }
-.hero .eyes { margin: 0 auto 34px; max-width: min(420px, 82vw); }
-.hero { position: relative; overflow: hidden; isolation: isolate; }
-.cue { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center; color: var(--muted); animation: cue 2.4s ease-in-out infinite; }
+/* first screen: the owl's eyes, huge, past the screen's edges; under them Lily's message arrives */
+.hero { position: relative; overflow: hidden; isolation: isolate; min-height: 100svh; margin-top: calc(-60px - env(safe-area-inset-top, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; text-align: center; padding: calc(100px + env(safe-area-inset-top, 0px)) 0 72px;
+  background: radial-gradient(70% 55% at 50% 36%, #34305c, var(--deep) 72%); }
+.hero .wrap { width: 100%; min-width: 0; }
+.hero .eyes { --ew: min(130vw, 900px, calc(120svh - 420px)); width: var(--ew); max-width: none; margin: -4svh 0 0 calc(50% - var(--ew) / 2); }
+.hero .eyes svg { transition: transform .6s var(--ease); }
+.hero h1, .hero .lead, .hero .cta { padding-inline: var(--pad); }
+.hero .lead { margin-inline: auto; max-width: 38ch; }
+.hero .cta { justify-content: center; }
+.teaser { display: inline-flex; align-items: center; gap: 10px; margin: -12px auto 30px; padding: 8px 16px 8px 8px; border-radius: 22px; background: rgba(54,51,90,.92); text-decoration: none; text-align: left; max-width: 92%;
+  box-shadow: 0 10px 30px rgba(0,0,0,.3); animation: pop .4s var(--ease) 1.2s both; transform-origin: 0 100%; }
+.teaser:hover { background: rgba(66,62,108,.95); }
+.teaser .avatar { width: 34px; height: 34px; font-size: 15px; }
+.teaser .tx { display: flex; flex-direction: column; font-size: 15px; line-height: 1.3; }
+.teaser b { font-size: 13px; color: var(--muted); font-weight: 700; }
+.teaser .typing-dots { display: flex; gap: 4px; padding: 6px 0; }
+.teaser .typing-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: dot 1s infinite; }
+.teaser .typing-dots i:nth-child(2) { animation-delay: .15s } .teaser .typing-dots i:nth-child(3) { animation-delay: .3s }
+.teaser .said { display: none; }
+.teaser.done .typing-dots { display: none; } .teaser.done .said { display: block; }
+.teaser::after { content: ""; flex: none; width: 8px; height: 8px; margin-left: 4px; border: solid var(--muted); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.cue { position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center; color: var(--muted); animation: cue 2.4s ease-in-out infinite; }
 .cue svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes cue { 50% { transform: translateY(6px); opacity: .5; } }
-.hero-wall, .teaser { display: none; }
-/* detail options (preview only; the chosen one stays) */
-.d-b .hero { background: radial-gradient(70% 55% at 50% 36%, #34305c, var(--deep) 72%); }
-.d-b .hero { grid-template-columns: minmax(0, 1fr); }
-.d-b .hero .eyes { width: min(130vw, 900px); max-width: none; margin: -4svh 0 10px calc(50% - min(65vw, 450px)); }
-.d-b .hero .wrap { width: 100%; min-width: 0; }
-.d-b .hero h1, .d-b .hero .lead, .d-b .hero .cta { padding-inline: var(--pad); }
-.d-b .hero .eyes svg { transition: transform .6s var(--ease); }
-.d-c .hero-wall { display: block; position: absolute; inset: -280px 0 0; z-index: -1; background-size: 280px 280px; animation: drift 60s linear infinite; opacity: 1; }
-@keyframes drift { to { transform: translateY(280px); } }
-.d-d .teaser, .d-e .teaser { display: inline-flex; align-items: center; gap: 10px; margin: -12px auto 30px; padding: 8px 16px 8px 8px; border-radius: 22px; background: rgba(54,51,90,.9); text-decoration: none; text-align: left; max-width: 92%; box-shadow: 0 10px 30px rgba(0,0,0,.3); animation: pop .4s var(--ease) 1.2s both; }
-.d-d .teaser .avatar, .d-e .teaser .avatar { width: 34px; height: 34px; font-size: 15px; }
-.d-d .teaser .tx, .d-e .teaser .tx { display: flex; flex-direction: column; font-size: 15px; line-height: 1.3; } .d-d .teaser b, .d-e .teaser b { font-size: 13px; color: var(--muted); font-weight: 700; }
-.d-d .teaser .typing-dots, .d-e .teaser .typing-dots { display: flex; gap: 4px; padding: 6px 0; } .d-d .teaser .typing-dots i, .d-e .teaser .typing-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: dot 1s infinite; }
-.d-d .teaser .typing-dots i:nth-child(2), .d-e .teaser .typing-dots i:nth-child(2) { animation-delay: .15s } .d-d .teaser .typing-dots i:nth-child(3), .d-e .teaser .typing-dots i:nth-child(3) { animation-delay: .3s }
-.d-d .teaser .said, .d-e .teaser .said { display: none; }
-.d-d .teaser::after, .d-e .teaser::after { content: ""; flex: none; width: 8px; height: 8px; margin-left: 4px; border: solid var(--muted); border-width: 2px 2px 0 0; transform: rotate(45deg); }
-/* E = D's message under B's big eyes */
-.d-e .hero { background: radial-gradient(70% 55% at 50% 36%, #34305c, var(--deep) 72%); grid-template-columns: minmax(0, 1fr); }
-.d-e .hero .wrap { width: 100%; min-width: 0; }
-.d-e .hero .eyes { width: min(130vw, 900px); max-width: none; margin: -4svh 0 0 calc(50% - min(65vw, 450px)); }
-.d-e .hero h1, .d-e .hero .lead, .d-e .hero .cta { padding-inline: var(--pad); }
-/* short screens (iPhone SE): everything of the first screen, button included, fits without scrolling */
-@media (max-height: 700px) { .cue { display: none; } .hero { padding: 20px 0; } .hero .eyes { margin-bottom: 18px; max-width: min(300px, 70vw); }
-  .d-b .hero .eyes, .d-e .hero .eyes { width: min(100vw, 700px); margin: -2svh 0 0 calc(50% - min(50vw, 350px)); }
-  .hero h1 { font-size: 36px; } .hero .lead { margin-top: 10px; font-size: 16px; } .hero .cta { margin-top: 18px; } .d-d .teaser, .d-e .teaser { margin: -6px auto 16px; } }
-@media (max-height: 620px) { .hero .eyes { max-width: 210px; margin-bottom: 10px; } .d-b .hero .eyes, .d-e .hero .eyes { width: 86vw; margin: 0 0 4px 7vw; }
+/* short screens (iPhone SE): the whole first screen, button included, fits without scrolling */
+@media (max-height: 700px) { .cue { display: none; } .hero { padding: calc(72px + env(safe-area-inset-top, 0px)) 0 20px; }
+  .hero .eyes { --ew: min(100vw, 700px, calc(120svh - 380px)); margin-top: -2svh; }
+  .hero h1 { font-size: 36px; } .hero .lead { margin-top: 10px; font-size: 16px; } .hero .cta { margin-top: 18px; } .teaser { margin: -6px auto 16px; } }
+@media (max-height: 620px) { .hero .eyes { --ew: min(86vw, calc(120svh - 360px)); margin-top: 0; margin-bottom: 4px; }
   .hero h1 { font-size: 31px; } .hero .lead { font-size: 15px; } .hero .cta { margin-top: 14px; } .hero .btn { padding: 12px 20px; }
-  .d-d .teaser, .d-e .teaser { margin: 0 auto 12px; padding: 6px 12px 6px 6px; } .d-d .teaser .tx, .d-e .teaser .tx { font-size: 14px; } }
-.d-d .teaser.done .typing-dots, .d-e .teaser.done .typing-dots { display: none; } .d-d .teaser.done .said, .d-e .teaser.done .said { display: block; }
-.hero .lead { margin-inline: auto; }
+  .teaser { margin: 0 auto 12px; padding: 6px 12px 6px 6px; } .teaser .tx { font-size: 14px; } }
 .hero .cta { justify-content: center; }
 .demo .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
 .demo .chat { justify-self: end; }
@@ -175,6 +179,7 @@ footer .copy { margin-left: auto; }
 
 
 @media (prefers-reduced-motion: reduce) {
+  .rise, .closing h2, .closing .sub { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
@@ -190,7 +195,6 @@ footer .copy { margin-left: auto; }
 
 <main id="top">
   <section class="hero">
-    <div class="hero-wall" aria-hidden="true"></div>
     <div class="wrap">
       <div class="eyes" data-eyes></div>
       <a class="teaser" href="#demo" aria-label="Read the story: Two Knocks"><span class="avatar" aria-hidden="true">L</span><span class="tx"><b>Lily</b><span class="typing-dots"><i></i><i></i><i></i></span><span class="said">someone just knocked on my door. twice.</span></span></a>
@@ -245,6 +249,7 @@ footer .copy { margin-left: auto; }
 
   <section class="closing">
     <div class="wrap">
+      <div class="eyes" data-eyes></div>
       <h2>Don’t read it alone.</h2>
       <p class="sub" style="margin:0 auto">Squeal is coming soon to the App Store.</p>
     </div>
@@ -294,6 +299,18 @@ document.querySelectorAll("[data-cover]").forEach(el => {
 const fit = () => document.querySelectorAll(".cover").forEach(c => { const lt = c.querySelector(".lt"); lt.style.zoom = Math.max(.7, Math.min(1.6, c.clientWidth / 300)).toFixed(3); });
 addEventListener("resize", fit); fit();
 
+/* ---- the bar is see-through while the first screen is in view ---- */
+{ const top = document.querySelector(".top"), hero = document.querySelector(".hero");
+  const heroSeen = new IntersectionObserver(es => top.classList.toggle("clear", es[0].intersectionRatio > .35), { threshold: [0, .35, 1] });
+  heroSeen.observe(hero); }
+/* ---- sections rise in; the end goes dark ---- */
+{ const els = [...document.querySelectorAll("#demo .wrap > *, #how h2, .step, #stories h2, .shelf, .facts")];
+  els.forEach(e => e.classList.add("rise"));
+  const riser = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); riser.unobserve(e.target); } }), { threshold: .15, rootMargin: "0px 0px -8% 0px" });
+  els.forEach(e => riser.observe(e));
+  const end = document.querySelector(".closing");
+  const ender = new IntersectionObserver(es => { if (es[0].isIntersecting) { end.classList.add("lit"); ender.disconnect(); } }, { threshold: .35 });
+  ender.observe(end); }
 /* ---- the owl's eyes, blinking exactly as in the app ---- */
 const S = 360 / 924, U = (x, y) => [(x - 50) * S, (y - 250) * S];
 const EYES = [{ c: U(236.8, 419.8), rot: 30 }, { c: U(787.2, 419.8), rot: -30 }];
@@ -342,17 +359,16 @@ function wallpaper() {
   return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}" fill="none" stroke="#fff" stroke-opacity=".075" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${g}</svg>`)}")`;
 }
 const WALL = wallpaper();
-const D = (new URLSearchParams(location.search).get("d") || location.hash.slice(1) || "a").toLowerCase();
-document.body.classList.add("d-" + D);
-document.querySelector(".hero-wall").style.backgroundImage = WALL;
-/* d-b: the eyes lean a little toward your pointer */
-if (D === "b" && matchMedia("(hover: hover)").matches && !RM) {
+/* the big eyes lean a little toward your pointer (computers only) */
+if (matchMedia("(hover: hover)").matches && !RM) {
   const svg = document.querySelector(".hero .eyes"); let raf = 0, mx = 0, my = 0;
   addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
     if (!raf) raf = requestAnimationFrame(() => { raf = 0; svg.querySelector("svg").style.transform = `translate(${(mx * 18).toFixed(1)}px,${(my * 12).toFixed(1)}px)`; }); }, { passive: true });
 }
-/* d-d: a message arrives under the eyes, typed first, as in the app */
-if (D === "d" || D === "e") setTimeout(() => document.querySelector(".teaser").classList.add("done"), RM ? 0 : 2600);
+/* Lily's message under the eyes: typed first, as in the app */
+setTimeout(() => document.querySelector(".teaser").classList.add("done"), RM ? 0 : 2600);
+/* tapping her message takes you into the chat, and the next message arrives */
+document.querySelector(".teaser").addEventListener("click", () => setTimeout(() => document.querySelector("[data-chat]").next?.(), 900));
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 document.querySelectorAll("[data-chat]").forEach(chat => {
   chat.setAttribute("role", "region"); chat.setAttribute("aria-label", "Two Knocks, a story you can read here");
@@ -408,6 +424,7 @@ document.querySelectorAll("[data-chat]").forEach(chat => {
       e.innerHTML = `<b>The rest is in the app.</b><span>Coming soon to iPhone</span>`; log.append(e); down();
     }
   };
+  chat.next = next;
   chat.querySelector(".tapzone").addEventListener("click", next);
   hint.addEventListener("click", next);
   /* the chat never looks empty: the first two messages are already there, the third comes once it is seen */
