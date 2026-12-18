@@ -1,0 +1,691 @@
+{
+ "id": "letting-go",
+ "title": "Soltar",
+ "author": "Mara Quinn",
+ "genre": "horror",
+ "fear": 3,
+ "description": "En Kestrel House te quitan el móvil en la entrada y te piden que no hables durante diez días. Aun así, Hallie coló uno viejo. En su octava noche le escribe al único desconocido que alguna vez le advirtió sobre ese lugar: la mujer de su turno de hace catorce meses sigue allí, con el lino del personal, tocando la campana de las 4 de la mañana.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Kestrel House es un retiro de silencio de diez días en las Blue Ridge Mountains de Carolina del Norte: sin hablar, sin mirarse a los ojos, sin móviles y sin más voz que la de su fundador, Ansel. El otoño pasado, Wynn rompió allí el silencio el cuarto día, a propósito, y en menos de una hora ya lo habían subido a un autobús. Cuando Hallie preguntó por el lugar en un foro de viajes, él fue el único que contestó. Le dijo que le escribiera si algo le daba mala espina, y que buscara a una mujer llamada Marnie.",
+   "left": "Hallie",
+   "right": "Wynn",
+   "wallpaper": [
+    "envelope",
+    "candle",
+    "tree",
+    "cup"
+   ],
+   "wallpaperEndings": {
+    "gate": [
+     "car",
+     "road"
+    ],
+    "nodded": [
+     "mask",
+     "sms"
+    ],
+    "no_name": [
+     "mailbox",
+     "document"
+    ],
+    "four_am": [
+     "clock",
+     "couch"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "wynn soy hallie. la del foro"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie sigue aquí"
+      },
+      {
+       "from": "Hallie",
+       "text": "ella toca la campana de las 4. trenza gris. lino del personal, y una placa sin nombre. nadie del personal tiene nombre"
+      },
+      {
+       "from": "Wynn",
+       "text": "Hallie, Marnie era una HUÉSPED. hace 14 meses. diez días, igual que yo. me contó que no tenía a nadie esperándola en casa"
+      },
+      {
+       "from": "Hallie",
+       "text": "te escribo desde mi móvil viejo. lo tenía pegado con cinta debajo del lavabo de mi cabaña. estoy en la ducha con el extractor puesto. no podemos hacer ni un ruido"
+      },
+      {
+       "from": "Hallie",
+       "text": "esta noche tocaba Soltar. escribimos cartas de despedida a toda la gente de nuestra vida y las quemamos en la hoguera"
+      },
+      {
+       "from": "Wynn",
+       "text": "¿viste arder TUS cartas?"
+      },
+      {
+       "from": "Hallie",
+       "text": "vi arder papel. por qué"
+      },
+      {
+       "from": "Wynn",
+       "text": "un tío me escribió después de mi post. su hermano estuvo en Kestrel en mayo. un mes después la familia recibió una carta de despedida con su letra, matasellos de Corley Gap. es el pueblo al final de vuestro camino. la policía dijo que es un adulto que dejó una carta"
+      },
+      {
+       "from": "Hallie",
+       "text": "le escribí a mi jefe. a mi casero. a Kels. Ansel nos dijo que fuera definitivo"
+      },
+      {
+       "from": "Wynn",
+       "text": "¿a quién pusiste en la ficha de inscripción? la línea de «quién le espera». yo puse a mi madre, y Ansel me preguntó por ella dos veces"
+      },
+      {
+       "from": "Hallie",
+       "text": "la dejé en blanco. a quién iba a poner"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Rompe el silencio en el desayuno. En voz alta, delante de todos. Yo lo hice el cuarto día y en una hora ya estaba en un autobús.",
+       "next": "speak"
+      },
+      {
+       "text": "Ni un ruido. Esta noche, mientras duermen, entra en la oficina y averigua adónde van de verdad esas cartas.",
+       "next": "office"
+      }
+     ]
+    },
+    "speak": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "7:40. lo hice. me levanté en el desayuno y dije «quiero irme a casa hoy». en voz alta. dos veces"
+      },
+      {
+       "from": "Wynn",
+       "text": "¿¿y??"
+      },
+      {
+       "from": "Hallie",
+       "text": "nadie levantó la vista. Marnie vino y me rellenó el té"
+      },
+      {
+       "from": "Hallie",
+       "text": "Ansel me pasó una de sus tarjetitas. «el octavo día es el más difícil. quédate con ello.»"
+      },
+      {
+       "from": "Hallie",
+       "text": "a ti te mandaron a casa porque tu madre estaba en tu ficha. alguien te esperaba"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie va adonde yo vaya ahora. en el jardín la perdí un segundo. de espaldas todos parecemos iguales con este lino"
+      },
+      {
+       "from": "Hallie",
+       "text": "mi cartera y las llaves del coche están en el único armario cerrado con llave de la oficina. la entrada es solo una cadena. once millas de grava hasta la carretera"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Déjame llamar a la oficina. Le diré a Ansel que soy tu contacto de emergencia y que hoy subo a buscarte.",
+       "next": "contact"
+      },
+      {
+       "text": "Entonces sal por la entrada. Ahora mismo, de día. Si no te escuchan, tampoco pueden pararte. Te espero en la carretera.",
+       "next": "road"
+      }
+     ]
+    },
+    "contact": {
+     "messages": [
+      {
+       "from": "Wynn",
+       "text": "llamé. lo cogió Ansel. la voz más suave que he oído nunca"
+      },
+      {
+       "from": "Wynn",
+       "text": "dijo «qué bonito que alguien la espere». que vaya a la entrada a las cuatro"
+      },
+      {
+       "from": "Hallie",
+       "text": "¿y ya está?"
+      },
+      {
+       "from": "Wynn",
+       "text": "una cosa. los huéspedes que se van hacen antes una meditación de cierre con él. veinte minutos en su oficina. dejas tus cosas en una silla junto a la puerta. «para que se vaya entera»"
+      },
+      {
+       "from": "Wynn",
+       "text": "estoy en el coche. dos horas y media"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie acaba de dejarme una tarjeta en el cojín"
+      },
+      {
+       "from": "Hallie",
+       "text": "«vienen a buscarla. por favor, pase por la oficina a las 15:30.»"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Sáltate la meditación de cierre. Ve a sentarte a la entrada ya, donde todos te vean, y no te muevas hasta que llegue mi coche.",
+       "next": "gate"
+      },
+      {
+       "text": "Haz la meditación de cierre. Veinte minutos. No les des ni una razón para decir que no estás lista para irte.",
+       "next": "nodded"
+      }
+     ]
+    },
+    "road": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "voy andando"
+      },
+      {
+       "from": "Hallie",
+       "text": "nadie me paró. Marnie me acompañó a la entrada y me quitó la cadena"
+      },
+      {
+       "from": "Hallie",
+       "text": "ahora camina a mi lado. sin tocarme. solo camina"
+      },
+      {
+       "from": "Wynn",
+       "text": "estoy en el coche. dos horas y media hasta donde tu camino sale a la carretera"
+      },
+      {
+       "from": "Hallie",
+       "text": "milla 4. va descalza. no me ha mirado ni una vez"
+      },
+      {
+       "from": "Hallie",
+       "text": "hay una furgoneta detrás de nosotras. Kestrel House en la puerta. conduce Ansel"
+      },
+      {
+       "from": "Hallie",
+       "text": "sacó dos tarjetas por la ventanilla. «Marnie, vuelve a casa.» y para mí, «su coche y su cartera están en la casa. deje que la llevemos»"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie se ha parado"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Sube. Tu cartera, tu documentación, tu propio coche. Luego vete de allí como cualquier otro huésped.",
+       "next": "no_name"
+      },
+      {
+       "text": "No subas. Coge a Marnie de la mano y sigue andando. Siete millas más. Pídele que venga contigo.",
+       "next": "four_am"
+      }
+     ]
+    },
+    "office": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "1:20. estoy en la oficina. la puerta ni siquiera estaba cerrada. aquí nada lo está. salvo un armario. ahí están nuestras llaves y carteras"
+      },
+      {
+       "from": "Hallie",
+       "text": "hay una bandeja de correo junto a la puerta. con sello. con dirección. unas cuarenta cartas"
+      },
+      {
+       "from": "Hallie",
+       "text": "las mías están encima del todo. mi letra. «Sr. Pruitt.» «Kels.» no quemaron nada"
+      },
+      {
+       "from": "Hallie",
+       "text": "fichas de inscripción en una carpeta. en la mía hay un pajarito dibujado a lápiz junto a la línea en blanco"
+      },
+      {
+       "from": "Hallie",
+       "text": "la de Marnie, del otoño pasado. línea en blanco. el mismo pajarito"
+      },
+      {
+       "from": "Hallie",
+       "text": "hay alguien en el porche"
+      },
+      {
+       "from": "Wynn",
+       "text": "¿Hallie?"
+      },
+      {
+       "from": "Hallie",
+       "text": "se fue. Marnie creo. solo la reconocí por la trenza. de espaldas todos parecemos iguales con este lino"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fotografíalo todo y déjalo como estaba. A las 8 llamo al sheriff. Un ayudante no puede ignorar cuarenta cartas con sello.",
+       "next": "sheriff"
+      },
+      {
+       "text": "Escríbeme en tu línea en blanco. Wynn, mi número, «viene a recogerla». Así alguien te espera.",
+       "next": "form"
+      }
+     ]
+    },
+    "sheriff": {
+     "messages": [
+      {
+       "from": "Wynn",
+       "text": "llamé a las 8. mandan a un ayudante del sheriff. «a lo largo de la mañana»"
+      },
+      {
+       "from": "Hallie",
+       "text": "meditación de la mañana. todos en la sala. Marnie está en el cojín de al lado"
+      },
+      {
+       "from": "Hallie",
+       "text": "10:52. un coche del sheriff en el aparcamiento"
+      },
+      {
+       "from": "Hallie",
+       "text": "Ansel salió a recibirlo al porche. no ha dicho ni una palabra. solo le dio un montón de sobres"
+      },
+      {
+       "from": "Wynn",
+       "text": "seguro que son tus cartas. «por favor, no me busquéis.»"
+      },
+      {
+       "from": "Hallie",
+       "text": "el ayudante las está leyendo ahí mismo en el porche. asintiendo. nunca me ha visto la cara. si me levanto ahora, toda la sala me ve salir"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie está llorando. sin hacer ruido. solo lágrimas"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Quédate en tu sitio. Pedirá verte, y entonces se lo dices a la cara.",
+       "next": "no_name"
+      },
+      {
+       "text": "Levántate ya. Coge a Marnie de la mano, sal a ese porche y di vuestros dos nombres en voz alta.",
+       "next": "four_am"
+      }
+     ]
+    },
+    "form": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "hecho. «Wynn», tu número, «viene a recogerla». con su lápiz"
+      },
+      {
+       "from": "Hallie",
+       "text": "6:10. hay una tarjeta debajo de mi puerta"
+      },
+      {
+       "from": "Hallie",
+       "text": "«alguien la espera. qué bonito. por favor, traiga a la oficina el teléfono que ha estado usando. se lo devolveremos en la entrada.»"
+      },
+      {
+       "from": "Wynn",
+       "text": "me acaba de llamar un hombre. la voz más suave. me dijo que vaya a mediodía"
+      },
+      {
+       "from": "Wynn",
+       "text": "Hallie, mi número está ahora en tu ficha. así saben que tienes móvil"
+      },
+      {
+       "from": "Hallie",
+       "text": "y antes una meditación de cierre. veinte minutos en su oficina, mis cosas en una silla junto a la puerta. «para que me vaya entera»"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Dales el móvil. Dijeron que te lo devuelven en la entrada. No les des una razón para decir que no estás lista.",
+       "next": "nodded"
+      },
+      {
+       "text": "Quédatelo. No te acerques a esa oficina. Ve a sentarte a la entrada ahora mismo y escríbeme hasta que veas mi coche.",
+       "next": "gate"
+      }
+     ]
+    },
+    "gate": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "en la entrada. sentada en la roca junto a la cadena. el móvil en el regazo, donde todos lo vean"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie vino y se sentó a mi lado con dos tazas de té. la suya no se la bebe"
+      },
+      {
+       "from": "Wynn",
+       "text": "llegando"
+      },
+      {
+       "from": "Hallie",
+       "text": "te veo"
+      },
+      {
+       "from": "Hallie",
+       "text": "dentro. VAMOS. deja mi coche, me da igual"
+      },
+      {
+       "from": "Hallie",
+       "text": "perdona. todavía no consigo obligarme a hablar"
+      },
+      {
+       "from": "Hallie",
+       "text": "esta noche llamo a Kels y a mi jefe. antes de que llegue ninguna carta"
+      },
+      {
+       "from": "Hallie",
+       "text": "no aceleres. solo mira por el retrovisor"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie está rastrillando la grava donde estaban tus ruedas"
+      }
+     ],
+     "ending": "Alguien te espera"
+    },
+    "nodded": {
+     "messages": [
+      {
+       "from": "Wynn",
+       "text": "en la entrada"
+      },
+      {
+       "from": "Wynn",
+       "text": "alguien baja. lino. capucha puesta"
+      },
+      {
+       "from": "Wynn",
+       "text": "dije «¿Hallie?» y asintió. nunca he visto ni una foto tuya"
+      },
+      {
+       "from": "Wynn",
+       "text": "escribió en una tarjeta. «a la estación de autobuses de Corley Gap, por favor.» supongo que sigues con lo del silencio. no pasa nada"
+      },
+      {
+       "from": "Hallie",
+       "text": "wynn. me acaba de dejar salir de la meditación de cierre. no fueron veinte minutos. más de una hora. habla tan suave"
+      },
+      {
+       "from": "Hallie",
+       "text": "después me devolvieron el móvil. estuvo todo el rato en la silla junto a la puerta"
+      },
+      {
+       "from": "Hallie",
+       "text": "quién está en tu coche"
+      },
+      {
+       "from": "Wynn",
+       "text": "tú"
+      },
+      {
+       "from": "Wynn",
+       "text": "te acabo de escribir. aquí dentro no ha vibrado nada"
+      },
+      {
+       "from": "Wynn",
+       "text": "me está mirando. se ha llevado un dedo a los labios"
+      }
+     ],
+     "ending": "Asintió"
+    },
+    "no_name": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "he vuelto a mi cabaña. nadie me ha hecho ni una pregunta"
+      },
+      {
+       "from": "Hallie",
+       "text": "la oficina está cerrada hasta después de la meditación de la tarde. mis llaves están dentro"
+      },
+      {
+       "from": "Hallie",
+       "text": "alguien ha entrado mientras no estaba. una tarjeta de Ansel en la almohada. «sus cartas salieron con el correo de hoy. se sentirá más ligera.»"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie está en mi puerta. con la mano tendida. para el móvil"
+      },
+      {
+       "from": "Hallie",
+       "text": "wynn llegue lo que llegue por correo no soy y"
+      },
+      {
+       "from": "Wynn",
+       "text": "¿Hallie?"
+      },
+      {
+       "from": "Wynn",
+       "text": "??"
+      },
+      {
+       "from": "Wynn",
+       "text": "han pasado tres semanas. Kels también recibió una carta. dice que sonaba igualita a ti"
+      },
+      {
+       "from": "Wynn",
+       "text": "hoy me ha llegado una a mí. matasellos de Corley Gap. tu letra. «por favor no me busques»"
+      },
+      {
+       "from": "Wynn",
+       "text": "tú nunca tuviste mi dirección"
+      }
+     ],
+     "ending": "Sin nombre"
+    },
+    "four_am": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "hemos salido. las dos. ya hace una semana"
+      },
+      {
+       "from": "Hallie",
+       "text": "llamé a Kels y a mi jefe antes de que llegara ninguna carta"
+      },
+      {
+       "from": "Wynn",
+       "text": "¿y Marnie?"
+      },
+      {
+       "from": "Hallie",
+       "text": "ese día dijo su nombre en voz alta. la primera palabra en 14 meses. se le partió la voz en dos"
+      },
+      {
+       "from": "Hallie",
+       "text": "duerme en mi sofá hasta que encuentre un sitio. todavía casi no habla"
+      },
+      {
+       "from": "Hallie",
+       "text": "todas las mañanas a las 4 se levanta. la oigo. va y se queda de pie en la puerta de mi cuarto. como esperando a tocar algo"
+      },
+      {
+       "from": "Hallie",
+       "text": "esta mañana estaba de pie junto a mi cama a oscuras. me había hecho la maleta"
+      },
+      {
+       "from": "Hallie",
+       "text": "susurró «nos han guardado las habitaciones»"
+      }
+     ],
+     "ending": "Las cuatro de la mañana"
+    }
+   },
+   "messages": [
+    {
+     "from": "Hallie",
+     "text": "wynn soy hallie. la del foro"
+    },
+    {
+     "from": "Hallie",
+     "text": "Marnie sigue aquí"
+    },
+    {
+     "from": "Hallie",
+     "text": "ella toca la campana de las 4. trenza gris. lino del personal, y una placa sin nombre. nadie del personal tiene nombre"
+    },
+    {
+     "from": "Wynn",
+     "text": "Hallie, Marnie era una HUÉSPED. hace 14 meses. diez días, igual que yo. me contó que no tenía a nadie esperándola en casa"
+    },
+    {
+     "from": "Hallie",
+     "text": "te escribo desde mi móvil viejo. lo tenía pegado con cinta debajo del lavabo de mi cabaña. estoy en la ducha con el extractor puesto. no podemos hacer ni un ruido"
+    },
+    {
+     "from": "Hallie",
+     "text": "esta noche tocaba Soltar. escribimos cartas de despedida a toda la gente de nuestra vida y las quemamos en la hoguera"
+    },
+    {
+     "from": "Wynn",
+     "text": "¿viste arder TUS cartas?"
+    },
+    {
+     "from": "Hallie",
+     "text": "vi arder papel. por qué"
+    },
+    {
+     "from": "Wynn",
+     "text": "un tío me escribió después de mi post. su hermano estuvo en Kestrel en mayo. un mes después la familia recibió una carta de despedida con su letra, matasellos de Corley Gap. es el pueblo al final de vuestro camino. la policía dijo que es un adulto que dejó una carta"
+    },
+    {
+     "from": "Hallie",
+     "text": "le escribí a mi jefe. a mi casero. a Kels. Ansel nos dijo que fuera definitivo"
+    },
+    {
+     "from": "Wynn",
+     "text": "¿a quién pusiste en la ficha de inscripción? la línea de «quién le espera». yo puse a mi madre, y Ansel me preguntó por ella dos veces"
+    },
+    {
+     "from": "Hallie",
+     "text": "la dejé en blanco. a quién iba a poner"
+    },
+    {
+     "from": "Wynn",
+     "text": "Rompe el silencio en el desayuno. En voz alta, delante de todos. Yo lo hice el cuarto día y en una hora ya estaba en un autobús."
+    },
+    {
+     "from": "Hallie",
+     "text": "7:40. lo hice. me levanté en el desayuno y dije «quiero irme a casa hoy». en voz alta. dos veces"
+    },
+    {
+     "from": "Wynn",
+     "text": "¿¿y??"
+    },
+    {
+     "from": "Hallie",
+     "text": "nadie levantó la vista. Marnie vino y me rellenó el té"
+    },
+    {
+     "from": "Hallie",
+     "text": "Ansel me pasó una de sus tarjetitas. «el octavo día es el más difícil. quédate con ello.»"
+    },
+    {
+     "from": "Hallie",
+     "text": "a ti te mandaron a casa porque tu madre estaba en tu ficha. alguien te esperaba"
+    },
+    {
+     "from": "Hallie",
+     "text": "Marnie va adonde yo vaya ahora. en el jardín la perdí un segundo. de espaldas todos parecemos iguales con este lino"
+    },
+    {
+     "from": "Hallie",
+     "text": "mi cartera y las llaves del coche están en el único armario cerrado con llave de la oficina. la entrada es solo una cadena. once millas de grava hasta la carretera"
+    },
+    {
+     "from": "Wynn",
+     "text": "Entonces sal por la entrada. Ahora mismo, de día. Si no te escuchan, tampoco pueden pararte. Te espero en la carretera."
+    },
+    {
+     "from": "Hallie",
+     "text": "voy andando"
+    },
+    {
+     "from": "Hallie",
+     "text": "nadie me paró. Marnie me acompañó a la entrada y me quitó la cadena"
+    },
+    {
+     "from": "Hallie",
+     "text": "ahora camina a mi lado. sin tocarme. solo camina"
+    },
+    {
+     "from": "Wynn",
+     "text": "estoy en el coche. dos horas y media hasta donde tu camino sale a la carretera"
+    },
+    {
+     "from": "Hallie",
+     "text": "milla 4. va descalza. no me ha mirado ni una vez"
+    },
+    {
+     "from": "Hallie",
+     "text": "hay una furgoneta detrás de nosotras. Kestrel House en la puerta. conduce Ansel"
+    },
+    {
+     "from": "Hallie",
+     "text": "sacó dos tarjetas por la ventanilla. «Marnie, vuelve a casa.» y para mí, «su coche y su cartera están en la casa. deje que la llevemos»"
+    },
+    {
+     "from": "Hallie",
+     "text": "Marnie se ha parado"
+    },
+    {
+     "from": "Wynn",
+     "text": "Sube. Tu cartera, tu documentación, tu propio coche. Luego vete de allí como cualquier otro huésped."
+    },
+    {
+     "from": "Hallie",
+     "text": "he vuelto a mi cabaña. nadie me ha hecho ni una pregunta"
+    },
+    {
+     "from": "Hallie",
+     "text": "la oficina está cerrada hasta después de la meditación de la tarde. mis llaves están dentro"
+    },
+    {
+     "from": "Hallie",
+     "text": "alguien ha entrado mientras no estaba. una tarjeta de Ansel en la almohada. «sus cartas salieron con el correo de hoy. se sentirá más ligera.»"
+    },
+    {
+     "from": "Hallie",
+     "text": "Marnie está en mi puerta. con la mano tendida. para el móvil"
+    },
+    {
+     "from": "Hallie",
+     "text": "wynn llegue lo que llegue por correo no soy y"
+    },
+    {
+     "from": "Wynn",
+     "text": "¿Hallie?"
+    },
+    {
+     "from": "Wynn",
+     "text": "??"
+    },
+    {
+     "from": "Wynn",
+     "text": "han pasado tres semanas. Kels también recibió una carta. dice que sonaba igualita a ti"
+    },
+    {
+     "from": "Wynn",
+     "text": "hoy me ha llegado una a mí. matasellos de Corley Gap. tu letra. «por favor no me busques»"
+    },
+    {
+     "from": "Wynn",
+     "text": "tú nunca tuviste mi dirección"
+    }
+   ]
+  }
+ ]
+}

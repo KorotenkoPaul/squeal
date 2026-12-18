@@ -1,0 +1,691 @@
+{
+ "id": "letting-go",
+ "title": "Letting Go",
+ "author": "Mara Quinn",
+ "genre": "horror",
+ "fear": 3,
+ "description": "Kestrel House takes your phone at the gate and asks you not to speak for ten days. Hallie smuggled in an old one anyway. On her eighth night she texts the only stranger who ever warned her about the place: the woman from his session fourteen months ago is still there, in staff linen, ringing the 4 a.m. bell.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Kestrel House is a ten-day silent retreat in the Blue Ridge Mountains of North Carolina: no talking, no eye contact, no phones, and no voice but its founder Ansel's. Last fall Wynn broke silence there on day four, on purpose, and they had him on a bus within the hour. When Hallie asked about the place on a travel forum, he was the only one who answered. He told her to text him if anything felt off, and to look for a woman named Marnie.",
+   "left": "Hallie",
+   "right": "Wynn",
+   "wallpaper": [
+    "envelope",
+    "candle",
+    "tree",
+    "cup"
+   ],
+   "wallpaperEndings": {
+    "gate": [
+     "car",
+     "road"
+    ],
+    "nodded": [
+     "mask",
+     "sms"
+    ],
+    "no_name": [
+     "mailbox",
+     "document"
+    ],
+    "four_am": [
+     "clock",
+     "couch"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "wynn it's hallie. from the forum"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie is still here"
+      },
+      {
+       "from": "Hallie",
+       "text": "she rings the 4am bell. gray braid. staff linen, and a badge with no name on it. none of the staff have names"
+      },
+      {
+       "from": "Wynn",
+       "text": "Hallie, Marnie was a GUEST. 14 months ago. ten days, same as me. she told me she had nobody to go home to"
+      },
+      {
+       "from": "Hallie",
+       "text": "I'm on my old phone. kept it taped under the sink in my cabin. I'm in the shower stall with the fan on. we're not allowed to make a sound"
+      },
+      {
+       "from": "Hallie",
+       "text": "tonight was Letting Go. we wrote goodbye letters to everyone in our lives and burned them in the fire pit"
+      },
+      {
+       "from": "Wynn",
+       "text": "did you see YOUR letters burn?"
+      },
+      {
+       "from": "Hallie",
+       "text": "I saw paper burn. why"
+      },
+      {
+       "from": "Wynn",
+       "text": "a guy messaged me after my post. his brother did Kestrel in May. a month later the family got a goodbye letter in his handwriting, postmarked Corley Gap. that's the town at the bottom of your road. the police said he's an adult who left a letter"
+      },
+      {
+       "from": "Hallie",
+       "text": "I wrote to my boss. my landlord. Kels. Ansel told us to make it final"
+      },
+      {
+       "from": "Wynn",
+       "text": "who did you put on the intake form? the line that says who's waiting for you. I put my mom, and Ansel asked me about her twice"
+      },
+      {
+       "from": "Hallie",
+       "text": "I left it blank. who would I even put"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Break silence at breakfast. Out loud, in front of everyone. I did it on day four and they had me on a bus in an hour.",
+       "next": "speak"
+      },
+      {
+       "text": "Don't make a sound. Tonight, while they sleep, get into the office and find out where those letters really go.",
+       "next": "office"
+      }
+     ]
+    },
+    "speak": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "7:40. I did it. stood up at breakfast and said 'I want to go home today.' out loud. twice"
+      },
+      {
+       "from": "Wynn",
+       "text": "and??"
+      },
+      {
+       "from": "Hallie",
+       "text": "nobody looked up. Marnie came over and filled my tea"
+      },
+      {
+       "from": "Hallie",
+       "text": "Ansel slid me one of his cards. 'the eighth day is the hardest. stay with it.'"
+      },
+      {
+       "from": "Hallie",
+       "text": "they sent you home because your mom was on your form. someone was waiting for you"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie walks wherever I walk now. I lost her in the garden for a second. from behind we all look the same in this linen"
+      },
+      {
+       "from": "Hallie",
+       "text": "my wallet and car keys are in that one locked cabinet in the office. the gate's just a chain. eleven miles of gravel to the highway"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Let me call the office. I'll tell Ansel I'm your emergency contact and I'm driving up today to get you.",
+       "next": "contact"
+      },
+      {
+       "text": "Then walk out the gate. Right now, in daylight. If they won't hear you, they can't stop you either. I'll meet you at the highway.",
+       "next": "road"
+      }
+     ]
+    },
+    "contact": {
+     "messages": [
+      {
+       "from": "Wynn",
+       "text": "called. Ansel picked up. softest voice I've ever heard"
+      },
+      {
+       "from": "Wynn",
+       "text": "he said 'how lovely that someone's waiting for her.' come to the gate at four"
+      },
+      {
+       "from": "Hallie",
+       "text": "that's it?"
+      },
+      {
+       "from": "Wynn",
+       "text": "one thing. departing guests do a closing sit with him first. twenty minutes in his office. you leave your things on a chair by the door. 'so she leaves whole'"
+      },
+      {
+       "from": "Wynn",
+       "text": "I'm in the car. two and a half hours"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie just put a card on my cushion"
+      },
+      {
+       "from": "Hallie",
+       "text": "'your ride is coming. please come to the office at 3:30.'"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Skip the closing sit. Go sit at the gate now, where they can all see you, and don't move till my car's there.",
+       "next": "gate"
+      },
+      {
+       "text": "Do the closing sit. Twenty minutes. Don't give them one reason to say you're not ready to leave.",
+       "next": "nodded"
+      }
+     ]
+    },
+    "road": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "walking"
+      },
+      {
+       "from": "Hallie",
+       "text": "nobody stopped me. Marnie walked me to the gate and unhooked the chain for me"
+      },
+      {
+       "from": "Hallie",
+       "text": "now she's walking next to me. not touching me. just walking"
+      },
+      {
+       "from": "Wynn",
+       "text": "I'm in the car. two and a half hours to where your road meets the highway"
+      },
+      {
+       "from": "Hallie",
+       "text": "mile 4. she's barefoot. she hasn't looked at me once"
+      },
+      {
+       "from": "Hallie",
+       "text": "there's a van behind us. Kestrel House on the door. Ansel's driving"
+      },
+      {
+       "from": "Hallie",
+       "text": "he held two cards out the window. 'Marnie, come home.' and for me, 'your car and your wallet are at the house. let us drive you to them'"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie stopped walking"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Get in. Your wallet, your ID, your own car. Then drive out of there like any other guest.",
+       "next": "no_name"
+      },
+      {
+       "text": "Don't get in. Take Marnie's hand and keep walking. Seven more miles. Ask her to come with you.",
+       "next": "four_am"
+      }
+     ]
+    },
+    "office": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "1:20. I'm in the office. the door wasn't even locked. nothing here is. except one cabinet. our keys and wallets are in it"
+      },
+      {
+       "from": "Hallie",
+       "text": "there's a mail bin by the door. stamped. addressed. maybe forty letters"
+      },
+      {
+       "from": "Hallie",
+       "text": "mine are right on top. my handwriting. 'Mr. Pruitt.' 'Kels.' they didn't burn anything"
+      },
+      {
+       "from": "Hallie",
+       "text": "intake forms in a binder. mine has a little pencil bird drawn next to the blank line"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie's from last fall. blank line. same little bird"
+      },
+      {
+       "from": "Hallie",
+       "text": "someone on the porch"
+      },
+      {
+       "from": "Wynn",
+       "text": "Hallie?"
+      },
+      {
+       "from": "Hallie",
+       "text": "gone. Marnie I think. I only knew her by the braid. from behind we all look the same in this linen"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Photograph everything and put it back. I'll call the sheriff at 8. A deputy can't ignore forty stamped letters.",
+       "next": "sheriff"
+      },
+      {
+       "text": "Write me on your blank line. Wynn, my number, 'picking her up.' Then someone is waiting for you.",
+       "next": "form"
+      }
+     ]
+    },
+    "sheriff": {
+     "messages": [
+      {
+       "from": "Wynn",
+       "text": "called at 8. they're sending a deputy. 'sometime this morning'"
+      },
+      {
+       "from": "Hallie",
+       "text": "morning sit. everyone's in the hall. Marnie's on the cushion next to mine"
+      },
+      {
+       "from": "Hallie",
+       "text": "10:52. a sheriff's car in the lot"
+      },
+      {
+       "from": "Hallie",
+       "text": "Ansel went out to meet him on the porch. he hasn't said one word. he just handed him a stack of envelopes"
+      },
+      {
+       "from": "Wynn",
+       "text": "bet those are your letters. 'please don't look for me.'"
+      },
+      {
+       "from": "Hallie",
+       "text": "the deputy's reading them right there on the porch. nodding. he's never seen my face. if I get up now the whole hall watches me walk out"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie's crying. no sound. just tears"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Stay in your seat. He'll ask to see you, and then you say it to his face.",
+       "next": "no_name"
+      },
+      {
+       "text": "Get up now. Take Marnie's hand, walk out on that porch, and say both your names out loud.",
+       "next": "four_am"
+      }
+     ]
+    },
+    "form": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "done. 'Wynn,' your number, 'picking her up.' I used their pencil"
+      },
+      {
+       "from": "Hallie",
+       "text": "6:10. there's a card under my door"
+      },
+      {
+       "from": "Hallie",
+       "text": "'someone is waiting for you. how lovely. please bring the phone you have been using to the office. we will return it at the gate.'"
+      },
+      {
+       "from": "Wynn",
+       "text": "a man just called me. the softest voice. he said come at noon"
+      },
+      {
+       "from": "Wynn",
+       "text": "Hallie, my number's on your form now. that's how they know you have a phone"
+      },
+      {
+       "from": "Hallie",
+       "text": "and a closing sit first. twenty minutes in his office, my things on a chair by the door. 'so I leave whole'"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Give them the phone. They said they'll hand it back at the gate. Don't give them a reason to say you're not ready.",
+       "next": "nodded"
+      },
+      {
+       "text": "Keep it. Don't go near that office. Go sit at the gate right now and text me till you see my car.",
+       "next": "gate"
+      }
+     ]
+    },
+    "gate": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "at the gate. sitting on the rock by the chain. phone in my lap where they can all see it"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie came and sat next to me with two cups of tea. she isn't drinking hers"
+      },
+      {
+       "from": "Wynn",
+       "text": "pulling up"
+      },
+      {
+       "from": "Hallie",
+       "text": "I see you"
+      },
+      {
+       "from": "Hallie",
+       "text": "in. GO. leave my car, I don't care"
+      },
+      {
+       "from": "Hallie",
+       "text": "sorry. I can't make myself talk yet"
+      },
+      {
+       "from": "Hallie",
+       "text": "I'm calling Kels and my boss tonight. before any letter gets there"
+      },
+      {
+       "from": "Hallie",
+       "text": "don't speed up. just look in your mirror"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie's raking the gravel where your tires were"
+      }
+     ],
+     "ending": "Someone Waiting"
+    },
+    "nodded": {
+     "messages": [
+      {
+       "from": "Wynn",
+       "text": "at the gate"
+      },
+      {
+       "from": "Wynn",
+       "text": "someone's walking down. linen. hood up"
+      },
+      {
+       "from": "Wynn",
+       "text": "I said 'Hallie?' and she nodded. I've never even seen a picture of you"
+      },
+      {
+       "from": "Wynn",
+       "text": "she wrote on a card. 'bus station in Corley Gap please.' I guess you're still doing the silence thing. that's ok"
+      },
+      {
+       "from": "Hallie",
+       "text": "wynn. he just let me out of the closing sit. it wasn't twenty minutes. over an hour. he talks so soft"
+      },
+      {
+       "from": "Hallie",
+       "text": "they gave my phone back after. it was on the chair by the door the whole time"
+      },
+      {
+       "from": "Hallie",
+       "text": "who is in your car"
+      },
+      {
+       "from": "Wynn",
+       "text": "you are"
+      },
+      {
+       "from": "Wynn",
+       "text": "I just texted you. nothing buzzed in here"
+      },
+      {
+       "from": "Wynn",
+       "text": "she's looking at me. she put a finger to her lips"
+      }
+     ],
+     "ending": "She Nodded"
+    },
+    "no_name": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "I'm back in my cabin. nobody asked me one question"
+      },
+      {
+       "from": "Hallie",
+       "text": "office stays shut till after evening sit. my keys are in there"
+      },
+      {
+       "from": "Hallie",
+       "text": "someone was in here while I was gone. a card on my pillow from Ansel. 'your letters went out with today's mail. you'll feel lighter.'"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie's at my door. holding out her hand. for the phone"
+      },
+      {
+       "from": "Hallie",
+       "text": "wynn whatever comes in the mail it's no"
+      },
+      {
+       "from": "Wynn",
+       "text": "Hallie?"
+      },
+      {
+       "from": "Wynn",
+       "text": "??"
+      },
+      {
+       "from": "Wynn",
+       "text": "it's been three weeks. Kels got a letter too. she says it sounded just like you"
+      },
+      {
+       "from": "Wynn",
+       "text": "one came to me today. postmarked Corley Gap. your handwriting. 'please don't look for me'"
+      },
+      {
+       "from": "Wynn",
+       "text": "you never had my address"
+      }
+     ],
+     "ending": "No Name"
+    },
+    "four_am": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "we're out. both of us. a week now"
+      },
+      {
+       "from": "Hallie",
+       "text": "I called Kels and my boss before any letter got there"
+      },
+      {
+       "from": "Wynn",
+       "text": "and Marnie?"
+      },
+      {
+       "from": "Hallie",
+       "text": "she said her name out loud that day. first word in 14 months. her voice cracked right in half"
+      },
+      {
+       "from": "Hallie",
+       "text": "she's on my couch till she finds a place. she still barely talks"
+      },
+      {
+       "from": "Hallie",
+       "text": "every morning at 4 she gets up. I hear her. she goes and stands at my bedroom door. like she's waiting to ring something"
+      },
+      {
+       "from": "Hallie",
+       "text": "this morning she was standing by my bed in the dark. she'd packed my bag"
+      },
+      {
+       "from": "Hallie",
+       "text": "she whispered 'they kept our rooms'"
+      }
+     ],
+     "ending": "Four A.M."
+    }
+   },
+   "messages": [
+    {
+     "from": "Hallie",
+     "text": "wynn it's hallie. from the forum"
+    },
+    {
+     "from": "Hallie",
+     "text": "Marnie is still here"
+    },
+    {
+     "from": "Hallie",
+     "text": "she rings the 4am bell. gray braid. staff linen, and a badge with no name on it. none of the staff have names"
+    },
+    {
+     "from": "Wynn",
+     "text": "Hallie, Marnie was a GUEST. 14 months ago. ten days, same as me. she told me she had nobody to go home to"
+    },
+    {
+     "from": "Hallie",
+     "text": "I'm on my old phone. kept it taped under the sink in my cabin. I'm in the shower stall with the fan on. we're not allowed to make a sound"
+    },
+    {
+     "from": "Hallie",
+     "text": "tonight was Letting Go. we wrote goodbye letters to everyone in our lives and burned them in the fire pit"
+    },
+    {
+     "from": "Wynn",
+     "text": "did you see YOUR letters burn?"
+    },
+    {
+     "from": "Hallie",
+     "text": "I saw paper burn. why"
+    },
+    {
+     "from": "Wynn",
+     "text": "a guy messaged me after my post. his brother did Kestrel in May. a month later the family got a goodbye letter in his handwriting, postmarked Corley Gap. that's the town at the bottom of your road. the police said he's an adult who left a letter"
+    },
+    {
+     "from": "Hallie",
+     "text": "I wrote to my boss. my landlord. Kels. Ansel told us to make it final"
+    },
+    {
+     "from": "Wynn",
+     "text": "who did you put on the intake form? the line that says who's waiting for you. I put my mom, and Ansel asked me about her twice"
+    },
+    {
+     "from": "Hallie",
+     "text": "I left it blank. who would I even put"
+    },
+    {
+     "from": "Wynn",
+     "text": "Break silence at breakfast. Out loud, in front of everyone. I did it on day four and they had me on a bus in an hour."
+    },
+    {
+     "from": "Hallie",
+     "text": "7:40. I did it. stood up at breakfast and said 'I want to go home today.' out loud. twice"
+    },
+    {
+     "from": "Wynn",
+     "text": "and??"
+    },
+    {
+     "from": "Hallie",
+     "text": "nobody looked up. Marnie came over and filled my tea"
+    },
+    {
+     "from": "Hallie",
+     "text": "Ansel slid me one of his cards. 'the eighth day is the hardest. stay with it.'"
+    },
+    {
+     "from": "Hallie",
+     "text": "they sent you home because your mom was on your form. someone was waiting for you"
+    },
+    {
+     "from": "Hallie",
+     "text": "Marnie walks wherever I walk now. I lost her in the garden for a second. from behind we all look the same in this linen"
+    },
+    {
+     "from": "Hallie",
+     "text": "my wallet and car keys are in that one locked cabinet in the office. the gate's just a chain. eleven miles of gravel to the highway"
+    },
+    {
+     "from": "Wynn",
+     "text": "Then walk out the gate. Right now, in daylight. If they won't hear you, they can't stop you either. I'll meet you at the highway."
+    },
+    {
+     "from": "Hallie",
+     "text": "walking"
+    },
+    {
+     "from": "Hallie",
+     "text": "nobody stopped me. Marnie walked me to the gate and unhooked the chain for me"
+    },
+    {
+     "from": "Hallie",
+     "text": "now she's walking next to me. not touching me. just walking"
+    },
+    {
+     "from": "Wynn",
+     "text": "I'm in the car. two and a half hours to where your road meets the highway"
+    },
+    {
+     "from": "Hallie",
+     "text": "mile 4. she's barefoot. she hasn't looked at me once"
+    },
+    {
+     "from": "Hallie",
+     "text": "there's a van behind us. Kestrel House on the door. Ansel's driving"
+    },
+    {
+     "from": "Hallie",
+     "text": "he held two cards out the window. 'Marnie, come home.' and for me, 'your car and your wallet are at the house. let us drive you to them'"
+    },
+    {
+     "from": "Hallie",
+     "text": "Marnie stopped walking"
+    },
+    {
+     "from": "Wynn",
+     "text": "Get in. Your wallet, your ID, your own car. Then drive out of there like any other guest."
+    },
+    {
+     "from": "Hallie",
+     "text": "I'm back in my cabin. nobody asked me one question"
+    },
+    {
+     "from": "Hallie",
+     "text": "office stays shut till after evening sit. my keys are in there"
+    },
+    {
+     "from": "Hallie",
+     "text": "someone was in here while I was gone. a card on my pillow from Ansel. 'your letters went out with today's mail. you'll feel lighter.'"
+    },
+    {
+     "from": "Hallie",
+     "text": "Marnie's at my door. holding out her hand. for the phone"
+    },
+    {
+     "from": "Hallie",
+     "text": "wynn whatever comes in the mail it's no"
+    },
+    {
+     "from": "Wynn",
+     "text": "Hallie?"
+    },
+    {
+     "from": "Wynn",
+     "text": "??"
+    },
+    {
+     "from": "Wynn",
+     "text": "it's been three weeks. Kels got a letter too. she says it sounded just like you"
+    },
+    {
+     "from": "Wynn",
+     "text": "one came to me today. postmarked Corley Gap. your handwriting. 'please don't look for me'"
+    },
+    {
+     "from": "Wynn",
+     "text": "you never had my address"
+    }
+   ]
+  }
+ ]
+}

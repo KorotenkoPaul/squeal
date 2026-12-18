@@ -1,0 +1,662 @@
+{
+ "id": "shelter-in-place",
+ "title": "Confinement immédiat",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 3,
+ "description": "Nico est entré dans une salle de billard en veste verte et casquette. Deux minutes plus tard, tous les téléphones de la salle ont sonné en même temps avec la même alerte : homme armé à pied, barbe, veste verte, casquette. Maintenant les portes sont verrouillées, trente personnes le fixent, et l’une d’elles porte une arme. L’homme qui l’a désigné est très calme.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Nico est à Fairhaven, dans l’Ohio, pour trois jours de boulot en mars, dans un motel en face de Holloway Billiards, de l’autre côté de Delmar Pike. Le mardi, c’est soir de ligue, mais personne ne voit d’inconvénient à un type de plus avec une bière à la table du coin. Joelle est son amie depuis la fac. Elle est avocate commise d’office, à soixante-dix miles de là, à Columbus.",
+   "left": "Nico",
+   "right": "Joelle",
+   "wallpaper": [
+    "hat",
+    "people",
+    "lock"
+   ],
+   "wallpaperEndings": {
+    "open_hands": [
+     "camera",
+     "star"
+    ],
+    "inch": [
+     "bandage",
+     "phone"
+    ],
+    "green_jacket": [
+     "door",
+     "moon"
+    ],
+    "room_14": [
+     "bath",
+     "keyhole"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "Jo j’ai besoin d’une avocate. tout de suite"
+      },
+      {
+       "from": "Nico",
+       "text": "toute une salle de billard pense que c’est moi qui ai tiré sur un flic"
+      },
+      {
+       "from": "Joelle",
+       "text": "quoi ?? Nico t’es où"
+      },
+      {
+       "from": "Nico",
+       "text": "Fairhaven. Holloway Billiards, en face de mon motel. tous les téléphones ici viennent de sonner en même temps"
+      },
+      {
+       "from": "Nico",
+       "text": "« CONFINEMENT IMMÉDIAT. Coups de feu sur un policier d’État près de Delmar Pike. Suspect à pied, armé. Homme, la trentaine, barbe, veste verte, casquette. »"
+      },
+      {
+       "from": "Joelle",
+       "text": "tu portes la veste verte"
+      },
+      {
+       "from": "Nico",
+       "text": "et la casquette. j’ai descendu Delmar à pied à 21h pour venir ici. sous la pluie"
+      },
+      {
+       "from": "Nico",
+       "text": "le gérant a verrouillé les portes et appelé le 911. il leur a dit qu’ils tenaient le type"
+      },
+      {
+       "from": "Joelle",
+       "text": "ok. quand ils entrent : mains en l’air, ouvertes, vides. dis « je ne suis pas armé ». rien d’autre. ne tends la main vers rien. même pas ton téléphone"
+      },
+      {
+       "from": "Nico",
+       "text": "un gars de la ligue, Kurt, m’a fait vider mes poches sur la table. portefeuille, clé du motel. il est armé. la main dessus. le tel reste à plat là où il le voit, donc je peux pas appeler"
+      },
+      {
+       "from": "Joelle",
+       "text": "qui t’a désigné ?"
+      },
+      {
+       "from": "Nico",
+       "text": "t-shirt gris, du bar. il est debout au-dessus de ma table là"
+      },
+      {
+       "from": "Nico",
+       "text": "Benny le gérant dit qu’il est entré juste après moi. je l’ai pas vu avant qu’il sorte des toilettes, les cheveux trempés"
+      },
+      {
+       "from": "Joelle",
+       "text": "il a une barbe ?"
+      },
+      {
+       "from": "Nico",
+       "text": "ouais. la moitié des mecs ici en ont une. c’est moi qui ai la veste"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Dis-le à Kurt. Doucement. T-shirt gris est entré après toi, qu’il lui demande ses papiers.",
+       "next": "tell"
+      },
+      {
+       "text": "Ne dis rien. Ne le regarde pas. J’appelle la police de Fairhaven.",
+       "next": "quiet"
+      }
+     ]
+    },
+    "tell": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "je lui ai dit. tout bas"
+      },
+      {
+       "from": "Nico",
+       "text": "Kurt lui a demandé ses papiers. il a rigolé. il dit que son portefeuille est dans son pick-up"
+      },
+      {
+       "from": "Joelle",
+       "text": "quel pick-up. il est arrivé trempé"
+      },
+      {
+       "from": "Nico",
+       "text": "tous les tels viennent de vibrer encore. appli d’infos : le suspect se serait peut-être coupé la main gauche sur une clôture"
+      },
+      {
+       "from": "Nico",
+       "text": "Jo. sa main gauche est enroulée dans des serviettes du bar"
+      },
+      {
+       "from": "Nico",
+       "text": "c’est super calme. il dit bouteille de bière. là il va vers les toilettes. lentement"
+      },
+      {
+       "from": "Nico",
+       "text": "Kurt le suit. la main sur son arme"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Rappelle Kurt. Laisse-le partir. Les flics arrivent.",
+       "next": "letgo"
+      },
+      {
+       "text": "Va avec Kurt. Ne le perds pas de vue.",
+       "next": "follow"
+      }
+     ]
+    },
+    "letgo": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "KURT. il s’est arrêté. il est revenu"
+      },
+      {
+       "from": "Nico",
+       "text": "t-shirt gris est pas allé aux toilettes hommes. il est passé par la porte marquée PERSONNEL. Benny l’a vu"
+      },
+      {
+       "from": "Nico",
+       "text": "Benny dit que derrière c’est juste la réserve. machine à glaçons, fûts. la porte de livraison est cadenassée la nuit"
+      },
+      {
+       "from": "Nico",
+       "text": "la porte du personnel a une chaîne aussi. les clés de Benny sont sur le comptoir"
+      },
+      {
+       "from": "Nico",
+       "text": "la machine à glaçons derrière vient de lâcher sa glace. personne travaille là-bas ce soir"
+      },
+      {
+       "from": "Joelle",
+       "text": "il se balade là-derrière"
+      },
+      {
+       "from": "Nico",
+       "text": "des phares sur le parking. plein"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Bouge pas. Mains en l’air. Dis rien.",
+       "next": "open_hands"
+      },
+      {
+       "text": "Mets la chaîne sur cette porte avant qu’il ressorte.",
+       "next": "inch"
+      }
+     ]
+    },
+    "follow": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "j’y vais. Kurt est devant moi. couloir du fond : toilettes, une porte coupe-feu. il est dans les toilettes hommes"
+      },
+      {
+       "from": "Nico",
+       "text": "il est sorti en souriant. il a soulevé son t-shirt. pas d’arme"
+      },
+      {
+       "from": "Joelle",
+       "text": "alors il s’en est débarrassé là-dedans. réservoir des toilettes. poubelle. essuie-mains"
+      },
+      {
+       "from": "Nico",
+       "text": "Kurt me regarde comme si j’avais tout inventé. il dit s’il y a une arme, va la trouver. je suis dans les toilettes hommes"
+      },
+      {
+       "from": "Nico",
+       "text": "il est entré derrière moi. il a tendu le bras devant moi dans les essuie-mains"
+      },
+      {
+       "from": "Joelle",
+       "text": "Nico ??"
+      },
+      {
+       "from": "Nico",
+       "text": "il m’a souri. il est retourné au bar. la main sous son t-shirt. Kurt a rien vu"
+      },
+      {
+       "from": "Nico",
+       "text": "des phares sur le parking. plein"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Retourne aux tables. Mains en l’air. Laisse tomber.",
+       "next": "room_14"
+      },
+      {
+       "text": "Crie-le. Dis à toute la salle qu’il est armé avant que les flics entrent.",
+       "next": "green_jacket"
+      }
+     ]
+    },
+    "quiet": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "ok. je le regarde pas"
+      },
+      {
+       "from": "Joelle",
+       "text": "j’appelle Fairhaven"
+      },
+      {
+       "from": "Nico",
+       "text": "il est revenu au bar. sa main gauche est enroulée dans des serviettes du bar. il la garde sous le comptoir"
+      },
+      {
+       "from": "Nico",
+       "text": "tous les tels ont encore vibré. les infos disent que le type s’est coupé la main gauche sur une clôture"
+      },
+      {
+       "from": "Nico",
+       "text": "personne regarde sa main. tout le monde regarde les miennes"
+      },
+      {
+       "from": "Joelle",
+       "text": "j’ai eu le central. je leur ai tout donné. t-shirt gris, le bar, la main. ils vont transmettre. ils ont pas pu dire si ça arrivera jusqu’aux gars qui entrent"
+      },
+      {
+       "from": "Nico",
+       "text": "il me regarde taper. il vient vers moi. « tu textes qui, mon pote ? »"
+      },
+      {
+       "from": "Nico",
+       "text": "Kurt dit montre-lui ou il le prend"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Montre-lui. Fais l’ennuyé. Passe vite.",
+       "next": "shown"
+      },
+      {
+       "text": "Non. Dis-leur que c’est ton avocate. C’est confidentiel.",
+       "next": "facedown"
+      }
+     ]
+    },
+    "shown": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "je lui montre"
+      },
+      {
+       "from": "Joelle",
+       "text": "Nico ?"
+      },
+      {
+       "from": "Joelle",
+       "text": "t’as commencé à taper. et puis t’as arrêté"
+      },
+      {
+       "from": "Nico",
+       "text": "c’était moi. il me l’a pris des mains. il a remonté tout en haut. il a tout lu. il l’a reposé écran vers le haut. il a dit « vas-y. écris-lui »"
+      },
+      {
+       "from": "Nico",
+       "text": "il retourne pas au bar. il est debout derrière ma chaise"
+      },
+      {
+       "from": "Nico",
+       "text": "des phares sur le parking. plein"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Bouge pas. Mains en l’air quand ils entrent.",
+       "next": "green_jacket"
+      },
+      {
+       "text": "Lève-toi et éloigne-toi de lui. Maintenant.",
+       "next": "inch"
+      }
+     ]
+    },
+    "facedown": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "je leur ai dit. mon avocate. confidentiel"
+      },
+      {
+       "from": "Nico",
+       "text": "Kurt a essayé de le prendre. j’ai pas lâché. Benny lui a crié de reculer"
+      },
+      {
+       "from": "Nico",
+       "text": "il est face contre la table sous ma main"
+      },
+      {
+       "from": "Joelle",
+       "text": "il est où t-shirt gris"
+      },
+      {
+       "from": "Nico",
+       "text": "il était juste au-dessus de ma table tout ce temps. là il est retourné au bar. il a commandé une bière"
+      },
+      {
+       "from": "Joelle",
+       "text": "le central l’a. je sais juste pas si les policiers qui entrent l’ont"
+      },
+      {
+       "from": "Nico",
+       "text": "des phares sur le parking. plein"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Mains en l’air. Dis rien. Fais confiance à l’appel.",
+       "next": "room_14"
+      },
+      {
+       "text": "Mains en l’air. Dis-le une fois : t-shirt gris, au bar.",
+       "next": "open_hands"
+      }
+     ]
+    },
+    "open_hands": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "ils sont entrés. mains en l’air"
+      },
+      {
+       "from": "Joelle",
+       "text": "Nico ?"
+      },
+      {
+       "from": "Nico",
+       "text": "menotté. par terre. ça va"
+      },
+      {
+       "from": "Nico",
+       "text": "ils l’ont eu. arme à la ceinture"
+      },
+      {
+       "from": "Nico",
+       "text": "on m’a enlevé les menottes à 22h15. Benny a sorti la caméra de la porte pour l’inspecteur"
+      },
+      {
+       "from": "Nico",
+       "text": "20h58 moi. 20h59 lui. veste verte, casquette. juste derrière moi sur le parking"
+      },
+      {
+       "from": "Nico",
+       "text": "direct aux toilettes hommes. ressorti en t-shirt. Jo il s’est pas caché ici. il m’a suivi pour que je sois lui"
+      }
+     ],
+     "ending": "Mains ouvertes"
+    },
+    "inch": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "je bouge"
+      },
+      {
+       "from": "Nico",
+       "text": "ils sont entrés"
+      },
+      {
+       "from": "Joelle",
+       "text": "Nico arrête. ARRÊTE DE BOUGER"
+      },
+      {
+       "from": "Joelle",
+       "text": "Nico"
+      },
+      {
+       "from": "Nico",
+       "text": "par terre. un genou dans le dos. les côtes"
+      },
+      {
+       "from": "Nico",
+       "text": "ils l’ont eu aussi. une minute après. le policier qui m’a plaqué est revenu voir comment j’allais"
+      },
+      {
+       "from": "Nico",
+       "text": "il a dit qu’il avait vu un truc noir dans ma main. mon téléphone. il a dit encore un centimètre"
+      }
+     ],
+     "ending": "Encore un centimètre"
+    },
+    "green_jacket": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "ils sont entrés"
+      },
+      {
+       "from": "Nico",
+       "text": "il me tient"
+      },
+      {
+       "from": "Nico",
+       "text": "une arme dans le dos"
+      },
+      {
+       "from": "Joelle",
+       "text": "Nico ??"
+      },
+      {
+       "from": "Joelle",
+       "text": "le central dit qu’ils voient deux hommes à la porte coupe-feu. ils voient la veste"
+      },
+      {
+       "from": "Nico",
+       "text": "il veut que je lève les mains. pour qu’ils regardent la veste"
+      }
+     ],
+     "ending": "Veste verte"
+    },
+    "room_14": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "ils sont entrés. mains en l’air. menotté"
+      },
+      {
+       "from": "Joelle",
+       "text": "dis rien à personne. j’appelle le poste"
+      },
+      {
+       "from": "Nico",
+       "text": "Jo ils m’ont relâché. il est 1h40. ils ont trouvé une veste verte et une casquette dans la poubelle des toilettes hommes. et j’ai pas une égratignure aux mains"
+      },
+      {
+       "from": "Nico",
+       "text": "ils m’ont rendu mon portefeuille. pas de clé de motel. elle était sur la table"
+      },
+      {
+       "from": "Joelle",
+       "text": "il est où t-shirt gris"
+      },
+      {
+       "from": "Nico",
+       "text": "ils ont pris les noms et laissé partir tout le monde à 22h30. l’accueil du motel dit que ma clé a ouvert la chambre 14 à 22h41"
+      },
+      {
+       "from": "Nico",
+       "text": "les flics viennent d’entrer. mes fringues ont disparu. mon rasoir est dans le lavabo. il correspond plus au signalement"
+      }
+     ],
+     "ending": "Chambre 14"
+    }
+   },
+   "messages": [
+    {
+     "from": "Nico",
+     "text": "Jo j’ai besoin d’une avocate. tout de suite"
+    },
+    {
+     "from": "Nico",
+     "text": "toute une salle de billard pense que c’est moi qui ai tiré sur un flic"
+    },
+    {
+     "from": "Joelle",
+     "text": "quoi ?? Nico t’es où"
+    },
+    {
+     "from": "Nico",
+     "text": "Fairhaven. Holloway Billiards, en face de mon motel. tous les téléphones ici viennent de sonner en même temps"
+    },
+    {
+     "from": "Nico",
+     "text": "« CONFINEMENT IMMÉDIAT. Coups de feu sur un policier d’État près de Delmar Pike. Suspect à pied, armé. Homme, la trentaine, barbe, veste verte, casquette. »"
+    },
+    {
+     "from": "Joelle",
+     "text": "tu portes la veste verte"
+    },
+    {
+     "from": "Nico",
+     "text": "et la casquette. j’ai descendu Delmar à pied à 21h pour venir ici. sous la pluie"
+    },
+    {
+     "from": "Nico",
+     "text": "le gérant a verrouillé les portes et appelé le 911. il leur a dit qu’ils tenaient le type"
+    },
+    {
+     "from": "Joelle",
+     "text": "ok. quand ils entrent : mains en l’air, ouvertes, vides. dis « je ne suis pas armé ». rien d’autre. ne tends la main vers rien. même pas ton téléphone"
+    },
+    {
+     "from": "Nico",
+     "text": "un gars de la ligue, Kurt, m’a fait vider mes poches sur la table. portefeuille, clé du motel. il est armé. la main dessus. le tel reste à plat là où il le voit, donc je peux pas appeler"
+    },
+    {
+     "from": "Joelle",
+     "text": "qui t’a désigné ?"
+    },
+    {
+     "from": "Nico",
+     "text": "t-shirt gris, du bar. il est debout au-dessus de ma table là"
+    },
+    {
+     "from": "Nico",
+     "text": "Benny le gérant dit qu’il est entré juste après moi. je l’ai pas vu avant qu’il sorte des toilettes, les cheveux trempés"
+    },
+    {
+     "from": "Joelle",
+     "text": "il a une barbe ?"
+    },
+    {
+     "from": "Nico",
+     "text": "ouais. la moitié des mecs ici en ont une. c’est moi qui ai la veste"
+    },
+    {
+     "from": "Joelle",
+     "text": "Dis-le à Kurt. Doucement. T-shirt gris est entré après toi, qu’il lui demande ses papiers."
+    },
+    {
+     "from": "Nico",
+     "text": "je lui ai dit. tout bas"
+    },
+    {
+     "from": "Nico",
+     "text": "Kurt lui a demandé ses papiers. il a rigolé. il dit que son portefeuille est dans son pick-up"
+    },
+    {
+     "from": "Joelle",
+     "text": "quel pick-up. il est arrivé trempé"
+    },
+    {
+     "from": "Nico",
+     "text": "tous les tels viennent de vibrer encore. appli d’infos : le suspect se serait peut-être coupé la main gauche sur une clôture"
+    },
+    {
+     "from": "Nico",
+     "text": "Jo. sa main gauche est enroulée dans des serviettes du bar"
+    },
+    {
+     "from": "Nico",
+     "text": "c’est super calme. il dit bouteille de bière. là il va vers les toilettes. lentement"
+    },
+    {
+     "from": "Nico",
+     "text": "Kurt le suit. la main sur son arme"
+    },
+    {
+     "from": "Joelle",
+     "text": "Va avec Kurt. Ne le perds pas de vue."
+    },
+    {
+     "from": "Nico",
+     "text": "j’y vais. Kurt est devant moi. couloir du fond : toilettes, une porte coupe-feu. il est dans les toilettes hommes"
+    },
+    {
+     "from": "Nico",
+     "text": "il est sorti en souriant. il a soulevé son t-shirt. pas d’arme"
+    },
+    {
+     "from": "Joelle",
+     "text": "alors il s’en est débarrassé là-dedans. réservoir des toilettes. poubelle. essuie-mains"
+    },
+    {
+     "from": "Nico",
+     "text": "Kurt me regarde comme si j’avais tout inventé. il dit s’il y a une arme, va la trouver. je suis dans les toilettes hommes"
+    },
+    {
+     "from": "Nico",
+     "text": "il est entré derrière moi. il a tendu le bras devant moi dans les essuie-mains"
+    },
+    {
+     "from": "Joelle",
+     "text": "Nico ??"
+    },
+    {
+     "from": "Nico",
+     "text": "il m’a souri. il est retourné au bar. la main sous son t-shirt. Kurt a rien vu"
+    },
+    {
+     "from": "Nico",
+     "text": "des phares sur le parking. plein"
+    },
+    {
+     "from": "Joelle",
+     "text": "Retourne aux tables. Mains en l’air. Laisse tomber."
+    },
+    {
+     "from": "Nico",
+     "text": "ils sont entrés. mains en l’air. menotté"
+    },
+    {
+     "from": "Joelle",
+     "text": "dis rien à personne. j’appelle le poste"
+    },
+    {
+     "from": "Nico",
+     "text": "Jo ils m’ont relâché. il est 1h40. ils ont trouvé une veste verte et une casquette dans la poubelle des toilettes hommes. et j’ai pas une égratignure aux mains"
+    },
+    {
+     "from": "Nico",
+     "text": "ils m’ont rendu mon portefeuille. pas de clé de motel. elle était sur la table"
+    },
+    {
+     "from": "Joelle",
+     "text": "il est où t-shirt gris"
+    },
+    {
+     "from": "Nico",
+     "text": "ils ont pris les noms et laissé partir tout le monde à 22h30. l’accueil du motel dit que ma clé a ouvert la chambre 14 à 22h41"
+    },
+    {
+     "from": "Nico",
+     "text": "les flics viennent d’entrer. mes fringues ont disparu. mon rasoir est dans le lavabo. il correspond plus au signalement"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,662 @@
+{
+ "id": "shelter-in-place",
+ "title": "Nicht das Gebäude verlassen",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 3,
+ "description": "Nico kam in einer grünen Jacke und einer Baseballkappe in eine Billardhalle. Zwei Minuten später ging auf jedem Handy im Laden dieselbe Warnung los: bewaffneter Mann zu Fuß, Bart, grüne Jacke, Baseballkappe. Jetzt sind die Türen zu, dreißig Leute starren ihn an, und einer davon trägt eine Waffe. Der Mann, der auf ihn gezeigt hat, ist sehr ruhig.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Nico ist im März für drei Arbeitstage in Fairhaven, Ohio, in einem Motel gegenüber von Holloway Billiards auf der anderen Seite der Delmar Pike. Dienstag ist Ligaabend, aber keinen stört ein Typ mehr mit einem Bier am Ecktisch. Joelle ist seit dem College mit ihm befreundet. Sie ist Pflichtverteidigerin, siebzig Meilen entfernt in Columbus.",
+   "left": "Nico",
+   "right": "Joelle",
+   "wallpaper": [
+    "hat",
+    "people",
+    "lock"
+   ],
+   "wallpaperEndings": {
+    "open_hands": [
+     "camera",
+     "star"
+    ],
+    "inch": [
+     "bandage",
+     "phone"
+    ],
+    "green_jacket": [
+     "door",
+     "moon"
+    ],
+    "room_14": [
+     "bath",
+     "keyhole"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "Jo ich brauch eine anwältin. sofort"
+      },
+      {
+       "from": "Nico",
+       "text": "eine ganze billardhalle hält mich für den typen, der auf einen cop geschossen hat"
+      },
+      {
+       "from": "Joelle",
+       "text": "was?? Nico wo bist du"
+      },
+      {
+       "from": "Nico",
+       "text": "Fairhaven. Holloway Billiards, gegenüber von meinem motel. hier sind grad alle handys gleichzeitig losgegangen"
+      },
+      {
+       "from": "Nico",
+       "text": "„NICHT DAS GEBÄUDE VERLASSEN. Schüsse auf einen State Trooper nahe Delmar Pike. Verdächtiger zu Fuß, bewaffnet. Männlich, 30er, Bart, grüne Jacke, Baseballkappe.“"
+      },
+      {
+       "from": "Joelle",
+       "text": "du hast die grüne jacke an"
+      },
+      {
+       "from": "Nico",
+       "text": "und die kappe. ich bin um 9 die Delmar runtergelaufen, um herzukommen. im regen"
+      },
+      {
+       "from": "Nico",
+       "text": "der manager hat die türen abgeschlossen und 911 angerufen. hat gesagt, sie haben den typen"
+      },
+      {
+       "from": "Joelle",
+       "text": "ok. wenn sie reinkommen: hände hoch, offen, leer. sag „ich bin unbewaffnet.“ sonst nichts. greif nach nichts. nicht mal nach deinem handy"
+      },
+      {
+       "from": "Nico",
+       "text": "ein liga-typ namens Kurt hat mich meine taschen auf dem tisch ausleeren lassen. portemonnaie, motelschlüssel. er trägt eine waffe. hand drauf. handy bleibt flach liegen, wo er es sieht, also kann ich nicht anrufen"
+      },
+      {
+       "from": "Joelle",
+       "text": "wer hat auf dich gezeigt?"
+      },
+      {
+       "from": "Nico",
+       "text": "graues t-shirt von der bar. er steht grad direkt über meinem tisch"
+      },
+      {
+       "from": "Nico",
+       "text": "Benny, der manager, sagt, er kam direkt nach mir rein. ich hab ihn erst gesehen, als er aus dem klo kam, haare klatschnass"
+      },
+      {
+       "from": "Joelle",
+       "text": "hat er einen bart?"
+      },
+      {
+       "from": "Nico",
+       "text": "ja. die halbe kneipe hat einen. ich bin der mit der jacke"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Sag’s Kurt. Leise. Das graue Shirt kam nach dir rein, er soll ihn nach dem Ausweis fragen.",
+       "next": "tell"
+      },
+      {
+       "text": "Sag nichts. Schau ihn nicht an. Ich ruf die Polizei in Fairhaven an.",
+       "next": "quiet"
+      }
+     ]
+    },
+    "tell": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "hab’s ihm gesagt. leise"
+      },
+      {
+       "from": "Nico",
+       "text": "Kurt hat ihn nach dem ausweis gefragt. er hat gelacht. sagt, sein portemonnaie ist im truck"
+      },
+      {
+       "from": "Joelle",
+       "text": "was für ein truck. er kam klatschnass rein"
+      },
+      {
+       "from": "Nico",
+       "text": "alle handys haben grad wieder gesummt. news-app: verdächtiger hat sich womöglich an einem zaun die linke hand aufgeschnitten"
+      },
+      {
+       "from": "Nico",
+       "text": "Jo. seine linke hand ist in barservietten gewickelt"
+      },
+      {
+       "from": "Nico",
+       "text": "es ist echt still. er sagt bierflasche. jetzt geht er zu den toiletten. langsam"
+      },
+      {
+       "from": "Nico",
+       "text": "Kurt geht ihm nach. hand an der waffe"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ruf Kurt zurück. Lass ihn gehen. Die Cops kommen.",
+       "next": "letgo"
+      },
+      {
+       "text": "Geh mit Kurt. Verlier ihn nicht aus den Augen.",
+       "next": "follow"
+      }
+     ]
+    },
+    "letgo": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "KURT. er ist stehen geblieben. kam zurück"
+      },
+      {
+       "from": "Nico",
+       "text": "das graue shirt ist nicht aufs herrenklo. ist durch die tür mit PERSONAL drauf. Benny hat’s gesehen"
+      },
+      {
+       "from": "Nico",
+       "text": "Benny sagt, dahinter ist nur der lagerraum. eismaschine, fässer. die ladetür ist nachts mit einer kette zu"
+      },
+      {
+       "from": "Nico",
+       "text": "die personaltür hat auch eine kette. Bennys schlüssel liegen auf dem tresen"
+      },
+      {
+       "from": "Nico",
+       "text": "hinten hat die eismaschine grad eis abgeworfen. heute arbeitet da hinten keiner"
+      },
+      {
+       "from": "Joelle",
+       "text": "er läuft da hinten rum"
+      },
+      {
+       "from": "Nico",
+       "text": "scheinwerfer auf dem parkplatz. ganz viele"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Bleib, wo du bist. Hände hoch. Sag nichts.",
+       "next": "open_hands"
+      },
+      {
+       "text": "Mach die Kette an die Personaltür, bevor er wieder rauskommt.",
+       "next": "inch"
+      }
+     ]
+    },
+    "follow": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "geh los. Kurt ist vor mir. hinterer flur: toiletten, eine notausgangstür. er ist auf dem herrenklo"
+      },
+      {
+       "from": "Nico",
+       "text": "er kam grinsend raus. hat sein shirt hochgezogen. keine waffe"
+      },
+      {
+       "from": "Joelle",
+       "text": "dann hat er sie da drin entsorgt. spülkasten. mülleimer. papierhandtücher"
+      },
+      {
+       "from": "Nico",
+       "text": "Kurt guckt mich an, als hätte ich mir alles ausgedacht. er sagt, wenn’s eine waffe gibt, such sie. ich bin auf dem herrenklo"
+      },
+      {
+       "from": "Nico",
+       "text": "er kam hinter mir rein. hat an mir vorbei in die papierhandtücher gegriffen"
+      },
+      {
+       "from": "Joelle",
+       "text": "Nico??"
+      },
+      {
+       "from": "Nico",
+       "text": "er hat mich angelächelt. ist zurück an die bar. hand unterm shirt. Kurt hat’s nicht gesehen"
+      },
+      {
+       "from": "Nico",
+       "text": "scheinwerfer auf dem parkplatz. ganz viele"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Geh zurück zu den Tischen. Hände hoch. Lass es gut sein.",
+       "next": "room_14"
+      },
+      {
+       "text": "Schrei es raus. Sag dem ganzen Laden, dass er bewaffnet ist, bevor die Cops reinkommen.",
+       "next": "green_jacket"
+      }
+     ]
+    },
+    "quiet": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "ok. schau ihn nicht an"
+      },
+      {
+       "from": "Joelle",
+       "text": "ruf jetzt in Fairhaven an"
+      },
+      {
+       "from": "Nico",
+       "text": "er ist wieder an der bar. seine linke hand ist in barservietten gewickelt. er hält sie unter dem tresen"
+      },
+      {
+       "from": "Nico",
+       "text": "alle handys haben wieder gesummt. in den news steht, der typ hat sich an einem zaun die linke hand aufgeschnitten"
+      },
+      {
+       "from": "Nico",
+       "text": "keiner schaut auf seine hand. alle schauen auf meine"
+      },
+      {
+       "from": "Joelle",
+       "text": "hab die leitstelle erreicht. alles durchgegeben. graues shirt, die bar, die hand. sie geben’s weiter. konnten nicht sagen, ob’s bei den leuten ankommt, die reingehen"
+      },
+      {
+       "from": "Nico",
+       "text": "er sieht mir beim tippen zu. kommt rüber. „wem schreibst du, kumpel?“"
+      },
+      {
+       "from": "Nico",
+       "text": "Kurt sagt, zeig’s ihm oder er nimmt es dir weg"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Zeig es ihm. Tu gelangweilt. Mach weiter.",
+       "next": "shown"
+      },
+      {
+       "text": "Nicht. Sag ihnen, das ist deine Anwältin. Anwaltsgeheimnis.",
+       "next": "facedown"
+      }
+     ]
+    },
+    "shown": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "zeig’s ihm"
+      },
+      {
+       "from": "Joelle",
+       "text": "Nico?"
+      },
+      {
+       "from": "Joelle",
+       "text": "du hast angefangen zu tippen. dann aufgehört"
+      },
+      {
+       "from": "Nico",
+       "text": "das war ich. er hat’s mir aus der hand genommen. ganz nach oben gescrollt. alles gelesen. mit dem display nach oben hingelegt. hat gesagt „na los. schreib ihr“"
+      },
+      {
+       "from": "Nico",
+       "text": "er geht nicht zurück an die bar. er steht hinter meinem stuhl"
+      },
+      {
+       "from": "Nico",
+       "text": "scheinwerfer auf dem parkplatz. ganz viele"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Halt still. Hände hoch, wenn sie reinkommen.",
+       "next": "green_jacket"
+      },
+      {
+       "text": "Steh auf und geh weg von ihm. Sofort.",
+       "next": "inch"
+      }
+     ]
+    },
+    "facedown": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "hab’s ihnen gesagt. meine anwältin. anwaltsgeheimnis"
+      },
+      {
+       "from": "Nico",
+       "text": "Kurt hat danach gegriffen. ich hab festgehalten. Benny hat ihn angebrüllt, er soll sich zurückhalten"
+      },
+      {
+       "from": "Nico",
+       "text": "es liegt mit dem display nach unten unter meiner hand"
+      },
+      {
+       "from": "Joelle",
+       "text": "wo ist das graue shirt"
+      },
+      {
+       "from": "Nico",
+       "text": "er stand die ganze zeit direkt über meinem tisch. jetzt ist er wieder an der bar. hat ein bier bestellt"
+      },
+      {
+       "from": "Joelle",
+       "text": "die leitstelle hat ihn. ich weiß nur nicht, ob die trooper, die reinkommen, ihn auch haben"
+      },
+      {
+       "from": "Nico",
+       "text": "scheinwerfer auf dem parkplatz. ganz viele"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Hände hoch. Sag nichts. Vertrau auf den Anruf.",
+       "next": "room_14"
+      },
+      {
+       "text": "Hände hoch. Sag es einmal: graues Shirt, an der Bar.",
+       "next": "open_hands"
+      }
+     ]
+    },
+    "open_hands": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "sie sind drin. hände hoch"
+      },
+      {
+       "from": "Joelle",
+       "text": "Nico?"
+      },
+      {
+       "from": "Nico",
+       "text": "handschellen. auf dem boden. ok"
+      },
+      {
+       "from": "Nico",
+       "text": "sie haben ihn. waffe im hosenbund"
+      },
+      {
+       "from": "Nico",
+       "text": "um 10:15 kamen die handschellen ab. Benny hat dem detective die türkamera gezeigt"
+      },
+      {
+       "from": "Nico",
+       "text": "8:58 ich. 8:59 er. grüne jacke, baseballkappe. direkt hinter mir über den parkplatz"
+      },
+      {
+       "from": "Nico",
+       "text": "direkt aufs herrenklo. kam im t-shirt raus. Jo er hat sich hier nicht versteckt. er ist mir rein gefolgt, damit ich er sein kann"
+      }
+     ],
+     "ending": "Offene Hände"
+    },
+    "inch": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "beweg mich"
+      },
+      {
+       "from": "Nico",
+       "text": "sie sind drin"
+      },
+      {
+       "from": "Joelle",
+       "text": "Nico stopp. HÖR AUF DICH ZU BEWEGEN"
+      },
+      {
+       "from": "Joelle",
+       "text": "Nico"
+      },
+      {
+       "from": "Nico",
+       "text": "boden. knie im rücken. rippen"
+      },
+      {
+       "from": "Nico",
+       "text": "ihn haben sie auch. eine minute später. der trooper, der mich umgerissen hat, kam zurück und hat nach mir geschaut"
+      },
+      {
+       "from": "Nico",
+       "text": "er sagt, er hat was schwarzes in meiner hand gesehen. mein handy. er sagt, noch ein zentimeter"
+      }
+     ],
+     "ending": "Noch ein Zentimeter"
+    },
+    "green_jacket": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "sie sind drin"
+      },
+      {
+       "from": "Nico",
+       "text": "er hat mich"
+      },
+      {
+       "from": "Nico",
+       "text": "waffe in meinem rücken"
+      },
+      {
+       "from": "Joelle",
+       "text": "Nico??"
+      },
+      {
+       "from": "Joelle",
+       "text": "die leitstelle sagt, sie sehen zwei männer am notausgang. sie sehen die jacke"
+      },
+      {
+       "from": "Nico",
+       "text": "er will, dass ich die hände hochnehme. damit sie auf die jacke schauen"
+      }
+     ],
+     "ending": "Grüne Jacke"
+    },
+    "room_14": {
+     "messages": [
+      {
+       "from": "Nico",
+       "text": "sie sind drin. hände hoch. handschellen"
+      },
+      {
+       "from": "Joelle",
+       "text": "sag zu niemandem was. ich ruf auf dem revier an"
+      },
+      {
+       "from": "Nico",
+       "text": "Jo sie haben mich gehen lassen. es ist 1:40. im müll vom herrenklo haben sie eine grüne jacke und eine kappe gefunden. und an meinen händen ist kein kratzer"
+      },
+      {
+       "from": "Nico",
+       "text": "sie haben mir mein portemonnaie zurückgegeben. kein motelschlüssel. der lag auf dem tisch"
+      },
+      {
+       "from": "Joelle",
+       "text": "wo ist das graue shirt"
+      },
+      {
+       "from": "Nico",
+       "text": "sie haben namen aufgenommen und um 10:30 alle gehen lassen. die motelrezeption sagt, mein schlüssel hat um 10:41 zimmer 14 aufgemacht"
+      },
+      {
+       "from": "Nico",
+       "text": "die cops sind grad rein. meine klamotten sind weg. mein rasierer liegt im waschbecken. er passt nicht mehr auf die beschreibung"
+      }
+     ],
+     "ending": "Zimmer 14"
+    }
+   },
+   "messages": [
+    {
+     "from": "Nico",
+     "text": "Jo ich brauch eine anwältin. sofort"
+    },
+    {
+     "from": "Nico",
+     "text": "eine ganze billardhalle hält mich für den typen, der auf einen cop geschossen hat"
+    },
+    {
+     "from": "Joelle",
+     "text": "was?? Nico wo bist du"
+    },
+    {
+     "from": "Nico",
+     "text": "Fairhaven. Holloway Billiards, gegenüber von meinem motel. hier sind grad alle handys gleichzeitig losgegangen"
+    },
+    {
+     "from": "Nico",
+     "text": "„NICHT DAS GEBÄUDE VERLASSEN. Schüsse auf einen State Trooper nahe Delmar Pike. Verdächtiger zu Fuß, bewaffnet. Männlich, 30er, Bart, grüne Jacke, Baseballkappe.“"
+    },
+    {
+     "from": "Joelle",
+     "text": "du hast die grüne jacke an"
+    },
+    {
+     "from": "Nico",
+     "text": "und die kappe. ich bin um 9 die Delmar runtergelaufen, um herzukommen. im regen"
+    },
+    {
+     "from": "Nico",
+     "text": "der manager hat die türen abgeschlossen und 911 angerufen. hat gesagt, sie haben den typen"
+    },
+    {
+     "from": "Joelle",
+     "text": "ok. wenn sie reinkommen: hände hoch, offen, leer. sag „ich bin unbewaffnet.“ sonst nichts. greif nach nichts. nicht mal nach deinem handy"
+    },
+    {
+     "from": "Nico",
+     "text": "ein liga-typ namens Kurt hat mich meine taschen auf dem tisch ausleeren lassen. portemonnaie, motelschlüssel. er trägt eine waffe. hand drauf. handy bleibt flach liegen, wo er es sieht, also kann ich nicht anrufen"
+    },
+    {
+     "from": "Joelle",
+     "text": "wer hat auf dich gezeigt?"
+    },
+    {
+     "from": "Nico",
+     "text": "graues t-shirt von der bar. er steht grad direkt über meinem tisch"
+    },
+    {
+     "from": "Nico",
+     "text": "Benny, der manager, sagt, er kam direkt nach mir rein. ich hab ihn erst gesehen, als er aus dem klo kam, haare klatschnass"
+    },
+    {
+     "from": "Joelle",
+     "text": "hat er einen bart?"
+    },
+    {
+     "from": "Nico",
+     "text": "ja. die halbe kneipe hat einen. ich bin der mit der jacke"
+    },
+    {
+     "from": "Joelle",
+     "text": "Sag’s Kurt. Leise. Das graue Shirt kam nach dir rein, er soll ihn nach dem Ausweis fragen."
+    },
+    {
+     "from": "Nico",
+     "text": "hab’s ihm gesagt. leise"
+    },
+    {
+     "from": "Nico",
+     "text": "Kurt hat ihn nach dem ausweis gefragt. er hat gelacht. sagt, sein portemonnaie ist im truck"
+    },
+    {
+     "from": "Joelle",
+     "text": "was für ein truck. er kam klatschnass rein"
+    },
+    {
+     "from": "Nico",
+     "text": "alle handys haben grad wieder gesummt. news-app: verdächtiger hat sich womöglich an einem zaun die linke hand aufgeschnitten"
+    },
+    {
+     "from": "Nico",
+     "text": "Jo. seine linke hand ist in barservietten gewickelt"
+    },
+    {
+     "from": "Nico",
+     "text": "es ist echt still. er sagt bierflasche. jetzt geht er zu den toiletten. langsam"
+    },
+    {
+     "from": "Nico",
+     "text": "Kurt geht ihm nach. hand an der waffe"
+    },
+    {
+     "from": "Joelle",
+     "text": "Geh mit Kurt. Verlier ihn nicht aus den Augen."
+    },
+    {
+     "from": "Nico",
+     "text": "geh los. Kurt ist vor mir. hinterer flur: toiletten, eine notausgangstür. er ist auf dem herrenklo"
+    },
+    {
+     "from": "Nico",
+     "text": "er kam grinsend raus. hat sein shirt hochgezogen. keine waffe"
+    },
+    {
+     "from": "Joelle",
+     "text": "dann hat er sie da drin entsorgt. spülkasten. mülleimer. papierhandtücher"
+    },
+    {
+     "from": "Nico",
+     "text": "Kurt guckt mich an, als hätte ich mir alles ausgedacht. er sagt, wenn’s eine waffe gibt, such sie. ich bin auf dem herrenklo"
+    },
+    {
+     "from": "Nico",
+     "text": "er kam hinter mir rein. hat an mir vorbei in die papierhandtücher gegriffen"
+    },
+    {
+     "from": "Joelle",
+     "text": "Nico??"
+    },
+    {
+     "from": "Nico",
+     "text": "er hat mich angelächelt. ist zurück an die bar. hand unterm shirt. Kurt hat’s nicht gesehen"
+    },
+    {
+     "from": "Nico",
+     "text": "scheinwerfer auf dem parkplatz. ganz viele"
+    },
+    {
+     "from": "Joelle",
+     "text": "Geh zurück zu den Tischen. Hände hoch. Lass es gut sein."
+    },
+    {
+     "from": "Nico",
+     "text": "sie sind drin. hände hoch. handschellen"
+    },
+    {
+     "from": "Joelle",
+     "text": "sag zu niemandem was. ich ruf auf dem revier an"
+    },
+    {
+     "from": "Nico",
+     "text": "Jo sie haben mich gehen lassen. es ist 1:40. im müll vom herrenklo haben sie eine grüne jacke und eine kappe gefunden. und an meinen händen ist kein kratzer"
+    },
+    {
+     "from": "Nico",
+     "text": "sie haben mir mein portemonnaie zurückgegeben. kein motelschlüssel. der lag auf dem tisch"
+    },
+    {
+     "from": "Joelle",
+     "text": "wo ist das graue shirt"
+    },
+    {
+     "from": "Nico",
+     "text": "sie haben namen aufgenommen und um 10:30 alle gehen lassen. die motelrezeption sagt, mein schlüssel hat um 10:41 zimmer 14 aufgemacht"
+    },
+    {
+     "from": "Nico",
+     "text": "die cops sind grad rein. meine klamotten sind weg. mein rasierer liegt im waschbecken. er passt nicht mehr auf die beschreibung"
+    }
+   ]
+  }
+ ]
+}

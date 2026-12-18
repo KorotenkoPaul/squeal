@@ -1,0 +1,691 @@
+{
+ "id": "letting-go",
+ "title": "Loslassen",
+ "author": "Mara Quinn",
+ "genre": "horror",
+ "fear": 3,
+ "description": "Im Kestrel House geben alle am Tor ihr Handy ab und schweigen zehn Tage lang. Hallie hat trotzdem ein altes reingeschmuggelt. In ihrer achten Nacht schreibt sie dem einzigen Fremden, der sie je vor diesem Ort gewarnt hat: Die Frau aus seinem Kurs vor vierzehn Monaten ist immer noch da, in Leinen wie das Personal, und läutet um 4 Uhr morgens die Glocke.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Kestrel House ist ein zehntägiges Schweige-Retreat in den Blue Ridge Mountains in North Carolina: kein Reden, kein Blickkontakt, keine Handys und keine Stimme außer der des Gründers Ansel. Letzten Herbst hat Wynn dort am vierten Tag das Schweigen gebrochen, mit Absicht, und eine Stunde später saß er im Bus. Als Hallie in einem Reiseforum nach dem Ort fragte, war er der Einzige, der antwortete. Er sagte, sie soll ihm schreiben, wenn sich irgendwas komisch anfühlt, und nach einer Frau namens Marnie Ausschau halten.",
+   "left": "Hallie",
+   "right": "Wynn",
+   "wallpaper": [
+    "envelope",
+    "candle",
+    "tree",
+    "cup"
+   ],
+   "wallpaperEndings": {
+    "gate": [
+     "car",
+     "road"
+    ],
+    "nodded": [
+     "mask",
+     "sms"
+    ],
+    "no_name": [
+     "mailbox",
+     "document"
+    ],
+    "four_am": [
+     "clock",
+     "couch"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "wynn hier ist hallie. aus dem forum"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie ist immer noch hier"
+      },
+      {
+       "from": "Hallie",
+       "text": "sie läutet die 4-uhr-glocke. grauer zopf. leinen wie das personal und ein namensschild ohne namen. keiner vom personal hat einen namen"
+      },
+      {
+       "from": "Wynn",
+       "text": "Hallie, Marnie war GAST. vor 14 monaten. zehn tage, genau wie ich. sie hat mir erzählt, dass niemand zu hause auf sie wartet"
+      },
+      {
+       "from": "Hallie",
+       "text": "ich schreib vom alten handy. hatte es in meiner hütte unters waschbecken geklebt. ich sitz in der dusche mit laufendem lüfter. wir dürfen keinen mucks machen"
+      },
+      {
+       "from": "Hallie",
+       "text": "heute abend war Loslassen. wir haben abschiedsbriefe an alle in unserem leben geschrieben und sie in der feuerstelle verbrannt"
+      },
+      {
+       "from": "Wynn",
+       "text": "hast du DEINE briefe brennen sehen?"
+      },
+      {
+       "from": "Hallie",
+       "text": "ich hab papier brennen sehen. wieso"
+      },
+      {
+       "from": "Wynn",
+       "text": "nach meinem post hat mir ein typ geschrieben. sein bruder war im mai im Kestrel. einen monat später hat die familie einen abschiedsbrief in seiner handschrift bekommen, poststempel Corley Gap. das ist der ort unten an eurer straße. die polizei meinte, er ist erwachsen und hat einen brief hinterlassen"
+      },
+      {
+       "from": "Hallie",
+       "text": "ich hab meinem chef geschrieben. meinem vermieter. Kels. Ansel hat gesagt, wir sollen es endgültig machen"
+      },
+      {
+       "from": "Wynn",
+       "text": "wen hast du auf dem anmeldebogen eingetragen? die zeile „wer wartet auf Sie“. ich hab meine mom eingetragen, und Ansel hat mich zweimal nach ihr gefragt"
+      },
+      {
+       "from": "Hallie",
+       "text": "ich hab sie leer gelassen. wen sollte ich da schon eintragen"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Brich beim Frühstück das Schweigen. Laut, vor allen. Ich hab’s am vierten Tag gemacht, und eine Stunde später saß ich im Bus.",
+       "next": "speak"
+      },
+      {
+       "text": "Mach keinen Mucks. Heute Nacht, wenn alle schlafen, geh ins Büro und finde raus, wo die Briefe wirklich landen.",
+       "next": "office"
+      }
+     ]
+    },
+    "speak": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "7:40. ich hab’s gemacht. bin beim frühstück aufgestanden und hab gesagt „ich will heute nach hause“. laut. zweimal"
+      },
+      {
+       "from": "Wynn",
+       "text": "und??"
+      },
+      {
+       "from": "Hallie",
+       "text": "keiner hat aufgeschaut. Marnie kam rüber und hat mir tee nachgeschenkt"
+      },
+      {
+       "from": "Hallie",
+       "text": "Ansel hat mir eins seiner kärtchen hingeschoben. „der achte tag ist der schwerste. bleib dabei.“"
+      },
+      {
+       "from": "Hallie",
+       "text": "dich haben sie heimgeschickt, weil deine mom auf deinem bogen stand. jemand hat auf dich gewartet"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie geht jetzt überall hin, wo ich hingehe. im garten hab ich sie kurz verloren. von hinten sehen wir in dem leinen alle gleich aus"
+      },
+      {
+       "from": "Hallie",
+       "text": "mein portemonnaie und die autoschlüssel liegen in dem einen abgeschlossenen schrank im büro. das tor ist nur eine kette. elf meilen schotter bis zum highway"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Lass mich im Büro anrufen. Ich sag Ansel, ich bin dein Notfallkontakt und fahre heute hoch, um dich abzuholen.",
+       "next": "contact"
+      },
+      {
+       "text": "Dann geh durchs Tor. Jetzt sofort, bei Tageslicht. Wenn sie dich nicht hören wollen, können sie dich auch nicht aufhalten. Ich treff dich am Highway.",
+       "next": "road"
+      }
+     ]
+    },
+    "contact": {
+     "messages": [
+      {
+       "from": "Wynn",
+       "text": "angerufen. Ansel war dran. die sanfteste stimme, die ich je gehört hab"
+      },
+      {
+       "from": "Wynn",
+       "text": "er sagte „wie schön, dass jemand auf sie wartet.“ ich soll um vier ans tor kommen"
+      },
+      {
+       "from": "Hallie",
+       "text": "das war’s?"
+      },
+      {
+       "from": "Wynn",
+       "text": "eine sache noch. abreisende gäste machen vorher eine abschlussmeditation mit ihm. zwanzig minuten in seinem büro. die sachen bleiben auf einem stuhl an der tür. „damit sie heil geht“"
+      },
+      {
+       "from": "Wynn",
+       "text": "sitz im auto. zweieinhalb stunden"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie hat mir grad ein kärtchen aufs sitzkissen gelegt"
+      },
+      {
+       "from": "Hallie",
+       "text": "„Ihre Mitfahrgelegenheit kommt. bitte kommen Sie um 15:30 ins büro.“"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Lass die Abschlussmeditation aus. Setz dich jetzt ans Tor, wo dich alle sehen, und rühr dich nicht, bis mein Auto da ist.",
+       "next": "gate"
+      },
+      {
+       "text": "Mach die Abschlussmeditation. Zwanzig Minuten. Gib ihnen keinen einzigen Grund zu sagen, du wärst nicht bereit zu gehen.",
+       "next": "nodded"
+      }
+     ]
+    },
+    "road": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "geh los"
+      },
+      {
+       "from": "Hallie",
+       "text": "keiner hat mich aufgehalten. Marnie hat mich zum tor gebracht und mir die kette aufgemacht"
+      },
+      {
+       "from": "Hallie",
+       "text": "jetzt läuft sie neben mir. fasst mich nicht an. läuft einfach"
+      },
+      {
+       "from": "Wynn",
+       "text": "sitz im auto. zweieinhalb stunden bis da, wo deine straße auf den highway trifft"
+      },
+      {
+       "from": "Hallie",
+       "text": "meile 4. sie ist barfuß. sie hat mich kein einziges mal angeschaut"
+      },
+      {
+       "from": "Hallie",
+       "text": "hinter uns ist ein van. Kestrel House auf der tür. Ansel fährt"
+      },
+      {
+       "from": "Hallie",
+       "text": "er hat zwei kärtchen aus dem fenster gehalten. „Marnie, komm nach hause.“ und für mich: „ihr auto und ihr portemonnaie sind im haus. lassen sie sich von uns hinfahren“"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie ist stehen geblieben"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Steig ein. Dein Portemonnaie, dein Ausweis, dein eigenes Auto. Dann fahr da weg wie jeder andere Gast.",
+       "next": "no_name"
+      },
+      {
+       "text": "Steig nicht ein. Nimm Marnies Hand und lauf weiter. Noch sieben Meilen. Frag sie, ob sie mitkommt.",
+       "next": "four_am"
+      }
+     ]
+    },
+    "office": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "1:20. ich bin im büro. die tür war nicht mal abgeschlossen. hier ist nichts abgeschlossen. außer einem schrank. da drin sind unsere schlüssel und portemonnaies"
+      },
+      {
+       "from": "Hallie",
+       "text": "an der tür steht eine postkiste. frankiert. adressiert. vielleicht vierzig briefe"
+      },
+      {
+       "from": "Hallie",
+       "text": "meine liegen ganz oben. meine handschrift. „Mr. Pruitt.“ „Kels.“ die haben gar nichts verbrannt"
+      },
+      {
+       "from": "Hallie",
+       "text": "anmeldebögen in einem ordner. auf meinem ist neben der leeren zeile ein kleiner vogel mit bleistift gemalt"
+      },
+      {
+       "from": "Hallie",
+       "text": "der von Marnie, letzter herbst. leere zeile. derselbe kleine vogel"
+      },
+      {
+       "from": "Hallie",
+       "text": "jemand auf der veranda"
+      },
+      {
+       "from": "Wynn",
+       "text": "Hallie?"
+      },
+      {
+       "from": "Hallie",
+       "text": "weg. Marnie glaub ich. ich hab sie nur am zopf erkannt. von hinten sehen wir in dem leinen alle gleich aus"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fotografier alles und leg es zurück. Um 8 ruf ich den Sheriff an. Vierzig frankierte Briefe kann ein Deputy nicht ignorieren.",
+       "next": "sheriff"
+      },
+      {
+       "text": "Schreib mich in deine leere Zeile. Wynn, meine Nummer, „holt sie ab“. Dann wartet jemand auf dich.",
+       "next": "form"
+      }
+     ]
+    },
+    "sheriff": {
+     "messages": [
+      {
+       "from": "Wynn",
+       "text": "um 8 angerufen. die schicken einen deputy. „irgendwann heute vormittag“"
+      },
+      {
+       "from": "Hallie",
+       "text": "morgenmeditation. alle sind im saal. Marnie sitzt auf dem kissen neben mir"
+      },
+      {
+       "from": "Hallie",
+       "text": "10:52. ein sheriffauto auf dem parkplatz"
+      },
+      {
+       "from": "Hallie",
+       "text": "Ansel ist rausgegangen und hat ihn auf der veranda empfangen. kein einziges wort. hat ihm einfach einen stapel umschläge gegeben"
+      },
+      {
+       "from": "Wynn",
+       "text": "wetten, das sind deine briefe. „bitte sucht nicht nach mir.“"
+      },
+      {
+       "from": "Hallie",
+       "text": "der deputy liest sie direkt auf der veranda. nickt. er hat mein gesicht nie gesehen. wenn ich jetzt aufstehe, sieht der ganze saal zu, wie ich rausgehe"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie weint. ohne ton. nur tränen"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Bleib sitzen. Er wird dich sehen wollen, und dann sagst du es ihm ins Gesicht.",
+       "next": "no_name"
+      },
+      {
+       "text": "Steh jetzt auf. Nimm Marnies Hand, geh raus auf die Veranda und sag laut eure beiden Namen.",
+       "next": "four_am"
+      }
+     ]
+    },
+    "form": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "erledigt. „Wynn“, deine nummer, „holt sie ab“. mit ihrem bleistift"
+      },
+      {
+       "from": "Hallie",
+       "text": "6:10. unter meiner tür liegt ein kärtchen"
+      },
+      {
+       "from": "Hallie",
+       "text": "„jemand wartet auf Sie. wie schön. bitte bringen Sie das handy, das Sie benutzt haben, ins büro. wir geben es Ihnen am tor zurück.“"
+      },
+      {
+       "from": "Wynn",
+       "text": "grad hat mich ein mann angerufen. die sanfteste stimme. er sagt, ich soll mittags kommen"
+      },
+      {
+       "from": "Wynn",
+       "text": "Hallie, meine nummer steht jetzt auf deinem bogen. daher wissen die, dass du ein handy hast"
+      },
+      {
+       "from": "Hallie",
+       "text": "und vorher eine abschlussmeditation. zwanzig minuten in seinem büro, meine sachen auf einem stuhl an der tür. „damit ich heil gehe“"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Gib ihnen das Handy. Sie haben gesagt, sie geben’s dir am Tor zurück. Gib ihnen keinen Grund zu sagen, du wärst nicht bereit.",
+       "next": "nodded"
+      },
+      {
+       "text": "Behalt es. Geh nicht in die Nähe von dem Büro. Setz dich sofort ans Tor und schreib mir, bis du mein Auto siehst.",
+       "next": "gate"
+      }
+     ]
+    },
+    "gate": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "am tor. sitz auf dem stein neben der kette. handy auf dem schoß, wo es alle sehen"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie kam und hat sich mit zwei tassen tee neben mich gesetzt. ihren trinkt sie nicht"
+      },
+      {
+       "from": "Wynn",
+       "text": "fahr vor"
+      },
+      {
+       "from": "Hallie",
+       "text": "ich seh dich"
+      },
+      {
+       "from": "Hallie",
+       "text": "drin. FAHR. lass mein auto da, ist mir egal"
+      },
+      {
+       "from": "Hallie",
+       "text": "sorry. ich krieg mich noch nicht dazu, zu reden"
+      },
+      {
+       "from": "Hallie",
+       "text": "ich ruf heute abend Kels und meinen chef an. bevor irgendein brief ankommt"
+      },
+      {
+       "from": "Hallie",
+       "text": "nicht schneller fahren. schau einfach in den rückspiegel"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie recht den schotter glatt, wo deine reifen waren"
+      }
+     ],
+     "ending": "Jemand wartet"
+    },
+    "nodded": {
+     "messages": [
+      {
+       "from": "Wynn",
+       "text": "am tor"
+      },
+      {
+       "from": "Wynn",
+       "text": "da kommt jemand runter. leinen. kapuze auf"
+      },
+      {
+       "from": "Wynn",
+       "text": "ich hab „Hallie?“ gefragt und sie hat genickt. ich hab ja nie ein foto von dir gesehen"
+      },
+      {
+       "from": "Wynn",
+       "text": "sie hat auf ein kärtchen geschrieben: „busbahnhof in Corley Gap bitte.“ du machst wohl noch die schweigesache. ist ok"
+      },
+      {
+       "from": "Hallie",
+       "text": "wynn. er hat mich grad erst aus der abschlussmeditation gelassen. das waren keine zwanzig minuten. über eine stunde. er redet so sanft"
+      },
+      {
+       "from": "Hallie",
+       "text": "danach haben sie mir mein handy zurückgegeben. es lag die ganze zeit auf dem stuhl an der tür"
+      },
+      {
+       "from": "Hallie",
+       "text": "wer sitzt in deinem auto"
+      },
+      {
+       "from": "Wynn",
+       "text": "du"
+      },
+      {
+       "from": "Wynn",
+       "text": "ich hab dir grad geschrieben. hier drin hat nichts vibriert"
+      },
+      {
+       "from": "Wynn",
+       "text": "sie schaut mich an. sie hat einen finger an die lippen gelegt"
+      }
+     ],
+     "ending": "Sie nickte"
+    },
+    "no_name": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "bin wieder in meiner hütte. keiner hat mir auch nur eine frage gestellt"
+      },
+      {
+       "from": "Hallie",
+       "text": "das büro bleibt bis nach der abendmeditation zu. meine schlüssel sind da drin"
+      },
+      {
+       "from": "Hallie",
+       "text": "jemand war hier drin, während ich weg war. ein kärtchen von Ansel auf meinem kissen. „ihre briefe sind mit der heutigen post raus. sie werden sich leichter fühlen.“"
+      },
+      {
+       "from": "Hallie",
+       "text": "Marnie steht an meiner tür. hält die hand auf. fürs handy"
+      },
+      {
+       "from": "Hallie",
+       "text": "wynn egal was mit der post kommt das bin ich nich"
+      },
+      {
+       "from": "Wynn",
+       "text": "Hallie?"
+      },
+      {
+       "from": "Wynn",
+       "text": "??"
+      },
+      {
+       "from": "Wynn",
+       "text": "es sind drei wochen vergangen. Kels hat auch einen brief gekriegt. sie sagt, er klang genau wie du"
+      },
+      {
+       "from": "Wynn",
+       "text": "heute kam einer bei mir an. poststempel Corley Gap. deine handschrift. „bitte such nicht nach mir“"
+      },
+      {
+       "from": "Wynn",
+       "text": "du hattest meine adresse doch nie"
+      }
+     ],
+     "ending": "Kein Name"
+    },
+    "four_am": {
+     "messages": [
+      {
+       "from": "Hallie",
+       "text": "wir sind raus. beide. seit einer woche"
+      },
+      {
+       "from": "Hallie",
+       "text": "ich hab Kels und meinen chef angerufen, bevor irgendein brief ankam"
+      },
+      {
+       "from": "Wynn",
+       "text": "und Marnie?"
+      },
+      {
+       "from": "Hallie",
+       "text": "sie hat an dem tag laut ihren namen gesagt. das erste wort seit 14 monaten. ihre stimme ist mittendurch gebrochen"
+      },
+      {
+       "from": "Hallie",
+       "text": "sie schläft auf meiner couch, bis sie was eigenes findet. sie redet immer noch kaum"
+      },
+      {
+       "from": "Hallie",
+       "text": "jeden morgen um 4 steht sie auf. ich hör sie. sie geht hin und steht vor meiner schlafzimmertür. als würde sie drauf warten, irgendwas zu läuten"
+      },
+      {
+       "from": "Hallie",
+       "text": "heute morgen stand sie im dunkeln neben meinem bett. sie hatte meine tasche gepackt"
+      },
+      {
+       "from": "Hallie",
+       "text": "sie hat geflüstert „die haben unsere zimmer freigehalten“"
+      }
+     ],
+     "ending": "Vier Uhr morgens"
+    }
+   },
+   "messages": [
+    {
+     "from": "Hallie",
+     "text": "wynn hier ist hallie. aus dem forum"
+    },
+    {
+     "from": "Hallie",
+     "text": "Marnie ist immer noch hier"
+    },
+    {
+     "from": "Hallie",
+     "text": "sie läutet die 4-uhr-glocke. grauer zopf. leinen wie das personal und ein namensschild ohne namen. keiner vom personal hat einen namen"
+    },
+    {
+     "from": "Wynn",
+     "text": "Hallie, Marnie war GAST. vor 14 monaten. zehn tage, genau wie ich. sie hat mir erzählt, dass niemand zu hause auf sie wartet"
+    },
+    {
+     "from": "Hallie",
+     "text": "ich schreib vom alten handy. hatte es in meiner hütte unters waschbecken geklebt. ich sitz in der dusche mit laufendem lüfter. wir dürfen keinen mucks machen"
+    },
+    {
+     "from": "Hallie",
+     "text": "heute abend war Loslassen. wir haben abschiedsbriefe an alle in unserem leben geschrieben und sie in der feuerstelle verbrannt"
+    },
+    {
+     "from": "Wynn",
+     "text": "hast du DEINE briefe brennen sehen?"
+    },
+    {
+     "from": "Hallie",
+     "text": "ich hab papier brennen sehen. wieso"
+    },
+    {
+     "from": "Wynn",
+     "text": "nach meinem post hat mir ein typ geschrieben. sein bruder war im mai im Kestrel. einen monat später hat die familie einen abschiedsbrief in seiner handschrift bekommen, poststempel Corley Gap. das ist der ort unten an eurer straße. die polizei meinte, er ist erwachsen und hat einen brief hinterlassen"
+    },
+    {
+     "from": "Hallie",
+     "text": "ich hab meinem chef geschrieben. meinem vermieter. Kels. Ansel hat gesagt, wir sollen es endgültig machen"
+    },
+    {
+     "from": "Wynn",
+     "text": "wen hast du auf dem anmeldebogen eingetragen? die zeile „wer wartet auf Sie“. ich hab meine mom eingetragen, und Ansel hat mich zweimal nach ihr gefragt"
+    },
+    {
+     "from": "Hallie",
+     "text": "ich hab sie leer gelassen. wen sollte ich da schon eintragen"
+    },
+    {
+     "from": "Wynn",
+     "text": "Brich beim Frühstück das Schweigen. Laut, vor allen. Ich hab’s am vierten Tag gemacht, und eine Stunde später saß ich im Bus."
+    },
+    {
+     "from": "Hallie",
+     "text": "7:40. ich hab’s gemacht. bin beim frühstück aufgestanden und hab gesagt „ich will heute nach hause“. laut. zweimal"
+    },
+    {
+     "from": "Wynn",
+     "text": "und??"
+    },
+    {
+     "from": "Hallie",
+     "text": "keiner hat aufgeschaut. Marnie kam rüber und hat mir tee nachgeschenkt"
+    },
+    {
+     "from": "Hallie",
+     "text": "Ansel hat mir eins seiner kärtchen hingeschoben. „der achte tag ist der schwerste. bleib dabei.“"
+    },
+    {
+     "from": "Hallie",
+     "text": "dich haben sie heimgeschickt, weil deine mom auf deinem bogen stand. jemand hat auf dich gewartet"
+    },
+    {
+     "from": "Hallie",
+     "text": "Marnie geht jetzt überall hin, wo ich hingehe. im garten hab ich sie kurz verloren. von hinten sehen wir in dem leinen alle gleich aus"
+    },
+    {
+     "from": "Hallie",
+     "text": "mein portemonnaie und die autoschlüssel liegen in dem einen abgeschlossenen schrank im büro. das tor ist nur eine kette. elf meilen schotter bis zum highway"
+    },
+    {
+     "from": "Wynn",
+     "text": "Dann geh durchs Tor. Jetzt sofort, bei Tageslicht. Wenn sie dich nicht hören wollen, können sie dich auch nicht aufhalten. Ich treff dich am Highway."
+    },
+    {
+     "from": "Hallie",
+     "text": "geh los"
+    },
+    {
+     "from": "Hallie",
+     "text": "keiner hat mich aufgehalten. Marnie hat mich zum tor gebracht und mir die kette aufgemacht"
+    },
+    {
+     "from": "Hallie",
+     "text": "jetzt läuft sie neben mir. fasst mich nicht an. läuft einfach"
+    },
+    {
+     "from": "Wynn",
+     "text": "sitz im auto. zweieinhalb stunden bis da, wo deine straße auf den highway trifft"
+    },
+    {
+     "from": "Hallie",
+     "text": "meile 4. sie ist barfuß. sie hat mich kein einziges mal angeschaut"
+    },
+    {
+     "from": "Hallie",
+     "text": "hinter uns ist ein van. Kestrel House auf der tür. Ansel fährt"
+    },
+    {
+     "from": "Hallie",
+     "text": "er hat zwei kärtchen aus dem fenster gehalten. „Marnie, komm nach hause.“ und für mich: „ihr auto und ihr portemonnaie sind im haus. lassen sie sich von uns hinfahren“"
+    },
+    {
+     "from": "Hallie",
+     "text": "Marnie ist stehen geblieben"
+    },
+    {
+     "from": "Wynn",
+     "text": "Steig ein. Dein Portemonnaie, dein Ausweis, dein eigenes Auto. Dann fahr da weg wie jeder andere Gast."
+    },
+    {
+     "from": "Hallie",
+     "text": "bin wieder in meiner hütte. keiner hat mir auch nur eine frage gestellt"
+    },
+    {
+     "from": "Hallie",
+     "text": "das büro bleibt bis nach der abendmeditation zu. meine schlüssel sind da drin"
+    },
+    {
+     "from": "Hallie",
+     "text": "jemand war hier drin, während ich weg war. ein kärtchen von Ansel auf meinem kissen. „ihre briefe sind mit der heutigen post raus. sie werden sich leichter fühlen.“"
+    },
+    {
+     "from": "Hallie",
+     "text": "Marnie steht an meiner tür. hält die hand auf. fürs handy"
+    },
+    {
+     "from": "Hallie",
+     "text": "wynn egal was mit der post kommt das bin ich nich"
+    },
+    {
+     "from": "Wynn",
+     "text": "Hallie?"
+    },
+    {
+     "from": "Wynn",
+     "text": "??"
+    },
+    {
+     "from": "Wynn",
+     "text": "es sind drei wochen vergangen. Kels hat auch einen brief gekriegt. sie sagt, er klang genau wie du"
+    },
+    {
+     "from": "Wynn",
+     "text": "heute kam einer bei mir an. poststempel Corley Gap. deine handschrift. „bitte such nicht nach mir“"
+    },
+    {
+     "from": "Wynn",
+     "text": "du hattest meine adresse doch nie"
+    }
+   ]
+  }
+ ]
+}
