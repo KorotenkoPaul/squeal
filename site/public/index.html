@@ -33,7 +33,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
 
 /* top bar */
-.top { position: sticky; top: 0; z-index: 20; background: rgba(31,29,54,.985); border-bottom: 1px solid rgba(255,255,255,.05); padding-top: env(safe-area-inset-top, 0px); transition: background-color .35s, border-color .35s; }
+.top { position: sticky; top: 0; z-index: 20; background: rgb(31,29,54); border-bottom: 1px solid rgba(255,255,255,.05); padding-top: env(safe-area-inset-top, 0px); transition: background-color .35s, border-color .35s; }
 /* over the first screen the bar is see-through, so the eyes have the whole screen */
 .top.clear { background: rgba(31,29,54,0); border-color: transparent; }
 .top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
@@ -145,7 +145,7 @@ footer .copy { margin-left: auto; }
 .hero { position: relative; overflow: hidden; isolation: isolate; min-height: 100svh; margin-top: calc(-60px - env(safe-area-inset-top, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; text-align: center; padding: calc(100px + env(safe-area-inset-top, 0px)) 0 72px;
   background: radial-gradient(70% 55% at 50% 36%, #34305c, var(--deep) 72%); }
 .hero .wrap { width: 100%; min-width: 0; }
-.hero .eyes { --ew: min(130vw, 900px, calc(120svh - 420px)); width: var(--ew); max-width: none; margin: -4svh 0 0 calc(50% - var(--ew) / 2); }
+.hero .eyes { --ew: min(94vw, 900px, calc(120svh - 420px)); width: var(--ew); max-width: none; margin: 0 0 0 calc(50% - var(--ew) / 2); }
 .hero .eyes svg { transition: transform .6s var(--ease); }
 .hero h1, .hero .lead, .hero .cta { padding-inline: var(--pad); }
 .hero .lead { margin-inline: auto; max-width: 38ch; }
