@@ -5,6 +5,18 @@
 	<!-- Everything else (bundle id, name, version, orientations…) comes from project.yml (INFOPLIST_KEY_* and the
 	     build settings); this file only holds what a build setting cannot say. -->
 	<!-- The launch screen: the app's own indigo, so the app appears out of the very colour it opens on. -->
+	<!-- The five languages the stories and the interface come in: without this list the App Store page says
+	     "English" only (App Store audit 2026-12-18). -->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>es</string>
+		<string>ru</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
