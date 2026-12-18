@@ -581,14 +581,25 @@ img.cover.photo.ld { opacity: 0; }
 .log { overscroll-behavior-y: contain; }   /* as in Search: a fling into the top or the end bounces with the phone's own spring, description and all (2026-11-10) */
 .view.rubber { overscroll-behavior-y: contain; scrollbar-width: none; } .view.rubber::-webkit-scrollbar { display: none; width: 0; }   /* Favourites as Search: a fling into the top or the end bounces with the phone's own spring; a finger pull springs by our own (2026-11-11) */
 .log { isolation: isolate; flex: 1; overflow-y: auto; overflow-x: hidden;   /* one stacking context: messages are not layered one by one over the doodles (iPhone memory, 2026-11-12) */   /* never scrolls sideways: messages sliding in from off the edge must not make it pannable (2026-11-10: a swipe back during a part switch scrolled the chat sideways instead) */
-   padding: 16px max(18px, env(safe-area-inset-right, 0px)) 8px max(18px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 6px; }
-.intro { align-self: center; color: var(--muted); font-size: 13px; text-align: center; max-width: 34ch; line-height: 1.5; margin-bottom: 10px; text-wrap: pretty; }
+   padding: 16px max(18px, env(safe-area-inset-right, 0px)) 8px max(18px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 3px; }
+.intro { align-self: center; color: var(--muted); font-size: 13px; text-align: center; max-width: 34ch; line-height: 1.5; margin-bottom: 4px; text-wrap: pretty; }   /* 4 + the first message's 12 = 16 px, as before */
 /* a new message (or the typing / recording bubble) grows out of its own bottom corner, like WhatsApp */
 .msg { max-width: 78%; padding: 9px 14px; border-radius: 18px; line-height: 1.38; overflow-wrap: anywhere; transform-origin: 0 100%; }
 .msg.me { transform-origin: 100% 100%; }
 .typing { transform-origin: 0 100%; }
 .them { align-self: flex-start; background: var(--them); border-bottom-left-radius: 5px; }
 .me { align-self: flex-end; background: var(--me); border-bottom-right-radius: 5px; }
+/* Runs (2026-12-18, P1): messages in a row from one sender stand 3 px apart, a new sender 12 px away (.lead: 3 + 9);
+   only the last bubble of a run keeps the pointed corner (5 px); where two bubbles of a run touch, both corners on the
+   sender's side are 8 px (.joined: the one above is of the same run; .more: one of the same run follows). Whether a bubble
+   leads or continues is decided once, when it is made, and never changes. When a new message joins a run the only thing
+   that changes on the bubble above is its corner, 5 → 8 px over 0.26 s: a corner takes no room, so nothing moves.
+   A voice message, a video circle, the description and an ending's title always stand apart (12 px, their own corner). */
+.log > .lead { margin-top: 9px; }
+.log > .end { margin-top: 3px; }                                    /* (6 px above its own padding, as before) */
+.msg { transition: border-bottom-left-radius .26s ease-out, border-bottom-right-radius .26s ease-out; }
+.them.joined, .typing.joined { border-top-left-radius: 8px; } .them.more { border-bottom-left-radius: 8px; }
+.me.joined { border-top-right-radius: 8px; } .me.more { border-bottom-right-radius: 8px; }
 .typing { align-self: flex-start; background: var(--them); border-radius: 18px 18px 18px 5px; padding: 12px 14px; display: flex; gap: 4px; }
 /* typing dots (polish 2026-12-17, P6): a gentle wave instead of a flat blink — each dot rises 3 px and brightens
    (0.4 → 1) and settles back, 1.2 s, the next one 0.15 s later; the bubble itself (size, corner, its turning into
@@ -644,7 +655,7 @@ img.cover.photo.ld { opacity: 0; }
 .toast { position: absolute; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; animation: toastIn .28s cubic-bezier(.25,.8,.25,1) both; background: var(--field); color: var(--text); padding: 10px 16px; border-radius: 12px; font-size: 14px; white-space: nowrap; max-width: calc(100% - 32px); box-sizing: border-box; width: max-content; white-space: normal; text-align: center; }   /* long toasts (ru) wrap instead of running off both edges (2026-11-12) */
 @keyframes msgIn { from { opacity: 0; transform: translateY(8px) scale(.9) } to { opacity: 1; transform: none } }   /* was "rise", which clashed with the water's "rise" */
 @keyframes blink { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
-@media (prefers-reduced-motion: reduce) { .pv-body > * { animation: none } .dots i.on::after { animation: none; transform: scaleX(1) } .msg, .typing { animation: none } .typing i { animation-name: dotGlow } .row-card .face { transition: none }
+@media (prefers-reduced-motion: reduce) { .pv-body > * { animation: none } .dots i.on::after { animation: none; transform: scaleX(1) } .msg, .typing { animation: none } .msg { transition: none } .typing i { animation-name: dotGlow } .row-card .face { transition: none }
   /* nothing else slides, rises or pulses either (2026-11-13) */
   .grid.swap .tile, .toast, .chrome .note, .typing.rec svg, .foot.idle .cont { animation: none !important; } }
 </style>
@@ -3375,7 +3386,7 @@ function openStory(id, epIndex, opt) {
   /* like WhatsApp: when something new appears at the bottom, the conversation glides up to make room
      (0.26 s, easing out) instead of jumping; a finger on the chat stops the glide */
   let glideRaf = 0;
-  let footAnim = null, footEnd = 0, footFirst = true, gliding = false, glideEnd = 0, endIn = null, wantGlide = false, wantMs = 260, growNext = false;
+  let footAnim = null, footEnd = 0, footFirst = true, gliding = false, glideEnd = 0, endIn = null, wantGlide = false, wantMs = 260;
   /* the bottom of the conversation keeps to the bottom panel's edge (2026-11-09, last): something new at the bottom
      glides it up (0.26 s, easing out); a growing panel pushes it up with its edge. After an answer is picked the panel
      shrinks while the answer arrives at the bottom: the two make one smooth movement, so the answer lands exactly
@@ -3500,7 +3511,7 @@ function openStory(id, epIndex, opt) {
      own corner, small to full size (0.26 s), and the chat makes room for it as it grows */
   /* `room`: space already standing for it (the "typing…" bubble it replaces): it grows from there, never shrinks the chat */
   const inflate = (el, room = 0) => { if (reduce() || !el.animate) return;
-    const h = el.getBoundingClientRect().height, gap = parseFloat(getComputedStyle(log).rowGap) || 6;
+    const h = el.getBoundingClientRect().height, mt = parseFloat(getComputedStyle(el).marginTop) || 0, gap = GAP + mt;   // the room it takes above itself: 3 px in a run, 12 px after another sender
     /* a chat shorter than the screen: the bubble just grows in its own place; a full chat: it grows at the bottom
        edge and pushes the conversation up as it grows */
     const over = log.scrollHeight - log.clientHeight - 8, m0 = over > 0 ? -Math.min(Math.max(0, h + gap - room - freeBelow(el.offsetTop - gap)), over) : 0;   // (the room kept after a choice counts as standing room)   // just the part that does not fit
@@ -3508,15 +3519,15 @@ function openStory(id, epIndex, opt) {
        left for theirs, bottom right for yours; it is never taller than the room already opened for it (2026-11-09) */
     /* (#178) the room is all given when the bubble is 97 % grown: the last 3 % (1–2 px) took a third of the time and came as
        single 1-px ticks 30–60 ms apart, after everything seemed to stand */
-    el.animate([{ transform: "scale(0)", opacity: 0, marginTop: m0 + "px" }, { marginTop: "0px", offset: .97 }, { transform: "none", opacity: 1, marginTop: "0px" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" }); };
+    el.animate([{ transform: "scale(0)", opacity: 0, marginTop: mt + m0 + "px" }, { marginTop: mt + "px", offset: .97 }, { transform: "none", opacity: 1, marginTop: mt + "px" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" }); };
   /* "typing…" turns into the message (2026-11-09): the same bubble stretches from its size to the message's, from its
      pointed corner, while the words fade in — no second bubble grows */
   const morph = (el, from) => { if (reduce() || !el.animate) return;
-    const r = el.getBoundingClientRect(), sx = Math.min(1, from.width / r.width), sy = Math.min(1, from.height / r.height);
-    const over = log.scrollHeight - log.clientHeight - 8, grow = Math.max(0, r.height - from.height - freeBelow(el.offsetTop + from.height));
+    const r = el.getBoundingClientRect(), sx = Math.min(1, from.width / r.width), sy = Math.min(1, from.height / r.height), mt = parseFloat(getComputedStyle(el).marginTop) || 0;
+    const grow = Math.max(0, r.height - from.height - freeBelow(el.offsetTop + from.height));
     /* a tall one (a video circle, 170 px of growth) starts a little softer: the same 0.26 s ease-out, but the chat is not
        pushed 50–75 px in its first frame (2026-11-13) */
-    el.animate([{ transform: `scale(${sx}, ${sy})`, marginTop: -Math.min(grow, Math.max(grow, over > 0 ? grow : grow)) + "px" }, { marginTop: "0px", offset: .97 }, { transform: "none", marginTop: "0px" }], { duration: 260, easing: grow > 100 ? "cubic-bezier(.3,.6,.3,1)" : "cubic-bezier(.2,.9,.3,1)" });
+    el.animate([{ transform: `scale(${sx}, ${sy})`, marginTop: mt - grow + "px" }, { marginTop: mt + "px", offset: .97 }, { transform: "none", marginTop: mt + "px" }], { duration: 260, easing: grow > 100 ? "cubic-bezier(.3,.6,.3,1)" : "cubic-bezier(.2,.9,.3,1)" });
     const fade = [{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }];
     /* a voice message or a video (#178): what is inside shows from the very start — the tall bubble stood empty and grey for 3–4 frames */
     if (el.children.length) [...el.children].forEach(c => c.animate([{ opacity: 0 }, { opacity: .5, offset: .3 }, { opacity: 1 }], { duration: 260 }));
@@ -3535,10 +3546,17 @@ function openStory(id, epIndex, opt) {
     return Math.max(0, st.offsetHeight - (parseFloat(getComputedStyle(log).paddingBottom) || 0) - y); }
   let room = 0, fromTyping = null;
   let fresh = false;                                                 // messages read before are simply there
+  /* Runs (P1, 2026-12-18; the look is in the CSS, see ".lead"). Called once for a bubble (a message, or the "typing…"
+     bubble that will turn into it) just before it joins the conversation: it continues the run of the bubble above
+     (same sender, both plain text) or leads a new one. The bubble above only loses its pointed corner — no room changes. */
+  const GAP = 3;
+  const place = (el, m) => { const above = log.lastElementChild; el._run = m.video || m.voice ? null : m.from;
+    if (!above || above.classList.contains("strut")) return;
+    if (el._run != null && above._run === el._run) { el.classList.add("joined"); above.classList.add("more"); } else el.classList.add("lead"); };
   const add = m => {
     const d = document.createElement("div"); d.className = "msg " + (m.from === ep.right ? "me" : "them");
     if (m.video) videoCircle(d, m); else if (m.voice) voiceBubble(d, m); else d.textContent = m.text;
-    log.appendChild(d); if (fresh) { if (fromTyping) morph(d, fromTyping); else inflate(d, room); } room = 0; fromTyping = null;
+    place(d, m); log.appendChild(d); if (fresh) { if (fromTyping) morph(d, fromTyping); else inflate(d, room); } room = 0; fromTyping = null;
   };
   for (let k = 0; k < st.i; k++) add(ep.messages[k]);              // messages already read are simply there
   fresh = true;
@@ -3597,7 +3615,6 @@ function openStory(id, epIndex, opt) {
     footAnim?.cancel(); footAnim = null; foot._h0 = null;
     controlsNow();
     const h1 = foot._h1 = foot.getBoundingClientRect().height, glide = wantGlide, gl = wantMs; wantGlide = false; wantMs = 260;
-    const grow = growNext ? log.lastElementChild : null; growNext = false;   // the answer just sent
     if (footFirst) { footFirst = false; return; }
     const ending = endIn; endIn = null;
     /* the end: the story's / ending's title comes up from below with the conversation, like a message; meanwhile
@@ -3619,14 +3636,9 @@ function openStory(id, epIndex, opt) {
        start a frame late on iPhone, and for that frame the panel would jump to its new height and the chat with it */
     footAnim = (() => { let raf = 0, done = false; const t0 = performance.now(), api = { onfinish: null, oncancel: null };
       Object.assign(foot.style, { boxSizing: "border-box", overflow: "hidden", height: h0 + "px" });
-      /* the answer just sent takes its room at the very pace the panel gives it back: of its height, the part that
-         does not fit on screen yet starts tucked in (negative margin) and opens with the panel */
-      let m0 = 0;
-      if (grow && atBottom) { const gh = grow.getBoundingClientRect().height + (parseFloat(getComputedStyle(log).rowGap) || 6);
-        m0 = -Math.min(gh, Math.max(0, log.scrollHeight - log.clientHeight - log.scrollTop)); grow.style.marginTop = m0 + "px"; }
-      const end = cb => { if (done) return; done = true; cancelAnimationFrame(raf); Object.assign(foot.style, { boxSizing: "", overflow: "", height: "" }); if (m0) grow.style.marginTop = ""; (cb || api.onfinish)?.(); };
+      const end = cb => { if (done) return; done = true; cancelAnimationFrame(raf); Object.assign(foot.style, { boxSizing: "", overflow: "", height: "" }); (cb || api.onfinish)?.(); };
       const f = now => { const q = Math.max(0, Math.min(1, (now - t0 - d) / ms)), e = 1 - Math.pow(1 - q, 3);
-        foot.style.height = (h0 + (h1 - h0) * e) + "px"; if (m0) grow.style.marginTop = (m0 * (1 - e)) + "px"; if (q < 1) raf = requestAnimationFrame(f); else end(); };
+        foot.style.height = (h0 + (h1 - h0) * e) + "px"; if (q < 1) raf = requestAnimationFrame(f); else end(); };
       raf = requestAnimationFrame(f); api.cancel = () => end(api.oncancel); return api; })();
     if (foot.classList.contains("pick") || ending) foot.style.justifyContent = "flex-end";   // the panel opens upwards: what is at the bottom stays put
     if (quiet && h1 < h0) foot.style.alignItems = "flex-end";          // closing after an answer: "Tap to continue" stands where it will stay
@@ -3677,8 +3689,10 @@ function openStory(id, epIndex, opt) {
           const f1 = foot._h1 ?? foot.getBoundingClientRect().height;    // the panel's height once it has settled
           holdHeight(s0 + ch0 + Math.max(0, f0 - f1)); log.scrollTop = s0;   // exactly the screen as it stands: nothing above moves
           const msg = log.lastElementChild;
-          if (msg?.classList.contains("me") && !reduce() && msg.animate)   // sent: it grows out of its own corner
-            msg.animate([{ transform: "scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" });
+          /* sent: it grows out of its own corner — 0.11 s after the panel has begun to close: by then the panel's edge has
+             passed below it (the edge used to wipe across the growing bubble for its first 0.1 s, BUGS #189) */
+          if (msg?.classList.contains("me") && !reduce() && msg.animate)
+            msg.animate([{ transform: "scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: 110, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" });
           /* the answer must be in sight: if the panel under it did not give enough room (it grew: a paywall, an ending
              right after the answer), the chat glides up to it as for any message */
           if (msg && msg.offsetTop + msg.offsetHeight > s0 + ch0 + (f0 - f1) + .5) glideDown();
@@ -3798,7 +3812,7 @@ function openStory(id, epIndex, opt) {
         if (sec >= (m.dur || 3) && !t.classList.contains("sending")) { t.classList.add("sending"); status.textContent = tr("sending"); }   // recorded: about a second to send
       }, 250);
     }
-    log.appendChild(t); inflate(t); glideDown();
+    place(t, m); log.appendChild(t); inflate(t); glideDown();
     const delay = msgWait(m);                          // the same with Reduce Motion: "typing…" and recording are pacing, not motion (2026-11-13)                     // the same delays the reading time counts
     timer = setTimeout(() => { clearInterval(rec); if (scr._leaving || !scr.isConnected) return;
       fromTyping = t.getBoundingClientRect(); t.remove(); scr._paid = false; add(m); st.i++; save(); status.textContent = tr("online"); busy = false; glideDown(); controls(); }, delay);

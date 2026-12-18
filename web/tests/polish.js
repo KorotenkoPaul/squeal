@@ -1,4 +1,5 @@
-// "Invisible polish" of 2026-12-17 (design team: proposals.md + critique.md, items P2 P5 P16 P15 P11 P10 P6 P3).
+// "Invisible polish" of 2026-12-17 (design team: proposals.md + critique.md, items P2 P5 P16 P15 P11 P10 P6 P3)
+// + P1 (runs of messages) and P9 ("Continue" on the Read button), 2026-12-18.
 // Each check measures one promise of the polish on an iPhone-sized page with real touches (CDP).
 // Run: node web/tests/polish.js            (all)
 //      node web/tests/polish.js press      (only the checks whose name has "press")
@@ -246,6 +247,81 @@ const fails = [], notes = [];
     await t.p.evaluate(() => preview('two-knocks')); await sleep(30);
     const pv = await t.p.evaluate(() => ({ bg: getComputedStyle(document.querySelector('#layer .sheet .pv-cover')).backgroundColor, sheet: !!document.querySelector('#layer .sheet') }));
     if (!pv.sheet || pv.bg === 'rgba(0, 0, 0, 0)') bad(name, `the story page's top has no cover colour (${pv.bg})`);
+    await done(t, name); });
+
+  /* ---------- P1: runs of messages ---------- */
+  /* what the conversation should look like, read from who wrote what (not from the classes the page gave the bubbles) */
+  const RUNS = () => { const log = document.querySelector('.screen #log'), kids = [...log.children].filter(e => !e.matches('.strut')), out = [];
+    const key = e => e.matches('.msg, .typing') && !e.matches('.voice, .vcircle, .rec') ? (e.matches('.me') ? 'me' : 'them') : null;
+    kids.forEach((e, i) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e), a = kids[i - 1], n = kids[i + 1], k = key(e);
+      const joinsUp = !!a && k && key(a) === k, joinsDown = !!n && k && key(n) === k, me = e.matches('.me');
+      const o = { i, cls: e.className, text: (e.textContent || '').slice(0, 24), gap: a ? r.top - a.getBoundingClientRect().bottom : null, wantGap: !a ? null : a.matches('.intro') ? 16 : e.matches('.end') ? 6 : joinsUp ? 3 : 12 };
+      if (e.matches('.msg, .typing') && !e.matches('.vcircle')) { const R = x => parseFloat(cs['border' + x + 'Radius']);
+        o.r = [R('TopLeft'), R('TopRight'), R('BottomRight'), R('BottomLeft')];
+        o.wantR = me ? [18, joinsUp ? 8 : 18, joinsDown ? 8 : 5, 18] : [joinsUp ? 8 : 18, 18, 18, joinsDown ? 8 : 5]; }
+      if (e.matches('.msg') && !e.matches('.voice, .vcircle')) o.font = [cs.fontSize, cs.fontWeight, cs.letterSpacing, cs.textTransform, cs.opacity, cs.color, cs.lineHeight].join(' ');
+      out.push(o); }); return out; };
+  /* a story whose very first messages hold a run from the other side (two plain messages in a row) */
+  const RUN_AT_START = () => { for (const s of STORIES) { const e = s.episodes[0], m = e.nodes ? e.nodes[e.start].messages : e.messages, plain = x => x && !x.voice && !x.video && x.from !== e.right;
+      for (let k = 0; k < 4; k++) if (plain(m[k]) && plain(m[k + 1]) && m[k].from === m[k + 1].from && m.length > 7 && !m.slice(0, 7).some(x => x.voice || x.video)) return s.id; } return null; };
+  const runsOk = (name, rows, where) => { let joined = 0; const font = rows.find(o => o.font)?.font;
+    rows.forEach(o => { if (o.font && o.font !== font) bad(name, `${where}: "${o.text}" is written differently from the other messages (${o.font} — ${font})`); });
+    rows.forEach(o => { if (o.wantGap === 3) joined++;
+      if (o.gap != null && Math.abs(o.gap - o.wantGap) > .6) bad(name, `${where}: "${o.text}" stands ${o.gap.toFixed(1)} px under the one above (${o.wantGap} expected)`);
+      if (o.r && o.r.some((v, k) => Math.abs(v - o.wantR[k]) > .1)) bad(name, `${where}: "${o.text}" has corners ${o.r.join(' ')} (${o.wantR.join(' ')} expected)`); });
+    return joined; };
+  test('runs: 3 px inside a run, 12 px between senders, the tail only on the last bubble, 8 px where bubbles touch', async () => { const name = 'runs look';
+    for (const [id, lang, size] of [['nobodys-home', 'en', PHONES.iphone16], ['two-knocks', 'ru', { width: 320, height: 568 }], ['grounded', 'de', PHONES.iphoneSE]]) {
+      const t = await open({ lang, size });
+      const n = await t.p.evaluate(id => { const s = STORIES.find(x => x.id === id), e = s.episodes[0]; let pr;
+        if (e.nodes) { const path = [e.start]; let n = e.nodes[e.start].messages.length; while (e.nodes[path.at(-1)].choices) { path.push(e.nodes[path.at(-1)].choices[0].next); n += 1 + e.nodes[path.at(-1)].messages.length; } pr = { ep: 0, pos: [n], path, v: s.v }; }   // read to an ending
+        else pr = { ep: 0, pos: s.episodes.map((x, k) => k ? 0 : x.messages.length), v: s.v };
+        localStorage.setItem('squeal:p:' + id, JSON.stringify(pr)); openStory(id, 0); return pr.pos[0]; }, id);
+      await sleep(1500);
+      const rows = await t.p.evaluate(RUNS), joined = runsOk(name, rows, `${id} ${lang} ${size.width} px`);
+      if (rows.filter(o => /msg/.test(o.cls)).length !== n) bad(name, `${id}: ${rows.filter(o => /msg/.test(o.cls)).length} messages shown, ${n} read`);
+      if (joined < 3) bad(name, `${id}: only ${joined} messages continue a run — nothing was tested`);
+      notes.push(`${name}: ${id} (${lang}, ${size.width} px) — ${n} messages, ${joined} of them continue a run`);
+      await done(t, name); } });
+  /* every frame while reading on: a message joining a run must not move anything written before (the bubble above only
+     changes its corner, 5 → 8 px), the "typing…" bubble stands exactly where its message will, and a bubble that has
+     taken its place never changes size */
+  for (const [from, what] of [[0, 'a chat shorter than the screen'], [26, 'a full chat']]) test(`runs: nothing written moves when a message joins a run (${what})`, async () => { const name = 'runs still, ' + what;
+    const t = await open({ ls: from ? { 'p:nobodys-home': { ep: 0, pos: [from, 0, 0] } } : {} });
+    const id = from ? 'nobodys-home' : await t.p.evaluate(RUN_AT_START); if (!id) { bad(name, 'no story begins with a run'); return done(t, name); }
+    await t.p.evaluate(id => openStory(id, 0), id); await sleep(1600);
+    await t.p.evaluate(() => { window.__q = []; window.__born = new WeakMap(); window.__ids = new WeakMap(); let uid = 0; const log = document.querySelector('.screen #log');
+      const f = t => { const o = {}; [...log.children].forEach(e => { if (e.matches('.strut')) return; if (!window.__ids.has(e)) { window.__ids.set(e, ++uid); window.__born.set(e, t); }
+          const r = e.getBoundingClientRect(), cs = getComputedStyle(e), up = e.previousElementSibling?.matches('.strut') ? null : e.previousElementSibling;
+          o[window.__ids.get(e)] = { age: t - window.__born.get(e), top: r.top, bot: r.bottom, l: r.left, w: r.width, h: r.height, gap: up ? r.top - up.getBoundingClientRect().bottom : 0, typing: e.matches('.typing'), cls: e.className,
+            c: e.matches('.me') ? parseFloat(cs.borderBottomRightRadius) : parseFloat(cs.borderBottomLeftRadius) }; });
+        window.__q.push({ t, o, full: log.scrollHeight > log.clientHeight + 1, sc: log.scrollTop }); requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    for (let i = 0; i < (from ? 12 : 7); i++) { await t.p.tap('.screen #foot'); await sleep(2300); }
+    const q = await t.p.evaluate(() => window.__q), rows = await t.p.evaluate(RUNS);
+    const joined = runsOk(name, rows, 'after reading on');
+    let worst = 0, mids = 0, softened = 0, typed = 0; const was = {}; const said = new Set(), once = (k, m) => { if (!said.has(k)) { said.add(k); bad(name, m); } };
+    for (let i = 1; i < q.length; i++) { const a = q[i - 1], c = q[i], old = Object.keys(c.o).filter(id => id in a.o && c.o[id].age > 500 && !c.o[id].typing && !a.o[id].typing);
+      if (old.length) { const d = old.map(id => c.o[id].top - a.o[id].top), apart = Math.max(...d) - Math.min(...d); worst = Math.max(worst, apart);
+        if (apart > .6) once('apart', `messages written before moved against each other by ${apart.toFixed(1)} px in one frame`);
+        if (Math.max(...d) > .6) once('down', `a message written before moved down ${Math.max(...d).toFixed(1)} px`);
+        if (!c.full && Math.max(...d.map(Math.abs)) > .6) once('short', `the chat still fits the screen, yet a message written before moved ${Math.max(...d.map(Math.abs)).toFixed(1)} px`);
+        for (const id of old) { if (Math.abs(c.o[id].h - a.o[id].h) > .2 || Math.abs(c.o[id].w - a.o[id].w) > .2 || Math.abs(c.o[id].l - a.o[id].l) > .6) once('size', `a bubble in its place changed size or slid (${a.o[id].w.toFixed(1)}×${a.o[id].h.toFixed(1)} → ${c.o[id].w.toFixed(1)}×${c.o[id].h.toFixed(1)})`);
+          if (c.o[id].c > 5.05 && c.o[id].c < 7.95) mids++; if (a.o[id].c < 5.05 && c.o[id].c > 5.05) softened++; } }
+      /* "typing…" gone, its message in: the same place in the conversation */
+      const gone = Object.keys(a.o).find(id => a.o[id].typing && !(id in c.o)), came = Object.keys(c.o).find(id => !(id in a.o) && !c.o[id].typing);
+      if (gone && came) { typed++; was[came] = a.o[gone].gap; }
+      for (const id in was) if (c.o[id]?.age > 500) { const dy = c.o[id].gap - was[id]; delete was[id];      // (both at rest: the bubble has grown, the chat has made its room)
+        if (Math.abs(dy) > .6) once('typing', `the message stands ${c.o[id].gap.toFixed(1)} px under the bubble above, "typing…" stood ${(c.o[id].gap - dy).toFixed(1)} px under it`); } }
+    if (joined < 2 || softened < 2) bad(name, `too little to judge: ${joined} messages continue a run, ${softened} corners softened while reading`);
+    if (softened && !mids) bad(name, 'the corner of the bubble above snaps from 5 to 8 px (0.26 s expected)');
+    if (!typed) bad(name, 'no "typing…" bubble turned into a message');
+    notes.push(`${name}: ${q.length} frames, ${softened} bubbles lost their tail to the next one, ${typed} "typing…" → message, written messages apart by ${worst.toFixed(2)} px at most`);
+    await done(t, name); });
+  test('runs: reduce motion — the corner just switches, the places are the same', async () => { const name = 'runs reduce', t = await open({ extra: { reducedMotion: 'reduce' } });
+    const id = await t.p.evaluate(RUN_AT_START); await t.p.evaluate(id => openStory(id, 0), id); await sleep(900);
+    for (let i = 0; i < 6; i++) { await t.p.tap('.screen #foot'); await sleep(2300); }
+    if (runsOk(name, await t.p.evaluate(RUNS), 'reduce motion') < 1) bad(name, 'no run to judge');
+    const tr = await t.p.evaluate(() => getComputedStyle(document.querySelector('.screen .msg')).transitionDuration); if (!/^0s/.test(tr)) bad(name, `the corner still animates (${tr})`);
     await done(t, name); });
 
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
