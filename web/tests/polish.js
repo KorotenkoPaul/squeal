@@ -324,6 +324,52 @@ const fails = [], notes = [];
     const tr = await t.p.evaluate(() => getComputedStyle(document.querySelector('.screen .msg')).transitionDuration); if (!/^0s/.test(tr)) bad(name, `the corner still animates (${tr})`);
     await done(t, name); });
 
+  /* ---------- P9: "Continue" on the story page's button ---------- */
+  test('continue: the button says "Continue" for a part partly read, "Read" otherwise — 5 languages, the button never changes size', async () => { const name = 'continue';
+    const WORDS = { en: ['Read', 'Continue'], de: ['Lesen', 'Weiterlesen'], fr: ['Lire', 'Continuer'], es: ['Leer', 'Continuar'], ru: ['Читать', 'Продолжить'] };
+    const btn = t => t.p.evaluate(() => { const b = document.querySelector('.sheet #pv-read'), sp = b.querySelector('span:not(.was)'), r = b.getBoundingClientRect(), q = sp.getBoundingClientRect(), cs = getComputedStyle(b);
+      return { word: sp.textContent, all: b.textContent, w: r.width, h: r.height, x: r.left, fits: q.left >= r.left + parseFloat(cs.paddingLeft) - .5 && q.right <= r.right - parseFloat(cs.paddingRight) + .5, lines: Math.round(q.height / parseFloat(getComputedStyle(sp).lineHeight) || 1), mid: Math.abs((q.left + q.right) / 2 - (r.left + r.right) / 2) }; });
+    for (const lang of Object.keys(WORDS)) for (const size of [{ width: 320, height: 568 }, PHONES.iphone16]) { const [READ, CONT] = WORDS[lang], where = `${lang} ${size.width} px`;
+      const t = await open({ lang, size });
+      await t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'nobodys-home'); localStorage.setItem('squeal:p:nobodys-home', JSON.stringify({ ep: 0, pos: [20, 0, s.episodes[2].messages.length], v: s.v })); preview('nobodys-home'); }); await sleep(900);
+      const b0 = await btn(t); if (b0.word !== CONT) bad(name, `${where}: part 1 is partly read, the button says "${b0.word}" (${CONT} expected)`);
+      const seen = [b0];
+      for (const [ep, want] of [[1, READ], [2, READ], [0, CONT]]) { await t.p.tap(`.sheet .part[data-ep="${ep}"]`); await sleep(500); const b1 = await btn(t); seen.push(b1);
+        if (b1.word !== want) bad(name, `${where}: part ${ep + 1} chosen, the button says "${b1.word}" (${want} expected)`); }
+      for (const b1 of seen) { if (Math.abs(b1.w - b0.w) > .1 || Math.abs(b1.h - b0.h) > .1 || Math.abs(b1.x - b0.x) > .1) bad(name, `${where}: the button changed size with its word (${b0.w.toFixed(1)}×${b0.h.toFixed(1)} → ${b1.w.toFixed(1)}×${b1.h.toFixed(1)})`);
+        if (!b1.fits || b1.lines !== 1 || b1.mid > 1) bad(name, `${where}: "${b1.word}" does not sit on one line in the middle of the button`);
+        if (/%|\d/.test(b1.all) || b1.all !== b1.word) bad(name, `${where}: the button holds more than its word ("${b1.all}")`); }
+      if (Math.abs(b0.w - (size.width - 36)) > 20) bad(name, `${where}: the button is ${b0.w.toFixed(0)} px wide on a ${size.width} px screen`);
+      await done(t, name); }
+    /* the 3-message rule, a new story, a story of one part, an interactive one */
+    const t = await open();
+    const word = async (id, pr) => { await t.p.evaluate(({ id, pr }) => { document.querySelectorAll('.sheet').forEach(x => x.remove()); const s = STORIES.find(x => x.id === id); if (pr) localStorage.setItem('squeal:p:' + id, JSON.stringify({ ...pr, v: s.v })); else localStorage.removeItem('squeal:p:' + id); preview(id); }, { id, pr }); await sleep(500); return (await btn(t)).word; };
+    const ids = await t.p.evaluate(() => ({ one: STORIES.find(s => s.episodes.length === 1 && !s.interactive && s.episodes[0].messages.length > 12).id, n1: STORIES.find(x => x.id === 'two-knocks').episodes[0].nodes.start.messages.length }));
+    for (const [what, id, pr, want] of [['a new story', 'nobodys-home', null, 'Read'], ['3 messages read (counts as nothing)', 'nobodys-home', { ep: 0, pos: [3, 0, 0] }, 'Read'], ['4 messages read', 'nobodys-home', { ep: 0, pos: [4, 0, 0] }, 'Continue'],
+      ['part 1 read to the end (part 2 is next, new)', 'nobodys-home', { ep: 0, pos: [9999, 0, 0] }, 'Read'], ['a one-part story partly read', ids.one, { ep: 0, pos: [8] }, 'Continue'], ['a one-part story, new', ids.one, null, 'Read'],
+      ['an interactive story partly read', 'two-knocks', { ep: 0, pos: [ids.n1], path: ['start'] }, 'Continue']]) {
+      if (what.startsWith('part 1 read')) await t.p.evaluate(() => { window.__len = STORIES.find(x => x.id === 'nobodys-home').episodes[0].messages.length; });
+      const w = await word(id, what.startsWith('part 1 read') ? { ep: 0, pos: [await t.p.evaluate(() => window.__len), 0, 0] } : pr); if (w !== want) bad(name, `${what}: the button says "${w}" (${want} expected)`); }
+    await done(t, name); });
+  for (const rm of [false, true]) test(`continue: another part chosen — ${rm ? 'the word just switches (reduce motion)' : 'the words cross-fade in place in 120 ms'}, nothing else moves`, async () => { const name = 'continue fade' + (rm ? ' reduce' : '');
+    const t = await open(rm ? { extra: { reducedMotion: 'reduce' } } : {});
+    await t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'nobodys-home'); localStorage.setItem('squeal:p:nobodys-home', JSON.stringify({ ep: 0, pos: [20, 0, 0], v: s.v })); preview('nobodys-home'); }); await sleep(900);
+    await t.p.evaluate(() => { window.__w = []; const b = document.querySelector('.sheet #pv-read'); const f = t => { const sp = b.querySelector('span:not(.was)'), was = b.querySelector('.was'), r = b.getBoundingClientRect(), q = sp.getBoundingClientRect(), z = was?.getBoundingClientRect();
+        window.__w.push({ t, word: sp.textContent, o: +getComputedStyle(sp).opacity, was: was ? +getComputedStyle(was).opacity : null, wasWord: was?.textContent, box: [r.left, r.top, r.width, r.height].map(v => v.toFixed(1)).join(' '), dy: z ? Math.abs((z.top + z.bottom) / 2 - (q.top + q.bottom) / 2) : 0, dx: z ? Math.abs((z.left + z.right) / 2 - (r.left + r.right) / 2) : 0 }); requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    await sleep(100); await t.p.tap('.sheet .part[data-ep="1"]'); await sleep(600);
+    const w = await t.p.evaluate(() => window.__w), i = w.findIndex(x => x.word === 'Read'), fade = w.filter(x => x.was != null);
+    if (i < 0) { bad(name, 'the word never changed'); return done(t, name); }
+    if (new Set(w.map(x => x.box)).size > 1) bad(name, `the button moved or changed size (${[...new Set(w.map(x => x.box))].join(' | ')})`);
+    if (rm) { if (fade.length) bad(name, 'the old word still fades under reduce motion'); if (w.slice(i).some(x => x.o < .99)) bad(name, 'the new word fades in under reduce motion'); }
+    else { const ms = fade.length ? fade.at(-1).t - fade[0].t : 0;
+      if (fade.length < 3 || fade[0].wasWord !== 'Continue') bad(name, `the old word does not fade out (${fade.length} frames)`);
+      else { if (ms > 150) bad(name, `the old word takes ${ms.toFixed(0)} ms to go (120 expected)`);
+        if (fade.some((x, k) => k && x.was > fade[k - 1].was + .01) || fade.some((x, k) => k && x.o < fade[k - 1].o - .01)) bad(name, 'the cross-fade is not one smooth pass');
+        if (Math.max(...fade.map(x => x.dy)) > .6 || Math.max(...fade.map(x => x.dx)) > .6) bad(name, `the old word is not in the new word's place (${Math.max(...fade.map(x => x.dx)).toFixed(1)}, ${Math.max(...fade.map(x => x.dy)).toFixed(1)} px off)`); }
+      if (w.at(-1).o < .99 || w.at(-1).was != null) bad(name, 'the cross-fade never finished');
+      notes.push(`${name}: ${fade.length} frames, ${ms.toFixed(0)} ms`); }
+    await done(t, name); });
+
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
     console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }
