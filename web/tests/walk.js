@@ -19,9 +19,9 @@ let rs = SEED; const rnd = () => (rs = (rs * 1103515245 + 12345) % 2147483648) /
         kids.forEach((m, i) => { if (!m._b) m._b = now; const r = m.getBoundingClientRect(), age = now - m._b; cur.set(m, r);
           if (r.bottom - Lr.bottom > 1.5 && age < 500 && r.height > 3 && +getComputedStyle(m).opacity > .05) V.push(`new bubble below the panel by ${(r.bottom - Lr.bottom).toFixed(1)} [${CTX}]`);
           if (i && r.height > 3) { const a = kids[i - 1].getBoundingClientRect(); if (a.bottom - r.top > .8) V.push(`bubble over the one above by ${(a.bottom - r.top).toFixed(1)} [${CTX}] ${m.className}`); }
-          if (age > 600 && !m.matches('.draft') && +getComputedStyle(m).opacity < .97 && r.bottom > Lr.top && r.top < Lr.bottom) V.push(`see-through message [${CTX}]`);
+          if (age > 600 && +getComputedStyle(m).opacity < .97 && r.bottom > Lr.top && r.top < Lr.bottom) V.push(`see-through message [${CTX}]`);
           const p = prev.get(m); if (p && age > 450) { const dy = r.top - p.top, dx = r.left - p.left;
-            if (dy > (document.querySelector('.draft.on') ? 7 : 1.5)) V.push(`old message moved down ${dy.toFixed(1)} [${CTX}]`);
+            if (dy > 1.5) V.push(`old message moved down ${dy.toFixed(1)} [${CTX}]`);
             if (dy < -60) V.push(`old message jumped up ${(-dy).toFixed(0)} [${CTX}] newest: ${[...L.children].at(-1).className} ${Math.round([...L.children].at(-1).getBoundingClientRect().height)}px path ${JSON.stringify(JSON.parse(localStorage.getItem('squeal:p:two-knocks') || '{}').path)}`);
             if (Math.abs(dx) > 1.5 && !m.getAnimations().length && Math.abs(parseFloat(m.style.getPropertyValue('--sx') || 0)) < .5) V.push(`message moved sideways ${dx.toFixed(1)} [${CTX}]`); } });
         prev = cur; } else prev = new Map();
@@ -33,10 +33,10 @@ let rs = SEED; const rnd = () => (rs = (rs * 1103515245 + 12345) % 2147483648) /
     await pg.waitForTimeout(900);
     let taps = 0, picks = 0, parts = 1, guard = 0, ended = false;
     while (guard++ < 2500) {
-      const st = await pg.evaluate(() => ({ choice: document.querySelectorAll('.screen .log .draft:not(.on)').length, next: !!document.querySelector('.screen #next'), again: !!document.querySelector('.screen #again'),
-        typing: !!document.querySelector('.screen .log .typing'), ghost: !!document.querySelector('.draft.on'), wait: !!document.querySelector('.screen .foot.wait'), pay: !!document.querySelector('#pay'), ep: document.querySelector('.screen')?._ep }));
+      const st = await pg.evaluate(() => ({ choice: document.querySelectorAll('.screen .foot .opt:not(.on)').length, next: !!document.querySelector('.screen #next'), again: !!document.querySelector('.screen #again'),
+        typing: !!document.querySelector('.screen .log .typing'), ghost: !!document.querySelector('.opt.on'), wait: !!document.querySelector('.screen .foot.wait'), pay: !!document.querySelector('#pay'), ep: document.querySelector('.screen')?._ep }));
       if (st.pay) { out.push(`${id}: paywall with premium on`); break; }
-      if (st.choice && !st.ghost) { await pg.waitForTimeout(900); const c = await pg.locator('.screen .log .draft').all(); if (c.length) { await c[Math.floor(rnd() * c.length)].click(); picks++; } await pg.waitForTimeout(700); continue; }
+      if (st.choice && !st.ghost) { await pg.waitForTimeout(900); const c = await pg.locator('.screen .foot .opt').all(); if (c.length) { await c[Math.floor(rnd() * c.length)].click(); picks++; } await pg.waitForTimeout(700); continue; }
       if (st.next && !st.wait) { await pg.evaluate(p => { window.CTX = window.CTX.split(' ')[0] + ' part ' + p; }, parts + 1); await pg.waitForTimeout(650); await pg.click('.screen #next'); parts++; await pg.waitForTimeout(900); continue; }
       if (st.again && !st.next && !st.wait) { ended = true; break; }
       if (!st.typing && !st.ghost) { await pg.touchscreen.tap(W / 2, H * .45); taps++; }

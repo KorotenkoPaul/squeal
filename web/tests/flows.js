@@ -61,15 +61,15 @@ const ok = (cond, msg) => { if (!cond) fails.push(msg); };
     // interactive: to a choice, pick, to an ending, back to a choice
     await p.evaluate(() => { const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0];
       localStorage.setItem('squeal:p:two-knocks', JSON.stringify({ ep: 0, pos: [e.nodes[e.start].messages.length], path: [e.start], v: s.v })); preview('two-knocks'); }); await sleep(800);
-    await tapEl('#pv-read'); await sleep(2600); ok(await has('.screen .draft'), `${name}: no answers at the choice`);
+    await tapEl('#pv-read'); await sleep(2600); ok(await has('.screen .opt'), `${name}: no answers at the choice`);
     let guard = 0;
     while (guard++ < 400 && !(await has('.screen #again'))) {
-      if (await has('.screen .draft:not(.on)')) { await sleep(700); await tapEl('.screen .draft:not(.on)'); await sleep(2600); continue; }
+      if (await has('.screen .opt:not(.on)')) { await sleep(700); await tapEl('.screen .opt:not(.on)'); await sleep(2600); continue; }
       await tap(W / 2, H * .45); await sleep(await has('.screen .typing') ? 1200 : 450);
     }
     ok(await has('.screen #again'), `${name}: interactive story never ended`);
     await sleep(900);
-    if (await has('.screen .turn')) { await tapEl('.screen .turn'); await sleep(2400); ok(await has('.screen .draft'), `${name}: back to a choice shows no answers`); }
+    if (await has('.screen .turn')) { await tapEl('.screen .turn'); await sleep(2400); ok(await has('.screen .opt'), `${name}: back to a choice shows no answers`); }
     else fails.push(`${name}: no "Back to a choice"`);
     await tapEl('#back'); await sleep(900); await settled('interactive');
     // favourites: hold two tiles, open favourites, swipe one away
