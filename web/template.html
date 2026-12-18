@@ -233,48 +233,12 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .padmark svg { width: 1.3em; height: 1.3em; }
 /* the story page caption is a centred flex row, and capitals sit above the middle of a line: lift the badge to them */
 .cap .padmark svg { transform: translateY(-.08em); }
-/* interactive chat: when it's your turn, your possible replies stand in for "Tap to continue" */
-.foot.choose { flex-direction: column; gap: 8px; }
-/* answers in an interactive chat (2026-11-09): outlined in the colour of the reader's own messages; they
-   slide in from the right, one after another; once one is picked the others slide back out to the right,
-   then the picked one travels to where it lands as a sent message, filling with water on the way (like
-   the parts on the story page) */
-.choice .ct, .choice-ghost .tw { display: block; max-width: 100%; }   /* the answer's lines = the sent message's lines */
-.choice { width: 100%; text-align: left; padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--me); color: var(--text); font-size: 15px; line-height: 1.3; background: transparent; }
-.choice:active { background: rgba(106,75,184,.25); }
-.foot.choose .choice { animation: choiceIn .34s cubic-bezier(.2,.9,.3,1) both; }
-@keyframes choiceIn { from { transform: translateX(calc(100% + 40px)); opacity: 0; } to { transform: none; opacity: 1; } }
-.foot.choose .choice.leave { animation: choiceOut .24s cubic-bezier(.5,0,.75,0) both; pointer-events: none; }
-@keyframes choiceOut { from { transform: none; opacity: 1; } to { transform: translateX(calc(100% + 40px)); opacity: 0; } }
-.choice-ghost { position: fixed; z-index: 30; box-sizing: border-box; border: 0; box-shadow: inset 0 0 0 1.5px var(--me); border-radius: 16px; overflow: hidden; color: var(--text); font-size: 15px; line-height: 1.3; pointer-events: none; }
-.choice-ghost .t { position: relative; z-index: 2; display: block; padding: 12px 14px; }
-.choice-ghost .water { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
-.choice-ghost .water i { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: var(--me); }
-.choice-ghost .water svg { position: absolute; left: 0; bottom: calc(100% - 1px); width: 200%; height: 8px; transform-origin: 50% 100%; overflow: visible; }
-.choice-ghost .water .w1 { z-index: 1; animation: roll 1.2s linear infinite; }
-.choice-ghost .water .w1 .body { fill: var(--me); }
-.choice-ghost .water .w1 .crest { fill: none; stroke: rgba(214,204,255,.45); stroke-width: .5; vector-effect: non-scaling-stroke; }
-.choice-ghost .water .w2 { height: 10px; animation: roll2 1.7s linear infinite; }
-.choice-ghost .water .w2 path { fill: #5a3fa0; }
-.foot.choose .ask.leave { opacity: 0; transition: opacity .24s ease-out; }
-.foot.choose .ask { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-align: center; margin-bottom: 2px; }
 /* end of an interactive story: small buttons back to each turning point of the path just read */
 .foot.ended { flex-wrap: wrap; }
-/* an answer to choose: a draft of your own message, outlined, in the chat itself (2026-11-14) */
-.msg.me.draft { box-sizing: content-box; font: inherit; color: var(--text); text-align: left; border: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  background: transparent; box-shadow: inset 0 0 0 1.5px var(--me); border-bottom-right-radius: 18px;
-  transition: background-color .24s ease-out, border-bottom-right-radius .24s ease-out; }
-.msg.me.draft:active { background: rgba(106,75,184,.25); }
-.msg.me.draft.on { background: var(--me); border-bottom-right-radius: 5px; }
 .foot .cont.gone { opacity: 0; }
-/* TEST-VARIANTS: the switch in Menu, under the tiles */
-.ui-test { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
-.ui-test .ui-h { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
-.ui-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 15px; }
-.ui-seg { flex: none; display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(40,36,66,.55); }
-.ui-seg button { width: 44px; height: 36px; border-radius: 10px; color: var(--muted); font-weight: 700; font-size: 15px; transition: background-color .2s ease-out, color .2s ease-out; }
-.ui-seg button[aria-checked="true"] { background: var(--me); color: var(--text); }
-/* TEST-VARIANTS: answers B — big buttons in the bottom panel */
+/* Answers in an interactive chat (2026-12-18): big full-width buttons in the bottom panel, under "What do you say?".
+   The panel opens upwards and the chat rides up with its edge; a tap fills the button, the panel closes and the answer
+   is simply there, sent. */
 .foot.pick { flex-direction: column; gap: 8px; padding-top: 14px; }
 .foot.pick .ask { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-align: center; margin-bottom: 4px; }
 .opt { -webkit-tap-highlight-color: transparent; cursor: pointer; font: inherit; color: var(--text); text-align: left; overflow-wrap: anywhere;
@@ -283,16 +247,6 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
   background: rgba(123,87,201,.2); box-shadow: inset 0 0 0 1.5px var(--me); }
 .foot.pick .opt:active { background: rgba(123,87,201,.42); }
 .foot.pick .opt.on { background: var(--me); }
-/* TEST-VARIANTS: answers C — one card in the chat, an answer per row, a round "send" arrow on each */
-.pick-card { align-self: stretch; margin-top: 6px; transform-origin: 50% 100%; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden;
-  background: rgba(52,49,90,.82); box-shadow: inset 0 0 0 1.5px rgba(123,87,201,.7); }
-.pick-card .opt { display: flex; align-items: center; gap: 12px; padding: 14px 12px 14px 16px; font-size: 15px; line-height: 1.35; background: transparent; }
-.pick-card .opt + .opt { box-shadow: inset 0 1px 0 rgba(255,255,255,.09); }
-.pick-card .opt span { flex: 1; min-width: 0; }
-.pick-card .opt i { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--me); display: grid; place-items: center; transition: background-color .2s ease-out; }
-.pick-card .opt i svg { width: 16px; height: 16px; }
-.pick-card .opt:active { background: rgba(123,87,201,.3); }
-.pick-card .opt.on { background: var(--me); } .pick-card .opt.on i { background: rgba(255,255,255,.22); }
 .turns { flex: 1 0 100%; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 2px; }
 .turns span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-right: 4px; }
 .turn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px 7px 10px; border-radius: 999px; border: 1.5px solid #9b7ff0; color: var(--text); font-weight: 700; font-size: 14px; }
@@ -692,7 +646,7 @@ img.cover.photo.ld { opacity: 0; }
 @keyframes blink { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { .pv-body > * { animation: none } .dots i.on::after { animation: none; transform: scaleX(1) } .msg, .typing { animation: none } .typing i { animation-name: dotGlow } .row-card .face { transition: none }
   /* nothing else slides, rises or pulses either (2026-11-13) */
-  .choice, .ask, .grid.swap .tile, .toast, .chrome .note, .typing.rec svg, .foot.idle .cont { animation: none !important; } }
+  .grid.swap .tile, .toast, .chrome .note, .typing.rec svg, .foot.idle .cont { animation: none !important; } }
 </style>
 
 <div class="app boot" id="app"></div>
@@ -2270,18 +2224,10 @@ function menu() {
   const words = x => x.replace(/(^| )([а-яё]) (?=\S)/gi, "$1$2\u00A0").split(" ").map(w => `<span class="w">${esc(w)}</span>`).join(" ");
   const art = k => `<svg class="m-art" viewBox="0 0 140 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ART[k]}</svg>`;
   shell(`<div class="m-head"><button class="m-back" id="m-back" aria-label="${tr("back")}" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="m-title gone" id="m-title"></h1></div>
-    <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>
-    <div class="ui-test" id="ui-test"><!-- TEST-VARIANTS: temporary, for the owner to compare; remove with everything marked TEST-VARIANTS -->
-      <span class="ui-h">${LANG === "ru" ? "Тест дизайна" : "Design test"}</span>
-      ${[["open", LANG === "ru" ? "Открытие истории" : "Story opens"], ["choice", LANG === "ru" ? "Выбор ответа" : "Answers"]].map(([k, name]) =>
-        `<div class="ui-row"><span>${name}</span><div class="ui-seg" role="radiogroup" aria-label="${name}" data-ui="${k}">${["A", "B", "C"].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}">${v}</button>`).join("")}</div></div>`).join("")}
-    </div>`);
-  app.querySelectorAll("#ui-test .ui-seg button").forEach(b => b.onclick = () => { const k = b.parentNode.dataset.ui;
-    store.set("ui", { ...uiVar(), [k]: b.dataset.v }); haptic.tap?.();
-    b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); });
+    <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>`);
   const rows = [...app.querySelectorAll(".m-row")], back = app.querySelector("#m-back"), title = app.querySelector("#m-title"), owl = app.querySelector(".m-owl");
   let mode = "menu", busy = false;
-  const fill = () => { title.textContent = mode === "menu" ? "" : trA("menu")[LBL.lang]; title.classList.toggle("gone", mode === "menu"); owl.style.visibility = mode === "menu" ? "" : "hidden"; { const ut = app.querySelector("#ui-test"); if (ut) ut.style.visibility = mode === "menu" ? "" : "hidden"; }
+  const fill = () => { title.textContent = mode === "menu" ? "" : trA("menu")[LBL.lang]; title.classList.toggle("gone", mode === "menu"); owl.style.visibility = mode === "menu" ? "" : "hidden";
     rows.forEach((b, i) => {
       const t = b.querySelector(".m-t"), v = b.querySelector(".m-v");
       if (mode === "menu") { const k = KEYS[i]; b.dataset.m = k; b.classList.toggle("sub", i === 0); b.classList.toggle("on", i === 0 && premium()); b.classList.remove("cur", "l"); t.innerHTML = words(trA("menu")[LBL[k]]); b.removeAttribute("lang");
@@ -2613,9 +2559,7 @@ function preview(id) {
   sheet._origin = geo ? geo.el : null; sheet._hide = geo ? geo.hide : []; sheet._story = s; sheet._sig = sig(s); sheet._tab = tab;
   wire(sheet, s);
   if (!CARD_MORPH) { sheet.classList.add("still"); fitStill(sheet);   // laid out before its first frame
-    /* TEST-VARIANTS (2026-12-17): A — appears at once, full screen (as it was); B — grows out of the tapped card;
-       C — rises from the bottom edge. See sheetMove. */
-    sheet._openV = uiVar().open; sheetMove(sheet, true); return; }
+    sheetMove(sheet, true); return; }                                 // it grows out of the tapped card
   if (!geo || !sheet.animate || reduce()) {
     if (sheet.animate && !reduce()) sheet.animate([{ opacity: 0, transform: "translateY(30px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: EASE });
     return;
@@ -2630,15 +2574,12 @@ function preview(id) {
   });
 }
 
-/* TEST-VARIANTS: how the story page comes and goes (the page itself is the same in all three).
-   B: the whole page, small, stands on the tapped card (as wide as the card, cut to the card's height and corners) and
-      grows to the full screen in 0.38 s; ✕ sends it back into the card (0.3 s). No card in sight: it grows from 92 %.
-   C: the page rises from the bottom edge (0.36 s) and ✕ sends it back down (0.3 s).
-   Only transform, clip-path and opacity move — nothing is laid out again. Closing while it is still opening carries on
-   from where the page stands; "Reduce motion" and A: at once. */
+/* How the story page comes and goes (2026-12-18): the whole page, small, stands on the tapped card (as wide as the card,
+   cut to the card's height and corners) and grows to the full screen in 0.38 s; ✕ sends it back into the card (0.3 s).
+   No card in sight: it grows from 92 %. Only transform, clip-path and opacity move — nothing is laid out again.
+   Closing while it is still opening carries on from where the page stands; "Reduce motion": at once. */
 function sheetShape(sheet) {
   const full = appRect(), W = full.width, H = full.height;
-  if (sheet._openV === "C") return { transform: `translateY(${H}px)`, clipPath: "inset(0px 0px 0px 0px round 26px 26px 0px 0px)", opacity: 1 };
   const o = sheet._origin && document.body.contains(sheet._origin) ? sheet._origin.getBoundingClientRect() : null;
   if (o && o.width > 40 && o.bottom > 0 && o.top < H) { const k = Math.min(1, o.width / W);
     return { transform: `translate(${o.left - full.left}px, ${o.top}px) scale(${k})`, clipPath: `inset(0px 0px ${Math.max(0, H - o.height / k)}px 0px round ${Math.round(16 / k)}px)`, opacity: 0 }; }
@@ -2646,16 +2587,15 @@ function sheetShape(sheet) {
 }
 const SHEET_REST = { transform: "translate(0px, 0px) scale(1)", clipPath: "inset(0px 0px 0px 0px round 0px)", opacity: 1 };
 function sheetMove(sheet, opening, done) {
-  const V = sheet._openV;
-  if (!V || V === "A" || !sheet.animate || reduce()) { done?.(); return null; }
+  if (!sheet.animate || reduce()) { done?.(); return null; }
   sheet.style.transformOrigin = "0 0";
-  const away = sheetShape(sheet), rest = V === "C" ? { transform: "translateY(0px)", clipPath: "inset(0px 0px 0px 0px round 0px 0px 0px 0px)", opacity: 1 } : SHEET_REST;
-  let from = opening ? away : rest;
+  const away = sheetShape(sheet);
+  let from = opening ? away : SHEET_REST;
   if (!opening && sheet._anim) {                                   // still opening: it turns back from where it stands
     const cs = getComputedStyle(sheet); from = { transform: cs.transform, clipPath: cs.clipPath, opacity: cs.opacity }; }
   sheet._anim?.cancel();
-  const to = opening ? rest : away, seen = V === "B" ? [{ opacity: 1, offset: opening ? .3 : .55 }] : [];
-  const a = sheet._anim = sheet.animate([from, ...seen, to], { duration: opening ? (V === "B" ? 380 : 360) : 300, easing: opening ? "cubic-bezier(.32,.72,0,1)" : "cubic-bezier(.4,0,.6,1)", fill: opening ? "none" : "forwards" });
+  const a = sheet._anim = sheet.animate([from, { opacity: 1, offset: opening ? .3 : .55 }, opening ? SHEET_REST : away],
+    { duration: opening ? 380 : 300, easing: opening ? "cubic-bezier(.32,.72,0,1)" : "cubic-bezier(.4,0,.6,1)", fill: opening ? "none" : "forwards" });
   let over = false; const end = () => { if (over) return; over = true; if (sheet._anim === a) sheet._anim = null; done?.(); };
   a.onfinish = end; a.oncancel = () => { if (opening) end(); };
   if (!opening) setTimeout(end, 500);                             // whatever happens to the animation, the page goes
@@ -2668,9 +2608,8 @@ function closeSheet(sheet, now) {
     syncBars();                                                    // a reset in the page: the search rows' lines follow too (2026-11-11)
     if (sheet._tab !== tab || sheet._sig === sig(sheet._story)) return;   // another tab opened meanwhile: it is fresh, never redrawn under the finger (2026-11-11)
     if (tab === "home") syncHearts(); else refresh(); };
-  /* TEST-VARIANTS: B and C go the way they came (✕ only: after a swipe, or under a chat, the page is already out of
-     sight and simply goes) */
-  if (!now && sheet._openV && sheet._openV !== "A" && sheet.animate && !reduce() && sheet.style.visibility !== "hidden") {
+  /* ✕: it goes the way it came (after a swipe, or under a chat, the page is already out of sight and simply goes) */
+  if (!now && !CARD_MORPH && sheet.animate && !reduce() && sheet.style.visibility !== "hidden") {
     sheet.style.pointerEvents = "none"; sheet.getAnimations({ subtree: true }).forEach(a => { if (a !== sheet._anim) a.finish(); });
     let gone = false; sheetMove(sheet, false, () => { if (!gone) { gone = true; finish(); } }); return; }
   sheet._anim?.cancel();
@@ -3295,10 +3234,6 @@ function voiceBubble(d, m) {
     nowPlaying = stop; d.classList.add("playing"); paint(); audio.play().catch(() => { d.classList.remove("playing"); paint(); });   // the time shows at once (2026-11-13)
   };
 }
-/* TEST-VARIANTS (2026-12-17): three ways a story page opens and three looks of the answers, to choose from.
-   Kept under "ui" in the saved settings: { open: "A" | "B" | "C", choice: "A" | "B" | "C" }; "A" is how it was.
-   Switched in Menu (the small "Design test" strip under the tiles). Once the owner has picked, the other two go. */
-const uiVar = () => { const v = store.get("ui", {}) || {}, ok = x => ["A", "B", "C"].includes(x) ? x : "A"; return { open: ok(v.open), choice: ok(v.choice) }; };
 const FREE_TAPS = 100;
 const premium = () => store.get("premium", true);   // prototype: the owner reads as a subscriber by default (Menu → Subscription switches it)
 const freeTaps = () => store.get("taps", FREE_TAPS);
@@ -3673,7 +3608,7 @@ function openStory(id, epIndex, opt) {
     const upper = ending ? [...foot.children].filter(c => c !== foot.lastElementChild) : [];   // (the lowest button stands where "Tap to continue" stood)
     upper.forEach(c => c.style.opacity = "0");
     const showUpper = ms => setTimeout(() => upper.forEach(c => c.style.opacity = ""), ms);
-    if (ending) setTimeout(() => { if (scr.isConnected && !scr._flying) foot.classList.remove("wait"); }, scr._endLate ? 400 : 125);   // the title first, then the buttons (2026-11-12)
+    if (ending) setTimeout(() => { if (scr.isConnected) foot.classList.remove("wait"); }, scr._endLate ? 400 : 125);   // the title first, then the buttons (2026-11-12)
     if (reduce() || !foot.animate || Math.abs(h1 - h0) < 2) {
       if (glide || gliding || reduce()) glideDown(gl); showUpper(125); return; }
     footAnim?.cancel();
@@ -3693,63 +3628,26 @@ function openStory(id, epIndex, opt) {
       const f = now => { const q = Math.max(0, Math.min(1, (now - t0 - d) / ms)), e = 1 - Math.pow(1 - q, 3);
         foot.style.height = (h0 + (h1 - h0) * e) + "px"; if (m0) grow.style.marginTop = (m0 * (1 - e)) + "px"; if (q < 1) raf = requestAnimationFrame(f); else end(); };
       raf = requestAnimationFrame(f); api.cancel = () => end(api.oncancel); return api; })();
-    if (d) foot.querySelectorAll(".choice").forEach(c => c.style.animationDelay = (parseFloat(c.style.animationDelay) || 0) + d + "ms");
-    if (foot.classList.contains("choose") || foot.classList.contains("pick") || ending) foot.style.justifyContent = "flex-end";   // the panel opens upwards: what is at the bottom stays put
+    if (foot.classList.contains("pick") || ending) foot.style.justifyContent = "flex-end";   // the panel opens upwards: what is at the bottom stays put
     if (quiet && h1 < h0) foot.style.alignItems = "flex-end";          // closing after an answer: "Tap to continue" stands where it will stay
     showUpper(125);                                                   // as quick as "Read again" (2026-11-09)
     footAnim.onfinish = footAnim.oncancel = () => { foot.style.justifyContent = ""; foot.style.alignItems = ""; };
     if (atBottom || gliding || glide) glideDown(gl);                      // followed frame by frame until the panel settles
   }
-  let optT = 0;
   function controlsNow() {
     const node = path && base.nodes[path.at(-1)];
-    foot.classList.remove("pick"); clearTimeout(optT);
+    foot.classList.remove("pick");
     if (node && node.choices && st.i >= ep.messages.length) {          // your turn: pick what you write
       if (!premium() && freeTaps() <= 0) return showPaywall();         // no taps left: the paywall, not answers that cannot be picked (2026-11-12)
-      /* DRAFTS (2026-11-14, owner: the chat jumped too much at a choice). The answers are not a panel that grows
-         under the chat: they come into the chat itself, on your side, as outlined drafts of your own message —
-         the very size and place they will have once sent. The bottom panel keeps its height ("Tap to continue"
-         becomes "What do you say?"), so the chat only moves as it does for any new message. A tap fills the
-         chosen draft with colour and it is sent where it stands; the others melt away and leave their room
-         empty, and the next messages come into that room — the chat does not move at all. */
-      /* TEST-VARIANTS (2026-12-17, three looks to choose from; "A" is the drafts above):
-         B — big buttons in the bottom panel, under "What do you say?"; the panel opens upwards and the chat rides up
-             with its edge, once; a tap fills the button, the panel closes and the answer is simply there, sent.
-         C — one card in the chat with the answers as rows, each with a round "send" arrow.
-         Whatever the look, one rule (#173): after a tap on an answer nothing written before moves — the room the
-         answers took stays, empty, and the next messages come into it. */
-      const V = uiVar().choice, anim = fresh && !footFirst && !reduce(); let shownAt = anim ? performance.now() : 0;
-      foot.classList.remove("idle"); foot.onclick = null;
-      log.querySelectorAll(".draft, .pick-card").forEach(x => x.remove());
-      /* #174 (2026-12-17): the message before the answers is still growing into its place (a voice message grows 80 px)
-         — the answers wait until it has settled and only then take their room: two calm movements one after the other,
-         not two added together (the chat lurched: 21 px a frame, then 41). The panel of B waits the same way (see controls) */
-      const late = anim && V !== "B" && gliding ? Math.max(0, glideEnd - performance.now()) + 30 : 0;
-      /* they come in once the glide that opens their room (0.36 s) is all but over — never while still under the panel's edge */
-      let lag = footFirst ? 60 : log.scrollHeight - log.clientHeight - log.scrollTop > 8 ? 300 : 60;   // (a chat being opened stands at its bottom: not measured, #182)
-      let opts, box = null;
-      const show = () => {
-      if (V === "B") {
-        foot.classList.remove("hint"); foot.classList.add("pick");
-        foot.innerHTML = `<span class="ask">${tr("ask")}</span>` + node.choices.map((c, k) => `<button class="opt" data-k="${k}"><span>${esc(c.text)}</span></button>`).join("");
-        opts = [...foot.querySelectorAll(".opt")];
-      } else {
-        foot.classList.add("hint");
-        foot.innerHTML = `<span class="cont">${tr("ask")}</span>`;
-        if (V === "C") {
-          box = document.createElement("div"); box.className = "pick-card"; box.setAttribute("role", "group"); box.setAttribute("aria-label", tr("ask"));
-          box.innerHTML = node.choices.map((c, k) => `<button class="opt" data-k="${k}"><span>${esc(c.text)}</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 12.5v-9M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>`).join("");
-          log.appendChild(box); opts = [...box.querySelectorAll(".opt")];
-          /* a full chat first glides up to open its room; then the card appears in it, growing a little (from 94 %). Never
-             shifted downwards: a shifted card makes the chat longer for a moment, and the chat dropped 9 px when it settled */
-          if (anim) box.animate?.([{ transform: "scale(.94)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, delay: lag, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" });
-        } else {
-          opts = node.choices.map((c, k) => { const d = document.createElement("button"); d.className = "msg me draft"; d.dataset.k = k; d.textContent = c.text;
-            log.appendChild(d); return d; });
-          /* a full chat first glides up to open their room (as for any message); then they slide in from the right, one by one */
-          if (anim) opts.forEach((d, k) => d.animate?.([{ transform: "translateX(calc(100% + 40px))", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 340, delay: lag + k * 70, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" }));
-        }
-      }
+      /* The answers (2026-12-18): big full-width buttons in the bottom panel, under "What do you say?". The panel opens
+         upwards and the chat rides up with its edge, once (after the message before them has settled, #174: see
+         controls); a tap fills the button, the panel closes and the answer is simply there, sent.
+         One rule (#173): after a tap on an answer nothing written before moves — the room the answers took stays,
+         empty, and the next messages come into it. */
+      const shownAt = fresh && !footFirst && !reduce() ? performance.now() : 0;
+      foot.classList.remove("idle", "hint"); foot.classList.add("pick"); foot.onclick = null;
+      foot.innerHTML = `<span class="ask">${tr("ask")}</span>` + node.choices.map((c, k) => `<button class="opt" data-k="${k}"><span>${esc(c.text)}</span></button>`).join("");
+      const opts = [...foot.querySelectorAll(".opt")];
       let picked = false;
       opts.forEach(b => b.onclick = e => {
         e.stopPropagation();
@@ -3763,18 +3661,15 @@ function openStory(id, epIndex, opt) {
         const away = natural() - log.scrollTop > 8;
         if (away) glideDown();                                           // scrolled up to reread: it first comes down to the answers
         b.classList.add("on");                                           // the chosen one fills with colour
-        foot.querySelector(".cont")?.classList.add("gone");
-        const out = V === "A" ? [{ opacity: 1 }, { opacity: 0, transform: "translateX(24px)" }] : [{ opacity: 1 }, { opacity: 0 }];
-        opts.forEach(x => { x.style.pointerEvents = "none"; if (x !== b) x.animate?.(out, { duration: reduce() ? 0 : 240, easing: "ease-in", fill: "forwards" }); });
+        opts.forEach(x => { x.style.pointerEvents = "none"; if (x !== b) x.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: reduce() ? 0 : 240, easing: "ease-in", fill: "forwards" }); });
         foot.querySelector(".ask")?.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: reduce() ? 0 : 240, fill: "forwards" });
         setTimeout(() => {
           if (!scr.isConnected || scr._leaving) return;                  // closed meanwhile: nothing is sent (2026-11-11)
           /* #173: from here to the end of this block the chat does not scroll by itself — whatever was still gliding
              stops, and the room the answers took is kept as a strut before anything is taken away */
           cancelAnimationFrame(glideRaf); gliding = false;
-          const from = b.getBoundingClientRect(), s0 = log.scrollTop, ch0 = log.clientHeight, f0 = foot.getBoundingClientRect().height;
+          const s0 = log.scrollTop, ch0 = log.clientHeight, f0 = foot.getBoundingClientRect().height;
           holdHeight(log.scrollHeight + f0);                              // more than enough for now; set exactly below
-          if (box) box.remove(); else if (V === "A") opts.forEach(x => x.remove());   // (B: they go when the panel is redrawn)
           path.push(c.next); ep.messages = flatten();
           wallVis(inReach());                                            // the endings this choice closed off: their doodles fall
           scr._picking = false; busy = false;
@@ -3782,11 +3677,8 @@ function openStory(id, epIndex, opt) {
           const f1 = foot._h1 ?? foot.getBoundingClientRect().height;    // the panel's height once it has settled
           holdHeight(s0 + ch0 + Math.max(0, f0 - f1)); log.scrollTop = s0;   // exactly the screen as it stands: nothing above moves
           const msg = log.lastElementChild;
-          if (msg?.classList.contains("me") && !reduce() && msg.animate) {
-            if (V === "B") msg.animate([{ transform: "scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" });   // sent: it grows out of its own corner
-            else { const to = msg.getBoundingClientRect(), dx = V === "C" ? from.right - to.right : 0, dy = from.top - to.top;
-              if (dx || dy) msg.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,.9,.3,1)" }); }   // a lower one glides up to the first place
-          }
+          if (msg?.classList.contains("me") && !reduce() && msg.animate)   // sent: it grows out of its own corner
+            msg.animate([{ transform: "scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" });
           /* the answer must be in sight: if the panel under it did not give enough room (it grew: a paywall, an ending
              right after the answer), the chat glides up to it as for any message */
           if (msg && msg.offsetTop + msg.offsetHeight > s0 + ch0 + (f0 - f1) + .5) glideDown();
@@ -3795,12 +3687,6 @@ function openStory(id, epIndex, opt) {
             setTimeout(() => { if (!scr.isConnected || scr._leaving) return; busy = false; step(true); }, 1000); }
         }, away ? 280 : reduce() ? 0 : 240);
       });
-      };
-      if (late) { const at = st.i, pl = path.length; foot.classList.add("hint"); foot.innerHTML = `<span class="cont">${tr("ask")}</span>`;
-        optT = setTimeout(() => { if (!scr.isConnected || scr._leaving || st.i !== at || path.length !== pl || log.querySelector(".draft, .pick-card")) return;
-          shownAt = performance.now(); lag = natural() > 8 ? 300 : 60; show(); glideDown(360); }, late);                 // one unhurried glide (0.36 s) for a tall arrival
-        return; }
-      show();
       wantGlide = true; wantMs = 360;                                  // a tall arrival: one unhurried glide (0.36 s), not a jerk
       return;
     }
@@ -3919,7 +3805,6 @@ function openStory(id, epIndex, opt) {
   }
   /* the rubber band: exactly the one of Search and Favourites (2026-11-09) — the whole chat, the description too */
   rubberBand(log, { move: x => log.style.setProperty("--ry", Math.abs(x) > .05 ? x.toFixed(2) + "px" : "0px"),
-    skip: () => !!scr.querySelector(".choice-ghost"),                          // not while a picked answer is flying
     pulled: () => { scr._dragged = true; setTimeout(() => { scr._dragged = false; }, 80); } });   // the tap that ends a pull does not read on
   log.onclick = e => { if (scr._dragged) { scr._dragged = false; return; } if (!early()) step(); };
   /* the second tap of a double tap on "Next part", "Read again", "Read" or a tile lands on the new chat (on its

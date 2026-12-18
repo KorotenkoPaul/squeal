@@ -9,11 +9,10 @@ const only = process.argv[2] || '';
 const fails = [], notes = [];
 (async () => {
   const b = await chromium.launch(), url = pageUrl();
-  const open = async ({ size = PHONES.iphone16, ls = {}, extra = {}, ui = null, lang = 'en' } = {}) => {
+  const open = async ({ size = PHONES.iphone16, ls = {}, extra = {}, lang = 'en' } = {}) => {
     const ctx = await phone(b, size, extra), p = await ctx.newPage(), errs = watch(p);
-    await p.goto(url); await p.evaluate(({ ls, ui, lang }) => { localStorage.clear(); localStorage.setItem('squeal:premium', 'true'); localStorage.setItem('squeal:lang', JSON.stringify(lang));
-      if (ui) localStorage.setItem('squeal:ui', JSON.stringify(ui));
-      for (const [k, v] of Object.entries(ls)) localStorage.setItem('squeal:' + k, JSON.stringify(v)); }, { ls, ui, lang });
+    await p.goto(url); await p.evaluate(({ ls, lang }) => { localStorage.clear(); localStorage.setItem('squeal:premium', 'true'); localStorage.setItem('squeal:lang', JSON.stringify(lang));
+      for (const [k, v] of Object.entries(ls)) localStorage.setItem('squeal:' + k, JSON.stringify(v)); }, { ls, lang });
     await p.goto(url); await sleep(1600);
     const cdp = await ctx.newCDPSession(p), T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
     const box = sel => p.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const q = e.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, w: q.width, h: q.height, top: q.top, left: q.left }; }, sel);
@@ -196,7 +195,7 @@ const fails = [], notes = [];
     await t.p.evaluate(() => { document.querySelectorAll('#layer > *').forEach(e => e.remove()); const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0];
       localStorage.setItem('squeal:p:two-knocks', JSON.stringify({ ep: 0, pos: [e.nodes[e.start].messages.length], path: [e.start], v: s.v })); openStory('two-knocks', 0); }); await sleep(2600);
     const ch = await t.p.evaluate(() => { const w = el => el ? (getComputedStyle(el).textWrap || getComputedStyle(el).textWrapStyle) : null;
-      return { intro: w(document.querySelector('.screen .intro')), msg: w(document.querySelector('.screen .msg:not(.draft)')), draft: w(document.querySelector('.screen .draft, .screen .opt')) }; });
+      return { intro: w(document.querySelector('.screen .intro')), msg: w(document.querySelector('.screen .msg')), draft: w(document.querySelector('.screen .opt')) }; });
     if (!/pretty/.test(ch.intro)) bad(name, `chat intro wrap: ${ch.intro}`);
     if (/pretty|balance/.test(ch.msg) || /pretty|balance/.test(ch.draft)) bad(name, `messages or answers re-wrapped (message ${ch.msg}, answer ${ch.draft})`);
     await t.p.evaluate(() => document.querySelector('#back').click()); await sleep(800);

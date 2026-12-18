@@ -8,7 +8,7 @@ const { pageUrl, PHONES, phone, watch, sleep } = require('./lib');
   const b = await chromium.launch(), fails = [], report = [];
   const ctx = await phone(b, PHONES.iphone16), p = await ctx.newPage(), errs = watch(p), url = pageUrl();
   await p.addInitScript(() => { window.__cls = 0; try { new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); } catch {} });
-  await p.goto(url); await p.evaluate(ui => { localStorage.clear(); localStorage.setItem('squeal:premium', 'true'); localStorage.setItem('squeal:lang', '"en"'); localStorage.setItem('squeal:p:nobodys-home', JSON.stringify({ ep: 0, pos: [20, 10, 0] })); if (ui) localStorage.setItem('squeal:ui', ui); }, process.env.UI || '');   // UI='{"open":"B","choice":"C"}': the test variants
+  await p.goto(url); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('squeal:premium', 'true'); localStorage.setItem('squeal:lang', '"en"'); localStorage.setItem('squeal:p:nobodys-home', JSON.stringify({ ep: 0, pos: [20, 10, 0] })); });
   await p.goto(url); await sleep(2000);
   const cdp = await ctx.newCDPSession(p); const T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
   const drag = async (x0, y0, x1, y1, n = 20) => { await T('touchStart', [{ x: x0, y: y0 }]); for (let k = 1; k <= n; k++) { await T('touchMove', [{ x: x0 + (x1 - x0) * k / n, y: y0 + (y1 - y0) * k / n }]); await sleep(16); } await T('touchEnd', []); };
@@ -33,7 +33,7 @@ const { pageUrl, PHONES, phone, watch, sleep } = require('./lib');
   await frames('chat back', () => p.click('#back'));
   await p.evaluate(() => { const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0];
     localStorage.setItem('squeal:p:two-knocks', JSON.stringify({ ep: 0, pos: [e.nodes[e.start].messages.length], path: [e.start], v: s.v })); openStory('two-knocks', 0); }); await sleep(2600);
-  await frames('a choice', () => p.click('.screen .draft, .screen .opt'), 2600);
+  await frames('a choice', () => p.click('.screen .opt'), 2600);
   await p.evaluate(() => document.querySelector('#back').click()); await sleep(900);
   await frames('refresh', () => drag(196, 260, 196, 520, 24), 1800);
   await p.evaluate(() => document.getElementById('view').scrollTo(0, 1e5)); await sleep(400);

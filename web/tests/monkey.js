@@ -1,6 +1,6 @@
 // Monkey test: random touches anywhere for a few minutes (taps, swipes in all directions, holds, double taps); every
 // 10 touches, after a pause, checks nothing is stuck or off place and no error was logged. Run: node web/tests/monkey.js
-// (N=touches, SEED, W, H, LANGX=de|fr|es|ru, UI='{"open":"B","choice":"C"}'). Exits 1 on problems.
+// (N=touches, SEED, W, H, LANGX=de|fr|es|ru). Exits 1 on problems.
 // random touches anywhere (taps, swipes in all directions, holds, double taps), then after a pause check nothing is stuck
 const { chromium } = require('playwright');
 const { pageUrl, phone, watch } = require('./lib');
@@ -9,7 +9,7 @@ const W = +(process.env.W || 390), H = +(process.env.H || 844);
 (async () => { const b = await chromium.launch(); const ctx = await phone(b, { width: W, height: H }); const pg = await ctx.newPage();
   const errs = watch(pg);
   await pg.goto(pageUrl({ fast: true })); await pg.waitForTimeout(1200);
-  await pg.evaluate(([l, ui]) => { localStorage.setItem('squeal:premium', 'true'); if (l) { localStorage.setItem('squeal:lang', JSON.stringify(l)); } if (ui) localStorage.setItem('squeal:ui', ui); }, [process.env.LANGX || '', process.env.UI || '']); if (process.env.LANGX || process.env.UI) { await pg.reload(); await pg.waitForTimeout(1200); }   // UI='{"open":"B","choice":"C"}': the test variants (TEST-VARIANTS)
+  await pg.evaluate(l => { localStorage.setItem('squeal:premium', 'true'); if (l) localStorage.setItem('squeal:lang', JSON.stringify(l)); }, process.env.LANGX || ''); if (process.env.LANGX) { await pg.reload(); await pg.waitForTimeout(1200); }
   const cdp = await ctx.newCDPSession(pg); const T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
   const bad = []; let log = [];
   const check = async i => { await pg.waitForTimeout(2200); const r = await pg.evaluate(() => { const o = [], A = { left: document.getElementById('app').offsetLeft };   // by layout: the app is drawn smaller while a story page is open
@@ -22,7 +22,7 @@ const W = +(process.env.W || 390), H = +(process.env.H || 844);
       if (scr.length > 1) o.push('two chats'); if (sh.length > 1) o.push('two previews');
       scr.forEach(s => { const q = s.getBoundingClientRect(); if (Math.abs(q.left - A.left) > 1 || Math.abs(q.top) > 1) o.push(`chat off place ${q.left|0},${q.top|0}`); if (s.style.pointerEvents === 'none') o.push('chat stuck leaving');
         s.querySelectorAll('.log:not(.log-ghost) > *').forEach(m => { if (m.style.visibility === 'hidden') o.push('hidden message'); if (m.style.translate && m.style.translate !== '0px') o.push('message offset ' + m.style.translate); });
-        if (s.querySelector('.log-ghost')) o.push('old part left'); if (s.querySelector('.draft.on, .opt.on')) o.push('flying answer left'); });
+        if (s.querySelector('.log-ghost')) o.push('old part left'); if (s.querySelector('.opt.on')) o.push('flying answer left'); });
       sh.forEach(s => { const q = s.getBoundingClientRect(); if (Math.abs(q.left - A.left) > 1 || Math.abs(q.top) > 1 || Math.abs(q.height - innerHeight) > 2) o.push(`preview off place ${q.left|0},${q.top|0},${q.height|0}`); if (s.style.visibility === 'hidden' && !scr.length) o.push('preview hidden with no chat'); });
       const v = document.getElementById('view'); if (v && v.style.transform && !/^(none|translateY\(0px\))?$/.test(v.style.transform)) o.push('home page offset ' + v.style.transform);
       document.querySelectorAll('.row-card').forEach(c => { if (c._x && Math.abs(c._x) > 1 && Math.abs(c._x) < 60) o.push('favourites row half open ' + c._x); });
