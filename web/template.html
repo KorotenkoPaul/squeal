@@ -218,7 +218,7 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .tile div { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .tile b { font-size: 17px; font-weight: 600; line-height: 1.2; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; }   /* whole words, as many lines as needed, never a hyphen (2026-11-09) */
 .title-ruler { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; contain: layout style; width: 0; height: 0; overflow: hidden; }
-.title-ruler b { display: block; width: min-content; font-size: 17px; font-weight: 600; line-height: 1.2; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; }   /* the same type as .tile b: its width is the longest word's (#212) */
+.title-ruler > b { display: block; width: min-content; font-size: 17px; font-weight: 600; line-height: 1.2; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; }   /* the same type as .tile b: its width is the longest word's (#212) */
 .pills { display: flex; gap: 6px; flex-wrap: wrap; }
 /* pills and the genres not chosen: #aaa6c4 instead of #9b97b3 — readable on their dark fill (contrast 4.2 → about 4.9; P10) */
 .pill { font-size: 11px; color: #aaa6c4; background: rgba(52,49,90,.85); padding: 4px 8px 2px; border-radius: 999px; }   /* 1px more on top: the letters sit high in their line, this centres them in the pill */
@@ -241,7 +241,7 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 /* #212: a tile off screen is not styled, laid out or painted until it comes near (its box is the grid's: the same size
    either way, so nothing moves) — a home page of 43 tiles costs what the few in sight cost */
 .tile { content-visibility: auto; }
-@container tile (max-width: 129.9px) { .pill.ix .ix-w { display: none; } .pills { gap: 6px 4px; } }
+@container tile (max-width: 129.9px) { .pill.ix .ix-w { display: none; } .pills { gap: 6px 4px; } .pill { padding-inline: 6px; } }   /* (#216: 6 px at the sides there, not 8 — a two-digit "12 min" beside "Thriller" / "Suspense" kept to its row; three rows of pills pushed the title into the NEW badge) */
 /* on the story page it stands in the caption line (capitals, 13 px): the pill keeps its own small letters */
 .cap small .pill.ix { font-size: 12px; letter-spacing: 0; text-transform: none; line-height: normal; padding: 4px 9px 3px; }
 /* end of an interactive story: small buttons back to each turning point of the path just read */
@@ -1067,20 +1067,36 @@ function fitTileTitles(root, known) {
      measured by the caller before it added cards, so the page is not laid out again just to learn it) */
   const inner = known || tileInner(tiles[0]);
   if (!(inner > 0)) return;
-  const stamp = fontsIn() + "|" + inner.toFixed(2) + "|", key = t => stamp + t, bs = tiles.map(t => t.querySelector("b")).filter(Boolean);
-  const todo = [...new Set(bs.map(b => b.textContent).filter(t => !TITLE_FIT.has(key(t))))];
+  const stamp = fontsIn() + "|" + inner.toFixed(2) + "|";
+  const items = tiles.map(t => ({ b: t.querySelector("b"), p: t.querySelector(".pills") })).filter(x => x.b);
+  items.forEach(x => { x.key = stamp + x.b.textContent + "|" + (x.p ? x.p.innerHTML : ""); });
+  const todo = [...new Map(items.filter(x => !TITLE_FIT.has(x.key)).map(x => [x.key, x])).values()];
   if (todo.length) {
     const box = TITLE_RULER || (TITLE_RULER = document.createElement("div")); box.className = "title-ruler"; box.setAttribute("aria-hidden", "true");
-    box.replaceChildren(...todo.map(t => { const b = document.createElement("b"); b.textContent = t; return b; }));
+    box.replaceChildren(...todo.map(x => { const b = document.createElement("b"); b.textContent = x.b.textContent; return b; }));
     document.body.appendChild(box);
     const els = [...box.children], wide = els.map(b => b.getBoundingClientRect().width);          // (one layout for all of them)
     const room = Math.round(inner);                       // (whole pixels on both sides, as the tile's own title was measured before)
-    els.forEach((b, k) => { let size = "";
-      for (let f = 17; f > 11 && Math.round(f === 17 ? wide[k] : b.getBoundingClientRect().width) > room; f -= .5) b.style.fontSize = size = f - .5 + "px";
-      TITLE_FIT.set(key(todo[k]), size); });
+    const size = els.map((b, k) => { let size = 17;
+      for (; size > 11 && Math.round(size === 17 ? wide[k] : b.getBoundingClientRect().width) > room; size -= .5) b.style.fontSize = size - .5 + "px";
+      return size; });
+    /* #216: and no line of the title may run up into the top corners, where the NEW badge (left) and the heart of a liked
+       story (right) stand: on a narrow card (320 px phone) a three-line title, or one line over three rows of pills, began
+       10–15 px up inside them. The card is copied without its picture into the same hidden box, at its own width; while its
+       words and pills start less than 40 px below the card's top edge, its title is set half a pixel smaller (not below 13).
+       A card whose title fits in two lines is never touched. */
+    const H = (inner + 24) * 1.15, TOP = 40;
+    box.replaceChildren(...todo.map((x, k) => { const t = document.createElement("button"); t.className = "tile";
+      t.style.cssText = `width:${inner}px;box-sizing:content-box;content-visibility:visible;aspect-ratio:auto`;
+      t.innerHTML = `<div><b style="font-size:${size[k]}px">${esc(x.b.textContent)}</b>${x.p ? x.p.outerHTML : ""}</div>`; return t; }));
+    let left = todo.map((x, k) => k);
+    for (let n = 0; left.length && n < 10; n++) {
+      const tall = left.filter(k => H - 16 - box.children[k].firstElementChild.getBoundingClientRect().height < TOP && size[k] > 13);
+      tall.forEach(k => { size[k] -= .5; box.children[k].querySelector("b").style.fontSize = size[k] + "px"; }); left = tall; }
+    todo.forEach((x, k) => TITLE_FIT.set(x.key, size[k] < 17 ? size[k] + "px" : ""));
     box.remove();
   }
-  bs.forEach(b => { const size = TITLE_FIT.get(key(b.textContent)); if (b.style.fontSize !== size) b.style.fontSize = size; });
+  items.forEach(x => { const size = TITLE_FIT.get(x.key); if (x.b.style.fontSize !== size) x.b.style.fontSize = size; });
 }
 function wireCards(root) {
   requestAnimationFrame(() => fitTileTitles(root)); whenFonts(() => fitTileTitles(root));
