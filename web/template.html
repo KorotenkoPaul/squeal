@@ -670,6 +670,7 @@ img.cover.photo.ld { opacity: 0; }
 .log.fade { -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,calc(1 - var(--fade, 1))) 0, #000 24px); mask-image: linear-gradient(to bottom, rgba(0,0,0,calc(1 - var(--fade, 1))) 0, #000 24px); }
 .log > * { flex-shrink: 0; translate: var(--sx, 0px) var(--ry, 0px); }   /* --sx: sliding on a part switch; --ry: the rubber band */
 .log { position: relative; }
+.log > .later { display: none; }   /* (#214) a message read long before, not laid out yet: the frames after the chat opens show it */
 .log > .strut { position: absolute; left: 0; top: 0; width: 1px; visibility: hidden; pointer-events: none; translate: none; }   /* the room kept after a choice (#173) */
 .foot { padding: 10px max(18px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); display: flex; gap: 10px; }
 .foot.hint { justify-content: center; padding-top: 26px; padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)); cursor: pointer; }
@@ -2686,7 +2687,23 @@ function prepHome() {
       const d = document.createElement("section"); d.className = "sheet still"; d.style.visibility = "hidden"; d.inert = true; d._closing = true;   // (never "the page on screen": liveSheet skips it)
       d.innerHTML = sheetHTML(STORIES.find(x => x.episodes.length > 1) || STORIES[0]);
       layer.appendChild(d); Object.assign(d.style, px(appRect())); void d.offsetHeight; d.remove(); }
+    idleDo(warmChat, 1200);                                        // (a moment later, in an idle moment of its own)
   }, 1200);
+}
+/* #214: the same for the chat. The first chat of a launch was laid out in 14–19 ms with the CPU 4x slower, every later one
+   (another story too) in 4–6: the chat's type, bubbles and panel were met for the first time in the tap's frame. One chat
+   is laid out ahead, unseen (a story's first messages, its head and panel), and taken away before anything is drawn. */
+function warmChat() {
+  if (PREP.chat === LANG || layer.childElementCount || tab !== "home") return;
+  const s = STORIES.find(x => x.episodes.length > 1) || STORIES[0]; if (!s) return; PREP.chat = LANG;
+  const ep = s.episodes[0], ms = (ep.messages || []).filter(m => m.text && !m.call && !m.voice && !m.video).slice(0, 10);
+  const d = document.createElement("section"); d.className = "screen"; d.style.visibility = "hidden"; d.inert = true; d._closing = true;
+  const box = appRect(); Object.assign(d.style, { left: box.left + "px", width: box.width + "px" });
+  d.innerHTML = `<section class="chat doodles"><div class="head"><button class="back"><svg viewBox="0 0 16 16" style="width:16px;height:16px"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="avatar">${esc((ep.left || "?")[0])}</div>
+    <div class="who"><b>${esc(ep.left || "")}</b><small>${tr("online")}</small></div><div class="ep-seg"><span class="ep-ind"></span>${s.episodes.map((e, k) => `<button>${k + 1}</button>`).join("")}</div></div>
+    <div class="log"><div class="intro">${esc(ep.prologue || "")}</div>${ms.map((m, k) => `<div class="msg ${m.from === ep.right ? "me" : "them"} ${k && ms[k - 1].from === m.from ? "joined" : "lead"}">${esc(m.text)}</div>`).join("")}</div>
+    <div class="foot"><span class="cont">${tr("tap")}</span></div></section>`;
+  layer.appendChild(d); void d.offsetHeight; d.remove();
 }
 function prepChat(s, k) {
   idleDo(() => {
@@ -3468,7 +3485,7 @@ function slideOut(el, lag) { const s = slidePrep(el); s.goal = slideSide(el) * s
 /* in from its own side: it waits at the edge standing still and sets off softly only when its turn comes (2026-11-10:
    it used to wait already holding its speed, so a switch made meanwhile sent it flying onto the screen); turned back
    on the way in, it runs on only a little (≈20 px) before going back out */
-function slideIn(el, lag, wait) { const s = slidePrep(el);
+function slideIn(el, lag, wait, measured) { const s = measured && el._sl ? el._sl : slidePrep(el);
   s.x = slideSide(el) * s.need; s.v = 0; s.launch = true; s.goal = 0;
   s.wait = wait; s.lag = lag; s.at = lag ? performance.now() + lag : 0; el.style.setProperty("--sx", s.x.toFixed(2) + "px"); slideRun(s); }
 /* the description fades for exactly as long as the messages take: in, while the new ones come in (≈0.4 s + their
@@ -3724,6 +3741,12 @@ function openStory(id, epIndex, opt) {
     place(d, m); log.appendChild(d); if (fresh) { if (fromTyping) morph(d, fromTyping); else inflate(d, room); } room = 0; fromTyping = null;
   };
   for (let k = 0; k < st.i; k++) add(ep.messages[k]);              // messages already read are simply there
+  /* #214: of a long conversation read before, only its end can be on the screen when the chat opens (it opens at the last
+     message read). The messages far above it are made, in order, but laid out only from the next frames on, a dozen a
+     frame, from the bottom up — each time the conversation is put back exactly where it stood, so nothing on the screen
+     moves. Laid out all at once, 20 messages and more took the frame the chat opened in to 50 ms with the CPU 4x slower. */
+  const msgs = [...log.children].filter(el => !el.classList.contains("intro")), SHOW = 14;
+  msgs.slice(0, Math.max(0, msgs.length - SHOW)).forEach(el => el.classList.add("later"));
   fresh = true;
   /* (#182: the conversation is not measured here any more — the bottom panel is not in yet, and the phone laid the whole
      chat out twice in the frame it opened; it lands on the last message read right after the panel is in, see below) */
@@ -3735,8 +3758,10 @@ function openStory(id, epIndex, opt) {
     /* the messages on screen come in from their own sides, nearest the bottom first; the description (and an
        ending's title) only fades — and on opening a chat the description is simply there */
     const arrive = (lag, wait, intro) => { let k = 0;
-      [...log.children].reverse().filter(el => seen(log, el)).forEach(el => {   // (all of them looked at first, then all set going: looking at one after starting another made the phone work each time, #182)
-        if (slideSide(el)) slideIn(el, lag + Math.min(k++ * 25, 150), wait); else if (intro || !el.classList.contains("intro")) slideFadeIn(el, lag, wait, 400 + Math.min(Math.max(0, k - 1) * 25, 150)); }); };
+      const els = [...log.children].reverse().filter(el => seen(log, el));   // (all of them looked at first, then all set going: looking at one after starting another made the phone work each time, #182)
+      els.forEach(el => { if (slideSide(el)) slidePrep(el); });           // (#214: and each one's way off the screen measured before any is moved — measured between two moves, the phone styled the chat again for every message)
+      els.forEach(el => {
+        if (slideSide(el)) slideIn(el, lag + Math.min(k++ * 25, 150), wait, true); else if (intro || !el.classList.contains("intro")) slideFadeIn(el, lag, wait, 400 + Math.min(Math.max(0, k - 1) * 25, 150)); }); };
     if (!prev) { if (!reduce()) arrive(240, false, false); return; }
     if (!oldLog) return;
     oldLog.removeAttribute("id"); oldLog.classList.add("log-ghost"); oldLog.setAttribute("aria-hidden", "true");
@@ -4031,6 +4056,23 @@ function openStory(id, epIndex, opt) {
     return false; }
   controls();
   log.scrollTop = log.scrollHeight;                                // the panel is in: land on the last message read
+  /* (#214) the messages shown must fill the screen and run on well above its top edge (so the description, at the very
+     top, cannot be in sight and the top fade is full); if not, more of them are shown at once */
+  for (let hid = log.querySelectorAll(":scope > .later"); hid.length; hid = log.querySelectorAll(":scope > .later")) {
+    const top = hid[hid.length - 1].nextElementSibling; if (!top || top.getBoundingClientRect().top - log.getBoundingClientRect().top < -80) break;
+    [...hid].slice(-SHOW).forEach(el => el.classList.remove("later")); log.scrollTop = log.scrollHeight; }
+  if (log.querySelector(":scope > .later")) {
+    /* (the place is kept against one message, the first one shown, measured from the conversation's own top edge: the error
+       of a whole-pixel scroll is never carried from one step to the next) */
+    const all = log.querySelectorAll(":scope > .later"), anchor = all[all.length - 1].nextElementSibling;
+    const at = () => anchor.getBoundingClientRect().top - log.getBoundingClientRect().top;
+    let Y0 = null, was = -1;
+    const more = () => { if (!scr.isConnected || !anchor?.isConnected) return; const hid = log.querySelectorAll(":scope > .later"); if (!hid.length) return;
+      if (Y0 == null || log.scrollTop !== was) Y0 = at();                     // (scrolled meanwhile — by the reader, or by the chat for a new message: from where it is now)
+      [...hid].slice(-12).forEach(el => el.classList.remove("later"));
+      const dy = at() - Y0; if (Math.abs(dy) > .25) log.scrollTop += dy;   // (where the phone does not keep it in place by itself)
+      was = log.scrollTop; requestAnimationFrame(more); };
+    requestAnimationFrame(() => requestAnimationFrame(more)); }
   slides();
   swipeBack(scr);
   /* opened just after the reader's own answer (left before the reply came): the other side answers
