@@ -12,7 +12,7 @@
 2. The machine walkway has a single door, at the lane-24 end, with a keypad. Nadine lets bowlers in when they drop their keys down a lane (`start`). So Tobin is cornered at the far end, and Kroll gets in without forcing anything.
 3. The noise is cover for both men: neither can hear the other (`hide`).
 4. The breaker panel by machine 1 kills all 24 machines at once. Every lane stops, the whole alley turns around and looks at the pins, and the walkway goes silent (`returned`, `hide`, before C2).
-5. If Tobin hits the stop on one machine, he can crawl under its masking unit, lie on the pin deck and get out onto the lane, in full view of the open bowlers on lanes 1–6. The front 40 feet of a lane are oiled (`hide`, `deck`).
+5. Tobin can hide in the parts cage by machine 3 (chain link, shelves of belts and springs). It backs up on lane 3: if he hits the stop on 3 he can go out over the pit and crawl down the lane, in full view of the open bowlers on lanes 1–6. The front 40 feet of a lane are oiled (`hide`, `deck`).
 6. The deputy is coming in on Highway 30 (`start`), and that's why Kroll's truck runs straight into him in *Strike*.
 
 ## Branch map
@@ -24,12 +24,12 @@ Every path has 3 choices and runs **35–36 messages counting the taps** (the bu
   - "Meet him, bluff" leads to **bluff**.
   - "Kill all 24" leads to **quiet**.
 - **hide** (C2). Kroll is working down the walkway with a flashlight, machine by machine.
-  - "Pin deck" leads to **deck**.
+  - "Parts cage" leads to **deck** (node id kept).
   - "Kill all 24" leads to **quiet**.
 - **bluff** (C3). Kroll offers $200 and a weekly job sending the green ball up.
   - "Take it" ends in **Same Time Next Week**.
   - "Tell him the deputy's coming" ends in **Gutter**.
-- **deck** (C3). Kroll is crouched behind machine 4.
+- **deck** (C3). Tobin is behind the bottom shelf in the parts cage; Kroll is crouched behind machine 4, and the cage door hangs open.
   - "Crawl out in front of everyone" ends in **Strike**.
   - "Don't move" ends in **Gutter**.
 - **quiet** (C3, shared). The alley has gone silent, Kroll is tapping the machines as he comes, and Nadine is coming to reset.
@@ -48,7 +48,7 @@ Every path has 3 choices and runs **35–36 messages counting the taps** (the bu
 - *Gutter*: an 8-second silence after "he".
 
 ## Self-check vs avoid-list and the critics' lessons
-- Not robbery, a con, theft, weather or nature, workplace safety fraud, an apartment stalker, fake police (the deputy is real and is never faked), guns at an event (no gun appears at all), transit, containers, aerial work, kidnapping, an escape room, or anything domestic. No compactor or crushing machine is used as a clock: the pin deck is a place to hide and get out, and no machine ever hurts anyone. No fire alarm. No text-to-911 that bounces. The reader doesn't watch cameras. Nobody hides in a truck bed.
+- Not robbery, a con, theft, weather or nature, workplace safety fraud, an apartment stalker, fake police (the deputy is real and is never faked), guns at an event (no gun appears at all), transit, containers, aerial work, kidnapping, an escape room, or anything domestic. No compactor or crushing machine is used as a clock: the parts cage is a place to hide and the lane is the way out, and no machine ever hurts anyone. No fire alarm. No text-to-911 that bounces. The reader doesn't watch cameras. Nobody hides in a truck bed.
 - New ground: bowling alleys, pinsetters, and drugs hidden in a house ball. New reader role: equipment-maker support tech.
 - Invented names: Ruckle Lanes, Vandermolen Pinsetters, Tobin Petrak, Delia, Duane Kroll, Nadine. I grepped them against content/stories/en and none of them appear. Highway 30 and central Nebraska are only the region.
 - Clock: the deputy is 14 → 11 → 8 → 6 → 2 minutes out, in the same order on every route.
@@ -69,3 +69,8 @@ Every path has 3 choices and runs **35–36 messages counting the taps** (the bu
 - `deck` now shows the tell (3 is the only machine not running) and the "Don't move" option has its own reason (the pins rattle; six minutes).
 - *Strike* chill replaced: the deputy asks who opens Friday mornings. It's Nadine, who let Kroll back there tonight with her flashlight, and she's walking over with two coffees. Works after a public arrest.
 - Counts now 36–37 messages per path (≤40). Phone tricks unchanged: missed call (all paths), knock ×2, silence 8.
+
+## Revision 3 (2026-12-19, acceptance fixes)
+- **Hiding place changed (rule 8, Lewiston image):** nobody lies on a pin deck any more. In `hide` Tobin offers the **parts cage** by machine 3 (chain link, shelves of belts and springs; it backs up on lane 3). In `deck` (id kept) he's on the floor behind the bottom shelf; the tell is the cage door he couldn't latch from inside; the way out is still the stop on 3, over the pit and a crawl down the lane in front of everyone. "Don't move" now has its own reason: the shelf rattles. The lane-3 couples went up to the bar between games, so *Gutter* from `deck` stays out of sight.
+- `returned` 1 now sets up the tape: "bag's back in the hole. taped the plug back over it. ball's on the lift", so "he saw that tape" in `returned` 7 pays off.
+- Counts unchanged: 36–37 messages per path. Phone tricks unchanged.

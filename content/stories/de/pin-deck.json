@@ -1,0 +1,593 @@
+{
+  "id": "pin-deck",
+  "title": "Pindeck",
+  "author": "Dex Harlan",
+  "genre": "thriller",
+  "fear": 3,
+  "description": "Donnerstag ist Ligaabend in den Ruckle Lanes, und die Maschine hinter Bahn 12 hat sich gerade an einer Hauskugel verschluckt. Tobin Petrak hat sie auseinandergenommen und gefunden, was darin mitgefahren ist. Vorne hat der Mann, der es reingesteckt hat, aufgehört zu bowlen und fragt das Mädchen am Tresen, wo der Mechaniker ist.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Hinter den Pins einer Bowlingbahn verläuft ein Gang, den vorne nie jemand sieht: vierundzwanzig Maschinen in einer Reihe, jede fegt, sortiert und stellt bei jedem Frame zehn Pins neu auf, so laut, dass der Mechaniker den ganzen Abend Gehörschutz trägt. Tobin Petrak, 31, hält seit sechs Jahren die Maschinen der Ruckle Lanes im Herzen von Nebraska am Laufen. Wenn eine spinnt, schreibt er Delia, der Technikerin der Nachtschicht an der Support-Hotline von Vandermolen Pinsetters in Wisconsin. Es ist April, der letzte Monat der Donnerstags-Männerliga.",
+      "left": "Tobin",
+      "right": "Delia",
+      "wallpaper": [
+        "clock",
+        "door"
+      ],
+      "wallpaperEndings": {
+        "strike": [
+          "star",
+          "people"
+        ],
+        "gutter": [
+          "nostar",
+          "shards"
+        ],
+        "same_time": [
+          "dollar",
+          "receipt"
+        ],
+        "machines_down": [
+          "car",
+          "key"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "delia ruf mir den sheriff her. kein witz"
+            },
+            {
+              "from": "Tobin",
+              "text": "die hässliche grüne hauskugel auf 12 hat in meiner maschine nen stopfen verloren. da war ne tüte drin. pillen. hunderte"
+            },
+            {
+              "from": "Delia",
+              "call": "missed"
+            },
+            {
+              "from": "Tobin",
+              "text": "hier hinten hör ich kein telefon, weißt du doch. schreib"
+            },
+            {
+              "from": "Delia",
+              "text": "Okay. Ich hab das County auf der anderen Leitung. Wer ist bei dir?"
+            },
+            {
+              "from": "Tobin",
+              "text": "großer typ, bowlt auf 12. DUANE vorne auf dem hemd, KROLL hinten. sein kumpel hat sich die grüne kugel für nen spare vom ständer geschnappt und duane wär fast über den kugelrücklauf gesprungen, so hat er ihn angebrüllt"
+            },
+            {
+              "from": "Tobin",
+              "text": "seit januar sind 4 von unseren grünen hauskugeln verschwunden. immer an nem freitagmorgen. ich dachte, die leute klauen halt kugeln"
+            },
+            {
+              "from": "Delia",
+              "text": "Also lässt er alle paar Wochen donnerstagabends eine beladene liegen, und Freitagmorgen holt sie jemand anders ab."
+            },
+            {
+              "from": "Delia",
+              "text": "Die Zentrale sagt, ihr einziger Deputy in deiner Gegend steht an einem Unfall auf der 30. 14 Minuten."
+            },
+            {
+              "from": "Tobin",
+              "text": "der stopfen hat meinen kugellift blockiert. ich hab die kugel rausgeholt, sie liegt mit nem loch vor meinen füßen. auf seinem bildschirm vorne steht MECHANIKER RUFEN"
+            },
+            {
+              "from": "Tobin",
+              "text": "er ist am tresen. nadine zeigt runter zu meinem ende"
+            },
+            {
+              "from": "Tobin",
+              "text": "die tür hat ein tastenfeld, aber nadine bringt leute nach hinten, wenn ihnen die schlüssel in eine bahn fallen. ist die einzige tür hier hinten. am ende bei 24"
+            },
+            {
+              "from": "Tobin",
+              "text": "ich könnte die tüte zurück in die kugel stopfen und sie auf den lift legen. 10 sekunden und sie liegt auf seinem ständer"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Mach. Schick sie ihm zurück. Wenn er sie in der Hand hat, hat er keinen Grund, nach hinten zu kommen.",
+              "next": "returned"
+            },
+            {
+              "text": "Behalt sie. Die Tüte ist der einzige Beweis. Bleib da hinten außer Sicht, bis der Deputy da ist.",
+              "next": "hide"
+            }
+          ]
+        },
+        "returned": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "tüte ist zurück im loch. hab den stopfen wieder drübergeklebt. kugel ist auf dem lift"
+            },
+            {
+              "from": "Tobin",
+              "text": "er hat sie. dreht sie immer wieder um. hat den daumen ins loch gesteckt und ist erstarrt"
+            },
+            {
+              "from": "Tobin",
+              "text": "er setzt sich nicht hin. nadine tippt den code ein"
+            },
+            {
+              "from": "Tobin",
+              "text": "er ist drin. sie ist wieder nach vorne. sie hat ihm ihre taschenlampe gegeben. er hat einen ersatzpin vom regal bei 24 genommen. trägt ihn am hals"
+            },
+            {
+              "from": "Delia",
+              "text": "Deputy ist 11 Minuten weg. Der Sicherungskasten, von dem du mir im März ein Foto geschickt hast, der für alle 24 Maschinen. Wo ist der?"
+            },
+            {
+              "from": "Tobin",
+              "text": "am ende vom gang bei maschine 1. schaltet alle 24 auf einmal ab. jede bahn steht sofort still und 90 leute drehen sich um und starren auf die pins"
+            },
+            {
+              "from": "Tobin",
+              "text": "und dann ist es hier hinten totenstill und er hört jeden schritt von mir. er kommt von 24 den gang runter. er hat das klebeband gesehen. er weiß, dass ich drin war"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Geh ihm entgegen. Sag, die Maschine hat den Stopfen aus seiner Kugel gehauen und du hast nie reingeschaut. Klingt gelangweilt.",
+              "next": "bluff"
+            },
+            {
+              "text": "Lauf zum Kasten und schalt alle 24 ab. Sollen sich neunzig Leute umdrehen und hinschauen.",
+              "next": "quiet"
+            }
+          ]
+        },
+        "hide": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "tüte ist in meiner overalltasche, reißverschluss zu. ich bin ganz unten bei maschine 3, beim ersatzteilkäfig"
+            },
+            {
+              "from": "Tobin",
+              "text": "tür ist auf. nadine hat ihn reingelassen und ist wieder nach vorne. sie hat ihm ihre taschenlampe gegeben. er hat einen ersatzpin vom regal bei 24 genommen. trägt ihn am hals"
+            },
+            {
+              "from": "Tobin",
+              "text": "er leuchtet hinter jede maschine. 24. 23. er hört hier hinten auch nichts"
+            },
+            {
+              "from": "Delia",
+              "text": "Deputy ist 11 Minuten weg. Der Sicherungskasten, von dem du mir im März ein Foto geschickt hast, der für alle 24 Maschinen. Wo ist der?"
+            },
+            {
+              "from": "Tobin",
+              "text": "direkt hier bei maschine 1. schaltet alle 24 auf einmal ab. jede bahn steht sofort still und 90 leute drehen sich um und starren auf die pins. und dann ist es hier hinten totenstill und er hört mich atmen"
+            },
+            {
+              "from": "Tobin",
+              "text": "oder ich geh in den ersatzteilkäfig. maschendraht, regale mit riemen und federn, hinter das unterste pass ich. er grenzt an bahn 3. wenn er mich findet, drück ich den stopp an der 3 und geh übers pit raus. 1 bis 6 sind heute freies bowlen. 60 fuß bahn bis zu den leuten"
+            },
+            {
+              "from": "Tobin",
+              "text": "19. 18."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Rein in den Käfig. Runter hinter die Regale, und Bahn 3 bleibt dein Ausweg.",
+              "next": "deck"
+            },
+            {
+              "text": "Schalt alle 24 ab. Sollen sich neunzig Leute umdrehen und hinschauen.",
+              "next": "quiet"
+            }
+          ]
+        },
+        "deck": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "im käfig. auf dem boden hinter dem untersten regal. ne kiste federn direkt vor meinem gesicht"
+            },
+            {
+              "from": "Tobin",
+              "text": "ich seh bahn 3 durch den draht an der maschine vorbei. beleuchtet wie ne bühne. die zwei pärchen auf 3 sind zwischen zwei spielen an die bar. bahn ist leer. vorne schaut keiner hier runter"
+            },
+            {
+              "from": "Tobin",
+              "text": "taschenlampe ist im gang direkt vorm käfig. bleibt stehen"
+            },
+            {
+              "from": "Delia",
+              "text": "Tobin? Deputy ist 6 Minuten weg."
+            },
+            {
+              "from": "Tobin",
+              "text": "ich seh seine stiefel durch den draht. er geht in die hocke. leuchtet unter die 4. die käfigtür hängt offen, von innen krieg ich sie nicht zu. das fällt ihm gleich auf"
+            },
+            {
+              "from": "Tobin",
+              "text": "der stoppknopf an der 3 ist ne armlänge vom käfig weg. hinten ist die bahn trocken. die vorderen 40 fuß sind geölt wie glas. ich würd vor dem ganzen laden auf allen vieren rauskriechen"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Los. Drück den Stopp und kriech vor allen die Bahn runter. Jetzt.",
+              "next": "strike"
+            },
+            {
+              "text": "Beweg dich nicht. Das Regal klappert, sobald du dich auch nur rührst. Er hat dich noch nicht gesehen. Sechs Minuten.",
+              "next": "gutter"
+            }
+          ]
+        },
+        "quiet": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "abgeschaltet. handy ist auf lautlos"
+            },
+            {
+              "from": "Tobin",
+              "text": "alles steht. ich hör die ganze halle. HEY. was ist mit den maschinen. einer lacht"
+            },
+            {
+              "from": "Tobin",
+              "text": "und ich hör ihn. ganz freundlich. 'tobin? nadine sagt, du bist hier hinten, kumpel'"
+            },
+            {
+              "from": "Tobin",
+              "text": "er klopft im vorbeigehen mit der taschenlampe an jede maschine. eine nach der anderen",
+              "knock": 2
+            },
+            {
+              "from": "Delia",
+              "text": "Deputy ist 8 Minuten weg."
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine ist an der durchsage. 'sorry leute, geht gleich weiter.' sie kommt nach hinten zum resetten. sie macht die tür an seinem ende auf"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Schrei. So laut du kannst, durch die Pins durch. 'RUFT DEN SHERIFF.' Jetzt hören dich neunzig Leute.",
+              "next": "strike"
+            },
+            {
+              "text": "Keinen Mucks. Wenn Nadine die Tür aufmacht, muss er mit ihr rausgehen.",
+              "next": "machines_down"
+            }
+          ]
+        },
+        "bluff": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "bin zu ihm hin. hab gebrüllt hey kumpel, die maschine hat den stopfen aus deiner kugel gehauen, noch nie gesehen"
+            },
+            {
+              "from": "Tobin",
+              "text": "er hat mich lange angeschaut"
+            },
+            {
+              "from": "Tobin",
+              "text": "dann hat er gelacht und nen packen zwanziger aus der tasche gezogen. hat sich rübergebeugt und mir über die maschinen ins ohr gebrüllt. 'für die mühe'"
+            },
+            {
+              "from": "Tobin",
+              "text": "'ab und zu liegt donnerstags ne grüne auf der 12. freitags fragt einer danach, du legst sie ihm auf den rücklauf. jedes mal dasselbe geld'"
+            },
+            {
+              "from": "Delia",
+              "text": "Deputy ist 6 Minuten weg, Tobin."
+            },
+            {
+              "from": "Tobin",
+              "text": "hab gesagt, ich muss erst den lift auf 12 frei machen. tippe hinter der maschine. er steht direkt da, das geld in der hand. zwischen mir und der tür"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Nimm es. Sag klar. Alles, was ihn da rausbringt, bevor er merkt, dass wir angerufen haben.",
+              "next": "same_time"
+            },
+            {
+              "text": "Sag ihm, dass ein Deputy 6 Minuten weg ist und er besser losfährt.",
+              "next": "gutter"
+            }
+          ]
+        },
+        "strike": {
+          "ending": "Strike",
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "die ganze halle starrt die bahnen runter zu meinem ende"
+            },
+            {
+              "from": "Tobin",
+              "text": "er ist gerannt. raus durch die tür am ende bei 24 und hoch durch die bar"
+            },
+            {
+              "from": "Delia",
+              "text": "Ich hab der Zentrale seinen Namen gegeben. Der Deputy kommt auf der 30 von Osten."
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine sagt, gerade ist ein schwarzer pick-up vom parkplatz gerast. richtung osten"
+            },
+            {
+              "from": "Delia",
+              "text": "Die Zentrale sagt, der Deputy hat ihn ein paar Meilen weiter erwischt. Er steht in Handschellen am Straßenrand."
+            },
+            {
+              "from": "Delia",
+              "text": "Der Deputy will wissen, wer freitagmorgens aufmacht. Wer am Tresen steht, wenn jemand nach einer Kugel fragt."
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine. jeden freitag, seit ich hier angefangen hab"
+            },
+            {
+              "from": "Tobin",
+              "text": "sie hat ihn heute abend nach hinten gelassen. sie kommt gerade mit zwei kaffee vom tresen rüber. lächelt mich an"
+            }
+          ]
+        },
+        "gutter": {
+          "ending": "Rinne",
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "er"
+            },
+            {
+              "from": "Tobin",
+              "silence": 8
+            },
+            {
+              "from": "Delia",
+              "text": "Tobin? Schreib irgendwas."
+            },
+            {
+              "from": "Delia",
+              "text": "Tobin, es sind fünf Minuten."
+            },
+            {
+              "from": "Delia",
+              "text": "Der Deputy fährt gerade auf den Parkplatz."
+            },
+            {
+              "from": "Delia",
+              "text": "Ich hab in der Bowlinghalle angerufen. Nadine sagt, er kam nach vorne und meinte, du bist in ein Pit gerutscht und er holt Hilfe. Dann ist er vorne rausgegangen."
+            },
+            {
+              "from": "Delia",
+              "text": "Sie ist hinten mit dem Handylicht. Sie hat deinen Gehörschutz in einem Pit gefunden. Sie ruft immer wieder deinen Namen."
+            }
+          ]
+        },
+        "same_time": {
+          "ending": "Selbe Zeit nächste Woche",
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "hab's genommen. hab klar gesagt"
+            },
+            {
+              "from": "Tobin",
+              "text": "er hat mir auf die schulter geklopft und ist durch die tür raus und hoch durch die bar"
+            },
+            {
+              "from": "Tobin",
+              "text": "er ist weg. pick-up ist weg"
+            },
+            {
+              "from": "Delia",
+              "text": "Der Deputy fährt vor. Erzähl ihm alles."
+            },
+            {
+              "from": "Tobin",
+              "text": "hab ich. keine kugel, keine tüte, kein kroll. nur ich mit 200 dollar in zwanzigern"
+            },
+            {
+              "from": "Tobin",
+              "text": "er hat's aufgeschrieben. meinte, mein wort gegen seins, und ist gefahren"
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine kam gerade mit ner kugel. 'die hat ein typ für dich am tresen gelassen. meinte, du weißt, wo die hingehört.' sie ist grün"
+            }
+          ]
+        },
+        "machines_down": {
+          "ending": "Maschinen aus",
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "atme nicht"
+            },
+            {
+              "from": "Tobin",
+              "text": "tür ging auf. nadine. 'oh hey, schlüssel gefunden?' 'gefunden.' 'tobin resettet, komm, schätzchen'"
+            },
+            {
+              "from": "Tobin",
+              "text": "sie sind zusammen raus. tür ist zu"
+            },
+            {
+              "from": "Tobin",
+              "text": "alles resettet. die bahnen laufen"
+            },
+            {
+              "from": "Delia",
+              "text": "Deputy ist 2 Minuten weg."
+            },
+            {
+              "from": "Tobin",
+              "text": "bin nach vorne. sein pick-up ist weg vom parkplatz"
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine kam zurück. 'dein kumpel hat gefragt, welches auto deins ist. meinte, er will dir ne kleinigkeit für die mühe dalassen'"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Tobin",
+          "text": "delia ruf mir den sheriff her. kein witz"
+        },
+        {
+          "from": "Tobin",
+          "text": "die hässliche grüne hauskugel auf 12 hat in meiner maschine nen stopfen verloren. da war ne tüte drin. pillen. hunderte"
+        },
+        {
+          "from": "Delia",
+          "call": "missed"
+        },
+        {
+          "from": "Tobin",
+          "text": "hier hinten hör ich kein telefon, weißt du doch. schreib"
+        },
+        {
+          "from": "Delia",
+          "text": "Okay. Ich hab das County auf der anderen Leitung. Wer ist bei dir?"
+        },
+        {
+          "from": "Tobin",
+          "text": "großer typ, bowlt auf 12. DUANE vorne auf dem hemd, KROLL hinten. sein kumpel hat sich die grüne kugel für nen spare vom ständer geschnappt und duane wär fast über den kugelrücklauf gesprungen, so hat er ihn angebrüllt"
+        },
+        {
+          "from": "Tobin",
+          "text": "seit januar sind 4 von unseren grünen hauskugeln verschwunden. immer an nem freitagmorgen. ich dachte, die leute klauen halt kugeln"
+        },
+        {
+          "from": "Delia",
+          "text": "Also lässt er alle paar Wochen donnerstagabends eine beladene liegen, und Freitagmorgen holt sie jemand anders ab."
+        },
+        {
+          "from": "Delia",
+          "text": "Die Zentrale sagt, ihr einziger Deputy in deiner Gegend steht an einem Unfall auf der 30. 14 Minuten."
+        },
+        {
+          "from": "Tobin",
+          "text": "der stopfen hat meinen kugellift blockiert. ich hab die kugel rausgeholt, sie liegt mit nem loch vor meinen füßen. auf seinem bildschirm vorne steht MECHANIKER RUFEN"
+        },
+        {
+          "from": "Tobin",
+          "text": "er ist am tresen. nadine zeigt runter zu meinem ende"
+        },
+        {
+          "from": "Tobin",
+          "text": "die tür hat ein tastenfeld, aber nadine bringt leute nach hinten, wenn ihnen die schlüssel in eine bahn fallen. ist die einzige tür hier hinten. am ende bei 24"
+        },
+        {
+          "from": "Tobin",
+          "text": "ich könnte die tüte zurück in die kugel stopfen und sie auf den lift legen. 10 sekunden und sie liegt auf seinem ständer"
+        },
+        {
+          "from": "Delia",
+          "text": "Mach. Schick sie ihm zurück. Wenn er sie in der Hand hat, hat er keinen Grund, nach hinten zu kommen."
+        },
+        {
+          "from": "Tobin",
+          "text": "tüte ist zurück im loch. hab den stopfen wieder drübergeklebt. kugel ist auf dem lift"
+        },
+        {
+          "from": "Tobin",
+          "text": "er hat sie. dreht sie immer wieder um. hat den daumen ins loch gesteckt und ist erstarrt"
+        },
+        {
+          "from": "Tobin",
+          "text": "er setzt sich nicht hin. nadine tippt den code ein"
+        },
+        {
+          "from": "Tobin",
+          "text": "er ist drin. sie ist wieder nach vorne. sie hat ihm ihre taschenlampe gegeben. er hat einen ersatzpin vom regal bei 24 genommen. trägt ihn am hals"
+        },
+        {
+          "from": "Delia",
+          "text": "Deputy ist 11 Minuten weg. Der Sicherungskasten, von dem du mir im März ein Foto geschickt hast, der für alle 24 Maschinen. Wo ist der?"
+        },
+        {
+          "from": "Tobin",
+          "text": "am ende vom gang bei maschine 1. schaltet alle 24 auf einmal ab. jede bahn steht sofort still und 90 leute drehen sich um und starren auf die pins"
+        },
+        {
+          "from": "Tobin",
+          "text": "und dann ist es hier hinten totenstill und er hört jeden schritt von mir. er kommt von 24 den gang runter. er hat das klebeband gesehen. er weiß, dass ich drin war"
+        },
+        {
+          "from": "Delia",
+          "text": "Lauf zum Kasten und schalt alle 24 ab. Sollen sich neunzig Leute umdrehen und hinschauen."
+        },
+        {
+          "from": "Tobin",
+          "text": "abgeschaltet. handy ist auf lautlos"
+        },
+        {
+          "from": "Tobin",
+          "text": "alles steht. ich hör die ganze halle. HEY. was ist mit den maschinen. einer lacht"
+        },
+        {
+          "from": "Tobin",
+          "text": "und ich hör ihn. ganz freundlich. 'tobin? nadine sagt, du bist hier hinten, kumpel'"
+        },
+        {
+          "from": "Tobin",
+          "text": "er klopft im vorbeigehen mit der taschenlampe an jede maschine. eine nach der anderen",
+          "knock": 2
+        },
+        {
+          "from": "Delia",
+          "text": "Deputy ist 8 Minuten weg."
+        },
+        {
+          "from": "Tobin",
+          "text": "nadine ist an der durchsage. 'sorry leute, geht gleich weiter.' sie kommt nach hinten zum resetten. sie macht die tür an seinem ende auf"
+        },
+        {
+          "from": "Delia",
+          "text": "Schrei. So laut du kannst, durch die Pins durch. 'RUFT DEN SHERIFF.' Jetzt hören dich neunzig Leute."
+        },
+        {
+          "from": "Tobin",
+          "text": "die ganze halle starrt die bahnen runter zu meinem ende"
+        },
+        {
+          "from": "Tobin",
+          "text": "er ist gerannt. raus durch die tür am ende bei 24 und hoch durch die bar"
+        },
+        {
+          "from": "Delia",
+          "text": "Ich hab der Zentrale seinen Namen gegeben. Der Deputy kommt auf der 30 von Osten."
+        },
+        {
+          "from": "Tobin",
+          "text": "nadine sagt, gerade ist ein schwarzer pick-up vom parkplatz gerast. richtung osten"
+        },
+        {
+          "from": "Delia",
+          "text": "Die Zentrale sagt, der Deputy hat ihn ein paar Meilen weiter erwischt. Er steht in Handschellen am Straßenrand."
+        },
+        {
+          "from": "Delia",
+          "text": "Der Deputy will wissen, wer freitagmorgens aufmacht. Wer am Tresen steht, wenn jemand nach einer Kugel fragt."
+        },
+        {
+          "from": "Tobin",
+          "text": "nadine. jeden freitag, seit ich hier angefangen hab"
+        },
+        {
+          "from": "Tobin",
+          "text": "sie hat ihn heute abend nach hinten gelassen. sie kommt gerade mit zwei kaffee vom tresen rüber. lächelt mich an"
+        }
+      ]
+    }
+  ]
+}

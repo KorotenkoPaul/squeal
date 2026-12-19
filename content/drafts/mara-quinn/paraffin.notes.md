@@ -42,7 +42,8 @@ Every path has 3 choices and runs **35–36 messages counting the taps**, so the
 3. **Treat Yourself** (bad, the hero). Odette peels Bettina's shell, because you can't peel your own, and wears it. After a silence it's Monday: Bettina can't make a fist, and her ring is stuck. Odette has booked again with the note "bring me a young one, honey. you know how now." This works from *refuse*, where Bettina gave in for her license, and from *confront*, where she sacrificed herself to save Paige.
 4. **A Young One** (bad, Bettina complicit). Bettina hands over Paige's shell and takes a $400 tip. On Sunday Paige sends a photo of her knuckles: "I'm 23." Odette's next referral is 20.
 
-## Phone tricks (4 in total; every path has at least 1)
+## Phone tricks (5 in total; every path has at least 1)
+- `start`: a **missed call** from Marguerite ("No answer: Bettina") right before "can't call", on every path.
 - `start`: a **deleted** message, "what if I did this to them", shown for 3 seconds and then Marguerite asks "What did you delete?" It happens on every path.
 - `torn` and `hidden`: a **knock** ×3 at 4:45, Odette's three knocks, which were set up in `start`.
 - *Treat Yourself*: a **silence** of 5 seconds after Bettina wraps Odette's hands, before she reappears on Monday.
@@ -65,3 +66,6 @@ Every path has 3 choices and runs **35–36 messages counting the taps**, so the
 - Kenzie "walked in tuesday. no appointment". "Half your book" cut; the leverage is only the state board (reused wax).
 - Three knocks (not two). "honey" cut to 5 key lines. `start` reworked: reader's first message is "Bettina, who is O. Varga?", findings split in two bubbles, reader reasons from the records ("Their slots never overlap"). Prologue: year-to-date records for the Q4 estimate. Towel-on-warmer rule stated in `start`. `torn`: she refuses first, then the threat. *Treat Yourself*: "next thursday… not two weeks… thirty-four doesn't last".
 - Counts now 37–38 messages per path (≤40). 4 phone-trick uses (deleted, knock ×3 in `torn` and `hidden`, silence 5).
+
+## Revision 3 (2026-12-19, acceptance fixes)
+- `start`: Bettina wrote "can't call" though nobody had called. Marguerite now tries to call first (`call: missed`, the app shows "No answer: Bettina"), then Bettina's line answers it. Phone tricks now 5 (the maximum). Counts now 38–39 messages per path (≤40).
