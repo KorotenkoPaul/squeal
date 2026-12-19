@@ -1467,7 +1467,7 @@ function pullForRandom() {
      story opens (pulling on only turns the reel) (2026-11-09; was half a screen) */
   const LINE = () => Math.max(40, geo().full);
   const atBottom = () => view.scrollTop + view.clientHeight >= view.scrollHeight - 2;
-  const deal = () => {
+  const shuffle = () => {
     /* only from the genre you are looking at; a story you haven't started, else one unfinished, else any */
     const shelf = STORIES.filter(s => genre === "all" || s.genre === genre);
     const fresh = shelf.filter(s => !prog(s).pos.some(Boolean));
@@ -1475,8 +1475,11 @@ function pullForRandom() {
     const pool = fresh.length ? fresh : unfinished.length ? unfinished : shelf;
     /* the reel holds the candidates: whatever row is in the window when you let go is the story */
     list = [...(pool.length > 2 ? pool : shelf.length > 2 ? shelf : STORIES)].sort(() => Math.random() - .5);
-    const rows = Array.from({ length: LOOPS }, () => list).flat();
-    strip.innerHTML = rows.map(s => `<div class="row"><span class="th" data-tint="${s.id}">${cover(s).replace("cover photo ld", "cover photo")}${tileProgress(s)}</span><span class="tx"><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${padMark(s)}</small></span></div>`).join("");
+    return Array.from({ length: LOOPS }, () => list).flat();
+  };
+  const rowsHTML = rows => rows.map(s => `<div class="row"><span class="th" data-tint="${s.id}">${cover(s).replace("cover photo ld", "cover photo")}${tileProgress(s)}</span><span class="tx"><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${padMark(s)}</small></span></div>`).join("");
+  const deal = () => {
+    part = null; strip.innerHTML = rowsHTML(shuffle());
     offset = 0; setStrip(0);
     /* #182: …and measured ahead too. The reel's place above the tab bar used to be set in the first move of the pull, and
        the phone laid all its rows out right there (11–17 ms of that frame with the CPU 4x slower, at times 40) */
@@ -1488,11 +1491,23 @@ function pullForRandom() {
      the genre or what has been read changed meanwhile */
   let dealt = null, pre = false;
   const dealKey = () => genre + "|" + STORIES.map(s => !prog(s).pos.some(Boolean) ? 0 : progress(s) < 100 ? 1 : 2).join("");
-  const ready = () => { const k = dealKey(); if (k !== dealt) { deal(); dealt = k; } };
+  /* #215: made ahead in pieces — 15 rows in each idle moment of the phone, not all 129 (3 turns of 43 stories) in one: that
+     one piece of work took 45–50 ms with the CPU 4x slower, and it could come in the middle of a scroll. A pull that starts
+     before the last piece is in adds the rest at once. */
+  let part = null;                                                   // rows still to be added: { key, rows, n }
+  const settled = () => { offset = 0; setStrip(0); tabsRoom(); };
+  const finish = () => { strip.insertAdjacentHTML("beforeend", rowsHTML(part.rows.slice(part.n))); dealt = part.key; part = null; settled(); void rnd.offsetHeight; };
+  const ready = () => { const k = dealKey(); if (part && part.key === k) return finish(); if (k !== dealt) { deal(); dealt = k; } };
+  const piece = () => { if (!part || !view.isConnected) return; if (y0 != null) return idle(piece);   // (a finger on the page: later)
+    const n = Math.min(part.rows.length, part.n + 15); strip.insertAdjacentHTML("beforeend", rowsHTML(part.rows.slice(part.n, n))); part.n = n;
+    if (n < part.rows.length) return idle(piece);
+    dealt = part.key; part = null; settled(); };
+  const readyLater = () => { const k = dealKey(); if (k === dealt || part?.key === k) return;
+    part = { key: k, rows: shuffle(), n: 0 }; strip.innerHTML = ""; setStrip(0); piece(); };
   const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 600 }) : setTimeout(f, 200);
   let preGenre = null;
   const ahead = () => { if (genre !== preGenre) pre = false;        // another genre picked: another shelf
-    if (pre || y0 != null || !view.isConnected) return; pre = true; preGenre = genre; idle(() => { if (view.isConnected && y0 == null && !d) ready(); }); };
+    if (pre || y0 != null || !view.isConnected) return; pre = true; preGenre = genre; idle(() => { if (view.isConnected && y0 == null && !d) readyLater(); }); };
   const stale = () => { dealt = null; pre = false; setTimeout(ahead, 400); };
   view.addEventListener("scroll", ahead, { passive: true }); setTimeout(ahead, 600);
   const setStrip = o => { const span = list.length * ROW; strip.style.transform = `translateY(${-(((o % span) + span) % span) - span}px)`; };   // rows move up
