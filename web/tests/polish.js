@@ -90,23 +90,39 @@ const fails = [], notes = [];
     await done(t, name); });
 
   /* ---------- P16: tab switch ---------- */
-  test('tabs: one 120 ms cross-fade, the old tab on top, no doubled ids', async () => { const name = 'tab fade', t = await open();
+  /* #207 (2026-12-19): tabs are kept alive — the tab left stays where it is, under the new one, which fades in over it in
+     120 ms (the same picture as the old one fading out on top, and every touch goes to the new one at once) */
+  test('tabs: one 120 ms cross-fade over the kept old tab, no doubled ids', async () => { const name = 'tab fade', t = await open();
     await t.p.evaluate(() => document.getElementById('view').scrollTo(0, 400)); await sleep(300);
     const r = await t.box('#tab-fav');
-    await t.p.evaluate(() => { window.__g = []; const f = () => { const g = document.querySelector('.tab-ghost'); if (g) window.__g.push({ op: +getComputedStyle(g).opacity, st: g.scrollTop, views: document.querySelectorAll('#view').length, dupe: [...document.querySelectorAll('[id]')].map(e => e.id).filter((x, i, a) => a.indexOf(x) !== i) }); if (window.__g.length < 40 && !window.__gs) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    await t.p.evaluate(() => { window.__g = []; const f = () => { const v = document.getElementById('view'), old = document.querySelector('main.view[data-pane="home"]');
+      window.__g.push({ fav: v?.dataset.pane === 'fav', op: v ? +getComputedStyle(v).opacity : null, oldOp: old ? +getComputedStyle(old).opacity : null, st: old?.scrollTop, over: v && old ? +getComputedStyle(v).zIndex > +getComputedStyle(old).zIndex : null,
+        views: document.querySelectorAll('#view').length, dupe: [...document.querySelectorAll('[id]')].map(e => e.id).filter((x, i, a) => a.indexOf(x) !== i) });
+      if (!window.__gs) requestAnimationFrame(f); }; requestAnimationFrame(f); });
     await t.T('touchStart', [{ x: r.x, y: r.y }]); await sleep(30); await t.T('touchEnd', []);
     await sleep(400);
-    const gs = await t.p.evaluate(() => { window.__gs = true; return window.__g; });
+    const gs = (await t.p.evaluate(() => { window.__gs = true; return window.__g; })).filter(x => x.fav);
     const mids = gs.filter(x => x.op > 0 && x.op < 1);
-    const mid = { g: gs.length > 0, op: mids.length ? mids[0].op : gs[0]?.op, st: gs.length ? Math.min(...gs.map(x => x.st)) : null, views: Math.max(1, ...gs.map(x => x.views)), dupe: gs.flatMap(x => x.dupe) };
-    const end = await t.p.evaluate(() => ({ g: document.querySelectorAll('.tab-ghost').length, tab: document.querySelector('#tab-fav').getAttribute('aria-current') }));
-    if (!mid.g) bad(name, 'no fading copy of the old tab'); else {
-      if (!(mid.op > 0 && mid.op < 1)) bad(name, `the old tab is not fading (opacity ${mid.op})`);
-      if (mid.st < 390) bad(name, `the old tab lost its scroll while fading (${mid.st})`); }
-    if (mid.views !== 1) bad(name, `${mid.views} elements with id "view"`);
-    if (mid.dupe.length) bad(name, `doubled ids: ${mid.dupe.slice(0, 5).join(', ')}`);
-    if (end.g) bad(name, 'the old tab is still there after 350 ms');
+    if (!gs.length) bad(name, 'Favourites never came'); else {
+      if (!mids.length) bad(name, 'the new tab does not fade in');
+      if (mids.some(x => x.oldOp !== 1)) bad(name, 'the old tab under it is not whole while the new one fades in');
+      if (mids.some(x => !x.over)) bad(name, 'the new tab is not on top while it fades in');
+      if (Math.min(...mids.map(x => x.st)) < 390) bad(name, `the old tab lost its scroll while the new one faded in (${Math.min(...mids.map(x => x.st))})`); }
+    if (Math.max(1, ...gs.map(x => x.views)) !== 1) bad(name, `${Math.max(...gs.map(x => x.views))} elements with id "view"`);
+    const dupe = gs.flatMap(x => x.dupe); if (dupe.length) bad(name, `doubled ids: ${[...new Set(dupe)].slice(0, 5).join(', ')}`);
+    const end = await t.p.evaluate(() => ({ ghosts: document.querySelectorAll('.tab-ghost').length, oldOp: +getComputedStyle(document.querySelector('main.view[data-pane="home"]')).opacity, tab: document.querySelector('#tab-fav').getAttribute('aria-current'),
+      hit: document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('main')?.dataset.pane }));
+    if (end.ghosts) bad(name, 'a copy of the old tab is still there after 350 ms');
+    if (end.oldOp !== 0) bad(name, `the kept old tab is still seen after 350 ms (opacity ${end.oldOp})`);
+    if (end.hit !== 'fav') bad(name, `a touch in the middle of the screen lands on ${end.hit}, not Favourites`);
     if (end.tab !== 'page') bad(name, 'Favourites is not the current tab');
+    /* back on Home: the same page, at its top, nothing built anew */
+    await t.p.evaluate(() => { window.__was = document.querySelector('main.view[data-pane="home"]'); });
+    await t.p.click('#tab-home'); await sleep(400);
+    const back = await t.p.evaluate(() => ({ same: document.getElementById('view') === window.__was, top: document.getElementById('view').scrollTop, op: +getComputedStyle(document.getElementById('view')).opacity }));
+    if (!back.same) bad(name, 'Home was built anew though nothing changed');
+    if (back.top !== 0) bad(name, `Home does not open at its top (${back.top})`);
+    if (back.op !== 1) bad(name, `Home is not fully seen (${back.op})`);
     await done(t, name); });
   test('tabs: back on Home nothing replays', async () => { const name = 'tab no replay', t = await open({ ls: { 'p:nobodys-home': { ep: 0, pos: [20, 10, 0] } } });
     await t.p.evaluate(() => { window.__known = new Set(DECODED); });
@@ -117,7 +133,7 @@ const fails = [], notes = [];
     await done(t, name); });
   test('tabs: reduce motion — a plain cut', async () => { const name = 'tab reduce', t = await open({ extra: { reducedMotion: 'reduce' } });
     await t.p.click('#tab-menu'); await sleep(20);
-    if (await t.p.evaluate(() => document.querySelectorAll('.tab-ghost').length)) bad(name, 'a fade under reduce motion');
+    if (await t.p.evaluate(() => document.querySelectorAll('.tab-ghost').length || document.querySelectorAll('main.view').length > 1 && [...document.querySelectorAll('main.view')].some(v => v.getAnimations().length || (v.id !== 'view' && +getComputedStyle(v).opacity > 0)))) bad(name, 'a fade under reduce motion');
     await done(t, name); });
 
   /* ---------- P5: the chat's top fade ---------- */

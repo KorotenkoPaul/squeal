@@ -8,12 +8,13 @@ const { pageUrl, PHONES, SMALL, phone, watch, sleep } = require('./lib');
 const only = process.argv[2] || '';
 const fails = [], notes = [];
 (async () => {
-  const b = await chromium.launch(), url = pageUrl();
-  const open = async (size = PHONES.iphone16, { ls = {}, throttle = 1, lang = 'en', premium = true } = {}) => {
+  const b = await chromium.launch(), url = pageUrl(), urlFast = pageUrl({ fast: true });
+  const open = async (size = PHONES.iphone16, { ls = {}, throttle = 1, lang = 'en', premium = true, fast = false } = {}) => {
     const ctx = await phone(b, size), p = await ctx.newPage(), errs = watch(p);
-    await p.goto(url); await p.evaluate(({ ls, lang, premium }) => { localStorage.clear(); localStorage.setItem('squeal:premium', String(premium)); localStorage.setItem('squeal:lang', JSON.stringify(lang));
+    const url_ = fast ? urlFast : url;
+    await p.goto(url_); await p.evaluate(({ ls, lang, premium }) => { localStorage.clear(); localStorage.setItem('squeal:premium', String(premium)); localStorage.setItem('squeal:lang', JSON.stringify(lang));
       for (const [k, v] of Object.entries(ls)) localStorage.setItem('squeal:' + k, JSON.stringify(v)); }, { ls, lang, premium });
-    await p.goto(url); await sleep(1500);
+    await p.goto(url_); await sleep(1500);
     const cdp = await ctx.newCDPSession(p); if (throttle > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
     const T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
     const tap = async (x, y, hold = 40) => { await T('touchStart', [{ x, y }]); await sleep(hold); await T('touchEnd', []); };
@@ -155,6 +156,67 @@ const fails = [], notes = [];
     notes.push(`${name}: waited 76 px down for ${held} frames, biggest step after letting go ${j.toFixed(0)} px, eyes never lower than ${eyesLow.toFixed(0)} px`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close();
   });
+
+  /* ---------- #230 (the owner, 2026-12-19): pulled, swiped up and straight back down — the eyes stayed up at the top ----------
+     Fast flicks with the phone's own glide after them, a second pull while it refreshes (also during the 0.38 s glide up
+     to the eyes), and a finger kept on the page after the refresh is over. Every frame: the eyes ride with the page
+     (once they are in it), a pull on top of the refresh brings page and eyes down together, the eyes never stare open
+     from a page in the reader's hands after the refresh is over, and every sequence ends clean. */
+  {
+    const P = [200, 420, 14, 16], UP = [600, 200, 8, 16], FLICK = [650, 250, 4, 8], DOWN = [250, 650, 8, 16], FDOWN = [200, 700, 4, 8], DEEP = [150, 600, 16, 16];
+    const SEQ = {
+      'pull, swipe up, swipe down': [P, 300, UP, 150, DOWN],
+      'pull, flick up, flick down, pull': [P, 200, FLICK, 100, FDOWN, 50, P],
+      'deep pull, pull again during the glide': [[150, 560, 14, 16], 120, P],
+      'pull, flick up, back down and hold': [P, 200, UP, 100, [...DOWN, 2500]],
+      'pull, wait, flick, pull and hold': [P, 1500, FLICK, 300, FDOWN, 40, [...P, 800]],
+      'deep pull, flick at once, flick back': [DEEP, 30, FLICK, 40, FDOWN],
+      'pull, flick up and down three times, pull': [P, 100, FLICK, 30, FDOWN, 30, FLICK, 30, FDOWN, 30, P],
+    };
+    const RECE = () => { window.__e = []; window.__pulls = []; const v = document.getElementById('view');
+      const f = () => { const e = document.querySelector('.ptr svg'), c = v.querySelector('.chips'), ptr = document.querySelector('.ptr'), er = e.getBoundingClientRect();
+        window.__e.push({ t: performance.now(), e: er.top, eb: er.bottom, c: c.getBoundingClientRect().top, st: v.scrollTop, room: !!v.querySelector('.ptr-room'), ek: new DOMMatrix(getComputedStyle(ptr).transform).m42,
+          open: +document.querySelector('#pe-lids ellipse').getAttribute('cy') < 60, red: document.getElementById('pe-evil').getAttribute('opacity') === '1', F: FINGERS, P: PULLING, vt: v.style.transform });
+        if (window.__on) requestAnimationFrame(f); }; window.__on = true; requestAnimationFrame(f); };
+    for (const [sname, steps] of Object.entries(SEQ)) test(`refresh, eyes ride with the page: ${sname} (CPU 4x slower)`, async () => {
+      const name = `eyes ride with the page: ${sname}`, t = await open(PHONES.iphone16, { throttle: 4 }), { p } = t, x = t.W / 2;
+      const rest = await p.evaluate(() => document.querySelector('#view .chips').getBoundingClientRect().top);
+      await p.evaluate(RECE);
+      for (const s of steps) { if (typeof s === 'number') { await sleep(s); continue; }
+        const [y0, y1, n, ms, hold] = s; if (y1 > y0 + 100) await p.evaluate(() => window.__pulls.push({ t: performance.now(), room: !!document.querySelector('.ptr-room'), st: document.getElementById('view').scrollTop }));
+        await t.drag(x, y0, x, y1, n, ms, !hold); if (hold) { await sleep(hold); await t.T('touchEnd', []); } }
+      await sleep(4500);
+      const [r, pulls] = await p.evaluate(() => { window.__on = false; return [window.__e, window.__pulls]; });
+      let roomAt = null, redAt = null, stare = 0, left = 0, prev = null;
+      for (const f of r) { if (f.room && roomAt == null) roomAt = f.t; if (!f.room) roomAt = null; if (f.red && redAt == null) redAt = f.t; if (!f.red) redAt = null;
+        const seen = f.eb > 2 && f.e < t.H;
+        if (prev && seen && f.room && prev.room && Math.abs(f.ek) < .3 && Math.abs(prev.ek) < .3 && f.t - roomAt > 420) left = Math.max(left, Math.abs((f.e - f.c) - (prev.e - prev.c)));
+        if (seen && f.red && f.open && f.F && f.t - redAt > 600) stare += prev ? f.t - prev.t : 0; else stare = 0;
+        if (stare > 300) { bad(name, "the refresh is over, a finger is on the page, and the eyes still stare open from the top"); stare = -1e9; }
+        prev = f; }
+      if (left > 1.5) bad(name, `the eyes left the page by ${left.toFixed(1)} px in one frame`);
+      for (const q of pulls) if (q.room && q.st <= .5) { const w = r.filter(f => f.t >= q.t && f.t < q.t + 400), mx = Math.max(...w.map(f => f.c)) - (rest + 76), ew = Math.max(...w.map(f => f.e)) - Math.min(...w.map(f => f.e));
+        if (mx < 20) bad(name, `pulled on top of the refresh: the page came down only ${mx.toFixed(0)} px`); else if (ew < 20) bad(name, 'pulled on top of the refresh: the page came down, the eyes stayed'); }
+      const L = r[r.length - 1]; if (L.room || L.P || L.vt || L.eb > 2 || L.open || L.st < 0) bad(name, 'not clean at the end: ' + JSON.stringify(L));
+      t.errs.forEach(e => bad(name, e)); await t.ctx.close();
+    });
+  }
+
+  /* ---------- #204: a new reader's first tile reaches a choice and an ending inside the free taps ---------- */
+  for (const pick of ['first', 'last']) test(`first tile: a new reader reaches an ending before the paywall (${pick} answers)`, async () => {
+    const name = `first tile (${pick} answers)`, t = await open(PHONES.iphone16, { premium: false, fast: true }), { p } = t;
+    const first = await p.evaluate(() => { const s = STORIES.find(x => x.id === document.querySelector('#grid .tile').dataset.id); openStory(s.id, 0); return { id: s.id, ix: !!s.interactive }; });
+    if (!first.ix) bad(name, `the first tile (${first.id}) is not interactive`);
+    await sleep(1500); let choices = 0, out = null;
+    for (let n = 0; n < 400 && !out; n++) {
+      const st = await p.evaluate(() => ({ end: !!document.querySelector('.screen .end'), pay: !!document.querySelector('.paywall'), opts: document.querySelectorAll('.screen .opt').length, taps: +localStorage.getItem('squeal:taps') }));
+      if (st.end || st.pay) { out = st; break; }
+      if (st.opts) { await sleep(700); await p.evaluate(k => { const o = [...document.querySelectorAll('.screen .opt')]; (k === 'first' ? o[0] : o[o.length - 1]).click(); }, pick); choices++; await sleep(1500); continue; }
+      await p.evaluate(() => document.querySelector('.screen .foot')?.click()); await sleep(420); }
+    if (!out?.end) bad(name, `${first.id}: the paywall came before any ending (${choices} choices made)`);
+    else if (!choices) bad(name, `${first.id}: an ending with no choice on the way`);
+    else notes.push(`${name}: ${first.id}, ending after ${choices} choices, ${out.taps} free taps left of 100`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
 
   /* ---------- #177: reading on through the end of a part never wipes it ---------- */
   const nearEnd = (p, id, epi, left = 2) => p.evaluate(({ id, epi, left }) => { const s = STORIES.find(x => x.id === id); const pos = s.episodes.map(e => e.messages.length); pos[epi] = pos[epi] - left;

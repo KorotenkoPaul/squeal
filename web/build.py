@@ -69,9 +69,52 @@ def order_key(f):
   return (not d.get("interactive"), f.stem in COVER_FIX, f.stem)
 def endings(d):   # how many endings an interactive story has (every part's ending nodes)
   return sum(1 for p in d["parts"] for n in (p.get("nodes") or {}).values() if n.get("ending"))
+# The first tile (BUGS #204, 2026-12-19 — chosen by Claude, Pavel may change): a short interactive story whose every
+# route reaches a choice AND an ending well inside the 100 free taps (template.html FREE_TAPS: one tap per message), so a
+# new reader sees "Ending 1 of N" before any paywall. Do Not Disturb: 73–75 messages on every route (34–36 taps — messages
+# that come together take one tap — so 64–66 of 100 are left), 3 choices, its own cover (not a temporary one), and not the
+# slider's first story (Two Knocks), so the top of Home never shows one story twice. Checked below by messages (more than
+# taps, so on the safe side); regress.js "first tile" reads it through as a new reader.
+FIRST_TILE, FREE_TAPS = "do-not-disturb", 100
+def taps_to_ending(d):   # (fewest, most) taps from the first message to the first part's ending, over every route
+  p = d["parts"][0]; nodes = p.get("nodes") or {}
+  def walk(n):
+    nd = nodes[n]; m = len(nd["messages"])
+    if nd.get("ending"): return [m]
+    return [m + x for c in nd.get("choices", []) for x in walk(c["next"])]
+  r = [len(p["messages"]) + x for x in walk(p["start"])] if nodes else [len(p["messages"])]
+  return min(r), max(r)
+# Stories built on a similar skeleton never stand side by side on Home (2026-12-19, design team — chosen by Claude, Pavel
+# may change): not next to each other in reading order, not one above the other in the 2-column grid — on "All" and on
+# each genre's page. Clashes are undone by the nearest swap inside the same group (interactive first, temporary covers last).
+APART = [("tell-the-bees", "ten-after-six"), ("cut-in", "blue-sky"), ("cut-in", "roof-access"), ("one-l", "call-light"),
+         ("tonic", "letting-go")]
+def _clash(a, b): return (a, b) in APART or (b, a) in APART
+def home_order(files):
+  files = sorted(files, key=order_key)
+  first = [f for f in files if f.stem == FIRST_TILE]; files = first + [f for f in files if f.stem != FIRST_TILE]
+  grp = lambda f: order_key(f)[:2] if f.stem != FIRST_TILE else (False, False)
+  genre = {f.stem: json.loads(((ROOT / "content" / "stories" / "en" / f.name) if (ROOT / "content" / "stories" / "en" / f.name).exists() else f).read_text())["genre"] for f in files}
+  def clashes(L):   # on the "All" page and on every genre's own page
+    out = 0
+    for g in [None] + sorted(set(genre.values())):
+      M = [f.stem for f in L if g is None or genre[f.stem] == g]
+      out += sum(_clash(M[j], M[k]) for j in range(len(M)) for k in (j + 1, j + 2) if k < len(M))
+    return out
+  while clashes(files):   # the swap inside one group that leaves the fewest clashes (ties: the shortest move, then the earliest)
+    n, best = clashes(files), None
+    for a in range(len(files)):
+      for b in range(a + 1, len(files)):
+        if grp(files[a]) != grp(files[b]): continue
+        files[a], files[b] = files[b], files[a]; m = clashes(files); files[a], files[b] = files[b], files[a]
+        if m < n and (best is None or (m, b - a, a) < best[0]): best = ((m, b - a, a), a, b)
+    if not best: break
+    _, a, b = best; files[a], files[b] = files[b], files[a]
+  if clashes(files): _sys.exit("build.py: two stories of APART stand side by side on Home (or on a genre's page)")
+  return files
 def load(lang):
   out = []
-  for _f in ([CHECK] if CHECK else sorted((ROOT / "content" / "stories" / lang).glob("*.json"), key=order_key)):
+  for _f in ([CHECK] if CHECK else home_order((ROOT / "content" / "stories" / lang).glob("*.json"))):
     d = json.loads(_f.read_text())
     for p in d["parts"]:
       p["messages"] = _norm(p["messages"])
@@ -85,6 +128,10 @@ def load(lang):
                                  for p in d["parts"]]})
   return out
 stories = load("en")
+if not CHECK:   # the first tile must keep its promise (#204): a story's edit that makes it longer fails the build here
+  _ft = json.loads((ROOT / "content" / "stories" / "en" / (FIRST_TILE + ".json")).read_text())
+  if not _ft.get("interactive") or taps_to_ending(_ft)[1] > FREE_TAPS - 10 or stories[0]["id"] != FIRST_TILE:
+    _sys.exit("build.py: the first tile %s must be interactive and reach an ending in <= %d taps on every route (now %s)" % (FIRST_TILE, FREE_TAPS - 10, taps_to_ending(_ft)))
 COVERS = {  # web/covers/*.jpg from the owner's "Messed images" folder
     "nobodys-home": "legs-doorway", "first-impressions": "laptop-dark", "the-doctor": "forest-path",
     "skinless": "dark-body", "last-train-out": "night-train", "clown": "clown-hush", "grave": "rising-hand",
@@ -144,7 +191,10 @@ for st in stories:
 # TEMPORARY — NEW BADGE (the one switch): stories added by the writers' room without the owner get a red "NEW" on their
 # tile until he has read them. To take every NEW badge away at once, make this line  NEW = set()  (or empty the list in
 # content/new-stories.json); nothing else needs to change. (template.html: search "TEMPORARY — NEW BADGE".)
-NEW = set(json.loads((ROOT / "content" / "new-stories.json").read_text()))
+# Only the newest few carry it (#206, 2026-12-19 — chosen by Claude, Pavel may change): on almost every tile it meant
+# nothing. The list is kept in the order the stories came in; its last NEW_SHOW are shown as new.
+NEW_SHOW = 4
+NEW = set(json.loads((ROOT / "content" / "new-stories.json").read_text())[-NEW_SHOW:])
 # each cover's own colour (polish 2026-12-17, P3): the average of the picture (8 x 8), kept to at most 25 % lightness.
 # The card shows it while its photo loads, and the photo fades in over it — no empty dark boxes, no pop.
 import colorsys
