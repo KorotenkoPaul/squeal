@@ -68,7 +68,7 @@ Shared: candle, house, mask, clock. level_four (cutlery, cup), settled_in (flowe
 
 ## Draft 2 changes (critic round 1, 2026-12-19)
 - **Who lights her (MF1):** `level_four` now has "tom held the torch out to me like nothing happened. I lit her" (route-neutral; the custom holds on both routes).
-- **Knife fast in the field, slow in the bathroom (MF2):** in `pull` the town walks *Lacey* round the field instead of the straw lady ("once round, then the torch", Mrs. Ostler holding her elbow). One lap is her time to cut; the C3 choice says so ("Cut it off while they walk you. One lap.").
+- **Knife fast in the field, slow in the bathroom (MF2):** in `pull` the town walks *Lacey* round the field instead of the straw lady ("once round, then the torch", Mrs. Ostler holding her elbow). One lap is her time to cut (accept edit 2026-12-19: "it's a big field, once round is ten minutes"); the C3 choice says so ("Cut it off while they walk you. One lap.").
 - **Why Last Sheaf is lost (MF3):** Tom's torch smoke comes under the door, the small room gets warm, and warmth feeds the gold through the half-back still left: "my roots. the inch I had. it's going gold. it's coming back faster than the knife." The town waiting is now the threat, not patience. Rule: warmth only spreads gold where gold is still on her (so lighting with no gold left, in Level Four, is safe).
 - **Phone trick on every path (MF4):** silence 4 in `pull`.
 - **Freckle (MF5):** now in `start` #4, so Settled In's "my freckle" works on all routes.
