@@ -156,6 +156,51 @@ const fails = [], notes = [];
     t.errs.forEach(e => bad(name, e)); await t.ctx.close();
   });
 
+  /* ---------- #230 (the owner, 2026-12-19): pulled, swiped up and straight back down — the eyes stayed up at the top ----------
+     Fast flicks with the phone's own glide after them, a second pull while it refreshes (also during the 0.38 s glide up
+     to the eyes), and a finger kept on the page after the refresh is over. Every frame: the eyes ride with the page
+     (once they are in it), a pull on top of the refresh brings page and eyes down together, the eyes never stare open
+     from a page in the reader's hands after the refresh is over, and every sequence ends clean. */
+  {
+    const P = [200, 420, 14, 16], UP = [600, 200, 8, 16], FLICK = [650, 250, 4, 8], DOWN = [250, 650, 8, 16], FDOWN = [200, 700, 4, 8], DEEP = [150, 600, 16, 16];
+    const SEQ = {
+      'pull, swipe up, swipe down': [P, 300, UP, 150, DOWN],
+      'pull, flick up, flick down, pull': [P, 200, FLICK, 100, FDOWN, 50, P],
+      'deep pull, pull again during the glide': [[150, 560, 14, 16], 120, P],
+      'pull, flick up, back down and hold': [P, 200, UP, 100, [...DOWN, 2500]],
+      'pull, wait, flick, pull and hold': [P, 1500, FLICK, 300, FDOWN, 40, [...P, 800]],
+      'deep pull, flick at once, flick back': [DEEP, 30, FLICK, 40, FDOWN],
+      'pull, flick up and down three times, pull': [P, 100, FLICK, 30, FDOWN, 30, FLICK, 30, FDOWN, 30, P],
+    };
+    const RECE = () => { window.__e = []; window.__pulls = []; const v = document.getElementById('view');
+      const f = () => { const e = document.querySelector('.ptr svg'), c = v.querySelector('.chips'), ptr = document.querySelector('.ptr'), er = e.getBoundingClientRect();
+        window.__e.push({ t: performance.now(), e: er.top, eb: er.bottom, c: c.getBoundingClientRect().top, st: v.scrollTop, room: !!v.querySelector('.ptr-room'), ek: new DOMMatrix(getComputedStyle(ptr).transform).m42,
+          open: +document.querySelector('#pe-lids ellipse').getAttribute('cy') < 60, red: document.getElementById('pe-evil').getAttribute('opacity') === '1', F: FINGERS, P: PULLING, vt: v.style.transform });
+        if (window.__on) requestAnimationFrame(f); }; window.__on = true; requestAnimationFrame(f); };
+    for (const [sname, steps] of Object.entries(SEQ)) test(`refresh, eyes ride with the page: ${sname} (CPU 4x slower)`, async () => {
+      const name = `eyes ride with the page: ${sname}`, t = await open(PHONES.iphone16, { throttle: 4 }), { p } = t, x = t.W / 2;
+      const rest = await p.evaluate(() => document.querySelector('#view .chips').getBoundingClientRect().top);
+      await p.evaluate(RECE);
+      for (const s of steps) { if (typeof s === 'number') { await sleep(s); continue; }
+        const [y0, y1, n, ms, hold] = s; if (y1 > y0 + 100) await p.evaluate(() => window.__pulls.push({ t: performance.now(), room: !!document.querySelector('.ptr-room'), st: document.getElementById('view').scrollTop }));
+        await t.drag(x, y0, x, y1, n, ms, !hold); if (hold) { await sleep(hold); await t.T('touchEnd', []); } }
+      await sleep(4500);
+      const [r, pulls] = await p.evaluate(() => { window.__on = false; return [window.__e, window.__pulls]; });
+      let roomAt = null, redAt = null, stare = 0, left = 0, prev = null;
+      for (const f of r) { if (f.room && roomAt == null) roomAt = f.t; if (!f.room) roomAt = null; if (f.red && redAt == null) redAt = f.t; if (!f.red) redAt = null;
+        const seen = f.eb > 2 && f.e < t.H;
+        if (prev && seen && f.room && prev.room && Math.abs(f.ek) < .3 && Math.abs(prev.ek) < .3 && f.t - roomAt > 420) left = Math.max(left, Math.abs((f.e - f.c) - (prev.e - prev.c)));
+        if (seen && f.red && f.open && f.F && f.t - redAt > 600) stare += prev ? f.t - prev.t : 0; else stare = 0;
+        if (stare > 300) { bad(name, "the refresh is over, a finger is on the page, and the eyes still stare open from the top"); stare = -1e9; }
+        prev = f; }
+      if (left > 1.5) bad(name, `the eyes left the page by ${left.toFixed(1)} px in one frame`);
+      for (const q of pulls) if (q.room && q.st <= .5) { const w = r.filter(f => f.t >= q.t && f.t < q.t + 400), mx = Math.max(...w.map(f => f.c)) - (rest + 76), ew = Math.max(...w.map(f => f.e)) - Math.min(...w.map(f => f.e));
+        if (mx < 20) bad(name, `pulled on top of the refresh: the page came down only ${mx.toFixed(0)} px`); else if (ew < 20) bad(name, 'pulled on top of the refresh: the page came down, the eyes stayed'); }
+      const L = r[r.length - 1]; if (L.room || L.P || L.vt || L.eb > 2 || L.open || L.st < 0) bad(name, 'not clean at the end: ' + JSON.stringify(L));
+      t.errs.forEach(e => bad(name, e)); await t.ctx.close();
+    });
+  }
+
   /* ---------- #177: reading on through the end of a part never wipes it ---------- */
   const nearEnd = (p, id, epi, left = 2) => p.evaluate(({ id, epi, left }) => { const s = STORIES.find(x => x.id === id); const pos = s.episodes.map(e => e.messages.length); pos[epi] = pos[epi] - left;
     localStorage.setItem('squeal:p:' + id, JSON.stringify({ ep: epi, pos, v: s.v })); openStory(id, epi); return pos; }, { id, epi, left });

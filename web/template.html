@@ -1727,6 +1727,8 @@ function pullToRefresh() {
   };
   view.style.position = "relative"; view.style.zIndex = 1; view.style.background = "var(--bg)";
   let y0 = null, x0 = 0, d = 0, busy = false, locked = false;
+  /* while it refreshes: the eyes' room on the page, the page's last move, a pull caught on top of the refresh (re) */
+  let room = null, lastMove = 0, re = false, base = 0;
   const show = (d, live) => {
     view.style.transform = d ? `translateY(${d}px)` : "";
     const k = Math.min(1, d / LINE);
@@ -1737,10 +1739,31 @@ function pullToRefresh() {
     if (live) eyes.setLids(1 - k * k);                            // the eyes open as you pull
   };
   /* Works from anywhere, the slider too: a mostly-sideways move is left to the slider, a mostly-down one pulls. */
-  const start = (x, y) => { if (busy || Math.abs(view.scrollTop) > .5) return; y0 = y; x0 = x; d = 0; locked = false; };   // a touch alone changes nothing
+  const start = (x, y) => {
+    /* pulled again while it refreshes, the eyes' room in sight at the top (2026-12-19, the owner: the eyes stayed put up
+       there): as on iPhone, the page and the eyes in it come down together under the finger and spring back; no second refresh */
+    if (busy) { if (room?.isConnected && view.scrollTop <= .5) { y0 = y; x0 = x; locked = false; re = true; } return; }
+    if (Math.abs(view.scrollTop) > .5) return; y0 = y; x0 = x; d = 0; locked = false; re = false; };   // a touch alone changes nothing
+  const repull = (x, raw, e) => {
+    if (!locked) {
+      if (raw >= 2 && raw > 1.5 * Math.abs(x - x0) && GESTURE !== "genre" && e.cancelable) e.preventDefault();
+      if (Math.abs(x - x0) < 6 && Math.abs(raw) < 6) return;
+      if (Math.abs(x - x0) > Math.abs(raw) || raw < 0 || GESTURE === "genre" || view.scrollTop > .5) { y0 = null; re = false; return; }
+      locked = true; GESTURE = "refresh";
+      /* caught wherever their glide has got to (the page and the eyes' opposite shift, see below): nothing jumps */
+      const v = new DOMMatrix(getComputedStyle(view).transform).m42, k = new DOMMatrix(getComputedStyle(eyes.el).transform).m42;
+      view.classList.remove("settle"); eyes.el.classList.remove("settle");
+      base = v; eyes.el.style.transform = k ? `translateY(${k}px)` : "none";
+    }
+    if (e.cancelable) e.preventDefault();
+    lastMove = performance.now();
+    const p = base + 150 * (1 - Math.exp(-Math.max(0, raw) / 170));
+    view.style.transform = p > .05 ? `translateY(${p}px)` : "";
+  };
   const move = (x, y, e) => {
     if (y0 == null) return;
     const raw = y - y0;
+    if (re) return repull(x, raw, e);
     if (!locked) {
       if (raw >= 2 && raw > 1.5 * Math.abs(x - x0) && GESTURE !== "genre" && e.cancelable) e.preventDefault();   // clearly down: the phone's bounce never starts under ours
       if (Math.abs(x - x0) < 6 && Math.abs(raw) < 6) return;
@@ -1755,9 +1778,12 @@ function pullToRefresh() {
   };
   const end = async cancel => {
     if (y0 == null) return; y0 = null;
-    if (!locked) return;
+    if (!locked) { re = false; return; }
     const eat = e => { e.stopPropagation(); e.preventDefault(); };   // the pull is not a tap
     window.addEventListener("click", eat, { capture: true, once: true }); setTimeout(() => window.removeEventListener("click", eat, true), 60);
+    if (re) {                                                      // the pull on top of a refresh: page and eyes spring back up together
+      re = false; view.classList.add("settle"); eyes.el.classList.add("settle"); view.style.transform = ""; eyes.el.style.transform = "none";
+      lastMove = performance.now() + 380; return; }                // (the way back up waits for the spring)
     view.classList.add("settle");
     if (d < LINE || cancel === true) {                             // not far enough (or the phone took the touch, 2026-11-12): eyes shut, page glides back
       const from = 1 - Math.min(1, d / LINE) ** 2;
@@ -1771,27 +1797,30 @@ function pullToRefresh() {
        cut off at its lowered top edge). As on iPhone, the eyes' room becomes the first thing ON the page: swipe up and
        the phone scrolls the page as always, the eyes go up and away with it, nothing is squeezed. */
     const cs = getComputedStyle(view), pad = parseFloat(cs.paddingTop) || 0, gap = parseFloat(cs.rowGap) || 0;
-    const room = document.createElement("div"); room.className = "ptr-room"; room.setAttribute("aria-hidden", "true");
+    room = document.createElement("div"); room.className = "ptr-room"; room.setAttribute("aria-hidden", "true");
     room.style.cssText = `height:${REST}px;margin:${-pad}px 0 ${pad - gap}px`;
-    let hosted = false;
     /* where the page is, every frame, for as long as it refreshes (see "still" below) */
-    let lastMove = performance.now(), lastTop = view.scrollTop, watching = true;
-    const moving = () => { lastMove = performance.now(); }; view.addEventListener("scroll", moving, { passive: true });
-    const watch = () => { if (!watching || !view.isConnected) return; const st = view.scrollTop; if (st !== lastTop) { lastTop = st; moving(); } requestAnimationFrame(watch); }; requestAnimationFrame(watch);
-    /* the eyes move into their room without moving on screen */
-    const host = () => { if (hosted || !room.isConnected) return; hosted = true; view.removeEventListener("scroll", follow);
-      const a = eyes.el.getBoundingClientRect().top; eyes.el.classList.remove("settle"); room.append(eyes.el);
-      Object.assign(eyes.el.style, { transform: "none", top: "0px", zIndex: "" });
-      eyes.el.style.top = (a - eyes.el.getBoundingClientRect().top) + "px"; };
-    const follow = () => { if (!hosted) eyes.el.style.transform = `translateY(${-view.scrollTop}px)`; };
+    lastMove = performance.now(); let lastTop = view.scrollTop, watching = true, ended = false, shut = false, gliding = false;
+    const moving = () => { lastMove = Math.max(lastMove, performance.now()); }; view.addEventListener("scroll", moving, { passive: true });
+    /* the refresh is over but the page is in the reader's hands (a finger on it, or still gliding from a flick): the eyes
+       shut there and then, as iPhone's spinner goes when its refresh ends — they never stare from the top of a page being
+       handled (2026-12-19, the owner). The empty room goes up as soon as the page is let be. */
+    const watch = () => { if (!watching || !view.isConnected) return; const st = view.scrollTop; if (st !== lastTop) { lastTop = st; if (!gliding) moving(); }
+      if (ended && !shut && !gliding && (FINGERS || performance.now() - lastMove < 140)) { shut = true; tween(200, easeOut, t => eyes.setLids(t)); }
+      requestAnimationFrame(watch); }; requestAnimationFrame(watch);
     view.classList.remove("settle"); eyes.el.classList.remove("settle");
     view.prepend(room); view.style.transform = `translateY(${d - REST}px)`;   // exactly where the finger left it
-    if (d <= REST) host();                                         // the eyes ride up to their place with the page
-    else {                                                         // pulled lower than the eyes go: they wait in their place while the page glides up to them
-      eyes.el.style.transform = "translateY(0px)"; eyes.el.style.zIndex = 2;
-      view.addEventListener("scroll", follow, { passive: true });  // (a swipe up within this 0.38 s: they go with the page)
-      setTimeout(host, 400); }
-    void view.offsetWidth; view.classList.add("settle"); view.style.transform = ""; d = REST;
+    /* The eyes go into their room on the page at once, without moving on screen, so every scroll, flick or pull carries
+       them with the stories (2026-12-19, the owner: a quick swipe up and back down left the eyes stuck at the top — up to
+       now, pulled lower than the eyes go, they waited 0.4 s outside the page, following its scroll by script, a step late).
+       Pulled lower than the eyes go, they are held where they blink by an equal and opposite shift that glides away on the
+       page's own curve, in the same frame: on screen they wait while the page comes up to them, as before. */
+    const a = eyes.el.getBoundingClientRect().top; room.append(eyes.el);
+    Object.assign(eyes.el.style, { transform: "none", top: "0px", zIndex: "" });
+    const over = Math.max(0, d - REST);
+    eyes.el.style.top = (a - eyes.el.getBoundingClientRect().top + over) + "px";
+    eyes.el.style.transform = over ? `translateY(${-over}px)` : "none";
+    void view.offsetWidth; view.classList.add("settle"); eyes.el.classList.add("settle"); view.style.transform = ""; eyes.el.style.transform = "none"; d = REST;
     /* reload now, in the background of the animation */
     const loaded = reloadStories();
     let from = lidNow;
@@ -1799,7 +1828,7 @@ function pullToRefresh() {
     await eyes.open(from);
     await wait(380);
     /* another tab opened meanwhile: the old page is gone, nothing is redrawn or wired into the new one (2026-11-11) */
-    await eyes.blink(loaded, () => { if (view.isConnected) refreshHome(view); });
+    await eyes.blink(loaded, () => { if (view.isConnected) refreshHome(view); }); ended = true;
     await wait(500);
     /* (the slider was started anew by the redraw itself; started a second time here it jumped back under a finger
        already turning it, 2026-11-11) */
@@ -1820,12 +1849,14 @@ function pullToRefresh() {
       return 3 * u * (1 - u) * (1 - u) * .72 + 3 * u * u * (1 - u) + u * u * u; };   // cubic-bezier(.32,.72,0,1)
     let seen = 0;
     for (;;) {
-      await still(); host();
+      await still();
       if (!view.isConnected) break;
       const sT = view.scrollTop; if (sT >= REST - .5) break;
       if (view.scrollHeight - view.clientHeight < REST) { seen = REST - Math.max(0, sT); break; }   // a page too short to scroll that far (a genre with two stories): see below
+      gliding = true;
       const t0 = performance.now(), done = await new Promise(r => { const f = now => { if (FINGERS || !view.isConnected) return r(false);
         const q = Math.min(1, (now - t0) / 380); view.scrollTop = sT + (REST - sT) * curve(q); q < 1 ? requestAnimationFrame(f) : r(true); }; requestAnimationFrame(f); });
+      gliding = false; lastTop = view.scrollTop;
       if (done) break;
     }
     watching = false; view.removeEventListener("scroll", moving);
