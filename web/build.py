@@ -108,7 +108,10 @@ for st in stories:
 # TEMPORARY — NEW BADGE (the one switch): stories added by the writers' room without the owner get a red "NEW" on their
 # tile until he has read them. To take every NEW badge away at once, make this line  NEW = set()  (or empty the list in
 # content/new-stories.json); nothing else needs to change. (template.html: search "TEMPORARY — NEW BADGE".)
-NEW = set(json.loads((ROOT / "content" / "new-stories.json").read_text()))
+# Only the newest few carry it (#206, 2026-12-19 — chosen by Claude, Pavel may change): on almost every tile it meant
+# nothing. The list is kept in the order the stories came in; its last NEW_SHOW are shown as new.
+NEW_SHOW = 4
+NEW = set(json.loads((ROOT / "content" / "new-stories.json").read_text())[-NEW_SHOW:])
 # each cover's own colour (polish 2026-12-17, P3): the average of the picture (8 x 8), kept to at most 25 % lightness.
 # The card shows it while its photo loads, and the photo fades in over it — no empty dark boxes, no pop.
 import colorsys
