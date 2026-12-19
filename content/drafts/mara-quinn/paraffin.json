@@ -1,0 +1,596 @@
+{
+  "id": "paraffin",
+  "title": "Paraffin",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 3,
+  "description": "Bettina's best tipper is a fifty-eight-year-old hand model whose hands could pass for twenty-five. Every other Thursday she books the slot right after one of Bettina's first-time clients, and she always asks for the same small, strange favor. Then Bettina's bookkeeper went through seven months of appointments and found a pattern.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Bettina Lupe, 34, rents a one-chair nail suite in the Fernhollow Salon Suites in Spokane, Washington. In May she bought a paraffin warmer: hands go into warm wax, get wrapped for ten minutes, and the wax peels off in one piece. Her bookkeeper, Marguerite Ottley, does her taxes from Seattle and has never seen the place. This afternoon Marguerite was going through her year-to-date records for the fourth-quarter estimate.",
+      "left": "Bettina",
+      "right": "Marguerite",
+      "wallpaper": [
+        "lipstick",
+        "clock"
+      ],
+      "wallpaperEndings": {
+        "practice_hand": [
+          "star",
+          "moon"
+        ],
+        "booked_elsewhere": [
+          "door",
+          "book"
+        ],
+        "treat_yourself": [
+          "ring",
+          "bandage"
+        ],
+        "young_one": [
+          "dollar",
+          "sms"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Marguerite",
+              "text": "Bettina, who is O. Varga?"
+            },
+            {
+              "from": "Bettina",
+              "text": "my best tipper. why. my 4:00 is in the wax right now and odette's already out in the lobby. she's early"
+            },
+            {
+              "from": "Marguerite",
+              "text": "I'm doing your Q4 estimate. Every other Thursday since May, your 4:00 is a first-time client with 'referral credit: O. Varga.' Not one of them ever booked again."
+            },
+            {
+              "from": "Marguerite",
+              "text": "And every one of those Thursdays, your 4:45 is Odette. $200 cash tip."
+            },
+            {
+              "from": "Bettina",
+              "text": "can't call. paige is right here with her hands wrapped and these suite walls are cardboard. I'm always on my phone between clients anyway, it's my whole booking system"
+            },
+            {
+              "from": "Bettina",
+              "text": "kenzie walked in tuesday. no appointment. she just wanted to show me her hands. she was one of odette's girls in may. she's 26 and she can't get her rings off"
+            },
+            {
+              "from": "Marguerite",
+              "text": "What does Odette actually get at 4:45?"
+            },
+            {
+              "from": "Bettina",
+              "text": "it's dumb. when I peel the 4:00's wax it comes off in one piece like a glove, every line of her hand in it. odette wants that one. she slides her hands inside and I wrap her for 10 min. she shuts her eyes the whole time, says it's the only rest she gets"
+            },
+            {
+              "from": "Bettina",
+              "text": "I know it's gross. but it has to be whole and still warm. once I left one out 15 min and she wouldn't touch it. so now I keep it on the warmer under a towel"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Their slots never overlap. Not once in seven months. Does she ever meet them?"
+            },
+            {
+              "from": "Bettina",
+              "text": "never. she waits in the lobby till 4:45 on the dot and knocks three times. all she ever asks is 'young one?'"
+            },
+            {
+              "from": "Bettina",
+              "text": "she's 58 and she still models her hands. ring catalogs. in may her wedding ring was stuck behind her knuckle. now it spins and she wraps tape inside it"
+            },
+            {
+              "from": "Bettina",
+              "text": "what if I did this to them",
+              "deleted": 3
+            },
+            {
+              "from": "Marguerite",
+              "text": "Bettina? What did you delete?"
+            },
+            {
+              "from": "Bettina",
+              "text": "nothing. timer says 3 min. then I peel paige"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Tear it when you peel it. Get Paige out the door before 4:45.",
+              "next": "torn"
+            },
+            {
+              "text": "Peel it whole like always and hide it. If nothing looks different, Odette won't know you know.",
+              "next": "hidden"
+            }
+          ]
+        },
+        "torn": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "tore it right across the palm. told paige I'm a klutz and the dip's free"
+            },
+            {
+              "from": "Bettina",
+              "text": "she's gone. walked right past odette. odette never looked up from her magazine"
+            },
+            {
+              "from": "Bettina",
+              "text": "4:45. three knocks",
+              "knock": 3
+            },
+            {
+              "from": "Bettina",
+              "text": "she saw the wax in my trash. 'then do yourself. you never treat yourself. three hundred.' I said I don't do mine"
+            },
+            {
+              "from": "Bettina",
+              "text": "she leaned in real quiet. 'reusing wax on clients. the state board would close you in a day, honey.' then she went back out to the lobby to wait"
+            },
+            {
+              "from": "Marguerite",
+              "text": "You expensed a silicone practice hand in June. Is it still there?"
+            },
+            {
+              "from": "Bettina",
+              "text": "on the shelf. fake creases, no prints. and she never watches me dip, she hates watching the wax go on"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Dip the practice hand. Peel it whole and warm and tell her it's yours. She never watches.",
+              "next": "practice"
+            },
+            {
+              "text": "Tell her no. No more wax, ever. Let her call the state board.",
+              "next": "refuse"
+            }
+          ]
+        },
+        "hidden": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "peeled it. whole. it's under a towel on the warmer"
+            },
+            {
+              "from": "Bettina",
+              "text": "paige is gone. walked right past odette. odette never looked up from her magazine"
+            },
+            {
+              "from": "Bettina",
+              "text": "4:45. three knocks",
+              "knock": 3
+            },
+            {
+              "from": "Bettina",
+              "text": "she's in my chair. 'young one?' I said yes. palms up, eyes shut, waiting"
+            },
+            {
+              "from": "Marguerite",
+              "text": "You expensed a silicone practice hand in June. Is it still there?"
+            },
+            {
+              "from": "Bettina",
+              "text": "on the shelf behind me. fake creases, no prints. 5 min to dip it. she hates watching the wax go on, she'd wait in the lobby"
+            },
+            {
+              "from": "Bettina",
+              "text": "she opened her eyes. 'who are you texting?' I said tomorrow's book. she looked at the towel. 'it's going cold'"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Tell her Paige's cracked when you lifted it. Say you'll do your own for her, and send her to the lobby while you dip.",
+              "next": "practice"
+            },
+            {
+              "text": "Ask her straight out what it does. Keep your hand on Paige's.",
+              "next": "confront"
+            }
+          ]
+        },
+        "practice": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "practice hand's dipped. wrapped it in a hot towel so it stays warm. any other wax in this room is torn up in my trash"
+            },
+            {
+              "from": "Bettina",
+              "text": "came off whole. it looks like a hand. it looks like a real hand"
+            },
+            {
+              "from": "Bettina",
+              "text": "called her back in. told her it's mine. she slid her fingers in and stopped. eyes open"
+            },
+            {
+              "from": "Bettina",
+              "text": "'it's smooth. where are your lines?'"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Bettina?"
+            },
+            {
+              "from": "Bettina",
+              "text": "I'm at the shelf getting her mitts. my back's to her. she's waiting"
+            }
+          ],
+          "choices": [
+            {
+              "text": "New wax fills the lines in. Say it like it's boring. Don't look away.",
+              "next": "practice_hand"
+            },
+            {
+              "text": "Tell her the truth. There's nobody's hand in it, and you're done.",
+              "next": "booked_elsewhere"
+            }
+          ]
+        },
+        "refuse": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "went out to the lobby and told her no. no more wax. not for her, not for anybody"
+            },
+            {
+              "from": "Bettina",
+              "text": "she followed me back in and sat at my table. hands flat on it. 'ten minutes, honey. you're thirty-four. you'll hardly feel it'"
+            },
+            {
+              "from": "Bettina",
+              "text": "'or I call the state board in the morning. reused wax. they'll close you by friday'"
+            },
+            {
+              "from": "Marguerite",
+              "text": "She just admitted it."
+            },
+            {
+              "from": "Bettina",
+              "text": "she shut her eyes. said she'll wait till I'm ready. then without opening them she asked who I'm texting. I said my bookkeeper. she smiled"
+            },
+            {
+              "from": "Bettina",
+              "text": "warmer's right there. it's hot. this suite is all I've got. I signed 3 years on it"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Do it. Ten minutes, she's gone, and you keep your license.",
+              "next": "treat_yourself"
+            },
+            {
+              "text": "Unplug the warmer and dump it in the trash in front of her. Let her call whoever she wants.",
+              "next": "booked_elsewhere"
+            }
+          ]
+        },
+        "confront": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "asked her. what does it do, odette"
+            },
+            {
+              "from": "Bettina",
+              "text": "she didn't even blink. 'it keeps my hands. that's all. a girl that age has years to spare'"
+            },
+            {
+              "from": "Bettina",
+              "text": "'kenzie will get used to hers. everybody does'"
+            },
+            {
+              "from": "Bettina",
+              "text": "'that one under the towel, or yours. I don't leave here with nothing.' then she held her hands out again and shut her eyes"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Bettina, she said yours?"
+            },
+            {
+              "from": "Bettina",
+              "text": "who would I even call. about wax"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Give her Paige's. Paige is a stranger, and your hands pay your rent.",
+              "next": "young_one"
+            },
+            {
+              "text": "Yours. Tear Paige's in half in front of her and do your own.",
+              "next": "treat_yourself"
+            }
+          ]
+        },
+        "practice_hand": {
+          "ending": "Practice Hand",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "she bought it. slid both hands in and smiled. I wrapped her up"
+            },
+            {
+              "from": "Bettina",
+              "text": "she tipped more than she ever has. 'see you in two weeks, honey'"
+            },
+            {
+              "from": "Bettina",
+              "text": "everything in that warmer went in a trash bag and out to the dumpster. I'm never buying wax again"
+            },
+            {
+              "from": "Marguerite",
+              "text": "And Paige?"
+            },
+            {
+              "from": "Bettina",
+              "text": "texted her. she sent me a picture of her nails. her hands are fine"
+            },
+            {
+              "from": "Bettina",
+              "text": "it's 11 pm. odette just texted me"
+            },
+            {
+              "from": "Bettina",
+              "text": "'my hands ache tonight. they feel like mine. whose were they?'"
+            }
+          ]
+        },
+        "booked_elsewhere": {
+          "ending": "Booked Elsewhere",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "she stood up and put her coat on. didn't say a word"
+            },
+            {
+              "from": "Bettina",
+              "text": "at the door she said 'there are eleven suites in this building, honey'"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Are you all right?"
+            },
+            {
+              "from": "Bettina",
+              "text": "two weeks later. thursday. nobody from the state board ever called"
+            },
+            {
+              "from": "Bettina",
+              "text": "4:00. a girl just went into suite 9 across the hall. I heard her at the door. 'odette sent me. she said the first dip's on her'"
+            },
+            {
+              "from": "Bettina",
+              "text": "odette's out in the lobby with a magazine. she hasn't looked up"
+            }
+          ]
+        },
+        "treat_yourself": {
+          "ending": "Treat Yourself",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "did it. you can't peel your own, your hands are wrapped. she peeled it for me"
+            },
+            {
+              "from": "Bettina",
+              "text": "slow. whole. she was humming"
+            },
+            {
+              "from": "Bettina",
+              "text": "then she slid her hands into it right there and held them out for me to wrap"
+            },
+            {
+              "from": "Bettina",
+              "silence": 5
+            },
+            {
+              "from": "Marguerite",
+              "text": "Bettina?"
+            },
+            {
+              "from": "Bettina",
+              "text": "monday. I can't make a fist. my ring's stuck behind my knuckle"
+            },
+            {
+              "from": "Bettina",
+              "text": "odette booked next thursday, 4:45. not two weeks. the note says 'thirty-four doesn't last, honey. bring me a young one. you know how now'"
+            }
+          ]
+        },
+        "young_one": {
+          "ending": "A Young One",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "gave it to her"
+            },
+            {
+              "from": "Bettina",
+              "text": "she slid her hands in like a pair of gloves. 'thank you.' 10 minutes. she tipped 400"
+            },
+            {
+              "from": "Marguerite",
+              "text": "What about Paige?"
+            },
+            {
+              "from": "Bettina",
+              "text": "sunday. paige sent me a picture of her hands. 'is this from the wax?? my mom says it's arthritis. I'm 23'"
+            },
+            {
+              "from": "Bettina",
+              "text": "I told her it wasn't the wax"
+            },
+            {
+              "from": "Bettina",
+              "text": "odette's next referral just booked. two weeks from thursday, 4:00, first dip on her. she's 20"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Marguerite",
+          "text": "Bettina, who is O. Varga?"
+        },
+        {
+          "from": "Bettina",
+          "text": "my best tipper. why. my 4:00 is in the wax right now and odette's already out in the lobby. she's early"
+        },
+        {
+          "from": "Marguerite",
+          "text": "I'm doing your Q4 estimate. Every other Thursday since May, your 4:00 is a first-time client with 'referral credit: O. Varga.' Not one of them ever booked again."
+        },
+        {
+          "from": "Marguerite",
+          "text": "And every one of those Thursdays, your 4:45 is Odette. $200 cash tip."
+        },
+        {
+          "from": "Bettina",
+          "text": "can't call. paige is right here with her hands wrapped and these suite walls are cardboard. I'm always on my phone between clients anyway, it's my whole booking system"
+        },
+        {
+          "from": "Bettina",
+          "text": "kenzie walked in tuesday. no appointment. she just wanted to show me her hands. she was one of odette's girls in may. she's 26 and she can't get her rings off"
+        },
+        {
+          "from": "Marguerite",
+          "text": "What does Odette actually get at 4:45?"
+        },
+        {
+          "from": "Bettina",
+          "text": "it's dumb. when I peel the 4:00's wax it comes off in one piece like a glove, every line of her hand in it. odette wants that one. she slides her hands inside and I wrap her for 10 min. she shuts her eyes the whole time, says it's the only rest she gets"
+        },
+        {
+          "from": "Bettina",
+          "text": "I know it's gross. but it has to be whole and still warm. once I left one out 15 min and she wouldn't touch it. so now I keep it on the warmer under a towel"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Their slots never overlap. Not once in seven months. Does she ever meet them?"
+        },
+        {
+          "from": "Bettina",
+          "text": "never. she waits in the lobby till 4:45 on the dot and knocks three times. all she ever asks is 'young one?'"
+        },
+        {
+          "from": "Bettina",
+          "text": "she's 58 and she still models her hands. ring catalogs. in may her wedding ring was stuck behind her knuckle. now it spins and she wraps tape inside it"
+        },
+        {
+          "from": "Bettina",
+          "text": "what if I did this to them",
+          "deleted": 3
+        },
+        {
+          "from": "Marguerite",
+          "text": "Bettina? What did you delete?"
+        },
+        {
+          "from": "Bettina",
+          "text": "nothing. timer says 3 min. then I peel paige"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Tear it when you peel it. Get Paige out the door before 4:45."
+        },
+        {
+          "from": "Bettina",
+          "text": "tore it right across the palm. told paige I'm a klutz and the dip's free"
+        },
+        {
+          "from": "Bettina",
+          "text": "she's gone. walked right past odette. odette never looked up from her magazine"
+        },
+        {
+          "from": "Bettina",
+          "text": "4:45. three knocks",
+          "knock": 3
+        },
+        {
+          "from": "Bettina",
+          "text": "she saw the wax in my trash. 'then do yourself. you never treat yourself. three hundred.' I said I don't do mine"
+        },
+        {
+          "from": "Bettina",
+          "text": "she leaned in real quiet. 'reusing wax on clients. the state board would close you in a day, honey.' then she went back out to the lobby to wait"
+        },
+        {
+          "from": "Marguerite",
+          "text": "You expensed a silicone practice hand in June. Is it still there?"
+        },
+        {
+          "from": "Bettina",
+          "text": "on the shelf. fake creases, no prints. and she never watches me dip, she hates watching the wax go on"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Dip the practice hand. Peel it whole and warm and tell her it's yours. She never watches."
+        },
+        {
+          "from": "Bettina",
+          "text": "practice hand's dipped. wrapped it in a hot towel so it stays warm. any other wax in this room is torn up in my trash"
+        },
+        {
+          "from": "Bettina",
+          "text": "came off whole. it looks like a hand. it looks like a real hand"
+        },
+        {
+          "from": "Bettina",
+          "text": "called her back in. told her it's mine. she slid her fingers in and stopped. eyes open"
+        },
+        {
+          "from": "Bettina",
+          "text": "'it's smooth. where are your lines?'"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Bettina?"
+        },
+        {
+          "from": "Bettina",
+          "text": "I'm at the shelf getting her mitts. my back's to her. she's waiting"
+        },
+        {
+          "from": "Marguerite",
+          "text": "New wax fills the lines in. Say it like it's boring. Don't look away."
+        },
+        {
+          "from": "Bettina",
+          "text": "she bought it. slid both hands in and smiled. I wrapped her up"
+        },
+        {
+          "from": "Bettina",
+          "text": "she tipped more than she ever has. 'see you in two weeks, honey'"
+        },
+        {
+          "from": "Bettina",
+          "text": "everything in that warmer went in a trash bag and out to the dumpster. I'm never buying wax again"
+        },
+        {
+          "from": "Marguerite",
+          "text": "And Paige?"
+        },
+        {
+          "from": "Bettina",
+          "text": "texted her. she sent me a picture of her nails. her hands are fine"
+        },
+        {
+          "from": "Bettina",
+          "text": "it's 11 pm. odette just texted me"
+        },
+        {
+          "from": "Bettina",
+          "text": "'my hands ache tonight. they feel like mine. whose were they?'"
+        }
+      ]
+    }
+  ]
+}
