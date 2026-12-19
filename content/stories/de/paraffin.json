@@ -1,0 +1,606 @@
+{
+  "id": "paraffin",
+  "title": "Paraffin",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 3,
+  "description": "Bettinas beste Trinkgeldgeberin ist ein achtundfünfzigjähriges Handmodel, dessen Hände für fünfundzwanzig durchgehen. Jeden zweiten Donnerstag bucht sie den Termin direkt nach einer von Bettinas Neukundinnen, und sie bittet immer um denselben kleinen, seltsamen Gefallen. Dann ist Bettinas Buchhalterin sieben Monate Termine durchgegangen und hat ein Muster gefunden.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Bettina Lupe, 34, mietet in den Fernhollow Salon Suites in Spokane, Washington, eine Nagelsuite mit einem einzigen Stuhl. Im Mai hat sie sich ein Paraffinbad gekauft: Die Hände kommen in warmes Wachs, werden zehn Minuten eingewickelt, und das Wachs lässt sich in einem Stück abziehen. Ihre Buchhalterin Marguerite Ottley macht ihr von Seattle aus die Steuern und war noch nie dort. Heute Nachmittag ist Marguerite für die Vorauszahlung zum vierten Quartal ihre Unterlagen seit Jahresbeginn durchgegangen.",
+      "left": "Bettina",
+      "right": "Marguerite",
+      "wallpaper": [
+        "lipstick",
+        "clock"
+      ],
+      "wallpaperEndings": {
+        "practice_hand": [
+          "star",
+          "moon"
+        ],
+        "booked_elsewhere": [
+          "door",
+          "book"
+        ],
+        "treat_yourself": [
+          "ring",
+          "bandage"
+        ],
+        "young_one": [
+          "dollar",
+          "sms"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Marguerite",
+              "text": "Bettina, wer ist O. Varga?"
+            },
+            {
+              "from": "Bettina",
+              "text": "meine beste trinkgeldgeberin. wieso. meine 16-uhr-kundin ist gerade im wachs und odette sitzt schon draußen im wartebereich. sie ist zu früh"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Ich mache deine Q4-Vorauszahlung. Seit Mai ist deine 16 Uhr jeden zweiten Donnerstag eine Neukundin mit „Empfehlung: O. Varga“. Keine einzige hat je wieder gebucht."
+            },
+            {
+              "from": "Marguerite",
+              "text": "Und an jedem dieser Donnerstage ist deine 16:45 Odette. 200 $ Trinkgeld in bar."
+            },
+            {
+              "from": "Marguerite",
+              "call": "missed",
+              "text": ""
+            },
+            {
+              "from": "Bettina",
+              "text": "kann nicht telefonieren. paige sitzt direkt neben mir mit eingewickelten händen und die wände hier sind aus pappe. ich hab zwischen den kundinnen eh immer das handy in der hand, das ist mein ganzer terminkalender"
+            },
+            {
+              "from": "Bettina",
+              "text": "kenzie kam dienstag rein. ohne termin. sie wollte mir nur ihre hände zeigen. sie war im mai eins von odettes mädchen. sie ist 26 und kriegt ihre ringe nicht mehr ab"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Was bekommt Odette um 16:45 eigentlich?"
+            },
+            {
+              "from": "Bettina",
+              "text": "ist blöd. wenn ich das wachs von der 16-uhr-kundin abziehe, kommt es in einem stück runter wie ein handschuh, jede linie ihrer hand drin. odette will genau das. sie schiebt ihre hände rein und ich wickel sie 10 min ein. sie hat die ganze zeit die augen zu, sagt, das ist die einzige ruhe, die sie kriegt"
+            },
+            {
+              "from": "Bettina",
+              "text": "ich weiß, das ist eklig. aber es muss ganz sein und noch warm. einmal hab ich eins 15 min rumliegen lassen, da hat sie's nicht angefasst. jetzt lass ich es unter nem handtuch auf dem wärmer"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Ihre Termine überschneiden sich nie. Kein einziges Mal in sieben Monaten. Begegnet sie ihnen überhaupt?"
+            },
+            {
+              "from": "Bettina",
+              "text": "nie. sie wartet im wartebereich bis punkt 16:45 und klopft dreimal. sie fragt immer nur 'eine junge?'"
+            },
+            {
+              "from": "Bettina",
+              "text": "sie ist 58 und modelt immer noch mit ihren händen. ringkataloge. im mai steckte ihr ehering hinterm knöchel fest. jetzt dreht er sich und sie wickelt innen klebeband rein"
+            },
+            {
+              "from": "Bettina",
+              "text": "was, wenn ich ihnen das angetan hab",
+              "deleted": 3
+            },
+            {
+              "from": "Marguerite",
+              "text": "Bettina? Was hast du gelöscht?"
+            },
+            {
+              "from": "Bettina",
+              "text": "nichts. timer sagt 3 min. dann zieh ich paige ab"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Reiß es beim Abziehen kaputt. Bring Paige vor 16:45 aus der Tür.",
+              "next": "torn"
+            },
+            {
+              "text": "Zieh es ganz ab wie immer und versteck es. Wenn alles aussieht wie sonst, merkt Odette nicht, dass du's weißt.",
+              "next": "hidden"
+            }
+          ]
+        },
+        "torn": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "hab's quer über die handfläche zerrissen. paige gesagt, ich bin ein tollpatsch und das bad geht aufs haus"
+            },
+            {
+              "from": "Bettina",
+              "text": "sie ist weg. direkt an odette vorbei. odette hat nicht mal von ihrer zeitschrift hochgeschaut"
+            },
+            {
+              "from": "Bettina",
+              "text": "16:45. dreimal klopfen",
+              "knock": 3
+            },
+            {
+              "from": "Bettina",
+              "text": "sie hat das wachs in meinem mülleimer gesehen. 'dann mach dich selbst. du gönnst dir nie was. dreihundert.' ich hab gesagt, meine mach ich nicht"
+            },
+            {
+              "from": "Bettina",
+              "text": "sie hat sich ganz leise rübergebeugt. 'wachs bei kundinnen wiederverwenden. die aufsichtsbehörde macht dich an einem tag dicht, schätzchen.' dann ist sie wieder raus in den wartebereich"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Du hast im Juni eine Übungshand aus Silikon abgesetzt. Ist die noch da?"
+            },
+            {
+              "from": "Bettina",
+              "text": "im regal. falsche falten, keine fingerabdrücke. und sie schaut nie zu, wenn ich tauche, sie hasst es, zuzusehen, wie das wachs draufkommt"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Tauch die Übungshand. Zieh es ganz und warm ab und sag ihr, es ist deins. Sie schaut nie zu.",
+              "next": "practice"
+            },
+            {
+              "text": "Sag ihr nein. Kein Wachs mehr, nie wieder. Soll sie doch die Behörde anrufen.",
+              "next": "refuse"
+            }
+          ]
+        },
+        "hidden": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "abgezogen. ganz. liegt unterm handtuch auf dem wärmer"
+            },
+            {
+              "from": "Bettina",
+              "text": "paige ist weg. direkt an odette vorbei. odette hat nicht mal von ihrer zeitschrift hochgeschaut"
+            },
+            {
+              "from": "Bettina",
+              "text": "16:45. dreimal klopfen",
+              "knock": 3
+            },
+            {
+              "from": "Bettina",
+              "text": "sie sitzt auf meinem stuhl. 'eine junge?' ich hab ja gesagt. handflächen nach oben, augen zu, sie wartet"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Du hast im Juni eine Übungshand aus Silikon abgesetzt. Ist die noch da?"
+            },
+            {
+              "from": "Bettina",
+              "text": "im regal hinter mir. falsche falten, keine fingerabdrücke. 5 min zum tauchen. sie hasst es, zuzusehen, wie das wachs draufkommt, sie würde draußen warten"
+            },
+            {
+              "from": "Bettina",
+              "text": "sie hat die augen aufgemacht. 'wem schreibst du?' ich hab gesagt, terminbuch für morgen. sie hat aufs handtuch geschaut. 'es wird kalt'"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Sag ihr, Paiges ist beim Abnehmen gerissen. Sag, du machst ihr deins, und schick sie raus, während du tauchst.",
+              "next": "practice"
+            },
+            {
+              "text": "Frag sie direkt, was es bewirkt. Lass die Hand auf Paiges.",
+              "next": "confront"
+            }
+          ]
+        },
+        "practice": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "übungshand ist getaucht. in ein heißes handtuch gewickelt, damit's warm bleibt. jedes andere wachs hier im raum liegt zerrissen in meinem müll"
+            },
+            {
+              "from": "Bettina",
+              "text": "ganz abgegangen. sieht aus wie ne hand. sieht aus wie ne echte hand"
+            },
+            {
+              "from": "Bettina",
+              "text": "hab sie wieder reingerufen. gesagt, es ist meins. sie hat die finger reingeschoben und innegehalten. augen offen"
+            },
+            {
+              "from": "Bettina",
+              "text": "'es ist glatt. wo sind deine linien?'"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Bettina?"
+            },
+            {
+              "from": "Bettina",
+              "text": "ich bin am regal und hol ihre fäustlinge. ich steh mit dem rücken zu ihr. sie wartet"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Frisches Wachs füllt die Linien. Sag's, als wär's langweilig. Schau nicht weg.",
+              "next": "practice_hand"
+            },
+            {
+              "text": "Sag ihr die Wahrheit. Da ist keine Hand drin, und du bist fertig damit.",
+              "next": "booked_elsewhere"
+            }
+          ]
+        },
+        "refuse": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "bin raus in den wartebereich und hab nein gesagt. kein wachs mehr. nicht für sie, für niemanden"
+            },
+            {
+              "from": "Bettina",
+              "text": "sie ist mir nach drinnen gefolgt und hat sich an meinen tisch gesetzt. hände flach drauf. 'zehn minuten, schätzchen. du bist vierunddreißig. du wirst kaum was merken'"
+            },
+            {
+              "from": "Bettina",
+              "text": "'oder ich ruf morgen früh die aufsichtsbehörde an. wiederverwendetes wachs. bis freitag bist du dicht'"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Sie hat es gerade zugegeben."
+            },
+            {
+              "from": "Bettina",
+              "text": "sie hat die augen zugemacht. gesagt, sie wartet, bis ich so weit bin. dann hat sie, ohne sie aufzumachen, gefragt, wem ich schreibe. ich hab gesagt, meiner buchhalterin. sie hat gelächelt"
+            },
+            {
+              "from": "Bettina",
+              "text": "der wärmer steht direkt da. er ist heiß. die suite ist alles, was ich hab. ich hab für 3 jahre unterschrieben"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Mach es. Zehn Minuten, sie ist weg, und du behältst deine Lizenz.",
+              "next": "treat_yourself"
+            },
+            {
+              "text": "Zieh den Stecker vom Wärmer und kipp ihn vor ihren Augen in den Müll. Soll sie anrufen, wen sie will.",
+              "next": "booked_elsewhere"
+            }
+          ]
+        },
+        "confront": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "hab sie gefragt. was bewirkt das, odette"
+            },
+            {
+              "from": "Bettina",
+              "text": "sie hat nicht mal geblinzelt. 'es erhält meine hände. das ist alles. ein mädchen in dem alter hat jahre übrig'"
+            },
+            {
+              "from": "Bettina",
+              "text": "'kenzie gewöhnt sich an ihre. das tun alle'"
+            },
+            {
+              "from": "Bettina",
+              "text": "'das unterm handtuch oder deins. ich geh hier nicht mit leeren händen raus.' dann hat sie die hände wieder hingehalten und die augen zugemacht"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Bettina, sie hat deins gesagt?"
+            },
+            {
+              "from": "Bettina",
+              "text": "wen soll ich denn anrufen. wegen wachs"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Gib ihr Paiges. Paige ist eine Fremde, und deine Hände zahlen deine Miete.",
+              "next": "young_one"
+            },
+            {
+              "text": "Deins. Reiß Paiges vor ihren Augen in zwei Teile und mach deine eigenen.",
+              "next": "treat_yourself"
+            }
+          ]
+        },
+        "practice_hand": {
+          "ending": "Übungshand",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "sie hat's geschluckt. hat beide hände reingeschoben und gelächelt. ich hab sie eingewickelt"
+            },
+            {
+              "from": "Bettina",
+              "text": "sie hat mehr trinkgeld gegeben als je zuvor. 'bis in zwei wochen, schätzchen'"
+            },
+            {
+              "from": "Bettina",
+              "text": "alles aus dem wärmer kam in einen müllsack und raus in den container. ich kauf nie wieder wachs"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Und Paige?"
+            },
+            {
+              "from": "Bettina",
+              "text": "hab ihr geschrieben. sie hat mir ein foto von ihren nägeln geschickt. ihre hände sind okay"
+            },
+            {
+              "from": "Bettina",
+              "text": "es ist 23 uhr. odette hat mir gerade geschrieben"
+            },
+            {
+              "from": "Bettina",
+              "text": "'meine hände tun heute nacht weh. sie fühlen sich an wie meine. wessen waren das?'"
+            }
+          ]
+        },
+        "booked_elsewhere": {
+          "ending": "Woanders gebucht",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "sie ist aufgestanden und hat ihren mantel angezogen. kein wort"
+            },
+            {
+              "from": "Bettina",
+              "text": "an der tür hat sie gesagt 'in diesem gebäude gibt es elf suiten, schätzchen'"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Geht's dir gut?"
+            },
+            {
+              "from": "Bettina",
+              "text": "zwei wochen später. donnerstag. von der aufsichtsbehörde hat nie jemand angerufen"
+            },
+            {
+              "from": "Bettina",
+              "text": "16 uhr. gerade ist ein mädchen in suite 9 gegenüber gegangen. ich hab sie an der tür gehört. 'odette schickt mich. sie hat gesagt, das erste bad geht auf sie'"
+            },
+            {
+              "from": "Bettina",
+              "text": "odette sitzt draußen im wartebereich mit ner zeitschrift. sie hat nicht hochgeschaut"
+            }
+          ]
+        },
+        "treat_yourself": {
+          "ending": "Gönn dir was",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "hab's gemacht. selbst abziehen geht nicht, deine hände sind ja eingewickelt. sie hat's für mich abgezogen"
+            },
+            {
+              "from": "Bettina",
+              "text": "langsam. ganz. sie hat dabei gesummt"
+            },
+            {
+              "from": "Bettina",
+              "text": "dann hat sie ihre hände gleich da reingeschoben und sie mir zum einwickeln hingehalten"
+            },
+            {
+              "from": "Bettina",
+              "silence": 5
+            },
+            {
+              "from": "Marguerite",
+              "text": "Bettina?"
+            },
+            {
+              "from": "Bettina",
+              "text": "montag. ich krieg keine faust mehr hin. mein ring steckt hinterm knöchel fest"
+            },
+            {
+              "from": "Bettina",
+              "text": "odette hat nächsten donnerstag gebucht, 16:45. nicht in zwei wochen. in der notiz steht 'vierunddreißig hält nicht lange, schätzchen. bring mir eine junge. du weißt ja jetzt, wie'"
+            }
+          ]
+        },
+        "young_one": {
+          "ending": "Eine Junge",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "hab's ihr gegeben"
+            },
+            {
+              "from": "Bettina",
+              "text": "sie ist reingeschlüpft wie in ein paar handschuhe. 'danke.' 10 minuten. sie hat 400 trinkgeld gegeben"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Was ist mit Paige?"
+            },
+            {
+              "from": "Bettina",
+              "text": "sonntag. paige hat mir ein foto von ihren händen geschickt. 'ist das vom wachs?? meine mom sagt, das ist arthritis. ich bin 23'"
+            },
+            {
+              "from": "Bettina",
+              "text": "ich hab ihr gesagt, es ist nicht das wachs"
+            },
+            {
+              "from": "Bettina",
+              "text": "odettes nächste empfehlung hat gerade gebucht. donnerstag in zwei wochen, 16 uhr, erstes bad geht auf sie. sie ist 20"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Marguerite",
+          "text": "Bettina, wer ist O. Varga?"
+        },
+        {
+          "from": "Bettina",
+          "text": "meine beste trinkgeldgeberin. wieso. meine 16-uhr-kundin ist gerade im wachs und odette sitzt schon draußen im wartebereich. sie ist zu früh"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Ich mache deine Q4-Vorauszahlung. Seit Mai ist deine 16 Uhr jeden zweiten Donnerstag eine Neukundin mit „Empfehlung: O. Varga“. Keine einzige hat je wieder gebucht."
+        },
+        {
+          "from": "Marguerite",
+          "text": "Und an jedem dieser Donnerstage ist deine 16:45 Odette. 200 $ Trinkgeld in bar."
+        },
+        {
+          "from": "Marguerite",
+          "call": "missed",
+          "text": ""
+        },
+        {
+          "from": "Bettina",
+          "text": "kann nicht telefonieren. paige sitzt direkt neben mir mit eingewickelten händen und die wände hier sind aus pappe. ich hab zwischen den kundinnen eh immer das handy in der hand, das ist mein ganzer terminkalender"
+        },
+        {
+          "from": "Bettina",
+          "text": "kenzie kam dienstag rein. ohne termin. sie wollte mir nur ihre hände zeigen. sie war im mai eins von odettes mädchen. sie ist 26 und kriegt ihre ringe nicht mehr ab"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Was bekommt Odette um 16:45 eigentlich?"
+        },
+        {
+          "from": "Bettina",
+          "text": "ist blöd. wenn ich das wachs von der 16-uhr-kundin abziehe, kommt es in einem stück runter wie ein handschuh, jede linie ihrer hand drin. odette will genau das. sie schiebt ihre hände rein und ich wickel sie 10 min ein. sie hat die ganze zeit die augen zu, sagt, das ist die einzige ruhe, die sie kriegt"
+        },
+        {
+          "from": "Bettina",
+          "text": "ich weiß, das ist eklig. aber es muss ganz sein und noch warm. einmal hab ich eins 15 min rumliegen lassen, da hat sie's nicht angefasst. jetzt lass ich es unter nem handtuch auf dem wärmer"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Ihre Termine überschneiden sich nie. Kein einziges Mal in sieben Monaten. Begegnet sie ihnen überhaupt?"
+        },
+        {
+          "from": "Bettina",
+          "text": "nie. sie wartet im wartebereich bis punkt 16:45 und klopft dreimal. sie fragt immer nur 'eine junge?'"
+        },
+        {
+          "from": "Bettina",
+          "text": "sie ist 58 und modelt immer noch mit ihren händen. ringkataloge. im mai steckte ihr ehering hinterm knöchel fest. jetzt dreht er sich und sie wickelt innen klebeband rein"
+        },
+        {
+          "from": "Bettina",
+          "text": "was, wenn ich ihnen das angetan hab",
+          "deleted": 3
+        },
+        {
+          "from": "Marguerite",
+          "text": "Bettina? Was hast du gelöscht?"
+        },
+        {
+          "from": "Bettina",
+          "text": "nichts. timer sagt 3 min. dann zieh ich paige ab"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Reiß es beim Abziehen kaputt. Bring Paige vor 16:45 aus der Tür."
+        },
+        {
+          "from": "Bettina",
+          "text": "hab's quer über die handfläche zerrissen. paige gesagt, ich bin ein tollpatsch und das bad geht aufs haus"
+        },
+        {
+          "from": "Bettina",
+          "text": "sie ist weg. direkt an odette vorbei. odette hat nicht mal von ihrer zeitschrift hochgeschaut"
+        },
+        {
+          "from": "Bettina",
+          "text": "16:45. dreimal klopfen",
+          "knock": 3
+        },
+        {
+          "from": "Bettina",
+          "text": "sie hat das wachs in meinem mülleimer gesehen. 'dann mach dich selbst. du gönnst dir nie was. dreihundert.' ich hab gesagt, meine mach ich nicht"
+        },
+        {
+          "from": "Bettina",
+          "text": "sie hat sich ganz leise rübergebeugt. 'wachs bei kundinnen wiederverwenden. die aufsichtsbehörde macht dich an einem tag dicht, schätzchen.' dann ist sie wieder raus in den wartebereich"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Du hast im Juni eine Übungshand aus Silikon abgesetzt. Ist die noch da?"
+        },
+        {
+          "from": "Bettina",
+          "text": "im regal. falsche falten, keine fingerabdrücke. und sie schaut nie zu, wenn ich tauche, sie hasst es, zuzusehen, wie das wachs draufkommt"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Tauch die Übungshand. Zieh es ganz und warm ab und sag ihr, es ist deins. Sie schaut nie zu."
+        },
+        {
+          "from": "Bettina",
+          "text": "übungshand ist getaucht. in ein heißes handtuch gewickelt, damit's warm bleibt. jedes andere wachs hier im raum liegt zerrissen in meinem müll"
+        },
+        {
+          "from": "Bettina",
+          "text": "ganz abgegangen. sieht aus wie ne hand. sieht aus wie ne echte hand"
+        },
+        {
+          "from": "Bettina",
+          "text": "hab sie wieder reingerufen. gesagt, es ist meins. sie hat die finger reingeschoben und innegehalten. augen offen"
+        },
+        {
+          "from": "Bettina",
+          "text": "'es ist glatt. wo sind deine linien?'"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Bettina?"
+        },
+        {
+          "from": "Bettina",
+          "text": "ich bin am regal und hol ihre fäustlinge. ich steh mit dem rücken zu ihr. sie wartet"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Frisches Wachs füllt die Linien. Sag's, als wär's langweilig. Schau nicht weg."
+        },
+        {
+          "from": "Bettina",
+          "text": "sie hat's geschluckt. hat beide hände reingeschoben und gelächelt. ich hab sie eingewickelt"
+        },
+        {
+          "from": "Bettina",
+          "text": "sie hat mehr trinkgeld gegeben als je zuvor. 'bis in zwei wochen, schätzchen'"
+        },
+        {
+          "from": "Bettina",
+          "text": "alles aus dem wärmer kam in einen müllsack und raus in den container. ich kauf nie wieder wachs"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Und Paige?"
+        },
+        {
+          "from": "Bettina",
+          "text": "hab ihr geschrieben. sie hat mir ein foto von ihren nägeln geschickt. ihre hände sind okay"
+        },
+        {
+          "from": "Bettina",
+          "text": "es ist 23 uhr. odette hat mir gerade geschrieben"
+        },
+        {
+          "from": "Bettina",
+          "text": "'meine hände tun heute nacht weh. sie fühlen sich an wie meine. wessen waren das?'"
+        }
+      ]
+    }
+  ]
+}

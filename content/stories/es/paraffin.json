@@ -1,0 +1,606 @@
+{
+  "id": "paraffin",
+  "title": "Parafina",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 3,
+  "description": "La clienta que mejores propinas le deja a Bettina es una modelo de manos de cincuenta y ocho años cuyas manos pasarían por las de alguien de veinticinco. Un jueves sí y otro no reserva la hora justo después de una clienta nueva de Bettina, y siempre pide el mismo favorcito raro. Entonces la contable de Bettina revisó siete meses de citas y encontró un patrón.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Bettina Lupe, de 34 años, alquila una suite de uñas de un solo sillón en Fernhollow Salon Suites, en Spokane, Washington. En mayo se compró un calentador de parafina: las manos entran en cera tibia, se envuelven diez minutos y la cera se despega de una pieza. Su contable, Marguerite Ottley, le lleva los impuestos desde Seattle y nunca ha visto el local. Esta tarde Marguerite estaba revisando sus cuentas del año para el pago trimestral del cuarto trimestre.",
+      "left": "Bettina",
+      "right": "Marguerite",
+      "wallpaper": [
+        "lipstick",
+        "clock"
+      ],
+      "wallpaperEndings": {
+        "practice_hand": [
+          "star",
+          "moon"
+        ],
+        "booked_elsewhere": [
+          "door",
+          "book"
+        ],
+        "treat_yourself": [
+          "ring",
+          "bandage"
+        ],
+        "young_one": [
+          "dollar",
+          "sms"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Marguerite",
+              "text": "Bettina, ¿quién es O. Varga?"
+            },
+            {
+              "from": "Bettina",
+              "text": "la que mejores propinas me deja. por qué. mi clienta de las 4:00 está en la cera ahora mismo y odette ya está fuera en el vestíbulo. ha llegado pronto"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Estoy con tu pago del cuarto trimestre. Un jueves sí y otro no desde mayo, tu cita de las 4:00 es una clienta nueva con «referida por: O. Varga». Ninguna volvió a pedir cita."
+            },
+            {
+              "from": "Marguerite",
+              "text": "Y cada uno de esos jueves, tu cita de las 4:45 es Odette. 200 $ de propina en efectivo."
+            },
+            {
+              "from": "Marguerite",
+              "call": "missed",
+              "text": ""
+            },
+            {
+              "from": "Bettina",
+              "text": "no puedo llamar. paige está aquí al lado con las manos envueltas y las paredes de la suite son de cartón. de todas formas siempre estoy con el móvil entre clientas, es toda mi agenda"
+            },
+            {
+              "from": "Bettina",
+              "text": "kenzie se pasó el martes. sin cita. solo quería enseñarme las manos. fue una de las chicas de odette en mayo. tiene 26 y no puede quitarse los anillos"
+            },
+            {
+              "from": "Marguerite",
+              "text": "¿Qué es lo que se lleva Odette a las 4:45?"
+            },
+            {
+              "from": "Bettina",
+              "text": "es una tontería. cuando le quito la cera a la de las 4:00 sale de una pieza como un guante, con cada línea de su mano dentro. odette quiere esa. mete las manos dentro y yo la envuelvo 10 min. tiene los ojos cerrados todo el rato, dice que es el único descanso que tiene"
+            },
+            {
+              "from": "Bettina",
+              "text": "ya sé que da asco. pero tiene que estar entera y todavía caliente. una vez dejé una fuera 15 min y no quiso ni tocarla. así que ahora la guardo en el calentador debajo de una toalla"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Sus horas nunca se solapan. Ni una vez en siete meses. ¿Llega a verlas?"
+            },
+            {
+              "from": "Bettina",
+              "text": "nunca. espera en el vestíbulo hasta las 4:45 en punto y llama tres veces. lo único que pregunta es '¿una joven?'"
+            },
+            {
+              "from": "Bettina",
+              "text": "tiene 58 y todavía hace de modelo de manos. catálogos de anillos. en mayo la alianza se le quedaba atascada detrás del nudillo. ahora le baila y le pone cinta por dentro"
+            },
+            {
+              "from": "Bettina",
+              "text": "y si se lo hice yo a ellas",
+              "deleted": 3
+            },
+            {
+              "from": "Marguerite",
+              "text": "¿Bettina? ¿Qué has borrado?"
+            },
+            {
+              "from": "Bettina",
+              "text": "nada. al temporizador le quedan 3 min. luego le quito la de paige"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Rómpela al quitarla. Saca a Paige por la puerta antes de las 4:45.",
+              "next": "torn"
+            },
+            {
+              "text": "Quítala entera como siempre y escóndela. Si nada parece distinto, Odette no sabrá que lo sabes.",
+              "next": "hidden"
+            }
+          ]
+        },
+        "torn": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "la rompí de lado a lado por la palma. le dije a paige que soy un desastre y que el baño es gratis"
+            },
+            {
+              "from": "Bettina",
+              "text": "se fue. pasó justo al lado de odette. odette ni levantó la vista de la revista"
+            },
+            {
+              "from": "Bettina",
+              "text": "4:45. tres golpes",
+              "knock": 3
+            },
+            {
+              "from": "Bettina",
+              "text": "vio la cera en mi papelera. 'pues hazte la tuya. nunca te das un gusto. trescientos.' le dije que las mías no me las hago"
+            },
+            {
+              "from": "Bettina",
+              "text": "se inclinó muy bajito. 'reutilizar cera con las clientas. la inspección te cierra en un día, cariño.' luego volvió al vestíbulo a esperar"
+            },
+            {
+              "from": "Marguerite",
+              "text": "En junio pasaste como gasto una mano de práctica de silicona. ¿Sigue ahí?"
+            },
+            {
+              "from": "Bettina",
+              "text": "en el estante. arrugas falsas, sin huellas. y ella nunca mira cuando la meto en la cera, odia ver cómo se pone la cera"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Mete la mano de práctica. Quítala entera y caliente y dile que es la tuya. Ella nunca mira.",
+              "next": "practice"
+            },
+            {
+              "text": "Dile que no. Se acabó la cera, para siempre. Que llame a la inspección.",
+              "next": "refuse"
+            }
+          ]
+        },
+        "hidden": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "quitada. entera. está debajo de una toalla en el calentador"
+            },
+            {
+              "from": "Bettina",
+              "text": "paige se fue. pasó justo al lado de odette. odette ni levantó la vista de la revista"
+            },
+            {
+              "from": "Bettina",
+              "text": "4:45. tres golpes",
+              "knock": 3
+            },
+            {
+              "from": "Bettina",
+              "text": "está en mi sillón. '¿una joven?' le dije que sí. palmas arriba, ojos cerrados, esperando"
+            },
+            {
+              "from": "Marguerite",
+              "text": "En junio pasaste como gasto una mano de práctica de silicona. ¿Sigue ahí?"
+            },
+            {
+              "from": "Bettina",
+              "text": "en el estante detrás de mí. arrugas falsas, sin huellas. 5 min para meterla en la cera. odia ver cómo se pone la cera, esperaría en el vestíbulo"
+            },
+            {
+              "from": "Bettina",
+              "text": "abrió los ojos. '¿a quién le escribes?' le dije que la agenda de mañana. miró la toalla. 'se está enfriando'"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Dile que la de Paige se agrietó al levantarla. Dile que le harás la tuya, y mándala al vestíbulo mientras la preparas.",
+              "next": "practice"
+            },
+            {
+              "text": "Pregúntale sin rodeos qué hace eso. No quites la mano de la de Paige.",
+              "next": "confront"
+            }
+          ]
+        },
+        "practice": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "mano de práctica lista. la envolví en una toalla caliente para que no se enfríe. cualquier otra cera de la sala está rota en mi papelera"
+            },
+            {
+              "from": "Bettina",
+              "text": "salió entera. parece una mano. parece una mano de verdad"
+            },
+            {
+              "from": "Bettina",
+              "text": "la volví a llamar. le dije que es la mía. metió los dedos y se paró. con los ojos abiertos"
+            },
+            {
+              "from": "Bettina",
+              "text": "'está lisa. ¿dónde están tus líneas?'"
+            },
+            {
+              "from": "Marguerite",
+              "text": "¿Bettina?"
+            },
+            {
+              "from": "Bettina",
+              "text": "estoy en el estante cogiendo sus manoplas. estoy de espaldas a ella. está esperando"
+            }
+          ],
+          "choices": [
+            {
+              "text": "La cera nueva rellena las líneas. Dilo como si fuera aburrido. No apartes la mirada.",
+              "next": "practice_hand"
+            },
+            {
+              "text": "Dile la verdad. Ahí dentro no hay la mano de nadie, y tú has terminado.",
+              "next": "booked_elsewhere"
+            }
+          ]
+        },
+        "refuse": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "salí al vestíbulo y le dije que no. se acabó la cera. ni para ella ni para nadie"
+            },
+            {
+              "from": "Bettina",
+              "text": "me siguió adentro y se sentó en mi mesa. las manos planas encima. 'diez minutos, cariño. tienes treinta y cuatro. casi ni lo vas a notar'"
+            },
+            {
+              "from": "Bettina",
+              "text": "'o llamo a la inspección mañana por la mañana. cera reutilizada. te cierran para el viernes'"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Lo acaba de admitir."
+            },
+            {
+              "from": "Bettina",
+              "text": "cerró los ojos. dijo que esperaría hasta que estuviera lista. luego sin abrirlos me preguntó a quién le escribo. le dije que a mi contable. sonrió"
+            },
+            {
+              "from": "Bettina",
+              "text": "el calentador está ahí mismo. está caliente. esta suite es todo lo que tengo. firmé por 3 años"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Hazlo. Diez minutos, se va, y conservas tu licencia.",
+              "next": "treat_yourself"
+            },
+            {
+              "text": "Desenchufa el calentador y vuélcalo en la basura delante de ella. Que llame a quien quiera.",
+              "next": "booked_elsewhere"
+            }
+          ]
+        },
+        "confront": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "se lo pregunté. qué hace eso, odette"
+            },
+            {
+              "from": "Bettina",
+              "text": "ni parpadeó. 'me conserva las manos. nada más. una chica de esa edad tiene años de sobra'"
+            },
+            {
+              "from": "Bettina",
+              "text": "'kenzie se acostumbrará a las suyas. todas se acostumbran'"
+            },
+            {
+              "from": "Bettina",
+              "text": "'la de debajo de la toalla, o la tuya. de aquí no me voy con las manos vacías.' luego volvió a extender las manos y cerró los ojos"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Bettina, ¿dijo la tuya?"
+            },
+            {
+              "from": "Bettina",
+              "text": "a quién iba a llamar. por cera"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Dale la de Paige. Paige es una desconocida, y tus manos pagan tu alquiler.",
+              "next": "young_one"
+            },
+            {
+              "text": "La tuya. Rompe la de Paige por la mitad delante de ella y hazte las tuyas.",
+              "next": "treat_yourself"
+            }
+          ]
+        },
+        "practice_hand": {
+          "ending": "Mano de práctica",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "se lo tragó. metió las dos manos y sonrió. la envolví"
+            },
+            {
+              "from": "Bettina",
+              "text": "me dejó más propina que nunca. 'nos vemos en dos semanas, cariño'"
+            },
+            {
+              "from": "Bettina",
+              "text": "todo lo del calentador fue a una bolsa de basura y al contenedor. no vuelvo a comprar cera nunca"
+            },
+            {
+              "from": "Marguerite",
+              "text": "¿Y Paige?"
+            },
+            {
+              "from": "Bettina",
+              "text": "le escribí. me mandó una foto de sus uñas. sus manos están bien"
+            },
+            {
+              "from": "Bettina",
+              "text": "son las 11 de la noche. odette me acaba de escribir"
+            },
+            {
+              "from": "Bettina",
+              "text": "'esta noche me duelen las manos. las siento como mías. ¿de quién eran?'"
+            }
+          ]
+        },
+        "booked_elsewhere": {
+          "ending": "Cita en otra parte",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "se levantó y se puso el abrigo. sin decir nada"
+            },
+            {
+              "from": "Bettina",
+              "text": "en la puerta dijo 'en este edificio hay once suites, cariño'"
+            },
+            {
+              "from": "Marguerite",
+              "text": "¿Estás bien?"
+            },
+            {
+              "from": "Bettina",
+              "text": "dos semanas después. jueves. nadie de la inspección llamó nunca"
+            },
+            {
+              "from": "Bettina",
+              "text": "las 4:00. una chica acaba de entrar en la suite 9, la de enfrente. la oí en la puerta. 'me manda odette. dijo que el primer baño lo paga ella'"
+            },
+            {
+              "from": "Bettina",
+              "text": "odette está en el vestíbulo con una revista. no ha levantado la vista"
+            }
+          ]
+        },
+        "treat_yourself": {
+          "ending": "Date un gusto",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "lo hice. la tuya no te la puedes quitar, tienes las manos envueltas. me la quitó ella"
+            },
+            {
+              "from": "Bettina",
+              "text": "despacio. entera. iba tarareando"
+            },
+            {
+              "from": "Bettina",
+              "text": "luego metió las manos dentro allí mismo y me las tendió para que la envolviera"
+            },
+            {
+              "from": "Bettina",
+              "silence": 5
+            },
+            {
+              "from": "Marguerite",
+              "text": "¿Bettina?"
+            },
+            {
+              "from": "Bettina",
+              "text": "lunes. no puedo cerrar el puño. el anillo se me ha quedado atascado detrás del nudillo"
+            },
+            {
+              "from": "Bettina",
+              "text": "odette ha reservado el jueves que viene, 4:45. no en dos semanas. la nota dice 'treinta y cuatro no dura, cariño. tráeme una joven. ahora ya sabes cómo'"
+            }
+          ]
+        },
+        "young_one": {
+          "ending": "Una joven",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "se la di"
+            },
+            {
+              "from": "Bettina",
+              "text": "metió las manos como en un par de guantes. 'gracias.' 10 minutos. dejó 400 de propina"
+            },
+            {
+              "from": "Marguerite",
+              "text": "¿Y Paige?"
+            },
+            {
+              "from": "Bettina",
+              "text": "domingo. paige me mandó una foto de sus manos. '¿¿esto es por la cera?? mi madre dice que es artritis. tengo 23'"
+            },
+            {
+              "from": "Bettina",
+              "text": "le dije que no era la cera"
+            },
+            {
+              "from": "Bettina",
+              "text": "la siguiente referida de odette acaba de pedir cita. el jueves dentro de dos semanas, 4:00, primer baño a cuenta de ella. tiene 20"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Marguerite",
+          "text": "Bettina, ¿quién es O. Varga?"
+        },
+        {
+          "from": "Bettina",
+          "text": "la que mejores propinas me deja. por qué. mi clienta de las 4:00 está en la cera ahora mismo y odette ya está fuera en el vestíbulo. ha llegado pronto"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Estoy con tu pago del cuarto trimestre. Un jueves sí y otro no desde mayo, tu cita de las 4:00 es una clienta nueva con «referida por: O. Varga». Ninguna volvió a pedir cita."
+        },
+        {
+          "from": "Marguerite",
+          "text": "Y cada uno de esos jueves, tu cita de las 4:45 es Odette. 200 $ de propina en efectivo."
+        },
+        {
+          "from": "Marguerite",
+          "call": "missed",
+          "text": ""
+        },
+        {
+          "from": "Bettina",
+          "text": "no puedo llamar. paige está aquí al lado con las manos envueltas y las paredes de la suite son de cartón. de todas formas siempre estoy con el móvil entre clientas, es toda mi agenda"
+        },
+        {
+          "from": "Bettina",
+          "text": "kenzie se pasó el martes. sin cita. solo quería enseñarme las manos. fue una de las chicas de odette en mayo. tiene 26 y no puede quitarse los anillos"
+        },
+        {
+          "from": "Marguerite",
+          "text": "¿Qué es lo que se lleva Odette a las 4:45?"
+        },
+        {
+          "from": "Bettina",
+          "text": "es una tontería. cuando le quito la cera a la de las 4:00 sale de una pieza como un guante, con cada línea de su mano dentro. odette quiere esa. mete las manos dentro y yo la envuelvo 10 min. tiene los ojos cerrados todo el rato, dice que es el único descanso que tiene"
+        },
+        {
+          "from": "Bettina",
+          "text": "ya sé que da asco. pero tiene que estar entera y todavía caliente. una vez dejé una fuera 15 min y no quiso ni tocarla. así que ahora la guardo en el calentador debajo de una toalla"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Sus horas nunca se solapan. Ni una vez en siete meses. ¿Llega a verlas?"
+        },
+        {
+          "from": "Bettina",
+          "text": "nunca. espera en el vestíbulo hasta las 4:45 en punto y llama tres veces. lo único que pregunta es '¿una joven?'"
+        },
+        {
+          "from": "Bettina",
+          "text": "tiene 58 y todavía hace de modelo de manos. catálogos de anillos. en mayo la alianza se le quedaba atascada detrás del nudillo. ahora le baila y le pone cinta por dentro"
+        },
+        {
+          "from": "Bettina",
+          "text": "y si se lo hice yo a ellas",
+          "deleted": 3
+        },
+        {
+          "from": "Marguerite",
+          "text": "¿Bettina? ¿Qué has borrado?"
+        },
+        {
+          "from": "Bettina",
+          "text": "nada. al temporizador le quedan 3 min. luego le quito la de paige"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Rómpela al quitarla. Saca a Paige por la puerta antes de las 4:45."
+        },
+        {
+          "from": "Bettina",
+          "text": "la rompí de lado a lado por la palma. le dije a paige que soy un desastre y que el baño es gratis"
+        },
+        {
+          "from": "Bettina",
+          "text": "se fue. pasó justo al lado de odette. odette ni levantó la vista de la revista"
+        },
+        {
+          "from": "Bettina",
+          "text": "4:45. tres golpes",
+          "knock": 3
+        },
+        {
+          "from": "Bettina",
+          "text": "vio la cera en mi papelera. 'pues hazte la tuya. nunca te das un gusto. trescientos.' le dije que las mías no me las hago"
+        },
+        {
+          "from": "Bettina",
+          "text": "se inclinó muy bajito. 'reutilizar cera con las clientas. la inspección te cierra en un día, cariño.' luego volvió al vestíbulo a esperar"
+        },
+        {
+          "from": "Marguerite",
+          "text": "En junio pasaste como gasto una mano de práctica de silicona. ¿Sigue ahí?"
+        },
+        {
+          "from": "Bettina",
+          "text": "en el estante. arrugas falsas, sin huellas. y ella nunca mira cuando la meto en la cera, odia ver cómo se pone la cera"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Mete la mano de práctica. Quítala entera y caliente y dile que es la tuya. Ella nunca mira."
+        },
+        {
+          "from": "Bettina",
+          "text": "mano de práctica lista. la envolví en una toalla caliente para que no se enfríe. cualquier otra cera de la sala está rota en mi papelera"
+        },
+        {
+          "from": "Bettina",
+          "text": "salió entera. parece una mano. parece una mano de verdad"
+        },
+        {
+          "from": "Bettina",
+          "text": "la volví a llamar. le dije que es la mía. metió los dedos y se paró. con los ojos abiertos"
+        },
+        {
+          "from": "Bettina",
+          "text": "'está lisa. ¿dónde están tus líneas?'"
+        },
+        {
+          "from": "Marguerite",
+          "text": "¿Bettina?"
+        },
+        {
+          "from": "Bettina",
+          "text": "estoy en el estante cogiendo sus manoplas. estoy de espaldas a ella. está esperando"
+        },
+        {
+          "from": "Marguerite",
+          "text": "La cera nueva rellena las líneas. Dilo como si fuera aburrido. No apartes la mirada."
+        },
+        {
+          "from": "Bettina",
+          "text": "se lo tragó. metió las dos manos y sonrió. la envolví"
+        },
+        {
+          "from": "Bettina",
+          "text": "me dejó más propina que nunca. 'nos vemos en dos semanas, cariño'"
+        },
+        {
+          "from": "Bettina",
+          "text": "todo lo del calentador fue a una bolsa de basura y al contenedor. no vuelvo a comprar cera nunca"
+        },
+        {
+          "from": "Marguerite",
+          "text": "¿Y Paige?"
+        },
+        {
+          "from": "Bettina",
+          "text": "le escribí. me mandó una foto de sus uñas. sus manos están bien"
+        },
+        {
+          "from": "Bettina",
+          "text": "son las 11 de la noche. odette me acaba de escribir"
+        },
+        {
+          "from": "Bettina",
+          "text": "'esta noche me duelen las manos. las siento como mías. ¿de quién eran?'"
+        }
+      ]
+    }
+  ]
+}

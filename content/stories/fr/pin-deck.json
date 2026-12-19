@@ -1,0 +1,593 @@
+{
+  "id": "pin-deck",
+  "title": "Derrière les quilles",
+  "author": "Dex Harlan",
+  "genre": "thriller",
+  "fear": 3,
+  "description": "Le jeudi, c'est soir de ligue au Ruckle Lanes, et la machine derrière la piste 12 vient de s'étouffer sur une boule de la maison. Tobin Petrak l'a démontée et a trouvé ce qui voyageait dedans. Devant, l'homme qui l'y a mis a arrêté de jouer et demande à la fille de l'accueil où est le mécano.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Derrière les quilles d'un bowling court une passerelle que personne ne voit jamais depuis la salle : vingt-quatre machines alignées, qui balaient, trient et remettent dix quilles en place à chaque frame, si bruyantes que le mécanicien porte un casque antibruit toute la soirée. Tobin Petrak, 31 ans, fait tourner les machines du Ruckle Lanes, au cœur du Nebraska, depuis six ans. Quand l'une d'elles fait des siennes, il écrit à Delia, la technicienne de nuit de la hotline de Vandermolen Pinsetters, dans le Wisconsin. On est en avril, le dernier mois de la ligue hommes du jeudi.",
+      "left": "Tobin",
+      "right": "Delia",
+      "wallpaper": [
+        "clock",
+        "door"
+      ],
+      "wallpaperEndings": {
+        "strike": [
+          "star",
+          "people"
+        ],
+        "gutter": [
+          "nostar",
+          "shards"
+        ],
+        "same_time": [
+          "dollar",
+          "receipt"
+        ],
+        "machines_down": [
+          "car",
+          "key"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "delia appelle le shérif pour moi. c'est pas une blague"
+            },
+            {
+              "from": "Tobin",
+              "text": "la boule verte moche de la maison sur la 12 a perdu un bouchon dans ma machine. y avait un sachet dedans. des cachets. des centaines"
+            },
+            {
+              "from": "Delia",
+              "call": "missed"
+            },
+            {
+              "from": "Tobin",
+              "text": "j'entends pas un téléphone ici, tu le sais. écris"
+            },
+            {
+              "from": "Delia",
+              "text": "OK. J'ai le comté sur l'autre ligne. Qui est là-bas ?"
+            },
+            {
+              "from": "Tobin",
+              "text": "un grand type qui joue sur la 12. DUANE devant sur sa chemise, KROLL dans le dos. son pote a pris la boule verte sur le rack pour un spare et duane a failli sauter par-dessus le retour de boules en lui hurlant dessus"
+            },
+            {
+              "from": "Tobin",
+              "text": "4 de nos boules vertes ont disparu depuis janvier. toujours un vendredi matin. je croyais que les gens volaient des boules, c'est tout"
+            },
+            {
+              "from": "Delia",
+              "text": "Donc toutes les quelques semaines, il en laisse une chargée le jeudi soir, et quelqu'un d'autre vient la prendre le vendredi matin."
+            },
+            {
+              "from": "Delia",
+              "text": "Le central dit que leur seul adjoint dans ton coin est sur un accident sur la 30. 14 minutes."
+            },
+            {
+              "from": "Tobin",
+              "text": "le bouchon a bloqué mon élévateur. j'ai sorti la boule, elle est à mes pieds avec un trou. son écran de piste devant affiche APPELER LE MÉCANICIEN"
+            },
+            {
+              "from": "Tobin",
+              "text": "il est à l'accueil. nadine montre mon bout du doigt"
+            },
+            {
+              "from": "Tobin",
+              "text": "la porte a un digicode mais nadine fait passer les gens quand ils font tomber leurs clés dans une piste. c'est la seule porte ici. côté 24"
+            },
+            {
+              "from": "Tobin",
+              "text": "je pourrais remettre le sachet dans la boule et la poser sur l'élévateur. 10 secondes et elle est sur son rack"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Fais-le. Renvoie-la-lui. S'il l'a en main, il n'a aucune raison de venir derrière.",
+              "next": "returned"
+            },
+            {
+              "text": "Garde-le. Ce sachet, c'est la seule preuve. Reste caché là-derrière jusqu'à ce que l'adjoint arrive.",
+              "next": "hide"
+            }
+          ]
+        },
+        "returned": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "sachet remis dans le trou. j'ai recollé le bouchon avec du scotch. boule sur l'élévateur"
+            },
+            {
+              "from": "Tobin",
+              "text": "il l'a. il la tourne et la retourne. il a mis le pouce dans le trou et il s'est figé"
+            },
+            {
+              "from": "Tobin",
+              "text": "il se rassoit pas. nadine tape le code"
+            },
+            {
+              "from": "Tobin",
+              "text": "il est entré. elle est repartie devant. elle lui a donné sa lampe torche. il a pris une quille de rechange sur l'étagère près de la 24. il la tient par le col"
+            },
+            {
+              "from": "Delia",
+              "text": "L'adjoint est à 11 minutes. Le tableau électrique dont tu m'as envoyé une photo en mars, celui des 24 machines. Il est où ?"
+            },
+            {
+              "from": "Tobin",
+              "text": "au bout de la passerelle près de la machine 1. ça coupe les 24 d'un coup. toutes les pistes s'arrêtent net et 90 personnes se retournent pour fixer les quilles"
+            },
+            {
+              "from": "Tobin",
+              "text": "et là c'est un silence de mort ici et il entend chacun de mes pas. il descend la passerelle depuis la 24. il a vu ce scotch. il sait que je l'ai ouverte"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Va vers lui. Dis-lui que la machine a fait sauter le bouchon de sa boule et que t'as jamais regardé dedans. Prends l'air blasé.",
+              "next": "bluff"
+            },
+            {
+              "text": "Va au tableau et coupe les 24. Que quatre-vingt-dix personnes se retournent et regardent.",
+              "next": "quiet"
+            }
+          ]
+        },
+        "hide": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "sachet dans la poche de ma combi, zippé. je suis tout au bout, à la machine 3, près de la cage à pièces"
+            },
+            {
+              "from": "Tobin",
+              "text": "porte ouverte. nadine l'a fait entrer et elle est repartie devant. elle lui a donné sa lampe torche. il a pris une quille de rechange sur l'étagère près de la 24. il la tient par le col"
+            },
+            {
+              "from": "Tobin",
+              "text": "il éclaire derrière chaque machine. 24. 23. il entend rien ici lui non plus"
+            },
+            {
+              "from": "Delia",
+              "text": "L'adjoint est à 11 minutes. Le tableau électrique dont tu m'as envoyé une photo en mars, celui des 24 machines. Il est où ?"
+            },
+            {
+              "from": "Tobin",
+              "text": "juste là près de la machine 1. ça coupe les 24 d'un coup. toutes les pistes s'arrêtent net et 90 personnes se retournent pour fixer les quilles. et là c'est un silence de mort ici et il m'entend respirer"
+            },
+            {
+              "from": "Tobin",
+              "text": "ou je me mets dans la cage à pièces. du grillage, des étagères de courroies et de ressorts, je tiens derrière celle du bas. elle donne sur la piste 3. s'il me trouve, j'appuie sur l'arrêt de la 3 et je sors par la fosse. 1 à 6 c'est jeu libre ce soir. 60 pieds de piste jusqu'aux gens"
+            },
+            {
+              "from": "Tobin",
+              "text": "19. 18."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Va dans la cage à pièces. Derrière les étagères, et garde la piste 3 comme sortie.",
+              "next": "deck"
+            },
+            {
+              "text": "Coupe les 24. Que quatre-vingt-dix personnes se retournent et regardent.",
+              "next": "quiet"
+            }
+          ]
+        },
+        "deck": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "dans la cage. par terre derrière l'étagère du bas. une boîte de ressorts juste devant ma figure"
+            },
+            {
+              "from": "Tobin",
+              "text": "je vois la piste 3 à travers le grillage après la machine. éclairée comme une scène. les deux couples de la 3 sont montés au bar entre deux parties. piste vide. personne devant regarde par ici"
+            },
+            {
+              "from": "Tobin",
+              "text": "la lampe est sur la passerelle juste devant la cage. elle s'est arrêtée"
+            },
+            {
+              "from": "Delia",
+              "text": "Tobin ? L'adjoint est à 6 minutes."
+            },
+            {
+              "from": "Tobin",
+              "text": "je vois ses bottes à travers le grillage. il s'accroupit. il éclaire sous la 4. la porte de la cage pend ouverte, j'ai pas pu la fermer de l'intérieur. il va le remarquer"
+            },
+            {
+              "from": "Tobin",
+              "text": "le bouton d'arrêt de la 3 est à un bras de la cage. le fond de la piste est sec. les 40 pieds de devant sont huilés comme du verre. je sortirais à quatre pattes devant toute la salle"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Vas-y. Appuie sur l'arrêt et rampe sur la piste devant tout le monde. Maintenant.",
+              "next": "strike"
+            },
+            {
+              "text": "Bouge pas. L'étagère tremble au moindre geste. Il t'a pas encore vu. Six minutes.",
+              "next": "gutter"
+            }
+          ]
+        },
+        "quiet": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "coupé. téléphone en silencieux"
+            },
+            {
+              "from": "Tobin",
+              "text": "tout s'est arrêté. j'entends toute la salle. HÉ. qu'est-ce qui se passe avec les machines. quelqu'un rigole"
+            },
+            {
+              "from": "Tobin",
+              "text": "et je l'entends lui. tout gentil. 'tobin ? nadine dit que t'es là-derrière, mon pote'"
+            },
+            {
+              "from": "Tobin",
+              "text": "il tape sur chaque machine avec la lampe en passant. une par une",
+              "knock": 2
+            },
+            {
+              "from": "Delia",
+              "text": "L'adjoint est à 8 minutes."
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine est au micro. 'désolée tout le monde, ça repart dans une minute.' elle vient derrière pour relancer. elle va ouvrir la porte de son côté"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Crie. Aussi fort que tu peux, à travers les quilles. « APPELEZ LE SHÉRIF. » Quatre-vingt-dix personnes peuvent t'entendre maintenant.",
+              "next": "strike"
+            },
+            {
+              "text": "Pas un bruit. Quand Nadine ouvrira cette porte, il sera obligé de sortir avec elle.",
+              "next": "machines_down"
+            }
+          ]
+        },
+        "bluff": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "je suis allé vers lui. j'ai crié hé mon pote, la machine a fait sauter le bouchon de ta boule, jamais vu ça"
+            },
+            {
+              "from": "Tobin",
+              "text": "il m'a regardé longtemps"
+            },
+            {
+              "from": "Tobin",
+              "text": "puis il a rigolé et il a sorti une liasse de billets de 20 de sa poche. il s'est penché et me l'a crié à l'oreille par-dessus les machines. 'pour le dérangement'"
+            },
+            {
+              "from": "Tobin",
+              "text": "'de temps en temps y a une verte sur la 12 un jeudi. quelqu'un la demande le vendredi, tu la poses sur le retour pour lui. même somme à chaque fois'"
+            },
+            {
+              "from": "Delia",
+              "text": "L'adjoint est à 6 minutes, Tobin."
+            },
+            {
+              "from": "Tobin",
+              "text": "je lui ai dit que je devais d'abord débloquer l'élévateur de la 12. j'écris derrière la machine. il est planté là avec l'argent à la main. entre moi et la porte"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Prends-le. Dis OK. Tout ce qui le fait sortir de là avant qu'il découvre qu'on a appelé.",
+              "next": "same_time"
+            },
+            {
+              "text": "Dis-lui qu'il y a un adjoint à 6 minutes et qu'il ferait mieux de prendre la route.",
+              "next": "gutter"
+            }
+          ]
+        },
+        "strike": {
+          "ending": "Strike",
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "toute la salle fixe les pistes de mon côté"
+            },
+            {
+              "from": "Tobin",
+              "text": "il a filé. par la porte côté 24 et à travers le bar"
+            },
+            {
+              "from": "Delia",
+              "text": "J'ai donné son nom au central. L'adjoint arrive par la 30, depuis l'est."
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine dit qu'un pick-up noir vient de sortir du parking à fond. direction est"
+            },
+            {
+              "from": "Delia",
+              "text": "Le central dit que l'adjoint l'a croisé à quelques miles. Il est menotté sur le bas-côté."
+            },
+            {
+              "from": "Delia",
+              "text": "L'adjoint veut savoir qui ouvre le vendredi matin. Qui est à l'accueil quand quelqu'un demande une boule."
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine. tous les vendredis depuis que j'ai commencé"
+            },
+            {
+              "from": "Tobin",
+              "text": "c'est elle qui l'a laissé venir derrière ce soir. elle arrive de l'accueil là avec deux cafés. elle me sourit"
+            }
+          ]
+        },
+        "gutter": {
+          "ending": "Gouttière",
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "il"
+            },
+            {
+              "from": "Tobin",
+              "silence": 8
+            },
+            {
+              "from": "Delia",
+              "text": "Tobin ? Écris n'importe quoi."
+            },
+            {
+              "from": "Delia",
+              "text": "Tobin, ça fait cinq minutes."
+            },
+            {
+              "from": "Delia",
+              "text": "L'adjoint entre sur le parking."
+            },
+            {
+              "from": "Delia",
+              "text": "J'ai appelé le bowling. Nadine dit qu'il est revenu devant, qu'il lui a dit que t'avais glissé dans une fosse et qu'il allait chercher de l'aide. Puis il est sorti par l'entrée."
+            },
+            {
+              "from": "Delia",
+              "text": "Elle est là-derrière avec la lampe de son téléphone. Elle a trouvé ton casque antibruit dans une fosse. Elle n'arrête pas de crier ton nom."
+            }
+          ]
+        },
+        "same_time": {
+          "ending": "Même heure la semaine prochaine",
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "je l'ai pris. j'ai dit OK"
+            },
+            {
+              "from": "Tobin",
+              "text": "il m'a tapé sur l'épaule et il est sorti par la porte et à travers le bar"
+            },
+            {
+              "from": "Tobin",
+              "text": "il est parti. le pick-up est parti"
+            },
+            {
+              "from": "Delia",
+              "text": "L'adjoint arrive. Dis-lui tout."
+            },
+            {
+              "from": "Tobin",
+              "text": "je lui ai dit. pas de boule, pas de sachet, pas de kroll. juste moi avec 200 dollars en billets de 20"
+            },
+            {
+              "from": "Tobin",
+              "text": "il a noté. il a dit que c'est ma parole contre la sienne et il est reparti"
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine vient de revenir avec une boule. 'un type l'a laissée au comptoir pour toi. il a dit que tu saurais où elle va.' elle est verte"
+            }
+          ]
+        },
+        "machines_down": {
+          "ending": "Machines à l'arrêt",
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "je respire plus"
+            },
+            {
+              "from": "Tobin",
+              "text": "la porte s'est ouverte. nadine. 'oh salut, t'as retrouvé tes clés ?' 'retrouvées.' 'tobin va relancer, viens mon chou'"
+            },
+            {
+              "from": "Tobin",
+              "text": "ils sont sortis ensemble. porte fermée"
+            },
+            {
+              "from": "Tobin",
+              "text": "j'ai tout relancé. les pistes tournent"
+            },
+            {
+              "from": "Delia",
+              "text": "L'adjoint est à 2 minutes."
+            },
+            {
+              "from": "Tobin",
+              "text": "je suis allé devant. son pick-up est plus sur le parking"
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine est revenue. 'ton pote m'a demandé laquelle c'était ta voiture. il voulait te laisser un petit quelque chose pour le dérangement'"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Tobin",
+          "text": "delia appelle le shérif pour moi. c'est pas une blague"
+        },
+        {
+          "from": "Tobin",
+          "text": "la boule verte moche de la maison sur la 12 a perdu un bouchon dans ma machine. y avait un sachet dedans. des cachets. des centaines"
+        },
+        {
+          "from": "Delia",
+          "call": "missed"
+        },
+        {
+          "from": "Tobin",
+          "text": "j'entends pas un téléphone ici, tu le sais. écris"
+        },
+        {
+          "from": "Delia",
+          "text": "OK. J'ai le comté sur l'autre ligne. Qui est là-bas ?"
+        },
+        {
+          "from": "Tobin",
+          "text": "un grand type qui joue sur la 12. DUANE devant sur sa chemise, KROLL dans le dos. son pote a pris la boule verte sur le rack pour un spare et duane a failli sauter par-dessus le retour de boules en lui hurlant dessus"
+        },
+        {
+          "from": "Tobin",
+          "text": "4 de nos boules vertes ont disparu depuis janvier. toujours un vendredi matin. je croyais que les gens volaient des boules, c'est tout"
+        },
+        {
+          "from": "Delia",
+          "text": "Donc toutes les quelques semaines, il en laisse une chargée le jeudi soir, et quelqu'un d'autre vient la prendre le vendredi matin."
+        },
+        {
+          "from": "Delia",
+          "text": "Le central dit que leur seul adjoint dans ton coin est sur un accident sur la 30. 14 minutes."
+        },
+        {
+          "from": "Tobin",
+          "text": "le bouchon a bloqué mon élévateur. j'ai sorti la boule, elle est à mes pieds avec un trou. son écran de piste devant affiche APPELER LE MÉCANICIEN"
+        },
+        {
+          "from": "Tobin",
+          "text": "il est à l'accueil. nadine montre mon bout du doigt"
+        },
+        {
+          "from": "Tobin",
+          "text": "la porte a un digicode mais nadine fait passer les gens quand ils font tomber leurs clés dans une piste. c'est la seule porte ici. côté 24"
+        },
+        {
+          "from": "Tobin",
+          "text": "je pourrais remettre le sachet dans la boule et la poser sur l'élévateur. 10 secondes et elle est sur son rack"
+        },
+        {
+          "from": "Delia",
+          "text": "Fais-le. Renvoie-la-lui. S'il l'a en main, il n'a aucune raison de venir derrière."
+        },
+        {
+          "from": "Tobin",
+          "text": "sachet remis dans le trou. j'ai recollé le bouchon avec du scotch. boule sur l'élévateur"
+        },
+        {
+          "from": "Tobin",
+          "text": "il l'a. il la tourne et la retourne. il a mis le pouce dans le trou et il s'est figé"
+        },
+        {
+          "from": "Tobin",
+          "text": "il se rassoit pas. nadine tape le code"
+        },
+        {
+          "from": "Tobin",
+          "text": "il est entré. elle est repartie devant. elle lui a donné sa lampe torche. il a pris une quille de rechange sur l'étagère près de la 24. il la tient par le col"
+        },
+        {
+          "from": "Delia",
+          "text": "L'adjoint est à 11 minutes. Le tableau électrique dont tu m'as envoyé une photo en mars, celui des 24 machines. Il est où ?"
+        },
+        {
+          "from": "Tobin",
+          "text": "au bout de la passerelle près de la machine 1. ça coupe les 24 d'un coup. toutes les pistes s'arrêtent net et 90 personnes se retournent pour fixer les quilles"
+        },
+        {
+          "from": "Tobin",
+          "text": "et là c'est un silence de mort ici et il entend chacun de mes pas. il descend la passerelle depuis la 24. il a vu ce scotch. il sait que je l'ai ouverte"
+        },
+        {
+          "from": "Delia",
+          "text": "Va au tableau et coupe les 24. Que quatre-vingt-dix personnes se retournent et regardent."
+        },
+        {
+          "from": "Tobin",
+          "text": "coupé. téléphone en silencieux"
+        },
+        {
+          "from": "Tobin",
+          "text": "tout s'est arrêté. j'entends toute la salle. HÉ. qu'est-ce qui se passe avec les machines. quelqu'un rigole"
+        },
+        {
+          "from": "Tobin",
+          "text": "et je l'entends lui. tout gentil. 'tobin ? nadine dit que t'es là-derrière, mon pote'"
+        },
+        {
+          "from": "Tobin",
+          "text": "il tape sur chaque machine avec la lampe en passant. une par une",
+          "knock": 2
+        },
+        {
+          "from": "Delia",
+          "text": "L'adjoint est à 8 minutes."
+        },
+        {
+          "from": "Tobin",
+          "text": "nadine est au micro. 'désolée tout le monde, ça repart dans une minute.' elle vient derrière pour relancer. elle va ouvrir la porte de son côté"
+        },
+        {
+          "from": "Delia",
+          "text": "Crie. Aussi fort que tu peux, à travers les quilles. « APPELEZ LE SHÉRIF. » Quatre-vingt-dix personnes peuvent t'entendre maintenant."
+        },
+        {
+          "from": "Tobin",
+          "text": "toute la salle fixe les pistes de mon côté"
+        },
+        {
+          "from": "Tobin",
+          "text": "il a filé. par la porte côté 24 et à travers le bar"
+        },
+        {
+          "from": "Delia",
+          "text": "J'ai donné son nom au central. L'adjoint arrive par la 30, depuis l'est."
+        },
+        {
+          "from": "Tobin",
+          "text": "nadine dit qu'un pick-up noir vient de sortir du parking à fond. direction est"
+        },
+        {
+          "from": "Delia",
+          "text": "Le central dit que l'adjoint l'a croisé à quelques miles. Il est menotté sur le bas-côté."
+        },
+        {
+          "from": "Delia",
+          "text": "L'adjoint veut savoir qui ouvre le vendredi matin. Qui est à l'accueil quand quelqu'un demande une boule."
+        },
+        {
+          "from": "Tobin",
+          "text": "nadine. tous les vendredis depuis que j'ai commencé"
+        },
+        {
+          "from": "Tobin",
+          "text": "c'est elle qui l'a laissé venir derrière ce soir. elle arrive de l'accueil là avec deux cafés. elle me sourit"
+        }
+      ]
+    }
+  ]
+}

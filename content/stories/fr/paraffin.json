@@ -1,0 +1,606 @@
+{
+  "id": "paraffin",
+  "title": "Paraffine",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 3,
+  "description": "La cliente qui laisse les meilleurs pourboires à Bettina est un mannequin mains de cinquante-huit ans dont les mains en paraissent vingt-cinq. Un jeudi sur deux, elle réserve le créneau juste après une nouvelle cliente de Bettina, et elle demande toujours le même petit service étrange. Puis la comptable de Bettina a épluché sept mois de rendez-vous et a trouvé un schéma.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Bettina Lupe, 34 ans, loue une suite d'onglerie à un fauteuil aux Fernhollow Salon Suites, à Spokane, dans l'État de Washington. En mai, elle s'est acheté un bain de paraffine : les mains plongent dans la cire chaude, restent emballées dix minutes, et la cire se détache d'un seul tenant. Sa comptable, Marguerite Ottley, fait ses impôts depuis Seattle et n'a jamais vu l'endroit. Cet après-midi, Marguerite épluchait ses comptes depuis janvier pour l'acompte du quatrième trimestre.",
+      "left": "Bettina",
+      "right": "Marguerite",
+      "wallpaper": [
+        "lipstick",
+        "clock"
+      ],
+      "wallpaperEndings": {
+        "practice_hand": [
+          "star",
+          "moon"
+        ],
+        "booked_elsewhere": [
+          "door",
+          "book"
+        ],
+        "treat_yourself": [
+          "ring",
+          "bandage"
+        ],
+        "young_one": [
+          "dollar",
+          "sms"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Marguerite",
+              "text": "Bettina, qui est O. Varga ?"
+            },
+            {
+              "from": "Bettina",
+              "text": "ma cliente qui laisse les meilleurs pourboires. pourquoi. ma 16 h est dans la cire là et odette est déjà dans le hall. elle est en avance"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Je fais ton acompte du T4. Un jeudi sur deux depuis mai, ta 16 h est une nouvelle cliente avec « parrainage : O. Varga ». Pas une seule n'a repris rendez-vous."
+            },
+            {
+              "from": "Marguerite",
+              "text": "Et chacun de ces jeudis, ta 16 h 45, c'est Odette. 200 $ de pourboire en liquide."
+            },
+            {
+              "from": "Marguerite",
+              "call": "missed",
+              "text": ""
+            },
+            {
+              "from": "Bettina",
+              "text": "peux pas appeler. paige est juste là avec les mains emballées et les murs de la suite sont en carton. de toute façon je suis toujours sur mon téléphone entre deux clientes, c'est tout mon agenda"
+            },
+            {
+              "from": "Bettina",
+              "text": "kenzie est passée mardi. sans rendez-vous. elle voulait juste me montrer ses mains. c'était une des filles d'odette en mai. elle a 26 ans et elle arrive plus à enlever ses bagues"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Qu'est-ce qu'Odette a exactement à 16 h 45 ?"
+            },
+            {
+              "from": "Bettina",
+              "text": "c'est bête. quand je retire la cire de la 16 h, elle vient d'un seul morceau comme un gant, avec chaque ligne de sa main dedans. odette veut celle-là. elle glisse ses mains dedans et je l'emballe 10 min. elle ferme les yeux tout du long, elle dit que c'est le seul repos qu'elle a"
+            },
+            {
+              "from": "Bettina",
+              "text": "je sais que c'est dégueu. mais il faut qu'elle soit entière et encore chaude. une fois j'en ai laissé une 15 min et elle a pas voulu y toucher. alors maintenant je la garde sur le chauffe-cire sous une serviette"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Leurs créneaux ne se chevauchent jamais. Pas une fois en sept mois. Est-ce qu'elle les croise ?"
+            },
+            {
+              "from": "Bettina",
+              "text": "jamais. elle attend dans le hall jusqu'à 16 h 45 pile et elle frappe trois fois. tout ce qu'elle demande c'est 'une jeune ?'"
+            },
+            {
+              "from": "Bettina",
+              "text": "elle a 58 ans et elle pose encore pour ses mains. des catalogues de bagues. en mai son alliance était coincée derrière l'articulation. maintenant elle tourne et elle met du scotch dedans"
+            },
+            {
+              "from": "Bettina",
+              "text": "et si c'était moi qui leur avais fait ça",
+              "deleted": 3
+            },
+            {
+              "from": "Marguerite",
+              "text": "Bettina ? Qu'est-ce que tu as supprimé ?"
+            },
+            {
+              "from": "Bettina",
+              "text": "rien. le minuteur dit 3 min. après je retire celle de paige"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Déchire-la en la retirant. Fais sortir Paige avant 16 h 45.",
+              "next": "torn"
+            },
+            {
+              "text": "Retire-la entière comme d'habitude et cache-la. Si rien ne change, Odette ne saura pas que tu sais.",
+              "next": "hidden"
+            }
+          ]
+        },
+        "torn": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "déchirée en plein milieu de la paume. j'ai dit à paige que je suis maladroite et que le bain est offert"
+            },
+            {
+              "from": "Bettina",
+              "text": "elle est partie. passée juste devant odette. odette a même pas levé les yeux de son magazine"
+            },
+            {
+              "from": "Bettina",
+              "text": "16 h 45. trois coups",
+              "knock": 3
+            },
+            {
+              "from": "Bettina",
+              "text": "elle a vu la cire dans ma poubelle. 'alors fais la tienne. tu te fais jamais plaisir. trois cents.' j'ai dit que je fais pas les miennes"
+            },
+            {
+              "from": "Bettina",
+              "text": "elle s'est penchée, toute douce. 'réutiliser la cire sur les clientes. l'inspection te fermerait en un jour, ma chérie.' puis elle est retournée attendre dans le hall"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Tu as passé en frais une main d'entraînement en silicone en juin. Elle est toujours là ?"
+            },
+            {
+              "from": "Bettina",
+              "text": "sur l'étagère. fausses lignes, pas d'empreintes. et elle regarde jamais quand je trempe, elle déteste voir la cire se poser"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Trempe la main d'entraînement. Retire-la entière et chaude et dis-lui que c'est la tienne. Elle ne regarde jamais.",
+              "next": "practice"
+            },
+            {
+              "text": "Dis-lui non. Plus de cire, plus jamais. Qu'elle appelle l'inspection.",
+              "next": "refuse"
+            }
+          ]
+        },
+        "hidden": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "retirée. entière. elle est sous une serviette sur le chauffe-cire"
+            },
+            {
+              "from": "Bettina",
+              "text": "paige est partie. passée juste devant odette. odette a même pas levé les yeux de son magazine"
+            },
+            {
+              "from": "Bettina",
+              "text": "16 h 45. trois coups",
+              "knock": 3
+            },
+            {
+              "from": "Bettina",
+              "text": "elle est dans mon fauteuil. 'une jeune ?' j'ai dit oui. paumes en l'air, yeux fermés, elle attend"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Tu as passé en frais une main d'entraînement en silicone en juin. Elle est toujours là ?"
+            },
+            {
+              "from": "Bettina",
+              "text": "sur l'étagère derrière moi. fausses lignes, pas d'empreintes. 5 min pour la tremper. elle déteste voir la cire se poser, elle attendrait dans le hall"
+            },
+            {
+              "from": "Bettina",
+              "text": "elle a ouvert les yeux. 'tu écris à qui ?' j'ai dit l'agenda de demain. elle a regardé la serviette. 'elle refroidit'"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Dis-lui que celle de Paige s'est fendue quand tu l'as soulevée. Dis que tu vas faire la tienne pour elle, et envoie-la dans le hall pendant que tu trempes.",
+              "next": "practice"
+            },
+            {
+              "text": "Demande-lui franchement à quoi ça sert. Garde la main sur celle de Paige.",
+              "next": "confront"
+            }
+          ]
+        },
+        "practice": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "main d'entraînement trempée. emballée dans une serviette chaude pour qu'elle reste tiède. toute autre cire dans la pièce est déchirée dans ma poubelle"
+            },
+            {
+              "from": "Bettina",
+              "text": "sortie entière. on dirait une main. on dirait une vraie main"
+            },
+            {
+              "from": "Bettina",
+              "text": "je l'ai rappelée. je lui ai dit que c'est la mienne. elle a glissé les doigts dedans et elle s'est arrêtée. les yeux ouverts"
+            },
+            {
+              "from": "Bettina",
+              "text": "'elle est lisse. où sont tes lignes ?'"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Bettina ?"
+            },
+            {
+              "from": "Bettina",
+              "text": "je suis à l'étagère pour prendre ses moufles. je lui tourne le dos. elle attend"
+            }
+          ],
+          "choices": [
+            {
+              "text": "La cire neuve comble les lignes. Dis-le comme si c'était sans intérêt. Ne détourne pas les yeux.",
+              "next": "practice_hand"
+            },
+            {
+              "text": "Dis-lui la vérité. Il n'y a la main de personne dedans, et c'est fini pour toi.",
+              "next": "booked_elsewhere"
+            }
+          ]
+        },
+        "refuse": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "je suis allée dans le hall lui dire non. plus de cire. ni pour elle ni pour personne"
+            },
+            {
+              "from": "Bettina",
+              "text": "elle m'a suivie à l'intérieur et elle s'est assise à ma table. les mains à plat dessus. 'dix minutes, ma chérie. t'as trente-quatre ans. tu sentiras presque rien'"
+            },
+            {
+              "from": "Bettina",
+              "text": "'ou j'appelle l'inspection demain matin. cire réutilisée. ils te ferment d'ici vendredi'"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Elle vient de l'avouer."
+            },
+            {
+              "from": "Bettina",
+              "text": "elle a fermé les yeux. elle a dit qu'elle attendrait que je sois prête. puis sans les ouvrir elle m'a demandé à qui j'écris. j'ai dit à ma comptable. elle a souri"
+            },
+            {
+              "from": "Bettina",
+              "text": "le chauffe-cire est juste là. il est chaud. cette suite c'est tout ce que j'ai. j'ai signé pour 3 ans"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Fais-le. Dix minutes, elle s'en va, et tu gardes ta licence.",
+              "next": "treat_yourself"
+            },
+            {
+              "text": "Débranche le chauffe-cire et vide-le dans la poubelle devant elle. Qu'elle appelle qui elle veut.",
+              "next": "booked_elsewhere"
+            }
+          ]
+        },
+        "confront": {
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "je lui ai demandé. à quoi ça sert, odette"
+            },
+            {
+              "from": "Bettina",
+              "text": "elle a même pas cillé. 'ça garde mes mains. c'est tout. une fille de cet âge a des années à revendre'"
+            },
+            {
+              "from": "Bettina",
+              "text": "'kenzie s'habituera aux siennes. tout le monde s'habitue'"
+            },
+            {
+              "from": "Bettina",
+              "text": "'celle sous la serviette, ou la tienne. je repars pas d'ici les mains vides.' puis elle a retendu les mains et fermé les yeux"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Bettina, elle a dit la tienne ?"
+            },
+            {
+              "from": "Bettina",
+              "text": "j'appellerais qui de toute façon. pour de la cire"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Donne-lui celle de Paige. Paige est une inconnue, et tes mains paient ton loyer.",
+              "next": "young_one"
+            },
+            {
+              "text": "La tienne. Déchire celle de Paige en deux devant elle et fais les tiennes.",
+              "next": "treat_yourself"
+            }
+          ]
+        },
+        "practice_hand": {
+          "ending": "Main d'entraînement",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "elle a marché. elle a glissé les deux mains dedans en souriant. je l'ai emballée"
+            },
+            {
+              "from": "Bettina",
+              "text": "elle a laissé le plus gros pourboire de sa vie. 'à dans deux semaines, ma chérie'"
+            },
+            {
+              "from": "Bettina",
+              "text": "tout ce qu'il y avait dans le chauffe-cire est parti dans un sac poubelle et à la benne. j'achète plus jamais de cire"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Et Paige ?"
+            },
+            {
+              "from": "Bettina",
+              "text": "je lui ai écrit. elle m'a envoyé une photo de ses ongles. ses mains vont bien"
+            },
+            {
+              "from": "Bettina",
+              "text": "il est 23 h. odette vient de m'écrire"
+            },
+            {
+              "from": "Bettina",
+              "text": "'j'ai mal aux mains ce soir. on dirait les miennes. c'étaient les mains de qui ?'"
+            }
+          ]
+        },
+        "booked_elsewhere": {
+          "ending": "Rendez-vous ailleurs",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "elle s'est levée et elle a mis son manteau. pas un mot"
+            },
+            {
+              "from": "Bettina",
+              "text": "à la porte elle a dit 'il y a onze suites dans ce bâtiment, ma chérie'"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Ça va ?"
+            },
+            {
+              "from": "Bettina",
+              "text": "deux semaines plus tard. jeudi. personne de l'inspection n'a jamais appelé"
+            },
+            {
+              "from": "Bettina",
+              "text": "16 h. une fille vient d'entrer dans la suite 9 en face. je l'ai entendue à la porte. 'c'est odette qui m'envoie. elle a dit que le premier bain c'est elle qui l'offre'"
+            },
+            {
+              "from": "Bettina",
+              "text": "odette est dans le hall avec un magazine. elle a pas levé les yeux"
+            }
+          ]
+        },
+        "treat_yourself": {
+          "ending": "Fais-toi plaisir",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "je l'ai fait. on peut pas retirer la sienne, on a les mains emballées. c'est elle qui me l'a retirée"
+            },
+            {
+              "from": "Bettina",
+              "text": "lentement. entière. elle fredonnait"
+            },
+            {
+              "from": "Bettina",
+              "text": "puis elle a glissé ses mains dedans direct et me les a tendues pour que je l'emballe"
+            },
+            {
+              "from": "Bettina",
+              "silence": 5
+            },
+            {
+              "from": "Marguerite",
+              "text": "Bettina ?"
+            },
+            {
+              "from": "Bettina",
+              "text": "lundi. j'arrive plus à serrer le poing. ma bague est coincée derrière l'articulation"
+            },
+            {
+              "from": "Bettina",
+              "text": "odette a réservé jeudi prochain, 16 h 45. pas dans deux semaines. la note dit 'trente-quatre ans ça dure pas, ma chérie. amène-moi une jeune. tu sais comment maintenant'"
+            }
+          ]
+        },
+        "young_one": {
+          "ending": "Une jeune",
+          "messages": [
+            {
+              "from": "Bettina",
+              "text": "je la lui ai donnée"
+            },
+            {
+              "from": "Bettina",
+              "text": "elle a enfilé ses mains dedans comme une paire de gants. 'merci.' 10 minutes. elle a laissé 400"
+            },
+            {
+              "from": "Marguerite",
+              "text": "Et Paige ?"
+            },
+            {
+              "from": "Bettina",
+              "text": "dimanche. paige m'a envoyé une photo de ses mains. 'c'est à cause de la cire ?? ma mère dit que c'est de l'arthrite. j'ai 23 ans'"
+            },
+            {
+              "from": "Bettina",
+              "text": "je lui ai dit que c'était pas la cire"
+            },
+            {
+              "from": "Bettina",
+              "text": "la prochaine filleule d'odette vient de réserver. jeudi en quinze, 16 h, premier bain offert par elle. elle a 20 ans"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Marguerite",
+          "text": "Bettina, qui est O. Varga ?"
+        },
+        {
+          "from": "Bettina",
+          "text": "ma cliente qui laisse les meilleurs pourboires. pourquoi. ma 16 h est dans la cire là et odette est déjà dans le hall. elle est en avance"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Je fais ton acompte du T4. Un jeudi sur deux depuis mai, ta 16 h est une nouvelle cliente avec « parrainage : O. Varga ». Pas une seule n'a repris rendez-vous."
+        },
+        {
+          "from": "Marguerite",
+          "text": "Et chacun de ces jeudis, ta 16 h 45, c'est Odette. 200 $ de pourboire en liquide."
+        },
+        {
+          "from": "Marguerite",
+          "call": "missed",
+          "text": ""
+        },
+        {
+          "from": "Bettina",
+          "text": "peux pas appeler. paige est juste là avec les mains emballées et les murs de la suite sont en carton. de toute façon je suis toujours sur mon téléphone entre deux clientes, c'est tout mon agenda"
+        },
+        {
+          "from": "Bettina",
+          "text": "kenzie est passée mardi. sans rendez-vous. elle voulait juste me montrer ses mains. c'était une des filles d'odette en mai. elle a 26 ans et elle arrive plus à enlever ses bagues"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Qu'est-ce qu'Odette a exactement à 16 h 45 ?"
+        },
+        {
+          "from": "Bettina",
+          "text": "c'est bête. quand je retire la cire de la 16 h, elle vient d'un seul morceau comme un gant, avec chaque ligne de sa main dedans. odette veut celle-là. elle glisse ses mains dedans et je l'emballe 10 min. elle ferme les yeux tout du long, elle dit que c'est le seul repos qu'elle a"
+        },
+        {
+          "from": "Bettina",
+          "text": "je sais que c'est dégueu. mais il faut qu'elle soit entière et encore chaude. une fois j'en ai laissé une 15 min et elle a pas voulu y toucher. alors maintenant je la garde sur le chauffe-cire sous une serviette"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Leurs créneaux ne se chevauchent jamais. Pas une fois en sept mois. Est-ce qu'elle les croise ?"
+        },
+        {
+          "from": "Bettina",
+          "text": "jamais. elle attend dans le hall jusqu'à 16 h 45 pile et elle frappe trois fois. tout ce qu'elle demande c'est 'une jeune ?'"
+        },
+        {
+          "from": "Bettina",
+          "text": "elle a 58 ans et elle pose encore pour ses mains. des catalogues de bagues. en mai son alliance était coincée derrière l'articulation. maintenant elle tourne et elle met du scotch dedans"
+        },
+        {
+          "from": "Bettina",
+          "text": "et si c'était moi qui leur avais fait ça",
+          "deleted": 3
+        },
+        {
+          "from": "Marguerite",
+          "text": "Bettina ? Qu'est-ce que tu as supprimé ?"
+        },
+        {
+          "from": "Bettina",
+          "text": "rien. le minuteur dit 3 min. après je retire celle de paige"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Déchire-la en la retirant. Fais sortir Paige avant 16 h 45."
+        },
+        {
+          "from": "Bettina",
+          "text": "déchirée en plein milieu de la paume. j'ai dit à paige que je suis maladroite et que le bain est offert"
+        },
+        {
+          "from": "Bettina",
+          "text": "elle est partie. passée juste devant odette. odette a même pas levé les yeux de son magazine"
+        },
+        {
+          "from": "Bettina",
+          "text": "16 h 45. trois coups",
+          "knock": 3
+        },
+        {
+          "from": "Bettina",
+          "text": "elle a vu la cire dans ma poubelle. 'alors fais la tienne. tu te fais jamais plaisir. trois cents.' j'ai dit que je fais pas les miennes"
+        },
+        {
+          "from": "Bettina",
+          "text": "elle s'est penchée, toute douce. 'réutiliser la cire sur les clientes. l'inspection te fermerait en un jour, ma chérie.' puis elle est retournée attendre dans le hall"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Tu as passé en frais une main d'entraînement en silicone en juin. Elle est toujours là ?"
+        },
+        {
+          "from": "Bettina",
+          "text": "sur l'étagère. fausses lignes, pas d'empreintes. et elle regarde jamais quand je trempe, elle déteste voir la cire se poser"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Trempe la main d'entraînement. Retire-la entière et chaude et dis-lui que c'est la tienne. Elle ne regarde jamais."
+        },
+        {
+          "from": "Bettina",
+          "text": "main d'entraînement trempée. emballée dans une serviette chaude pour qu'elle reste tiède. toute autre cire dans la pièce est déchirée dans ma poubelle"
+        },
+        {
+          "from": "Bettina",
+          "text": "sortie entière. on dirait une main. on dirait une vraie main"
+        },
+        {
+          "from": "Bettina",
+          "text": "je l'ai rappelée. je lui ai dit que c'est la mienne. elle a glissé les doigts dedans et elle s'est arrêtée. les yeux ouverts"
+        },
+        {
+          "from": "Bettina",
+          "text": "'elle est lisse. où sont tes lignes ?'"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Bettina ?"
+        },
+        {
+          "from": "Bettina",
+          "text": "je suis à l'étagère pour prendre ses moufles. je lui tourne le dos. elle attend"
+        },
+        {
+          "from": "Marguerite",
+          "text": "La cire neuve comble les lignes. Dis-le comme si c'était sans intérêt. Ne détourne pas les yeux."
+        },
+        {
+          "from": "Bettina",
+          "text": "elle a marché. elle a glissé les deux mains dedans en souriant. je l'ai emballée"
+        },
+        {
+          "from": "Bettina",
+          "text": "elle a laissé le plus gros pourboire de sa vie. 'à dans deux semaines, ma chérie'"
+        },
+        {
+          "from": "Bettina",
+          "text": "tout ce qu'il y avait dans le chauffe-cire est parti dans un sac poubelle et à la benne. j'achète plus jamais de cire"
+        },
+        {
+          "from": "Marguerite",
+          "text": "Et Paige ?"
+        },
+        {
+          "from": "Bettina",
+          "text": "je lui ai écrit. elle m'a envoyé une photo de ses ongles. ses mains vont bien"
+        },
+        {
+          "from": "Bettina",
+          "text": "il est 23 h. odette vient de m'écrire"
+        },
+        {
+          "from": "Bettina",
+          "text": "'j'ai mal aux mains ce soir. on dirait les miennes. c'étaient les mains de qui ?'"
+        }
+      ]
+    }
+  ]
+}
