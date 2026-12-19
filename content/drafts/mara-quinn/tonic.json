@@ -897,8 +897,16 @@
           "text": "Simon?"
         },
         {
+          "from": "Simon",
+          "silence": 5
+        },
+        {
           "from": "Lou",
           "text": "You're typing. You stopped."
+        },
+        {
+          "from": "Lou",
+          "call": "missed"
         },
         {
           "from": "Lou",
@@ -1474,8 +1482,13 @@
               "text": "That isn't a memory. That's his story. Put it down."
             },
             {
+              "from": "Simon",
+              "text": "lou he keeps telling it. i cant make him stop",
+              "deleted": 3
+            },
+            {
               "from": "Lou",
-              "text": "You just unsent something. I saw \"lou he\" and then it was gone."
+              "text": "I saw that, Simon. Before you unsent it."
             },
             {
               "from": "Simon",
@@ -1543,8 +1556,16 @@
               "text": "Simon?"
             },
             {
+              "from": "Simon",
+              "silence": 5
+            },
+            {
               "from": "Lou",
               "text": "You're typing. You stopped."
+            },
+            {
+              "from": "Lou",
+              "call": "missed"
             },
             {
               "from": "Lou",

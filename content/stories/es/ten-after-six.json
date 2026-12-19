@@ -98,59 +98,59 @@
     },
     {
      "from": "Wes",
-     "text": "Sal al porche y mira camino abajo mientras todavía haya algo de luz."
+     "text": "Sígueme la corriente. Apaga todas las luces y que la casa parezca vacía, como estas tres semanas."
     },
     {
      "from": "Ada",
-     "text": "ok. ya salí. la niebla del arroyo sube por el camino. la verja, su buzón. nada"
+     "text": "ok. todas. hasta la luz de la cocina"
     },
     {
      "from": "Ada",
-     "text": "llamada perdida. Desconocido. tres tonos y se cortó. 6:10"
+     "text": "estoy en la escalera del recibidor. desde aquí veo el cristal de la puerta. no llames. si oye una voz sabrá que hay alguien en casa"
     },
     {
      "from": "Ada",
-     "text": "hay una luz camino abajo. pequeña y amarilla. es la lámpara de un casco"
-    },
-    {
-     "from": "Ada",
-     "text": "se paró en la verja. me está mirando directamente. se quitó el casco, como se hace ante una dama"
-    },
-    {
-     "from": "Ada",
-     "text": "estoy dentro. con llave. está en el primer escalón silbándolo. no llames, me oiría"
+     "text": "aunque mi coche está en la entrada"
     },
     {
      "from": "Wes",
-     "text": "1962, una semana después: «La primera noche que viniste te contesté, y me dijo que ese era mi sí.»"
+     "text": "Los coches se quedan. El suyo también estuvo tres semanas en la entrada."
     },
     {
      "from": "Ada",
-     "text": "tres semanas sin que nadie contestara y llegó hasta la puerta. no quiero ser el sí de nadie, Wes"
+     "text": "llamada perdida. Desconocido. tres tonos. 6:10"
     },
     {
      "from": "Ada",
-     "text": "pero lo tengo aquí en la garganta"
+     "text": "Wes. las seis y diez. a esa hora llamaba para decir que ya subía"
+    },
+    {
+     "from": "Ada",
+     "text": "alguien silba abajo en la verja. grave, agudo, grave"
+    },
+    {
+     "from": "Ada",
+     "text": "lo tengo aquí en la garganta. me estoy mordiendo la manga"
+    },
+    {
+     "from": "Ada",
+     "text": "está en el primer escalón. esperando. nadie le contesta"
     },
     {
      "from": "Wes",
-     "text": "No contestes. No eres su mujer, y nunca dijiste que sí."
+     "text": "¿Ada?"
     },
     {
      "from": "Ada",
-     "text": "volvió a silbarlo. y otra vez. como si creyera que no lo oí"
+     "text": "las huellas se paraban en la puerta porque no había nadie en casa a quien encontrar. Wes, yo sí estoy en casa"
     },
     {
      "from": "Ada",
-     "text": "paró. primer escalón. segundo"
+     "text": "primer escalón. segundo. la puerta mosquitera se acaba de abrir. no la tocó"
     },
     {
      "from": "Ada",
-     "text": "la puerta mosquitera se acaba de abrir. no la tocó. está en el cristal"
-    },
-    {
-     "from": "Ada",
-     "text": "dijo «¿Ada?» Wes, suena tan cansado"
+     "text": "está en el cristal. sin sombrero. dijo «¿Ada?» suena tan cansado"
     },
     {
      "from": "Wes",
@@ -170,39 +170,47 @@
     },
     {
      "from": "Wes",
-     "text": "Léele su última carta. Sus palabras, no las tuyas. Te la mando."
+     "text": "Dile la verdad. Su mujer ya no está, y tú eres otra persona."
+    },
+    {
+     "from": "Ada",
+     "text": "se lo dije. «ella ya no está. murió en octubre. yo también me llamo Ada, pero no soy tu Ada»"
+    },
+    {
+     "from": "Ada",
+     "text": "dijo «ahí estás»"
+    },
+    {
+     "from": "Ada",
+     "text": "Wes, el pestillo se está levantando. yo no abrí"
     },
     {
      "from": "Wes",
-     "text": "«No subas los escalones, amor. Espérame.»"
-    },
-    {
-     "from": "Ada",
-     "text": "lo dije. con su voz. ni siquiera lo intenté, me salió así"
-    },
-    {
-     "from": "Ada",
-     "text": "se puso el casco. está bajando los escalones. pero no hacia el camino. por la verja de al lado, colina arriba"
-    },
-    {
-     "from": "Ada",
-     "text": "allá arriba está el cementerio metodista. ahí la enterramos"
-    },
-    {
-     "from": "Ada",
-     "text": "se metió en la niebla"
+     "text": "Puerta de atrás. Corre. YA."
     },
     {
      "from": "Wes",
-     "text": "¿Ada? ¿Estás bien?"
+     "call": "missed"
     },
     {
      "from": "Ada",
-     "text": "alguien acaba de silbar de vuelta desde la colina. grave, agudo, grave. y la última nota le salió desafinada"
+     "silence": 5
     },
     {
      "from": "Ada",
-     "text": "a ella siempre se le desafinaba la última nota"
+     "text": "está bien. tiene la mano tan fría. dice que no está lejos"
+    },
+    {
+     "from": "Ada",
+     "text": "dice que me acostumbraré a la oscuridad. dile a mamá que siento lo de la firma"
+    },
+    {
+     "from": "Wes",
+     "text": "Ada, no bajes los escalones"
+    },
+    {
+     "from": "Wes",
+     "text": "¿Ada?"
     }
    ],
    "start": "start",
@@ -614,6 +622,10 @@
        "text": "se metió en la niebla"
       },
       {
+       "from": "Ada",
+       "silence": 4
+      },
+      {
        "from": "Wes",
        "text": "¿Ada? ¿Estás bien?"
       },
@@ -645,6 +657,14 @@
       {
        "from": "Wes",
        "text": "Puerta de atrás. Corre. YA."
+      },
+      {
+       "from": "Wes",
+       "call": "missed"
+      },
+      {
+       "from": "Ada",
+       "silence": 5
       },
       {
        "from": "Ada",

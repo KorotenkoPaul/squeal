@@ -897,8 +897,16 @@
      "text": "¿Simon?"
     },
     {
+     "from": "Simon",
+     "silence": 5
+    },
+    {
      "from": "Lou",
      "text": "Estás escribiendo. Has parado."
+    },
+    {
+     "from": "Lou",
+     "call": "missed"
     },
     {
      "from": "Lou",
@@ -1474,8 +1482,13 @@
        "text": "Eso no es un recuerdo. Es su historia. Deja ese vaso."
       },
       {
+       "from": "Simon",
+       "text": "lou no para de contarla. no consigo que se calle",
+       "deleted": 3
+      },
+      {
        "from": "Lou",
-       "text": "Acabas de anular un envío. He visto «lou no» y luego ha desaparecido."
+       "text": "Lo he visto, Simon. Antes de que lo anularas."
       },
       {
        "from": "Simon",
@@ -1543,8 +1556,16 @@
        "text": "¿Simon?"
       },
       {
+       "from": "Simon",
+       "silence": 5
+      },
+      {
        "from": "Lou",
        "text": "Estás escribiendo. Has parado."
+      },
+      {
+       "from": "Lou",
+       "call": "missed"
       },
       {
        "from": "Lou",
