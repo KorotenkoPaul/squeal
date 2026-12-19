@@ -217,6 +217,8 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .tile .shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(23,18,44,.96) 15%, rgba(23,18,44,.05) 70%); }
 .tile div { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .tile b { font-size: 17px; font-weight: 600; line-height: 1.2; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; }   /* whole words, as many lines as needed, never a hyphen (2026-11-09) */
+.title-ruler { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; contain: layout style; width: 0; height: 0; overflow: hidden; }
+.title-ruler b { display: block; width: min-content; font-size: 17px; font-weight: 600; line-height: 1.2; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: normal; }   /* the same type as .tile b: its width is the longest word's (#212) */
 .pills { display: flex; gap: 6px; flex-wrap: wrap; }
 /* pills and the genres not chosen: #aaa6c4 instead of #9b97b3 — readable on their dark fill (contrast 4.2 → about 4.9; P10) */
 .pill { font-size: 11px; color: #aaa6c4; background: rgba(52,49,90,.85); padding: 4px 8px 2px; border-radius: 999px; }   /* 1px more on top: the letters sit high in their line, this centres them in the pill */
@@ -236,6 +238,9 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
    pills stand 4 px apart instead of 6, so "Триллер" and "6 мин" share a line there too (BUGS №200) */
 .pill.ix { color: #e6defc; background: rgba(123,87,201,.62); white-space: nowrap; }
 .tile { container: tile / inline-size; }
+/* #212: a tile off screen is not styled, laid out or painted until it comes near (its box is the grid's: the same size
+   either way, so nothing moves) — a home page of 43 tiles costs what the few in sight cost */
+.tile { content-visibility: auto; }
 @container tile (max-width: 129.9px) { .pill.ix .ix-w { display: none; } .pills { gap: 6px 4px; } }
 /* on the story page it stands in the caption line (capitals, 13 px): the pill keeps its own small letters */
 .cap small .pill.ix { font-size: 12px; letter-spacing: 0; text-transform: none; line-height: normal; padding: 4px 9px 3px; }
@@ -858,7 +863,8 @@ function topOfWeek() {      // (the old name is kept: the slider's five stories)
 /* "Interactive · 4 endings" (2026-12-19, re-audit #6; was a small gamepad with no words): the number of endings comes from
    the story itself (build.py counts its ending nodes), in each language's own plural. On a narrow tile (a 320 px phone)
    the first word steps aside and the pill reads "4 endings" (CSS @container tile). */
-const endsText = n => { const f = (UI[LANG] && UI[LANG].ends) || UI.en.ends, k = new Intl.PluralRules(LANG).select(n); return (f[k] || f.other).replace("{n} ", n + "\u00a0"); };   // the number never parts from its word
+const PLURAL = {}, plural = n => (PLURAL[LANG] || (PLURAL[LANG] = new Intl.PluralRules(LANG))).select(n);   // (made once per language: making one for every pill took 11 ms of a home page, #212)
+const endsText = n => { const f = (UI[LANG] && UI[LANG].ends) || UI.en.ends, k = plural(n); return (f[k] || f.other).replace("{n} ", n + "\u00a0"); };   // the number never parts from its word
 const ixPill = s => s.interactive ? `<span class="pill ix" aria-label="${esc(tr("ix") + ", " + endsText(s.endings))}"><span class="ix-w" aria-hidden="true">${tr("ix")} · </span><span aria-hidden="true">${endsText(s.endings)}</span></span>` : "";
 const app = document.getElementById("app");
 let tab = store.get("tab", "home"), genre = "all", query = "", toastTimer;
@@ -914,8 +920,11 @@ const msgWait = m => m.silence ? SILENCE_TYPING + m.silence * 1000 : m.call ? CA
 const partAll = e => !e.nodes ? e.messages : Object.values(e.nodes).flatMap(n => [...n.messages, ...(n.choices || []).map(c => ({ from: e.right, text: c.text }))]);
 const partSec = e => partAll(e).reduce((t, m) => t + READ_SEC + (m.from === e.right ? 0 : msgWait(m) / 1000), 0);
 const fmtMin = sec => tr("min", { n: Math.max(1, Math.round(sec / 60)) });
-const readMin = s => fmtMin(s.episodes.reduce((t, e) => t + partSec(e), 0));
-const partMin = (s, k) => fmtMin(partSec(s.episodes[k]));
+/* (a part's seconds are counted once: the text of a story does not change while the page is open, and every home page,
+   reel and list asked for them again — every message of every story, #212) */
+const PART_SEC = new WeakMap(), partSecOnce = e => { let v = PART_SEC.get(e); if (v == null) PART_SEC.set(e, v = partSec(e)); return v; };
+const readMin = s => fmtMin(s.episodes.reduce((t, e) => t + partSecOnce(e), 0));
+const partMin = (s, k) => fmtMin(partSecOnce(s.episodes[k]));
 function progress(s) {
   const p = prog(s);
   /* 100 only when every message is read, and never 0 once one is (229 of 230 rounded up to "read", 2026-11-11) */
@@ -981,9 +990,20 @@ function shell(content) {
     /* the old tab leaves the app's own tree (nothing in the new tab may find or wire it), standing exactly where it
        was, scrolled as it was */
     const r = old.getBoundingClientRect(), scrolled = [old, ...old.querySelectorAll(".slider, #results, .chips, .lv")].map(e => [e, e.scrollTop, e.scrollLeft]);
+    /* #212: the snapshot is seen for 120 ms and cannot be scrolled — only what is on screen is kept. Moved as it was (a whole
+       list of 43 rows, most of them far below the screen), the phone styled and laid out every row of it again in the tap's
+       frame. What starts below the bottom of the screen is dropped; what is above it stays, so nothing in sight moves.
+       And nothing of the old tab is changed while it is still in the app: changed there, it was laid out once more, as a
+       snapshot, in the very line that takes it out. */
+    const drop = [], prune = (el, end) => { for (const c of el.children) { const b = c.getBoundingClientRect();
+      if (b.top >= end + 4 && b.height > 0) drop.push(c);
+      else if (c.childElementCount) { const cut = c.scrollHeight > c.clientHeight + 4 && getComputedStyle(c).overflowY !== "visible";   // a list scrolling inside the page: what is below its own edge is not seen either
+        if (cut || b.bottom > end + 4) prune(c, cut ? Math.min(end, b.bottom) : end); } } };
+    prune(old, Math.min(innerHeight, r.bottom));
+    app.innerHTML = html;
+    drop.forEach(c => c.remove());
     old.removeAttribute("id"); old.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
     old.classList.add("tab-ghost"); old.inert = true; old.setAttribute("aria-hidden", "true");
-    app.innerHTML = html;
     Object.assign(old.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
     document.body.appendChild(old);
     scrolled.forEach(([e, t, l]) => { if (t) e.scrollTop = t; if (l) e.scrollLeft = l; });
@@ -1027,12 +1047,42 @@ function tilesHTML(list, f) {
 const centre = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 
 /* a title with a word longer than its card is set a little smaller, until every word fits whole (no hyphens) */
-function fitTileTitles(root) {
-  root.querySelectorAll(".tile b").forEach(b => { b.style.fontSize = "";
-    for (let f = 17; f > 11 && b.scrollWidth > b.clientWidth + .5; f -= .5) b.style.fontSize = f - .5 + "px"; });
+/* #212: a tile far off screen is not laid out (content-visibility), and measuring its title there would lay it out after
+   all, tile by tile. So the titles are measured aside — the same words, the same type, in a hidden box — all in one go,
+   and each answer is kept: the next home page asks nothing of the phone. A title fits when its longest word is not wider
+   than the tile's inside. */
+/* (an answer holds for the letters it was measured in: one more font file arrived — a language's own letters come
+   in a file of their own — and the titles are measured again) */
+const TITLE_FIT = new Map(); let TITLE_RULER = null;
+/* what is fitted to the fonts is fitted again when they arrive. Only while some are still on their way: asked when all
+   are in, the phone answers "ready" before the frame is over, and the same measuring ran twice in the tap's frame (#212) */
+const whenFonts = fn => { if (document.fonts && document.fonts.status === "loading") document.fonts.ready.then(fn); };
+const fontsIn = () => { let n = 0; document.fonts?.forEach(f => { if (f.status === "loaded") n++; }); return n; };
+document.fonts?.addEventListener?.("loadingdone", () => { if (document.querySelector("#view .tile")) fitTileTitles(document.getElementById("view")); });
+const tileInner = t => { const cs = getComputedStyle(t); return parseFloat(cs.width) - (cs.boxSizing === "border-box" ? parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) : 0); };
+function fitTileTitles(root, known) {
+  const tiles = [...root.querySelectorAll(".tile")]; if (!tiles.length) return;
+  /* (the tile's width as laid out — not as drawn: a tile that is being pressed or is flying in is drawn smaller; `known`:
+     measured by the caller before it added cards, so the page is not laid out again just to learn it) */
+  const inner = known || tileInner(tiles[0]);
+  if (!(inner > 0)) return;
+  const stamp = fontsIn() + "|" + inner.toFixed(2) + "|", key = t => stamp + t, bs = tiles.map(t => t.querySelector("b")).filter(Boolean);
+  const todo = [...new Set(bs.map(b => b.textContent).filter(t => !TITLE_FIT.has(key(t))))];
+  if (todo.length) {
+    const box = TITLE_RULER || (TITLE_RULER = document.createElement("div")); box.className = "title-ruler"; box.setAttribute("aria-hidden", "true");
+    box.replaceChildren(...todo.map(t => { const b = document.createElement("b"); b.textContent = t; return b; }));
+    document.body.appendChild(box);
+    const els = [...box.children], wide = els.map(b => b.getBoundingClientRect().width);          // (one layout for all of them)
+    const room = Math.round(inner);                       // (whole pixels on both sides, as the tile's own title was measured before)
+    els.forEach((b, k) => { let size = "";
+      for (let f = 17; f > 11 && Math.round(f === 17 ? wide[k] : b.getBoundingClientRect().width) > room; f -= .5) b.style.fontSize = size = f - .5 + "px";
+      TITLE_FIT.set(key(todo[k]), size); });
+    box.remove();
+  }
+  bs.forEach(b => { const size = TITLE_FIT.get(key(b.textContent)); if (b.style.fontSize !== size) b.style.fontSize = size; });
 }
 function wireCards(root) {
-  requestAnimationFrame(() => fitTileTitles(root)); document.fonts?.ready.then(() => fitTileTitles(root));
+  requestAnimationFrame(() => fitTileTitles(root)); whenFonts(() => fitTileTitles(root));
   root.querySelectorAll("[data-id]").forEach(b => {
     b._s = STORIES.find(x => x.id === b.dataset.id);   // the story this card was made from: a refresh keeps the card while the story is the same (#182)
     /* the slider's cards only open; holding one does not like it (2026-11-09) */
@@ -1133,6 +1183,7 @@ function reloadStories() { return new Promise(r => setTimeout(r, 300 + Math.rand
    new — always so in this preview — no element is made or removed at all: the page only fades in, as before. */
 function refreshHome(view) {
   const keep = view.querySelector(".chips"), grid = view.querySelector("#grid"), slider = view.querySelector("#slider");
+  if (grid) grid._later = null;                                              // (the refresh makes every card that is missing, #212)
   if (!keep || !grid || !slider) {    /* (a page without its usual parts: built whole, as it always was) */
     cancelAnimationFrame(slideTimer);
     const room = view.querySelector(".ptr-room"); view.innerHTML = homeContent(); if (room) view.prepend(room);
@@ -1144,7 +1195,7 @@ function refreshHome(view) {
     const TOP = topOfWeek(), list = STORIES.filter(s => genre === "all" || s.genre === genre);
     if (!same([...slider.querySelectorAll(".hero:not(.loop)")], TOP)) {     // other stories in the top five: the part above the genre row is made anew
       cancelAnimationFrame(slideTimer);
-      const tmp = document.createElement("div"); tmp.innerHTML = homeContent();
+      const tmp = document.createElement("div"); tmp.innerHTML = homeContent(0);   // (only the part above the genre row is taken: no cards made for nothing)
       const kids = [...tmp.childNodes], at = kids.indexOf(tmp.querySelector(".chips"));
       for (let n = keep.previousSibling, prev; n; n = prev) { prev = n.previousSibling; if (!n.classList?.contains("ptr-room")) n.remove(); }   // (the eyes' room at the top stays, #176)
       kids.slice(0, at).forEach(n => view.insertBefore(n, keep));
@@ -1171,15 +1222,38 @@ function refreshHome(view) {
 }
 
 function home() {
-  shell(homeContent());
+  /* #212: a tap on the tab opens the home page at its top, and only the cards that can be on the screen there are made in
+     the tap's frame; the rest (below the bottom of the screen, unseen) are added in the next frames, a few at a time,
+     in the same order. With 43 stories the tap's frame took 67 ms with the CPU 4x slower — every card was made, styled
+     and laid out at once. (A page rebuilt where it stood — a language change, a refresh — is still made whole.) */
+  const first = TAB_FADE && !reduce() ? firstTiles() : Infinity;
+  shell(homeContent(first));
   wireHome();
   pullToRefresh();
   pullForRandom();
   prepHome();
+  if (first < Infinity) tilesLater(STORIES.filter(s => genre === "all" || s.genre === genre).slice(first));
+}
+/* how many cards can stand on the screen at the top of the page: as many rows as fit in the screen's height, plus one */
+function firstTiles() {
+  const w = app.getBoundingClientRect().width, tile = (w - 2 * 18 - 12) / 2 * 1.15 + 12;
+  return 2 * (Math.ceil(innerHeight / Math.max(80, tile)) + 1);
+}
+/* the cards below the screen, ten a frame, from the frame after the page is first drawn. A new genre or a refresh
+   meanwhile makes its own cards: then these are not added */
+function tilesLater(rest) {
+  const grid = document.getElementById("grid"); if (!grid || !rest.length) return;
+  const token = grid._later = {};
+  const step = () => { if (grid._later !== token || !grid.isConnected) return;
+    const w = grid.firstElementChild ? tileInner(grid.firstElementChild) : 0;      // (measured before the new cards are in)
+    const tmp = document.createElement("div"); tmp.innerHTML = tilesHTML(rest.splice(0, 10), favs()); wireCards(tmp);
+    grid.append(...tmp.children); fitTileTitles(grid, w);
+    if (rest.length) requestAnimationFrame(step); else grid._later = null; };
+  requestAnimationFrame(() => requestAnimationFrame(step));
 }
 
-function homeContent() {
-  const list = STORIES.filter(s => genre === "all" || s.genre === genre), f = favs(), TOP = topOfWeek();
+function homeContent(n = Infinity) {
+  const list = STORIES.filter(s => genre === "all" || s.genre === genre).slice(0, n), f = favs(), TOP = topOfWeek();
   const heroHTML = h => { const L = LETTERING[h.id];
     const inner = LANG !== "en" && LOCAL_LETTERING[h.id] ? LOCAL_LETTERING[h.id](esc(h.title)) : L && L.html ? L.html(esc(h.title)) : esc(h.title);
     const art = L ? `<span class="lt" style="${withFallback(L.box)}"><b class="art" style="${withFallback(L.css)}">${withFallback(inner)}</b></span>` : `<div><b>${esc(h.title)}</b></div>`;
@@ -1200,7 +1274,7 @@ function wireHome() {
     if (genre === g) return;
     genre = g;
     app.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.g === genre));
-    const grid = document.getElementById("grid");
+    const grid = document.getElementById("grid"); grid._later = null;      // (cards still to be added for the old genre: not any more, #212)
     grid.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-in", fill: "forwards" }).onfinish = () => {
       grid.innerHTML = tilesHTML(STORIES.filter(s => genre === "all" || s.genre === genre), favs());
       grid.getAnimations().forEach(a => a.cancel());
@@ -1234,7 +1308,7 @@ function wireHome() {
     setGenre(chips[k].dataset.g);
   };
   const settle = () => place(slots()[Math.max(0, chips.findIndex(c => c.dataset.g === genre))].c);
-  settle(); document.fonts?.ready.then(() => { if (row.isConnected) settle(); });
+  settle(); whenFonts(() => { if (row.isConnected) settle(); });
   /* one gesture, one job: the first clear move decides. Sideways — only the oval moves (the page will not
      pull down for a refresh until the finger lifts); down — it is the refresh, the oval stays put. */
   /* Press on the oval (or its own chip): it moves from where it is. Press on another chip: the oval at
@@ -1838,7 +1912,7 @@ const fitAll = () => document.querySelectorAll("#slider .hero").forEach(fitLette
 addEventListener("resize", () => fitAll());
 function startSlider() {
   cancelAnimationFrame(slideTimer);
-  fitAll(); document.fonts?.ready.then(fitAll);
+  fitAll(); whenFonts(fitAll);
   const el = document.getElementById("slider"), box = document.getElementById("dots");
   if (!el || !box) return;
   const dots = [...box.querySelectorAll("i")], worm = box.querySelector(".worm"), fill = worm.querySelector("b");
@@ -2273,7 +2347,8 @@ function search() {
 function menu() {
   /* the Russian letters of the app's fonts come only when first needed: get them now, before a language is picked,
      so the menu and the slider titles do not jump when they arrive (2026-11-11) */
-  document.fonts?.forEach(f => { if (f.status === "unloaded" && /U\+400-45F/i.test(f.unicodeRange)) f.load().catch(() => {}); });
+  if (!menu._ru) { menu._ru = true;                                                                // (asked for once, not at every opening of the menu)
+    document.fonts?.forEach(f => { if (f.status === "unloaded" && /U\+400-45F/i.test(f.unicodeRange)) f.load().catch(() => {}); }); }
   /* five tiles (2026-11-23): Subscription across the top, then 2 × 2; Language turns the same five places into the five
      languages (English across the top): the words evaporate and the languages appear where they stood; the current one
      carries a purple outline and a tick; the back arrow beside the title brings the menu back the same way. A tap on a
