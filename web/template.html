@@ -654,6 +654,7 @@ img.cover.photo.ld { opacity: 0; }
 .log > .strut { position: absolute; left: 0; top: 0; width: 1px; visibility: hidden; pointer-events: none; translate: none; }   /* the room kept after a choice (#173) */
 .foot { padding: 10px max(18px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); display: flex; gap: 10px; }
 .foot.hint { justify-content: center; padding-top: 26px; padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)); cursor: pointer; }
+@media (max-width: 340px) { .paywall button { padding-inline: 16px; } }   /* the smallest iPhone: every language on one line with room to spare (#184) */
 /* Free taps are counted quietly (never shown); when they run out, the paywall replaces "Tap to continue" */
 .paywall { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
 .paywall span { color: var(--muted); font-size: 14px; }
@@ -759,7 +760,7 @@ const UI = {
     more: "ещё", read: "Читать", cont: "Продолжить", by: "Автор: {a}", part: "Часть {n}", partOver: "Часть {n} начнётся заново", storyOver: "История начнётся заново", allOver: "Все части начнутся заново",
     min: "{n} мин", online: "в сети", typing: "печатает…", recA: "записывает аудио…", recV: "записывает видео…", sending: "отправляет…",
     tap: "Нажмите, чтобы продолжить", ask: "Что ответишь?", next: "Следующая часть", startOver: "Начать заново", readAgain: "Читать снова", turns: "Вернуться к выбору",
-    ending: "Концовка {n} из {m}", payT: "Бесплатные нажатия закончились", payB: "Оформите подписку, чтобы читать дальше", back: "Назад" },
+    ending: "Концовка {n} из {m}", payT: "Бесплатные нажатия закончились", payB: "Подписаться и читать дальше", back: "Назад" },
 };
 let LANG = "en";
 /* one word of the interface in the current language; {n}, {m}, {a}, {x} are filled in */
