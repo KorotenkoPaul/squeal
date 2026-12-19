@@ -3844,7 +3844,7 @@ function openStory(id, epIndex, opt) {
   const runGrow = (el, frame, end) => {
     el._grow?.(true); let raf = 0, t0 = 0; const pin = pinTo(el);
     const stop = el._grow = (cut) => { cancelAnimationFrame(raf); growSet.delete(el); el._grow = null; end(); if (!cut) pin(); };
-    growSet.add(el);
+    growSet.add(el); el._growEnd = performance.now() + SETTLE * 1000;
     const tick = now => { if (!el.isConnected || el.closest(".log-ghost")) return stop(true);
       if (!t0) t0 = now - 16.7;                                      // the first frame already shows a step of it: no frame stands still
       const t = (now - t0) / 1000; if (t >= SETTLE) return stop();
@@ -3859,7 +3859,8 @@ function openStory(id, epIndex, opt) {
     const st = el.style;
     runGrow(el, (x, t) => { const s = Math.max(0, t > .3 ? 1 + (x - 1) * Math.max(0, 1 - (t - .3) / .15) : x);   // (the last trace of the bounce is let go smoothly by 0.45 s: no sub-pixel snap at the end)
       st.transform = `scale(${s.toFixed(4)})`; st.opacity = Math.min(1, x / .35).toFixed(3);
-      st.marginTop = (mt + m0 * (1 - Math.min(1, s))).toFixed(2) + "px"; },   // the room: exactly what the bubble covers, gap and all — but never more than its full size: the bubble's ~1 % past full size goes into the gap, it does not push the chat up and let it fall back
+      st.marginTop = (mt + m0 * (1 - Math.min(1, s / .97))).toFixed(2) + "px"; },   // (all the room given by 97 %: the last pixel of the climb never comes as a lone tick later, #178)
+        // the room: exactly what the bubble covers, gap and all — but never more than its full size: the bubble's ~1 % past full size goes into the gap, it does not push the chat up and let it fall back
       () => { st.transform = ""; st.opacity = ""; st.marginTop = ""; }); };
   /* "typing…" turns into the message: the same box goes from the dots' size to the message's */
   const morph = (el, from) => { if (reduce()) return;
@@ -4086,8 +4087,11 @@ function openStory(id, epIndex, opt) {
           d.addEventListener("mousedown", e => e.preventDefault());       // a tap does not focus it (focus scrolled the chat to it: a jump)
           return d; });
         /* they grow in one after another, from their own corner, as the messages do (0.12 s, then 0.11 s apart) */
+        /* …once the message above has finished growing: a draft that came while it grew took the chat's glide, and the
+           message's last pixels slid under the panel (walk.js: 2–10 px) */
+        const settled = Math.max(0, ...[...growSet].map(e => e._growEnd - performance.now()));
         if (show) opts.forEach((d, k) => setTimeout(() => { if (!scr.isConnected || scr._leaving || picked || st.i < ep.messages.length || path.at(-1) !== nodeId) return;
-          log.appendChild(d); glideDown(360); inflate(d); }, 120 + k * 110));   // (the glide first: the growth then knows to follow the bottom to its end)
+          log.appendChild(d); glideDown(360); inflate(d); }, Math.max(120, settled) + k * 110));   // (the glide first: the growth then knows to follow the bottom to its end)
         else { opts.forEach(d => log.appendChild(d)); if (at) log.scrollTop = log.scrollHeight; }
         scr._nudge = () => { if (reduce()) return; opts.forEach((d, k) => d.isConnected && !d.classList.contains("on") && d.animate?.([{ transform: "none" }, { transform: "scale(1.035)", offset: .35 }, { transform: "none" }], { duration: 420, delay: k * 70, easing: "cubic-bezier(.3,.7,.4,1)" })); };
       } else {
