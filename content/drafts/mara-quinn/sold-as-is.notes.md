@@ -57,3 +57,19 @@ Not family, partner or home: they're two old summer-job coworkers, and it's set 
 
 ## Where a voice note would help (only with the owner's yes)
 - Back Row: a 4-second voice note from Darcy. A roll-up door rattling, an old TV humming, and her whisper, "turn them off."
+
+## Round 2 changes (all 12 review fixes)
+1. **Choices are Toni's own texts:** `same` → "Darce, Labor Day was a Monday. The 3rd. It's on the 9/3 tape." / "Sounds right. Sell him the rest." Keeping quiet is now an active lie. Every other choice was already in Toni's voice.
+2. **The Monday fact now belongs to Toni.** Darcy's label message is labels only ("WK OF 6/4, WK OF 6/11. all summer"). Toni: "Payday Monday. He made us count the drawer twice." Darcy: "lol you remember the DRAWER…" (that sets up "you never remember anything" in Clocked Out). Darcy's 8/27 slip is now natural, and the reader has earned the clue. On `bluff`, "you were always better with dates" fits.
+3. **Police and the tape:** "the cops only ever asked for the bay cams. he told them the booth one was a dummy. I heard him. he didn't want anybody knowing he taped us count the drawer."
+4. **Cody is an adult:** the description says "a guy they worked with", and `start` adds "cody was 20, he'd be 38".
+5. **Timecards are punched, not written:** "half of yours I punched for you". Same as Always: "11:52. I punched it. your name, my hand on the lever".
+6. `swap`: "I've got the unit till they lock the gate at 9".
+7. **The Thanksgiving/pie "like always" ritual is cut** (too close to Half the Rent). It's now "so next time anybody asks, you'll remember it right. right?" / Toni: "Right." The same_end wallpaper went from cutlery to clipboard (the timecard), and heart stays. The Thanksgiving pie in the reader-role note above no longer applies.
+8. **Hook:** `start` 3 adds "I drove 2 hrs. I've been watching this auction list since march."
+9. **Description** now ends "And she knows exactly which tape she wants."
+10. **Phone trick on the `same` paths:** `swap` "nobody remembers it was the monday but me" is now `deleted: 3`, followed by the visible "how'd you know which night I meant. I said labor day weekend". Tricks per path: at most 2 (where>back>clocked), and the swap paths have 1.
+11. **Found Footage speed:** `quiet` Wendell: "'tarrant's? that's the missing kid car wash. people are gonna eat this up'". Found Footage (which also works for the bluff route): "'missing kid car wash, labor day 2007.' it's everywhere."
+12. Rule 8: no change, as the reviewer advised.
+
+Counts: start 17, and every path is 40 (3 taps). `messages` = the longest path, with taps. `--check` passes.
