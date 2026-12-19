@@ -53,3 +53,4 @@ Also drafted (Wren Ashby, 2026-12-19, revised 2026-12-19): A Clear Mile (id `cle
 Avoid catalog-wide (critic, 2026-12-19): a voice that speaks to the hero in the reader's voice (Two Knocks, Haunted, and Catch Trial's draft 1 nearly did it).
 Avoid for a while: transit settings (trains, stations, buses, subways) for all authors; for Wren: doubles with the hero's face, death omens of any kind, a figure in a window.
 Avoid for the next 3 stories (all authors): doubles, companions or presences beside the hero.
+Dex: no more 'help is N minutes out' countdowns for a while (5 in a row). Wren: next story with no mechanism and no rule at all.

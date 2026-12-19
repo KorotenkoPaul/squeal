@@ -9,7 +9,7 @@
 ## How the threat works (no entity: the logic of the quilt; each rule shown before the choice that uses it)
 1. Whoever sleeps under it walks: stopping cramps the calves; turning against the toes is "like walking into a wall" (`start`).
 2. You go where the toes point. Bundled crooked she swung north; hanging loose, or with nothing to steer by, she goes west (`start`).
-3. **The dose rule, one rule for all three sleepers:** a sleep under it sets you by the toes that lie on you. Jesse: one night, walked west in the morning (`start`). Ione: one night, the same. The next sleep under it sets you back by whatever's turned then, and after that it doesn't take again: "one sleep set me, one sleep sets me back" (`home` 2, `unpick` 7, `fetch` 5). Maribeth napped under it folded, only the scorched corner (the four that point out) over her legs, so she never walked; she just never settled (revealed in *Turkey Tracks*, readable from rule 3).
+3. **The dose rule, one rule for all three sleepers:** a sleep under it sets you by the toes that lie on you. Jesse: one night, walked west in the morning (`start`). Ione: one night, the same. The next sleep under it sets you back by whatever's turned then, and after that it doesn't take again: "it only listens twice. the first sleep sets you, the next one sets you back by whatever's turned, and after that it's done with you" (`home` 2, `unpick` 7; `fetch` 5: "it only listens twice, and that sleep's the second"). Maribeth napped under it folded, only the scorched corner (the four that point out) over her legs, so she never walked; she just never settled (revealed in *Turkey Tracks*, readable from rule 3).
 4. Getting it off you doesn't free you; Jesse left it on the bed (`start`, shown in `post`).
 5. Destroying it fixes nothing: what's set stays set. Hinted before the flare choice ("maybe then there's nothing left to turn me back", `fetch`) and in `rim_cut` ("it's not pulling now. it's just which way I am").
 6. The clock is physical: the quarry is three miles due west, 90-ft face, fence rusting since '09 (`start`); bloody slippers.
@@ -25,8 +25,8 @@
 
 ## Endings
 1. **Turkey Tracks** (good). All twenty toes in by sundown; she sleeps fourteen hours and stands still in her kitchen. Chill from rule 3: Maribeth napped under the burnt corner every summer and has moved fourteen times; "it only takes the twice. I'm sending it back to her toes-in anyway."
-2. **Never Settle** (mixed). The setting-back sleep came with four still out; turning the three good ones and sleeping again does nothing ("it only takes the twice"), and the burnt one crumbled. The price was stated at C3.
-3. **Gone West** (bad, alive). Reads right from all three routes: "after you drove me around the pit you couldn't hold me in the truck once you stopped for gas", and Lorne "went back for what was left of that quilt. There's nothing there. Not a thread." (ashes, the cut-out feet, or the top on Pickrell's post: all gone).
+2. **Never Settle** (mixed). The setting-back sleep came with four still out; turning the three good ones and sleeping again does nothing ("it only listens twice"), and the burnt one crumbled. The price was stated at C3.
+3. **Gone West** (bad, alive). Reads right from all three routes: "after you drove me around the pit you couldn't hold me in the truck once you stopped for gas", and Lorne "burned that quilt by the haul road, every scrap of it. The ashes were gone the next day. Not a thread." (on the fetch route that is the flare; on the rim routes he went back for it, the cut top or the top on Pickrell's post, and burned it himself).
 4. **Stoddard's Fence** (bad). The post gives (knock ×2), "it's", silence 8, Lorne at the gap. No body, no fall described.
 
 ## Phone tricks (4 in all; every path has at least 1)
@@ -45,3 +45,7 @@
 
 ## Ideas for later (paid, needs Pavel's "yes")
 - A video circle from Ione's hand: the quilt bundled under her arm, slippers going through stubble, the seam ripper working, and she never stops walking.
+
+## Acceptance fixes (2026-12-19)
+- "it only takes the twice" was never explained: `unpick` 7 now says it plainly ("it only listens twice. the first sleep sets you, the next one sets you back by whatever's turned, and after that it's done with you"), `fetch` 5 says "it only listens twice, and that sleep's the second", and both endings use "it only listens twice".
+- *Gone West*: Lorne's line is now "I burned that quilt by the haul road, every scrap of it. The ashes were gone the next day. Not a thread." It fits the flare on the fetch route and both rim routes.

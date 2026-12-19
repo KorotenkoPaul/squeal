@@ -62,6 +62,8 @@ COVER_FIX = {
     "toothache-tree": "temporary photo (same as The Doctor); needs its own cover",
     "pin-deck": "temporary photo (same as Something Borrowed); needs its own cover",
     "paraffin": "temporary photo (same as Slice); needs its own cover",
+    "wandering-foot": "temporary photo (same as The Doctor); needs its own cover",
+    "thirty-six-steps": "temporary photo (same as Shelter in Place); needs its own cover",
 }
 # Home grid order (2026-12-19, App Store re-audit #3): the stories where the reader chooses come first, then the rest;
 # in each group, stories whose cover is still temporary (COVER_FIX below) go to the end; otherwise by file name. Nothing
@@ -138,6 +140,8 @@ COVERS = {  # web/covers/*.jpg from the owner's "Messed images" folder
     "toothache-tree": "forest-path",   # temporary (2026-12-19), woods in fog, the coulee at dusk; no own cover yet
     "pin-deck": "parking-garage",   # temporary (2026-12-19), dark lot at night, the bowling alley lot off Highway 30; no own cover yet
     "paraffin": "half-lit-face",   # temporary (2026-12-19), a face half in shadow, the client who never looks up; no own cover yet
+    "wandering-foot": "forest-path",   # temporary (2026-12-19), a lone figure walking a misty path, feet that won't stop; no own cover yet
+    "thirty-six-steps": "smoke-head",   # temporary (2026-12-19), smoke filling the stairwell; no own cover yet
 }
 # content version: a short fingerprint of what the reader actually reads (messages, branches). When a story's
 # text changes, its version changes, and saved progress for the old text is reset (see prog() in the app).

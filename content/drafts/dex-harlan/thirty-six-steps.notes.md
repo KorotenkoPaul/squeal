@@ -3,7 +3,7 @@
 **Premise.** Tolland, Alabama (invented), the first Sunday in March, about 6:40 p.m. The Purcell Building (1911) has three floors of brick and a big open wooden stair through the middle. Floors 1–2 are a 60-booth antique mall, closed for the day; Hob Purcell, 84, lives on 3 with a walker. Roz Sorrell, a booth vendor, brings him supper on Sundays. A fire on the ground floor turns the open stair into a chimney; his detector screamed and he never heard it (hearing aids out). No villain: the fire is the threat and the clock.
 
 - **Left (hero):** Roz Sorrell, 41, sells vintage glassware in booth 22.
-- **Right (reader):** **Casey, Hob's old summer stock boy** (draft 1 had him as the grandson; changed so the reader is not a relative). Every summer through high school he stocked the booths and slept in Hob's spare room; now he's in Seattle, and Roz texts him a Sunday picture of Hob at supper. Everything he knows is from those summers: the back stair (36 steps, 18 to the second-floor landing), the brass key with tape, the vendors' brick, the fire escape and its sticky drop-ladder latch, the pry bar on two nails, and that Hob painted the bedroom window shut after his wife, Miss Inez, died (after Casey's summers, so no contradiction).
+- **Right (reader):** **Casey, Hob's old summer stock boy** (draft 1 had him as the grandson; changed so the reader is not a relative). Every summer through high school he stocked the booths and slept in Hob's spare room; now he's in Seattle, and Roz texts him a Sunday picture of Hob at supper. Everything he knows is from those summers: the back stair (36 steps, 18 to the second-floor landing), the brass key with tape, the vendors' brick, the fire escape and its sticky drop-ladder latch, the pry bar on two nails, and that Hob painted the bedroom window shut after his wife, Miss Maude, died (after Casey's summers, so no contradiction).
 - **Why texting:** Casey calls back right away and she can't answer: "every time I open my mouth I cough. type" (`start`). In the endings: "my voice is gone" (*All Out*), "still can't talk" (*Ladder Truck*, *Twelve Feet*). Mid-stair messages are sent at stops ("stopped. second floor landing").
 
 ## Rules of the danger (stated before each choice)
@@ -38,7 +38,7 @@
 - Fire realism (round-1 fixes): the window was painted after Casey's summers; one fire-escape landing (second floor) with the drop ladder; the volunteer is alone with no ladder and has radioed for one, so dropping is a last resort forced by a window going; no 36-step climb is skipped (the C2 fork is at the 18-step landing, and `escape_up` shows the climb); the draft rule is stated before the window choices and every route obeys it.
 - No unchosen reader line decides an outcome: Casey's lines only give facts from his summers.
 - Counts: 36 steps = 18 + 18; 9 keys; a 12-ft drop; 60 booths; Hob is 84 and has lived there since 1961 (sixty-five years). The same numbers everywhere.
-- Invented names (all grepped, unused): Roz Sorrell, Hob Purcell, Casey, Inez, Tolland, the Purcell Building. No brands.
+- Invented names (all grepped, unused): Roz Sorrell, Hob Purcell, Casey, Maude (was Inez; renamed 2026-12-19, too close to Ines in No Photography), Tolland, the Purcell Building. No brands.
 - No children, nothing sexual, no romance. Fear 4: smoke, an injury, a ventilator, all off-page.
 
 ## Ideas for later (paid, needs Pavel's "yes")
