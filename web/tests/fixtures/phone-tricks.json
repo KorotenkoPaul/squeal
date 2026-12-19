@@ -1,0 +1,32 @@
+{
+  "id": "fx-phone-tricks",
+  "title": "Two Knocks (fixture)",
+  "author": "Test fixture",
+  "genre": "horror",
+  "fear": 3,
+  "description": "A test fixture, not a story of the catalogue: the opening of Two Knocks with every phone trick in it (a knock, a deleted message, a silence, a missed call). Used by web/tests/tricks.js only.",
+  "parts": [
+    {
+      "prologue": "Lily and Sam have had a secret knock since they were kids: two quick taps, nothing more.",
+      "left": "Lily",
+      "right": "Sam",
+      "wallpaper": ["door", "key", "moon", "clock"],
+      "messages": [
+        {"from": "Lily", "text": "Sam, are you awake?"},
+        {"from": "Sam", "text": "barely. it's 3am. what's wrong"},
+        {"from": "Lily", "text": "someone just knocked on my door. twice.", "knock": 2},
+        {"from": "Lily", "text": "our knock."},
+        {"from": "Sam", "text": "Lil, I'm at home. I'm in bed."},
+        {"from": "Lily", "text": "he says he's you", "deleted": 2},
+        {"from": "Sam", "text": "Lily? what did you delete"},
+        {"from": "Lily", "silence": 2, "knock": 1},
+        {"from": "Sam", "text": "Lily."},
+        {"from": "Lily", "call": "missed"},
+        {"from": "Sam", "text": "I can't talk, they'll hear me. type."},
+        {"from": "Sam", "call": "missed", "haptic": false},
+        {"from": "Sam", "text": "never mind", "deleted": true},
+        {"from": "Lily", "text": "it stopped knocking."}
+      ]
+    }
+  ]
+}

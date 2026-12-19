@@ -7,12 +7,23 @@ SRC = ROOT / "content" / "stories" / "en"
 # One file per story, all in the same shape (see content/STORY_FORMAT.md):
 # id, title, author, genre, fear, description (preview), [interactive, featured],
 # parts: [{prologue (chat intro), left, right, wallpaper, messages | start + nodes + messages}]
-import re as _re
+import re as _re, sys as _sys
 LANGS = ["en", "de", "fr", "es", "ru"]
+# `python3 web/build.py --check some-story.json`: one story file goes through the same guards as the catalogue (no
+# cover, no translations needed) and, if it is sound, is printed in the app's shape — nothing is written. The tests use
+# it for a story that is not in the catalogue (web/tests/fixtures/phone-tricks.json).
+CHECK = Path(_sys.argv[2]).resolve() if len(_sys.argv) > 2 and _sys.argv[1] == "--check" else None
+# Phone tricks (2026-12-19, content/STORY_FORMAT.md): a message that is a missed call or a silence has no words of its
+# own — the app gets an empty text, so everything that measures a message keeps working.
+def _norm(msgs):
+  return [dict(m, text=m.get("text", "")) if ("call" in m or "silence" in m or "deleted" in m) else m for m in msgs]
 def load(lang):
   out = []
-  for _f in sorted((ROOT / "content" / "stories" / lang).glob("*.json"), key=lambda f: (f.stem != "nobodys-home", f.stem)):
+  for _f in ([CHECK] if CHECK else sorted((ROOT / "content" / "stories" / lang).glob("*.json"), key=lambda f: (f.stem != "nobodys-home", f.stem))):
     d = json.loads(_f.read_text())
+    for p in d["parts"]:
+      p["messages"] = _norm(p["messages"])
+      for nd in (p.get("nodes") or {}).values(): nd["messages"] = _norm(nd["messages"])
     out.append({"id": d["id"], "title": d["title"], "description": d["description"], "genre": d["genre"],
                     "author": d.get("author", ""), "fear": d["fear"], **{k: True for k in ("interactive", "featured") if d.get(k)},
                     "episodes": [{"left": p["left"], "right": p["right"], "prologue": p["prologue"], "messages": p["messages"],
@@ -96,7 +107,7 @@ for st in stories:
 # to the story, not the language, so the version, cover and cover note come from the English original
 import subprocess, sys
 ALL = {"en": stories}
-for lang in LANGS[1:]:
+for lang in ([] if CHECK else LANGS[1:]):
     if not (ROOT / "content" / "stories" / lang).exists(): continue
     r = subprocess.run([sys.executable, str(ROOT / "content" / "check_translations.py"), lang], capture_output=True, text=True)
     bad = [l for l in r.stdout.splitlines() if r.returncode and not l.endswith(": missing")]   # not translated yet: English is shown
@@ -107,6 +118,32 @@ for lang in LANGS[1:]:
 # name glued to the message, unknown speakers, empty lines). The build stops and says where.
 import re
 problems = []
+# Phone tricks (2026-12-19): the four message kinds that only a phone can play — see content/STORY_FORMAT.md
+def trick_problems(m, ep):
+    out = []
+    known = {"from", "text", "voice", "video", "dur", "deleted", "call", "haptic", "silence", "knock"}
+    if set(m) - known: out.append("unknown fields %s" % sorted(set(m) - known))
+    whole = lambda v: isinstance(v, int) and not isinstance(v, bool)
+    kinds = [k for k in ("voice", "video", "call", "silence", "deleted") if m.get(k) or k in m]
+    if len(kinds) > 1: out.append("a message can be only one of %s" % ", ".join(kinds))
+    if "deleted" in m:
+        d = m["deleted"]
+        if not (d is True or (isinstance(d, (int, float)) and not isinstance(d, bool) and 1 <= d <= 10)):
+            out.append("deleted must be true or the seconds the message stays readable, 1-10 (%r)" % (d,))
+        if not str(m.get("text", "")).strip(): out.append("a deleted message needs the text that is shown before it goes")
+        elif len(m["text"]) > 80: out.append("a deleted message is short, 80 letters at most (%d): the reader must manage to read it" % len(m["text"]))
+    if "call" in m:
+        if m["call"] != "missed": out.append("call must be \"missed\" (%r)" % (m["call"],))
+        if str(m.get("text", "")).strip(): out.append("a missed call has no text: the app writes the line itself, in the reader's language")
+    if "haptic" in m and not (m.get("call") and isinstance(m["haptic"], bool)): out.append("haptic (true/false) belongs to a missed call only")
+    if "silence" in m:
+        if not (whole(m["silence"]) and 1 <= m["silence"] <= 10): out.append("silence must be whole seconds, 1-10 (%r)" % (m["silence"],))
+        if m.get("from") != ep["left"]: out.append("a silence is the other side's (from must be %r): it is their \"typing…\" that stops" % ep["left"])
+        if str(m.get("text", "")).strip(): out.append("a silence has no text")
+    if "knock" in m:
+        if not (whole(m["knock"]) and 1 <= m["knock"] <= 5): out.append("knock must be the number of knocks, 1-5 (%r)" % (m["knock"],))
+        if m.get("voice") or m.get("video") or m.get("call"): out.append("a knock goes with a text message or a silence")
+    return out
 # doodle names must exist in the app's library (DOODLE in template.html)
 _doodles = set(_re.findall(r"^  ([a-z]+): '", (ROOT / "web" / "template.html").read_text().split("const DOODLE")[1].split("};")[0], _re.M))
 for st in stories:
@@ -128,7 +165,8 @@ for st in [s for l in ALL.values() for s in l]:
             t, at = m["text"], "%s part %d message %d" % (st["id"], k + 1, n + 1)
             if m["from"] not in who:
                 problems.append("%s: unknown speaker %r" % (at, m["from"]))
-            if not t.strip():
+            problems += ["%s: %s" % (at, x) for x in trick_problems(m, ep)]
+            if not t.strip() and not ("call" in m or "silence" in m or "deleted" in m):   # (those three say it in their own words, above)
                 problems.append("%s: empty text" % at)
             if m.get("video") and not (0 < m.get("dur", 0) <= 10):
                 problems.append("%s: video message must be 1-10 s long (dur=%r)" % (at, m.get("dur")))
@@ -152,18 +190,22 @@ for st in [s for l in ALL.values() for s in l]:
 # Guard (2026-11-13): the story's shape — anything here would crash or silently misbehave in the app
 _ids = [st["id"] for st in stories]
 for i in set(x for x in _ids if _ids.count(x) > 1): problems.append("duplicate story id %r" % i)
-for _f in (ROOT / "content" / "stories" / "en").glob("*.json"):
+for _f in ([] if CHECK else (ROOT / "content" / "stories" / "en").glob("*.json")):
     if json.loads(_f.read_text())["id"] != _f.stem: problems.append("%s: id does not match the file name" % _f.name)
 for st in stories:
     if st["genre"] not in ("horror", "thriller", "romance"): problems.append("%s: unknown genre %r" % (st["id"], st["genre"]))
     if not (isinstance(st["fear"], int) and 1 <= st["fear"] <= 5): problems.append("%s: fear must be a whole number 1-5 (%r)" % (st["id"], st["fear"]))
-    if st["id"] not in COVERS: problems.append("%s: no cover in COVERS" % st["id"])
+    if CHECK: pass
+    elif st["id"] not in COVERS: problems.append("%s: no cover in COVERS" % st["id"])
     elif not (ROOT / "web" / "covers" / ("%s.jpg" % COVERS[st["id"]])).exists(): problems.append("%s: cover file missing" % st["id"])
     if not st["episodes"]: problems.append("%s: no parts" % st["id"])
     for k, ep in enumerate(st["episodes"]):
         at = "%s part %d" % (st["id"], k + 1)
         if ep["left"] == ep["right"]: problems.append("%s: left and right are the same speaker" % at)
         if not ep["messages"]: problems.append("%s: no messages" % at)
+        for _nm, _ms in [("part", ep["messages"])] + [("branch %r" % _k, _nd["messages"]) for _k, _nd in (ep.get("nodes") or {}).items()]:
+            for _a, _b in zip(_ms, _ms[1:]):
+                if _a.get("silence") and _b.get("silence"): problems.append("%s %s: two silences in a row — make it one longer silence" % (at, _nm))
         for m in ep["messages"] + [m for nd in (ep.get("nodes") or {}).values() for m in nd["messages"]]:
             if "dur" in m and not isinstance(m["dur"], int): problems.append("%s: dur must be whole seconds (%r)" % (at, m["dur"]))
             if m.get("voice") and m.get("video"): problems.append("%s: a message is both voice and video" % at)
@@ -243,6 +285,8 @@ for lang, lst in ALL.items():
                 node["messages"] = [dict(m, text=typeset(m["text"], lang)) for m in node["messages"]]
                 if node.get("choices"): node["choices"] = [dict(c, text=typeset(c["text"], lang)) for c in node["choices"]]
 
+if CHECK:
+    print(json.dumps(ALL["en"][0], ensure_ascii=False)); raise SystemExit(0)
 html = (ROOT / "web" / "template.html").read_text().replace("/*STORIES*/{}", json.dumps(ALL, ensure_ascii=False))
 (ROOT / "web" / "squeal-preview.html").write_text(html)
 print(len(stories), "stories in", len(ALL), "languages (" + ", ".join(ALL) + "),", len(html) // 1024, "KB")
