@@ -40,6 +40,8 @@ COVER_FIX = {
     "held-momentarily": "temporary photo (same as Last Train Out); needs its own cover",
     "asked-nothing": "temporary photo (same as Haunted); needs its own cover",
     "half-the-rent": "temporary photo (same as Unwanted Guest); needs its own cover",
+    "pilot-light": "temporary photo (same as Shelter in Place); needs its own cover",
+    "room-of-origin": "temporary photo (same as Nobody's Home); needs its own cover",
 }
 # Home grid order (2026-12-19, App Store re-audit #3): the stories where the reader chooses come first, then the rest;
 # in each group, stories whose cover is still temporary (COVER_FIX below) go to the end; otherwise by file name. Nothing
@@ -94,6 +96,8 @@ COVERS = {  # web/covers/*.jpg from the owner's "Messed images" folder
     "held-momentarily": "night-train",   # temporary (2026-12-19), train in the dark / tunnel mood; no own cover yet
     "asked-nothing": "foggy-cabin",   # temporary (2026-12-19), lonely snowed-in hall mood; no own cover yet
     "half-the-rent": "behind-blinds",   # temporary (2026-12-19), someone watching from behind blinds; no own cover yet
+    "pilot-light": "smoke-head",   # temporary (2026-12-19), gas / smoke mood; no own cover yet
+    "room-of-origin": "legs-doorway",   # temporary (2026-12-19), a doorway in a dark house; no own cover yet
 }
 # content version: a short fingerprint of what the reader actually reads (messages, branches). When a story's
 # text changes, its version changes, and saved progress for the old text is reset (see prog() in the app).

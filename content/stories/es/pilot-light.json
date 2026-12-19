@@ -1,0 +1,683 @@
+{
+  "id": "pilot-light",
+  "title": "Llama piloto",
+  "author": "Dex Harlan",
+  "genre": "thriller",
+  "fear": 2,
+  "description": "Mediodía en la plaza del juzgado de Merritt Springs, Texas: doce food trucks, un cheque gordo, y a la una en punto todas las planchas se encienden a la vez, en directo en el Canal 6. Sol Treviño necesita ese cheque o el banco se queda con su camión. Entonces huele a gas, y la manguera que le puso su proveedor de propano el martes tiene un corte limpio y reciente.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Sol Treviño lleva tres años con Sol's Birria, un camión de tacos, y va dos cuotas atrasada. El Food Truck Throwdown de Merritt Springs paga 15.000 dólares al primer puesto y 10.000 al segundo. Mack Odom le llena los tanques de gas y le arregla las líneas desde su primera semana. Este sábado está a cuarenta millas al sur, en su ruta, rellenando tanques de ranchos.",
+      "left": "Sol",
+      "right": "Mack",
+      "wallpaper": [
+        "cutlery",
+        "clock",
+        "camera"
+      ],
+      "wallpaperEndings": {
+        "pilot": [
+          "star",
+          "magnifier"
+        ],
+        "live": [
+          "bandage",
+          "sms"
+        ],
+        "eighty_six": [
+          "receipt",
+          "dollar"
+        ],
+        "hero": [
+          "gift",
+          "people"
+        ]
+      },
+      "start": "start",
+      "messages": [
+        {
+          "from": "Sol",
+          "text": "mack. huele a gas. MUCHÍSIMO"
+        },
+        {
+          "from": "Mack",
+          "call": "missed"
+        },
+        {
+          "from": "Sol",
+          "text": "no oigo nada, 12 generadores y megafonía. ESCRÍBEME"
+        },
+        {
+          "from": "Mack",
+          "text": "Cierra la válvula del tanque. A la derecha, hasta el fondo. Apaga el generador. No toques ningún interruptor, no enciendas nada."
+        },
+        {
+          "from": "Sol",
+          "text": "cerrada. generador apagado. el olor baja. lo peor era debajo del camión junto a la rueda trasera"
+        },
+        {
+          "from": "Mack",
+          "text": "Mira la manguera corta del tanque al regulador. La puse el martes."
+        },
+        {
+          "from": "Sol",
+          "text": "la tuerca del extremo está dos vueltas floja. y hay un corte por debajo de la manguera. limpio. de cúter"
+        },
+        {
+          "from": "Mack",
+          "text": "Esa tuerca no se afloja sola. La apreté yo mismo. Alguien hizo eso."
+        },
+        {
+          "from": "Mack",
+          "text": "Y lo cortaron por debajo, donde nadie mira. Por ahí sale a toda la presión del tanque. El propano pesa más que el aire. Se acumula debajo del camión y espera una llama."
+        },
+        {
+          "from": "Sol",
+          "text": "no soy solo yo. a las 10 al camión de dumplings se le murió el generador, el tipo del Canal 6 dice que azúcar en el depósito. a las 11 al camión de gofres le pincharon dos ruedas"
+        },
+        {
+          "from": "Sol",
+          "text": "y Dwayne, el de Big Dwayne BBQ, estacionado justo al lado, no para de reírse. «ustedes no llegan a la una.» qué gracioso"
+        },
+        {
+          "from": "Mack",
+          "text": "Lo del azúcar en el depósito es de película. Ni siquiera se disuelve. ¿Qué pasa a la una?"
+        },
+        {
+          "from": "Sol",
+          "text": "todas las planchas de la plaza se encienden a la vez, en directo en el Canal 6, toda la plaza cuenta hacia atrás. hasta entonces los quemadores se quedan fríos, vendemos bebidas frías y esperamos. regla de Carla, es por la toma. si no enciendes a la una, no te juzgan"
+        },
+        {
+          "from": "Sol",
+          "text": "si no quedo entre los 3 primeros, el banco se lleva mi camión el 1 de noviembre. 11:58. Arlo fue por hielo. puedo ir con Carla, ella organiza esto. o lo arreglo callada y miro quién vuelve a revisar su trabajo"
+        },
+        {
+          "from": "Mack",
+          "text": "Díselo a Carla. Que revisen todos los tanques de la plaza antes de la una."
+        },
+        {
+          "from": "Sol",
+          "text": "se lo dije. se puso blanca. está por radio diciéndole a cada camión que revise sus tanques. puse la manguera de repuesto, prueba de jabón limpia"
+        },
+        {
+          "from": "Sol",
+          "text": "pero la una no la mueve. el Canal 6 tiene el horario. su productor, Travis, dice que su equipo ayudará a revisar. camión por camión, cámara grabando. su «detector de gas» es el micrófono peludo"
+        },
+        {
+          "from": "Mack",
+          "text": "Travis. ¿Ese es el del Canal 6 que dijo lo del azúcar?"
+        },
+        {
+          "from": "Sol",
+          "text": "…sí. y estaban grabando a la señora de los dumplings cuando se le murió. y a las 11:20 me sacó al frente para una «toma de llegada» mientras su camarógrafo Ricky se iba por detrás a «revisar un cable»"
+        },
+        {
+          "from": "Sol",
+          "text": "12:38. Dwayne se acaba de asomar a mi ventanilla. las dos manos en mi mostrador. «alguien le está contando cuentos a Carla, vecina. los que cuentan cuentos no llegan a la una.» sonriendo todo el rato"
+        },
+        {
+          "from": "Mack",
+          "text": "¿Sigue ahí?"
+        },
+        {
+          "from": "Sol",
+          "text": "se fue. 12:41. el equipo está ahora en su camión. Arlo volvió con el hielo, está preparando"
+        },
+        {
+          "from": "Mack",
+          "text": "Deja a Arlo en el camión. Sigue al equipo y grábalos."
+        },
+        {
+          "from": "Sol",
+          "text": "los sigo. teléfono arriba como si grabara a la gente. se saltaron tres camiones y se fueron directo detrás de la camioneta. Travis y Ricky. estoy detrás de la carpa de las palomitas"
+        },
+        {
+          "from": "Sol",
+          "text": "LO TENGO en video"
+        },
+        {
+          "from": "Mack",
+          "text": "¿Qué dijeron?"
+        },
+        {
+          "from": "Sol",
+          "text": "Travis: «lo arregló.» Ricky: «pues lo vuelvo a cortar a las 12:58, justo antes de la cuenta.» Travis: «mantén a Dwayne de su lado, él es la toma»"
+        },
+        {
+          "from": "Sol",
+          "text": "12:54. Dwayne me acaba de agarrar del brazo. «¡Sol! ven a probar mi salsa nueva.» aprieta. no me suelta"
+        },
+        {
+          "from": "Sol",
+          "text": "me solté. Arlo está solo en el camión y nunca mira el teléfono cuando trabaja"
+        },
+        {
+          "from": "Mack",
+          "text": "Ricky corta a las 12:58. Cuatro minutos. Carla está en el escenario con la megafonía y el ayudante del sheriff."
+        },
+        {
+          "from": "Mack",
+          "text": "Corre con el video a Carla. Que cancele la cuenta atrás."
+        },
+        {
+          "from": "Sol",
+          "text": "Carla por la megafonía, muy seria: «NADIE ENCIENDE. TANQUES CERRADOS.» toda la plaza se quedó callada"
+        },
+        {
+          "from": "Sol",
+          "text": "el ayudante sacó a Ricky de debajo de mi camión. cúter en la mano. manguera cortada otra vez, en el mismo sitio"
+        },
+        {
+          "from": "Mack",
+          "text": "¿Arlo?"
+        },
+        {
+          "from": "Sol",
+          "text": "bien. ya tenía el encendedor en la mano. Travis le dice al ayudante que apenas conoce a Ricky. la bolsa de la cámara de Ricky dice otra cosa"
+        },
+        {
+          "from": "Sol",
+          "text": "lista de tomas impresa. «12:59 ROYCE en cuadro con extintor. 1:00 LLAMARADA, Sol's Birria. 1:01 ROYCE salva a su vecina.»"
+        },
+        {
+          "from": "Mack",
+          "text": "Dwayne estaba metido."
+        },
+        {
+          "from": "Sol",
+          "text": "1.500 dólares y su propio segmento de cocina. le dijo al ayudante que creía que sería «un fueguito»."
+        },
+        {
+          "from": "Sol",
+          "text": "Carla volvió a encender toda la plaza a la 1:20. los jueces pasaron a la 1:30. quedé segunda. 10.000 dólares. el camión sigue siendo mío"
+        },
+        {
+          "from": "Sol",
+          "text": "y Mack. Dwayne ganó mejor brisket antes de que se lo llevaran. los jueces discuten si se queda con el trofeo"
+        }
+      ],
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "mack. huele a gas. MUCHÍSIMO"
+            },
+            {
+              "from": "Mack",
+              "call": "missed"
+            },
+            {
+              "from": "Sol",
+              "text": "no oigo nada, 12 generadores y megafonía. ESCRÍBEME"
+            },
+            {
+              "from": "Mack",
+              "text": "Cierra la válvula del tanque. A la derecha, hasta el fondo. Apaga el generador. No toques ningún interruptor, no enciendas nada."
+            },
+            {
+              "from": "Sol",
+              "text": "cerrada. generador apagado. el olor baja. lo peor era debajo del camión junto a la rueda trasera"
+            },
+            {
+              "from": "Mack",
+              "text": "Mira la manguera corta del tanque al regulador. La puse el martes."
+            },
+            {
+              "from": "Sol",
+              "text": "la tuerca del extremo está dos vueltas floja. y hay un corte por debajo de la manguera. limpio. de cúter"
+            },
+            {
+              "from": "Mack",
+              "text": "Esa tuerca no se afloja sola. La apreté yo mismo. Alguien hizo eso."
+            },
+            {
+              "from": "Mack",
+              "text": "Y lo cortaron por debajo, donde nadie mira. Por ahí sale a toda la presión del tanque. El propano pesa más que el aire. Se acumula debajo del camión y espera una llama."
+            },
+            {
+              "from": "Sol",
+              "text": "no soy solo yo. a las 10 al camión de dumplings se le murió el generador, el tipo del Canal 6 dice que azúcar en el depósito. a las 11 al camión de gofres le pincharon dos ruedas"
+            },
+            {
+              "from": "Sol",
+              "text": "y Dwayne, el de Big Dwayne BBQ, estacionado justo al lado, no para de reírse. «ustedes no llegan a la una.» qué gracioso"
+            },
+            {
+              "from": "Mack",
+              "text": "Lo del azúcar en el depósito es de película. Ni siquiera se disuelve. ¿Qué pasa a la una?"
+            },
+            {
+              "from": "Sol",
+              "text": "todas las planchas de la plaza se encienden a la vez, en directo en el Canal 6, toda la plaza cuenta hacia atrás. hasta entonces los quemadores se quedan fríos, vendemos bebidas frías y esperamos. regla de Carla, es por la toma. si no enciendes a la una, no te juzgan"
+            },
+            {
+              "from": "Sol",
+              "text": "si no quedo entre los 3 primeros, el banco se lleva mi camión el 1 de noviembre. 11:58. Arlo fue por hielo. puedo ir con Carla, ella organiza esto. o lo arreglo callada y miro quién vuelve a revisar su trabajo"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Díselo a Carla. Que revisen todos los tanques de la plaza antes de la una.",
+              "next": "carla"
+            },
+            {
+              "text": "No se lo digas a nadie. Arréglalo callada y mira quién vuelve.",
+              "next": "quiet"
+            }
+          ]
+        },
+        "carla": {
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "se lo dije. se puso blanca. está por radio diciéndole a cada camión que revise sus tanques. puse la manguera de repuesto, prueba de jabón limpia"
+            },
+            {
+              "from": "Sol",
+              "text": "pero la una no la mueve. el Canal 6 tiene el horario. su productor, Travis, dice que su equipo ayudará a revisar. camión por camión, cámara grabando. su «detector de gas» es el micrófono peludo"
+            },
+            {
+              "from": "Mack",
+              "text": "Travis. ¿Ese es el del Canal 6 que dijo lo del azúcar?"
+            },
+            {
+              "from": "Sol",
+              "text": "…sí. y estaban grabando a la señora de los dumplings cuando se le murió. y a las 11:20 me sacó al frente para una «toma de llegada» mientras su camarógrafo Ricky se iba por detrás a «revisar un cable»"
+            },
+            {
+              "from": "Sol",
+              "text": "12:38. Dwayne se acaba de asomar a mi ventanilla. las dos manos en mi mostrador. «alguien le está contando cuentos a Carla, vecina. los que cuentan cuentos no llegan a la una.» sonriendo todo el rato"
+            },
+            {
+              "from": "Mack",
+              "text": "¿Sigue ahí?"
+            },
+            {
+              "from": "Sol",
+              "text": "se fue. 12:41. el equipo está ahora en su camión. Arlo volvió con el hielo, está preparando"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Deja a Arlo en el camión. Sigue al equipo y grábalos.",
+              "next": "film"
+            },
+            {
+              "text": "Quédate en tu camión. Que nadie se acerque a ese tanque.",
+              "next": "guard"
+            }
+          ]
+        },
+        "quiet": {
+          "messages": [
+            {
+              "from": "Mack",
+              "text": "Bien. Tienes la manguera de repuesto en el cajón lateral. La que te obligué a comprar."
+            },
+            {
+              "from": "Sol",
+              "text": "la tengo. cambiando. la tuerca se me resbala, me tiemblan las manos"
+            },
+            {
+              "from": "Mack",
+              "text": "Ajustada a mano, luego un cuarto de vuelta. Abre la válvula despacio. Agua con jabón en los dos extremos. Si hay burbujas, hay fuga."
+            },
+            {
+              "from": "Sol",
+              "text": "sin burbujas. sin olor. ok. estoy en la ventanilla vendiendo aguas frescas como si nada"
+            },
+            {
+              "from": "Sol",
+              "text": "12:28. el camarógrafo del Canal 6, Ricky, acaba de meterse detrás de mi camión solo. se puso de rodillas y olfateó debajo. luego puso cara de confundido"
+            },
+            {
+              "from": "Mack",
+              "text": "Confundido porque no olió nada y esperaba algo."
+            },
+            {
+              "from": "Sol",
+              "text": "ahora está en mi ventanilla. pidió una horchata. abrió el popote con un cúter. despacio. mirándome fijo. «¿hoy no hueles nada raro, chef?»"
+            },
+            {
+              "from": "Sol",
+              "text": "le dije que solo el brisket de anoche de Dwayne. me dijo «dale tiempo.» 12:34, se fue directo a la camioneta del Canal 6"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Ve y pregúntale qué hacía Ricky debajo de tu camión.",
+              "next": "confront"
+            },
+            {
+              "text": "Quédate quieta. Que crean que sigue saliendo gas.",
+              "next": "bait"
+            }
+          ]
+        },
+        "film": {
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "los sigo. teléfono arriba como si grabara a la gente. se saltaron tres camiones y se fueron directo detrás de la camioneta. Travis y Ricky. estoy detrás de la carpa de las palomitas"
+            },
+            {
+              "from": "Sol",
+              "text": "LO TENGO en video"
+            },
+            {
+              "from": "Mack",
+              "text": "¿Qué dijeron?"
+            },
+            {
+              "from": "Sol",
+              "text": "Travis: «lo arregló.» Ricky: «pues lo vuelvo a cortar a las 12:58, justo antes de la cuenta.» Travis: «mantén a Dwayne de su lado, él es la toma»"
+            },
+            {
+              "from": "Sol",
+              "text": "12:54. Dwayne me acaba de agarrar del brazo. «¡Sol! ven a probar mi salsa nueva.» aprieta. no me suelta"
+            },
+            {
+              "from": "Sol",
+              "text": "me solté. Arlo está solo en el camión y nunca mira el teléfono cuando trabaja"
+            },
+            {
+              "from": "Mack",
+              "text": "Ricky corta a las 12:58. Cuatro minutos. Carla está en el escenario con la megafonía y el ayudante del sheriff."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Corre con el video a Carla. Que cancele la cuenta atrás.",
+              "next": "pilot"
+            },
+            {
+              "text": "Vuelve corriendo al camión. Revisa la manguera y ponte tú en la plancha.",
+              "next": "live"
+            }
+          ]
+        },
+        "guard": {
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "en el camión. puerta de atrás cerrada. Arlo preparando, yo del lado del tanque"
+            },
+            {
+              "from": "Sol",
+              "text": "Dwayne acaba de aparecer en mi ventanilla con un plato de brisket. «ofrenda de paz, vecina.» en tres años nunca me trajo ni una servilleta"
+            },
+            {
+              "from": "Sol",
+              "text": "espera. por qué Dwayne",
+              "deleted": 2
+            },
+            {
+              "from": "Mack",
+              "text": "¿Sol? ¿Qué borraste?"
+            },
+            {
+              "from": "Sol",
+              "text": "nada. ahora Travis también está en la ventanilla. entrevista rápida, el teléfono en mi cara. dice que Ricky está «sacando un plano general desde detrás de los camiones»"
+            },
+            {
+              "from": "Mack",
+              "text": "Detrás de los camiones es donde está tu tanque."
+            },
+            {
+              "from": "Sol",
+              "text": "12:54. algo raspa debajo del camión. Dwayne habla más fuerte. Carla está a dos camiones con el ayudante del sheriff"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Cierra la válvula del tanque. No enciendas a la una, cueste lo que cueste.",
+              "next": "eighty_six"
+            },
+            {
+              "text": "Sal por atrás. Agárralo en el acto y grítale a Carla.",
+              "next": "pilot"
+            }
+          ]
+        },
+        "confront": {
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "fui sonriendo. sonreír se me da genial. Ricky dice que estaba «revisando el recorrido del cable». no hay cables detrás de mi camión, Mack"
+            },
+            {
+              "from": "Sol",
+              "text": "luego Travis puso la gran sonrisa. «¡Sol! Nos encantaría que fueras nuestro camión estrella a la una. Cámara del héroe directo en tu plancha. Chica del pueblo, con el banco encima. Gran historia.»"
+            },
+            {
+              "from": "Sol",
+              "text": "cómo sabe lo del banco"
+            },
+            {
+              "from": "Mack",
+              "text": "Cree que tu manguera sigue cortada. Quiere su cámara encima cuando enciendas."
+            },
+            {
+              "from": "Sol",
+              "text": "y Dwayne se queda la segunda cámara. «el vecino salta a ayudar.» lo dijo de verdad. 12:44"
+            },
+            {
+              "from": "Mack",
+              "text": "Si le dices que no, busca otro camión. Si le dices que sí, su cámara está en ti y en nadie más."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Dile que sí. Y luego no enciendas. Que su cámara no grabe nada.",
+              "next": "hero"
+            },
+            {
+              "text": "Dile que no. Cuéntaselo todo a Carla y mantén el tanque cerrado.",
+              "next": "eighty_six"
+            }
+          ]
+        },
+        "bait": {
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "me quedo. manguera arreglada, tanque abierto, vendiendo aguas frescas como tonta. prueba de jabón dos veces, sin burbujas"
+            },
+            {
+              "from": "Sol",
+              "text": "12:40. Travis acaba de venir a mi ventanilla. «¡Sol! Nos encantaría que fueras nuestro camión estrella a la una. Cámara del héroe directo en tu plancha.» luego miró debajo de mi camión. y sonrió"
+            },
+            {
+              "from": "Sol",
+              "text": "dice que Dwayne se queda la otra cámara. «el vecino salta a ayudar.» 12:46. y Ricky no está con él. no he visto a Ricky desde la camioneta"
+            },
+            {
+              "from": "Mack",
+              "text": "Si no enciendes, sabe que lo arreglaste y prueba otra cosa. Si enciendes, cree que su truco falló y tú sales en la tele cocinando."
+            },
+            {
+              "from": "Mack",
+              "text": "Y si Ricky vuelve a meterse ahí abajo, lo vas a oler antes de encender. Tu nariz funciona."
+            },
+            {
+              "from": "Mack",
+              "text": "Tú decides, chef."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Enciende a la una como si nada. Lo arreglaste.",
+              "next": "live"
+            },
+            {
+              "text": "A la una, cierra el tanque y grita a todos que esperen.",
+              "next": "hero"
+            }
+          ]
+        },
+        "pilot": {
+          "ending": "Llama piloto",
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "Carla por la megafonía, muy seria: «NADIE ENCIENDE. TANQUES CERRADOS.» toda la plaza se quedó callada"
+            },
+            {
+              "from": "Sol",
+              "text": "el ayudante sacó a Ricky de debajo de mi camión. cúter en la mano. manguera cortada otra vez, en el mismo sitio"
+            },
+            {
+              "from": "Mack",
+              "text": "¿Arlo?"
+            },
+            {
+              "from": "Sol",
+              "text": "bien. ya tenía el encendedor en la mano. Travis le dice al ayudante que apenas conoce a Ricky. la bolsa de la cámara de Ricky dice otra cosa"
+            },
+            {
+              "from": "Sol",
+              "text": "lista de tomas impresa. «12:59 ROYCE en cuadro con extintor. 1:00 LLAMARADA, Sol's Birria. 1:01 ROYCE salva a su vecina.»"
+            },
+            {
+              "from": "Mack",
+              "text": "Dwayne estaba metido."
+            },
+            {
+              "from": "Sol",
+              "text": "1.500 dólares y su propio segmento de cocina. le dijo al ayudante que creía que sería «un fueguito»."
+            },
+            {
+              "from": "Sol",
+              "text": "Carla volvió a encender toda la plaza a la 1:20. los jueces pasaron a la 1:30. quedé segunda. 10.000 dólares. el camión sigue siendo mío"
+            },
+            {
+              "from": "Sol",
+              "text": "y Mack. Dwayne ganó mejor brisket antes de que se lo llevaran. los jueces discuten si se queda con el trofeo"
+            }
+          ]
+        },
+        "live": {
+          "ending": "En directo a la una",
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "12:56. revisé la manguera, por debajo también. bien. aquí arriba no huele. estoy en la plancha, Arlo en la ventanilla"
+            },
+            {
+              "from": "Sol",
+              "text": "toda la plaza contando. DIEZ. NUEVE."
+            },
+            {
+              "from": "Sol",
+              "silence": 5
+            },
+            {
+              "from": "Mack",
+              "text": "¿Sol? Contéstame."
+            },
+            {
+              "from": "Sol",
+              "text": "ok. estoy bien. casi"
+            },
+            {
+              "from": "Sol",
+              "text": "un gran fogonazo naranja debajo del camión. sin toldo, sin cejas. el brazo derecho rojo hasta el codo. Arlo está bien, estaba en la ventanilla. nadie más salió herido"
+            },
+            {
+              "from": "Sol",
+              "text": "el jefe de bomberos dice corte reciente, mismo sitio. tuvo que ser justo antes de la cuenta. a toda presión, todo estaba en el suelo antes de que yo oliera nada"
+            },
+            {
+              "from": "Sol",
+              "text": "Dwayne ya tenía un extintor encima antes de que nadie se moviera. el Canal 6 lo ha pasado seis veces. lo ponen en cámara lenta cuando llega corriendo"
+            },
+            {
+              "from": "Sol",
+              "text": "y Travis le dijo al reportero «parece una manguera de propano en mal estado.» Mack. tu nombre está en mi tanque"
+            }
+          ]
+        },
+        "eighty_six": {
+          "ending": "Descalificada",
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "tanque cerrado. Sol's Birria queda fuera"
+            },
+            {
+              "from": "Sol",
+              "text": "1:00. once planchas encendidas, la plaza aplaudiendo, en directo en la tele. sin encender a la una, no hay juicio. Carla tuvo que descalificarme"
+            },
+            {
+              "from": "Sol",
+              "text": "lo siente. creo que me cree. pero nadie vio nada y Travis es todo sonrisas"
+            },
+            {
+              "from": "Sol",
+              "text": "revisé la manguera después. cortada otra vez. reciente. el ayudante sacó una foto y escribió «persona desconocida»"
+            },
+            {
+              "from": "Sol",
+              "text": "y nadie tocó ningún otro camión. ni uno. siempre fui yo. Travis se enteró de lo del banco de alguna forma. esa era su historia"
+            },
+            {
+              "from": "Mack",
+              "text": "Entonces nadie salió herido. Eso vale algo."
+            },
+            {
+              "from": "Sol",
+              "text": "vale un camión. el banco se lo lleva el 1 de noviembre"
+            },
+            {
+              "from": "Sol",
+              "text": "Travis dejó su tarjeta bajo mi limpiaparabrisas. «Mala suerte, chef. Si algún día quieres contar tu historia, llámame.»"
+            },
+            {
+              "from": "Sol",
+              "text": "ganó Dwayne. está ahora mismo en el Canal 6 con el cheque gigante"
+            }
+          ]
+        },
+        "hero": {
+          "ending": "Toma heroica",
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "la plaza contando. en el CINCO me agaché a cerrar el tanque"
+            },
+            {
+              "from": "Sol",
+              "text": "y lo olí. gas, saliendo de debajo del camión. a ras del suelo"
+            },
+            {
+              "from": "Sol",
+              "text": "me subí de un salto al mostrador y le grité ESPEREN a toda la plaza. la cámara del héroe en mi cara. todos los camiones esperaron"
+            },
+            {
+              "from": "Sol",
+              "text": "los bomberos encontraron mi manguera cortada otra vez. reciente. y Dwayne ahí mismo con un extintor ya en la mano. para un fuego que nunca pasó"
+            },
+            {
+              "from": "Mack",
+              "text": "¿No estás herida?"
+            },
+            {
+              "from": "Sol",
+              "text": "ni un rasguño. pero no puedo probar nada. Travis lo llama «una manguera mala y una chef heroína»"
+            },
+            {
+              "from": "Sol",
+              "text": "sin encender, no me juzgan. pero el clip va por 2 millones de vistas. premio del público, 5.000 dólares. el banco lo aceptará. el camión se queda. por ahora"
+            },
+            {
+              "from": "Sol",
+              "text": "Travis acaba de mandar una canasta de frutas. la tarjeta dice «¿Misma hora el año que viene? —Tus amigos del Canal 6»"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

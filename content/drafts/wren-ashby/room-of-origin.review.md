@@ -40,3 +40,33 @@ Yes, in its core: "it takes a room when the one it's for opens the door... whoev
 
 ## Checked and fine
 - 8 paths of 38–40 messages, 3 choices each, 4 named endings, a good one (No Nails) whose chill follows the rules (nails under Omar's door). Ages and dates work: 24 in 1902 makes her 148; Omar was 11 in '89. Invented names (Alder County, Ninebark, Tamarack Road). Phone tricks: Moved Away has 3 (knock, `deleted: 3`, `silence: 5`), the upper limit but earned; "What did you delete?" is great. A fire investigator as reader and an appraiser as hero are both new.
+
+## Round 2 (2026-12-19)
+
+| Criterion | R1 | R2 |
+|---|---|---|
+| Hook (first 3 messages) | 7.5 | 9 |
+| Chills / tension | 9 | 9 |
+| Threat logic (facts before choices) | 8 | 9 |
+| Pivotal choices | 9 | 9 |
+| Endings | 9 | 9 |
+| Chat realism (why texting, timing) | 8 | 8.5 |
+| American English | 9 | 9 |
+| Author style | 8.5 | 9 |
+| Rule 8 (16+, no gore) | 10 | 10 |
+| Rule 15 (diversity) | 6.5 | 7.5 |
+| Phone tricks | 8.5 | 8.5 |
+| **Overall** | **8.0** | **8.5: PASS** (no must-fixes) |
+
+All 12 fixes are in, checked node by node. The 8 paths run 38–40 messages (`messages` = 40), and `build.py --check` is OK.
+- 1–2: The rule now comes from Omar's files, the same on both `back` 5–8 and `deeper` 4–7: county visit, then "opened the wrong door", then "burned that night", then "moved away"/"went back in". Bryn's door hanger puts her inside that pattern. Elsie only hints ("Then it's kept, dear"), and `name` 4 lays the key down without a word. The three-visit logic holds on every ending: Total Loss is open, burn, out; Moved Away is enter and stay; Undetermined has Dad in his den. The No Nails chill also follows from the rule: Omar at "the end of her driveway" is his own first visit, so his kitchen gets nails. That's the best fix in the round.
+- 3: No more waving, and the doorknob replaces the knocking. The haptic `knock` stays, which is fine. The Two Knocks kit is gone.
+- 4: The lantern-oil clock replaces dusk, and it holds on every route: 5:20 "an hour", 5:52 "blue flame", 6:10 phone light 8%, 6:20/6:40 "lantern's out". The low phone battery explains why she doesn't just use the phone light. Ten After Six overlap is down to "old woman bound to a place", which is acceptable. Don't schedule them side by side.
+- 5–8: gravel and "today", burn patterns plus "Room of origin: missing" (used once), the scanned files, "where your bedroom was": all in.
+- 9: `moved_away` 1 and 6 now work on both talk and run.
+- 11–12: The new hook lands on message 2 ("the soup's warm"), and "gone how" splits the long block well.
+
+### Optional
+A. `no_nails` 1 "6:21": on the name route the key goes down in the parlor at 5:52, so it takes her 29 minutes to reach a door she's standing next to. Drop the time, or let the times differ by route (the run route says 6:10 and can keep its own).
+B. `run` 4 "6:10" comes 30 minutes after `deeper` 9 at 5:40, for three rooms at a run. Change it to "5:50", or say she got turned around once.
+C. `talk` 2 "Every room in here was going to burn anyway" goes against the new logic, where a room burns because its door was opened. As Elsie's lie it can stay. If that isn't the intent, cut "anyway" and keep "Here they're safe."
