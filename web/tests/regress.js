@@ -504,6 +504,20 @@ const fails = [], notes = [];
       if (await p.evaluate(() => !!document.querySelector('[data-m^="l:"]'))) { await t.drag(40, 400, 300, 400, 10, 16); await sleep(900); } }
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
 
+  /* #243 (#207 leftovers): the Russian letters come early, so the first Menu lets go of no kept tab: Stories after it is
+     the kept home page, shown in one short frame (was rebuilt: 75-84 ms with the CPU 4x slower) */
+  test('first Menu keeps the home page: Stories after it in a short frame (CPU 4x slower)', () => twice('first menu', async () => { const name = 'first menu';
+    const t = await open(PHONES.iphone16, { throttle: 4 }), { p } = t; await sleep(2500);
+    const ru = await p.evaluate(() => { const st = []; document.fonts.forEach(f => { if (/U\+400-45F/i.test(f.unicodeRange)) st.push(f.status); }); return st; });
+    if (ru.length && ru.some(x => x === 'unloaded')) bad(name, `4 s after start the Russian letters are not asked for yet (${ru.join(',')})`);
+    await p.evaluate(() => { document.getElementById('view')._mark = 1; document.getElementById('tab-menu').click(); }); await sleep(1500);
+    const f = await p.evaluate(FRAMES, ["document.getElementById('tab-home').click()", 900]);
+    const same = await p.evaluate(() => document.getElementById('view')._mark === 1);
+    if (!same) bad(name, 'the home page was built anew after the first Menu (not kept)');
+    const first = f[0], later = Math.max(...f.slice(1));
+    notes.push(`${name}: Stories after the first Menu — the tap's frame ${first.toFixed(0)} ms, longest after it ${later.toFixed(0)} ms (CPU 4x slower)`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return first > 50 || later > 50 ? `a frame of ${Math.max(first, later).toFixed(0)} ms (was 75-84)` : null; }));
+
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
     console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }
