@@ -247,7 +247,7 @@ const fails = [], notes = [];
       await p.evaluate(() => document.getElementById('view').scrollTo(0, 1e6)); await sleep(1500);
       const rows0 = await p.evaluate(() => document.querySelectorAll('.rnd .strip .row').length);
       if (!rows0) bad(name, `${size.width}: the reel's rows are not made ahead of the pull`);
-      if (rows0 > 3 * 35) bad(name, `${size.width}: ${rows0} rows in the reel (3 turns of the list are enough)`);
+      if (rows0 > 3 * await p.evaluate(() => STORIES.length)) bad(name, `${size.width}: ${rows0} rows in the reel (3 turns of the list are enough)`);
       await p.evaluate(() => { window.__f = []; let last = performance.now(); const f = t => { window.__f.push(t - last); last = t; if (window.__on) requestAnimationFrame(f); }; window.__on = true; requestAnimationFrame(f); window.__cls = 0; });
       await t.drag(x, t.H - 150, x, t.H - 330, 16, 16, false); await sleep(100);
       const r = await p.evaluate(() => { window.__on = false; const s = document.querySelector('.rnd .slot'); return { f: window.__f.slice(1), cls: window.__cls, top: getComputedStyle(s).top, tr: s.style.transform, on: !!document.querySelector('.rnd.on') }; });

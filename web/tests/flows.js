@@ -84,7 +84,9 @@ const ok = (cond, msg) => { if (!cond) fails.push(msg); };
     for (let k = 0; k < 3; k++) { await drag(W * .7, dy, W * .2, dy + 2, 10); await sleep(600); }
     ok(await p.evaluate(() => fearLevel === 5), `${name}: fear dial swipe (level ${await p.evaluate(() => fearLevel)})`);
     await tapEl('#q'); await p.keyboard.type('grave'); await sleep(400); ok(await p.evaluate(() => !!document.querySelector('#results [data-id="grave"]')), `${name}: search finds Grave`);
-    await p.keyboard.type('zzz'); await sleep(300); ok(await p.evaluate(() => /Nothing found/.test(document.getElementById('results').textContent)), `${name}: nothing found`);
+    await p.keyboard.type('zzz'); await sleep(300); ok(await p.evaluate(() => /No stories for “gravezzz”/.test(document.getElementById('results').textContent) && !!document.querySelector('#results .none .peek svg')), `${name}: nothing found (the owl and the typed words)`);
+    { await p.keyboard.type('q'); await sleep(200);
+      ok(await p.evaluate(() => { const sv = document.querySelector('#results .peek svg'); return !!sv && sv.getAnimations().every(a => a.playState === 'finished') && /“gravezzzq”/.test(document.getElementById('results').textContent); }), `${name}: typing on while nothing is found does not bring the owl up again`); }
     await tapEl('#s-cancel'); await sleep(700); ok(await p.evaluate(() => !query && !document.getElementById('fear').classList.contains('out')), `${name}: cancel brings the dial back`);
     await settled('search');
     // menu: languages, back; subscription off → paywall; on again

@@ -197,15 +197,18 @@ function jumps({ r, ev, born }) { const out = [];
     const tile = () => p.locator('.tile[data-id="clown"]');
     await tile().scrollIntoViewIfNeeded(); await sleep(300);
     /* ✕ while still opening: the page turns back from where it stands — no frame in which it leaps */
-    await p.evaluate(WATCH); await tile().tap(); await sleep(110);
-    let s = await state(p); if (!s.live || !s.moving) fails.push(`${name}: no opening motion`);
-    await tapX(p); await sleep(600);
-    { const f = (await frames(p)).filter(x => x.n && x.w != null); let leap = 0; for (let i = 1; i < f.length; i++) leap = Math.max(leap, Math.abs(f[i].w - f[i - 1].w) / Math.max(1, f[i].dt / 16.7));
+    /* (the opening is held still a third of the way for this one tap, so that the ✕ is still where the test saw it when
+       the touch lands: on a busy machine the 0.38 s were over before the touch, or the ✕ had moved on) */
+    await p.evaluate(WATCH); await tile().tap(); const slowed = await p.evaluate(() => { const a = document.querySelector('.sheet')?._anim; if (a) { a.pause(); a.currentTime = 70; } return !!a; }); await sleep(150);
+    let s = await state(p); if (!s.live || !s.moving || !slowed) fails.push(`${name}: no opening motion`);
+    const held = await p.evaluate(() => performance.now()); await tapX(p); await sleep(700);
+    { const f = (await frames(p)).filter(x => x.n && x.w != null && x.t >= held - 20); let leap = 0;   // (from the held frame on) for (let i = 1; i < f.length; i++) leap = Math.max(leap, Math.abs(f[i].w - f[i - 1].w) / Math.max(1, f[i].dt / 16.7));
       const peak = Math.max(...f.map(x => x.w)), turn = f.findIndex(x => x.w === peak); notes.push(`${name}: turned back at ${peak.toFixed(0)} px wide`);
       if (peak > 392) fails.push(`${name}: ✕ mid-way came too late to test (the page was already open)`);
       for (let i = turn + 1; i < f.length; i++) if (f[i].w > f[i - 1].w + .6) { fails.push(`${name}: after ✕ mid-way the page grows again`); break; }
       if (leap > 70) fails.push(`${name}: ✕ mid-way — the page leaps ${leap.toFixed(0)} px in one frame`); }
     s = await state(p); if (s.n) fails.push(`${name}: ✕ mid-way left ${s.n} page(s) behind`);
+    if (s.live) { await tapX(p); await sleep(700); }
     /* ✕ while still opening; a tile tapped while it is still closing */
     await sleep(500); await tile().tap(); await sleep(110); await tapX(p); await sleep(140); await p.locator('.tile[data-id="nobodys-home"]').tap({ force: true }).catch(() => {}); await sleep(900);
     s = await state(p); if (s.n > 1 || s.moving) fails.push(`${name}: after open → ✕ → another story, ${s.n} pages, moving ${s.moving}`);
