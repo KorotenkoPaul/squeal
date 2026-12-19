@@ -47,7 +47,7 @@ function jumps({ r, ev, born }) { const out = [];
   /* the answers as they stand: each whole on screen, none over another, none wider than the screen, no words cut; A: right
      side of the chat under the last message; B: right-aligned bubbles in the panel; C: full-width rows of a card */
   const answersOk = async (p, name, want, H, V) => { const a = await p.evaluate(() => { const f = document.querySelector('.screen #foot'), log = document.querySelector('.screen #log'), last = [...log.querySelectorAll('.msg')].at(-1).getBoundingClientRect(), fr = f.getBoundingClientRect();
-      const ask = [...f.querySelectorAll('.ask, .cont')].find(x => x.textContent === tr('ask'));
+      const ask = [...f.querySelectorAll('.ask, .cont, .cont > span')].find(x => x.textContent === tr('ask'));
       return { W: innerWidth, foot: [fr.top, fr.bottom], ask: ask?.getBoundingClientRect().top, lastBottom: last.bottom, logTop: log.getBoundingClientRect().top, logBottom: log.getBoundingClientRect().bottom,
         o: [...document.querySelectorAll('.screen .opt')].map(o => { const r = o.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(o.querySelector('span') || o); const t = g.getBoundingClientRect();
           return { l: r.left, r: r.right, t: r.top, b: r.bottom, cut: o.scrollWidth > o.clientWidth + 1 || t.right > r.right - 13 || t.bottom > r.bottom - 8 || t.left < r.left + 13 || t.top < r.top + 8 }; }) }; });

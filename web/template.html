@@ -3873,10 +3873,10 @@ function openStory(id, epIndex, opt) {
        their box, the bubble came out a little narrower or wider than it grew: a snap) */
     const text = el.textContent, words = document.createElement("span"); words.className = "mt"; words.textContent = text; el.textContent = ""; el.appendChild(words);
     Object.assign(words.style, { display: "block", width: (w1 - padX) + "px" });
-    const st = el.style; Object.assign(st, { boxSizing: "border-box", overflow: "hidden" });
+    const st = el.style; Object.assign(st, { boxSizing: "border-box", overflow: "hidden", maxWidth: "none" });   // (the 78 % limit is for the words alone: on the whole box it cut the padding off — 278.5 px, then a snap to 306.5)
     runGrow(el, (x, t) => { x = Math.min(1, x); st.width = (w0 + (w1 - w0) * x).toFixed(2) + "px"; st.height = (h0 + (h1 - h0) * x).toFixed(2) + "px";   /* (the box never goes past its size: past and back, the bubble's width ended with a sub-pixel snap) */
       words.style.opacity = Math.max(0, Math.min(1, (t - .03) / .17)).toFixed(3); },   // (from 0.03 s to 0.2 s: the dots' bubble never stands empty)
-      () => { Object.assign(st, { boxSizing: "", overflow: "", width: "", height: "" }); if (words.parentNode === el) el.textContent = text; }); };
+      () => { Object.assign(st, { boxSizing: "", overflow: "", maxWidth: "", width: "", height: "" }); if (words.parentNode === el) el.textContent = text; }); };
   /* TEST-VARIANTS (answers, 2026-12-19): the helpers of the three looks */
   const springAt = (t, d, z) => { const w = 2 * Math.PI / d; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
     const a = z * w, wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-a * t) * (Math.cos(wd * t) + a / wd * Math.sin(wd * t)); };
