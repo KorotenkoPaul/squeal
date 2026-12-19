@@ -450,6 +450,25 @@ const fails = [], notes = [];
     t.errs.forEach(e => bad(name, e)); await t.ctx.close();
     return first > 58 ? `the frame it opens in ${first.toFixed(0)} ms (was 67)` : later > 40 ? `a frame of ${later.toFixed(0)} ms after it opened` : null; }));
 
+  /* #240 (#217): a cover that did not come never shows the broken-picture icon; when the network is back it comes once more */
+  test('broken cover: no broken-picture icon, the card keeps its colour; back when the network returns', async () => { const name = 'broken cover';
+    for (const size of [PHONES.iphone16, SMALL]) { const ctx = await phone(b, size), p = await ctx.newPage(), errs = watch(p); let down = true;
+      await p.route(/covers\/.*\.(png|jpe?g|webp|avif)(\?|$)/, r => down ? r.abort() : r.continue());
+      await p.goto(url); await sleep(1500);
+      const shown = () => p.evaluate(() => [...document.querySelectorAll('img')].filter(i => { const r = i.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight && getComputedStyle(i).visibility !== 'hidden'; })
+        .map(i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0, op: +getComputedStyle(i).opacity })));
+      const home = await shown(), brokeHome = home.filter(i => !i.ok && i.op > 0);
+      if (brokeHome.length) bad(name, `${size.width}: home shows ${brokeHome.length} broken pictures (${brokeHome[0].src})`);
+      const tint = await p.evaluate(() => getComputedStyle(document.querySelector('#grid .tile') || document.body).backgroundColor);
+      if (/rgba\(0, 0, 0, 0\)/.test(tint)) bad(name, `${size.width}: a tile has no colour of its own under the missing cover`);
+      await p.evaluate(() => preview(STORIES[0].id)); await sleep(900);
+      const page = await shown(), brokePage = page.filter(i => !i.ok && i.op > 0);
+      if (brokePage.length) bad(name, `${size.width}: the story page shows a broken picture (${brokePage[0].src})`);
+      down = false; await ctx.setOffline(true); await sleep(100); await ctx.setOffline(false); await sleep(2500);
+      const back = await p.evaluate(() => [...document.querySelectorAll('.sheet img.cover, #grid img.cover')].filter(i => { const r = i.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; }).map(i => i.complete && i.naturalWidth > 0));
+      if (!back.length || back.some(v => !v)) bad(name, `${size.width}: after the network came back ${back.filter(v => !v).length} of ${back.length} covers on screen still missing`);
+      errs.filter(e => !/ERR_FAILED|Failed to load resource/.test(e)).forEach(e => bad(name, e)); await ctx.close(); } });
+
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
     console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }

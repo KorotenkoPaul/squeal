@@ -508,6 +508,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .sheet .pv-cover { background-color: var(--tint, transparent); }
 img.cover.photo { transition: opacity .18s ease-out; }
 img.cover.photo.ld { opacity: 0; }
+img.broke { display: none; }
 @media (prefers-reduced-motion: reduce) { img.cover.photo { transition: none; } }
 /* Overlay layers: the story sheet grows out of its card; the chat slides in over it. */
 #layer { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
@@ -859,7 +860,17 @@ function coverShown(im) {
   if (im.decode) im.decode().then(go, go); else go();
 }
 document.addEventListener("load", e => { if (e.target?.classList?.contains("ld")) coverShown(e.target); }, true);
-document.addEventListener("error", e => { if (e.target?.classList?.contains("ld")) e.target.classList.remove("ld"); }, true);
+/* A picture that did not come (bad network, error) is taken away, so the card keeps its own dark colour and never shows
+   the browser's broken-picture icon and grey frame (BUGS 240). When the network comes back, each missing picture is
+   asked for once more, off screen; only if it then arrives is it put back. */
+document.addEventListener("error", e => { const im = e.target; if (im?.tagName !== "IMG") return;
+  im.classList.remove("ld"); im.classList.add("broke"); }, true);
+const RETRIED = new Set();
+addEventListener("online", () => { for (const im of document.querySelectorAll("img.broke")) {
+  const src = im.getAttribute("src"); if (!src || RETRIED.has(src)) continue; RETRIED.add(src);
+  const pre = new Image(); pre.onload = () => { for (const m of document.querySelectorAll("img.broke")) if (m.getAttribute("src") === src) {
+      m.classList.add("ld"); m.classList.remove("broke"); m.setAttribute("src", src); } };
+  pre.src = src; } });
 /* a photo the browser already holds is shown in the very frame it is put on the page, without a fade */
 new MutationObserver(recs => { for (const r of recs) for (const n of r.addedNodes) {
   if (n.nodeType !== 1) continue;
