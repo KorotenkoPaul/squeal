@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024"><defs><radialGradient id="bgE" cx=".5" cy=".6" r=".75"><stop offset="0" stop-color="#3d375f"/><stop offset=".7" stop-color="#26243f"/><stop offset="1" stop-color="#121027"/></radialGradient>
+<linearGradient id="browE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2849"/><stop offset="1" stop-color="#1a1832"/></linearGradient>
+<filter id="eeglow" x="-60%" y="-60%" width="220%" height="220%"><feFlood flood-color="#b5525b"/><feComposite in2="SourceAlpha" operator="in"/><feGaussianBlur stdDeviation="30"/><feComponentTransfer><feFuncA type="linear" slope="1.6"/></feComponentTransfer></filter></defs>
+<rect width="1024" height="1024" fill="url(#bgE)"/>
+<path d="M512 1150 L-500 -80 L-430 -80Z" fill="#fff" opacity=".035"/><path d="M512 1150 L-330 -80 L-260 -80Z" fill="#fff" opacity=".035"/><path d="M512 1150 L-160 -80 L-90 -80Z" fill="#fff" opacity=".035"/><path d="M512 1150 L10 -80 L80 -80Z" fill="#fff" opacity=".035"/><path d="M512 1150 L180 -80 L250 -80Z" fill="#fff" opacity=".035"/><path d="M512 1150 L350 -80 L420 -80Z" fill="#fff" opacity=".035"/><path d="M512 1150 L520 -80 L590 -80Z" fill="#fff" opacity=".035"/><path d="M512 1150 L690 -80 L760 -80Z" fill="#fff" opacity=".035"/><path d="M512 1150 L860 -80 L930 -80Z" fill="#fff" opacity=".035"/><path d="M512 1150 L1030 -80 L1100 -80Z" fill="#fff" opacity=".035"/><path d="M512 1150 L1200 -80 L1270 -80Z" fill="#fff" opacity=".035"/><path d="M512 1150 L1370 -80 L1440 -80Z" fill="#fff" opacity=".035"/><path d="M512 1150 L1540 -80 L1610 -80Z" fill="#fff" opacity=".035"/>
+<path d="M-40 150 Q300 220 512 620 Q724 220 1064 150 L1064 330 Q750 350 512 820 Q274 350 -40 330Z" fill="url(#browE)"/>
+<defs><clipPath id="eec"><path d="M0 0 Q140 60 300 225 Q170 265 75 222 Q2 180 0 0 Z"/></clipPath>
+<g id="eeL"><path d="M0 0 Q140 60 300 225 Q170 265 75 222 Q2 180 0 0 Z" fill="#e26b70"/>
+<g clip-path="url(#eec)"><path d="M-20 -20 Q140 50 320 215 L320 -20Z" fill="#9c3f4a" opacity=".0"/>
+<circle cx="172" cy="122" r="72" fill="#170d20"/><circle cx="194" cy="152" r="11" fill="#fff" opacity=".85"/>
+<path d="M-10 -12 Q140 48 310 212 L300 225 Q140 75 -10 18Z" fill="#9c3f4a"/></g></g></defs><g transform="translate(143.84000000000003 383.0) scale(1.18)"><use href="#eeL" filter="url(#eeglow)"/><use href="#eeL"/></g>
+<g transform="translate(880.16 383.0) scale(-1.18 1.18)"><use href="#eeL" filter="url(#eeglow)"/><use href="#eeL"/></g>
+</svg>
