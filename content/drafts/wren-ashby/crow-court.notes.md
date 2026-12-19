@@ -60,3 +60,6 @@ A 5 s circle from the cart in `start`: a low view over the gravel at a ring of b
 - *Laid Out* #8 "I'm not going to warn him". *Turned* #8 "his keys. he dropped them running for the cab". *Gone In* #6 "You rang me. You said you couldn't make a sound out there."
 - Prologue no longer defines the court (that's `start` #2); it gives Kirsty's Nan and the bean field instead.
 - Lengths unchanged (37–39): every fix replaced a line.
+
+## Editor fix on acceptance (2026-12-19)
+- *Gone In* #1 "ok. slow" → "ok. slow. one at a time." (the node is shared: on `drive` she steps through them slowly, on `sack` she lays the dead out one at a time). Replacement, no lines added.

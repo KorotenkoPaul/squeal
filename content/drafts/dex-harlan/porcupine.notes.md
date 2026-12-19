@@ -56,3 +56,7 @@ Shared: lock, clock. Great Job, Brooke: receipt, key. Off the Books: road, nosta
 - Record: "hes got a record, gwen" (#15) and "youre on parole" (#10). Gwen offers to call the office before C1 (#14) and Joss says no, so the `along` C2 office call reads as the risk it is. C1 option 1 now gives its reason: they'll find out the second Brooke calls, so better now while the deputy's coming.
 - `off_books` #1 "mikey just stood there", #3 "he read a text. looked at me for a long time" (fits both routes). `out_back` #3 "vans moving. its coming after me" (fits `dock` and `room`). `room` #4/#6: padlock, not a knock. WANTED poster planted in `start` #8. "the only county car on this side" (#11).
 - All replacements, no lines added: lengths unchanged (38-39).
+
+## Editor fix on acceptance (2026-12-19)
+- *Off the Books* #2 "he pulled the zip ties tight" → "dwyer pulled the zip ties tight" (on `dock` "he" read as Mikey).
+- *Off the Books* #4 "he just said 'change of plans'" → "he got a text. he just said 'no more games'" (fits both `dock` and `client`: on `client` the game is still on for them, so "change of plans" didn't land). Replacements, no lines added.
