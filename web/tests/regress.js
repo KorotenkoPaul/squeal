@@ -261,7 +261,8 @@ const fails = [], notes = [];
   /* #182: opened three times, each on a fresh page. The doodles are checked every time. The frame in which the chat is
      built (all its messages laid out: ~50 ms of work with the CPU 4x slower, doodles or not) is judged by the best of the
      three: on a shared test machine one opening in six takes 83–117 ms for no reason of the page's (the build before #178's
-     fix and the one after it alike), while a build that really got slower is slower every time. The limit is the same. */
+     fix and the one after it alike), while a build that really got slower is slower every time. The limit was 67 ms; since #214
+     (the first chat of a launch laid out ahead, the messages far above added later) it is 50 — openings take 33 ms. */
   test('chat opens: doodles are drawn as they set off, not all in the first frame', async () => { const name = 'chat open', longest = [];
     for (let run = 0; run < 3; run++) { const t = await open(PHONES.iphone16, { throttle: 4, ls: { 'p:nobodys-home': { ep: 0, pos: [20, 10, 0] } } }), { p } = t;
       const r = await p.evaluate(() => new Promise(done => { const f = [], n = []; let last = 0, t0 = 0; const tick = t => { f.push(t - last); last = t; n.push(document.querySelectorAll('.wpfx .wpi').length); if (t - t0 < 2600) requestAnimationFrame(tick); else done({ f, first: n[0], most: Math.max(...n), end: n.at(-1), bg: getComputedStyle(document.querySelector('.screen .chat')).backgroundImage !== 'none' }); };
@@ -274,7 +275,7 @@ const fails = [], notes = [];
       const later = Math.max(...r.f.slice(1)); if (later > 67) bad(name, `a frame of ${later.toFixed(0)} ms while the doodles fly in (after the frame the chat opened in)`);
       longest.push(r.f[0]); if (run === 0) notes.push(`${name}: ${r.first} doodles in the first frame, ${r.most} flying at most, longest frame after the first ${later.toFixed(0)} ms`);
       t.errs.forEach(e => bad(name, e)); await t.ctx.close(); }
-    const best = Math.min(...longest); if (best > 67) bad(name, `a frame of ${best.toFixed(0)} ms as the chat opens (the best of three openings: ${longest.map(x => x.toFixed(0)).join(', ')} ms)`);
+    const best = Math.min(...longest); if (best > 58) bad(name, `a frame of ${best.toFixed(0)} ms as the chat opens (the best of three openings: ${longest.map(x => x.toFixed(0)).join(', ')} ms)`);
     notes.push(`${name}: the frame the chat opens in, three openings: ${longest.map(x => x.toFixed(0)).join(', ')} ms (CPU 4x slower)`); });
   test('voice message: not an empty box while it grows', async () => { const name = 'voice box', t = await open(), { p } = t;
     const ok = await p.evaluate(() => { const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0], k = e.nodes[e.start].messages.findIndex(m => m.voice); if (k < 1) return false;
@@ -339,6 +340,53 @@ const fails = [], notes = [];
       await twoFingers(t, { x: 4, y: 400 }, { x: 250, y: 400 }, { x: 150, y: t.H - 32 }, order); await sleep(1500);
       (await t.p.evaluate(HOME)).forEach(m => bad(name, m)); t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
   }
+
+  /* ---------- #212–#215 (2026-12-19): long frames with the CPU 4x slower, 43–47 stories ---------- */
+  /* every frame from a moment that starts at the beginning of a frame (as a tap is handed to the page) */
+  /* frames come in steps of 16.7 ms and each one is a little off, so "two frames (33 ms) at most" is checked as > 40 and
+     "three frames (50 ms)" as > 58 — a frame of 33.4 ms is still two frames */
+  const FRAMES = ([code, ms]) => new Promise(done => { const f = []; let last = 0, t0 = 0;
+    const tick = t => { f.push(t - last); last = t; if (t - t0 < ms) requestAnimationFrame(tick); else done(f); };
+    requestAnimationFrame(t => { last = t0 = t; requestAnimationFrame(tick); (0, eval)(code); }); });
+  /* #212: back to Stories — only the cards that can be on the screen are made in the tap's frame, the rest come in the next
+     frames, ten at a time, in order; the reel's rows are made in pieces in idle moments (#215) */
+  test('tab home: the tap\'s frame, the cards added after it, the reel made in pieces (CPU 4x slower)', () => twice('tab home', async () => { const name = 'tab home';
+    const t = await open(PHONES.iphone16, { throttle: 4 }), { p } = t; let slow = null;
+    await p.evaluate(() => document.getElementById('tab-fav').click()); await sleep(1200);
+    await p.evaluate(() => { window.__cls = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift' }); });
+    const f = await p.evaluate(FRAMES, ["document.getElementById('tab-home').click()", 2600]);
+    const r = await p.evaluate(() => { const want = STORIES.filter(s => genre === 'all' || s.genre === genre).map(s => s.id);
+      return { ids: [...document.querySelectorAll('#grid .tile')].map(t => t.dataset.id).join(), want: want.join(), n: want.length, cls: window.__cls,
+        rows: document.querySelectorAll('.rnd .strip .row').length, hint: document.getElementById('pull-hint').getBoundingClientRect().top > innerHeight }; });
+    if (r.ids !== r.want) bad(name, `the cards are not all there in order after 2.6 s (${r.ids.split(',').length} of ${r.n})`);
+    if (r.rows !== 3 * r.n) bad(name, `the reel has ${r.rows} rows, not ${3 * r.n}`);
+    if (r.cls > .001) bad(name, `layout shift ${r.cls.toFixed(3)}`);
+    const first = f[0], later = Math.max(...f.slice(1));
+    /* (#212: was 67–83 ms with 43 stories; the reel's rows, made in one piece, took a 50–67 ms frame about a second later) */
+    if (first > 58) slow = `the tap's frame ${first.toFixed(0)} ms`; else if (later > 40) slow = `a frame of ${later.toFixed(0)} ms after the tap`;
+    notes.push(`${name}: the tap's frame ${first.toFixed(0)} ms, longest after it ${later.toFixed(0)} ms, ${r.n} cards (CPU 4x slower)`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return slow; }));
+  /* #213: a story page comes up in one frame of at most 33 ms */
+  test('page up: the story page grows in frames of 33 ms at most (CPU 4x slower)', () => twice('page up', async () => { const name = 'page up';
+    const t = await open(PHONES.iphone16, { throttle: 4 }), { p } = t;
+    const f = await p.evaluate(FRAMES, ["preview('nobodys-home')", 1200]), max = Math.max(...f);
+    notes.push(`${name}: longest frame ${max.toFixed(0)} ms (CPU 4x slower)`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return max > 40 ? `a frame of ${max.toFixed(0)} ms (was 50)` : null; }));
+  /* #214: a long conversation read before (Under the Wrong Hands, 150 of 156 read): the frame it opens in, and the messages far
+     above added in the frames after it without anything on the screen moving */
+  test('long chat opens: its end first, the rest added above without a move (CPU 4x slower)', () => twice('long chat', async () => { const name = 'long chat';
+    const t = await open(PHONES.iphone16, { throttle: 4, ls: { 'p:under-wrong-hands': { ep: 0, pos: [150] } } }), { p } = t;
+    const r = await p.evaluate(() => new Promise(done => { const f = [], ys = []; let last = 0, t0 = 0, log, el;
+      const tick = t => { f.push(t - last); last = t; ys.push(el.getBoundingClientRect().top); if (t - t0 < 1500) requestAnimationFrame(tick);
+        else done({ f, ys, later: log.querySelectorAll('.later').length, n: log.querySelectorAll('.msg, .sys').length, bottom: log.scrollHeight - log.clientHeight - log.scrollTop }); };
+      requestAnimationFrame(t => { last = t0 = t; openStory('under-wrong-hands', 0); log = document.getElementById('log'); el = log.lastElementChild; requestAnimationFrame(tick); }); }));
+    const drift = Math.max(...r.ys) - Math.min(...r.ys), first = r.f[0], later = Math.max(...r.f.slice(1));
+    if (r.later || r.n < 150) bad(name, `not every message read is there after 1.5 s (${r.n}, ${r.later} still to come)`);
+    if (drift > 1.01) bad(name, `the last message moved ${drift.toFixed(1)} px while the ones above it came in`);
+    if (r.bottom > 2) bad(name, `the conversation is not at its end (${r.bottom.toFixed(0)} px short)`);
+    notes.push(`${name}: the frame it opens in ${first.toFixed(0)} ms, longest after it ${later.toFixed(0)} ms, the last message moved ${drift.toFixed(1)} px (CPU 4x slower)`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close();
+    return first > 58 ? `the frame it opens in ${first.toFixed(0)} ms (was 67)` : later > 40 ? `a frame of ${later.toFixed(0)} ms after it opened` : null; }));
 
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }

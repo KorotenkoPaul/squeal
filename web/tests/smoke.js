@@ -110,7 +110,7 @@ const path = require('path');
     const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('pageerror', e => fails.push(`home ${w}: ${e.message}`));
     await p.goto(url); await p.waitForTimeout(300);
     for (const l of ['en', 'de', 'fr', 'es', 'ru']) {
-      const r = await p.evaluate(l => { localStorage.clear(); setLang(l); tab = 'home'; render(); const o = [], v = document.getElementById('view');
+      const r = await p.evaluate(l => { localStorage.clear(); setLang(l); tab = 'home'; render(); const o = [], v = document.getElementById('view'); fitTileTitles(v);
         const slides = [...v.querySelectorAll('#slider .hero:not(.loop)')].map(e => STORIES.find(s => s.id === e.dataset.id));
         if (slides.length !== 5 || slides.some(s => !s.interactive)) o.push('slider: ' + slides.map(s => s.id + (s.interactive ? '' : ' (not interactive)')).join(', '));
         const tiles = [...v.querySelectorAll('#grid .tile')], st = tiles.map(t => STORIES.find(s => s.id === t.dataset.id)), n = st.filter(s => s.interactive).length;
@@ -121,7 +121,10 @@ const path = require('path');
           if (s.endings !== ends || !pill.textContent.includes(String(ends))) o.push(`${s.id}: pill says "${pill.textContent}", the story has ${ends} endings`);
           const pr = pill.getBoundingClientRect(), tr = t.getBoundingClientRect(), b = t.querySelector('b').getBoundingClientRect();
           if (pr.height > 24 || pr.right > tr.right - 11 || pr.left < tr.left + 11) o.push(`${s.id}: pill "${pill.textContent}" not in one line inside the tile (${pr.width.toFixed(0)}×${pr.height.toFixed(0)})`);
-          if (b.top < tr.top + 8) o.push(`${s.id}: title runs out of the top of its tile`);   // (under the temporary NEW badge a 3-line title at 320 may touch it: BUGS 203)
+          if (b.top < tr.top + 8) o.push(`${s.id}: title runs out of the top of its tile`);
+          /* BUGS #203/#216: no line of the title runs up into the NEW badge (a three-line title at 320 began inside it) */
+          const nb = t.querySelector('.new')?.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(t.querySelector('b'));
+          if (nb && [...g.getClientRects()].some(L => L.top < nb.bottom + 2 && L.left < nb.right && L.right > nb.left)) o.push(`${s.id}: title runs into the NEW badge`);
           if (innerWidth <= 320 && getComputedStyle(pill.querySelector('.ix-w')).display !== 'none') o.push(`${s.id}: the first word of the pill shows at 320`); });
         if (v.querySelector('.tile .fix')) o.push('a red cover cross is shown');
         tab = 'menu'; render(); const a = document.getElementById('m-about'), g = document.querySelector('.group').getBoundingClientRect();
