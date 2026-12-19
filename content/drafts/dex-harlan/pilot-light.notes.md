@@ -47,3 +47,23 @@
 
 ## Проверка
 `python3 web/build.py --check content/drafts/dex-harlan/pilot-light.json` — OK. Реальных марок, мест и людей нет; детей и животных нет.
+
+## Round 2 changes (Dex Harlan, 2026-12-19)
+
+Все правки из `pilot-light.review.md` (1–12, №13 — пометка для расписания) плюс замечания координатора.
+1. **Правило Карлы — в start #13:** «burners stay cold till then, we sell cold drinks and wait. Carla's rule, it's for the shot». До 13:00 никто не жарит: `quiet` #4 и `bait` #1 — «selling aguas frescas», `carla` #7 — «Arlo's back with the ice, he's prepping».
+2. **Дисквалификация до развилки:** start #13 «you don't light at one, you don't get judged». Eighty-Sixed и Hero Shot опираются на этот факт («no light at one, no judging»).
+3. **Физика пропана:** start #9 (Мак): надрез снизу — чтобы никто не увидел, а течёт он на полном давлении баллона; пропан тяжелее воздуха, копится под фургоном. Слова «leak slow» убраны. Live at One: «full tank pressure, it was all on the ground before I ever smelled it» (на уровне гриля не пахнет — отсюда и цена совета Мака в `bait`). Hero Shot: запах почуяла, когда присела к баллону, «right at the ground».
+4. start #10: «the Channel 6 guy says sugar in the gas tank» → в `carla` Мак спрашивает: «That the Channel 6 guy who said sugar?».
+5. start #4: «Shut your generator off.»
+6. **guard → Pilot Light:** в `guard` #7 «Carla's two trucks down with the deputy», выбор — «Go out the back. Catch him at it and yell for Carla.» Pilot Light #1 нейтрален к ветке (на `film` Карла получила видео, на `guard` — крик Сол рядом). «Carla relit the whole square at 1:20» — почему всё равно было судейство.
+7. **Арло** появляется в start #14 («Arlo's out getting ice»). Live at One: Сол сама на гриле, Арло на окне, «Arlo's fine, he was at the window» (на `film` выбор — «Check the hose and take the griddle yourself»).
+8. `film`: Рикки «hit it again at 12:58, right before the count»; Ройс хватает за руку в 12:54; Мак: «Ricky hits it at 12:58. Four minutes.» Сходится с арестом в 12:59 (Pilot Light) и с надрезом «right before the count» (Live at One).
+9. **«Say no, and he finds another truck»** окупается в Eighty-Sixed #5: «nobody touched another truck. not one. it was always me.»
+10. `bait`: Мак даёт причину зажечь — «if Ricky gets back under there, you'll smell it before you light. Your nose works.» Цена — в Live at One.
+11. `film`: «GOT IT on video» / Мак «What'd they say?» / цитаты — три пузыря.
+12. `guard`: удалённое «wait. why is Royce» (`deleted: 2`) → «Sol? What did you delete?».
+- **Угроза лицом к лицу в середине** (замечание координатора): `carla` — Ройс в окне, руки на прилавке: «folks who tell stories don't make it to one o'clock»; `quiet` — Рикки у окна вскрывает соломинку канцелярским ножом: «smell anything funny today, chef?» / «give it time». На каждом пути — одна такая сцена.
+- **Повтор лекции убран:** «сахар — из кино» и «пропан копится» теперь один раз, в start (#9, #12), а не дублем в `carla` и `quiet`.
+- Длина: пути 39–40 с тапами; `messages` = start → carla → film → pilot (40). Приёмы: `call` (все пути), `deleted` (guard), `silence` (Live at One).
+- №13: не ставить в релиз рядом с Something Borrowed.

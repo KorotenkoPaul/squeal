@@ -4,7 +4,7 @@
   "author": "Wren Ashby",
   "genre": "horror",
   "fear": 3,
-  "description": "The county books list the Marrow house on Tamarack Road as four rooms. Bryn Toller has been measuring it since two o'clock, and she keeps finding more. One of them is a green-tiled kitchen that burned down across town in 1977. The soup on its stove is still warm. Somewhere deeper in the house, a door is knocking.",
+  "description": "The county books list the Marrow house on Tamarack Road as four rooms. Bryn Toller has been measuring it since two o'clock, and she keeps finding more. One of them is a green-tiled kitchen that burned down across town in 1977. The soup on its stove is still warm. Somewhere deeper in the house, a doorknob is turning.",
   "interactive": true,
   "parts": [
     {
@@ -38,35 +38,31 @@
       "messages": [
         {
           "from": "Bryn",
-          "text": "hi, is this the fire investigator? the clerk gave me your number. Bryn, from the assessor's office"
-        },
-        {
-          "from": "Omar",
-          "text": "That's me. I'm on a scene, can't talk. Text is fine. What's up?"
+          "text": "is this the fire investigator? did a house on Spruce Lane burn in 1977. green tile kitchen, yellow stove"
         },
         {
           "from": "Bryn",
-          "text": "weird question. did a house called Haugen burn in 1977? green tile kitchen, yellow stove"
+          "text": "because I'm standing in it. the soup's warm"
         },
         {
           "from": "Omar",
-          "text": "Haugen. Spruce Lane. Kitchen fire, cause undetermined. Why?"
+          "text": "Who is this? I'm on a barn fire, can't talk. Text me."
         },
         {
           "from": "Bryn",
-          "text": "because I'm standing in that kitchen. it's inside the Marrow house on Tamarack Road. 1977 calendar on the wall. pot of soup on the stove. it's warm"
+          "text": "Bryn Toller, county assessor. the clerk gave me your number. the kitchen's inside the Marrow house on Tamarack Road. book says 4 rooms, 1,100 square feet. my laser says 4,600 and I'm not done. every room has a back door into another one"
+        },
+        {
+          "from": "Omar",
+          "text": "Hang on. Old files are scanned, I've got them on the truck laptop. Haugen, Spruce Lane, 1977. Kitchen fire, cause undetermined. Burn patterns on the walls all around it, all pointing in. And the kitchen was gone."
         },
         {
           "from": "Bryn",
-          "text": "the county book says 4 rooms, 1,100 square feet. my laser says 4,600 and I'm not done. every room has a back door into another one"
+          "text": "gone how"
         },
         {
           "from": "Omar",
-          "text": "Hang on. Pulling the file."
-        },
-        {
-          "from": "Omar",
-          "text": "Haugen, 1977. The fire started in the kitchen, and the kitchen was gone. Not burned down. Gone. No ash layer, no hinges, no nails. Nails don't burn, Bryn. There are always nails."
+          "text": "Not burned down. Gone. No ash layer, no hinges, no nails. Nails don't burn, Bryn. There are always nails. Room of origin: missing."
         },
         {
           "from": "Omar",
@@ -86,12 +82,12 @@
         },
         {
           "from": "Bryn",
-          "text": "something's knocking. further in. on a door",
+          "text": "something's rattling a doorknob. further in",
           "knock": 3
         },
         {
           "from": "Bryn",
-          "text": "it's 5:20. sun's down at 6:24, and there's no light in here but Elsie's lantern"
+          "text": "5:20. no power in here. just Elsie's lantern, and she says it's got maybe an hour of oil. phone's at 15%, I'm saving it for you"
         },
         {
           "from": "Omar",
@@ -111,19 +107,27 @@
         },
         {
           "from": "Bryn",
-          "text": "I'm in the parlor. she poured me coffee and locked the front door behind me. key's on her belt. and the windows are wrong. no gravel road out there. a dirt track and a horse, and the maples out there are still green"
+          "text": "I'm in the parlor. she poured me coffee and locked the front door behind me. key's on her belt. and the windows are wrong. no gravel road out there. a dirt track and a horse, and the maples are still green"
         },
         {
           "from": "Omar",
-          "text": "After every one of those fires, the person whose room it was \"moved away.\" Mrs. Haugen went to her sister's in Ohio. The sister called us in '78. She never got there."
-        },
-        {
-          "from": "Omar",
-          "text": "1989 is in the files too. My dad's den. Space heater, they said. He moved out two weeks later and never called. I was eleven."
+          "text": "It's in every file. A county visit to Tamarack Road two weeks before the fire. Census, meter reader, assessor. Dad went out there in '89. Some land-survey thing."
         },
         {
           "from": "Bryn",
-          "text": "she just patted my hand. \"Your room's nearly ready, dear. It knocks when it's ready.\" 5:40"
+          "text": "I was out here two weeks ago. nobody answered. I left a door hanger"
+        },
+        {
+          "from": "Omar",
+          "text": "Mrs. Haugen went back out there the day of her fire. Told her daughter she'd opened \"the wrong door.\" The kitchen burned that night."
+        },
+        {
+          "from": "Omar",
+          "text": "Then they all \"moved away.\" She never reached her sister's in Ohio. Dad left two weeks after his den burned. I was eleven. They went back in, Bryn."
+        },
+        {
+          "from": "Bryn",
+          "text": "she just patted my hand. \"Your room's nearly ready, dear. The knob turns when it's ready.\" 5:40"
         },
         {
           "from": "Omar",
@@ -143,15 +147,11 @@
         },
         {
           "from": "Bryn",
-          "text": "it takes a room when the one it's for opens the door. the real one burns that night, empty. whoever steps inside stays. \"Nobody's ever hurt, dear. Nothing in here will ever burn again.\""
+          "text": "then she put the key on the table. didn't say a word"
         },
         {
           "from": "Bryn",
-          "text": "then she put the key on the table. \"I can't keep you. Only you can do that.\""
-        },
-        {
-          "from": "Bryn",
-          "text": "and then she said \"Mr. Haddad's father is just off the den. The little door by the bookcase. He'd love a visitor.\" 5:52"
+          "text": "\"Mr. Haddad's father is just off the den, dear. The little door by the bookcase. He'd love a visitor.\" 5:52"
         },
         {
           "from": "Omar",
@@ -163,7 +163,7 @@
         },
         {
           "from": "Bryn",
-          "text": "she's taking me. your dad's den, the little door by the bookcase. there's a man in a brown cardigan in a chair by the window. back to me. doing a crossword"
+          "text": "she's taking me. the little door by the bookcase. there's a man in a brown cardigan in a chair by the window. back to me. doing a crossword"
         },
         {
           "from": "Omar",
@@ -175,7 +175,7 @@
         },
         {
           "from": "Bryn",
-          "text": "6:24. the lantern's gone. she's gone. the door we came through isn't there. the next room has a woodstove and a butter churn"
+          "text": "6:20. the lantern's out. she's gone. phone light only. the door we came through isn't there. the next room has a woodstove and a butter churn"
         },
         {
           "from": "Omar",
@@ -183,7 +183,7 @@
         },
         {
           "from": "Bryn",
-          "text": "every room is older than the last. something's knocking up ahead",
+          "text": "every room is older than the last. a doorknob's rattling up ahead",
           "knock": 2
         },
         {
@@ -204,35 +204,31 @@
           "messages": [
             {
               "from": "Bryn",
-              "text": "hi, is this the fire investigator? the clerk gave me your number. Bryn, from the assessor's office"
-            },
-            {
-              "from": "Omar",
-              "text": "That's me. I'm on a scene, can't talk. Text is fine. What's up?"
+              "text": "is this the fire investigator? did a house on Spruce Lane burn in 1977. green tile kitchen, yellow stove"
             },
             {
               "from": "Bryn",
-              "text": "weird question. did a house called Haugen burn in 1977? green tile kitchen, yellow stove"
+              "text": "because I'm standing in it. the soup's warm"
             },
             {
               "from": "Omar",
-              "text": "Haugen. Spruce Lane. Kitchen fire, cause undetermined. Why?"
+              "text": "Who is this? I'm on a barn fire, can't talk. Text me."
             },
             {
               "from": "Bryn",
-              "text": "because I'm standing in that kitchen. it's inside the Marrow house on Tamarack Road. 1977 calendar on the wall. pot of soup on the stove. it's warm"
+              "text": "Bryn Toller, county assessor. the clerk gave me your number. the kitchen's inside the Marrow house on Tamarack Road. book says 4 rooms, 1,100 square feet. my laser says 4,600 and I'm not done. every room has a back door into another one"
+            },
+            {
+              "from": "Omar",
+              "text": "Hang on. Old files are scanned, I've got them on the truck laptop. Haugen, Spruce Lane, 1977. Kitchen fire, cause undetermined. Burn patterns on the walls all around it, all pointing in. And the kitchen was gone."
             },
             {
               "from": "Bryn",
-              "text": "the county book says 4 rooms, 1,100 square feet. my laser says 4,600 and I'm not done. every room has a back door into another one"
+              "text": "gone how"
             },
             {
               "from": "Omar",
-              "text": "Hang on. Pulling the file."
-            },
-            {
-              "from": "Omar",
-              "text": "Haugen, 1977. The fire started in the kitchen, and the kitchen was gone. Not burned down. Gone. No ash layer, no hinges, no nails. Nails don't burn, Bryn. There are always nails."
+              "text": "Not burned down. Gone. No ash layer, no hinges, no nails. Nails don't burn, Bryn. There are always nails. Room of origin: missing."
             },
             {
               "from": "Omar",
@@ -252,12 +248,12 @@
             },
             {
               "from": "Bryn",
-              "text": "something's knocking. further in. on a door",
+              "text": "something's rattling a doorknob. further in",
               "knock": 3
             },
             {
               "from": "Bryn",
-              "text": "it's 5:20. sun's down at 6:24, and there's no light in here but Elsie's lantern"
+              "text": "5:20. no power in here. just Elsie's lantern, and she says it's got maybe an hour of oil. phone's at 15%, I'm saving it for you"
             }
           ],
           "choices": [
@@ -266,7 +262,7 @@
               "next": "back"
             },
             {
-              "text": "Find the knocking first. We need to know what this is.",
+              "text": "Find that door first. We need to know what this is.",
               "next": "deeper"
             }
           ]
@@ -287,19 +283,27 @@
             },
             {
               "from": "Bryn",
-              "text": "I'm in the parlor. she poured me coffee and locked the front door behind me. key's on her belt. and the windows are wrong. no gravel road out there. a dirt track and a horse, and the maples out there are still green"
+              "text": "I'm in the parlor. she poured me coffee and locked the front door behind me. key's on her belt. and the windows are wrong. no gravel road out there. a dirt track and a horse, and the maples are still green"
             },
             {
               "from": "Omar",
-              "text": "After every one of those fires, the person whose room it was \"moved away.\" Mrs. Haugen went to her sister's in Ohio. The sister called us in '78. She never got there."
-            },
-            {
-              "from": "Omar",
-              "text": "1989 is in the files too. My dad's den. Space heater, they said. He moved out two weeks later and never called. I was eleven."
+              "text": "It's in every file. A county visit to Tamarack Road two weeks before the fire. Census, meter reader, assessor. Dad went out there in '89. Some land-survey thing."
             },
             {
               "from": "Bryn",
-              "text": "she just patted my hand. \"Your room's nearly ready, dear. It knocks when it's ready.\" 5:40"
+              "text": "I was out here two weeks ago. nobody answered. I left a door hanger"
+            },
+            {
+              "from": "Omar",
+              "text": "Mrs. Haugen went back out there the day of her fire. Told her daughter she'd opened \"the wrong door.\" The kitchen burned that night."
+            },
+            {
+              "from": "Omar",
+              "text": "Then they all \"moved away.\" She never reached her sister's in Ohio. Dad left two weeks after his den burned. I was eleven. They went back in, Bryn."
+            },
+            {
+              "from": "Bryn",
+              "text": "she just patted my hand. \"Your room's nearly ready, dear. The knob turns when it's ready.\" 5:40"
             }
           ],
           "choices": [
@@ -329,15 +333,23 @@
             },
             {
               "from": "Omar",
-              "text": "That's my dad's den. 1989. Space heater, they said. He moved out two weeks later and never called. I was eleven."
+              "text": "That's my dad's den. 1989. Space heater, they said. Two weeks before, he'd gone out to Tamarack Road on some land-survey thing."
             },
             {
               "from": "Omar",
-              "text": "Bryn, after every one of these fires, the person whose room it was \"moved away.\" Mrs. Haugen went to her sister's in Ohio. The sister called us in '78. She never got there."
+              "text": "Bryn, it's in every file. Census, meter reader, assessor. A county visit out there two weeks before each fire."
             },
             {
               "from": "Bryn",
-              "text": "two more rooms, then a door with fresh paint. the knocking one. I looked through the keyhole. it's my bedroom. my quilt, my sweater on the chair where I left it this morning. my lamp's on"
+              "text": "I was out here two weeks ago. nobody answered. I left a door hanger"
+            },
+            {
+              "from": "Omar",
+              "text": "Mrs. Haugen went back out the day of her fire. Told her daughter she'd opened \"the wrong door.\" Kitchen burned that night. Then she \"moved away.\" So did Dad. They went back in."
+            },
+            {
+              "from": "Bryn",
+              "text": "there's a door with fresh paint. the knob's turning by itself. I looked through the keyhole. it's my bedroom. my quilt, my sweater on the chair where I left it this morning. my lamp's on"
             },
             {
               "from": "Bryn",
@@ -371,15 +383,11 @@
             },
             {
               "from": "Bryn",
-              "text": "it takes a room when the one it's for opens the door. the real one burns that night, empty. whoever steps inside stays. \"Nobody's ever hurt, dear. Nothing in here will ever burn again.\""
+              "text": "then she put the key on the table. didn't say a word"
             },
             {
               "from": "Bryn",
-              "text": "then she put the key on the table. \"I can't keep you. Only you can do that.\""
-            },
-            {
-              "from": "Bryn",
-              "text": "and then she said \"Mr. Haddad's father is just off the den. The little door by the bookcase. He'd love a visitor.\" 5:52"
+              "text": "\"Mr. Haddad's father is just off the den, dear. The little door by the bookcase. He'd love a visitor.\" 5:52"
             },
             {
               "from": "Omar",
@@ -405,11 +413,7 @@
             },
             {
               "from": "Bryn",
-              "text": "she lit right up. \"It keeps everything that would've been lost. Every room in here was going to burn anyway, dear. Here they're safe.\""
-            },
-            {
-              "from": "Bryn",
-              "text": "it takes a room when the one it's for opens the door, she says. the real one burns that night, empty. \"Nobody's ever hurt.\""
+              "text": "she lit right up. \"It keeps everything that would've been lost, dear. Every room in here was going to burn anyway. Here they're safe.\""
             },
             {
               "from": "Bryn",
@@ -417,11 +421,11 @@
             },
             {
               "from": "Bryn",
-              "text": "she made me an offer. \"Just open your door. You needn't go in. Then I'll let you out, and your room's kept safe for whenever you want it.\""
+              "text": "then she made me an offer. \"Just open your door. You needn't go in. Then I'll let you out.\""
             },
             {
               "from": "Bryn",
-              "text": "or I sit here. \"It gets so cold in here after dark. Except in your own room. It's always warm in your own room.\" it's already cold, Omar. 5:55"
+              "text": "or I sit here. \"It gets so cold when the oil's gone. Except in your own room. It's always warm in your own room.\" it's already cold, Omar. 5:55"
             },
             {
               "from": "Omar",
@@ -430,7 +434,7 @@
           ],
           "choices": [
             {
-              "text": "Open it. Don't step in. Take her deal and get out.",
+              "text": "Open it. Don't step in. Make her let you out.",
               "next": "total_loss"
             },
             {
@@ -447,11 +451,7 @@
             },
             {
               "from": "Bryn",
-              "text": "she says it takes a room when the one it's for opens the door. the real one burns that night, empty. \"Nobody's ever hurt, dear.\""
-            },
-            {
-              "from": "Bryn",
-              "text": "\"And if you step inside, you stay. Like Mrs. Haugen. Like Mr. Haddad.\" she said his name like it was nothing"
+              "text": "she just smiled. \"Then it's kept, dear. Like Mrs. Haugen's kitchen. Like Mr. Haddad's den.\" she said his name like it was nothing"
             },
             {
               "from": "Omar",
@@ -467,12 +467,12 @@
             },
             {
               "from": "Bryn",
-              "text": "it's getting dark in here, Omar. I don't know the way back without her lantern"
+              "text": "the lantern's down to a little blue flame, Omar. I don't know the way back without it"
             }
           ],
           "choices": [
             {
-              "text": "Open it. Don't step in. Take her deal and get out.",
+              "text": "Open it. Don't step in. Make her walk you out.",
               "next": "total_loss"
             },
             {
@@ -497,7 +497,7 @@
             },
             {
               "from": "Bryn",
-              "text": "in the kitchen. the soup's still warm. it's getting dark fast. 6:10"
+              "text": "in the kitchen. the soup's still warm. can't see a thing, phone light's on. 8%. 6:10"
             },
             {
               "from": "Bryn",
@@ -528,15 +528,15 @@
           "messages": [
             {
               "from": "Bryn",
-              "text": "out. I'm OUT. in my car, doors locked. 6:21"
+              "text": "out. I'm OUT. front door opened on gravel. my car. today. 6:21"
             },
             {
               "from": "Bryn",
-              "text": "the porch light just came on by itself. she's in the doorway with her lantern. waving"
+              "text": "the porch light just came on by itself. she's in the doorway with her lantern. she held it up so I could see the road"
             },
             {
               "from": "Omar",
-              "text": "Drive. Text me from home."
+              "text": "I'm at the end of her driveway. I see your headlights. Go. I'm right behind you."
             },
             {
               "from": "Bryn",
@@ -569,7 +569,7 @@
             },
             {
               "from": "Bryn",
-              "text": "she kept her word. walked me out with the lantern, held the front door for me. I'm in the car. 6:20"
+              "text": "she kept her word. walked me out with the lantern, held the front door for me. gravel. my car. 6:20"
             },
             {
               "from": "Omar",
@@ -581,7 +581,7 @@
             },
             {
               "from": "Omar",
-              "text": "9:40. I'm standing in your bedroom. No ash. No hinges. No nails. The rest of the house is fine."
+              "text": "9:40. I'm standing where your bedroom was. Scorch on every wall around it. No ash. No hinges. No nails. The rest of the house is fine."
             },
             {
               "from": "Bryn",
@@ -598,11 +598,7 @@
           "messages": [
             {
               "from": "Bryn",
-              "text": "6:40. her lantern's out. it's dark everywhere now except a line of light under one door. mine"
-            },
-            {
-              "from": "Bryn",
-              "text": "it's so cold. I can see my breath"
+              "text": "6:40. her lantern's out. so cold I can see my breath. but there's a door in here that wasn't here before. light under it. it smells like my shampoo"
             },
             {
               "from": "Omar",
@@ -623,7 +619,7 @@
             },
             {
               "from": "Omar",
-              "text": "Scanner just went. Structure fire, Birch Street. Your street."
+              "text": "Scanner just went. Structure fire, Birch Street. Bryn, is that you?"
             },
             {
               "from": "Omar",
@@ -640,7 +636,7 @@
           "messages": [
             {
               "from": "Bryn",
-              "text": "she's taking me. your dad's den, the little door by the bookcase. there's a man in a brown cardigan in a chair by the window. back to me. doing a crossword"
+              "text": "she's taking me. the little door by the bookcase. there's a man in a brown cardigan in a chair by the window. back to me. doing a crossword"
             },
             {
               "from": "Omar",
@@ -652,7 +648,7 @@
             },
             {
               "from": "Bryn",
-              "text": "6:24. the lantern's gone. she's gone. the door we came through isn't there. the next room has a woodstove and a butter churn"
+              "text": "6:20. the lantern's out. she's gone. phone light only. the door we came through isn't there. the next room has a woodstove and a butter churn"
             },
             {
               "from": "Omar",
@@ -660,7 +656,7 @@
             },
             {
               "from": "Bryn",
-              "text": "every room is older than the last. something's knocking up ahead",
+              "text": "every room is older than the last. a doorknob's rattling up ahead",
               "knock": 2
             },
             {

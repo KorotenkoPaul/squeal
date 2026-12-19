@@ -50,3 +50,23 @@
 
 ## Проверка
 `python3 web/build.py --check content/drafts/wren-ashby/room-of-origin.json` — OK. Реальных марок и адресов нет (18 Birch — выдуманный), детей и животных нет, вреда людям на экране нет.
+
+## Round 2 changes (Wren Ashby, 2026-12-19)
+
+Все правки из `room-of-origin.review.md` (1–12) плюс замечания координатора.
+1. **Правило — из дел Омара, а не от старушки.** В `back` и `deeper` Омар находит в делах: у каждого был визит по делам округа на Tamarack Road за две недели до пожара (перепись, счётчик, оценщик); отец — в '89, «some land-survey thing». Брин: «I was out here two weeks ago. nobody answered. I left a door hanger». Миссис Хауген в день пожара вернулась туда и сказала дочери, что «открыла не ту дверь» — кухня сгорела той ночью; потом все «уехали» — «They went back in». Так Омар сам выводит: открыл дверь — комната сгорела; вернулся — остался. Объяснения Элси в `name`/`talk`/`whose` сокращены до одной фразы-намёка («Then it's kept, dear. Like Mrs. Haugen's kitchen»), правило она не называет.
+   Новая логика (поправка к «Правде» выше): первый визит — дом «замечает» человека и за две недели готовит его комнату; второй визит — дверь открыта, настоящая комната горит той ночью; третий раз — вошёл и остался.
+2. «Only you can do that» убрано: Элси молча кладёт ключ на стол.
+3. **Без Two Knocks:** хорошая концовка — «she held it up so I could see the road» (вместо взмаха). Стук → дверная ручка: start #12 «something's rattling a doorknob» (вибрация `knock: 3` осталась), `back` «The knob turns when it's ready», `deeper` «the knob's turning by itself», Undetermined «a doorknob's rattling up ahead» (`knock: 2`). Описание: «a doorknob is turning».
+4. **Часы — масло в фонаре, не закат:** start #13 «no power in here. just Elsie's lantern... maybe an hour of oil. phone's at 15%» (почему не фонарик телефона). Дальше: «when the oil's gone» (`talk`), «down to a little blue flame» (`whose`), «phone light's on. 8%» (`run`), «her lantern's out» (Moved Away, Undetermined). Закат 18:24 из истории убран.
+5. No Nails #1: «front door opened on gravel. my car. today.» (окна показывали 1903).
+6. start: «Burn patterns on the walls all around it, all pointing in», «Room of origin: missing.» (термин один раз). В Total Loss — «Scorch on every wall around it».
+7. «Old files are scanned, I've got them on the truck laptop.»
+8. Total Loss: «I'm standing where your bedroom was.»
+9. Moved Away #1 нейтрально к ветке: «a door in here that wasn't here before. light under it. it smells like my shampoo»; «Structure fire, Birch Street. Bryn, is that you?»
+10. Undetermined: «6:20. the lantern's out. she's gone. phone light only.»
+11. **Крючок:** первые сообщения — «did a house on Spruce Lane burn in 1977. green tile kitchen» / «because I'm standing in it. the soup's warm», затем Омар «Who is this? I'm on a barn fire, can't talk. Text me.»
+12. «Gone.» разбито репликой Брин «gone how».
+- No Nails: Омар подъезжает «to the end of her driveway» — это его визит на Tamarack Road, отсюда гвозди у него под дверью кухни (холодок следует из правила).
+- Длина: пути 38–40 с тапами; `messages` = start → back → name → undetermined (40). Приёмы: `knock` (все пути), Moved Away `deleted` + `silence`, Undetermined `knock` + `silence` (≤3 на путь).
+- №4: не выпускать рядом с Ten After Six.
