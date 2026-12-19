@@ -370,6 +370,45 @@ const fails = [], notes = [];
       notes.push(`${name}: ${fade.length} frames, ${ms.toFixed(0)} ms`); }
     await done(t, name); });
 
+  /* ---------- motion fixes of 2026-12-19: BUGS #209 (the chosen answer blinked), #210 (bubbles stretched unevenly),
+     #220 (a growing own message covered the one above for a moment on iPhone) ---------- */
+  /* every frame: each bubble's drawn box, its opacity, its scale on each axis, and whether a browser animation moves it */
+  const BUBBLES = () => { window.__b = []; window.__on = true; const ids = new WeakMap(); let uid = 0;
+    const f = t => { if (!window.__on) return; const L = document.querySelector('.screen .log:not(.log-ghost)'), fr = { t, m: [], o: [] };
+      if (L) [...L.children].filter(e => !e.classList.contains('strut') && !e.classList.contains('later')).forEach(e => { if (!ids.has(e)) ids.set(e, ++uid); const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+        const mm = cs.transform.match(/matrix\(([^)]+)\)/), v = mm ? mm[1].split(',').map(Number) : [1, 0, 0, 1];
+        fr.m.push({ id: ids.get(e), top: r.top, bottom: r.bottom, l: r.left, r: r.right, op: +cs.opacity, sx: Math.hypot(v[0], v[1]), sy: Math.hypot(v[2], v[3]), txt: e.textContent.slice(0, 24),
+          waapi: e.getAnimations().some(a => a.playState === 'running' && a.effect?.getKeyframes?.().some(k => k.transform != null || k.marginTop != null)) }); });
+      document.querySelectorAll('.screen .opt').forEach(e => { const cs = getComputedStyle(e); let op = +cs.opacity, n = e.parentElement; while (n && !n.classList.contains('screen')) { op *= +getComputedStyle(n).opacity; n = n.parentElement; }
+        fr.o.push({ txt: e.textContent.trim().slice(0, 24), op: cs.visibility === 'hidden' ? 0 : op }); });
+      window.__b.push(fr); requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  test('fixes #210 / #220: a new bubble grows evenly and never covers the one above', async () => { const name = 'fixes 210/220';
+    for (const size of [PHONES.iphone16, { width: 320, height: 568 }]) { const t = await open({ size });
+      await t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'nobodys-home'); localStorage.setItem('squeal:p:nobodys-home', JSON.stringify({ ep: 0, pos: [8, 0, 0], v: s.v })); openStory('nobodys-home', 0); });
+      await sleep(2400); await t.p.evaluate(BUBBLES);
+      for (let i = 0; i < 12; i++) { await t.p.touchscreen.tap(size.width / 2, size.height * .45); await sleep(i % 3 ? 650 : 1900); }
+      await sleep(900); const fr = await t.p.evaluate(() => { window.__on = false; return window.__b; });
+      let skew = 0, over = 0, ow = '', waapi = 0, grown = 0;
+      fr.forEach(f => { f.m.forEach((m, k) => { skew = Math.max(skew, Math.abs(m.sx - m.sy)); if (m.waapi) waapi++;
+        const a = f.m[k - 1]; if (a && a.op > .05 && m.op > .05 && Math.min(a.r, m.r) - Math.max(a.l, m.l) > 4 && a.bottom - m.top > over) { over = a.bottom - m.top; ow = `"${m.txt}" over "${a.txt}"`; } }); });
+      grown = new Set(fr.flatMap(f => f.m.filter(m => Math.abs(m.sx - 1) > .01 || m.op < .99).map(m => m.id))).size;
+      if (grown < 6) bad(name, `${size.width}: only ${grown} bubbles seen growing`);
+      if (skew > .02) bad(name, `${size.width}: a bubble is stretched unevenly by ${(skew * 100).toFixed(0)} % (width against height)`);
+      if (over > .5) bad(name, `${size.width}: ${ow} by ${over.toFixed(1)} px`);
+      if (waapi) bad(name, `${size.width}: a bubble's size or room runs as a browser animation in ${waapi} frames (on iPhone it runs apart from the room: #220)`);
+      await done(t, name); } });
+  test('fixes #209: the chosen answer never blinks', async () => { const name = 'fixes 209';
+    for (const V of ['A', 'B', 'C']) for (const [id, k] of [['two-knocks', 0], ['two-knocks', 1], ['stand-in', 1]]) { const t = await open({ ls: { ui: { choice: V } } });
+      const cdp = await t.ctx.newCDPSession(t.p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+      await t.p.evaluate(id => { const s = STORIES.find(x => x.id === id), e = s.episodes[0]; localStorage.setItem('squeal:p:' + id, JSON.stringify({ ep: 0, pos: [e.nodes[e.start].messages.length], path: [e.start], v: s.v })); openStory(id, 0); }, id);
+      await sleep(3200); const c = await t.p.evaluate(k => { const e = document.querySelectorAll('.screen .opt')[k], r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, txt: e.textContent.trim().slice(0, 24) }; }, k);
+      await t.p.evaluate(BUBBLES); await t.p.touchscreen.tap(c.x, c.y); await sleep(1800);
+      const fr = await t.p.evaluate(() => { window.__on = false; return window.__b; });
+      let low = 1, at = 0; const t0 = fr[0].t; fr.forEach(f => { const v = Math.max(0, ...f.o.filter(o => o.txt === c.txt).map(o => o.op), ...f.m.filter(m => m.txt === c.txt).map(m => m.op)); if (v < low) { low = v; at = f.t - t0; } });
+      if (low < .6) bad(name, `${V} ${id} answer ${k + 1}: the chosen answer fades to ${low.toFixed(2)} at ${at.toFixed(0)} ms`);
+      const last = fr.at(-1).m.filter(m => m.txt === c.txt); if (!last.length || last[0].op < .99) bad(name, `${V} ${id} answer ${k + 1}: the answer is not in the chat, whole, after 1.8 s`);
+      await done(t, name); } });
+
   /* ---------- chat fixes of 2026-12-19: BUGS #183, #184, #185, #191 ---------- */
   test('fixes #183: story page at 320x568 — the cover keeps a quarter of the screen, nothing under the round buttons, "more"', async () => { const name = 'fixes 183';
     const WORD = { en: 'more', de: 'mehr', fr: 'plus', es: 'más', ru: 'ещё' }; let cutSeen = 0;
@@ -423,7 +462,8 @@ const fails = [], notes = [];
   /* #191: every answer of the first choice of every interactive story, on two screens and in two languages: from the tap
      to the end, frame by frame, the sent answer is never seen behind the closing panel, and nothing written before moves */
   test('fixes #191: a sent answer never shows behind the closing panel, nothing above it moves', async () => { const name = 'fixes 191'; let picks = 0, worst = 0;
-    for (const [size, lang] of [[{ width: 390, height: 800 }, 'en'], [{ width: 320, height: 568 }, 'de'], [{ width: 320, height: 568 }, 'ru']]) { const t = await open({ size, lang });
+    for (const [size, lang, V] of [[{ width: 390, height: 800 }, 'en', 'A'], [{ width: 320, height: 568 }, 'de', 'A'], [{ width: 320, height: 568 }, 'ru', 'A'],
+      [{ width: 390, height: 800 }, 'en', 'B'], [{ width: 320, height: 568 }, 'de', 'B'], [{ width: 390, height: 800 }, 'en', 'C'], [{ width: 320, height: 568 }, 'ru', 'C']]) { const t = await open({ size, lang, ls: { ui: { choice: V } } });   // (TEST-VARIANTS: each look of the answers)
       const list = await t.p.evaluate(() => STORIES.filter(s => s.episodes[0].nodes).map(s => ({ id: s.id, n: s.episodes[0].nodes[s.episodes[0].start].choices?.length || 0, len: s.episodes[0].nodes[s.episodes[0].start].messages.length })));
       for (const s of list) for (let k = 0; k < s.n; k++) {
         await t.p.evaluate(async ({ s, k }) => { document.querySelectorAll('.screen,.sheet').forEach(e => e.remove()); const st = STORIES.find(x => x.id === s.id);
@@ -434,15 +474,15 @@ const fails = [], notes = [];
             const me = [...L.querySelectorAll('.msg')].filter(m => !old.includes(m))[0];
             if (me && +getComputedStyle(me).opacity > .05) W191.below = Math.max(W191.below, me.getBoundingClientRect().bottom - Lr.bottom);
             requestAnimationFrame(g); }; requestAnimationFrame(g); }, { s, k });
-        const b = await t.p.evaluate(k => { const e = document.querySelectorAll('.screen .foot .opt')[k]; if (!e) return null; const q = e.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; }, k);
-        if (!b) { bad(name, `${lang} ${s.id}: answer ${k + 1} is not on screen`); continue; }
+        const b = await t.p.evaluate(k => { const e = document.querySelectorAll('.screen .opt')[k]; if (!e) return null; const q = e.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; }, k);
+        if (!b) { bad(name, `${V} ${lang} ${s.id}: answer ${k + 1} is not on screen`); continue; }
         await t.p.touchscreen.tap(b.x, b.y); await sleep(950);
         const w = await t.p.evaluate(() => { W191.on = false; const me = document.querySelector('.screen .log .msg.me:last-of-type'), L = document.querySelector('.screen .log').getBoundingClientRect();
           return { ...W191, sent: !!document.querySelector('.screen .log .msg.me'), shown: [...document.querySelectorAll('.screen .log .msg.me')].every(m => +getComputedStyle(m).opacity > .99 && m.getBoundingClientRect().bottom <= L.bottom + 1) }; });
         picks++; worst = Math.max(worst, w.below);
-        if (!w.sent || !w.shown) bad(name, `${size.width} ${lang} ${s.id} answer ${k + 1}: the answer is not there (or not whole) 0.95 s after the tap`);
-        if (w.below > 1.5) bad(name, `${size.width} ${lang} ${s.id} answer ${k + 1}: the answer showed ${w.below.toFixed(1)} px behind the panel`);
-        if (w.moved > 1.5) bad(name, `${size.width} ${lang} ${s.id} answer ${k + 1}: what was written before moved ${w.moved.toFixed(1)} px`); }
+        if (!w.sent || !w.shown) bad(name, `${V} ${size.width} ${lang} ${s.id} answer ${k + 1}: the answer is not there (or not whole) 0.95 s after the tap`);
+        if (w.below > 1.5) bad(name, `${V} ${size.width} ${lang} ${s.id} answer ${k + 1}: the answer showed ${w.below.toFixed(1)} px behind the panel`);
+        if (w.moved > 1.5) bad(name, `${V} ${size.width} ${lang} ${s.id} answer ${k + 1}: what was written before moved ${w.moved.toFixed(1)} px`); }
       await done(t, name); }
     notes.push(`${name}: ${picks} answers picked, at most ${worst.toFixed(1)} px behind the panel`); });
 

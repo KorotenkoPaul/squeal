@@ -33,10 +33,10 @@ let rs = SEED; const rnd = () => (rs = (rs * 1103515245 + 12345) % 2147483648) /
     await pg.waitForTimeout(900);
     let taps = 0, picks = 0, parts = 1, guard = 0, ended = false;
     while (guard++ < 2500) {
-      const st = await pg.evaluate(() => ({ choice: document.querySelectorAll('.screen .foot .opt:not(.on)').length, next: !!document.querySelector('.screen #next'), again: !!document.querySelector('.screen #again'),
+      const st = await pg.evaluate(() => ({ choice: document.querySelectorAll('.screen .opt:not(.on):not(.going):not(.fly)').length, next: !!document.querySelector('.screen #next'), again: !!document.querySelector('.screen #again'),
         typing: !!document.querySelector('.screen .log .typing'), ghost: !!document.querySelector('.opt.on'), wait: !!document.querySelector('.screen .foot.wait'), pay: !!document.querySelector('#pay'), ep: document.querySelector('.screen')?._ep }));
       if (st.pay) { out.push(`${id}: paywall with premium on`); break; }
-      if (st.choice && !st.ghost) { await pg.waitForTimeout(900); const c = await pg.locator('.screen .foot .opt').all(); if (c.length) { await c[Math.floor(rnd() * c.length)].click(); picks++; } await pg.waitForTimeout(700); continue; }
+      if (st.choice && !st.ghost) { await pg.waitForTimeout(900); const c = await pg.locator('.screen .opt:not(.on):not(.going):not(.fly)').all(); if (c.length) { await c[Math.floor(rnd() * c.length)].click(); picks++; } await pg.waitForTimeout(700); continue; }
       if (st.next && !st.wait) { await pg.evaluate(p => { window.CTX = window.CTX.split(' ')[0] + ' part ' + p; }, parts + 1); await pg.waitForTimeout(650); await pg.click('.screen #next'); parts++; await pg.waitForTimeout(900); continue; }
       if (st.again && !st.next && !st.wait) { ended = true; break; }
       if (!st.typing && !st.ghost) { await pg.touchscreen.tap(W / 2, H * .45); taps++; }

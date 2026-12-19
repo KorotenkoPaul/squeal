@@ -248,17 +248,43 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 /* end of an interactive story: small buttons back to each turning point of the path just read */
 .foot.ended { flex-wrap: wrap; }
 .foot .cont.gone { opacity: 0; }
-/* Answers in an interactive chat (2026-12-18): big full-width buttons in the bottom panel, under "What do you say?".
-   The panel opens upwards and the chat rides up with its edge; a tap fills the button, the panel closes and the answer
-   is simply there, sent. */
+/* Answers (TEST-VARIANTS, 2026-12-19; see controlsNow). A reply not sent yet is a "ghost" of the sent bubble: exactly its
+   size, padding, type and wrapping (so it can become it without a jump), but glassy — a faint purple veil, a 1.5 px light
+   purple outline, all four corners round (the pointed corner comes only when it is sent). */
 .foot.pick { flex-direction: column; gap: 8px; padding-top: 14px; }
-.foot.pick .ask { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-align: center; margin-bottom: 4px; }
-.opt { -webkit-tap-highlight-color: transparent; cursor: pointer; font: inherit; color: var(--text); text-align: left; overflow-wrap: anywhere;
-  transition: background-color .2s ease-out, box-shadow .2s ease-out; }
-.foot.pick .opt { flex: none; width: 100%; padding: 14px 16px; border-radius: 16px; font-size: 15px; line-height: 1.35; font-weight: 600;
-  background: rgba(123,87,201,.2); box-shadow: inset 0 0 0 1.5px var(--me); }
-.foot.pick .opt:active { background: rgba(123,87,201,.42); }
-.foot.pick .opt.on { background: var(--me); }
+.foot.pick .ask { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-align: center; margin-bottom: 2px; }
+.opt { -webkit-tap-highlight-color: transparent; cursor: pointer; font: inherit; color: var(--text); text-align: left; overflow-wrap: anywhere; }
+.draft, .rchip { max-width: 78%; padding: 9px 14px; border-radius: 18px; line-height: 1.38; overflow-wrap: anywhere; text-align: left; color: #f3efff;
+  background: rgba(106,75,184,.16); box-shadow: inset 0 0 0 1.5px rgba(155,127,240,.7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transform-origin: 100% 100%; transition: background-color .22s ease-out, box-shadow .22s ease-out, border-bottom-right-radius .22s ease-out; }
+.draft:active, .rchip:active { background: rgba(106,75,184,.34); }
+.draft.on, .rchip.on { background: var(--me); box-shadow: inset 0 0 0 1.5px rgba(155,127,240,0); border-bottom-right-radius: 5px; }
+/* A: in the conversation, on the right; 8 px apart (3 + 5), 12 px below the last message */
+.log > .draft { align-self: flex-end; margin-top: 5px; } .log > .draft.lead { margin-top: 9px; }
+.cont.two { display: grid; text-align: center; } .cont.two > * { grid-area: 1 / 1; } .cont.two > :last-child { visibility: hidden; }
+/* B: in the panel, right-aligned, 8 px apart, as wide as they will be in the chat */
+.foot.ans-b { align-items: flex-end; }
+.foot.ans-b .ask { align-self: stretch; }
+.rchip.fly, .poll-fly { position: absolute; z-index: 8; margin: 0; pointer-events: none; box-sizing: border-box; }
+.poll-fly { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* C: a poll card — a round mark before each reply; the words wrap at the sent bubble's width */
+.poll { align-self: stretch; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: rgba(52,49,90,.62); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.poll .opt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; line-height: 1.38; transition: background-color .2s ease-out; }
+.poll .opt + .opt { box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.poll .opt span { flex: 0 1 auto; max-width: calc(var(--mw, 90%) - 28px); }
+.foot .rchip { max-width: var(--mw, 78%); }
+.poll .opt i { flex: none; position: relative; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(155,127,240,.75); transition: background-color .18s ease-out, box-shadow .18s; }
+.poll .opt i::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform .26s cubic-bezier(.3,1.5,.5,1); }
+.poll .opt:active { background: rgba(123,87,201,.16); }
+.poll .opt.on i { background: var(--me); box-shadow: inset 0 0 0 2px var(--me); } .poll .opt.on i::after { transform: scale(1); }
+/* TEST-VARIANTS: the switch in Menu, under the tiles */
+.ui-test { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.ui-test .ui-h { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.ui-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 15px; }
+.ui-seg { flex: none; display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(40,36,66,.55); }
+.ui-seg button { width: 44px; height: 36px; border-radius: 10px; color: var(--muted); font-weight: 700; font-size: 15px; transition: background-color .2s ease-out, color .2s ease-out; }
+.ui-seg button[aria-checked="true"] { background: var(--me); color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .draft, .rchip, .poll .opt, .poll .opt i, .poll .opt i::after { transition: none; } }
 .turns { flex: 1 0 100%; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 2px; }
 .turns span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-right: 4px; }
 .turn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px 7px 10px; border-radius: 999px; border: 1.5px solid #9b7ff0; color: var(--text); font-weight: 700; font-size: 14px; }
@@ -2449,11 +2475,24 @@ function menu() {
   const art = k => `<svg class="m-art" viewBox="0 0 140 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ART[k]}</svg>`;
   shell(`<div class="m-head"><button class="m-back" id="m-back" aria-label="${tr("back")}" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="m-title gone" id="m-title"></h1></div>
     <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>
+    <div class="ui-test" id="ui-test"><!-- TEST-VARIANTS: temporary, for the owner to compare; remove with everything marked TEST-VARIANTS -->
+      <span class="ui-h" data-w="0"></span>
+      ${["choice", "open"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${["A", "B", "C"].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}">${v}</button>`).join("")}</div></div>`).join("")}
+    </div>
     <p class="m-about" id="m-about"></p>`);
+  /* TEST-VARIANTS: "Design test" — two rows of A / B / C (2026-12-19) */
+  const UI_W = { en: ["Design test", "Answer choice", "Story opening"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire"],
+    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории"] };
+  const uiWords = () => app.querySelectorAll("#ui-test [data-w]").forEach(x => { x.textContent = (UI_W[LANG] || UI_W.en)[+x.dataset.w];
+    if (x.dataset.w !== "0") x.nextElementSibling.setAttribute("aria-label", x.textContent); });
+  uiWords();
+  app.querySelectorAll("#ui-test .ui-seg button").forEach(b => b.onclick = () => { const k = b.parentNode.dataset.ui;
+    store.set("ui", { ...uiVar(), [k]: b.dataset.v }); haptic.tap?.();
+    b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); });
   const rows = [...app.querySelectorAll(".m-row")], back = app.querySelector("#m-back"), title = app.querySelector("#m-title"), owl = app.querySelector(".m-owl");
   app.querySelector("#m-about").textContent = tr("ai");     // About (2026-12-19, re-audit #12): one quiet line at the very bottom
   let mode = "menu", busy = false;
-  const fill = () => { title.textContent = mode === "menu" ? "" : trA("menu")[LBL.lang]; title.classList.toggle("gone", mode === "menu"); owl.style.visibility = mode === "menu" ? "" : "hidden";
+  const fill = () => { title.textContent = mode === "menu" ? "" : trA("menu")[LBL.lang]; title.classList.toggle("gone", mode === "menu"); owl.style.visibility = mode === "menu" ? "" : "hidden"; { const ut = app.querySelector("#ui-test"); if (ut) { ut.style.visibility = mode === "menu" ? "" : "hidden"; uiWords(); } }
     rows.forEach((b, i) => {
       const t = b.querySelector(".m-t"), v = b.querySelector(".m-v");
       if (mode === "menu") { const k = KEYS[i]; b.dataset.m = k; b.classList.toggle("sub", i === 0); b.classList.toggle("on", i === 0 && premium()); b.classList.remove("cur", "l"); t.innerHTML = words(trA("menu")[LBL[k]]); b.removeAttribute("lang");
@@ -2518,6 +2557,11 @@ function menu() {
 /* ---------- Story sheet: the tapped card itself grows into the full screen and shrinks back. ---------- */
 const layer = document.createElement("div"); layer.id = "layer"; document.body.appendChild(layer);
 const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* TEST-VARIANTS (2026-12-19): Pavel compares looks — Menu → "Design test", saved in squeal:ui; the defaults are Claude's pick.
+   Remove with everything marked TEST-VARIANTS once he has chosen. */
+const UI_DEFAULT = { choice: "A", open: "A" };
+const uiVar = () => { const v = store.get("ui", {}) || {}, ok = x => ["A", "B", "C"].includes(x);
+  return { choice: ok(v.choice) ? v.choice : UI_DEFAULT.choice, open: ok(v.open) ? v.open : UI_DEFAULT.open }; };
 const EASE = "cubic-bezier(.25,.8,.25,1)", OPEN_MS = 400, CLOSE_MS = 340;
 const px = r => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
 let lastCard = null;
@@ -2851,10 +2895,33 @@ function sheetMove(sheet, opening, done) {
   sheet._anim?.cancel();
   const a = sheet._anim = sheet.animate([from, { opacity: 1, offset: opening ? .3 : .55 }, opening ? SHEET_REST : away],
     { duration: opening ? 380 : 300, easing: opening ? "cubic-bezier(.32,.72,0,1)" : "cubic-bezier(.4,0,.6,1)", fill: opening ? "none" : "forwards" });
+  sheetContent(sheet, opening);
   let over = false; const end = () => { if (over) return; over = true; if (sheet._anim === a) sheet._anim = null; done?.(); };
   a.onfinish = end; a.oncancel = () => { if (opening) end(); };
   if (!opening) setTimeout(end, 500);                             // whatever happens to the animation, the page goes
   return a;
+}
+/* What is written on the page while it grows (TEST-VARIANTS, 2026-12-19; Pavel: the Read button and the rest slid out of
+   the tile's bottom edge as the window grew — "ugly"). In all three only the cover grows with the window; the words and
+   buttons are not there yet (no word is ever cut by the window's edge) and come once the page has room (the window is
+   ~90 % grown at 0.17 s). ✕ and ♡ come with them (0.19 s, from 0.85). Closing: everything written goes first (0.12 s) and the
+   cover shrinks back into the tile.
+   A "rise": genre and title, then description, author, parts, Read — each 10 px up and in, 60 ms apart (from 0.17 s, 0.34 s each).
+   B "dissolve": all of it at once, in place, from 97 % size and transparent (from 0.18 s, 0.3 s long) — nothing travels.
+   C "unfold": the title rises out of the cover's bottom edge and everything under the cover drops out from under it
+     (cut by that edge, 18 px), 50 ms apart (from 0.17 s / 0.19 s, 0.38 s each). */
+const SHEET_EASE = "cubic-bezier(.2,.9,.3,1)";
+function sheetContent(sheet, opening) {
+  const cap = sheet.querySelector(".cap"), body = [...sheet.querySelectorAll(".pv-body > *")], chrome = sheet.querySelector(".chrome");
+  if (!opening) { [cap, sheet.querySelector(".pv-body"), chrome].filter(Boolean).forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-in", fill: "forwards" })); return; }
+  const V = uiVar().open, o = (delay, ms = 360) => ({ duration: ms, delay, easing: SHEET_EASE, fill: "backwards" });
+  chrome?.animate([{ opacity: 0, transform: "scale(.85)" }, { opacity: 1, transform: "none" }], o(190, 300));
+  if (V === "B") { [cap, ...body].filter(Boolean).forEach(el => el.animate([{ opacity: 0, transform: "scale(.97)" }, { opacity: 1, transform: "none" }], o(180, 300))); return; }
+  if (V === "C") {
+    cap?.animate([{ opacity: 0, transform: "translateY(26px)" }, { opacity: 1, transform: "none" }], o(170, 380));
+    body.forEach((el, k) => el.animate([{ opacity: 0, transform: "translateY(-18px)" }, { opacity: 1, offset: .6 }, { opacity: 1, transform: "none" }], o(190 + k * 50, 380)));
+    return; }
+  [cap, ...body].filter(Boolean).forEach((el, k) => el.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], o(170 + k * 60, 340)));
 }
 function closeSheet(sheet, now) {
   if (sheet._closing) return; sheet._closing = true;
@@ -3754,34 +3821,96 @@ function openStory(id, epIndex, opt) {
     seg.addEventListener("click", e => { e.stopPropagation();
       if (e.detail === 0) { const b = e.target.closest?.("[data-ep]"); if (b) goPart(+b.dataset.ep); } });   // keyboard / assistive tech: Enter or Space switches too (2026-11-11)
   }
-  /* like WhatsApp (2026-11-09): a new bubble does not come up from under the bottom panel, it grows out of its
-     own corner, small to full size (0.26 s), and the chat makes room for it as it grows */
-  /* `room`: space already standing for it (the "typing…" bubble it replaces): it grows from there, never shrinks the chat */
-  const inflate = (el, room = 0) => { if (reduce() || !el.animate) return;
+  /* How a new bubble grows (#210, #220; 2026-12-19, rewritten). Like WhatsApp (2026-11-09) it never comes up from under
+     the bottom panel: it grows out of its own pointed corner and the chat makes room as it grows. Now:
+     - one spring (SPRING: 0.36 s, a little bounce — about 1 % past full size, then it settles) drives everything, frame by
+       frame, in one place: the bubble's size AND the room it opens are written in the same frame, so the bubble can never
+       be bigger than its room. (Before, the size ran on the phone's graphics side and the room on the page's: on a busy
+       iPhone the size ran ahead and a growing own message covered the one above for a moment, #220.)
+     - its shape is never squashed: a bubble without "typing…" before it scales evenly (width and height alike, from its
+       corner, 0 → 1); the room above it is exactly what it covers (the gap included), so nothing overlaps.
+     - "typing…" turning into the message (#210): the bubble's real box widens and grows from the dots' size to the
+       message's, from the same corner; the words are laid out at their final width from the start (they never re-wrap)
+       and fade in from 0.03 s to 0.2 s. Before, the dots bubble was stretched unevenly (up to 79 %), words squashed.
+     Swift: one `withAnimation(.spring(duration: 0.36, bounce: 0.18))` for the frame of the new cell; even `.scaleEffect`
+     from the tail corner; for "typing…" → message animate the cell's frame, not a scale. */
+  const SPRING = { d: .36, z: .82 };
+  const spring = t => { const w = 2 * Math.PI / SPRING.d, a = SPRING.z * w, wd = w * Math.sqrt(1 - SPRING.z * SPRING.z);
+    return 1 - Math.exp(-a * t) * (Math.cos(wd * t) + a / wd * Math.sin(wd * t)); };
+  const SETTLE = .5;                                                 // s: by then it is within 0.2 % of its size
+  /* follows the bottom while it grows, unless a glide already does or the reader scrolled away */
+  const pinTo = el => { const at = natural() - log.scrollTop < 8 || gliding; return () => { if (at && !gliding && !quiet && el.isConnected) log.scrollTop = Math.max(log.scrollTop, natural()); }; };
+  const growSet = new Set();
+  const runGrow = (el, frame, end) => {
+    el._grow?.(true); let raf = 0, t0 = 0; const pin = pinTo(el);
+    const stop = el._grow = (cut) => { cancelAnimationFrame(raf); growSet.delete(el); el._grow = null; end(); if (!cut) pin(); };
+    growSet.add(el);
+    const tick = now => { if (!el.isConnected || el.closest(".log-ghost")) return stop(true);
+      if (!t0) t0 = now - 16.7;                                      // the first frame already shows a step of it: no frame stands still
+      const t = (now - t0) / 1000; if (t >= SETTLE) return stop();
+      frame(spring(t), t); pin(); raf = requestAnimationFrame(tick); };
+    frame(0, 0); raf = requestAnimationFrame(tick); };
+  /* `room`: space already standing for it: it grows from there, never shrinks the chat */
+  const inflate = (el, room = 0) => { if (reduce()) return;
     const h = el.getBoundingClientRect().height, mt = parseFloat(getComputedStyle(el).marginTop) || 0, gap = GAP + mt;   // the room it takes above itself: 3 px in a run, 12 px after another sender
     /* a chat shorter than the screen: the bubble just grows in its own place; a full chat: it grows at the bottom
-       edge and pushes the conversation up as it grows */
-    const over = log.scrollHeight - log.clientHeight - 8, m0 = over > 0 ? -Math.min(Math.max(0, h + gap - room - freeBelow(el.offsetTop - gap)), over) : 0;   // (the room kept after a choice counts as standing room)   // just the part that does not fit
-    /* from nothing (scale 0, 2026-11-10: from 35% it overlapped the message above), out of its pointed corner: bottom
-       left for theirs, bottom right for yours; it is never taller than the room already opened for it (2026-11-09) */
-    /* (#178) the room is all given when the bubble is 97 % grown: the last 3 % (1–2 px) took a third of the time and came as
-       single 1-px ticks 30–60 ms apart, after everything seemed to stand */
-    el.animate([{ transform: "scale(0)", opacity: 0, marginTop: mt + m0 + "px" }, { marginTop: mt + "px", offset: .97 }, { transform: "none", opacity: 1, marginTop: mt + "px" }],
-      /* a tall one (the reader's own long message, 8 lines: 200 px of room) starts softer, as in morph below: with the quick
-         curve the chat was pushed 64 px in its first frame — a jump, not a glide (BUGS #192) */
-      { duration: 260, easing: m0 < -100 ? "cubic-bezier(.3,.6,.3,1)" : "cubic-bezier(.2,.9,.3,1)" }); };
-  /* "typing…" turns into the message (2026-11-09): the same bubble stretches from its size to the message's, from its
-     pointed corner, while the words fade in — no second bubble grows */
-  const morph = (el, from) => { if (reduce() || !el.animate) return;
-    const r = el.getBoundingClientRect(), sx = Math.min(1, from.width / r.width), sy = Math.min(1, from.height / r.height), mt = parseFloat(getComputedStyle(el).marginTop) || 0;
-    const grow = Math.max(0, r.height - from.height - freeBelow(el.offsetTop + from.height));
-    /* a tall one (a video circle, 170 px of growth) starts a little softer: the same 0.26 s ease-out, but the chat is not
-       pushed 50–75 px in its first frame (2026-11-13) */
-    el.animate([{ transform: `scale(${sx}, ${sy})`, marginTop: mt - grow + "px" }, { marginTop: mt + "px", offset: .97 }, { transform: "none", marginTop: mt + "px" }], { duration: 260, easing: grow > 100 ? "cubic-bezier(.3,.6,.3,1)" : "cubic-bezier(.2,.9,.3,1)" });
-    const fade = [{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }];
-    /* a voice message or a video (#178): what is inside shows from the very start — the tall bubble stood empty and grey for 3–4 frames */
-    if (el.children.length) [...el.children].forEach(c => c.animate([{ opacity: 0 }, { opacity: .5, offset: .3 }, { opacity: 1 }], { duration: 260 }));
-    else el.animate([{ color: "transparent" }, { color: "transparent", offset: .3 }, {}], { duration: 260 }); };
+       edge and pushes the conversation up as it grows — just the part that does not fit (the room kept after a choice counts) */
+    const over = log.scrollHeight - log.clientHeight - 8, m0 = over > 0 ? -Math.min(Math.max(0, h + gap - room - freeBelow(el.offsetTop - gap)), over) : 0;
+    const st = el.style;
+    runGrow(el, (x, t) => { const s = Math.max(0, t > .3 ? 1 + (x - 1) * Math.max(0, 1 - (t - .3) / .15) : x);   // (the last trace of the bounce is let go smoothly by 0.45 s: no sub-pixel snap at the end)
+      st.transform = `scale(${s.toFixed(4)})`; st.opacity = Math.min(1, x / .35).toFixed(3);
+      st.marginTop = (mt + m0 * (1 - Math.min(1, s))).toFixed(2) + "px"; },   // the room: exactly what the bubble covers, gap and all — but never more than its full size: the bubble's ~1 % past full size goes into the gap, it does not push the chat up and let it fall back
+      () => { st.transform = ""; st.opacity = ""; st.marginTop = ""; }); };
+  /* "typing…" turns into the message: the same box goes from the dots' size to the message's */
+  const morph = (el, from) => { if (reduce()) return;
+    const media = el.children.length > 0;
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    if (media || r.height > 3 * from.height + 120) {                // a voice message, a video circle: they scale evenly instead
+      return inflate(el, Math.min(r.height, from.height + GAP + (parseFloat(cs.marginTop) || 0))); }
+    const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), w1 = r.width, h1 = r.height, w0 = Math.min(w1, from.width), h0 = Math.min(h1, from.height);
+    /* the words at their final width from the first frame: they never re-wrap while the box grows */
+    /* the words in a box of their own while it grows; at the end they are plain words again, exactly as measured (left in
+       their box, the bubble came out a little narrower or wider than it grew: a snap) */
+    const text = el.textContent, words = document.createElement("span"); words.className = "mt"; words.textContent = text; el.textContent = ""; el.appendChild(words);
+    Object.assign(words.style, { display: "block", width: (w1 - padX) + "px" });
+    const st = el.style; Object.assign(st, { boxSizing: "border-box", overflow: "hidden", maxWidth: "none" });   // (the 78 % limit is for the words alone: on the whole box it cut the padding off — 278.5 px, then a snap to 306.5)
+    runGrow(el, (x, t) => { x = Math.min(1, x); st.width = (w0 + (w1 - w0) * x).toFixed(2) + "px"; st.height = (h0 + (h1 - h0) * x).toFixed(2) + "px";   /* (the box never goes past its size: past and back, the bubble's width ended with a sub-pixel snap) */
+      words.style.opacity = Math.max(0, Math.min(1, (t - .03) / .17)).toFixed(3); },   // (from 0.03 s to 0.2 s: the dots' bubble never stands empty)
+      () => { Object.assign(st, { boxSizing: "", overflow: "", maxWidth: "", width: "", height: "" }); if (words.parentNode === el) el.textContent = text; }); };
+  /* TEST-VARIANTS (answers, 2026-12-19): the helpers of the three looks */
+  const springAt = (t, d, z) => { const w = 2 * Math.PI / d; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
+    const a = z * w, wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-a * t) * (Math.cos(wd * t) + a / wd * Math.sin(wd * t)); };
+  let adopt = null;                                                  // A: the draft that becomes the sent message
+  const dropDrafts = () => log.querySelectorAll(":scope > .draft:not(.going)").forEach(d => d.remove());
+  /* FLIP: the element is shown where it stood (top0) and glides to where it stands now (spring 0.4 s, no bounce past it);
+     the function returned moves it again, from wherever it is seen, after a change of the layout */
+  const glideTo = (el, top0) => { let raf = 0;
+    const start = before => { cancelAnimationFrame(raf); el.style.transform = ""; const off = before - el.getBoundingClientRect().top;
+      if (Math.abs(off) < .5 || reduce()) return; let t0 = 0;
+      const tick = now => { if (!el.isConnected) return; if (!t0) t0 = now - 16.7; const t = (now - t0) / 1000, x = t >= .6 ? 1 : springAt(t, .4, .9);
+        el.style.transform = x >= 1 ? "" : `translateY(${(off * (1 - x)).toFixed(2)}px)`; if (x < 1) raf = requestAnimationFrame(tick); };
+      el.style.transform = `translateY(${off.toFixed(2)}px)`; raf = requestAnimationFrame(tick); };
+    start(top0);
+    return change => { const before = el.getBoundingClientRect().top; change(); start(before); }; };
+  /* B, C: the flyer goes from where it was tapped to the sent message's place (followed every frame: the place may still
+     move), 0.42 s, critically damped — it never overshoots upwards into the message above. It hands over to the message
+     itself in one frame, and only once the message is fully in sight above the closing panel (#191) */
+  const flyTo = (fl, msg) => { const r0 = fl.getBoundingClientRect(), rm = msg.getBoundingClientRect(); let t0 = 0;
+    fl.style.width = rm.width + "px";
+    if (fl.classList.contains("poll-fly")) fl.animate?.([{ backgroundColor: "rgba(106,75,184,0)", boxShadow: "inset 0 0 0 1.5px rgba(155,127,240,0)" }, { backgroundColor: "rgba(106,75,184,.5)", offset: .5 }, {}], { duration: 300, easing: "ease-out" });
+    const tick = now => { if (!fl.isConnected) return; if (!msg.isConnected || !scr.isConnected || scr._leaving) { fl.remove(); msg.style.opacity = ""; return; }
+      if (!t0) t0 = now - 16.7; const t = (now - t0) / 1000, x = t >= .55 ? 1 : springAt(t, .42, 1);
+      const r = msg.getBoundingClientRect(); fl.style.transform = `translate(${((r.left - r0.left) * x).toFixed(2)}px, ${((r.top - r0.top) * x).toFixed(2)}px)`;
+      if (x >= 1 && (r.bottom <= log.getBoundingClientRect().bottom + .5 || t > 1.2)) { msg.style.opacity = ""; fl.remove(); return; }
+      requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); };
+  /* B, C: what was in the panel stays where it stood, as a picture, and fades (0.2 s) while the panel closes under it */
+  const ghostFoot = k => { const o = scr.getBoundingClientRect(), r = foot.getBoundingClientRect(), g = foot.cloneNode(true);
+    const ch = g.querySelector(`.opt[data-k="${k}"]`); if (ch && ch.classList.contains("rchip")) ch.style.visibility = "hidden";   // B: the chosen one is the flyer
+    g.removeAttribute("id"); g.classList.add("foot-ghost"); g.querySelectorAll(".opt").forEach(x => { x.classList.remove("opt"); x.classList.add("opt-gh"); });
+    Object.assign(g.style, { position: "absolute", left: r.left - o.left + "px", top: r.top - o.top + "px", width: r.width + "px", height: r.height + "px", margin: 0, zIndex: 6, pointerEvents: "none", boxSizing: "border-box" });
+    scr.appendChild(g); const a = g.animate?.([{ opacity: 1 }, { opacity: 0, transform: "translateY(6px)" }], { duration: 200, easing: "ease-in", fill: "forwards" });
+    if (a) a.onfinish = () => g.remove(); else g.remove(); setTimeout(() => g.remove(), 600); };
   /* the room left by the answers not chosen (2026-11-14): the chat keeps its height — an empty space under the sent
      answer — and every new message (and "typing…") takes its place from that space instead of pushing the chat up;
      once it is used up, the chat scrolls as usual.
@@ -3800,10 +3929,16 @@ function openStory(id, epIndex, opt) {
      bubble that will turn into it) just before it joins the conversation: it continues the run of the bubble above
      (same sender, both plain text) or leads a new one. The bubble above only loses its pointed corner — no room changes. */
   const GAP = 3;
-  const place = (el, m) => { const above = log.lastElementChild; el._run = m.video || m.voice || m.call ? null : m.from;
+  const place = (el, m, above = log.lastElementChild) => { el._run = m.video || m.voice || m.call ? null : m.from;
     if (!above || above.classList.contains("strut")) return;
     if (el._run != null && above._run === el._run) { el.classList.add("joined"); above.classList.add("more"); } else el.classList.add("lead"); };
   const add = m => {
+    if (adopt && adopt.isConnected && m.from === ep.right && !m.video && !m.voice && !m.call && !m.deleted) {   // A: the tapped draft becomes this message, where it stands
+      const d = adopt; adopt = null; let above = d.previousElementSibling; while (above && above.classList.contains("draft")) above = above.previousElementSibling;
+      if (d.textContent !== m.text) d.textContent = m.text;
+      d.className = "msg me"; d.removeAttribute("role"); d.removeAttribute("tabindex"); delete d.dataset.k; d.onclick = null; d.style.pointerEvents = "";
+      place(d, m, above); room = 0; fromTyping = null; return; }
+    adopt = null;
     const d = document.createElement("div"); d.className = "msg " + (m.from === ep.right ? "me" : "them");
     if (m.silence) { room = 0; fromTyping = null; return; }           // a silence leaves nothing in the conversation
     if (m.call) {                                                     // a missed call: a line of the phone itself, in the middle
@@ -3917,18 +4052,55 @@ function openStory(id, epIndex, opt) {
   }
   function controlsNow() {
     const node = path && base.nodes[path.at(-1)];
-    foot.classList.remove("pick");
+    const logW = log.clientWidth;   // (read before the panel changes: read after, the panel had already lost its old height for that moment and the chat fell by it)
+    foot.classList.remove("pick", "ans-a", "ans-b", "ans-c"); foot.style.removeProperty("--mw"); scr._nudge = null;
+    if (!(node && node.choices && st.i >= ep.messages.length)) dropDrafts();
     if (node && node.choices && st.i >= ep.messages.length) {          // your turn: pick what you write
       if (!premium() && freeTaps() <= 0) return showPaywall();         // no taps left: the paywall, not answers that cannot be picked (2026-11-12)
-      /* The answers (2026-12-18): big full-width buttons in the bottom panel, under "What do you say?". The panel opens
-         upwards and the chat rides up with its edge, once (after the message before them has settled, #174: see
-         controls); a tap fills the button, the panel closes and the answer is simply there, sent.
-         One rule (#173): after a tap on an answer nothing written before moves — the room the answers took stays,
-         empty, and the next messages come into it. */
+      /* The answers (2026-12-19, TEST-VARIANTS: three looks for Pavel to choose from, Menu → "Design test"; IDEAS.md →
+         «Выбор ответа»). In all three the chosen answer is ONE thing moving without a break from where it was tapped to
+         where the sent message stands (#209: it vanished for ~150 ms and came back from the left), the others go, and
+         one rule stays (#173): after a tap on an answer nothing written before moves — the room the answers took stays,
+         empty, and the next messages come into it.
+         A "drafts": your possible replies stand in the conversation on the right, where you write — glassy, outlined,
+           no pointed corner yet; the panel says "What do you say?". The tapped one fills with colour, gets its corner,
+           the other melts away and the chosen glides into its place.
+         B "suggestions": the same reply bubbles stand in the bottom panel, right-aligned, as a phone suggests replies;
+           the tapped one flies up into the conversation and becomes the sent message.
+         C "poll": a card in the panel, a round mark before each reply (as a poll); the mark fills and the words fly up
+           out of the card into a sent bubble. */
+      const V = uiVar().choice, nodeId = path.at(-1);
       const shownAt = fresh && !footFirst && !reduce() ? performance.now() : 0;
-      foot.classList.remove("idle", "hint"); foot.classList.add("pick"); foot.onclick = null;
-      foot.innerHTML = `<span class="ask">${tr("ask")}</span>` + node.choices.map((c, k) => `<button class="opt" data-k="${k}"><span>${esc(c.text)}</span></button>`).join("");
-      const opts = [...foot.querySelectorAll(".opt")];
+      const show = shownAt > 0;                                        // coming in now (not a chat opened at a choice)
+      foot.classList.remove("idle", "hint", "ans-a", "ans-b", "ans-c"); foot.onclick = null;
+      dropDrafts();
+      let opts;
+      if (V === "A") {
+        foot.classList.add("hint", "ans-a"); foot.onclick = () => scr._nudge?.();
+        /* (both words stand in the same place, the hidden one only keeps the room: the panel is as tall as the taller — so it
+           never grows when "Tap to continue" comes back after the tap: it took two lines in Russian at 320 px, and the chat rode up) */
+        foot.innerHTML = `<span class="cont two"><span>${tr("ask")}</span><span aria-hidden="true">${tr("tap")}</span></span>`;
+        const at = log.lastElementChild;
+        opts = node.choices.map((c, k) => { const d = document.createElement("div"); d.className = "draft opt" + (k ? "" : " lead"); d.dataset.k = k;
+          d.setAttribute("role", "button"); d.tabIndex = 0; d.textContent = c.text;
+          d.addEventListener("mousedown", e => e.preventDefault());       // a tap does not focus it (focus scrolled the chat to it: a jump)
+          return d; });
+        /* they grow in one after another, from their own corner, as the messages do (0.12 s, then 0.11 s apart) */
+        if (show) opts.forEach((d, k) => setTimeout(() => { if (!scr.isConnected || scr._leaving || picked || st.i < ep.messages.length || path.at(-1) !== nodeId) return;
+          log.appendChild(d); glideDown(360); inflate(d); }, 120 + k * 110));   // (the glide first: the growth then knows to follow the bottom to its end)
+        else { opts.forEach(d => log.appendChild(d)); if (at) log.scrollTop = log.scrollHeight; }
+        scr._nudge = () => { if (reduce()) return; opts.forEach((d, k) => d.isConnected && !d.classList.contains("on") && d.animate?.([{ transform: "none" }, { transform: "scale(1.035)", offset: .35 }, { transform: "none" }], { duration: 420, delay: k * 70, easing: "cubic-bezier(.3,.7,.4,1)" })); };
+      } else {
+        foot.classList.add("pick", "ans-" + V.toLowerCase());
+        foot.style.setProperty("--mw", (logW * .78).toFixed(2) + "px");   // a reply is as wide and wraps exactly as it will in the sent bubble (78 % of the chat's width, as .msg)
+        foot.innerHTML = `<span class="ask">${tr("ask")}</span>` + (V === "B"
+          ? node.choices.map((c, k) => `<button class="opt rchip" data-k="${k}">${esc(c.text)}</button>`).join("")
+          : `<div class="poll">${node.choices.map((c, k) => `<button class="opt" data-k="${k}"><i aria-hidden="true"></i><span>${esc(c.text)}</span></button>`).join("")}</div>`);
+        opts = [...foot.querySelectorAll(".opt")];
+        /* they come up one after another (60 ms apart) while the panel opens: 12 px, from 0.96, fading in (spring 0.42 s) */
+        if (show) [foot.querySelector(".ask"), ...(V === "B" ? opts : [foot.querySelector(".poll")])].forEach((el, k) =>
+          el.animate?.([{ opacity: 0, transform: "translateY(12px) scale(.96)" }, { opacity: 1, offset: .5 }, { opacity: 1, transform: "none" }], { duration: 420, delay: 60 + k * 60, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" }));
+      }
       let picked = false;
       opts.forEach(b => b.onclick = e => {
         e.stopPropagation();
@@ -3936,47 +4108,63 @@ function openStory(id, epIndex, opt) {
            nor does a tap that was on its way while the answers were only just appearing (0.3 s, 2026-12-17) */
         if (picked || busy || scr._leaving || performance.now() - scr._born < 600 || performance.now() - shownAt < 300) return;
         if (!premium() && freeTaps() <= 0) return showPaywall();          // out of taps: the choice is not made
-        picked = true; busy = true;
-        const c = node.choices[+b.dataset.k];
+        picked = true; busy = true; scr._nudge = null;
+        const c = node.choices[+b.dataset.k], calm = !reduce();
         scr._pickT = performance.now(); scr._picking = true;             // the second tap of a double tap on an answer reads nothing (2026-11-13)
+        haptic.tap?.();
         const away = natural() - log.scrollTop > 8;
         if (away) glideDown();                                           // scrolled up to reread: it first comes down to the answers
-        b.classList.add("on");                                           // the chosen one fills with colour
-        opts.forEach(x => { x.style.pointerEvents = "none"; if (x !== b) x.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: reduce() ? 0 : 240, easing: "ease-in", fill: "forwards" }); });
-        foot.querySelector(".ask")?.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: reduce() ? 0 : 240, fill: "forwards" });
-        setTimeout(() => {
-          if (!scr.isConnected || scr._leaving) return;                  // closed meanwhile: nothing is sent (2026-11-11)
+        b.classList.add("on");                                           // the chosen one: filled with colour (A, B) / its mark filled (C)
+        const others = opts.filter(x => x !== b);
+        opts.forEach(x => x.style.pointerEvents = "none");
+        /* the others melt where they stand: fade, a little smaller towards their own side, 0.17 s */
+        if (V === "A") others.forEach(x => x.animate?.([{ opacity: 1 }, { opacity: 0, transform: "scale(.92)" }], { duration: calm ? 170 : 0, easing: "ease-in", fill: "forwards" }));
+        let fl = null;
+        if (V === "A") others.forEach(x => x.classList.add("going"));
+        const go = () => {
+          if (!scr.isConnected || scr._leaving) { fl?.remove(); return; } // closed meanwhile: nothing is sent (2026-11-11)
           /* #173: from here to the end of this block the chat does not scroll by itself — whatever was still gliding
              stops, and the room the answers took is kept as a strut before anything is taken away */
           cancelAnimationFrame(glideRaf); gliding = false;
           const s0 = log.scrollTop, ch0 = log.clientHeight, f0 = foot.getBoundingClientRect().height;
           holdHeight(log.scrollHeight + f0);                              // more than enough for now; set exactly below
+          foot._h0 = f0;
+          /* the flyer (B, C): the chosen answer itself, lifted out of the panel onto the chat screen, where it stands */
+          if (V !== "A") { if (calm) ghostFoot(b.dataset.k);   // what stays in the panel melts away (0.2 s) while it closes   // (after the panel was measured: it keeps its height and closes from there — lifted out first, the chat fell by the answer's height)
+            const o = scr.getBoundingClientRect(), src = V === "B" ? b : b.querySelector("span"), r = src.getBoundingClientRect();
+            if (V === "B") fl = b;
+            else { fl = document.createElement("div"); fl.className = "opt rchip on poll-fly"; fl.textContent = c.text; src.style.opacity = "0"; }
+            fl.classList.add("fly");
+            Object.assign(fl.style, { left: (V === "B" ? r.left : r.left - 14) - o.left + "px", top: (V === "B" ? r.top : r.top - 9) - o.top + "px", width: (V === "B" ? r.width : r.width + 28) + "px" });
+            scr.appendChild(fl);
+          }
           path.push(c.next); ep.messages = flatten();
           wallVis(inReach());                                            // the endings this choice closed off: their doodles fall
           scr._picking = false; busy = false;
+          const top0 = V === "A" ? b.getBoundingClientRect().top : 0;
+          if (V === "A") { b._grow?.(true); adopt = b; }                                     // A: the draft itself becomes the sent message
           quiet = true; fresh = false; try { step(); } finally { fresh = true; quiet = false; }   // the pick is the tap (one free tap, as before)
           const f1 = foot._h1 ?? foot.getBoundingClientRect().height;    // the panel's height once it has settled
           holdHeight(s0 + ch0 + Math.max(0, f0 - f1)); log.scrollTop = s0;   // exactly the screen as it stands: nothing above moves
           const msg = log.lastElementChild;
-          /* sent: it grows out of its own corner — but only once the closing panel's edge has passed below it (BUGS #189,
-             #191). Not by the clock (0.11 s was right for a one-line answer under three buttons only: a three-line answer
-             under two buttons was still 12 px behind the edge when it began to show): each frame the bottom of what is
-             seen of the conversation is compared with the bubble's own bottom, and it stays unseen until it is clear. */
-          if (msg?.classList.contains("me") && !reduce() && msg.animate) {
-            const bottom = msg.offsetTop + msg.offsetHeight, t0 = performance.now();
-            msg.style.opacity = "0";
-            const show = () => { if (!msg.isConnected) return;
-              if (log.scrollTop + log.clientHeight < bottom - .5 && performance.now() - t0 < 900) return requestAnimationFrame(show);
-              msg.style.opacity = "";
-              msg.animate([{ transform: "scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" }); };
-            requestAnimationFrame(show); }
+          /* the panel's new words ("Tap to continue") come in softly once the answer is on its way (0.18 s late, 0.25 s) */
+          if (calm) [...foot.children].forEach(x => x.animate?.([{ opacity: 0 }, { opacity: 0, offset: .42 }, { opacity: 1 }], { duration: 430, easing: "ease-out" }));
+          if (V === "A") {
+            if (calm) { b.animate?.([{ backgroundColor: "rgba(106,75,184,.16)", boxShadow: "inset 0 0 0 1.5px rgba(155,127,240,.7)", borderBottomRightRadius: "18px" }, {}], { duration: 240, easing: "ease-out" });
+              const slide = glideTo(b, top0); setTimeout(() => { slide(() => others.forEach(x => x.remove())); }, 170); }
+            else others.forEach(x => x.remove());
+          } else if (fl) {
+            if (!calm || !msg?.classList.contains("me")) fl.remove();
+            else { msg.style.opacity = "0"; flyTo(fl, msg); }
+          }
           /* the answer must be in sight: if the panel under it did not give enough room (it grew: a paywall, an ending
              right after the answer), the chat glides up to it as for any message */
           if (msg && msg.offsetTop + msg.offsetHeight > s0 + ch0 + (f0 - f1) + .5) glideDown();
           const nx = ep.messages[st.i];
           if (nx && nx.from !== ep.right) { busy = true;                 // the other side answers by itself, 1 s on; a tap meanwhile does not hurry it
             setTimeout(() => { if (!scr.isConnected || scr._leaving) return; busy = false; step(true); }, 1000); }
-        }, away ? 280 : reduce() ? 0 : 240);
+        };
+        if (away) setTimeout(go, 280); else go();                       // at once: no pause in which nothing moves
       });
       wantGlide = true; wantMs = 360;                                  // a tall arrival: one unhurried glide (0.36 s), not a jerk
       return;
@@ -3994,7 +4182,7 @@ function openStory(id, epIndex, opt) {
       /* the title comes in once the message before it has grown (a video circle grows 210 px in 0.26 s; the title added in
          the same frame made the chat jump, BUGS #151, 2026-11-12), then rides up with the conversation */
       const endHTML = `<div class="end"><span>${esc(s.title)}${s.episodes.length > 1 ? " · " + tr("part", { n: st.ep + 1 }) : ""}</span>${path ? `<em>${tr("ending", { n: which, m: endings.length })} · ${esc(node.ending)}</em>` : ""}</div>`;
-      const lastMsg = log.lastElementChild, growing = calm && lastMsg?.offsetHeight > 120 && lastMsg.getAnimations?.().some(a => a.playState === "running");   // only a tall one (video, voice, photo): text endings stay as they are
+      const lastMsg = log.lastElementChild, growing = calm && lastMsg?.offsetHeight > 120 && (!!lastMsg._grow || lastMsg.getAnimations?.().some(a => a.playState === "running"));   // only a tall one (video, voice, photo): text endings stay as they are
       const putEnd = () => { if (!scr.isConnected || scr._leaving) return; log.insertAdjacentHTML("beforeend", endHTML); if (growing) { inflate(log.lastElementChild); if (log.scrollHeight - log.clientHeight - log.scrollTop < 140) glideDown(); } };   // (scrolled up meanwhile: left where it is)
       scr._endLate = growing; if (growing) setTimeout(putEnd, 270); else putEnd();
       if (calm) { endIn = true; foot.classList.add("wait"); }          // the title rides up with the conversation; the buttons wait
@@ -4125,7 +4313,7 @@ function openStory(id, epIndex, opt) {
   /* the rubber band: exactly the one of Search and Favourites (2026-11-09) — the whole chat, the description too */
   rubberBand(log, { move: x => log.style.setProperty("--ry", Math.abs(x) > .05 ? x.toFixed(2) + "px" : "0px"),
     pulled: () => { scr._dragged = true; setTimeout(() => { scr._dragged = false; }, 80); } });   // the tap that ends a pull does not read on
-  log.onclick = e => { if (scr._dragged) { scr._dragged = false; return; } if (!early()) step(); };
+  log.onclick = e => { if (scr._dragged) { scr._dragged = false; return; } if (!early()) { if (scr._nudge) scr._nudge(); else step(); } };
   /* the second tap of a double tap on "Next part", "Read again", "Read" or a tile lands on the new chat (on its
      panel, or on the conversation when the button stood higher) and must not read its first message: for its first
      0.35 s the chat takes no taps, and a tap within 0.3 s of an ignored one belongs to the same burst (a triple tap) (2026-11-11) */
