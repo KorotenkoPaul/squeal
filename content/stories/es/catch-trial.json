@@ -1,0 +1,638 @@
+{
+  "id": "catch-trial",
+  "title": "Ensayo trampa",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 2,
+  "description": "Margo Sayre por fin pidió cita para una prueba de audición, porque su compañera de pickleball no paraba de insistir. Tenía que durar cuarenta minutos. Una hora después sigue en la cabina insonorizada, el audiólogo la mira fijamente a través del cristal y Margo ya no dice nada en voz alta.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Margo Sayre, de 44 años, juega al pickleball en dobles con Dorrie Kesh, de 61, en las pistas de Bramlett Park en Tucson todos los martes y viernes desde hace seis años, siempre a la izquierda de Dorrie. En marzo las dos fueron a por la misma bola y Margo pasó dos semanas con un ojo morado. Desde entonces Dorrie no deja de insistirle en que se revise el oído. Esta mañana Margo por fin se sentó en la cabina insonorizada de Tuckett Hearing & Balance.",
+      "left": "Margo",
+      "right": "Dorrie",
+      "wallpaper": [
+        "clipboard",
+        "phone"
+      ],
+      "wallpaperEndings": {
+        "crossover": [
+          "music",
+          "star"
+        ],
+        "white_noise": [
+          "wind",
+          "question"
+        ],
+        "clear": [
+          "car",
+          "road"
+        ],
+        "right_side": [
+          "chair",
+          "people"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "dorrie. en marzo, cuando me comí tu pala en el ojo. qué gritaste justo antes? la palabra exacta"
+            },
+            {
+              "from": "Dorrie",
+              "text": "¿No estás en la cabina? Grité MÍA. Como siempre."
+            },
+            {
+              "from": "Margo",
+              "text": "yo oí tuya. llevo seis meses diciéndole a todo el mundo que gritaste tuya"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Lo sé. Lo dejé pasar. Tenías un ojo morado."
+            },
+            {
+              "from": "Margo",
+              "text": "sigo en la cabina. el dr. imrie está detrás del cristal con el intercomunicador abierto, oye cada palabra que digo aquí dentro. por eso escribo. me hizo señas para que guardara el móvil. no lo guardé"
+            },
+            {
+              "from": "Margo",
+              "text": "primero el oído derecho. pulsé con cada pitido, hasta con los que según él son demasiado bajos para que los oiga una persona. luego un ensayo trampa, no pone nada para ver si pulsas igual. pulsé. lo oí"
+            },
+            {
+              "from": "Margo",
+              "text": "luego pegatinas en la frente y detrás de las orejas. unos potenciales evocados, una prueba que lee el nervio auditivo directamente del tronco cerebral. no se puede fingir"
+            },
+            {
+              "from": "Margo",
+              "text": "nada en la derecha. ninguna respuesta. quiere una resonancia, pero como no tengo otros síntomas cree que nací sin el nervio. puede que ese oído no haya oído nada en toda mi vida"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Margo. Llevas seis años haciéndome jugar a tu derecha. Te pones el móvil en la oreja derecha."
+            },
+            {
+              "from": "Margo",
+              "text": "entonces quién me ha estado diciendo lo que dice la gente por ese lado"
+            },
+            {
+              "from": "Margo",
+              "text": "está repitiendo la derecha para mi historial. estática en el oído izquierdo para que el izquierdo no ayude. su voz ahora solo entra por la derecha"
+            },
+            {
+              "from": "Margo",
+              "silence": 5
+            },
+            {
+              "from": "Dorrie",
+              "text": "¿Margo?"
+            },
+            {
+              "from": "Margo",
+              "text": "dijo ahora. sin pitido, sus manos ni se movían. dijo ahora. con mi voz"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Nunca has leído mal un mensaje mío. Es la única forma de llegar a ti en la que eso no se puede meter."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Pues díselo. En voz alta, ya: hay una voz en tu oído derecho.",
+              "next": "told"
+            },
+            {
+              "text": "No digas ni una palabra ahí dentro. Escríbeme a mí, solo a mí. No puede tocar lo que lees.",
+              "next": "typed"
+            }
+          ]
+        },
+        "told": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "lo dije. en voz alta. hay una voz en mi oído derecho"
+            },
+            {
+              "from": "Margo",
+              "text": "me contestó, por la derecha. dice que en una cabina tan silenciosa todo el mundo oye su propia voz. dice que siga pulsando"
+            },
+            {
+              "from": "Dorrie",
+              "text": "¿Eso es lo que dice su cara?"
+            },
+            {
+              "from": "Margo",
+              "text": "no. se está levantando. parece que me tiene miedo"
+            },
+            {
+              "from": "Margo",
+              "text": "antes nunca había cambiado más de una palabra. tuya por mía"
+            },
+            {
+              "from": "Margo",
+              "text": "y la estática de la izquierda ahora tiene forma. como shhh, con palabritas dentro. nunca ha cambiado nada en mi izquierdo. solo este siseo, porque el siseo no tiene palabras propias"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Sácate ese ruido del oído bueno."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Pídele que lo escriba y lo pegue al cristal. El papel no lo puede tocar.",
+              "next": "paper"
+            },
+            {
+              "text": "Quítate los auriculares y sal. Espera en la sala de espera, voy para allá.",
+              "next": "lobby"
+            }
+          ]
+        },
+        "typed": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "vale. ni una palabra"
+            },
+            {
+              "from": "Margo",
+              "text": "ahora. ahora. ahora. no está poniendo nada, tiene las manos planas en la mesa. siempre suena como quien esté a mi derecha. aquí dentro no hay nadie. así que soy yo"
+            },
+            {
+              "from": "Margo",
+              "text": "dice que juegas a mi derecha para no tener que oírme",
+              "deleted": 3
+            },
+            {
+              "from": "Dorrie",
+              "text": "¿Qué has borrado?"
+            },
+            {
+              "from": "Margo",
+              "text": "algo que dijo de ti. estoy casi segura de que no es verdad"
+            },
+            {
+              "from": "Margo",
+              "text": "y la estática de la izquierda ahora tiene forma. como shhh, con palabritas dentro. nunca ha cambiado nada en mi izquierdo. solo este siseo, porque el siseo no tiene palabras propias"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Sácate ese ruido del oído bueno."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Entonces escríbeme cada palabra que diga. Yo estuve en todo. Te diré cuáles son mentira.",
+              "next": "listen"
+            },
+            {
+              "text": "Da golpes en el cristal. Que te escriba en vez de hablarte.",
+              "next": "paper"
+            }
+          ]
+        },
+        "paper": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "está en la ventana. me señalé el oído derecho y negué con la cabeza. está dando golpecitos en el cristal con el boli",
+              "knock": 2
+            },
+            {
+              "from": "Margo",
+              "text": "portapapeles. SU OÍDO DERECHO NO TIENE RESPUESTA DEL NERVIO. LO QUE OYE POR LA DERECHA NO VIENE DEL OÍDO."
+            },
+            {
+              "from": "Margo",
+              "text": "siguiente hoja. PUEDO ADAPTARLE UN AUDÍFONO CROS HOY. UN MICRO EN EL OÍDO DERECHO MANDA EL SONIDO DE LA DERECHA AL OÍDO IZQUIERDO. SONIDO REAL."
+            },
+            {
+              "from": "Margo",
+              "text": "última hoja. O 2 MINUTOS MÁS DE ENMASCARAMIENTO Y EL OÍDO DERECHO QUEDA REGISTRADO."
+            },
+            {
+              "from": "Margo",
+              "text": "si queda registrado nadie podrá decir que me lo inventé. ni mi jefe. ni yo, el año que viene"
+            },
+            {
+              "from": "Margo",
+              "text": "el cros mete voces de verdad en mi izquierdo. palabras de verdad. esas no las puede cambiar. pero estará justo al lado"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Elijas lo que elijas, me pondré donde tú me digas."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Deja que te lo ponga. Sonido real de tu derecha, en tu oído bueno.",
+              "next": "crossover"
+            },
+            {
+              "text": "Dos minutos. Primero que quede registrado, luego nos ocupamos.",
+              "next": "white_noise"
+            }
+          ]
+        },
+        "listen": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "vale. lo escribo todo"
+            },
+            {
+              "from": "Margo",
+              "text": "dice que llamaste esta mañana y me dijiste que no me molestara en ir"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Te dije tómate tu tiempo, vamos calentando. Tenías el móvil en la oreja derecha."
+            },
+            {
+              "from": "Margo",
+              "text": "dice que lo de marzo fue culpa tuya"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Era mi bola. Grité MÍA. Y aun así te pedí perdón dos veces."
+            },
+            {
+              "from": "Margo",
+              "text": "dice que está a mi derecha desde el día que nací. tú has tenido seis años. dice que es lo único que ha estado siempre ahí"
+            },
+            {
+              "from": "Margo",
+              "text": "dorrie la estática también lo dice. palabritas en mi izquierdo. ahora está en los dos"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Deja de escribirlo. Golpea hasta que entre y te quite los auriculares.",
+              "next": "crossover"
+            },
+            {
+              "text": "Sigue. Cada palabra. Tenemos que saber qué es.",
+              "next": "white_noise"
+            }
+          ]
+        },
+        "lobby": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "auriculares fuera. salí. él decía algo detrás de mí y no me paré"
+            },
+            {
+              "from": "Margo",
+              "text": "sala de espera. dos señores mayores y un programa de cocina en la tele. la estática se fue. todo suena normal otra vez"
+            },
+            {
+              "from": "Margo",
+              "text": "la recepcionista se acaba de inclinar por mi derecha y me ha dicho que ha llamado su amiga, que no la espere"
+            },
+            {
+              "from": "Dorrie",
+              "text": "No he llamado a nadie. Voy conduciendo, le dicto esto al móvil. Estoy a veinte minutos."
+            },
+            {
+              "from": "Margo",
+              "text": "lo sé. levantó la vista, sonrió y dijo algo. no era eso"
+            },
+            {
+              "from": "Margo",
+              "text": "y me oyó chivarme. no me llames. en el teléfono, debajo de la voz, todo es siseo, y no vuelvo a meterme siseo en el oído bueno"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Apártate de cualquiera que pueda ponerse a tu derecha."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Sal al coche y echa el seguro. Ahí dentro nadie puede estar a tu derecha.",
+              "next": "clear"
+            },
+            {
+              "text": "Quédate dentro. La silla de la esquina, con la derecha contra la pared, para que no se pueda poner nada ahí.",
+              "next": "right_side"
+            }
+          ]
+        },
+        "crossover": {
+          "ending": "Al otro lado",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "auriculares fuera. el dr. imrie está aquí dentro conmigo, apuntándolo todo. sacó el cros de un cajón. una pieza en cada oreja, la derecha es solo un micro"
+            },
+            {
+              "from": "Margo",
+              "text": "está encendido"
+            },
+            {
+              "from": "Margo",
+              "text": "se puso a mi derecha y dijo me oye. me llegó por el oído IZQUIERDO. su propia voz. es más grave de lo que creía"
+            },
+            {
+              "from": "Margo",
+              "text": "todos los que estaban a mi derecha siempre sonaban un poco como yo. nunca lo supe"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Ven a las pistas. Juega a mi derecha. Gritaré MÍA bien fuerte."
+            },
+            {
+              "from": "Margo",
+              "text": "en el coche, en el aparcamiento. el lado derecho sigue hablando, ahora él solo. dice da la vuelta, no te quiere. es mi voz y lo noto. voy a las pistas igual"
+            },
+            {
+              "from": "Margo",
+              "text": "nunca había tenido que hablarme siendo él mismo"
+            },
+            {
+              "from": "Margo",
+              "text": "no creo que vaya a parar nunca"
+            }
+          ]
+        },
+        "white_noise": {
+          "ending": "Ruido blanco",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "vale"
+            },
+            {
+              "from": "Margo",
+              "text": "la estática no baja. ahora todo son palabras. todo el siseo"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Margo, quítatelos. Ya."
+            },
+            {
+              "from": "Margo",
+              "text": "fuera. sigue en mi izquierdo. el dr. imrie entró sonriendo. dice que oigo perfectamente, de los dos oídos. dice que se equivocó con lo del nervio"
+            },
+            {
+              "from": "Dorrie",
+              "text": "¿Lo ha escrito? Mírale la boca. ¿Se mueve?"
+            },
+            {
+              "from": "Margo",
+              "text": "no. solo me mira. no pasa nada. suena como él. ahora suena como todo el mundo"
+            },
+            {
+              "from": "Margo",
+              "text": "dice que leer me cansa la vista. dice que debería dejar el móvil un rato"
+            },
+            {
+              "from": "Margo",
+              "text": "dice que eres la única a la que no puede oír"
+            }
+          ]
+        },
+        "clear": {
+          "ending": "Despejado",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "vale. fuera. el aparcamiento está lleno y no hay nadie a mi derecha. hay silencio. por primera vez en toda la mañana"
+            },
+            {
+              "from": "Margo",
+              "text": "mi coche está en la última fila, junto a los palos verdes"
+            },
+            {
+              "from": "Margo",
+              "text": "algo pita. no sé de dónde. luego a mi derecha, con mi voz: despejado"
+            },
+            {
+              "from": "Margo",
+              "text": "un hombre me acaba de tirar del bolso hacia atrás. un camión de reparto, dando marcha atrás, justo ahí. a mi derecha"
+            },
+            {
+              "from": "Dorrie",
+              "text": "¿Estás herida??"
+            },
+            {
+              "from": "Margo",
+              "text": "no. estoy en el bordillo. cuarenta años cruzando calles y siempre me decía dónde estaban las cosas. por eso nunca lo supe. ahora no viene nada y no para de decir despejado"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Quédate en ese bordillo. Diez minutos."
+            },
+            {
+              "from": "Margo",
+              "text": "el hombre que me agarró sigue a mi derecha. veo que su boca dice está bien? oigo adelante. despejado"
+            }
+          ]
+        },
+        "right_side": {
+          "ending": "Lado derecho",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "vale. silla de la esquina. pared a mi derecha. ahí no se puede poner nadie"
+            },
+            {
+              "from": "Margo",
+              "text": "ya van quince minutos. solo la tele a mi izquierda. sonido normal. qué silencio"
+            },
+            {
+              "from": "Margo",
+              "text": "está hablando otra vez. no hay nadie a mi derecha, así que me usa a mí. ya ni siquiera suena como una voz. suena como pensar"
+            },
+            {
+              "from": "Dorrie",
+              "text": "¿Qué piensa?"
+            },
+            {
+              "from": "Margo",
+              "text": "que estoy cansada. que me gustaría dejar de jugar. que solo me aguantas"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Eso es eso, no tú. Estoy en el aparcamiento."
+            },
+            {
+              "from": "Margo",
+              "text": "dorrie me equivoqué en todo. soy yo y ya está. siempre he sido yo, pensando por ese lado"
+            },
+            {
+              "from": "Margo",
+              "text": "entra. me he cambiado a la silla del medio. tendrás que sentarte a mi derecha. siempre ha sido tu lado"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Margo",
+          "text": "dorrie. en marzo, cuando me comí tu pala en el ojo. qué gritaste justo antes? la palabra exacta"
+        },
+        {
+          "from": "Dorrie",
+          "text": "¿No estás en la cabina? Grité MÍA. Como siempre."
+        },
+        {
+          "from": "Margo",
+          "text": "yo oí tuya. llevo seis meses diciéndole a todo el mundo que gritaste tuya"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Lo sé. Lo dejé pasar. Tenías un ojo morado."
+        },
+        {
+          "from": "Margo",
+          "text": "sigo en la cabina. el dr. imrie está detrás del cristal con el intercomunicador abierto, oye cada palabra que digo aquí dentro. por eso escribo. me hizo señas para que guardara el móvil. no lo guardé"
+        },
+        {
+          "from": "Margo",
+          "text": "primero el oído derecho. pulsé con cada pitido, hasta con los que según él son demasiado bajos para que los oiga una persona. luego un ensayo trampa, no pone nada para ver si pulsas igual. pulsé. lo oí"
+        },
+        {
+          "from": "Margo",
+          "text": "luego pegatinas en la frente y detrás de las orejas. unos potenciales evocados, una prueba que lee el nervio auditivo directamente del tronco cerebral. no se puede fingir"
+        },
+        {
+          "from": "Margo",
+          "text": "nada en la derecha. ninguna respuesta. quiere una resonancia, pero como no tengo otros síntomas cree que nací sin el nervio. puede que ese oído no haya oído nada en toda mi vida"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Margo. Llevas seis años haciéndome jugar a tu derecha. Te pones el móvil en la oreja derecha."
+        },
+        {
+          "from": "Margo",
+          "text": "entonces quién me ha estado diciendo lo que dice la gente por ese lado"
+        },
+        {
+          "from": "Margo",
+          "text": "está repitiendo la derecha para mi historial. estática en el oído izquierdo para que el izquierdo no ayude. su voz ahora solo entra por la derecha"
+        },
+        {
+          "from": "Margo",
+          "silence": 5
+        },
+        {
+          "from": "Dorrie",
+          "text": "¿Margo?"
+        },
+        {
+          "from": "Margo",
+          "text": "dijo ahora. sin pitido, sus manos ni se movían. dijo ahora. con mi voz"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Nunca has leído mal un mensaje mío. Es la única forma de llegar a ti en la que eso no se puede meter."
+        },
+        {
+          "from": "Dorrie",
+          "text": "Pues díselo. En voz alta, ya: hay una voz en tu oído derecho."
+        },
+        {
+          "from": "Margo",
+          "text": "lo dije. en voz alta. hay una voz en mi oído derecho"
+        },
+        {
+          "from": "Margo",
+          "text": "me contestó, por la derecha. dice que en una cabina tan silenciosa todo el mundo oye su propia voz. dice que siga pulsando"
+        },
+        {
+          "from": "Dorrie",
+          "text": "¿Eso es lo que dice su cara?"
+        },
+        {
+          "from": "Margo",
+          "text": "no. se está levantando. parece que me tiene miedo"
+        },
+        {
+          "from": "Margo",
+          "text": "antes nunca había cambiado más de una palabra. tuya por mía"
+        },
+        {
+          "from": "Margo",
+          "text": "y la estática de la izquierda ahora tiene forma. como shhh, con palabritas dentro. nunca ha cambiado nada en mi izquierdo. solo este siseo, porque el siseo no tiene palabras propias"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Sácate ese ruido del oído bueno."
+        },
+        {
+          "from": "Dorrie",
+          "text": "Pídele que lo escriba y lo pegue al cristal. El papel no lo puede tocar."
+        },
+        {
+          "from": "Margo",
+          "text": "está en la ventana. me señalé el oído derecho y negué con la cabeza. está dando golpecitos en el cristal con el boli",
+          "knock": 2
+        },
+        {
+          "from": "Margo",
+          "text": "portapapeles. SU OÍDO DERECHO NO TIENE RESPUESTA DEL NERVIO. LO QUE OYE POR LA DERECHA NO VIENE DEL OÍDO."
+        },
+        {
+          "from": "Margo",
+          "text": "siguiente hoja. PUEDO ADAPTARLE UN AUDÍFONO CROS HOY. UN MICRO EN EL OÍDO DERECHO MANDA EL SONIDO DE LA DERECHA AL OÍDO IZQUIERDO. SONIDO REAL."
+        },
+        {
+          "from": "Margo",
+          "text": "última hoja. O 2 MINUTOS MÁS DE ENMASCARAMIENTO Y EL OÍDO DERECHO QUEDA REGISTRADO."
+        },
+        {
+          "from": "Margo",
+          "text": "si queda registrado nadie podrá decir que me lo inventé. ni mi jefe. ni yo, el año que viene"
+        },
+        {
+          "from": "Margo",
+          "text": "el cros mete voces de verdad en mi izquierdo. palabras de verdad. esas no las puede cambiar. pero estará justo al lado"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Elijas lo que elijas, me pondré donde tú me digas."
+        },
+        {
+          "from": "Dorrie",
+          "text": "Deja que te lo ponga. Sonido real de tu derecha, en tu oído bueno."
+        },
+        {
+          "from": "Margo",
+          "text": "auriculares fuera. el dr. imrie está aquí dentro conmigo, apuntándolo todo. sacó el cros de un cajón. una pieza en cada oreja, la derecha es solo un micro"
+        },
+        {
+          "from": "Margo",
+          "text": "está encendido"
+        },
+        {
+          "from": "Margo",
+          "text": "se puso a mi derecha y dijo me oye. me llegó por el oído IZQUIERDO. su propia voz. es más grave de lo que creía"
+        },
+        {
+          "from": "Margo",
+          "text": "todos los que estaban a mi derecha siempre sonaban un poco como yo. nunca lo supe"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Ven a las pistas. Juega a mi derecha. Gritaré MÍA bien fuerte."
+        },
+        {
+          "from": "Margo",
+          "text": "en el coche, en el aparcamiento. el lado derecho sigue hablando, ahora él solo. dice da la vuelta, no te quiere. es mi voz y lo noto. voy a las pistas igual"
+        },
+        {
+          "from": "Margo",
+          "text": "nunca había tenido que hablarme siendo él mismo"
+        },
+        {
+          "from": "Margo",
+          "text": "no creo que vaya a parar nunca"
+        }
+      ]
+    }
+  ]
+}

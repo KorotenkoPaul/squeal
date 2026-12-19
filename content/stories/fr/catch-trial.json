@@ -1,0 +1,638 @@
+{
+  "id": "catch-trial",
+  "title": "Essai piège",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 2,
+  "description": "Margo Sayre a fini par prendre rendez-vous pour un test auditif, parce que sa partenaire de pickleball ne la lâchait pas. Ça devait durer quarante minutes. Une heure plus tard, elle est toujours dans la cabine audiométrique, l'audiologiste la fixe à travers la vitre, et Margo ne dit plus un mot à voix haute.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Margo Sayre, 44 ans, joue au pickleball en double avec Dorrie Kesh, 61 ans, sur les terrains de Bramlett Park à Tucson, tous les mardis et vendredis depuis six ans, toujours à gauche de Dorrie. En mars, elles sont parties toutes les deux sur la même balle, et Margo a gardé un œil au beurre noir pendant deux semaines. Depuis, Dorrie la harcèle pour qu'elle se fasse contrôler l'audition. Ce matin, Margo s'est enfin assise dans la cabine audiométrique de Tuckett Hearing & Balance.",
+      "left": "Margo",
+      "right": "Dorrie",
+      "wallpaper": [
+        "clipboard",
+        "phone"
+      ],
+      "wallpaperEndings": {
+        "crossover": [
+          "music",
+          "star"
+        ],
+        "white_noise": [
+          "wind",
+          "question"
+        ],
+        "clear": [
+          "car",
+          "road"
+        ],
+        "right_side": [
+          "chair",
+          "people"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "dorrie. en mars, quand je me suis pris ta raquette dans l'œil. tu as crié quoi juste avant ? le mot exact"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Tu n'es pas dans la cabine ? J'ai crié À MOI. Comme toujours."
+            },
+            {
+              "from": "Margo",
+              "text": "moi j'ai entendu à toi. depuis six mois je raconte à tout le monde que tu as crié à toi"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Je sais. J'ai laissé couler. Tu avais un œil au beurre noir."
+            },
+            {
+              "from": "Margo",
+              "text": "toujours dans la cabine. le dr imrie est derrière la vitre et le micro d'interphone est ouvert, il entend chaque mot que je dis ici. alors j'écris. il m'a fait signe de ranger mon téléphone. je l'ai pas fait"
+            },
+            {
+              "from": "Margo",
+              "text": "l'oreille droite d'abord. j'ai appuyé à chaque bip, même ceux qu'il dit trop faibles pour une oreille humaine. puis un essai piège, il n'envoie rien pour voir si tu appuies quand même. j'ai appuyé. je l'ai entendu"
+            },
+            {
+              "from": "Margo",
+              "text": "ensuite des pastilles sur le front et derrière les oreilles. des PEA, un test qui lit le nerf auditif directement sur le tronc cérébral. impossible de tricher"
+            },
+            {
+              "from": "Margo",
+              "text": "rien à droite. aucune réponse. il veut une IRM, mais sans autres symptômes il pense que je suis née sans le nerf. cette oreille n'a peut-être jamais rien entendu de toute ma vie"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Margo. Ça fait six ans que tu me fais jouer à ta droite. Tu tiens ton téléphone contre ton oreille droite."
+            },
+            {
+              "from": "Margo",
+              "text": "alors qui me dit ce que les gens disent de ce côté"
+            },
+            {
+              "from": "Margo",
+              "text": "il refait la droite pour mon dossier. du souffle dans l'oreille gauche pour qu'elle ne puisse pas aider. sa voix n'arrive plus que par la droite"
+            },
+            {
+              "from": "Margo",
+              "silence": 5
+            },
+            {
+              "from": "Dorrie",
+              "text": "Margo ?"
+            },
+            {
+              "from": "Margo",
+              "text": "ça a dit maintenant. pas de bip, ses mains ne bougeaient même pas. ça a dit maintenant. avec ma voix"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Tu n'as jamais mal lu un seul de mes textos. C'est le seul moyen de te joindre où ça ne peut pas se glisser."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Alors dis-le-lui. À voix haute, tout de suite : il y a une voix dans ton oreille droite.",
+              "next": "told"
+            },
+            {
+              "text": "Ne dis pas un mot là-dedans. Écris-moi, seulement à moi. Ça ne peut pas toucher à ce que tu lis.",
+              "next": "typed"
+            }
+          ]
+        },
+        "told": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "je l'ai dit. à voix haute. il y a une voix dans mon oreille droite"
+            },
+            {
+              "from": "Margo",
+              "text": "il a répondu, à droite. il dit que dans une cabine aussi silencieuse tout le monde entend sa propre voix. il dit de continuer à appuyer"
+            },
+            {
+              "from": "Dorrie",
+              "text": "C'est ce que dit son visage ?"
+            },
+            {
+              "from": "Margo",
+              "text": "non. il se lève. il a l'air d'avoir peur de moi"
+            },
+            {
+              "from": "Margo",
+              "text": "avant, ça n'avait jamais changé plus d'un mot. à toi pour à moi"
+            },
+            {
+              "from": "Margo",
+              "text": "et le souffle dans ma gauche a une forme maintenant. comme chhh, avec des petits mots dedans. ça n'a jamais rien changé à gauche. seulement ce souffle, parce que le souffle n'a pas de mots à lui"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Enlève ce bruit de ta bonne oreille."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Demande-lui de l'écrire et de le coller à la vitre. Le papier, ça ne peut pas y toucher.",
+              "next": "paper"
+            },
+            {
+              "text": "Arrache le casque et sors. Attends dans la salle d'attente, j'arrive.",
+              "next": "lobby"
+            }
+          ]
+        },
+        "typed": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok. pas un mot"
+            },
+            {
+              "from": "Margo",
+              "text": "maintenant. maintenant. maintenant. il n'envoie rien, ses mains sont à plat sur le bureau. ça a toujours la voix de la personne à ma droite. ici il n'y a personne. donc c'est moi"
+            },
+            {
+              "from": "Margo",
+              "text": "ça dit que tu joues à ma droite pour ne pas avoir à m'entendre",
+              "deleted": 3
+            },
+            {
+              "from": "Dorrie",
+              "text": "Tu as effacé quoi ?"
+            },
+            {
+              "from": "Margo",
+              "text": "un truc que ça a dit sur toi. je suis presque sûre que c'est faux"
+            },
+            {
+              "from": "Margo",
+              "text": "et le souffle dans ma gauche a une forme maintenant. comme chhh, avec des petits mots dedans. ça n'a jamais rien changé à gauche. seulement ce souffle, parce que le souffle n'a pas de mots à lui"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Enlève ce bruit de ta bonne oreille."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Alors écris-moi chaque mot que ça dit. J'étais là pour tout. Je te dirai lesquels sont des mensonges.",
+              "next": "listen"
+            },
+            {
+              "text": "Frappe à la vitre. Qu'il t'écrive au lieu de parler.",
+              "next": "paper"
+            }
+          ]
+        },
+        "paper": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "il est à la vitre. j'ai montré mon oreille droite et j'ai secoué la tête. il tapote la vitre avec son stylo",
+              "knock": 2
+            },
+            {
+              "from": "Margo",
+              "text": "bloc-notes. VOTRE OREILLE DROITE NE MONTRE AUCUNE RÉPONSE DU NERF. CE QUE VOUS ENTENDEZ À DROITE NE VIENT PAS DE L'OREILLE."
+            },
+            {
+              "from": "Margo",
+              "text": "page suivante. JE PEUX VOUS APPAREILLER EN CROS AUJOURD'HUI. UN MICRO SUR L'OREILLE DROITE ENVOIE LES SONS DE DROITE DANS L'OREILLE GAUCHE. DE VRAIS SONS."
+            },
+            {
+              "from": "Margo",
+              "text": "dernière page. OU ENCORE 2 MINUTES DE MASQUAGE ET L'OREILLE DROITE EST DANS LE DOSSIER."
+            },
+            {
+              "from": "Margo",
+              "text": "si c'est dans le dossier, personne ne pourra dire que je l'ai inventé. ni mon patron. ni moi, l'an prochain"
+            },
+            {
+              "from": "Margo",
+              "text": "le cros met de vraies voix dans ma gauche. de vrais mots. ça ne peut pas les changer. mais ça sera juste à côté"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Quoi que tu choisisses, je me mettrai où tu me diras."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Laisse-le te l'installer. De vrais sons de ta droite, dans ta bonne oreille.",
+              "next": "crossover"
+            },
+            {
+              "text": "Deux minutes. D'abord dans le dossier, après on s'en occupe.",
+              "next": "white_noise"
+            }
+          ]
+        },
+        "listen": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok. j'écris tout"
+            },
+            {
+              "from": "Margo",
+              "text": "ça dit que tu as appelé ce matin pour me dire de pas me donner la peine de venir"
+            },
+            {
+              "from": "Dorrie",
+              "text": "J'ai dit prends ton temps, on s'échauffe. Tu avais le téléphone à l'oreille droite."
+            },
+            {
+              "from": "Margo",
+              "text": "ça dit que mars c'était ta faute"
+            },
+            {
+              "from": "Dorrie",
+              "text": "C'était ma balle. J'ai crié À MOI. Je me suis excusée deux fois quand même."
+            },
+            {
+              "from": "Margo",
+              "text": "ça dit que c'est à ma droite depuis le jour de ma naissance. toi tu as eu six ans. ça dit que c'est le seul à avoir toujours été là"
+            },
+            {
+              "from": "Margo",
+              "text": "dorrie le souffle le dit aussi. des petits mots dans ma gauche. c'est dans les deux maintenant"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Arrête de l'écrire. Frappe jusqu'à ce qu'il entre et t'enlève ce casque.",
+              "next": "crossover"
+            },
+            {
+              "text": "Continue. Chaque mot. Il faut qu'on sache ce que c'est.",
+              "next": "white_noise"
+            }
+          ]
+        },
+        "lobby": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "casque enlevé. je suis sortie. il disait quelque chose derrière moi et je me suis pas arrêtée"
+            },
+            {
+              "from": "Margo",
+              "text": "salle d'attente. deux vieux messieurs et une émission de cuisine à la télé. le souffle est parti. tout sonne normal"
+            },
+            {
+              "from": "Margo",
+              "text": "la réceptionniste vient de se pencher sur ma droite et de dire votre amie a appelé, elle dit de pas l'attendre"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Je n'ai appelé personne. Je conduis, je dicte ça à mon téléphone. J'arrive dans vingt minutes."
+            },
+            {
+              "from": "Margo",
+              "text": "je sais. elle a levé les yeux, elle a souri et elle a dit quelque chose. c'était pas ça"
+            },
+            {
+              "from": "Margo",
+              "text": "et ça m'a entendue le dénoncer. m'appelle pas. au téléphone, sous la voix, c'est que du souffle, et je remets plus de souffle dans ma bonne oreille"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Éloigne-toi de tous ceux qui peuvent se mettre à ta droite."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Va dans ta voiture et verrouille les portières. Là-dedans, personne ne peut être à ta droite.",
+              "next": "clear"
+            },
+            {
+              "text": "Reste à l'intérieur. La chaise du coin, côté droit contre le mur, comme ça rien ne peut se mettre là.",
+              "next": "right_side"
+            }
+          ]
+        },
+        "crossover": {
+          "ending": "De l'autre côté",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "casque enlevé. le dr imrie est là avec moi, il écrit tout. il a sorti le cros d'un tiroir. un morceau sur chaque oreille, celui de droite c'est juste un micro"
+            },
+            {
+              "from": "Margo",
+              "text": "il est allumé"
+            },
+            {
+              "from": "Margo",
+              "text": "il s'est mis à ma droite et il a dit vous m'entendez. c'est arrivé dans mon oreille GAUCHE. sa vraie voix. elle est plus grave que je croyais"
+            },
+            {
+              "from": "Margo",
+              "text": "tous ceux qui étaient à ma droite avaient toujours un peu ma voix. je ne l'ai jamais su"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Viens aux terrains. Joue à ma droite. Je crierai À MOI super fort."
+            },
+            {
+              "from": "Margo",
+              "text": "dans ma voiture sur le parking. le côté droit parle encore, tout seul maintenant. ça dit fais demi-tour, elle veut pas de toi. c'est ma voix et je le sens. je viens aux terrains quand même"
+            },
+            {
+              "from": "Margo",
+              "text": "avant, ça n'avait jamais eu à me parler en son propre nom"
+            },
+            {
+              "from": "Margo",
+              "text": "je crois que ça va jamais s'arrêter"
+            }
+          ]
+        },
+        "white_noise": {
+          "ending": "Bruit blanc",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok"
+            },
+            {
+              "from": "Margo",
+              "text": "le souffle ne baisse pas. c'est que des mots maintenant. tout le souffle"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Margo, enlève-le. Tout de suite."
+            },
+            {
+              "from": "Margo",
+              "text": "enlevé. c'est toujours dans ma gauche. le dr imrie est entré en souriant. il dit que j'entends parfaitement, des deux oreilles. il dit qu'il s'est trompé pour le nerf"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Il l'a écrit ? Regarde sa bouche. Elle bouge ?"
+            },
+            {
+              "from": "Margo",
+              "text": "non. il me regarde, c'est tout. c'est pas grave. ça a sa voix. ça a la voix de tout le monde maintenant"
+            },
+            {
+              "from": "Margo",
+              "text": "ça dit que lire me fatigue les yeux. ça dit que je devrais poser le téléphone un moment"
+            },
+            {
+              "from": "Margo",
+              "text": "ça dit que tu es la seule que ça n'arrive pas à entendre"
+            }
+          ]
+        },
+        "clear": {
+          "ending": "Voie libre",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok. dehors. le parking est plein et personne à ma droite. c'est calme. pour la première fois de la matinée"
+            },
+            {
+              "from": "Margo",
+              "text": "ma voiture est dans la dernière rangée, près des palo verde"
+            },
+            {
+              "from": "Margo",
+              "text": "quelque chose bipe. je sais pas d'où. puis à ma droite, avec ma voix : voie libre"
+            },
+            {
+              "from": "Margo",
+              "text": "un homme vient de me tirer en arrière par mon sac. un camion de livraison, en marche arrière, juste là. à ma droite"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Tu es blessée ??"
+            },
+            {
+              "from": "Margo",
+              "text": "non. je suis sur le trottoir. quarante ans à traverser des rues et ça m'a toujours dit où étaient les choses. c'est pour ça que j'ai jamais su. là rien n'arrive et ça répète voie libre"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Reste sur ce trottoir. Dix minutes."
+            },
+            {
+              "from": "Margo",
+              "text": "l'homme qui m'a attrapée est toujours à ma droite. je vois sa bouche dire ça va ? j'entends vas-y. voie libre"
+            }
+          ]
+        },
+        "right_side": {
+          "ending": "Côté droit",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok. chaise du coin. le mur à ma droite. personne peut se mettre là"
+            },
+            {
+              "from": "Margo",
+              "text": "ça fait quinze minutes. juste la télé à ma gauche. du son normal. c'est tellement calme"
+            },
+            {
+              "from": "Margo",
+              "text": "ça reparle. personne à ma droite, alors ça se sert de moi. ça ressemble même plus à une voix. ça ressemble à des pensées"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Ça pense quoi ?"
+            },
+            {
+              "from": "Margo",
+              "text": "que je suis fatiguée. que j'aimerais arrêter de jouer. que tu me supportes, c'est tout"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Ça, c'est lui, pas toi. Je suis sur le parking."
+            },
+            {
+              "from": "Margo",
+              "text": "dorrie je me suis trompée sur tout. c'est juste moi. ça a toujours été moi, qui pense de ce côté"
+            },
+            {
+              "from": "Margo",
+              "text": "entre. je me suis mise sur la chaise du milieu. il faudra que tu t'assoies à ma droite. ça a toujours été ton côté"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Margo",
+          "text": "dorrie. en mars, quand je me suis pris ta raquette dans l'œil. tu as crié quoi juste avant ? le mot exact"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Tu n'es pas dans la cabine ? J'ai crié À MOI. Comme toujours."
+        },
+        {
+          "from": "Margo",
+          "text": "moi j'ai entendu à toi. depuis six mois je raconte à tout le monde que tu as crié à toi"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Je sais. J'ai laissé couler. Tu avais un œil au beurre noir."
+        },
+        {
+          "from": "Margo",
+          "text": "toujours dans la cabine. le dr imrie est derrière la vitre et le micro d'interphone est ouvert, il entend chaque mot que je dis ici. alors j'écris. il m'a fait signe de ranger mon téléphone. je l'ai pas fait"
+        },
+        {
+          "from": "Margo",
+          "text": "l'oreille droite d'abord. j'ai appuyé à chaque bip, même ceux qu'il dit trop faibles pour une oreille humaine. puis un essai piège, il n'envoie rien pour voir si tu appuies quand même. j'ai appuyé. je l'ai entendu"
+        },
+        {
+          "from": "Margo",
+          "text": "ensuite des pastilles sur le front et derrière les oreilles. des PEA, un test qui lit le nerf auditif directement sur le tronc cérébral. impossible de tricher"
+        },
+        {
+          "from": "Margo",
+          "text": "rien à droite. aucune réponse. il veut une IRM, mais sans autres symptômes il pense que je suis née sans le nerf. cette oreille n'a peut-être jamais rien entendu de toute ma vie"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Margo. Ça fait six ans que tu me fais jouer à ta droite. Tu tiens ton téléphone contre ton oreille droite."
+        },
+        {
+          "from": "Margo",
+          "text": "alors qui me dit ce que les gens disent de ce côté"
+        },
+        {
+          "from": "Margo",
+          "text": "il refait la droite pour mon dossier. du souffle dans l'oreille gauche pour qu'elle ne puisse pas aider. sa voix n'arrive plus que par la droite"
+        },
+        {
+          "from": "Margo",
+          "silence": 5
+        },
+        {
+          "from": "Dorrie",
+          "text": "Margo ?"
+        },
+        {
+          "from": "Margo",
+          "text": "ça a dit maintenant. pas de bip, ses mains ne bougeaient même pas. ça a dit maintenant. avec ma voix"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Tu n'as jamais mal lu un seul de mes textos. C'est le seul moyen de te joindre où ça ne peut pas se glisser."
+        },
+        {
+          "from": "Dorrie",
+          "text": "Alors dis-le-lui. À voix haute, tout de suite : il y a une voix dans ton oreille droite."
+        },
+        {
+          "from": "Margo",
+          "text": "je l'ai dit. à voix haute. il y a une voix dans mon oreille droite"
+        },
+        {
+          "from": "Margo",
+          "text": "il a répondu, à droite. il dit que dans une cabine aussi silencieuse tout le monde entend sa propre voix. il dit de continuer à appuyer"
+        },
+        {
+          "from": "Dorrie",
+          "text": "C'est ce que dit son visage ?"
+        },
+        {
+          "from": "Margo",
+          "text": "non. il se lève. il a l'air d'avoir peur de moi"
+        },
+        {
+          "from": "Margo",
+          "text": "avant, ça n'avait jamais changé plus d'un mot. à toi pour à moi"
+        },
+        {
+          "from": "Margo",
+          "text": "et le souffle dans ma gauche a une forme maintenant. comme chhh, avec des petits mots dedans. ça n'a jamais rien changé à gauche. seulement ce souffle, parce que le souffle n'a pas de mots à lui"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Enlève ce bruit de ta bonne oreille."
+        },
+        {
+          "from": "Dorrie",
+          "text": "Demande-lui de l'écrire et de le coller à la vitre. Le papier, ça ne peut pas y toucher."
+        },
+        {
+          "from": "Margo",
+          "text": "il est à la vitre. j'ai montré mon oreille droite et j'ai secoué la tête. il tapote la vitre avec son stylo",
+          "knock": 2
+        },
+        {
+          "from": "Margo",
+          "text": "bloc-notes. VOTRE OREILLE DROITE NE MONTRE AUCUNE RÉPONSE DU NERF. CE QUE VOUS ENTENDEZ À DROITE NE VIENT PAS DE L'OREILLE."
+        },
+        {
+          "from": "Margo",
+          "text": "page suivante. JE PEUX VOUS APPAREILLER EN CROS AUJOURD'HUI. UN MICRO SUR L'OREILLE DROITE ENVOIE LES SONS DE DROITE DANS L'OREILLE GAUCHE. DE VRAIS SONS."
+        },
+        {
+          "from": "Margo",
+          "text": "dernière page. OU ENCORE 2 MINUTES DE MASQUAGE ET L'OREILLE DROITE EST DANS LE DOSSIER."
+        },
+        {
+          "from": "Margo",
+          "text": "si c'est dans le dossier, personne ne pourra dire que je l'ai inventé. ni mon patron. ni moi, l'an prochain"
+        },
+        {
+          "from": "Margo",
+          "text": "le cros met de vraies voix dans ma gauche. de vrais mots. ça ne peut pas les changer. mais ça sera juste à côté"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Quoi que tu choisisses, je me mettrai où tu me diras."
+        },
+        {
+          "from": "Dorrie",
+          "text": "Laisse-le te l'installer. De vrais sons de ta droite, dans ta bonne oreille."
+        },
+        {
+          "from": "Margo",
+          "text": "casque enlevé. le dr imrie est là avec moi, il écrit tout. il a sorti le cros d'un tiroir. un morceau sur chaque oreille, celui de droite c'est juste un micro"
+        },
+        {
+          "from": "Margo",
+          "text": "il est allumé"
+        },
+        {
+          "from": "Margo",
+          "text": "il s'est mis à ma droite et il a dit vous m'entendez. c'est arrivé dans mon oreille GAUCHE. sa vraie voix. elle est plus grave que je croyais"
+        },
+        {
+          "from": "Margo",
+          "text": "tous ceux qui étaient à ma droite avaient toujours un peu ma voix. je ne l'ai jamais su"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Viens aux terrains. Joue à ma droite. Je crierai À MOI super fort."
+        },
+        {
+          "from": "Margo",
+          "text": "dans ma voiture sur le parking. le côté droit parle encore, tout seul maintenant. ça dit fais demi-tour, elle veut pas de toi. c'est ma voix et je le sens. je viens aux terrains quand même"
+        },
+        {
+          "from": "Margo",
+          "text": "avant, ça n'avait jamais eu à me parler en son propre nom"
+        },
+        {
+          "from": "Margo",
+          "text": "je crois que ça va jamais s'arrêter"
+        }
+      ]
+    }
+  ]
+}

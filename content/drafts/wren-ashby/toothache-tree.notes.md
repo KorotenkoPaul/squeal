@@ -68,3 +68,6 @@ Common: tree, magnifier. Grown Over: bandage, flower. Exit Holes: shards, hourgl
 - Names checked with grep across content/stories/en and the drafts, none taken: Signe Brekke, Nils Lund, Anders, Kari. Hemlock Coulee is invented. "Tamarack" was taken, so it isn't used.
 - No harm to children: Nils's croup is an old childhood plug that returns to him as an adult, and it's mild. Nothing sexual, no romance, no slurs. Fear 3: body discomfort and grief, with no gore.
 - Every choice is written as Nils's own message to Signe.
+
+## Editor fix on acceptance (2026-12-19)
+- *Grown Over* #5 "what's left of your gran's oak stays right where it is, sealed" → "I'll paint every cut face on your gran's oak tonight, and it stays right where it is". On the `cut` → `plug` route she never sealed anything, so the old line was false there; now it holds on every route into Grown Over (seal, cut, burn). Replacement, no lines added (cut paths stay at 40).

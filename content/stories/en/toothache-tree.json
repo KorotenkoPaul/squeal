@@ -1,0 +1,627 @@
+{
+  "id": "toothache-tree",
+  "title": "Toothache Tree",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 3,
+  "description": "Signe Brekke saws old yard trees into boards for a living, and she's used to finding nails in them. The white oak off the Lund farm lights up her metal detector forty-one times, every hit at about the height of a person's chest. A foot into the log, her blade finds one with a human tooth wired to it.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "An August storm split the big white oak on the Lund farm in Hemlock Coulee, Wisconsin. Nils Lund, who inherited the farm from his grandmother and lives in Charlotte now, listed the trunk online: $400, you haul. Signe Brekke runs a one-woman sawmill at the bottom of a gravel road in the next coulee over. On a warm Thursday in late September she put the butt log on her mill after lunch.",
+      "left": "Signe",
+      "right": "Nils",
+      "wallpaper": [
+        "tree",
+        "magnifier"
+      ],
+      "wallpaperEndings": {
+        "grown_over": [
+          "bandage",
+          "flower"
+        ],
+        "exit_holes": [
+          "shards",
+          "hourglass"
+        ],
+        "smoke": [
+          "wind",
+          "candle"
+        ],
+        "heartwood": [
+          "ring",
+          "rose"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "nils, it's signe brekke. I bought your grandma's oak off your listing. why are there teeth in it"
+            },
+            {
+              "from": "Signe",
+              "call": "missed"
+            },
+            {
+              "from": "Nils",
+              "text": "Sorry, can't pick up, I'm on the floor at work. Teeth??"
+            },
+            {
+              "from": "Signe",
+              "text": "I'm a foot into the log and I hit a square nail. a molar fell out on my boot. I picked it up. a person's. it was wired to the nail"
+            },
+            {
+              "from": "Signe",
+              "text": "and there's wooden pegs all through it. cut in half, they've got hair in them, twisted tight. one had a twist of fingernail clippings. one had a scrap of red flannel"
+            },
+            {
+              "from": "Nils",
+              "text": "Gross. Gran called it the toothache tree. I thought it was the acorns. Lunds have been on that farm since 1851."
+            },
+            {
+              "from": "Signe",
+              "text": "the bark grew over every one. I counted 131 rings on top of one peg. somebody drilled a live tree in 1895, put that in, pegged it shut, and the tree closed over it"
+            },
+            {
+              "from": "Signe",
+              "text": "my detector goes off 41 times down this log. every hit about chest high on the standing tree"
+            },
+            {
+              "from": "Signe",
+              "text": "and my tooth hurts. back left. it started when I picked that molar up. I've never had a cavity in my life"
+            },
+            {
+              "from": "Nils",
+              "text": "Signe, that's a coincidence."
+            },
+            {
+              "from": "Signe",
+              "text": "I've got a wart on my thumb. I had my thumb on a peg when the blade went through it. it came up while I watched"
+            },
+            {
+              "from": "Signe",
+              "text": "and I blew the dust off that slab and got it in my eye. it's swelling shut"
+            },
+            {
+              "from": "Nils",
+              "text": "When I was six and had croup, after the ER, Gran cut a lock of my hair. I always figured it was for a scrapbook."
+            },
+            {
+              "from": "Signe",
+              "text": "nils I think your family put what was wrong with them in this tree. every peg I cut open lets one out, and it sticks to whatever it touches. so far that's me"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Then stop cutting. Seal every cut face so nothing else gets out.",
+              "next": "seal"
+            },
+            {
+              "text": "It's a cracked tooth and sawdust. Finish the log and get it off your yard.",
+              "next": "cut"
+            }
+          ]
+        },
+        "seal": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "engine off. two coats of green-log sealer on everything I opened. the wax you paint on end grain so it won't split"
+            },
+            {
+              "from": "Signe",
+              "text": "nothing new. but the tooth's so bad my jaw's locked, I couldn't talk to you if I tried. and a fever. 101 on the first-aid kit thermometer. the flannel one, I bet"
+            },
+            {
+              "from": "Nils",
+              "text": "Can you get to urgent care?"
+            },
+            {
+              "from": "Signe",
+              "text": "it's an hour. and tell them what"
+            },
+            {
+              "from": "Signe",
+              "text": "I keep looking at the halves of those pegs. they drilled a live tree, put themselves in it, pegged it shut and let the bark close. and they kept doing it for a hundred and fifty years"
+            },
+            {
+              "from": "Nils",
+              "text": "You don't keep doing a thing for a hundred and fifty years unless it works."
+            },
+            {
+              "from": "Signe",
+              "text": "or I burn it. my neighbor burns anything that's bad luck. maybe if the tree's gone, what came out of it goes too"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Do what they did. Your hair, your nails, a hole in a live tree.",
+              "next": "plug"
+            },
+            {
+              "text": "Burn it. The whole log. If it's gone, maybe it takes yours with it.",
+              "next": "burn"
+            }
+          ]
+        },
+        "cut": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "you're right. it's a cracked tooth. cutting"
+            },
+            {
+              "from": "Signe",
+              "text": "another slab. another. not looking at the pegs"
+            },
+            {
+              "from": "Signe",
+              "text": "there's a rash up my arm where I carried a slab, and a fever. 101 on the first-aid kit thermometer"
+            },
+            {
+              "from": "Signe",
+              "text": "turned the log. first slab off the bottom face had a peg with blond hair in it. newer. only 25 rings over it"
+            },
+            {
+              "from": "Nils",
+              "text": "Hang on. I'm coughing. It barks. I haven't coughed like this since I was six."
+            },
+            {
+              "from": "Nils",
+              "text": "Signe, that's my hair. That's my croup. It came back to me. I can't even talk, every word sets it off."
+            },
+            {
+              "from": "Signe",
+              "text": "it went home to you. everybody else who's in this tree is in the ground, so theirs stays on me. and they kept plugging it for a hundred and fifty years. you don't keep doing a thing that doesn't work"
+            },
+            {
+              "from": "Signe",
+              "text": "squared it up. I'm down to the cant, the square heart of the log. the detector screams in the middle. something big and iron. and the quartersawn boards around the heart are the money. three grand"
+            },
+            {
+              "from": "Nils",
+              "text": "Gran always said there's a spike in the middle of that tree older than the house. Anders, the first Lund, drove it in the year he came."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Stop. Do what they did. Your hair, your nails, a hole in a live tree.",
+              "next": "plug"
+            },
+            {
+              "text": "Finish the heart. Those boards are the money, and you're almost through.",
+              "next": "heart"
+            }
+          ]
+        },
+        "plug": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "ok. hair from my braid, clippings from the truck. cordless drill, 3/4 bit. I'm whittling a peg out of oak scrap"
+            },
+            {
+              "from": "Signe",
+              "text": "two live trees on my place. a bur oak twenty feet from my shop door, maybe forty years old. and the big ash out on the back fence line"
+            },
+            {
+              "from": "Signe",
+              "text": "the ash has borer. every ash in this county does. little D-shaped holes up the trunk from summer, and woodpeckers have been hammering it all fall for the grubs. it's got a couple years"
+            },
+            {
+              "from": "Signe",
+              "text": "the oak, I'd walk past it every day for the rest of my life. and if I ever sell, somebody cuts it down"
+            },
+            {
+              "from": "Nils",
+              "text": "What about me? My hair's in that tree too."
+            },
+            {
+              "from": "Signe",
+              "text": "anything of yours that gets out of it, same as me. your hair, a peg, a live tree, and the bark closing over. every peg in your gran's tree held shut till the storm split it right between them and I sawed it open. there's oaks in charlotte"
+            }
+          ],
+          "choices": [
+            {
+              "text": "The oak. Live next to it. Let the bark close.",
+              "next": "grown_over"
+            },
+            {
+              "text": "The ash, out back. Nobody cuts into a tree on a fence line.",
+              "next": "exit_holes"
+            }
+          ]
+        },
+        "burn": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "ok. dragging it all to the burn pile with the skid steer. log, slabs, every board"
+            },
+            {
+              "from": "Signe",
+              "text": "green oak won't catch on its own. I've got a stack of dry pallets and some diesel"
+            },
+            {
+              "from": "Signe",
+              "text": "no wind at all. smoke'll go straight up. sun's getting low"
+            },
+            {
+              "from": "Signe",
+              "text": "I keep thinking about that dust in my eye"
+            },
+            {
+              "from": "Nils",
+              "text": "Stand way back."
+            },
+            {
+              "from": "Signe",
+              "text": "the tooth's so bad I can feel my pulse in it"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Light it and get way back. Don't stand anywhere near it.",
+              "next": "smoke"
+            },
+            {
+              "text": "Not yet. Get yours out first, into a live tree. Burn it when you're well.",
+              "next": "grown_over"
+            }
+          ]
+        },
+        "heart": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "ok. first heart cut"
+            },
+            {
+              "from": "Signe",
+              "text": "blade's slowing. it hit the spike. it stalled halfway through"
+            },
+            {
+              "from": "Signe",
+              "text": "I can see it down in the kerf. a square spike as long as my hand, and something dark wound around it. like a braid"
+            },
+            {
+              "from": "Signe",
+              "text": "my chest hurts. not the tooth. like when somebody's died"
+            },
+            {
+              "from": "Signe",
+              "text": "I want to cry nils. I've been fine all day"
+            },
+            {
+              "from": "Nils",
+              "text": "Signe, stop. Can you breathe?"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Back the blade out. Wedges along the kerf, split it open and get that spike out.",
+              "next": "heartwood"
+            },
+            {
+              "text": "Cut the blade loose, you can buy another. Drag the whole cant to the pile and burn it.",
+              "next": "smoke"
+            }
+          ]
+        },
+        "grown_over": {
+          "ending": "Grown Over",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "done. a hole in the bur oak by my shop, chest high. my hair, my nails, and the peg tapped in flush"
+            },
+            {
+              "from": "Signe",
+              "text": "the tooth stopped. not faded. stopped. like pulling a plug"
+            },
+            {
+              "from": "Signe",
+              "text": "the eye's opening. the fever's breaking, I'm sweating through my shirt"
+            },
+            {
+              "from": "Nils",
+              "text": "Signe!!"
+            },
+            {
+              "from": "Signe",
+              "text": "I'll paint every cut face on your gran's oak tonight, and it stays right where it is. nobody burns it, smoke's just dust that flies. nobody saws it. white oak takes fifty years to rot open. I'll be eighty-four"
+            },
+            {
+              "from": "Signe",
+              "text": "sun's going down in the trees. I've got my hand on the oak where I plugged it"
+            },
+            {
+              "from": "Signe",
+              "text": "it's warm there. like a forehead"
+            },
+            {
+              "from": "Signe",
+              "text": "I'll be walking past it every day for the rest of my life"
+            }
+          ]
+        },
+        "exit_holes": {
+          "ending": "Exit Holes",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "done. a hole in the ash, chest high. my hair, my nails, and the peg tapped in flush"
+            },
+            {
+              "from": "Signe",
+              "text": "the tooth stopped. the eye's opening. the fever's going. nils it worked"
+            },
+            {
+              "from": "Nils",
+              "text": "!!!"
+            },
+            {
+              "from": "Signe",
+              "text": "it's been nine days. it was fine for a week"
+            },
+            {
+              "from": "Signe",
+              "text": "I went out to the ash this morning. woodpeckers have been at it. bark stripped off in patches for the grubs, and one patch is right on my peg. they've worked it loose. it's sticking out a quarter inch"
+            },
+            {
+              "from": "Signe",
+              "text": "my tooth started at breakfast. the wart's coming back"
+            },
+            {
+              "from": "Signe",
+              "text": "the whole trunk's going pale where they flake it. it'll be dead by spring"
+            },
+            {
+              "from": "Signe",
+              "text": "the bark's never going to close on that peg. and in june the beetles chew their way out. I'm going to get it all back one hole at a time"
+            }
+          ]
+        },
+        "smoke": {
+          "ending": "Smoke",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "it's lit. pallets caught. the oak's hissing, sap boiling out the end grain"
+            },
+            {
+              "from": "Signe",
+              "text": "I'm sixty feet back. it went straight up for ten minutes. now it's lying down"
+            },
+            {
+              "from": "Signe",
+              "text": "the sun's off the coulee and the air's going cold. it's sliding downhill along the grass. I'm at the bottom by the truck"
+            },
+            {
+              "from": "Nils",
+              "text": "Get in your truck!"
+            },
+            {
+              "from": "Signe",
+              "text": "in. windows up. it's pooling all around the truck. it's coming in the vents"
+            },
+            {
+              "from": "Signe",
+              "silence": 6
+            },
+            {
+              "from": "Nils",
+              "text": "Signe?"
+            },
+            {
+              "from": "Signe",
+              "text": "175 years of it. every tooth, every fever, somebody's grief. it's on my skin, it's in my mouth. nils it all came down to the only person out here"
+            }
+          ]
+        },
+        "heartwood": {
+          "ending": "Heartwood",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "going"
+            },
+            {
+              "from": "Signe",
+              "text": "wedges in. it split along the kerf. the cant fell open in two halves and the spike's lying in the middle"
+            },
+            {
+              "from": "Signe",
+              "text": "there's a braid of dark hair wound tight around it. and a ring. a thin gold ring"
+            },
+            {
+              "from": "Signe",
+              "text": "who was kari"
+            },
+            {
+              "from": "Nils",
+              "text": "Anders's first wife. She died their first winter here. How do you know that name?"
+            },
+            {
+              "from": "Signe",
+              "text": "I don't. I keep saying it. I'm sitting on the log and I can't get up. I miss her so much nils and I never met her"
+            },
+            {
+              "from": "Nils",
+              "text": "Do what they did. Your hair, a live tree. Please."
+            },
+            {
+              "from": "Signe",
+              "text": "if I put it in a tree there's nobody left who misses her"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Signe",
+          "text": "nils, it's signe brekke. I bought your grandma's oak off your listing. why are there teeth in it"
+        },
+        {
+          "from": "Signe",
+          "call": "missed"
+        },
+        {
+          "from": "Nils",
+          "text": "Sorry, can't pick up, I'm on the floor at work. Teeth??"
+        },
+        {
+          "from": "Signe",
+          "text": "I'm a foot into the log and I hit a square nail. a molar fell out on my boot. I picked it up. a person's. it was wired to the nail"
+        },
+        {
+          "from": "Signe",
+          "text": "and there's wooden pegs all through it. cut in half, they've got hair in them, twisted tight. one had a twist of fingernail clippings. one had a scrap of red flannel"
+        },
+        {
+          "from": "Nils",
+          "text": "Gross. Gran called it the toothache tree. I thought it was the acorns. Lunds have been on that farm since 1851."
+        },
+        {
+          "from": "Signe",
+          "text": "the bark grew over every one. I counted 131 rings on top of one peg. somebody drilled a live tree in 1895, put that in, pegged it shut, and the tree closed over it"
+        },
+        {
+          "from": "Signe",
+          "text": "my detector goes off 41 times down this log. every hit about chest high on the standing tree"
+        },
+        {
+          "from": "Signe",
+          "text": "and my tooth hurts. back left. it started when I picked that molar up. I've never had a cavity in my life"
+        },
+        {
+          "from": "Nils",
+          "text": "Signe, that's a coincidence."
+        },
+        {
+          "from": "Signe",
+          "text": "I've got a wart on my thumb. I had my thumb on a peg when the blade went through it. it came up while I watched"
+        },
+        {
+          "from": "Signe",
+          "text": "and I blew the dust off that slab and got it in my eye. it's swelling shut"
+        },
+        {
+          "from": "Nils",
+          "text": "When I was six and had croup, after the ER, Gran cut a lock of my hair. I always figured it was for a scrapbook."
+        },
+        {
+          "from": "Signe",
+          "text": "nils I think your family put what was wrong with them in this tree. every peg I cut open lets one out, and it sticks to whatever it touches. so far that's me"
+        },
+        {
+          "from": "Nils",
+          "text": "It's a cracked tooth and sawdust. Finish the log and get it off your yard."
+        },
+        {
+          "from": "Signe",
+          "text": "you're right. it's a cracked tooth. cutting"
+        },
+        {
+          "from": "Signe",
+          "text": "another slab. another. not looking at the pegs"
+        },
+        {
+          "from": "Signe",
+          "text": "there's a rash up my arm where I carried a slab, and a fever. 101 on the first-aid kit thermometer"
+        },
+        {
+          "from": "Signe",
+          "text": "turned the log. first slab off the bottom face had a peg with blond hair in it. newer. only 25 rings over it"
+        },
+        {
+          "from": "Nils",
+          "text": "Hang on. I'm coughing. It barks. I haven't coughed like this since I was six."
+        },
+        {
+          "from": "Nils",
+          "text": "Signe, that's my hair. That's my croup. It came back to me. I can't even talk, every word sets it off."
+        },
+        {
+          "from": "Signe",
+          "text": "it went home to you. everybody else who's in this tree is in the ground, so theirs stays on me. and they kept plugging it for a hundred and fifty years. you don't keep doing a thing that doesn't work"
+        },
+        {
+          "from": "Signe",
+          "text": "squared it up. I'm down to the cant, the square heart of the log. the detector screams in the middle. something big and iron. and the quartersawn boards around the heart are the money. three grand"
+        },
+        {
+          "from": "Nils",
+          "text": "Gran always said there's a spike in the middle of that tree older than the house. Anders, the first Lund, drove it in the year he came."
+        },
+        {
+          "from": "Nils",
+          "text": "Stop. Do what they did. Your hair, your nails, a hole in a live tree."
+        },
+        {
+          "from": "Signe",
+          "text": "ok. hair from my braid, clippings from the truck. cordless drill, 3/4 bit. I'm whittling a peg out of oak scrap"
+        },
+        {
+          "from": "Signe",
+          "text": "two live trees on my place. a bur oak twenty feet from my shop door, maybe forty years old. and the big ash out on the back fence line"
+        },
+        {
+          "from": "Signe",
+          "text": "the ash has borer. every ash in this county does. little D-shaped holes up the trunk from summer, and woodpeckers have been hammering it all fall for the grubs. it's got a couple years"
+        },
+        {
+          "from": "Signe",
+          "text": "the oak, I'd walk past it every day for the rest of my life. and if I ever sell, somebody cuts it down"
+        },
+        {
+          "from": "Nils",
+          "text": "What about me? My hair's in that tree too."
+        },
+        {
+          "from": "Signe",
+          "text": "anything of yours that gets out of it, same as me. your hair, a peg, a live tree, and the bark closing over. every peg in your gran's tree held shut till the storm split it right between them and I sawed it open. there's oaks in charlotte"
+        },
+        {
+          "from": "Nils",
+          "text": "The oak. Live next to it. Let the bark close."
+        },
+        {
+          "from": "Signe",
+          "text": "done. a hole in the bur oak by my shop, chest high. my hair, my nails, and the peg tapped in flush"
+        },
+        {
+          "from": "Signe",
+          "text": "the tooth stopped. not faded. stopped. like pulling a plug"
+        },
+        {
+          "from": "Signe",
+          "text": "the eye's opening. the fever's breaking, I'm sweating through my shirt"
+        },
+        {
+          "from": "Nils",
+          "text": "Signe!!"
+        },
+        {
+          "from": "Signe",
+          "text": "I'll paint every cut face on your gran's oak tonight, and it stays right where it is. nobody burns it, smoke's just dust that flies. nobody saws it. white oak takes fifty years to rot open. I'll be eighty-four"
+        },
+        {
+          "from": "Signe",
+          "text": "sun's going down in the trees. I've got my hand on the oak where I plugged it"
+        },
+        {
+          "from": "Signe",
+          "text": "it's warm there. like a forehead"
+        },
+        {
+          "from": "Signe",
+          "text": "I'll be walking past it every day for the rest of my life"
+        }
+      ]
+    }
+  ]
+}
