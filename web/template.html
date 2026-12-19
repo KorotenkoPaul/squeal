@@ -2463,7 +2463,7 @@ function sheetHTML(s) {
     <div class="pv-body">
       <div class="desc-w"><p class="desc">${esc(s.description)}</p><button class="more" id="pv-more" hidden>${tr("more")}</button></div>
       ${s.author ? `<span class="by">${esc(tr("by", { a: s.author }))}</span>` : ""}
-      ${multi ? `<div class="parts" data-at="${at}">${s.episodes.map((e, i) => `<button class="part${i === at && pct < 100 ? " here" : ""}${partPct(s, pr, i) >= 1 ? " done" : ""}" data-ep="${i}" style="--f:${partPct(s, pr, i)}">${partPct(s, pr, i) > 0 ? `<span class="water" aria-hidden="true"><i style="animation-delay:${i * 90}ms">${WAVES}</i></span>` : ""}<span>${tr("part", { n: i + 1 })}</span></button>`).join("")}</div>` : ""}
+      ${multi ? `<div class="parts ind" data-at="${at}">${s.episodes.map((e, i) => `<button class="part${i === at && pct < 100 ? " here" : ""}${partPct(s, pr, i) >= 1 ? " done" : ""}" data-ep="${i}" style="--f:${partPct(s, pr, i)}">${partPct(s, pr, i) > 0 ? `<span class="water" aria-hidden="true"><i style="animation-delay:${i * 90}ms">${WAVES}</i></span>` : ""}<span>${tr("part", { n: i + 1 })}</span></button>`).join("")}<span class="part-ind" aria-hidden="true"></span></div>` : ""}
       <button class="read" id="pv-read"><span>${readLabel}</span></button>
     </div></div>
     <div class="chrome">
@@ -2603,7 +2603,14 @@ function prepHome() {
     const view = document.getElementById("view"); if (!view || tab !== "home") return;
     [...view.querySelectorAll("#slider .hero:not(.loop) img.cover")].concat([...view.querySelectorAll("#grid .tile img.cover")].slice(0, 6))
       .forEach(im => decodeCover(im.getAttribute("src")));
-    if (!PREP.warm && STORIES[0]) { PREP.warm = true; const d = document.createElement("section"); d.className = "sheet still"; d.innerHTML = sheetHTML(STORIES[0]); }
+    /* #213: the first story page of a launch was slower than every later one (its first layout 15–17 ms with the CPU 4x slower,
+       later ones 6–7): the phone met the page's type — the big title, the small capitals, the description — for the first
+       time in the tap's own frame. Now one page is laid out ahead, unseen, and taken away again before anything is drawn
+       (once per language: other letters, other font files). */
+    if (PREP.warm !== LANG && STORIES[0] && !layer.childElementCount) { PREP.warm = LANG;
+      const d = document.createElement("section"); d.className = "sheet still"; d.style.visibility = "hidden"; d.inert = true; d._closing = true;   // (never "the page on screen": liveSheet skips it)
+      d.innerHTML = sheetHTML(STORIES.find(x => x.episodes.length > 1) || STORIES[0]);
+      layer.appendChild(d); Object.assign(d.style, px(appRect())); void d.offsetHeight; d.remove(); }
   }, 1200);
 }
 function prepChat(s, k) {
@@ -2625,7 +2632,7 @@ function preview(id) {
   const s = STORIES.find(x => x.id === id);
   const card = lastCard && document.body.contains(lastCard) && !layer.contains(lastCard) ? lastCard : null; lastCard = null;
   const sheet = document.createElement("section");
-  sheet.className = "sheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", s.title);
+  sheet.className = CARD_MORPH ? "sheet" : "sheet still"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", s.title);   // ("still" from the start: given after the first layout, the whole page was styled and laid out twice, #213)
   sheet.innerHTML = sheetHTML(s);
   sheet.querySelector("img.cover")?.removeAttribute("loading");
   layer.appendChild(sheet);
@@ -2717,12 +2724,15 @@ function fitStill(sheet) {
   if (!desc) return;
   const cov = sheet.querySelector(".pv-cover"), cap = cov?.querySelector(".cap"), back = sheet.querySelector("#pv-back"), more = sheet.querySelector("#pv-more");
   if (cov) { const under = back ? back.offsetTop + back.offsetHeight + (back.offsetParent && back.offsetParent !== sheet ? back.offsetParent.offsetTop : 0) : 50;
-    cov.style.minHeight = Math.max(150, Math.round(sheet.clientHeight * .25), cap ? under + 8 + cap.offsetHeight + 18 : 0) + "px"; }
+    /* #213: nothing is written that is already so — a page that fits as it stands (the usual case) is measured once and left
+       alone; every needless write had the phone style and lay the page out again in the tap's frame */
+    const min = Math.max(150, Math.round(sheet.clientHeight * .25), cap ? under + 8 + cap.offsetHeight + 18 : 0) + "px";
+    if (cov.style.minHeight ? cov.style.minHeight !== min : cov.offsetHeight < parseFloat(min)) cov.style.minHeight = min; }
   if (!desc.classList.contains("open")) {
-    let n = 14; desc.style.setProperty("--lines", n);
+    let n = 14; if ((desc.style.getPropertyValue("--lines") || "14") !== "14") desc.style.setProperty("--lines", n);   // (14 is what the page has without being told)
     while (sc.scrollHeight > sc.clientHeight + 1 && n > 3) desc.style.setProperty("--lines", --n);
-    if (more) more.hidden = desc.scrollHeight <= desc.clientHeight + 1; }
-  sc.style.overflowY = sc.scrollHeight > sc.clientHeight + 1 ? "auto" : "";   // still too tall (landscape, a small phone, the description opened): it scrolls, "Read" is never cut off (2026-11-11)
+    const fits = desc.scrollHeight <= desc.clientHeight + 1; if (more && more.hidden !== fits) more.hidden = fits; }
+  const oy = sc.scrollHeight > sc.clientHeight + 1 ? "auto" : ""; if (sc.style.overflowY !== oy) sc.style.overflowY = oy;   // still too tall (landscape, a small phone, the description opened): it scrolls, "Read" is never cut off (2026-11-11)
 }
 
 function wire(sheet, s) {
@@ -2885,16 +2895,19 @@ function wire(sheet, s) {
      Pressing another part glides it there at once; a drag from there carries on. (2026-11-09) */
   const box = sheet.querySelector(".parts");
   if (box && parts.length > 1) {
-    const frame = document.createElement("span"); frame.className = "part-ind"; frame.setAttribute("aria-hidden", "true");
-    box.appendChild(frame); box.classList.add("ind");
+    /* #213: the outline is part of the page as it is made (sheetHTML); added here, after the page's first layout, it had the
+       phone style the parts again in the tap's frame */
+    let frame = box.querySelector(":scope > .part-ind");
+    if (!frame) { frame = document.createElement("span"); frame.className = "part-ind"; frame.setAttribute("aria-hidden", "true"); box.appendChild(frame); box.classList.add("ind"); }
     const row = () => getComputedStyle(box).flexDirection.startsWith("row");
     const cells = () => { const r = row(); return parts.map(b => { const a = r ? b.offsetLeft : b.offsetTop, z = r ? b.offsetWidth : b.offsetHeight; return { a, z, c: a + z / 2 }; }); };
     let at = 0, glideF = 0;
     const put = c => { const g = cells(), r = row(); c = Math.max(g[0].c, Math.min(g[g.length - 1].c, c)); at = c;
       let i = 0; while (i < g.length - 2 && c > g[i + 1].c) i++;
       const f = (c - g[i].c) / (g[i + 1].c - g[i].c), z = lerp(g[i].z, g[i + 1].z, f), b0 = parts[0];
-      if (r) { frame.style.width = z + "px"; frame.style.height = b0.offsetHeight + "px"; frame.style.transform = `translate(${(c - z / 2).toFixed(2)}px, ${b0.offsetTop}px)`; }
-      else { frame.style.height = z + "px"; frame.style.width = b0.offsetWidth + "px"; frame.style.transform = `translate(${b0.offsetLeft}px, ${(c - z / 2).toFixed(2)}px)`; } };
+      const bw = b0.offsetWidth, bh = b0.offsetHeight, bl = b0.offsetLeft, bt = b0.offsetTop;       // (all read before anything is written: one layout, not two)
+      if (r) { frame.style.width = z + "px"; frame.style.height = bh + "px"; frame.style.transform = `translate(${(c - z / 2).toFixed(2)}px, ${bt}px)`; }
+      else { frame.style.height = z + "px"; frame.style.width = bw + "px"; frame.style.transform = `translate(${bl}px, ${(c - z / 2).toFixed(2)}px)`; } };
     const nearestPart = () => { const g = cells(); let k = 0; g.forEach((q, j) => { if (Math.abs(q.c - at) < Math.abs(g[k].c - at)) k = j; }); return k; };
     const glideTo = k => { cancelAnimationFrame(glideF); const from = at, to = cells()[k].c, t0 = performance.now(), ms = reduce() ? 0 : Math.min(320, 150 + Math.abs(to - from) * .8);
       const f = now => { const q = ms ? Math.min(1, (now - t0) / ms) : 1; put(lerp(from, to, 1 - Math.pow(1 - q, 3))); if (q < 1) glideF = requestAnimationFrame(f); };
