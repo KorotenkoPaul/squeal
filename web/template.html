@@ -54,6 +54,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
    in at 10 %. A multiply only scales each colour channel (x .915 / .914 / .925), so it is folded into the same filter
    (brightness .9 x .915 = .823) — no extra layer, nothing blended per frame. In Swift: bake it into the cover files. */
 img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85) brightness(.823); }
+img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filter: saturate(.85) brightness(.823); }   /* the blurred edges of a shrunk cover (BUGS 172) */
 /* still film grain (P4): the critic's "5 % overlay" — overlay barely touches dark pixels, so as a plain layer that is
    black/white specks of 0–4.5 % (about 1.7 % on average); a stronger plain layer greyed the dark photos (tried 2026-12-18). Only on the big slider card and the story page cover, never on small tiles or thumbs
    (there it reads as dirt). One static 128 x 128 noise picture, tiled at 64 px, never animated. */
@@ -828,8 +829,54 @@ new MutationObserver(recs => { for (const r of recs) for (const n of r.addedNode
   if (n.nodeType !== 1) continue;
   for (const im of n.matches("img.ld") ? [n] : n.querySelectorAll("img.ld")) if (im.complete && im.naturalWidth) { DECODED.add(im.getAttribute("src")); im.classList.remove("ld"); } } })
   .observe(document.documentElement, { childList: true, subtree: true });
+/* Every frame shows the cover's important zone whole (BUGS 172, 2026-12-19). The slider is wide, a tile nearly square,
+   the story page tall, and one centre crop cut Two Knocks down to one door. Each cover has its zone (web/covers/safe.json,
+   x0,y0,x1,y1 as parts of the picture); the zone is centred in the part of the frame not under the card's text. If it
+   fits, an ordinary crop; if not, the photo shrinks just enough and the edges show the same photo, blurred and dark
+   (covers/bg/, a tiny file, no live blur), with a soft 14 px seam. The story page's photo stands right on its title; the blur fills above. */
+function coverRegion(img) {
+  const box = img.parentElement, h = box.clientHeight;
+  const text = box.matches(".pv-cover") ? box.querySelector(".cap") : box.matches(".tile, .face") ? box.querySelector(":scope > div") : null;
+  const bottom = text && text.offsetTop > 0 ? Math.min(h, text.offsetTop - 6) : h;
+  return { top: 0, bottom: Math.max(bottom, h * .45), pin: box.matches(".pv-cover") };
+}
+function fitCover(img) {
+  const z = img.dataset.safe?.split(",").map(Number), box = img.parentElement;
+  if (!z || z.length !== 4 || !box || !img.naturalWidth || img.closest(".morph")) return;
+  if (!img._frame) { const bw0 = box.clientWidth, bh0 = box.clientHeight; if (!bw0 || !bh0) return;
+    img._frame = { l: img.offsetLeft / bw0, t: img.offsetTop / bh0, w: img.offsetWidth / bw0, h: img.offsetHeight / bh0 }; }
+  const fr = img._frame, BW = box.clientWidth, BH = box.clientHeight; if (!BW || !BH) return;
+  const fl = fr.l * BW, ft = fr.t * BH, bw = fr.w * BW, bh = fr.h * BH;
+  const nw = img.naturalWidth, nh = img.naturalHeight, reg = coverRegion(img);
+  const rt = Math.max(0, reg.top - ft), rb = Math.min(bh, reg.bottom - ft), rh = Math.max(1, rb - rt);
+  const kc = Math.max(bw / nw, bh / nh), k = Math.min(kc, bw / ((z[2] - z[0]) * nw), rh / ((z[3] - z[1]) * nh));
+  const w = nw * k, h = nh * k, cx = (z[0] + z[2]) / 2, cy = (z[1] + z[3]) / 2;
+  const place = (b, s, c, f) => s >= b ? Math.min(0, Math.max(b - s, c - s * f)) : Math.min(Math.max(c - s * f, 0), b - s);
+  const x = place(bw, w, bw / 2, cx);
+  const y = h < bh && reg.pin ? Math.max(0, rb - h) : place(bh, h, (rt + rb) / 2, cy);   // the page: the photo stands right on the title, the blur fills above
+  const shrunk = w < bw - .5 || h < bh - .5;
+  Object.assign(img.style, { inset: "auto", left: fl + x + "px", top: ft + y + "px", width: w + "px", height: h + "px", objectFit: "fill" });
+  const m = [x > .5 ? "linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent)" : "",
+             (y > .5 || y + h < bh - .5) ? "linear-gradient(0deg, transparent, #000 14px, #000 calc(100% - 14px), transparent)" : ""].filter(Boolean);
+  img.style.webkitMaskImage = img.style.maskImage = m.join(", ");
+  img.style.webkitMaskComposite = m.length > 1 ? "source-in" : ""; img.style.maskComposite = m.length > 1 ? "intersect" : "";
+  let bg = img.previousElementSibling?.classList.contains("cover-bg") ? img.previousElementSibling : null;
+  if (shrunk && !bg) { bg = document.createElement("img"); bg.className = "cover-bg"; bg.alt = ""; bg.setAttribute("aria-hidden", "true");
+    bg.src = img.getAttribute("src").replace("covers/", "covers/bg/"); box.insertBefore(bg, img); }
+  if (bg) { bg.hidden = !shrunk; Object.assign(bg.style, { left: fl + "px", top: ft + "px", width: bw + "px", height: bh + "px" }); }
+}
+const COVER_RO = typeof ResizeObserver === "function" ? new ResizeObserver(es => { for (const e of es) e.target.querySelectorAll(":scope > img.cover[data-safe]").forEach(fitCover); }) : null;
+function watchCover(img) {
+  if (img._fit) return; img._fit = true;
+  if (img.complete && img.naturalWidth) fitCover(img); else img.addEventListener("load", () => fitCover(img), { once: true });
+  COVER_RO?.observe(img.parentElement);
+}
+new MutationObserver(recs => { for (const r of recs) for (const n of r.addedNodes) {
+  if (n.nodeType !== 1) continue;
+  for (const im of n.matches("img.cover[data-safe]") ? [n] : n.querySelectorAll("img.cover[data-safe]")) watchCover(im); } })
+  .observe(document.documentElement, { childList: true, subtree: true });
 function cover(story) {
-  if (story.cover) return `<img class="cover photo${DECODED.has(story.cover) ? "" : " ld"}" src="${story.cover}" alt="" loading="lazy" decoding="async">`;
+  if (story.cover) return `<img class="cover photo${DECODED.has(story.cover) ? "" : " ld"}" src="${story.cover}"${story.safe ? ` data-safe="${story.safe.join(",")}"` : ""} alt="" loading="lazy" decoding="async">`;
   let seed = [...story.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
   const sky = story.genre === "thriller" ? ["#1c2a3d", "#0f1220"] : ["#2b1b44", "#0d0a1c"];
@@ -2530,6 +2577,7 @@ function morphPhoto(photo, a, b, o) {
 function unclip(photo) {
   ["inset", "left", "top", "width", "height", "objectFit", "transformOrigin"].forEach(k => photo.style[k] = "");
   Object.assign(photo.style, { left: 0, top: 0, width: "100%", height: "100%" });
+  photo._frame = null; fitCover(photo);
 }
 /* Geometry of a card: its photo, the title and its offset from the card edge. */
 function cardGeometry(card) {
