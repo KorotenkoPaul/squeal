@@ -1,0 +1,650 @@
+{
+ "id": "something-borrowed",
+ "title": "Something Borrowed",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 2,
+ "description": "Two years ago Teddy paid back the last of the money he \"borrowed\" from his sister's college fund. Tonight his family finally trusts him with something: the card box at her wedding. A woman in a silver dress spills wine down his shirt. When he comes back four minutes later, the white birdcage is still on the table. It just isn't theirs. And there's five hundred dollars in his pocket that he didn't put there.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "At 22, Teddy Ruiz \"borrowed\" $2,400 from his little sister's college fund; it took him seven years to pay it back, and two years later nobody in the family has forgotten. Tonight Marisol is getting married at Corsi Hall outside Sacramento, and his mother has trusted him with the card box: every envelope of cash from 160 guests. Bev, the wedding planner, is running another wedding across town, and she left him one rule: anything goes wrong with the box, text me first, not your mother. I fix things.",
+   "left": "Teddy",
+   "right": "Bev",
+   "wallpaper": [
+    "gift",
+    "envelope",
+    "clock"
+   ],
+   "wallpaperEndings": {
+    "double_knot": [
+     "ring",
+     "camera"
+    ],
+    "sparklers": [
+     "star",
+     "people"
+    ],
+    "pockets": [
+     "receipt",
+     "moon"
+    ],
+    "clean_hands": [
+     "dollar",
+     "sms"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "somebody just robbed my sister's wedding. and it's going to look like me"
+      },
+      {
+       "from": "Bev",
+       "text": "I'm mid-toasts at the Hadley wedding. Is the box in front of you?"
+      },
+      {
+       "from": "Teddy",
+       "text": "no. god. men's room at the reception"
+      },
+      {
+       "from": "Bev",
+       "text": "I'm calling you."
+      },
+      {
+       "from": "Teddy",
+       "text": "declined it, sorry. my uncle's in the stall. I can't say this out loud in here"
+      },
+      {
+       "from": "Teddy",
+       "text": "Mom gave me the card box. white birdcage, every envelope. 9:40 a lady in a silver dress dumps red wine down my shirt"
+      },
+      {
+       "from": "Teddy",
+       "text": "I'm in here four minutes. come back, cage is still on the table. it's not our cage"
+      },
+      {
+       "from": "Bev",
+       "text": "How do you know it's not yours?"
+      },
+      {
+       "from": "Teddy",
+       "text": "ribbon's a bow. Mom ties a double knot, I tied forty of them on the favors. and the slot's taped from the inside"
+      },
+      {
+       "from": "Bev",
+       "text": "Okay. Breathe. Why would it look like you?"
+      },
+      {
+       "from": "Teddy",
+       "text": "envelope in my inside pocket. \"love, Aunt Pat.\" five hundred cash. she had both hands on my jacket with that napkin"
+      },
+      {
+       "from": "Bev",
+       "text": "Of course she did. They always pick somebody to hold the bag."
+      },
+      {
+       "from": "Teddy",
+       "text": "and Mom posted my picture this morning. \"my Teddy's guarding the money tonight!! 😂 don't worry, I counted\""
+      },
+      {
+       "from": "Teddy",
+       "text": "everybody out there knows about the college fund. I'm the borrower with the box"
+      },
+      {
+       "from": "Teddy",
+       "text": "sparklers out front at 10. then the gifts go out the side door. somebody opens that cage tonight"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Go to your mom. Show her the envelope before anybody else finds it.",
+       "next": "tell"
+      },
+      {
+       "text": "Tell nobody yet. Find the real cage first.",
+       "next": "quiet"
+      }
+     ]
+    },
+    "tell": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "got her in the coat check. showed her the envelope and the bow"
+      },
+      {
+       "from": "Teddy",
+       "text": "she looked at my hands first. then she said ok and put it in her purse. she's getting Mr. Petrakis, he runs the hall. only camera's over the front door"
+      },
+      {
+       "from": "Bev",
+       "text": "Where's the silver dress?"
+      },
+      {
+       "from": "Teddy",
+       "text": "dancing. Bev she walked in at 8 with a huge silver box, no card. a cage fits in that box"
+      },
+      {
+       "from": "Teddy",
+       "text": "oh no. tan suit just picked it up. \"Tomás's college roommate.\" he offered Mom to help load gifts"
+      },
+      {
+       "from": "Teddy",
+       "text": "walking it to the side door. that's the loading dock. dumpster off the steps, then the lot way across. no camera back there"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Go. Stop him in the hallway before he's out.",
+       "next": "hall"
+      },
+      {
+       "text": "Don't touch him. Get your mom and Petrakis to that door.",
+       "next": "dock"
+      }
+     ]
+    },
+    "hall": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "going"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy?"
+      },
+      {
+       "from": "Teddy",
+       "text": "got him by the kitchen doors. \"it's for the truck, buddy.\" loud, for the waiters"
+      },
+      {
+       "from": "Teddy",
+       "text": "then quiet. \"your mom find that envelope yet?\""
+      },
+      {
+       "from": "Bev",
+       "text": "??"
+      },
+      {
+       "from": "Teddy",
+       "text": "he's bigger"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Rip the paper. Right there.",
+       "next": "double_knot"
+      },
+      {
+       "text": "Let go in here. Catch him outside at the dumpster, away from the waiters.",
+       "next": "sparklers"
+      }
+     ]
+    },
+    "dock": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "Petrakis was mid-toast. Mom dragged him by the sleeve"
+      },
+      {
+       "from": "Teddy",
+       "text": "we get to the dock and tan suit's walking back in. hands empty. \"just getting a head start, ma'am.\" Mom said thank you"
+      },
+      {
+       "from": "Bev",
+       "text": "How long was he out there?"
+      },
+      {
+       "from": "Teddy",
+       "text": "40 seconds maybe. the lot's way across"
+      },
+      {
+       "from": "Teddy",
+       "text": "and the silver dress is at the coat check getting her wrap. Petrakis wants to lock every door and search everybody before she's gone"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Lock it down. Nobody leaves.",
+       "next": "pockets"
+      },
+      {
+       "text": "Let her go. Check the dumpster.",
+       "next": "double_knot"
+      }
+     ]
+    },
+    "quiet": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "ok. back at the table. shirt's pink. smiling at people next to a fake cage"
+      },
+      {
+       "from": "Teddy",
+       "text": "Bev the silver dress walked in at 8 with a giant silver box. no card. it's on the gift table. a cage fits in that box"
+      },
+      {
+       "from": "Bev",
+       "text": "Don't touch it. Who's she with?"
+      },
+      {
+       "from": "Teddy",
+       "text": "tan suit. \"Tomás's college roommate.\" nobody from Tomás's side talks to him"
+      },
+      {
+       "from": "Teddy",
+       "text": "she's coming over"
+      },
+      {
+       "from": "Teddy",
+       "text": "\"Teddy, right? love your mom's posts. check your pocket, hon. now picture your mom checking it\""
+      },
+      {
+       "from": "Teddy",
+       "text": "\"ten o'clock we're gone and nobody ever looks at you. that's the nice version\""
+      }
+     ],
+     "choices": [
+      {
+       "text": "Nod at her. Let her think you'll play along.",
+       "next": "play"
+      },
+      {
+       "text": "Tell her no. Go get your mom right now.",
+       "next": "refuse"
+      }
+     ]
+    },
+    "play": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "nodded. she smiled like I passed a test"
+      },
+      {
+       "from": "Teddy",
+       "text": "tan suit went out the side door to smoke. their box is on the gift table with the rest"
+      },
+      {
+       "from": "Teddy",
+       "text": "she checks on me every minute. but I'm furniture here. I've sat at this table since 6"
+      },
+      {
+       "from": "Teddy",
+       "text": "I could swap them. our cage out of their box, theirs in, retie Mom's knot. 30 seconds. they walk off with napkins and nobody ever knows"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy. You sound happy."
+      },
+      {
+       "from": "Bev",
+       "text": "I can see you read that."
+      },
+      {
+       "from": "Teddy",
+       "text": "9:52. she just looked over. if Mom walks over here she'll know in a second"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Swap them. Quiet. Alone.",
+       "next": "clean_hands"
+      },
+      {
+       "text": "Don't. Wave your mom over and open the box with her.",
+       "next": "pockets"
+      }
+     ]
+    },
+    "refuse": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "told her no"
+      },
+      {
+       "from": "Teddy",
+       "text": "she touched her ear. tan suit picked up the silver box. walking it to the side door like he's helping"
+      },
+      {
+       "from": "Teddy",
+       "text": "that's the loading dock. dumpster off the steps, the lot way across. no camera back there"
+      },
+      {
+       "from": "Teddy",
+       "text": "Mom's on the floor with Marisol. mother daughter dance. right now"
+      },
+      {
+       "from": "Bev",
+       "text": "Where is he?"
+      },
+      {
+       "from": "Teddy",
+       "text": "at the door"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Forget the dance. Go after the box.",
+       "next": "sparklers"
+      },
+      {
+       "text": "Let the box go. Get your mom off that floor.",
+       "next": "pockets"
+      }
+     ]
+    },
+    "double_knot": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "white cage. double knot. Mom's knot"
+      },
+      {
+       "from": "Teddy",
+       "text": "tan suit ran. Tomás's brothers caught him in the lot in their socks. Petrakis has the silver dress on the front camera, wrap and all"
+      },
+      {
+       "from": "Bev",
+       "text": "Good. That cage stays in your mom's hands now."
+      },
+      {
+       "from": "Teddy",
+       "text": "10:25. cop just showed me tan suit's phone. asked if that was me"
+      },
+      {
+       "from": "Teddy",
+       "text": "Mom's post. my picture. somebody drew a circle around my face"
+      },
+      {
+       "from": "Teddy",
+       "text": "he scrolled. three more circled faces. three more weddings"
+      },
+      {
+       "from": "Teddy",
+       "text": "they didn't pick Marisol's wedding, Bev. they picked me"
+      }
+     ],
+     "ending": "Double Knot"
+    },
+    "sparklers": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "he's at the dumpster lifting the lid"
+      },
+      {
+       "from": "Teddy",
+       "text": "got him"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy??"
+      },
+      {
+       "from": "Teddy",
+       "text": "paper tore. cage hit the asphalt. envelopes everywhere"
+      },
+      {
+       "from": "Teddy",
+       "text": "and the whole sparkler line just came around the building"
+      },
+      {
+       "from": "Teddy",
+       "text": "he yelled first. \"the brother's stealing the gifts!\" then he walked off to the lot. nobody stopped him"
+      },
+      {
+       "from": "Teddy",
+       "text": "Tomás's dad is counting envelopes out loud. he looks at me after every one"
+      },
+      {
+       "from": "Teddy",
+       "text": "Mom's helping him count. she hasn't looked at me once"
+      }
+     ],
+     "ending": "Sparklers"
+    },
+    "pockets": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "10:40. music's off. the cage is open on the head table. folded napkins"
+      },
+      {
+       "from": "Teddy",
+       "text": "by the time anybody went looking, the silver box was gone"
+      },
+      {
+       "from": "Teddy",
+       "text": "tan suit helped look under the tables. so nice about it. by the time the doors opened, he and the silver dress were gone"
+      },
+      {
+       "from": "Teddy",
+       "text": "Tomás's uncle asked me to turn out my pockets. on the dance floor. I did"
+      },
+      {
+       "from": "Teddy",
+       "text": "on the drive home Mom didn't say one word. she held her purse in her lap the whole way"
+      },
+      {
+       "from": "Bev",
+       "text": "I'm calling your mother at 8 a.m. She hears it from me."
+      },
+      {
+       "from": "Teddy",
+       "text": "Monday. cleaning guy found a white birdcage in the dumpster out back. empty. double knot on the door"
+      }
+     ],
+     "ending": "Turn Out Your Pockets"
+    },
+    "clean_hands": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "done. 30 seconds. double knot. my hands didn't even shake"
+      },
+      {
+       "from": "Teddy",
+       "text": "tan suit came back in, picked up his box, winked at me"
+      },
+      {
+       "from": "Teddy",
+       "text": "10:04. they just walked out with the sparkler crowd carrying it like a cake"
+      },
+      {
+       "from": "Teddy",
+       "text": "Marisol's cage is right here. every envelope. Aunt Pat's back in the slot"
+      },
+      {
+       "from": "Bev",
+       "text": "Call me."
+      },
+      {
+       "from": "Teddy",
+       "text": "Bev I'm shaking. not scared. the other kind. last time I felt this was the college fund"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy. Right now."
+      },
+      {
+       "from": "Bev",
+       "text": "It says Read."
+      }
+     ],
+     "ending": "Clean Hands"
+    }
+   },
+   "messages": [
+    {
+     "from": "Teddy",
+     "text": "somebody just robbed my sister's wedding. and it's going to look like me"
+    },
+    {
+     "from": "Bev",
+     "text": "I'm mid-toasts at the Hadley wedding. Is the box in front of you?"
+    },
+    {
+     "from": "Teddy",
+     "text": "no. god. men's room at the reception"
+    },
+    {
+     "from": "Bev",
+     "text": "I'm calling you."
+    },
+    {
+     "from": "Teddy",
+     "text": "declined it, sorry. my uncle's in the stall. I can't say this out loud in here"
+    },
+    {
+     "from": "Teddy",
+     "text": "Mom gave me the card box. white birdcage, every envelope. 9:40 a lady in a silver dress dumps red wine down my shirt"
+    },
+    {
+     "from": "Teddy",
+     "text": "I'm in here four minutes. come back, cage is still on the table. it's not our cage"
+    },
+    {
+     "from": "Bev",
+     "text": "How do you know it's not yours?"
+    },
+    {
+     "from": "Teddy",
+     "text": "ribbon's a bow. Mom ties a double knot, I tied forty of them on the favors. and the slot's taped from the inside"
+    },
+    {
+     "from": "Bev",
+     "text": "Okay. Breathe. Why would it look like you?"
+    },
+    {
+     "from": "Teddy",
+     "text": "envelope in my inside pocket. \"love, Aunt Pat.\" five hundred cash. she had both hands on my jacket with that napkin"
+    },
+    {
+     "from": "Bev",
+     "text": "Of course she did. They always pick somebody to hold the bag."
+    },
+    {
+     "from": "Teddy",
+     "text": "and Mom posted my picture this morning. \"my Teddy's guarding the money tonight!! 😂 don't worry, I counted\""
+    },
+    {
+     "from": "Teddy",
+     "text": "everybody out there knows about the college fund. I'm the borrower with the box"
+    },
+    {
+     "from": "Teddy",
+     "text": "sparklers out front at 10. then the gifts go out the side door. somebody opens that cage tonight"
+    },
+    {
+     "from": "Bev",
+     "text": "Tell nobody yet. Find the real cage first."
+    },
+    {
+     "from": "Teddy",
+     "text": "ok. back at the table. shirt's pink. smiling at people next to a fake cage"
+    },
+    {
+     "from": "Teddy",
+     "text": "Bev the silver dress walked in at 8 with a giant silver box. no card. it's on the gift table. a cage fits in that box"
+    },
+    {
+     "from": "Bev",
+     "text": "Don't touch it. Who's she with?"
+    },
+    {
+     "from": "Teddy",
+     "text": "tan suit. \"Tomás's college roommate.\" nobody from Tomás's side talks to him"
+    },
+    {
+     "from": "Teddy",
+     "text": "she's coming over"
+    },
+    {
+     "from": "Teddy",
+     "text": "\"Teddy, right? love your mom's posts. check your pocket, hon. now picture your mom checking it\""
+    },
+    {
+     "from": "Teddy",
+     "text": "\"ten o'clock we're gone and nobody ever looks at you. that's the nice version\""
+    },
+    {
+     "from": "Bev",
+     "text": "Nod at her. Let her think you'll play along."
+    },
+    {
+     "from": "Teddy",
+     "text": "nodded. she smiled like I passed a test"
+    },
+    {
+     "from": "Teddy",
+     "text": "tan suit went out the side door to smoke. their box is on the gift table with the rest"
+    },
+    {
+     "from": "Teddy",
+     "text": "she checks on me every minute. but I'm furniture here. I've sat at this table since 6"
+    },
+    {
+     "from": "Teddy",
+     "text": "I could swap them. our cage out of their box, theirs in, retie Mom's knot. 30 seconds. they walk off with napkins and nobody ever knows"
+    },
+    {
+     "from": "Bev",
+     "text": "Teddy. You sound happy."
+    },
+    {
+     "from": "Bev",
+     "text": "I can see you read that."
+    },
+    {
+     "from": "Teddy",
+     "text": "9:52. she just looked over. if Mom walks over here she'll know in a second"
+    },
+    {
+     "from": "Bev",
+     "text": "Swap them. Quiet. Alone."
+    },
+    {
+     "from": "Teddy",
+     "text": "done. 30 seconds. double knot. my hands didn't even shake"
+    },
+    {
+     "from": "Teddy",
+     "text": "tan suit came back in, picked up his box, winked at me"
+    },
+    {
+     "from": "Teddy",
+     "text": "10:04. they just walked out with the sparkler crowd carrying it like a cake"
+    },
+    {
+     "from": "Teddy",
+     "text": "Marisol's cage is right here. every envelope. Aunt Pat's back in the slot"
+    },
+    {
+     "from": "Bev",
+     "text": "Call me."
+    },
+    {
+     "from": "Teddy",
+     "text": "Bev I'm shaking. not scared. the other kind. last time I felt this was the college fund"
+    },
+    {
+     "from": "Bev",
+     "text": "Teddy. Right now."
+    },
+    {
+     "from": "Bev",
+     "text": "It says Read."
+    }
+   ]
+  }
+ ]
+}

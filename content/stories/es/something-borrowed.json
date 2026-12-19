@@ -1,0 +1,650 @@
+{
+ "id": "something-borrowed",
+ "title": "Algo prestado",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 2,
+ "description": "Hace dos años Teddy devolvió lo último del dinero que había «tomado prestado» del fondo universitario de su hermana. Esta noche su familia por fin le confía algo: la caja de sobres de la boda de ella. Una mujer con un vestido plateado le tira vino encima de la camisa. Cuando vuelve cuatro minutos después, la jaula blanca sigue en la mesa. Solo que no es la suya. Y tiene en el bolsillo quinientos dólares que él no metió ahí.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "A los 22, Teddy Ruiz «tomó prestados» 2.400 dólares del fondo universitario de su hermana pequeña; tardó siete años en devolverlos, y dos años después nadie en la familia lo ha olvidado. Esta noche Marisol se casa en el salón Corsi, a las afueras de Sacramento, y su madre le ha confiado la caja de sobres: todos los sobres con dinero de 160 invitados. Bev, la organizadora de bodas, está llevando otra boda en la otra punta de la ciudad, y le dejó una sola regla: si pasa algo con la caja, escríbeme a mí primero, no a tu madre. Yo arreglo las cosas.",
+   "left": "Teddy",
+   "right": "Bev",
+   "wallpaper": [
+    "gift",
+    "envelope",
+    "clock"
+   ],
+   "wallpaperEndings": {
+    "double_knot": [
+     "ring",
+     "camera"
+    ],
+    "sparklers": [
+     "star",
+     "people"
+    ],
+    "pockets": [
+     "receipt",
+     "moon"
+    ],
+    "clean_hands": [
+     "dollar",
+     "sms"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "alguien acaba de robar en la boda de mi hermana. y va a parecer que fui yo"
+      },
+      {
+       "from": "Bev",
+       "text": "Estoy en plenos brindis en la boda Hadley. ¿Tienes la caja delante?"
+      },
+      {
+       "from": "Teddy",
+       "text": "no. dios. en el baño de hombres del banquete"
+      },
+      {
+       "from": "Bev",
+       "text": "Te llamo."
+      },
+      {
+       "from": "Teddy",
+       "text": "colgué, perdona. mi tío está en el cubículo. no puedo decir esto en voz alta aquí"
+      },
+      {
+       "from": "Teddy",
+       "text": "mamá me dio la caja de sobres. jaula blanca, todos los sobres. a las 9:40 una señora con vestido plateado me tira vino tinto por la camisa"
+      },
+      {
+       "from": "Teddy",
+       "text": "estoy aquí cuatro minutos. vuelvo y la jaula sigue en la mesa. no es nuestra jaula"
+      },
+      {
+       "from": "Bev",
+       "text": "¿Cómo sabes que no es la vuestra?"
+      },
+      {
+       "from": "Teddy",
+       "text": "la cinta tiene un lazo. mamá hace un nudo doble, yo hice cuarenta en los detalles. y la ranura está tapada con cinta por dentro"
+      },
+      {
+       "from": "Bev",
+       "text": "Vale. Respira. ¿Por qué iba a parecer que fuiste tú?"
+      },
+      {
+       "from": "Teddy",
+       "text": "un sobre en el bolsillo de dentro. «con cariño, tía Pat». quinientos en efectivo. me puso las dos manos en la chaqueta con esa servilleta"
+      },
+      {
+       "from": "Bev",
+       "text": "Claro que sí. Siempre eligen a alguien para que cargue con el muerto."
+      },
+      {
+       "from": "Teddy",
+       "text": "y mamá subió mi foto esta mañana. «¡¡mi Teddy cuida el dinero esta noche!! 😂 tranquilos, lo he contado»"
+      },
+      {
+       "from": "Teddy",
+       "text": "ahí fuera todo el mundo sabe lo del fondo universitario. soy el que pidió prestado y tiene la caja"
+      },
+      {
+       "from": "Teddy",
+       "text": "bengalas en la entrada a las 10. luego los regalos salen por la puerta lateral. esta noche alguien abre esa jaula"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ve con tu madre. Enséñale el sobre antes de que lo encuentre otro.",
+       "next": "tell"
+      },
+      {
+       "text": "No se lo digas a nadie todavía. Primero encuentra la jaula de verdad.",
+       "next": "quiet"
+      }
+     ]
+    },
+    "tell": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "la pillé en el guardarropa. le enseñé el sobre y el lazo"
+      },
+      {
+       "from": "Teddy",
+       "text": "primero me miró las manos. luego dijo vale y lo guardó en el bolso. va a buscar al señor Petrakis, el que lleva el salón. la única cámara está encima de la puerta principal"
+      },
+      {
+       "from": "Bev",
+       "text": "¿Dónde está el vestido plateado?"
+      },
+      {
+       "from": "Teddy",
+       "text": "bailando. Bev llegó a las 8 con una caja plateada enorme, sin tarjeta. en esa caja cabe una jaula"
+      },
+      {
+       "from": "Teddy",
+       "text": "ay no. traje beige acaba de cogerla. «el compañero de piso de Tomás en la uni». se ofreció a mamá para ayudar a cargar los regalos"
+      },
+      {
+       "from": "Teddy",
+       "text": "la lleva a la puerta lateral. ahí está el muelle de carga. contenedor junto a los escalones, luego el aparcamiento al fondo del todo. ahí atrás no hay cámara"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ve. Páralo en el pasillo antes de que salga.",
+       "next": "hall"
+      },
+      {
+       "text": "No lo toques. Lleva a tu madre y a Petrakis a esa puerta.",
+       "next": "dock"
+      }
+     ]
+    },
+    "hall": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "voy"
+      },
+      {
+       "from": "Bev",
+       "text": "¿Teddy?"
+      },
+      {
+       "from": "Teddy",
+       "text": "lo pillé junto a las puertas de la cocina. «es para la camioneta, colega». en voz alta, para los camareros"
+      },
+      {
+       "from": "Teddy",
+       "text": "luego bajito. «¿tu madre ya ha encontrado ese sobre?»"
+      },
+      {
+       "from": "Bev",
+       "text": "??"
+      },
+      {
+       "from": "Teddy",
+       "text": "es más grande que yo"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Rompe el papel. Ahí mismo.",
+       "next": "double_knot"
+      },
+      {
+       "text": "Suéltalo aquí dentro. Píllalo fuera en el contenedor, lejos de los camareros.",
+       "next": "sparklers"
+      }
+     ]
+    },
+    "dock": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "Petrakis estaba en pleno brindis. mamá lo arrastró de la manga"
+      },
+      {
+       "from": "Teddy",
+       "text": "llegamos al muelle y traje beige ya vuelve a entrar. manos vacías. «solo me estaba adelantando, señora». mamá le dio las gracias"
+      },
+      {
+       "from": "Bev",
+       "text": "¿Cuánto rato estuvo fuera?"
+      },
+      {
+       "from": "Teddy",
+       "text": "40 segundos a lo mejor. el aparcamiento está lejísimos"
+      },
+      {
+       "from": "Teddy",
+       "text": "y el vestido plateado está en el guardarropa recogiendo su chal. Petrakis quiere cerrar todas las puertas y registrar a todo el mundo antes de que se vaya"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Cerradlo todo. Nadie sale.",
+       "next": "pockets"
+      },
+      {
+       "text": "Déjala ir. Mira en el contenedor.",
+       "next": "double_knot"
+      }
+     ]
+    },
+    "quiet": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "vale. de vuelta en la mesa. camisa rosa. sonriendo a la gente al lado de una jaula falsa"
+      },
+      {
+       "from": "Teddy",
+       "text": "Bev el vestido plateado llegó a las 8 con una caja plateada gigante. sin tarjeta. está en la mesa de regalos. en esa caja cabe una jaula"
+      },
+      {
+       "from": "Bev",
+       "text": "No la toques. ¿Con quién va?"
+      },
+      {
+       "from": "Teddy",
+       "text": "traje beige. «el compañero de piso de Tomás en la uni». nadie de la familia de Tomás habla con él"
+      },
+      {
+       "from": "Teddy",
+       "text": "viene hacia aquí"
+      },
+      {
+       "from": "Teddy",
+       "text": "«Teddy, ¿no? me encantan los posts de tu madre. mira en tu bolsillo, cielo. ahora imagina a tu madre mirando»"
+      },
+      {
+       "from": "Teddy",
+       "text": "«a las diez nos vamos y nadie te mira mal nunca. esa es la versión amable»"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Asiente. Que crea que le sigues el juego.",
+       "next": "play"
+      },
+      {
+       "text": "Dile que no. Ve a por tu madre ahora mismo.",
+       "next": "refuse"
+      }
+     ]
+    },
+    "play": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "asentí. sonrió como si hubiera aprobado un examen"
+      },
+      {
+       "from": "Teddy",
+       "text": "traje beige salió a fumar por la puerta lateral. su caja está en la mesa de regalos con las demás"
+      },
+      {
+       "from": "Teddy",
+       "text": "me vigila cada minuto. pero aquí soy un mueble. llevo en esta mesa desde las 6"
+      },
+      {
+       "from": "Teddy",
+       "text": "podría cambiarlas. nuestra jaula fuera de su caja, la suya dentro, vuelvo a hacer el nudo de mamá. 30 segundos. se van con servilletas y nadie se entera nunca"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy. Suenas contento."
+      },
+      {
+       "from": "Bev",
+       "text": "Veo que lo has leído."
+      },
+      {
+       "from": "Teddy",
+       "text": "9:52. acaba de mirar. si mamá viene hasta aquí, ella lo sabrá en un segundo"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Cámbialas. En silencio. Solo.",
+       "next": "clean_hands"
+      },
+      {
+       "text": "No lo hagas. Llama a tu madre con la mano y abrid la caja juntos.",
+       "next": "pockets"
+      }
+     ]
+    },
+    "refuse": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "le dije que no"
+      },
+      {
+       "from": "Teddy",
+       "text": "se tocó la oreja. traje beige cogió la caja plateada. la lleva a la puerta lateral como si estuviera ayudando"
+      },
+      {
+       "from": "Teddy",
+       "text": "ahí está el muelle de carga. contenedor junto a los escalones, el aparcamiento al fondo del todo. ahí atrás no hay cámara"
+      },
+      {
+       "from": "Teddy",
+       "text": "mamá está en la pista con Marisol. el baile de madre e hija. justo ahora"
+      },
+      {
+       "from": "Bev",
+       "text": "¿Dónde está?"
+      },
+      {
+       "from": "Teddy",
+       "text": "en la puerta"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Olvida el baile. Ve a por la caja.",
+       "next": "sparklers"
+      },
+      {
+       "text": "Deja ir la caja. Saca a tu madre de la pista.",
+       "next": "pockets"
+      }
+     ]
+    },
+    "double_knot": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "jaula blanca. nudo doble. el nudo de mamá"
+      },
+      {
+       "from": "Teddy",
+       "text": "traje beige salió corriendo. los hermanos de Tomás lo pillaron en el aparcamiento en calcetines. Petrakis tiene al vestido plateado en la cámara de la entrada, chal incluido"
+      },
+      {
+       "from": "Bev",
+       "text": "Bien. Ahora esa jaula no sale de las manos de tu madre."
+      },
+      {
+       "from": "Teddy",
+       "text": "10:25. un poli acaba de enseñarme el móvil de traje beige. me preguntó si ese era yo"
+      },
+      {
+       "from": "Teddy",
+       "text": "el post de mamá. mi foto. alguien me rodeó la cara con un círculo"
+      },
+      {
+       "from": "Teddy",
+       "text": "siguió bajando. otras tres caras con círculo. otras tres bodas"
+      },
+      {
+       "from": "Teddy",
+       "text": "no eligieron la boda de Marisol, Bev. me eligieron a mí"
+      }
+     ],
+     "ending": "Nudo doble"
+    },
+    "sparklers": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "está en el contenedor levantando la tapa"
+      },
+      {
+       "from": "Teddy",
+       "text": "lo tengo"
+      },
+      {
+       "from": "Bev",
+       "text": "¿¿Teddy??"
+      },
+      {
+       "from": "Teddy",
+       "text": "el papel se rompió. la jaula se estampó contra el asfalto. sobres por todas partes"
+      },
+      {
+       "from": "Teddy",
+       "text": "y toda la fila de las bengalas acaba de doblar la esquina del edificio"
+      },
+      {
+       "from": "Teddy",
+       "text": "él gritó primero. «¡el hermano está robando los regalos!» luego se fue andando al aparcamiento. nadie lo paró"
+      },
+      {
+       "from": "Teddy",
+       "text": "el padre de Tomás está contando los sobres en voz alta. después de cada uno me mira"
+      },
+      {
+       "from": "Teddy",
+       "text": "mamá le ayuda a contar. no me ha mirado ni una vez"
+      }
+     ],
+     "ending": "Bengalas"
+    },
+    "pockets": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "10:40. han quitado la música. la jaula está abierta en la mesa presidencial. servilletas dobladas"
+      },
+      {
+       "from": "Teddy",
+       "text": "para cuando alguien se puso a buscar, la caja plateada ya no estaba"
+      },
+      {
+       "from": "Teddy",
+       "text": "traje beige ayudó a buscar debajo de las mesas. muy amable. cuando se abrieron las puertas, él y el vestido plateado ya no estaban"
+      },
+      {
+       "from": "Teddy",
+       "text": "el tío de Tomás me pidió que vaciara los bolsillos. en la pista de baile. lo hice"
+      },
+      {
+       "from": "Teddy",
+       "text": "en el coche de vuelta mamá no dijo ni una palabra. llevó el bolso en el regazo todo el camino"
+      },
+      {
+       "from": "Bev",
+       "text": "Llamo a tu madre a las 8 de la mañana. Que lo oiga de mí."
+      },
+      {
+       "from": "Teddy",
+       "text": "lunes. el de la limpieza encontró una jaula blanca en el contenedor de atrás. vacía. nudo doble en la puerta"
+      }
+     ],
+     "ending": "Vacía los bolsillos"
+    },
+    "clean_hands": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "hecho. 30 segundos. nudo doble. ni me temblaron las manos"
+      },
+      {
+       "from": "Teddy",
+       "text": "traje beige volvió a entrar, cogió su caja, me guiñó un ojo"
+      },
+      {
+       "from": "Teddy",
+       "text": "10:04. acaban de salir con la gente de las bengalas llevándola como si fuera una tarta"
+      },
+      {
+       "from": "Teddy",
+       "text": "la jaula de Marisol está aquí mismo. todos los sobres. lo de tía Pat otra vez en la ranura"
+      },
+      {
+       "from": "Bev",
+       "text": "Llámame."
+      },
+      {
+       "from": "Teddy",
+       "text": "Bev estoy temblando. no de miedo. del otro. la última vez que sentí esto fue con el fondo universitario"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy. Ahora mismo."
+      },
+      {
+       "from": "Bev",
+       "text": "Pone Leído."
+      }
+     ],
+     "ending": "Manos limpias"
+    }
+   },
+   "messages": [
+    {
+     "from": "Teddy",
+     "text": "alguien acaba de robar en la boda de mi hermana. y va a parecer que fui yo"
+    },
+    {
+     "from": "Bev",
+     "text": "Estoy en plenos brindis en la boda Hadley. ¿Tienes la caja delante?"
+    },
+    {
+     "from": "Teddy",
+     "text": "no. dios. en el baño de hombres del banquete"
+    },
+    {
+     "from": "Bev",
+     "text": "Te llamo."
+    },
+    {
+     "from": "Teddy",
+     "text": "colgué, perdona. mi tío está en el cubículo. no puedo decir esto en voz alta aquí"
+    },
+    {
+     "from": "Teddy",
+     "text": "mamá me dio la caja de sobres. jaula blanca, todos los sobres. a las 9:40 una señora con vestido plateado me tira vino tinto por la camisa"
+    },
+    {
+     "from": "Teddy",
+     "text": "estoy aquí cuatro minutos. vuelvo y la jaula sigue en la mesa. no es nuestra jaula"
+    },
+    {
+     "from": "Bev",
+     "text": "¿Cómo sabes que no es la vuestra?"
+    },
+    {
+     "from": "Teddy",
+     "text": "la cinta tiene un lazo. mamá hace un nudo doble, yo hice cuarenta en los detalles. y la ranura está tapada con cinta por dentro"
+    },
+    {
+     "from": "Bev",
+     "text": "Vale. Respira. ¿Por qué iba a parecer que fuiste tú?"
+    },
+    {
+     "from": "Teddy",
+     "text": "un sobre en el bolsillo de dentro. «con cariño, tía Pat». quinientos en efectivo. me puso las dos manos en la chaqueta con esa servilleta"
+    },
+    {
+     "from": "Bev",
+     "text": "Claro que sí. Siempre eligen a alguien para que cargue con el muerto."
+    },
+    {
+     "from": "Teddy",
+     "text": "y mamá subió mi foto esta mañana. «¡¡mi Teddy cuida el dinero esta noche!! 😂 tranquilos, lo he contado»"
+    },
+    {
+     "from": "Teddy",
+     "text": "ahí fuera todo el mundo sabe lo del fondo universitario. soy el que pidió prestado y tiene la caja"
+    },
+    {
+     "from": "Teddy",
+     "text": "bengalas en la entrada a las 10. luego los regalos salen por la puerta lateral. esta noche alguien abre esa jaula"
+    },
+    {
+     "from": "Bev",
+     "text": "No se lo digas a nadie todavía. Primero encuentra la jaula de verdad."
+    },
+    {
+     "from": "Teddy",
+     "text": "vale. de vuelta en la mesa. camisa rosa. sonriendo a la gente al lado de una jaula falsa"
+    },
+    {
+     "from": "Teddy",
+     "text": "Bev el vestido plateado llegó a las 8 con una caja plateada gigante. sin tarjeta. está en la mesa de regalos. en esa caja cabe una jaula"
+    },
+    {
+     "from": "Bev",
+     "text": "No la toques. ¿Con quién va?"
+    },
+    {
+     "from": "Teddy",
+     "text": "traje beige. «el compañero de piso de Tomás en la uni». nadie de la familia de Tomás habla con él"
+    },
+    {
+     "from": "Teddy",
+     "text": "viene hacia aquí"
+    },
+    {
+     "from": "Teddy",
+     "text": "«Teddy, ¿no? me encantan los posts de tu madre. mira en tu bolsillo, cielo. ahora imagina a tu madre mirando»"
+    },
+    {
+     "from": "Teddy",
+     "text": "«a las diez nos vamos y nadie te mira mal nunca. esa es la versión amable»"
+    },
+    {
+     "from": "Bev",
+     "text": "Asiente. Que crea que le sigues el juego."
+    },
+    {
+     "from": "Teddy",
+     "text": "asentí. sonrió como si hubiera aprobado un examen"
+    },
+    {
+     "from": "Teddy",
+     "text": "traje beige salió a fumar por la puerta lateral. su caja está en la mesa de regalos con las demás"
+    },
+    {
+     "from": "Teddy",
+     "text": "me vigila cada minuto. pero aquí soy un mueble. llevo en esta mesa desde las 6"
+    },
+    {
+     "from": "Teddy",
+     "text": "podría cambiarlas. nuestra jaula fuera de su caja, la suya dentro, vuelvo a hacer el nudo de mamá. 30 segundos. se van con servilletas y nadie se entera nunca"
+    },
+    {
+     "from": "Bev",
+     "text": "Teddy. Suenas contento."
+    },
+    {
+     "from": "Bev",
+     "text": "Veo que lo has leído."
+    },
+    {
+     "from": "Teddy",
+     "text": "9:52. acaba de mirar. si mamá viene hasta aquí, ella lo sabrá en un segundo"
+    },
+    {
+     "from": "Bev",
+     "text": "Cámbialas. En silencio. Solo."
+    },
+    {
+     "from": "Teddy",
+     "text": "hecho. 30 segundos. nudo doble. ni me temblaron las manos"
+    },
+    {
+     "from": "Teddy",
+     "text": "traje beige volvió a entrar, cogió su caja, me guiñó un ojo"
+    },
+    {
+     "from": "Teddy",
+     "text": "10:04. acaban de salir con la gente de las bengalas llevándola como si fuera una tarta"
+    },
+    {
+     "from": "Teddy",
+     "text": "la jaula de Marisol está aquí mismo. todos los sobres. lo de tía Pat otra vez en la ranura"
+    },
+    {
+     "from": "Bev",
+     "text": "Llámame."
+    },
+    {
+     "from": "Teddy",
+     "text": "Bev estoy temblando. no de miedo. del otro. la última vez que sentí esto fue con el fondo universitario"
+    },
+    {
+     "from": "Bev",
+     "text": "Teddy. Ahora mismo."
+    },
+    {
+     "from": "Bev",
+     "text": "Pone Leído."
+    }
+   ]
+  }
+ ]
+}

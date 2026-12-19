@@ -39,3 +39,44 @@ C1 decides whether Mars is a witness, and part 2 then treats Mars the same on ev
 
 ## Keep as is
 The 2:14 unsent preview, and its echo in Day One. "Vodka doesn't smell like anything." "Rory sings, Lou. I'm the drummer." The dry jeans with wet shoes. "he's practicing, Lou." The cards: "I've got you, Callie". The P2 prologue (June never drives out there).
+
+---
+
+# Tonic — critic review, round 2 (2026-12-19)
+
+| Item | R1 | R2 |
+|---|---|---|
+| Hook ("lou he keeps", 2:14, unsent) | 9 | 9 |
+| Chills / tension | 9 | 9 |
+| Threat logic (facts before choices) | 7 | 8.5 |
+| Pivotal choices | 7.5 | 8 |
+| Endings | 9 | 9 |
+| Chat realism | 8 | 8.5 |
+| American English | 9 | 9 |
+| Author style (Mara Quinn) | 9.5 | 9.5 |
+| Rule 8 (no glamor, drowning offscreen) | 9 | 9 |
+| Rule 15 (variety) | 7.5 | 8 |
+| **Overall** | **8.0, REVISE (light)** | **8.6, PASS** |
+
+**Verdict: PASS.** All 12 fixes are in, and I re-read every node of both parts on all 4 + 8 routes. Every part-2 choice now stands on facts the reader has on every route: the penny-night dreams are in P1 `start` (#16–#18) before C1, and Lou restates them in P2 `start` #5 for the `mars` readers. "I can't even swim" is in P2 `start` #8, so the bakery routes no longer learn it inside the ending. The shared room key is planted before both `memory` C2 and `door` C3. The four part-1 endings now give four different facts. Bedtime Story shows he plants the story. Stone Sober shows he dumps the clean cup ("unless he thinks it isn't one", which works well). The New Kid shows he puts himself out in front, with the menace now aimed at Mars. Same Beer Since Boise shows he never drinks. P2 `start` #4 still fits all four.
+
+## Fix check
+1. Can't swim in P2 `start` #8, with the motel-pool line kept in `memory` #6. **Done.**
+2. Dreams moved into P1 `start` #16–#18 (after Boise, so "penny nights" lands). P2 `start` #5 has the recap. **Done.**
+3. Stone Sober now has its own fact: the clean cup goes in the bar sink, then "fresh cup. two limes". **Done.**
+4. Mars is introduced in `start` #11 before C1 names her. **Done.**
+5. `memory` #14 and `door` #8 and #11 cover it ("his room too… the other key"), so "rorys here" follows on both Day One routes. **Done.**
+6. `ask` C3 now offers a real option. Amends is rewritten as being written over ("I didn't stop him, Lou. I just nodded"). **Done.** It's a both-lose fork, like `ride`, but both options look sensible beforehand, and the loss comes from rule 2.
+7. "last tuesday in boise" plus "a week of pennies" matches "every night since boise". **Done.**
+8. `reservoir` #3 gives the reason, and it fits all three routes. **Done.**
+9. `act` #7–#8 and `reservoir` #8–#9 are split into short quotes, with no repeat. **Done.**
+10. Brightness, "bitter", Mars next door, after-party. **All done.**
+11. The New Kid has no crowd, and Amends has no hug and no September. **Done.** "lighter… that's the worst part" is the best beat in the part.
+12. "I've got you" is cut from `memory`. **Done.** The motif is now at a good level.
+
+Nothing else broke: no new contradictions on any route, and wallpaper keys match the ending node ids.
+
+## Recommended (not blocking)
+- **`with_singer` on the `memory → door` route:** this reader never learns that Rory is the singer. "Rory sings, Lou. I'm the drummer" is only in `truth`. So on that route, "with the singer 💛 home by 2" in #5 (and the ending title) never gets its meaning. The ending still works through Mars, the jeans and the cards. Cheap fix: after #5 add Simon: "Rory sings, Lou. she knows which one of us that was now". It reads fine as a callback on the `truth` route too.
+- "like a screen going off" is used in both Stone Sober #2 and The New Kid #8. They are never on the same route, but it's the same image twice in one part. Change one of them if you're editing anyway.
+- Variety notes carried into Mara's avoid list: water/drowning, "the crowd believes the villain", recovery counselor as reader.
