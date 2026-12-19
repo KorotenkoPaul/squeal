@@ -108,11 +108,14 @@ def tint(name):
     except Exception:
         out = None   # no Pillow: the cards keep the plain dark shade
     _TINTS[name] = out; return out
+SAFE = {k: v for k, v in json.loads((ROOT / "web" / "covers" / "safe.json").read_text()).items() if not k.startswith("_")}
 for st in stories:
     if st["id"] in COVERS:
         st["cover"] = "covers/%s.jpg" % COVERS[st["id"]]
         t = tint(COVERS[st["id"]])
         if t: st["tint"] = t
+        z = SAFE.get(COVERS[st["id"]])   # the cover's important zone, kept whole in every frame (BUGS 172)
+        if z: st["safe"] = z
     if st["id"] in NEW:
         st["isNew"] = True
 # the other languages: same stories one for one (content/check_translations.py checks that); progress belongs
@@ -125,7 +128,7 @@ for lang in ([] if CHECK else LANGS[1:]):
     bad = [l for l in r.stdout.splitlines() if r.returncode and not l.endswith(": missing")]   # not translated yet: English is shown
     if bad: raise SystemExit("Translation %s does not match the English stories:\n%s" % (lang, "\n".join(bad)))
     en_by = {s["id"]: s for s in stories}
-    ALL[lang] = [dict(s, **{k: en_by[s["id"]][k] for k in ("v", "cover", "tint", "isNew") if k in en_by[s["id"]]}) for s in load(lang)]
+    ALL[lang] = [dict(s, **{k: en_by[s["id"]][k] for k in ("v", "cover", "tint", "isNew", "safe") if k in en_by[s["id"]]}) for s in load(lang)]
 # Guard: no story may reach the app with broken chat text (table pipes, Markdown escapes, a speaker's
 # name glued to the message, unknown speakers, empty lines). The build stops and says where.
 import re
@@ -210,6 +213,7 @@ for st in stories:
     if CHECK: pass
     elif st["id"] not in COVERS: problems.append("%s: no cover in COVERS" % st["id"])
     elif not (ROOT / "web" / "covers" / ("%s.jpg" % COVERS[st["id"]])).exists(): problems.append("%s: cover file missing" % st["id"])
+    elif COVERS[st["id"]] not in SAFE or not (ROOT / "web" / "covers" / "bg" / ("%s.jpg" % COVERS[st["id"]])).exists(): problems.append("%s: no safe zone or blurred edge for its cover (web/covers/safe.json, design/covers/crop/make_bg.py)" % st["id"])
     if not st["episodes"]: problems.append("%s: no parts" % st["id"])
     for k, ep in enumerate(st["episodes"]):
         at = "%s part %d" % (st["id"], k + 1)
