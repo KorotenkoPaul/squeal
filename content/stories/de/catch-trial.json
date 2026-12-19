@@ -1,0 +1,638 @@
+{
+  "id": "catch-trial",
+  "title": "Leerreiz",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 2,
+  "description": "Margo Sayre hat endlich einen Hörtest gemacht, weil ihre Pickleball-Partnerin keine Ruhe gab. Vierzig Minuten sollte das dauern. Nach einer Stunde sitzt sie immer noch in der Hörkabine, der Audiologe starrt sie durch die Scheibe an, und Margo sagt kein lautes Wort mehr.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Margo Sayre, 44, spielt seit sechs Jahren jeden Dienstag und Freitag Pickleball-Doppel mit Dorrie Kesh, 61, auf den Plätzen im Bramlett Park in Tucson, immer links von Dorrie. Im März gingen beide zum selben Ball, und Margo hatte zwei Wochen ein blaues Auge. Seitdem liegt Dorrie ihr in den Ohren, sie solle ihr Gehör testen lassen. Heute Morgen hat sich Margo endlich in die Hörkabine von Tuckett Hearing & Balance gesetzt.",
+      "left": "Margo",
+      "right": "Dorrie",
+      "wallpaper": [
+        "clipboard",
+        "phone"
+      ],
+      "wallpaperEndings": {
+        "crossover": [
+          "music",
+          "star"
+        ],
+        "white_noise": [
+          "wind",
+          "question"
+        ],
+        "clear": [
+          "car",
+          "road"
+        ],
+        "right_side": [
+          "chair",
+          "people"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "dorrie. im märz, als ich deinen schläger ins auge gekriegt hab. was hast du direkt davor gerufen? das genaue wort"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Bist du nicht in der Hörkabine? Ich hab MEINER gerufen. Wie immer."
+            },
+            {
+              "from": "Margo",
+              "text": "ich hab deiner gehört. seit sechs monaten erzähl ich allen, du hast deiner gerufen"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Ich weiß. Ich hab's gut sein lassen. Du hattest ein blaues Auge."
+            },
+            {
+              "from": "Margo",
+              "text": "noch in der kabine. dr. imrie sitzt hinter der scheibe und die gegensprechanlage ist an, er hört jedes wort, das ich hier drin sage. deshalb tipp ich. er hat mir gewinkt, ich soll das handy weglegen. hab ich nicht"
+            },
+            {
+              "from": "Margo",
+              "text": "erst das rechte ohr. ich hab bei jedem piep gedrückt, auch bei denen, die laut ihm zu leise für menschen sind. dann ein leerreiz, da spielt er gar nichts, um zu sehen, ob man trotzdem drückt. ich hab gedrückt. ich hab ihn gehört"
+            },
+            {
+              "from": "Margo",
+              "text": "dann klebepads auf die stirn und hinter die ohren. eine bera, die liest den hörnerv direkt am hirnstamm ab. da kann man nicht schummeln"
+            },
+            {
+              "from": "Margo",
+              "text": "rechts nichts. gar keine antwort. er will ein mrt, aber weil ich sonst keine symptome hab, glaubt er, ich bin ohne den nerv geboren. das ohr hat vielleicht in meinem ganzen leben nicht ein einziges geräusch gehört"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Margo. Du lässt mich seit sechs Jahren auf deiner rechten Seite spielen. Du hältst das Handy ans rechte Ohr."
+            },
+            {
+              "from": "Margo",
+              "text": "wer sagt mir dann, was die leute auf der seite sagen"
+            },
+            {
+              "from": "Margo",
+              "text": "er macht rechts nochmal, für die akte. rauschen aufs linke ohr, damit das linke nicht mithilft. seine stimme kommt jetzt nur noch rechts rein"
+            },
+            {
+              "from": "Margo",
+              "silence": 5
+            },
+            {
+              "from": "Dorrie",
+              "text": "Margo?"
+            },
+            {
+              "from": "Margo",
+              "text": "es hat jetzt gesagt. kein piep, seine hände haben sich nicht mal bewegt. es hat jetzt gesagt. mit meiner stimme"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Du hast noch nie eine Nachricht von mir falsch gelesen. Das ist der einzige Weg zu dir, an den es nicht rankommt."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Dann sag's ihm. Laut, sofort: Da ist eine Stimme in deinem rechten Ohr.",
+              "next": "told"
+            },
+            {
+              "text": "Sag da drin kein Wort. Schreib mir, nur mir. An das, was du liest, kommt es nicht ran.",
+              "next": "typed"
+            }
+          ]
+        },
+        "told": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ich hab's gesagt. laut. da ist eine stimme in meinem rechten ohr"
+            },
+            {
+              "from": "Margo",
+              "text": "er hat geantwortet, rechts. er sagt, in so einer stillen kabine hört jeder seine eigene stimme. er sagt, einfach weiterdrücken"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Sagt das auch sein Gesicht?"
+            },
+            {
+              "from": "Margo",
+              "text": "nein. er steht auf. er sieht aus, als hätte er angst vor mir"
+            },
+            {
+              "from": "Margo",
+              "text": "es hat vorher nie mehr als ein wort geändert. deiner statt meiner"
+            },
+            {
+              "from": "Margo",
+              "text": "und das rauschen links hat jetzt eine form. wie schhh, mit kleinen wörtern drin. links hat es noch nie irgendwas geändert. nur dieses rauschen, weil das rauschen keine eigenen wörter hat"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Hol dir das Rauschen aus dem guten Ohr."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Bitte ihn, es aufzuschreiben und an die Scheibe zu halten. Papier kann es nicht anfassen.",
+              "next": "paper"
+            },
+            {
+              "text": "Reiß die Kopfhörer runter und geh raus. Warte im Wartezimmer, ich komme.",
+              "next": "lobby"
+            }
+          ]
+        },
+        "typed": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok. kein wort"
+            },
+            {
+              "from": "Margo",
+              "text": "jetzt. jetzt. jetzt. er spielt gar nichts, seine hände liegen flach auf dem tisch. es klingt immer wie der, der rechts von mir ist. hier drin ist das keiner. also bin es ich"
+            },
+            {
+              "from": "Margo",
+              "text": "es sagt, du spielst rechts von mir, damit du mich nicht hören musst",
+              "deleted": 3
+            },
+            {
+              "from": "Dorrie",
+              "text": "Was hast du gelöscht?"
+            },
+            {
+              "from": "Margo",
+              "text": "was, das es über dich gesagt hat. ich bin ziemlich sicher, dass es nicht stimmt"
+            },
+            {
+              "from": "Margo",
+              "text": "und das rauschen links hat jetzt eine form. wie schhh, mit kleinen wörtern drin. links hat es noch nie irgendwas geändert. nur dieses rauschen, weil das rauschen keine eigenen wörter hat"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Hol dir das Rauschen aus dem guten Ohr."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Dann schreib mir jedes Wort, das es sagt. Ich war bei allem dabei. Ich sag dir, was gelogen ist.",
+              "next": "listen"
+            },
+            {
+              "text": "Klopf an die Scheibe. Er soll dir schreiben statt reden.",
+              "next": "paper"
+            }
+          ]
+        },
+        "paper": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "er ist am fenster. ich hab auf mein rechtes ohr gezeigt und den kopf geschüttelt. er klopft mit dem stift an die scheibe",
+              "knock": 2
+            },
+            {
+              "from": "Margo",
+              "text": "klemmbrett. IHR RECHTES OHR ZEIGT KEINE NERVENANTWORT. WAS SIE RECHTS HÖREN, KOMMT NICHT AUS DEM OHR."
+            },
+            {
+              "from": "Margo",
+              "text": "nächste seite. ICH KANN IHNEN HEUTE EIN CROS-HÖRGERÄT ANPASSEN. EIN MIKRO AM RECHTEN OHR SCHICKT DEN SCHALL VON RECHTS INS LINKE OHR. ECHTEN SCHALL."
+            },
+            {
+              "from": "Margo",
+              "text": "letzte seite. ODER NOCH 2 MINUTEN VERTÄUBUNG, DANN IST DAS RECHTE OHR DOKUMENTIERT."
+            },
+            {
+              "from": "Margo",
+              "text": "wenn's dokumentiert ist, kann keiner sagen, ich hätte es mir ausgedacht. nicht mein chef. nicht ich, nächstes jahr"
+            },
+            {
+              "from": "Margo",
+              "text": "das cros bringt echte stimmen in mein linkes. echte wörter. die kann es nicht ändern. aber es ist dann direkt daneben"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Egal, was du nimmst, ich stell mich hin, wo du willst."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Lass es dir anpassen. Echter Schall von rechts, in dein gutes Ohr.",
+              "next": "crossover"
+            },
+            {
+              "text": "Zwei Minuten. Erst dokumentieren, dann kümmern wir uns drum.",
+              "next": "white_noise"
+            }
+          ]
+        },
+        "listen": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok. ich schreib alles"
+            },
+            {
+              "from": "Margo",
+              "text": "es sagt, du hast heute früh angerufen und gesagt, ich brauch gar nicht zu kommen"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Ich hab gesagt, lass dir Zeit, wir wärmen uns schon auf. Du hattest das Handy am rechten Ohr."
+            },
+            {
+              "from": "Margo",
+              "text": "es sagt, der märz war deine schuld"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Es war mein Ball. Ich hab MEINER gerufen. Entschuldigt hab ich mich trotzdem zweimal."
+            },
+            {
+              "from": "Margo",
+              "text": "es sagt, es ist seit meiner geburt rechts von mir. du hattest sechs jahre. es sagt, es ist das einzige, das immer da war"
+            },
+            {
+              "from": "Margo",
+              "text": "dorrie das rauschen sagt es auch. kleine wörter in meinem linken. es ist jetzt in beiden"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Hör auf, das abzuschreiben. Klopf, bis er reinkommt und dir die Kopfhörer abnimmt.",
+              "next": "crossover"
+            },
+            {
+              "text": "Mach weiter. Jedes Wort. Wir müssen wissen, was es ist.",
+              "next": "white_noise"
+            }
+          ]
+        },
+        "lobby": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "kopfhörer runter. rausgegangen. er hat hinter mir was gesagt und ich bin nicht stehen geblieben"
+            },
+            {
+              "from": "Margo",
+              "text": "wartezimmer. zwei alte männer und eine kochshow im fernseher. das rauschen ist weg. alles klingt wieder normal"
+            },
+            {
+              "from": "Margo",
+              "text": "die frau am empfang hat sich gerade rechts zu mir rübergebeugt und gesagt, ihre freundin hat angerufen, sie sollen nicht auf sie warten"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Ich hab niemanden angerufen. Ich fahre und sprech das ins Handy. Noch zwanzig Minuten."
+            },
+            {
+              "from": "Margo",
+              "text": "ich weiß. sie hat hochgeschaut und gelächelt und was gesagt. das war es nicht"
+            },
+            {
+              "from": "Margo",
+              "text": "und es hat gehört, wie ich es verpetzt hab. ruf mich nicht an. am telefon ist unter der stimme alles rauschen, und ich lass kein rauschen mehr in mein gutes ohr"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Geh weg von allen, die sich rechts neben dich stellen können."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Geh raus zum Auto und schließ ab. Da drin kann keiner rechts von dir sein.",
+              "next": "clear"
+            },
+            {
+              "text": "Bleib drin. Eckstuhl, rechte Seite zur Wand, dann kann da nichts stehen.",
+              "next": "right_side"
+            }
+          ]
+        },
+        "crossover": {
+          "ending": "Auf die andere Seite",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "kopfhörer ab. dr. imrie ist hier drin bei mir und schreibt alles auf. er hat das cros aus einer schublade geholt. ein teil an jedes ohr, das rechte ist nur ein mikro"
+            },
+            {
+              "from": "Margo",
+              "text": "es ist an"
+            },
+            {
+              "from": "Margo",
+              "text": "er hat sich rechts neben mich gestellt und gesagt, hören sie mich. es kam in meinem LINKEN ohr an. seine eigene stimme. sie ist tiefer, als ich dachte"
+            },
+            {
+              "from": "Margo",
+              "text": "alle rechts von mir haben immer ein bisschen wie ich geklungen. ich hab das nie gemerkt"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Komm zu den Plätzen. Spiel rechts von mir. Ich ruf MEINER so laut."
+            },
+            {
+              "from": "Margo",
+              "text": "im auto auf dem parkplatz. die rechte seite redet immer noch, jetzt ganz allein. es sagt, dreh um, sie will dich nicht. es ist meine stimme und ich merk es. ich komm trotzdem zu den plätzen"
+            },
+            {
+              "from": "Margo",
+              "text": "es musste noch nie als es selbst mit mir reden"
+            },
+            {
+              "from": "Margo",
+              "text": "ich glaub nicht, dass es je aufhört"
+            }
+          ]
+        },
+        "white_noise": {
+          "ending": "Weißes Rauschen",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok"
+            },
+            {
+              "from": "Margo",
+              "text": "das rauschen wird nicht leiser. es ist jetzt alles wörter. das ganze rauschen"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Margo, nimm sie ab. Sofort."
+            },
+            {
+              "from": "Margo",
+              "text": "ab. es ist immer noch in meinem linken. dr. imrie kam lächelnd rein. er sagt, mein gehör ist perfekt, beide ohren. er sagt, er hat sich mit dem nerv geirrt"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Hat er das aufgeschrieben? Schau auf seinen Mund. Bewegt er sich?"
+            },
+            {
+              "from": "Margo",
+              "text": "nein. er schaut mich nur an. ist okay. es klingt wie er. es klingt jetzt wie alle"
+            },
+            {
+              "from": "Margo",
+              "text": "es sagt, das lesen strengt meine augen an. es sagt, ich soll das handy mal eine weile weglegen"
+            },
+            {
+              "from": "Margo",
+              "text": "es sagt, du bist die einzige, die es nicht hören kann"
+            }
+          ]
+        },
+        "clear": {
+          "ending": "Frei",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok. draußen. der parkplatz ist voll und keiner ist rechts von mir. es ist still. zum ersten mal heute morgen"
+            },
+            {
+              "from": "Margo",
+              "text": "mein auto steht in der hintersten reihe, bei den palo-verde-bäumen"
+            },
+            {
+              "from": "Margo",
+              "text": "irgendwas piept. ich weiß nicht, wo. dann rechts, mit meiner stimme: frei"
+            },
+            {
+              "from": "Margo",
+              "text": "ein mann hat mich gerade an der tasche zurückgerissen. ein lieferwagen, rückwärts, genau da. rechts von mir"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Bist du verletzt??"
+            },
+            {
+              "from": "Margo",
+              "text": "nein. ich sitz auf dem bordstein. vierzig jahre über straßen gegangen, und es hat mir immer gesagt, wo was ist. deshalb hab ich's nie gemerkt. jetzt kommt nichts und es sagt immer wieder frei"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Bleib auf dem Bordstein. Zehn Minuten."
+            },
+            {
+              "from": "Margo",
+              "text": "der mann, der mich gepackt hat, steht immer noch rechts von mir. ich seh seinen mund sagen, alles okay? ich höre geh ruhig. ist frei"
+            }
+          ]
+        },
+        "right_side": {
+          "ending": "Rechte Seite",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok. eckstuhl. wand rechts. da kann keiner stehen"
+            },
+            {
+              "from": "Margo",
+              "text": "fünfzehn minuten jetzt. nur der fernseher links. normaler ton. es ist so still"
+            },
+            {
+              "from": "Margo",
+              "text": "es redet wieder. rechts ist keiner, also nimmt es mich. es klingt nicht mal mehr wie eine stimme. es klingt wie denken"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Was denkt es?"
+            },
+            {
+              "from": "Margo",
+              "text": "dass ich müde bin. dass ich gern mit dem spielen aufhören würde. dass du mich nur erträgst"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Das ist es, nicht du. Ich bin auf dem Parkplatz."
+            },
+            {
+              "from": "Margo",
+              "text": "dorrie ich lag bei allem falsch. das bin nur ich. das war immer ich, die auf der seite denkt"
+            },
+            {
+              "from": "Margo",
+              "text": "komm rein. ich hab mich auf den mittleren stuhl gesetzt. du musst dich rechts neben mich setzen. das war immer deine seite"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Margo",
+          "text": "dorrie. im märz, als ich deinen schläger ins auge gekriegt hab. was hast du direkt davor gerufen? das genaue wort"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Bist du nicht in der Hörkabine? Ich hab MEINER gerufen. Wie immer."
+        },
+        {
+          "from": "Margo",
+          "text": "ich hab deiner gehört. seit sechs monaten erzähl ich allen, du hast deiner gerufen"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Ich weiß. Ich hab's gut sein lassen. Du hattest ein blaues Auge."
+        },
+        {
+          "from": "Margo",
+          "text": "noch in der kabine. dr. imrie sitzt hinter der scheibe und die gegensprechanlage ist an, er hört jedes wort, das ich hier drin sage. deshalb tipp ich. er hat mir gewinkt, ich soll das handy weglegen. hab ich nicht"
+        },
+        {
+          "from": "Margo",
+          "text": "erst das rechte ohr. ich hab bei jedem piep gedrückt, auch bei denen, die laut ihm zu leise für menschen sind. dann ein leerreiz, da spielt er gar nichts, um zu sehen, ob man trotzdem drückt. ich hab gedrückt. ich hab ihn gehört"
+        },
+        {
+          "from": "Margo",
+          "text": "dann klebepads auf die stirn und hinter die ohren. eine bera, die liest den hörnerv direkt am hirnstamm ab. da kann man nicht schummeln"
+        },
+        {
+          "from": "Margo",
+          "text": "rechts nichts. gar keine antwort. er will ein mrt, aber weil ich sonst keine symptome hab, glaubt er, ich bin ohne den nerv geboren. das ohr hat vielleicht in meinem ganzen leben nicht ein einziges geräusch gehört"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Margo. Du lässt mich seit sechs Jahren auf deiner rechten Seite spielen. Du hältst das Handy ans rechte Ohr."
+        },
+        {
+          "from": "Margo",
+          "text": "wer sagt mir dann, was die leute auf der seite sagen"
+        },
+        {
+          "from": "Margo",
+          "text": "er macht rechts nochmal, für die akte. rauschen aufs linke ohr, damit das linke nicht mithilft. seine stimme kommt jetzt nur noch rechts rein"
+        },
+        {
+          "from": "Margo",
+          "silence": 5
+        },
+        {
+          "from": "Dorrie",
+          "text": "Margo?"
+        },
+        {
+          "from": "Margo",
+          "text": "es hat jetzt gesagt. kein piep, seine hände haben sich nicht mal bewegt. es hat jetzt gesagt. mit meiner stimme"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Du hast noch nie eine Nachricht von mir falsch gelesen. Das ist der einzige Weg zu dir, an den es nicht rankommt."
+        },
+        {
+          "from": "Dorrie",
+          "text": "Dann sag's ihm. Laut, sofort: Da ist eine Stimme in deinem rechten Ohr."
+        },
+        {
+          "from": "Margo",
+          "text": "ich hab's gesagt. laut. da ist eine stimme in meinem rechten ohr"
+        },
+        {
+          "from": "Margo",
+          "text": "er hat geantwortet, rechts. er sagt, in so einer stillen kabine hört jeder seine eigene stimme. er sagt, einfach weiterdrücken"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Sagt das auch sein Gesicht?"
+        },
+        {
+          "from": "Margo",
+          "text": "nein. er steht auf. er sieht aus, als hätte er angst vor mir"
+        },
+        {
+          "from": "Margo",
+          "text": "es hat vorher nie mehr als ein wort geändert. deiner statt meiner"
+        },
+        {
+          "from": "Margo",
+          "text": "und das rauschen links hat jetzt eine form. wie schhh, mit kleinen wörtern drin. links hat es noch nie irgendwas geändert. nur dieses rauschen, weil das rauschen keine eigenen wörter hat"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Hol dir das Rauschen aus dem guten Ohr."
+        },
+        {
+          "from": "Dorrie",
+          "text": "Bitte ihn, es aufzuschreiben und an die Scheibe zu halten. Papier kann es nicht anfassen."
+        },
+        {
+          "from": "Margo",
+          "text": "er ist am fenster. ich hab auf mein rechtes ohr gezeigt und den kopf geschüttelt. er klopft mit dem stift an die scheibe",
+          "knock": 2
+        },
+        {
+          "from": "Margo",
+          "text": "klemmbrett. IHR RECHTES OHR ZEIGT KEINE NERVENANTWORT. WAS SIE RECHTS HÖREN, KOMMT NICHT AUS DEM OHR."
+        },
+        {
+          "from": "Margo",
+          "text": "nächste seite. ICH KANN IHNEN HEUTE EIN CROS-HÖRGERÄT ANPASSEN. EIN MIKRO AM RECHTEN OHR SCHICKT DEN SCHALL VON RECHTS INS LINKE OHR. ECHTEN SCHALL."
+        },
+        {
+          "from": "Margo",
+          "text": "letzte seite. ODER NOCH 2 MINUTEN VERTÄUBUNG, DANN IST DAS RECHTE OHR DOKUMENTIERT."
+        },
+        {
+          "from": "Margo",
+          "text": "wenn's dokumentiert ist, kann keiner sagen, ich hätte es mir ausgedacht. nicht mein chef. nicht ich, nächstes jahr"
+        },
+        {
+          "from": "Margo",
+          "text": "das cros bringt echte stimmen in mein linkes. echte wörter. die kann es nicht ändern. aber es ist dann direkt daneben"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Egal, was du nimmst, ich stell mich hin, wo du willst."
+        },
+        {
+          "from": "Dorrie",
+          "text": "Lass es dir anpassen. Echter Schall von rechts, in dein gutes Ohr."
+        },
+        {
+          "from": "Margo",
+          "text": "kopfhörer ab. dr. imrie ist hier drin bei mir und schreibt alles auf. er hat das cros aus einer schublade geholt. ein teil an jedes ohr, das rechte ist nur ein mikro"
+        },
+        {
+          "from": "Margo",
+          "text": "es ist an"
+        },
+        {
+          "from": "Margo",
+          "text": "er hat sich rechts neben mich gestellt und gesagt, hören sie mich. es kam in meinem LINKEN ohr an. seine eigene stimme. sie ist tiefer, als ich dachte"
+        },
+        {
+          "from": "Margo",
+          "text": "alle rechts von mir haben immer ein bisschen wie ich geklungen. ich hab das nie gemerkt"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Komm zu den Plätzen. Spiel rechts von mir. Ich ruf MEINER so laut."
+        },
+        {
+          "from": "Margo",
+          "text": "im auto auf dem parkplatz. die rechte seite redet immer noch, jetzt ganz allein. es sagt, dreh um, sie will dich nicht. es ist meine stimme und ich merk es. ich komm trotzdem zu den plätzen"
+        },
+        {
+          "from": "Margo",
+          "text": "es musste noch nie als es selbst mit mir reden"
+        },
+        {
+          "from": "Margo",
+          "text": "ich glaub nicht, dass es je aufhört"
+        }
+      ]
+    }
+  ]
+}

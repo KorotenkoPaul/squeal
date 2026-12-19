@@ -1,0 +1,627 @@
+{
+  "id": "toothache-tree",
+  "title": "El árbol del dolor de muelas",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 3,
+  "description": "Signe Brekke se gana la vida aserrando árboles viejos de patio para sacar tablas, y está acostumbrada a encontrarles clavos. El roble blanco de la granja de los Lund hace sonar su detector de metales cuarenta y una veces, siempre más o menos a la altura del pecho. A un pie de profundidad en el tronco, su hoja da con uno que tiene una muela humana atada con alambre.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Una tormenta de agosto partió el gran roble blanco de la granja de los Lund, en Hemlock Coulee, Wisconsin. Nils Lund, que heredó la granja de su abuela y ahora vive en Charlotte, puso el tronco a la venta por internet: 400 dólares, te lo llevas tú. Signe Brekke lleva ella sola un pequeño aserradero al final de un camino de grava, en el valle de al lado. Un jueves templado de finales de septiembre, después de comer, subió la troza de la base a su sierra.",
+      "left": "Signe",
+      "right": "Nils",
+      "wallpaper": [
+        "tree",
+        "magnifier"
+      ],
+      "wallpaperEndings": {
+        "grown_over": [
+          "bandage",
+          "flower"
+        ],
+        "exit_holes": [
+          "shards",
+          "hourglass"
+        ],
+        "smoke": [
+          "wind",
+          "candle"
+        ],
+        "heartwood": [
+          "ring",
+          "rose"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "nils, soy signe brekke. te compré el roble de tu abuela por el anuncio. por qué tiene dientes dentro"
+            },
+            {
+              "from": "Signe",
+              "call": "missed"
+            },
+            {
+              "from": "Nils",
+              "text": "Perdona, no puedo cogerlo, estoy en la oficina, en plena planta. ¿Dientes??"
+            },
+            {
+              "from": "Signe",
+              "text": "voy a un pie dentro del tronco y doy con un clavo cuadrado. se me cayó una muela en la bota. la recogí. de persona. estaba atada al clavo con alambre"
+            },
+            {
+              "from": "Signe",
+              "text": "y está lleno de clavijas de madera. partidas por la mitad, tienen pelo dentro, bien retorcido. una tenía un puñadito de uñas cortadas. otra un trozo de franela roja"
+            },
+            {
+              "from": "Nils",
+              "text": "Qué asco. La abuela lo llamaba el árbol del dolor de muelas. Yo creía que era por las bellotas. Los Lund están en esa granja desde 1851."
+            },
+            {
+              "from": "Signe",
+              "text": "la corteza creció por encima de todas. conté 131 anillos encima de una clavija. alguien taladró un árbol vivo en 1895, metió eso, lo tapó con una clavija y el árbol se cerró encima"
+            },
+            {
+              "from": "Signe",
+              "text": "mi detector pita 41 veces a lo largo del tronco. cada vez más o menos a la altura del pecho del árbol en pie"
+            },
+            {
+              "from": "Signe",
+              "text": "y me duele una muela. atrás a la izquierda. empezó cuando recogí la otra. no he tenido una caries en mi vida"
+            },
+            {
+              "from": "Nils",
+              "text": "Signe, es una casualidad."
+            },
+            {
+              "from": "Signe",
+              "text": "me ha salido una verruga en el pulgar. tenía el pulgar en una clavija cuando la hoja la atravesó. me salió mientras miraba"
+            },
+            {
+              "from": "Signe",
+              "text": "y soplé el serrín de ese costero y me entró en el ojo. se me está hinchando y cerrando"
+            },
+            {
+              "from": "Nils",
+              "text": "Cuando tenía seis años y tuve crup, después de urgencias, la abuela me cortó un mechón. Siempre pensé que era para un álbum."
+            },
+            {
+              "from": "Signe",
+              "text": "nils creo que tu familia metió en este árbol lo que tenía mal. cada clavija que abro suelta una cosa, y se pega a lo que toque. de momento soy yo"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Pues deja de cortar. Sella cada cara cortada para que no salga nada más.",
+              "next": "seal"
+            },
+            {
+              "text": "Es una muela rajada y serrín. Termina el tronco y sácalo de tu patio.",
+              "next": "cut"
+            }
+          ]
+        },
+        "seal": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "motor apagado. dos capas de sellador de testas en todo lo que abrí. la cera que se pinta en las testas para que no se rajen"
+            },
+            {
+              "from": "Signe",
+              "text": "nada nuevo. pero la muela me duele tanto que tengo la mandíbula bloqueada, no podría hablarte aunque quisiera. y fiebre. 101 fahrenheit en el termómetro del botiquín. la de la franela, seguro"
+            },
+            {
+              "from": "Nils",
+              "text": "¿Puedes ir a urgencias?"
+            },
+            {
+              "from": "Signe",
+              "text": "está a una hora. y qué les digo"
+            },
+            {
+              "from": "Signe",
+              "text": "no paro de mirar las mitades de esas clavijas. taladraban un árbol vivo, metían un trozo de ellos, lo tapaban y dejaban que la corteza se cerrara. y lo hicieron durante ciento cincuenta años"
+            },
+            {
+              "from": "Nils",
+              "text": "Nadie hace algo durante ciento cincuenta años si no funciona."
+            },
+            {
+              "from": "Signe",
+              "text": "o lo quemo. mi vecino quema todo lo que da mala suerte. a lo mejor si el árbol desaparece, lo que salió de él se va también"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Haz lo que hacían ellos. Tu pelo, tus uñas, un agujero en un árbol vivo.",
+              "next": "plug"
+            },
+            {
+              "text": "Quémalo. El tronco entero. Si desaparece, a lo mejor se lleva lo tuyo.",
+              "next": "burn"
+            }
+          ]
+        },
+        "cut": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "tienes razón. es una muela rajada. sigo cortando"
+            },
+            {
+              "from": "Signe",
+              "text": "otro costero. otro. no miro las clavijas"
+            },
+            {
+              "from": "Signe",
+              "text": "me ha salido un sarpullido en el brazo donde cargué un costero, y fiebre. 101 fahrenheit en el termómetro del botiquín"
+            },
+            {
+              "from": "Signe",
+              "text": "le di la vuelta al tronco. el primer costero de la cara de abajo tenía una clavija con pelo rubio. más nueva. solo 25 anillos encima"
+            },
+            {
+              "from": "Nils",
+              "text": "Espera. Estoy tosiendo. Una tos de perro. No tosía así desde los seis años."
+            },
+            {
+              "from": "Nils",
+              "text": "Signe, ese es mi pelo. Es mi crup. Ha vuelto a mí. Ni puedo hablar, cada palabra me hace toser."
+            },
+            {
+              "from": "Signe",
+              "text": "ha vuelto a su dueño, a ti. todos los demás que están en este árbol están bajo tierra, así que lo suyo se queda en mí. y siguieron taponándolo durante ciento cincuenta años. nadie sigue haciendo algo que no funciona"
+            },
+            {
+              "from": "Signe",
+              "text": "escuadrado. ya estoy en la basa, el corazón cuadrado del tronco. el detector chilla en el medio. algo grande y de hierro. y las tablas de corte radial alrededor del corazón son el dinero. tres mil dólares"
+            },
+            {
+              "from": "Nils",
+              "text": "La abuela siempre decía que en el centro de ese árbol hay un clavo más viejo que la casa. Anders, el primer Lund, lo clavó el año que llegó."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Para. Haz lo que hacían ellos. Tu pelo, tus uñas, un agujero en un árbol vivo.",
+              "next": "plug"
+            },
+            {
+              "text": "Termina el corazón. Esas tablas son el dinero, y ya casi estás.",
+              "next": "heart"
+            }
+          ]
+        },
+        "plug": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "vale. pelo de mi trenza, uñas cortadas de la camioneta. taladro inalámbrico, broca de 3/4 de pulgada. estoy tallando una clavija de un retal de roble"
+            },
+            {
+              "from": "Signe",
+              "text": "dos árboles vivos en mi terreno. un roble de bur a veinte pies de la puerta del taller, de unos cuarenta años. y el fresno grande allá atrás, junto a la cerca"
+            },
+            {
+              "from": "Signe",
+              "text": "el fresno tiene barrenador. todos los fresnos del condado lo tienen. agujeritos en forma de D por el tronco desde el verano, y los pájaros carpinteros llevan todo el otoño picoteándolo por las larvas. le quedan un par de años"
+            },
+            {
+              "from": "Signe",
+              "text": "el roble, pasaría por delante todos los días el resto de mi vida. y si algún día vendo, alguien lo tala"
+            },
+            {
+              "from": "Nils",
+              "text": "¿Y yo? Mi pelo también está en ese árbol."
+            },
+            {
+              "from": "Signe",
+              "text": "cualquier cosa tuya que salga de ahí, igual que yo. tu pelo, una clavija, un árbol vivo y la corteza cerrándose encima. todas las clavijas del árbol de tu abuela aguantaron cerradas hasta que la tormenta lo partió justo entre ellas y yo lo abrí con la sierra. en charlotte hay robles"
+            }
+          ],
+          "choices": [
+            {
+              "text": "El roble. Vive al lado. Deja que la corteza se cierre.",
+              "next": "grown_over"
+            },
+            {
+              "text": "El fresno, allá atrás. Nadie corta un árbol que está en la cerca.",
+              "next": "exit_holes"
+            }
+          ]
+        },
+        "burn": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "vale. lo arrastro todo a la pila de quemar con la minicargadora. tronco, costeros, cada tabla"
+            },
+            {
+              "from": "Signe",
+              "text": "el roble verde no prende solo. tengo una pila de palés secos y algo de gasoil"
+            },
+            {
+              "from": "Signe",
+              "text": "nada de viento. el humo subirá recto. el sol ya está bajo"
+            },
+            {
+              "from": "Signe",
+              "text": "no paro de pensar en el serrín que me entró en el ojo"
+            },
+            {
+              "from": "Nils",
+              "text": "Apártate mucho."
+            },
+            {
+              "from": "Signe",
+              "text": "la muela me duele tanto que noto el pulso en ella"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Enciéndelo y aléjate mucho. No te quedes cerca.",
+              "next": "smoke"
+            },
+            {
+              "text": "Todavía no. Primero saca lo tuyo, a un árbol vivo. Quémalo cuando estés bien.",
+              "next": "grown_over"
+            }
+          ]
+        },
+        "heart": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "vale. primer corte en el corazón"
+            },
+            {
+              "from": "Signe",
+              "text": "la hoja va más lenta. ha dado con el clavo. se ha atascado a medio camino"
+            },
+            {
+              "from": "Signe",
+              "text": "lo veo al fondo del corte. un clavo cuadrado largo como mi mano, y algo oscuro enrollado alrededor. como una trenza"
+            },
+            {
+              "from": "Signe",
+              "text": "me duele el pecho. no la muela. como cuando se ha muerto alguien"
+            },
+            {
+              "from": "Signe",
+              "text": "tengo ganas de llorar nils. he estado bien todo el día"
+            },
+            {
+              "from": "Nils",
+              "text": "Signe, para. ¿Puedes respirar?"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Saca la hoja. Cuñas a lo largo del corte, ábrelo y saca ese clavo.",
+              "next": "heartwood"
+            },
+            {
+              "text": "Corta la hoja, ya comprarás otra. Arrastra la basa entera a la pila y quémala.",
+              "next": "smoke"
+            }
+          ]
+        },
+        "grown_over": {
+          "ending": "Bajo la corteza",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "hecho. un agujero en el roble junto al taller, a la altura del pecho. mi pelo, mis uñas y la clavija metida a ras"
+            },
+            {
+              "from": "Signe",
+              "text": "la muela paró. no se calmó. paró. como cuando desenchufas algo"
+            },
+            {
+              "from": "Signe",
+              "text": "el ojo se abre. la fiebre está bajando, estoy empapando la camisa de sudor"
+            },
+            {
+              "from": "Nils",
+              "text": "¡¡Signe!!"
+            },
+            {
+              "from": "Signe",
+              "text": "esta noche pinto cada cara cortada del roble de tu abuela, y se queda justo donde está. nadie lo quema, el humo es solo polvo que vuela. nadie lo sierra. el roble blanco tarda cincuenta años en pudrirse y abrirse. tendré ochenta y cuatro"
+            },
+            {
+              "from": "Signe",
+              "text": "el sol se está poniendo entre los árboles. tengo la mano en el roble donde lo taponé"
+            },
+            {
+              "from": "Signe",
+              "text": "ahí está caliente. como una frente"
+            },
+            {
+              "from": "Signe",
+              "text": "voy a pasar por delante todos los días el resto de mi vida"
+            }
+          ]
+        },
+        "exit_holes": {
+          "ending": "Orificios de salida",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "hecho. un agujero en el fresno, a la altura del pecho. mi pelo, mis uñas y la clavija metida a ras"
+            },
+            {
+              "from": "Signe",
+              "text": "la muela paró. el ojo se abre. la fiebre se va. nils ha funcionado"
+            },
+            {
+              "from": "Nils",
+              "text": "!!!"
+            },
+            {
+              "from": "Signe",
+              "text": "han pasado nueve días. estuvo bien una semana"
+            },
+            {
+              "from": "Signe",
+              "text": "esta mañana fui al fresno. han estado los pájaros carpinteros. le han arrancado la corteza a parches por las larvas, y un parche está justo encima de mi clavija. la han aflojado. sobresale un cuarto de pulgada"
+            },
+            {
+              "from": "Signe",
+              "text": "la muela empezó en el desayuno. la verruga está volviendo"
+            },
+            {
+              "from": "Signe",
+              "text": "todo el tronco se está poniendo pálido donde lo descascarillan. para la primavera estará muerto"
+            },
+            {
+              "from": "Signe",
+              "text": "la corteza nunca se va a cerrar sobre esa clavija. y en junio los escarabajos salen royendo. me va a volver todo, agujero a agujero"
+            }
+          ]
+        },
+        "smoke": {
+          "ending": "Humo",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "ya arde. los palés prendieron. el roble sisea, la savia hierve por las testas"
+            },
+            {
+              "from": "Signe",
+              "text": "estoy a sesenta pies. diez minutos subió recto. ahora se está tumbando"
+            },
+            {
+              "from": "Signe",
+              "text": "el sol se ha ido del valle y el aire se enfría. se desliza cuesta abajo por la hierba. yo estoy abajo, junto a la camioneta"
+            },
+            {
+              "from": "Nils",
+              "text": "¡Métete en la camioneta!"
+            },
+            {
+              "from": "Signe",
+              "text": "dentro. ventanillas subidas. se está acumulando alrededor de la camioneta. entra por las rejillas"
+            },
+            {
+              "from": "Signe",
+              "silence": 6
+            },
+            {
+              "from": "Nils",
+              "text": "¿Signe?"
+            },
+            {
+              "from": "Signe",
+              "text": "175 años de todo eso. cada muela, cada fiebre, el duelo de alguien. lo tengo en la piel, en la boca. nils todo ha bajado hasta la única persona que hay aquí"
+            }
+          ]
+        },
+        "heartwood": {
+          "ending": "Duramen",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "voy"
+            },
+            {
+              "from": "Signe",
+              "text": "cuñas puestas. se ha partido por el corte. la basa se abrió en dos mitades y el clavo está en el medio"
+            },
+            {
+              "from": "Signe",
+              "text": "tiene una trenza de pelo oscuro bien enrollada alrededor. y un anillo. un anillo fino de oro"
+            },
+            {
+              "from": "Signe",
+              "text": "quién era kari"
+            },
+            {
+              "from": "Nils",
+              "text": "La primera mujer de Anders. Murió su primer invierno aquí. ¿Cómo sabes ese nombre?"
+            },
+            {
+              "from": "Signe",
+              "text": "no lo sé. no paro de decirlo. estoy sentada en el tronco y no puedo levantarme. la echo tanto de menos nils y nunca la conocí"
+            },
+            {
+              "from": "Nils",
+              "text": "Haz lo que hacían ellos. Tu pelo, un árbol vivo. Por favor."
+            },
+            {
+              "from": "Signe",
+              "text": "si lo meto en un árbol no queda nadie que la eche de menos"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Signe",
+          "text": "nils, soy signe brekke. te compré el roble de tu abuela por el anuncio. por qué tiene dientes dentro"
+        },
+        {
+          "from": "Signe",
+          "call": "missed"
+        },
+        {
+          "from": "Nils",
+          "text": "Perdona, no puedo cogerlo, estoy en la oficina, en plena planta. ¿Dientes??"
+        },
+        {
+          "from": "Signe",
+          "text": "voy a un pie dentro del tronco y doy con un clavo cuadrado. se me cayó una muela en la bota. la recogí. de persona. estaba atada al clavo con alambre"
+        },
+        {
+          "from": "Signe",
+          "text": "y está lleno de clavijas de madera. partidas por la mitad, tienen pelo dentro, bien retorcido. una tenía un puñadito de uñas cortadas. otra un trozo de franela roja"
+        },
+        {
+          "from": "Nils",
+          "text": "Qué asco. La abuela lo llamaba el árbol del dolor de muelas. Yo creía que era por las bellotas. Los Lund están en esa granja desde 1851."
+        },
+        {
+          "from": "Signe",
+          "text": "la corteza creció por encima de todas. conté 131 anillos encima de una clavija. alguien taladró un árbol vivo en 1895, metió eso, lo tapó con una clavija y el árbol se cerró encima"
+        },
+        {
+          "from": "Signe",
+          "text": "mi detector pita 41 veces a lo largo del tronco. cada vez más o menos a la altura del pecho del árbol en pie"
+        },
+        {
+          "from": "Signe",
+          "text": "y me duele una muela. atrás a la izquierda. empezó cuando recogí la otra. no he tenido una caries en mi vida"
+        },
+        {
+          "from": "Nils",
+          "text": "Signe, es una casualidad."
+        },
+        {
+          "from": "Signe",
+          "text": "me ha salido una verruga en el pulgar. tenía el pulgar en una clavija cuando la hoja la atravesó. me salió mientras miraba"
+        },
+        {
+          "from": "Signe",
+          "text": "y soplé el serrín de ese costero y me entró en el ojo. se me está hinchando y cerrando"
+        },
+        {
+          "from": "Nils",
+          "text": "Cuando tenía seis años y tuve crup, después de urgencias, la abuela me cortó un mechón. Siempre pensé que era para un álbum."
+        },
+        {
+          "from": "Signe",
+          "text": "nils creo que tu familia metió en este árbol lo que tenía mal. cada clavija que abro suelta una cosa, y se pega a lo que toque. de momento soy yo"
+        },
+        {
+          "from": "Nils",
+          "text": "Es una muela rajada y serrín. Termina el tronco y sácalo de tu patio."
+        },
+        {
+          "from": "Signe",
+          "text": "tienes razón. es una muela rajada. sigo cortando"
+        },
+        {
+          "from": "Signe",
+          "text": "otro costero. otro. no miro las clavijas"
+        },
+        {
+          "from": "Signe",
+          "text": "me ha salido un sarpullido en el brazo donde cargué un costero, y fiebre. 101 fahrenheit en el termómetro del botiquín"
+        },
+        {
+          "from": "Signe",
+          "text": "le di la vuelta al tronco. el primer costero de la cara de abajo tenía una clavija con pelo rubio. más nueva. solo 25 anillos encima"
+        },
+        {
+          "from": "Nils",
+          "text": "Espera. Estoy tosiendo. Una tos de perro. No tosía así desde los seis años."
+        },
+        {
+          "from": "Nils",
+          "text": "Signe, ese es mi pelo. Es mi crup. Ha vuelto a mí. Ni puedo hablar, cada palabra me hace toser."
+        },
+        {
+          "from": "Signe",
+          "text": "ha vuelto a su dueño, a ti. todos los demás que están en este árbol están bajo tierra, así que lo suyo se queda en mí. y siguieron taponándolo durante ciento cincuenta años. nadie sigue haciendo algo que no funciona"
+        },
+        {
+          "from": "Signe",
+          "text": "escuadrado. ya estoy en la basa, el corazón cuadrado del tronco. el detector chilla en el medio. algo grande y de hierro. y las tablas de corte radial alrededor del corazón son el dinero. tres mil dólares"
+        },
+        {
+          "from": "Nils",
+          "text": "La abuela siempre decía que en el centro de ese árbol hay un clavo más viejo que la casa. Anders, el primer Lund, lo clavó el año que llegó."
+        },
+        {
+          "from": "Nils",
+          "text": "Para. Haz lo que hacían ellos. Tu pelo, tus uñas, un agujero en un árbol vivo."
+        },
+        {
+          "from": "Signe",
+          "text": "vale. pelo de mi trenza, uñas cortadas de la camioneta. taladro inalámbrico, broca de 3/4 de pulgada. estoy tallando una clavija de un retal de roble"
+        },
+        {
+          "from": "Signe",
+          "text": "dos árboles vivos en mi terreno. un roble de bur a veinte pies de la puerta del taller, de unos cuarenta años. y el fresno grande allá atrás, junto a la cerca"
+        },
+        {
+          "from": "Signe",
+          "text": "el fresno tiene barrenador. todos los fresnos del condado lo tienen. agujeritos en forma de D por el tronco desde el verano, y los pájaros carpinteros llevan todo el otoño picoteándolo por las larvas. le quedan un par de años"
+        },
+        {
+          "from": "Signe",
+          "text": "el roble, pasaría por delante todos los días el resto de mi vida. y si algún día vendo, alguien lo tala"
+        },
+        {
+          "from": "Nils",
+          "text": "¿Y yo? Mi pelo también está en ese árbol."
+        },
+        {
+          "from": "Signe",
+          "text": "cualquier cosa tuya que salga de ahí, igual que yo. tu pelo, una clavija, un árbol vivo y la corteza cerrándose encima. todas las clavijas del árbol de tu abuela aguantaron cerradas hasta que la tormenta lo partió justo entre ellas y yo lo abrí con la sierra. en charlotte hay robles"
+        },
+        {
+          "from": "Nils",
+          "text": "El roble. Vive al lado. Deja que la corteza se cierre."
+        },
+        {
+          "from": "Signe",
+          "text": "hecho. un agujero en el roble junto al taller, a la altura del pecho. mi pelo, mis uñas y la clavija metida a ras"
+        },
+        {
+          "from": "Signe",
+          "text": "la muela paró. no se calmó. paró. como cuando desenchufas algo"
+        },
+        {
+          "from": "Signe",
+          "text": "el ojo se abre. la fiebre está bajando, estoy empapando la camisa de sudor"
+        },
+        {
+          "from": "Nils",
+          "text": "¡¡Signe!!"
+        },
+        {
+          "from": "Signe",
+          "text": "esta noche pinto cada cara cortada del roble de tu abuela, y se queda justo donde está. nadie lo quema, el humo es solo polvo que vuela. nadie lo sierra. el roble blanco tarda cincuenta años en pudrirse y abrirse. tendré ochenta y cuatro"
+        },
+        {
+          "from": "Signe",
+          "text": "el sol se está poniendo entre los árboles. tengo la mano en el roble donde lo taponé"
+        },
+        {
+          "from": "Signe",
+          "text": "ahí está caliente. como una frente"
+        },
+        {
+          "from": "Signe",
+          "text": "voy a pasar por delante todos los días el resto de mi vida"
+        }
+      ]
+    }
+  ]
+}

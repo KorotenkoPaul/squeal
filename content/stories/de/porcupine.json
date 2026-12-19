@@ -1,0 +1,624 @@
+{
+  "id": "porcupine",
+  "title": "Stachelschwein",
+  "author": "Dex Harlan",
+  "genre": "thriller",
+  "fear": 4,
+  "description": "Joss ist fünf Minuten zu früh auf dem Parkplatz hinter der alten Bank, um sich einen Laden für ihr Fahrradgeschäft anzusehen. Genau wie ein Van von einer Escape-Room-Firma, der um 10:15 eine Frau in grüner Jacke abholen soll. Joss trägt Grün. Soweit die Crew das beurteilen kann, läuft alles genau nach Plan.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Manche Escape-Room-Firmen verkaufen ein Premium-Paket: Eine Crew schnappt dich auf der Straße, wenn du am wenigsten damit rechnest, und du hast sechzig Minuten, um aus ihrem Raum herauszukommen. Du unterschreibst einen Haftungsverzicht und wählst ein Stoppwort, das das Spiel beendet. Joss Ballard hat zwanzig Escape Rooms gemacht. Für diesen hat sie sich nie angemeldet.",
+      "left": "Joss",
+      "right": "Gwen",
+      "wallpaper": [
+        "lock",
+        "clock"
+      ],
+      "wallpaperEndings": {
+        "great_job": [
+          "receipt",
+          "key"
+        ],
+        "off_books": [
+          "road",
+          "nostar"
+        ],
+        "out_back": [
+          "door",
+          "tree"
+        ],
+        "no_footage": [
+          "camera",
+          "house"
+        ]
+      },
+      "messages": [
+        {
+          "from": "Joss",
+          "text": "gwen ruf 911 geschnappt auf dem parkplatz. van"
+        },
+        {
+          "from": "Gwen",
+          "text": "Joss?? Ich fahr gerade rein. Deine Autotür steht offen und dein Kaffee ist über den ganzen Kies verteilt."
+        },
+        {
+          "from": "Gwen",
+          "call": "missed"
+        },
+        {
+          "from": "Joss",
+          "text": "nicht anrufen. sack überm kopf. hände vorne mit kabelbinder, ich seh sie durch den spalt unten. 2 männer. haben meine handtasche, nicht meine uhr. die hat mobilfunk"
+        },
+        {
+          "from": "Gwen",
+          "text": "Ich hab den Notruf grad dran."
+        },
+        {
+          "from": "Joss",
+          "text": "die nennen mich dauernd brooke. grüne jacke blonder pferdeschwanz, das bin heute ich. der große hat gesagt brooke hat sie gewarnt sie wird sagen es ist ein irrtum. zählt nur das stoppwort"
+        },
+        {
+          "from": "Gwen",
+          "text": "Stoppwort??"
+        },
+        {
+          "from": "Joss",
+          "text": "sack ist ab. ich bin in einem raum. VERHÖR an die wand gemalt. ein WANTED-plakat. große rote uhr zählt runter von 60:00"
+        },
+        {
+          "from": "Joss",
+          "text": "das ist ein escape room. gwen ich glaub das ist so ein entführungspaket. man bezahlt die dafür dass sie einen schnappen"
+        },
+        {
+          "from": "Joss",
+          "text": "der junge ist im van ans handy gegangen. „lockjaw, hier ist mikey, wir haben sie.“ der andere ist dwyer. mikey hat dauernd gesagt ruhig mann, du bist auf bewährung, du kannst dir keine anzeige mehr leisten"
+        },
+        {
+          "from": "Gwen",
+          "text": "Lockjaw Escape Co., Kiln Road, am Stadtrand. Millbanks einziger Polizist am Samstag ist bei einem Unfall draußen auf der 33, also schicken sie den einzigen County-Wagen auf dieser Seite. 20 Minuten."
+        },
+        {
+          "from": "Joss",
+          "text": "kamera in der ecke. die hören alles. ich sitz mit dem rücken zu ihr, ärmel über der uhr. der exit-knopf an der tür ist abgeklebt. NICHT IN DIESEM RAUM. FRAG DEINE ENTFÜHRER"
+        },
+        {
+          "from": "Joss",
+          "text": "ich hab so 20 von denen gemacht. ist alles sperrholz und kleine magnete. jeder raum hat einen ausweg wenn man ihn löst"
+        },
+        {
+          "from": "Gwen",
+          "text": "Ich ruf in ihrem Büro an. Ich sag ihnen, dass sie die Falsche haben."
+        },
+        {
+          "from": "Joss",
+          "text": "nein. dann merkt dwyer dass er einen echten menschen geschnappt hat. der ist vorbestraft, gwen"
+        },
+        {
+          "from": "Gwen",
+          "text": "Sie merken es, sobald Brooke bei ihnen anruft. Sag es ihnen jetzt, solange der Deputy unterwegs ist. Deinen Namen und deinen Führerschein."
+        },
+        {
+          "from": "Joss",
+          "text": "hab es in die kamera gesagt. meinen echten namen. gesagt dass mein führerschein in meiner tasche ist"
+        },
+        {
+          "from": "Joss",
+          "text": "mikey kam lachend rein. „netter versuch. brooke hat uns gewarnt.“ dann ist er trotzdem nachschauen gegangen"
+        },
+        {
+          "from": "Joss",
+          "silence": 6
+        },
+        {
+          "from": "Gwen",
+          "text": "Joss?"
+        },
+        {
+          "from": "Joss",
+          "text": "geschrei in der kabine. dwyer: sie hat den van gesehen, sie hat unsere namen gehört, sie kennt den laden"
+        },
+        {
+          "from": "Joss",
+          "text": "mikey ist wieder rein und hat die tür zugemacht. geflüstert. „er will dich irgendwohin fahren. da mach ich nicht mit. hintertür. komm mit“"
+        },
+        {
+          "from": "Gwen",
+          "text": "Geh mit ihm. Er hat genauso viel Angst vor Dwyer wie du. Geh jetzt."
+        },
+        {
+          "from": "Joss",
+          "text": "ich geh"
+        },
+        {
+          "from": "Joss",
+          "text": "hinterer flur. kartons. eine tür mit LADERAMPE drauf"
+        },
+        {
+          "from": "Joss",
+          "text": "der van steht rückwärts an der rampe, hintertüren offen. dwyer steht drin"
+        },
+        {
+          "from": "Joss",
+          "text": "mikey ist stehen geblieben. er steht einfach da"
+        },
+        {
+          "from": "Gwen",
+          "text": "Joss, was ist los?"
+        },
+        {
+          "from": "Joss",
+          "text": "hinter der rampe ist ein feld. auf der anderen seite die kiln road. 200 yards"
+        },
+        {
+          "from": "Gwen",
+          "text": "Lauf. Übers Feld zur Straße. Wart nicht auf Mikey."
+        },
+        {
+          "from": "Joss",
+          "text": "ich geh"
+        },
+        {
+          "from": "Joss",
+          "text": "draußen. hinteres feld. ich renn"
+        },
+        {
+          "from": "Joss",
+          "text": "der van fährt los. er kommt hinter mir her"
+        },
+        {
+          "from": "Gwen",
+          "text": "LAUF"
+        },
+        {
+          "from": "Joss",
+          "text": "straße. auto. es ist der deputy"
+        },
+        {
+          "from": "Joss",
+          "text": "ich sitz in seinem auto. der van ist auf der kiln in die andere richtung. er hat es durchgefunkt"
+        },
+        {
+          "from": "Joss",
+          "text": "sie haben ihn an der county-grenze angehalten"
+        },
+        {
+          "from": "Joss",
+          "text": "gwen. der deputy sagt hinten im van lag eine rolle plastikfolie. aus ihrem regal für den kulissenbau"
+        },
+        {
+          "from": "Joss",
+          "text": "die war nicht drin als sie mich geschnappt haben. ich hab genau da gelegen wo sie lag"
+        }
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "gwen ruf 911 geschnappt auf dem parkplatz. van"
+            },
+            {
+              "from": "Gwen",
+              "text": "Joss?? Ich fahr gerade rein. Deine Autotür steht offen und dein Kaffee ist über den ganzen Kies verteilt."
+            },
+            {
+              "from": "Gwen",
+              "call": "missed"
+            },
+            {
+              "from": "Joss",
+              "text": "nicht anrufen. sack überm kopf. hände vorne mit kabelbinder, ich seh sie durch den spalt unten. 2 männer. haben meine handtasche, nicht meine uhr. die hat mobilfunk"
+            },
+            {
+              "from": "Gwen",
+              "text": "Ich hab den Notruf grad dran."
+            },
+            {
+              "from": "Joss",
+              "text": "die nennen mich dauernd brooke. grüne jacke blonder pferdeschwanz, das bin heute ich. der große hat gesagt brooke hat sie gewarnt sie wird sagen es ist ein irrtum. zählt nur das stoppwort"
+            },
+            {
+              "from": "Gwen",
+              "text": "Stoppwort??"
+            },
+            {
+              "from": "Joss",
+              "text": "sack ist ab. ich bin in einem raum. VERHÖR an die wand gemalt. ein WANTED-plakat. große rote uhr zählt runter von 60:00"
+            },
+            {
+              "from": "Joss",
+              "text": "das ist ein escape room. gwen ich glaub das ist so ein entführungspaket. man bezahlt die dafür dass sie einen schnappen"
+            },
+            {
+              "from": "Joss",
+              "text": "der junge ist im van ans handy gegangen. „lockjaw, hier ist mikey, wir haben sie.“ der andere ist dwyer. mikey hat dauernd gesagt ruhig mann, du bist auf bewährung, du kannst dir keine anzeige mehr leisten"
+            },
+            {
+              "from": "Gwen",
+              "text": "Lockjaw Escape Co., Kiln Road, am Stadtrand. Millbanks einziger Polizist am Samstag ist bei einem Unfall draußen auf der 33, also schicken sie den einzigen County-Wagen auf dieser Seite. 20 Minuten."
+            },
+            {
+              "from": "Joss",
+              "text": "kamera in der ecke. die hören alles. ich sitz mit dem rücken zu ihr, ärmel über der uhr. der exit-knopf an der tür ist abgeklebt. NICHT IN DIESEM RAUM. FRAG DEINE ENTFÜHRER"
+            },
+            {
+              "from": "Joss",
+              "text": "ich hab so 20 von denen gemacht. ist alles sperrholz und kleine magnete. jeder raum hat einen ausweg wenn man ihn löst"
+            },
+            {
+              "from": "Gwen",
+              "text": "Ich ruf in ihrem Büro an. Ich sag ihnen, dass sie die Falsche haben."
+            },
+            {
+              "from": "Joss",
+              "text": "nein. dann merkt dwyer dass er einen echten menschen geschnappt hat. der ist vorbestraft, gwen"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Sie merken es, sobald Brooke bei ihnen anruft. Sag es ihnen jetzt, solange der Deputy unterwegs ist. Deinen Namen und deinen Führerschein.",
+              "next": "told"
+            },
+            {
+              "text": "Dann nicht. Sei Brooke, bis der Deputy da ist. Zwanzig Minuten.",
+              "next": "along"
+            }
+          ]
+        },
+        "told": {
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "hab es in die kamera gesagt. meinen echten namen. gesagt dass mein führerschein in meiner tasche ist"
+            },
+            {
+              "from": "Joss",
+              "text": "mikey kam lachend rein. „netter versuch. brooke hat uns gewarnt.“ dann ist er trotzdem nachschauen gegangen"
+            },
+            {
+              "from": "Joss",
+              "silence": 6
+            },
+            {
+              "from": "Gwen",
+              "text": "Joss?"
+            },
+            {
+              "from": "Joss",
+              "text": "geschrei in der kabine. dwyer: sie hat den van gesehen, sie hat unsere namen gehört, sie kennt den laden"
+            },
+            {
+              "from": "Joss",
+              "text": "mikey ist wieder rein und hat die tür zugemacht. geflüstert. „er will dich irgendwohin fahren. da mach ich nicht mit. hintertür. komm mit“"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Geh mit ihm. Er hat genauso viel Angst vor Dwyer wie du. Geh jetzt.",
+              "next": "dock"
+            },
+            {
+              "text": "Geh mit keinem von beiden irgendwohin. Bleib in dem Raum. Der Deputy kommt.",
+              "next": "room"
+            }
+          ]
+        },
+        "along": {
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "ok. ich bin brooke"
+            },
+            {
+              "from": "Joss",
+              "text": "mikey kam mit skimaske rein. „wo ist das geld, brooke.“ ich hab gesagt ich weiß nicht. er hat gesagt falsche antwort und ist raus. der hat spaß"
+            },
+            {
+              "from": "Gwen",
+              "text": "Joss. Eine blonde Frau in grüner Jacke, genau wie deine, ist gerade am anderen Ende vom Parkplatz aus einem Auto gestiegen. Sie schreit in ihr Handy: „Ihr solltet mich um 10:15 schnappen. Ich sitz hier seit 10:20.“"
+            },
+            {
+              "from": "Joss",
+              "text": "brooke"
+            },
+            {
+              "from": "Gwen",
+              "text": "Sie hat aufgelegt. Jetzt ruft sie jemand anderen an."
+            },
+            {
+              "from": "Joss",
+              "text": "wenn sie lockjaws büro erreicht rufen die mikey an"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Ich geh rüber und red mit ihr. Wenn sie ihre Kundin ist, kennt sie das Stoppwort.",
+              "next": "client"
+            },
+            {
+              "text": "Ich ruf selbst bei Lockjaw an und sag ihnen, dass sie die Falsche haben. Sollen sie es abblasen.",
+              "next": "room"
+            }
+          ]
+        },
+        "room": {
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "sie wissen es"
+            },
+            {
+              "from": "Joss",
+              "text": "beide in der kabine. ich hör dwyer durch die wand. „zieh die festplatte. die von der kamera“"
+            },
+            {
+              "from": "Gwen",
+              "text": "Der Deputy kommt, Joss. Halt durch."
+            },
+            {
+              "from": "Joss",
+              "text": "vorhängeschloss klappert. er ist an der tür",
+              "knock": 3
+            },
+            {
+              "from": "Joss",
+              "text": "das wanted-plakat. es hat auf einer seite scharniere. dahinter zieht es. das ist der weg nach hinten raus"
+            },
+            {
+              "from": "Joss",
+              "text": "er macht am vorhängeschloss rum. redet durch die tür. „brooke. wir machen eine kleine spazierfahrt“"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Das Plakat. Reiß es auf und lauf. Jetzt.",
+              "next": "out_back"
+            },
+            {
+              "text": "Red durch die Tür mit ihm. Sag ihm, dass ein Deputy zu der Adresse unterwegs ist und er immer noch einfach wegfahren kann.",
+              "next": "no_footage"
+            }
+          ]
+        },
+        "dock": {
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "ich geh"
+            },
+            {
+              "from": "Joss",
+              "text": "hinterer flur. kartons. eine tür mit LADERAMPE drauf"
+            },
+            {
+              "from": "Joss",
+              "text": "der van steht rückwärts an der rampe, hintertüren offen. dwyer steht drin"
+            },
+            {
+              "from": "Joss",
+              "text": "mikey ist stehen geblieben. er steht einfach da"
+            },
+            {
+              "from": "Gwen",
+              "text": "Joss, was ist los?"
+            },
+            {
+              "from": "Joss",
+              "text": "hinter der rampe ist ein feld. auf der anderen seite die kiln road. 200 yards"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Lauf. Übers Feld zur Straße. Wart nicht auf Mikey.",
+              "next": "out_back"
+            },
+            {
+              "text": "Bleib hinter Mikey. Dann steht es zwei gegen einen, und er hat gesagt, er macht da nicht mit.",
+              "next": "off_books"
+            }
+          ]
+        },
+        "off_books": {
+          "ending": "Kein Spiel mehr",
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "mikey stand nur da"
+            },
+            {
+              "from": "Joss",
+              "text": "sack wieder drauf. dwyer hat die kabelbinder festgezogen. ich lieg auf dem boden vom van"
+            },
+            {
+              "from": "Joss",
+              "text": "sein handy brummt dauernd. er hat eine nachricht gelesen. hat mich lange angeschaut"
+            },
+            {
+              "from": "Joss",
+              "text": "dann hat er nur gesagt „schluss mit spielchen“"
+            },
+            {
+              "from": "Joss",
+              "text": "wir sind von der stadt weg abgebogen. schotter"
+            },
+            {
+              "from": "Joss",
+              "silence": 8
+            },
+            {
+              "from": "Gwen",
+              "text": "Joss?"
+            },
+            {
+              "from": "Gwen",
+              "text": "Der Deputy ist bei Lockjaw. Der Van ist weg."
+            },
+            {
+              "from": "Gwen",
+              "text": "Joss, schreib irgendwas."
+            }
+          ]
+        },
+        "out_back": {
+          "ending": "Hinten raus",
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "ich geh"
+            },
+            {
+              "from": "Joss",
+              "text": "draußen. hinteres feld. ich renn"
+            },
+            {
+              "from": "Joss",
+              "text": "der van fährt los. er kommt hinter mir her"
+            },
+            {
+              "from": "Gwen",
+              "text": "LAUF"
+            },
+            {
+              "from": "Joss",
+              "text": "straße. auto. es ist der deputy"
+            },
+            {
+              "from": "Joss",
+              "text": "ich sitz in seinem auto. der van ist auf der kiln in die andere richtung. er hat es durchgefunkt"
+            },
+            {
+              "from": "Joss",
+              "text": "sie haben ihn an der county-grenze angehalten"
+            },
+            {
+              "from": "Joss",
+              "text": "gwen. der deputy sagt hinten im van lag eine rolle plastikfolie. aus ihrem regal für den kulissenbau"
+            },
+            {
+              "from": "Joss",
+              "text": "die war nicht drin als sie mich geschnappt haben. ich hab genau da gelegen wo sie lag"
+            }
+          ]
+        },
+        "no_footage": {
+          "ending": "Keine Aufnahmen",
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "hab es ihm gesagt"
+            },
+            {
+              "from": "Joss",
+              "text": "ich hab gesagt dass ein deputy hierher unterwegs ist und er immer noch einfach wegfahren kann"
+            },
+            {
+              "from": "Joss",
+              "text": "nichts. lange"
+            },
+            {
+              "from": "Gwen",
+              "text": "Joss?"
+            },
+            {
+              "from": "Joss",
+              "text": "der van ist gerade raus. schnell"
+            },
+            {
+              "from": "Joss",
+              "text": "der deputy ist da. er musste das vorhängeschloss von der tür schneiden"
+            },
+            {
+              "from": "Joss",
+              "text": "die festplatte von der kamera ist weg. meine tasche auch. führerschein, schlüssel, meine adresse"
+            },
+            {
+              "from": "Gwen",
+              "text": "Die finden ihn."
+            },
+            {
+              "from": "Joss",
+              "text": "er hat meinen hausschlüssel, gwen"
+            }
+          ]
+        },
+        "client": {
+          "messages": [
+            {
+              "from": "Gwen",
+              "text": "Ich geh rüber."
+            },
+            {
+              "from": "Gwen",
+              "text": "Sie heißt Brooke Haskett. Sie hat es zu ihrem 40. gebucht. Sie ist entsetzt. Das Wort ist STACHELSCHWEIN."
+            },
+            {
+              "from": "Gwen",
+              "text": "Sie sagt, bei 40:00 bringen sie einen raus zum Van für die „Kofferraumfahrt“. Das ist in ihrem Paket. Und sie hat ihnen ein Selfie geschickt. Mit Sonnenbrille."
+            },
+            {
+              "from": "Joss",
+              "text": "uhr zeigt 40:30"
+            },
+            {
+              "from": "Gwen",
+              "text": "Der Deputy ist drei Minuten weg."
+            },
+            {
+              "from": "Joss",
+              "text": "tür geht auf. dwyer. „van-zeit, brooke“"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Sag es. Stachelschwein. Laut, bevor du in dem Van bist.",
+              "next": "great_job"
+            },
+            {
+              "text": "Nicht. Sobald das Spiel stoppt, schauen sie sich das Selfie an. Steig in den Van und zögere es raus. Drei Minuten.",
+              "next": "off_books"
+            }
+          ]
+        },
+        "great_job": {
+          "ending": "Gut gemacht, Brooke",
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "hab es gesagt"
+            },
+            {
+              "from": "Joss",
+              "text": "dwyer ist wie angewurzelt stehen geblieben. „stachelschwein?“ ich hab gesagt stachelschwein. er hat die kabelbinder durchgeschnitten. mikey hat die maske runtergezogen und geklatscht"
+            },
+            {
+              "from": "Joss",
+              "text": "jetzt hält dwyer sein handy neben mein gesicht. schaut aufs bild. schaut mich an"
+            },
+            {
+              "from": "Gwen",
+              "text": "Joss?"
+            },
+            {
+              "from": "Joss",
+              "text": "„ohne sonnenbrille siehst du anders aus.“ ich hab gesagt das sagen alle"
+            },
+            {
+              "from": "Joss",
+              "text": "sie haben mich zur tankstelle an der kiln road gefahren und mir meine tasche gegeben. „gut gemacht, brooke.“ sie fahren los"
+            },
+            {
+              "from": "Gwen",
+              "text": "Brooke hat eine Nachricht auf ihrem Büroanschluss hinterlassen, bevor ich bei ihr war. Irgendwer wird sie abhören."
+            },
+            {
+              "from": "Joss",
+              "text": "und dwyer hatte mein gesicht eine ganze minute lang sechs zoll vor seinem"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

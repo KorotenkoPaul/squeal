@@ -1,0 +1,627 @@
+{
+  "id": "toothache-tree",
+  "title": "Zahnwehbaum",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 3,
+  "description": "Signe Brekke sägt alte Hofbäume zu Brettern, davon lebt sie, und Nägel darin ist sie gewohnt. Die Weiß-Eiche vom Hof der Lunds lässt ihren Metalldetektor einundvierzigmal anschlagen, jedes Mal ungefähr auf Brusthöhe. Einen Fuß tief im Stamm findet ihr Sägeblatt einen Nagel, an dem ein Menschenzahn festgedrahtet ist.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Ein Augustgewitter hat die große Weiß-Eiche auf dem Hof der Lunds in Hemlock Coulee, Wisconsin, gespalten. Nils Lund, der den Hof von seiner Großmutter geerbt hat und inzwischen in Charlotte lebt, hat den Stamm online inseriert: 400 Dollar, Selbstabholung. Signe Brekke betreibt allein ein kleines Sägewerk am Ende einer Schotterstraße im Nachbartal. An einem warmen Donnerstag Ende September hat sie nach dem Mittagessen das Stammende auf ihre Säge gelegt.",
+      "left": "Signe",
+      "right": "Nils",
+      "wallpaper": [
+        "tree",
+        "magnifier"
+      ],
+      "wallpaperEndings": {
+        "grown_over": [
+          "bandage",
+          "flower"
+        ],
+        "exit_holes": [
+          "shards",
+          "hourglass"
+        ],
+        "smoke": [
+          "wind",
+          "candle"
+        ],
+        "heartwood": [
+          "ring",
+          "rose"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "nils, hier ist signe brekke. ich hab die eiche von deiner oma aus deiner anzeige gekauft. warum sind da zähne drin"
+            },
+            {
+              "from": "Signe",
+              "call": "missed"
+            },
+            {
+              "from": "Nils",
+              "text": "Sorry, kann nicht rangehen, ich sitz im Großraumbüro. Zähne??"
+            },
+            {
+              "from": "Signe",
+              "text": "ich bin einen fuß tief im stamm und treff einen vierkantnagel. ein backenzahn ist mir auf den stiefel gefallen. ich hab ihn aufgehoben. von einem menschen. er war an den nagel gedrahtet"
+            },
+            {
+              "from": "Signe",
+              "text": "und überall sind holzpflöcke drin. durchgesägt haben die haare drin, fest gedreht. in einem war ein büschel abgeschnittene fingernägel. in einem ein fetzen roter flanell"
+            },
+            {
+              "from": "Nils",
+              "text": "Eklig. Oma hat ihn den Zahnwehbaum genannt. Ich dachte, wegen der Eicheln. Die Lunds sind seit 1851 auf dem Hof."
+            },
+            {
+              "from": "Signe",
+              "text": "über jeden ist die rinde drübergewachsen. über einem pflock hab ich 131 jahresringe gezählt. jemand hat 1895 einen lebenden baum angebohrt, das reingesteckt, mit einem pflock zugemacht, und der baum ist drübergewachsen"
+            },
+            {
+              "from": "Signe",
+              "text": "mein detektor schlägt an diesem stamm 41 mal an. jeder treffer ungefähr auf brusthöhe, wenn der baum noch stehen würde"
+            },
+            {
+              "from": "Signe",
+              "text": "und mir tut ein zahn weh. hinten links. hat angefangen, als ich den backenzahn aufgehoben hab. ich hatte in meinem leben noch nie ein loch"
+            },
+            {
+              "from": "Nils",
+              "text": "Signe, das ist Zufall."
+            },
+            {
+              "from": "Signe",
+              "text": "ich hab eine warze am daumen. ich hatte den daumen auf einem pflock, als das blatt durchging. die ist gewachsen, während ich zugeschaut hab"
+            },
+            {
+              "from": "Signe",
+              "text": "und ich hab den staub von der schwarte gepustet und ihn ins auge gekriegt. es schwillt zu"
+            },
+            {
+              "from": "Nils",
+              "text": "Als ich sechs war und Pseudokrupp hatte, hat Oma mir nach der Notaufnahme eine Haarlocke abgeschnitten. Ich dachte immer, fürs Fotoalbum."
+            },
+            {
+              "from": "Signe",
+              "text": "nils ich glaub, deine familie hat in diesen baum gesteckt, was ihr gefehlt hat. jeder pflock, den ich aufschneide, lässt eins raus, und es bleibt an dem hängen, was es berührt. bis jetzt bin das ich"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Dann hör auf zu sägen. Versiegel jede Schnittfläche, damit nichts mehr rauskommt.",
+              "next": "seal"
+            },
+            {
+              "text": "Das ist ein angeknackster Zahn und Sägestaub. Mach den Stamm fertig und schaff ihn vom Hof.",
+              "next": "cut"
+            }
+          ]
+        },
+        "seal": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "motor aus. zwei schichten hirnholzwachs auf alles, was ich aufgemacht hab. das wachs, das man auf die schnittenden streicht, damit sie nicht reißen"
+            },
+            {
+              "from": "Signe",
+              "text": "nichts neues. aber der zahn ist so schlimm, dass mein kiefer zu ist, ich könnte nicht mit dir reden, selbst wenn ich wollte. und fieber. 101 fahrenheit auf dem thermometer aus dem verbandskasten. der flanell, wette ich"
+            },
+            {
+              "from": "Nils",
+              "text": "Kannst du zu einer Notfallpraxis fahren?"
+            },
+            {
+              "from": "Signe",
+              "text": "das ist eine stunde. und was sag ich denen"
+            },
+            {
+              "from": "Signe",
+              "text": "ich schau immer wieder die halben pflöcke an. sie haben einen lebenden baum angebohrt, sich selbst reingesteckt, zugepflockt und die rinde drüberwachsen lassen. und das haben sie hundertfünfzig jahre lang gemacht"
+            },
+            {
+              "from": "Nils",
+              "text": "Man macht nichts hundertfünfzig Jahre lang, wenn es nicht funktioniert."
+            },
+            {
+              "from": "Signe",
+              "text": "oder ich verbrenn ihn. mein nachbar verbrennt alles, was unglück bringt. vielleicht geht das, was rausgekommen ist, mit, wenn der baum weg ist"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Mach's wie sie. Deine Haare, deine Nägel, ein Loch in einem lebenden Baum.",
+              "next": "plug"
+            },
+            {
+              "text": "Verbrenn ihn. Den ganzen Stamm. Wenn er weg ist, nimmt er deins vielleicht mit.",
+              "next": "burn"
+            }
+          ]
+        },
+        "cut": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "du hast recht. ist ein angeknackster zahn. ich säg weiter"
+            },
+            {
+              "from": "Signe",
+              "text": "noch eine schwarte. noch eine. ich schau nicht auf die pflöcke"
+            },
+            {
+              "from": "Signe",
+              "text": "ich hab einen ausschlag am arm, wo ich eine schwarte getragen hab, und fieber. 101 fahrenheit auf dem thermometer aus dem verbandskasten"
+            },
+            {
+              "from": "Signe",
+              "text": "stamm gedreht. in der ersten schwarte von der unterseite war ein pflock mit blonden haaren. neuer. nur 25 ringe drüber"
+            },
+            {
+              "from": "Nils",
+              "text": "Moment. Ich huste. Bellend. So hab ich nicht mehr gehustet, seit ich sechs war."
+            },
+            {
+              "from": "Nils",
+              "text": "Signe, das sind meine Haare. Das ist mein Pseudokrupp. Er ist zu mir zurückgekommen. Ich kann nicht mal reden, jedes Wort löst ihn aus."
+            },
+            {
+              "from": "Signe",
+              "text": "es ist zu dir nach hause gegangen. alle anderen in diesem baum liegen unter der erde, also bleibt ihrs an mir. und sie haben ihn hundertfünfzig jahre lang zugepflockt. man macht nicht weiter mit was, das nicht funktioniert"
+            },
+            {
+              "from": "Signe",
+              "text": "auf kant gesägt. ich bin beim kantholz, dem viereckigen kern vom stamm. in der mitte kreischt der detektor. was großes aus eisen. und die riftbretter um den kern sind das geld. dreitausend dollar"
+            },
+            {
+              "from": "Nils",
+              "text": "Oma hat immer gesagt, in der Mitte von dem Baum steckt ein Nagel, der älter ist als das Haus. Anders, der erste Lund, hat ihn in dem Jahr reingeschlagen, als er kam."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Hör auf. Mach's wie sie. Deine Haare, deine Nägel, ein Loch in einem lebenden Baum.",
+              "next": "plug"
+            },
+            {
+              "text": "Mach den Kern fertig. Die Bretter sind das Geld, und du bist fast durch.",
+              "next": "heart"
+            }
+          ]
+        },
+        "plug": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "ok. haare aus meinem zopf, nagelschnipsel aus dem truck. akkubohrer, 3/4-zoll-bohrer. ich schnitz einen pflock aus einem eichenrest"
+            },
+            {
+              "from": "Signe",
+              "text": "zwei lebende bäume auf meinem grund. eine großfrüchtige eiche zwanzig fuß von meiner werkstatttür, vielleicht vierzig jahre alt. und die große esche hinten am zaun"
+            },
+            {
+              "from": "Signe",
+              "text": "die esche hat den prachtkäfer. jede esche im county hat den. kleine d-förmige löcher den stamm hoch, vom sommer, und die spechte hämmern den ganzen herbst nach den larven. die hat noch ein paar jahre"
+            },
+            {
+              "from": "Signe",
+              "text": "an der eiche würd ich bis an mein lebensende jeden tag vorbeigehen. und wenn ich je verkaufe, sägt sie jemand um"
+            },
+            {
+              "from": "Nils",
+              "text": "Und ich? Meine Haare sind auch in dem Baum."
+            },
+            {
+              "from": "Signe",
+              "text": "alles von dir, was da rauskommt, genau wie bei mir. deine haare, ein pflock, ein lebender baum, und die rinde wächst drüber. jeder pflock im baum deiner oma hat dicht gehalten, bis der sturm ihn genau dazwischen gespalten und ich ihn aufgesägt hab. in charlotte gibt's eichen"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Die Eiche. Leb daneben. Lass die Rinde zuwachsen.",
+              "next": "grown_over"
+            },
+            {
+              "text": "Die Esche, hinten. Niemand sägt einen Baum am Zaun an.",
+              "next": "exit_holes"
+            }
+          ]
+        },
+        "burn": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "ok. ich schieb alles mit dem kompaktlader auf den brennhaufen. stamm, schwarten, jedes brett"
+            },
+            {
+              "from": "Signe",
+              "text": "grüne eiche brennt nicht von allein. ich hab einen stapel trockene paletten und etwas diesel"
+            },
+            {
+              "from": "Signe",
+              "text": "überhaupt kein wind. der rauch geht senkrecht hoch. die sonne steht schon tief"
+            },
+            {
+              "from": "Signe",
+              "text": "ich muss die ganze zeit an den staub in meinem auge denken"
+            },
+            {
+              "from": "Nils",
+              "text": "Geh weit zurück."
+            },
+            {
+              "from": "Signe",
+              "text": "der zahn ist so schlimm, ich spür meinen puls drin"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Zünd ihn an und geh weit weg. Bleib bloß nicht in der Nähe.",
+              "next": "smoke"
+            },
+            {
+              "text": "Noch nicht. Erst deins raus, in einen lebenden Baum. Verbrenn ihn, wenn's dir besser geht.",
+              "next": "grown_over"
+            }
+          ]
+        },
+        "heart": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "ok. erster schnitt am kern"
+            },
+            {
+              "from": "Signe",
+              "text": "das blatt wird langsamer. es hat den nagel getroffen. auf halber strecke stehen geblieben"
+            },
+            {
+              "from": "Signe",
+              "text": "ich seh ihn unten in der schnittfuge. ein vierkantnagel so lang wie meine hand, und was dunkles drumgewickelt. wie ein zopf"
+            },
+            {
+              "from": "Signe",
+              "text": "mir tut die brust weh. nicht der zahn. wie wenn jemand gestorben ist"
+            },
+            {
+              "from": "Signe",
+              "text": "ich will heulen nils. mir ging's den ganzen tag gut"
+            },
+            {
+              "from": "Nils",
+              "text": "Signe, hör auf. Kriegst du Luft?"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Zieh das Blatt raus. Keile in die Schnittfuge, spalt ihn auf und hol den Nagel raus.",
+              "next": "heartwood"
+            },
+            {
+              "text": "Schneid das Blatt los, du kannst ein neues kaufen. Schlepp das ganze Kantholz auf den Haufen und verbrenn es.",
+              "next": "smoke"
+            }
+          ]
+        },
+        "grown_over": {
+          "ending": "Zugewachsen",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "fertig. ein loch in der eiche bei der werkstatt, auf brusthöhe. meine haare, meine nägel, und der pflock bündig eingeklopft"
+            },
+            {
+              "from": "Signe",
+              "text": "der zahn hat aufgehört. nicht nachgelassen. aufgehört. wie wenn man einen stecker zieht"
+            },
+            {
+              "from": "Signe",
+              "text": "das auge geht auf. das fieber bricht, mein hemd ist durchgeschwitzt"
+            },
+            {
+              "from": "Nils",
+              "text": "Signe!!"
+            },
+            {
+              "from": "Signe",
+              "text": "heute abend streich ich jede schnittfläche an der eiche deiner oma, und dann bleibt sie genau da, wo sie ist. keiner verbrennt sie, rauch ist nur staub, der fliegt. keiner sägt sie. weiß-eiche braucht fünfzig jahre, bis sie auffault. dann bin ich vierundachtzig"
+            },
+            {
+              "from": "Signe",
+              "text": "die sonne geht hinter den bäumen unter. ich hab die hand an der eiche, wo ich sie zugepflockt hab"
+            },
+            {
+              "from": "Signe",
+              "text": "da ist es warm. wie eine stirn"
+            },
+            {
+              "from": "Signe",
+              "text": "ich werd bis an mein lebensende jeden tag an ihr vorbeigehen"
+            }
+          ]
+        },
+        "exit_holes": {
+          "ending": "Ausfluglöcher",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "fertig. ein loch in der esche, auf brusthöhe. meine haare, meine nägel, und der pflock bündig eingeklopft"
+            },
+            {
+              "from": "Signe",
+              "text": "der zahn hat aufgehört. das auge geht auf. das fieber geht weg. nils es hat funktioniert"
+            },
+            {
+              "from": "Nils",
+              "text": "!!!"
+            },
+            {
+              "from": "Signe",
+              "text": "es ist neun tage her. eine woche war alles gut"
+            },
+            {
+              "from": "Signe",
+              "text": "ich war heute früh bei der esche. die spechte waren dran. rinde stellenweise abgehackt wegen der larven, und eine stelle ist genau auf meinem pflock. sie haben ihn gelockert. er steht einen viertelzoll raus"
+            },
+            {
+              "from": "Signe",
+              "text": "mein zahn hat beim frühstück angefangen. die warze kommt wieder"
+            },
+            {
+              "from": "Signe",
+              "text": "der ganze stamm wird hell, wo sie ihn abschälen. bis zum frühling ist die tot"
+            },
+            {
+              "from": "Signe",
+              "text": "die rinde wird über dem pflock nie zuwachsen. und im juni fressen sich die käfer raus. ich krieg alles zurück, ein loch nach dem anderen"
+            }
+          ]
+        },
+        "smoke": {
+          "ending": "Rauch",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "es brennt. die paletten haben gefangen. die eiche zischt, der saft kocht aus dem hirnholz"
+            },
+            {
+              "from": "Signe",
+              "text": "ich bin sechzig fuß weg. zehn minuten ist er senkrecht hoch. jetzt legt er sich hin"
+            },
+            {
+              "from": "Signe",
+              "text": "die sonne ist aus dem tal weg und die luft wird kalt. er rutscht den hang runter, übers gras. ich steh unten beim truck"
+            },
+            {
+              "from": "Nils",
+              "text": "Steig in den Truck!"
+            },
+            {
+              "from": "Signe",
+              "text": "drin. fenster zu. er sammelt sich rund um den truck. er kommt durch die lüftung rein"
+            },
+            {
+              "from": "Signe",
+              "silence": 6
+            },
+            {
+              "from": "Nils",
+              "text": "Signe?"
+            },
+            {
+              "from": "Signe",
+              "text": "175 jahre davon. jeder zahn, jedes fieber, irgendjemandes trauer. es ist auf meiner haut, in meinem mund. nils es ist alles runtergekommen zu dem einzigen menschen hier draußen"
+            }
+          ]
+        },
+        "heartwood": {
+          "ending": "Kernholz",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "los geht's"
+            },
+            {
+              "from": "Signe",
+              "text": "keile drin. er ist entlang der schnittfuge aufgesprungen. das kantholz ist in zwei hälften aufgeklappt, und der nagel liegt in der mitte"
+            },
+            {
+              "from": "Signe",
+              "text": "um ihn ist ein zopf aus dunklem haar fest gewickelt. und ein ring. ein dünner goldring"
+            },
+            {
+              "from": "Signe",
+              "text": "wer war kari"
+            },
+            {
+              "from": "Nils",
+              "text": "Die erste Frau von Anders. Sie ist im ersten Winter hier gestorben. Woher kennst du den Namen?"
+            },
+            {
+              "from": "Signe",
+              "text": "ich kenn ihn nicht. ich sag ihn immer wieder. ich sitz auf dem stamm und komm nicht hoch. sie fehlt mir so sehr nils und ich hab sie nie gekannt"
+            },
+            {
+              "from": "Nils",
+              "text": "Mach's wie sie. Deine Haare, ein lebender Baum. Bitte."
+            },
+            {
+              "from": "Signe",
+              "text": "wenn ich das in einen baum stecke, gibt es keinen mehr, der sie vermisst"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Signe",
+          "text": "nils, hier ist signe brekke. ich hab die eiche von deiner oma aus deiner anzeige gekauft. warum sind da zähne drin"
+        },
+        {
+          "from": "Signe",
+          "call": "missed"
+        },
+        {
+          "from": "Nils",
+          "text": "Sorry, kann nicht rangehen, ich sitz im Großraumbüro. Zähne??"
+        },
+        {
+          "from": "Signe",
+          "text": "ich bin einen fuß tief im stamm und treff einen vierkantnagel. ein backenzahn ist mir auf den stiefel gefallen. ich hab ihn aufgehoben. von einem menschen. er war an den nagel gedrahtet"
+        },
+        {
+          "from": "Signe",
+          "text": "und überall sind holzpflöcke drin. durchgesägt haben die haare drin, fest gedreht. in einem war ein büschel abgeschnittene fingernägel. in einem ein fetzen roter flanell"
+        },
+        {
+          "from": "Nils",
+          "text": "Eklig. Oma hat ihn den Zahnwehbaum genannt. Ich dachte, wegen der Eicheln. Die Lunds sind seit 1851 auf dem Hof."
+        },
+        {
+          "from": "Signe",
+          "text": "über jeden ist die rinde drübergewachsen. über einem pflock hab ich 131 jahresringe gezählt. jemand hat 1895 einen lebenden baum angebohrt, das reingesteckt, mit einem pflock zugemacht, und der baum ist drübergewachsen"
+        },
+        {
+          "from": "Signe",
+          "text": "mein detektor schlägt an diesem stamm 41 mal an. jeder treffer ungefähr auf brusthöhe, wenn der baum noch stehen würde"
+        },
+        {
+          "from": "Signe",
+          "text": "und mir tut ein zahn weh. hinten links. hat angefangen, als ich den backenzahn aufgehoben hab. ich hatte in meinem leben noch nie ein loch"
+        },
+        {
+          "from": "Nils",
+          "text": "Signe, das ist Zufall."
+        },
+        {
+          "from": "Signe",
+          "text": "ich hab eine warze am daumen. ich hatte den daumen auf einem pflock, als das blatt durchging. die ist gewachsen, während ich zugeschaut hab"
+        },
+        {
+          "from": "Signe",
+          "text": "und ich hab den staub von der schwarte gepustet und ihn ins auge gekriegt. es schwillt zu"
+        },
+        {
+          "from": "Nils",
+          "text": "Als ich sechs war und Pseudokrupp hatte, hat Oma mir nach der Notaufnahme eine Haarlocke abgeschnitten. Ich dachte immer, fürs Fotoalbum."
+        },
+        {
+          "from": "Signe",
+          "text": "nils ich glaub, deine familie hat in diesen baum gesteckt, was ihr gefehlt hat. jeder pflock, den ich aufschneide, lässt eins raus, und es bleibt an dem hängen, was es berührt. bis jetzt bin das ich"
+        },
+        {
+          "from": "Nils",
+          "text": "Das ist ein angeknackster Zahn und Sägestaub. Mach den Stamm fertig und schaff ihn vom Hof."
+        },
+        {
+          "from": "Signe",
+          "text": "du hast recht. ist ein angeknackster zahn. ich säg weiter"
+        },
+        {
+          "from": "Signe",
+          "text": "noch eine schwarte. noch eine. ich schau nicht auf die pflöcke"
+        },
+        {
+          "from": "Signe",
+          "text": "ich hab einen ausschlag am arm, wo ich eine schwarte getragen hab, und fieber. 101 fahrenheit auf dem thermometer aus dem verbandskasten"
+        },
+        {
+          "from": "Signe",
+          "text": "stamm gedreht. in der ersten schwarte von der unterseite war ein pflock mit blonden haaren. neuer. nur 25 ringe drüber"
+        },
+        {
+          "from": "Nils",
+          "text": "Moment. Ich huste. Bellend. So hab ich nicht mehr gehustet, seit ich sechs war."
+        },
+        {
+          "from": "Nils",
+          "text": "Signe, das sind meine Haare. Das ist mein Pseudokrupp. Er ist zu mir zurückgekommen. Ich kann nicht mal reden, jedes Wort löst ihn aus."
+        },
+        {
+          "from": "Signe",
+          "text": "es ist zu dir nach hause gegangen. alle anderen in diesem baum liegen unter der erde, also bleibt ihrs an mir. und sie haben ihn hundertfünfzig jahre lang zugepflockt. man macht nicht weiter mit was, das nicht funktioniert"
+        },
+        {
+          "from": "Signe",
+          "text": "auf kant gesägt. ich bin beim kantholz, dem viereckigen kern vom stamm. in der mitte kreischt der detektor. was großes aus eisen. und die riftbretter um den kern sind das geld. dreitausend dollar"
+        },
+        {
+          "from": "Nils",
+          "text": "Oma hat immer gesagt, in der Mitte von dem Baum steckt ein Nagel, der älter ist als das Haus. Anders, der erste Lund, hat ihn in dem Jahr reingeschlagen, als er kam."
+        },
+        {
+          "from": "Nils",
+          "text": "Hör auf. Mach's wie sie. Deine Haare, deine Nägel, ein Loch in einem lebenden Baum."
+        },
+        {
+          "from": "Signe",
+          "text": "ok. haare aus meinem zopf, nagelschnipsel aus dem truck. akkubohrer, 3/4-zoll-bohrer. ich schnitz einen pflock aus einem eichenrest"
+        },
+        {
+          "from": "Signe",
+          "text": "zwei lebende bäume auf meinem grund. eine großfrüchtige eiche zwanzig fuß von meiner werkstatttür, vielleicht vierzig jahre alt. und die große esche hinten am zaun"
+        },
+        {
+          "from": "Signe",
+          "text": "die esche hat den prachtkäfer. jede esche im county hat den. kleine d-förmige löcher den stamm hoch, vom sommer, und die spechte hämmern den ganzen herbst nach den larven. die hat noch ein paar jahre"
+        },
+        {
+          "from": "Signe",
+          "text": "an der eiche würd ich bis an mein lebensende jeden tag vorbeigehen. und wenn ich je verkaufe, sägt sie jemand um"
+        },
+        {
+          "from": "Nils",
+          "text": "Und ich? Meine Haare sind auch in dem Baum."
+        },
+        {
+          "from": "Signe",
+          "text": "alles von dir, was da rauskommt, genau wie bei mir. deine haare, ein pflock, ein lebender baum, und die rinde wächst drüber. jeder pflock im baum deiner oma hat dicht gehalten, bis der sturm ihn genau dazwischen gespalten und ich ihn aufgesägt hab. in charlotte gibt's eichen"
+        },
+        {
+          "from": "Nils",
+          "text": "Die Eiche. Leb daneben. Lass die Rinde zuwachsen."
+        },
+        {
+          "from": "Signe",
+          "text": "fertig. ein loch in der eiche bei der werkstatt, auf brusthöhe. meine haare, meine nägel, und der pflock bündig eingeklopft"
+        },
+        {
+          "from": "Signe",
+          "text": "der zahn hat aufgehört. nicht nachgelassen. aufgehört. wie wenn man einen stecker zieht"
+        },
+        {
+          "from": "Signe",
+          "text": "das auge geht auf. das fieber bricht, mein hemd ist durchgeschwitzt"
+        },
+        {
+          "from": "Nils",
+          "text": "Signe!!"
+        },
+        {
+          "from": "Signe",
+          "text": "heute abend streich ich jede schnittfläche an der eiche deiner oma, und dann bleibt sie genau da, wo sie ist. keiner verbrennt sie, rauch ist nur staub, der fliegt. keiner sägt sie. weiß-eiche braucht fünfzig jahre, bis sie auffault. dann bin ich vierundachtzig"
+        },
+        {
+          "from": "Signe",
+          "text": "die sonne geht hinter den bäumen unter. ich hab die hand an der eiche, wo ich sie zugepflockt hab"
+        },
+        {
+          "from": "Signe",
+          "text": "da ist es warm. wie eine stirn"
+        },
+        {
+          "from": "Signe",
+          "text": "ich werd bis an mein lebensende jeden tag an ihr vorbeigehen"
+        }
+      ]
+    }
+  ]
+}

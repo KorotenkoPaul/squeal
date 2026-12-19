@@ -1,0 +1,624 @@
+{
+  "id": "porcupine",
+  "title": "Puercoespín",
+  "author": "Dex Harlan",
+  "genre": "thriller",
+  "fear": 4,
+  "description": "Joss llegó cinco minutos antes al aparcamiento de detrás del antiguo banco para ver un local para su tienda de bicis. También llegó una furgoneta de una empresa de escape rooms, con una recogida reservada a las 10:15: una mujer con chaqueta verde. Joss va de verde. Por lo que sabe el equipo, todo va exactamente según el plan.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Algunas empresas de escape rooms venden un paquete premium: un equipo te atrapa en la calle cuando menos te lo esperas, y tienes sesenta minutos para salir de su sala. Firmas una exención de responsabilidad y eliges una palabra clave que detiene el juego. Joss Ballard ha hecho veinte escape rooms. A esta nunca se apuntó.",
+      "left": "Joss",
+      "right": "Gwen",
+      "wallpaper": [
+        "lock",
+        "clock"
+      ],
+      "wallpaperEndings": {
+        "great_job": [
+          "receipt",
+          "key"
+        ],
+        "off_books": [
+          "road",
+          "nostar"
+        ],
+        "out_back": [
+          "door",
+          "tree"
+        ],
+        "no_footage": [
+          "camera",
+          "house"
+        ]
+      },
+      "messages": [
+        {
+          "from": "Joss",
+          "text": "gwen llama al 911 me han atrapado en el aparcamiento. furgoneta"
+        },
+        {
+          "from": "Gwen",
+          "text": "¿¿Joss?? Estoy entrando ahora. La puerta de tu coche está abierta y tu café está por toda la grava."
+        },
+        {
+          "from": "Gwen",
+          "call": "missed"
+        },
+        {
+          "from": "Joss",
+          "text": "no llames. capucha puesta. manos atadas delante con bridas, las veo por el hueco de abajo. 2 hombres. me quitaron el bolso no el reloj. tiene datos móviles"
+        },
+        {
+          "from": "Gwen",
+          "text": "Estoy al teléfono con el 911 ahora mismo."
+        },
+        {
+          "from": "Joss",
+          "text": "no paran de llamarme brooke. chaqueta verde coleta rubia, esa soy yo hoy. el grande dijo que brooke les avisó de que diría que es un error. solo cuenta la palabra clave"
+        },
+        {
+          "from": "Gwen",
+          "text": "¿¿Palabra clave??"
+        },
+        {
+          "from": "Joss",
+          "text": "me quitaron la capucha. estoy en una sala. INTERROGATORIO pintado en la pared. un cartel de SE BUSCA. un reloj rojo enorme en cuenta atrás desde 60:00"
+        },
+        {
+          "from": "Joss",
+          "text": "es un escape room. gwen creo que es uno de esos paquetes de secuestro. les pagas para que te atrapen"
+        },
+        {
+          "from": "Joss",
+          "text": "el joven contestó al teléfono en la furgoneta. «lockjaw, soy mikey, ya la tenemos.» el otro es dwyer. mikey no paraba de decir tranqui tío, estás en libertad condicional, no puedes comerte otro cargo"
+        },
+        {
+          "from": "Gwen",
+          "text": "Lockjaw Escape Co., Kiln Road, a las afueras. El único agente que tiene Millbank el sábado está en un accidente en la 33, así que mandan el único coche del condado de este lado. 20 minutos."
+        },
+        {
+          "from": "Joss",
+          "text": "cámara en la esquina. lo oyen todo. estoy de espaldas a ella, con la manga sobre el reloj. el botón de salida junto a la puerta está tapado con cinta. NO EN ESTA SALA. PREGUNTA A TUS SECUESTRADORES"
+        },
+        {
+          "from": "Joss",
+          "text": "he hecho como 20 de estos. todo es contrachapado e imanes pequeños. todas las salas tienen salida si las resuelves"
+        },
+        {
+          "from": "Gwen",
+          "text": "Voy a llamar a su oficina. Les diré que se han equivocado de mujer."
+        },
+        {
+          "from": "Joss",
+          "text": "no. entonces dwyer se entera de que ha atrapado a una persona de verdad. tiene antecedentes, gwen"
+        },
+        {
+          "from": "Gwen",
+          "text": "Se van a enterar en cuanto Brooke les llame. Díselo ahora, mientras viene el ayudante del sheriff. Tu nombre y tu carnet de conducir."
+        },
+        {
+          "from": "Joss",
+          "text": "lo dije a la cámara. mi nombre real. les dije que mi carnet está en el bolso"
+        },
+        {
+          "from": "Joss",
+          "text": "mikey entró riéndose. «buen intento. brooke nos avisó.» luego fue a mirar igualmente"
+        },
+        {
+          "from": "Joss",
+          "silence": 6
+        },
+        {
+          "from": "Gwen",
+          "text": "¿Joss?"
+        },
+        {
+          "from": "Joss",
+          "text": "gritos en la cabina. dwyer: ha visto la furgoneta, ha oído nuestros nombres, sabe dónde es"
+        },
+        {
+          "from": "Joss",
+          "text": "mikey volvió y cerró la puerta. en voz baja. «quiere llevarte a algún sitio. yo eso no lo hago. puerta de atrás. sígueme»"
+        },
+        {
+          "from": "Gwen",
+          "text": "Ve con él. Le tiene tanto miedo a Dwyer como tú. Ve ya."
+        },
+        {
+          "from": "Joss",
+          "text": "voy"
+        },
+        {
+          "from": "Joss",
+          "text": "pasillo de atrás. cajas. una puerta que pone MUELLE"
+        },
+        {
+          "from": "Joss",
+          "text": "la furgoneta está pegada marcha atrás al muelle con las puertas de atrás abiertas. dwyer está de pie dentro"
+        },
+        {
+          "from": "Joss",
+          "text": "mikey se ha parado. está ahí quieto"
+        },
+        {
+          "from": "Gwen",
+          "text": "Joss, ¿qué pasa?"
+        },
+        {
+          "from": "Joss",
+          "text": "hay un campo detrás del muelle. kiln road al otro lado. 200 yardas"
+        },
+        {
+          "from": "Gwen",
+          "text": "Corre. Por el campo hasta la carretera. No esperes a Mikey."
+        },
+        {
+          "from": "Joss",
+          "text": "voy"
+        },
+        {
+          "from": "Joss",
+          "text": "fuera. campo de atrás. corriendo"
+        },
+        {
+          "from": "Joss",
+          "text": "la furgoneta se mueve. viene a por mí"
+        },
+        {
+          "from": "Gwen",
+          "text": "CORRE"
+        },
+        {
+          "from": "Joss",
+          "text": "carretera. coche. es el ayudante del sheriff"
+        },
+        {
+          "from": "Joss",
+          "text": "estoy en su coche. la furgoneta se fue en la otra dirección por kiln. él lo ha avisado por radio"
+        },
+        {
+          "from": "Joss",
+          "text": "la pararon en el límite del condado"
+        },
+        {
+          "from": "Joss",
+          "text": "gwen. el ayudante dice que en la parte de atrás de la furgoneta había un rollo de plástico. de su estantería de montar decorados"
+        },
+        {
+          "from": "Joss",
+          "text": "no estaba ahí cuando me atraparon. yo estaba tumbada justo donde estaba"
+        }
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "gwen llama al 911 me han atrapado en el aparcamiento. furgoneta"
+            },
+            {
+              "from": "Gwen",
+              "text": "¿¿Joss?? Estoy entrando ahora. La puerta de tu coche está abierta y tu café está por toda la grava."
+            },
+            {
+              "from": "Gwen",
+              "call": "missed"
+            },
+            {
+              "from": "Joss",
+              "text": "no llames. capucha puesta. manos atadas delante con bridas, las veo por el hueco de abajo. 2 hombres. me quitaron el bolso no el reloj. tiene datos móviles"
+            },
+            {
+              "from": "Gwen",
+              "text": "Estoy al teléfono con el 911 ahora mismo."
+            },
+            {
+              "from": "Joss",
+              "text": "no paran de llamarme brooke. chaqueta verde coleta rubia, esa soy yo hoy. el grande dijo que brooke les avisó de que diría que es un error. solo cuenta la palabra clave"
+            },
+            {
+              "from": "Gwen",
+              "text": "¿¿Palabra clave??"
+            },
+            {
+              "from": "Joss",
+              "text": "me quitaron la capucha. estoy en una sala. INTERROGATORIO pintado en la pared. un cartel de SE BUSCA. un reloj rojo enorme en cuenta atrás desde 60:00"
+            },
+            {
+              "from": "Joss",
+              "text": "es un escape room. gwen creo que es uno de esos paquetes de secuestro. les pagas para que te atrapen"
+            },
+            {
+              "from": "Joss",
+              "text": "el joven contestó al teléfono en la furgoneta. «lockjaw, soy mikey, ya la tenemos.» el otro es dwyer. mikey no paraba de decir tranqui tío, estás en libertad condicional, no puedes comerte otro cargo"
+            },
+            {
+              "from": "Gwen",
+              "text": "Lockjaw Escape Co., Kiln Road, a las afueras. El único agente que tiene Millbank el sábado está en un accidente en la 33, así que mandan el único coche del condado de este lado. 20 minutos."
+            },
+            {
+              "from": "Joss",
+              "text": "cámara en la esquina. lo oyen todo. estoy de espaldas a ella, con la manga sobre el reloj. el botón de salida junto a la puerta está tapado con cinta. NO EN ESTA SALA. PREGUNTA A TUS SECUESTRADORES"
+            },
+            {
+              "from": "Joss",
+              "text": "he hecho como 20 de estos. todo es contrachapado e imanes pequeños. todas las salas tienen salida si las resuelves"
+            },
+            {
+              "from": "Gwen",
+              "text": "Voy a llamar a su oficina. Les diré que se han equivocado de mujer."
+            },
+            {
+              "from": "Joss",
+              "text": "no. entonces dwyer se entera de que ha atrapado a una persona de verdad. tiene antecedentes, gwen"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Se van a enterar en cuanto Brooke les llame. Díselo ahora, mientras viene el ayudante del sheriff. Tu nombre y tu carnet de conducir.",
+              "next": "told"
+            },
+            {
+              "text": "Entonces no. Sé Brooke hasta que llegue el ayudante del sheriff. Veinte minutos.",
+              "next": "along"
+            }
+          ]
+        },
+        "told": {
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "lo dije a la cámara. mi nombre real. les dije que mi carnet está en el bolso"
+            },
+            {
+              "from": "Joss",
+              "text": "mikey entró riéndose. «buen intento. brooke nos avisó.» luego fue a mirar igualmente"
+            },
+            {
+              "from": "Joss",
+              "silence": 6
+            },
+            {
+              "from": "Gwen",
+              "text": "¿Joss?"
+            },
+            {
+              "from": "Joss",
+              "text": "gritos en la cabina. dwyer: ha visto la furgoneta, ha oído nuestros nombres, sabe dónde es"
+            },
+            {
+              "from": "Joss",
+              "text": "mikey volvió y cerró la puerta. en voz baja. «quiere llevarte a algún sitio. yo eso no lo hago. puerta de atrás. sígueme»"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Ve con él. Le tiene tanto miedo a Dwyer como tú. Ve ya.",
+              "next": "dock"
+            },
+            {
+              "text": "No vayas a ningún sitio con ninguno de los dos. Quédate en esa sala. El ayudante del sheriff está en camino.",
+              "next": "room"
+            }
+          ]
+        },
+        "along": {
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "vale. soy brooke"
+            },
+            {
+              "from": "Joss",
+              "text": "mikey entró con pasamontañas. «dónde está el dinero, brooke.» dije que no sé. dijo respuesta incorrecta y se fue. se lo está pasando bien"
+            },
+            {
+              "from": "Gwen",
+              "text": "Joss. Una rubia con chaqueta verde, igual que la tuya, acaba de bajarse de un coche al fondo del aparcamiento. Está gritando al teléfono: «teníais que atraparme a las 10:15. llevo aquí sentada desde las 10:20.»"
+            },
+            {
+              "from": "Joss",
+              "text": "brooke"
+            },
+            {
+              "from": "Gwen",
+              "text": "Ha colgado. Ahora está llamando a otra persona."
+            },
+            {
+              "from": "Joss",
+              "text": "si consigue hablar con la oficina de lockjaw llamarán a mikey"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Voy a hablar con ella. Si es su clienta, sabe la palabra clave.",
+              "next": "client"
+            },
+            {
+              "text": "Llamaré yo misma a la oficina de Lockjaw y les diré que se han equivocado de mujer. Que lo cancelen.",
+              "next": "room"
+            }
+          ]
+        },
+        "room": {
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "lo saben"
+            },
+            {
+              "from": "Joss",
+              "text": "están los dos en la cabina. oigo a dwyer a través de la pared. «saca el disco. el disco de la cámara»"
+            },
+            {
+              "from": "Gwen",
+              "text": "El ayudante del sheriff está en camino, Joss. Aguanta."
+            },
+            {
+              "from": "Joss",
+              "text": "el candado está sonando. está en la puerta",
+              "knock": 3
+            },
+            {
+              "from": "Joss",
+              "text": "el cartel de se busca. tiene bisagras por un lado. sale corriente de detrás. esa es la salida a la parte de atrás"
+            },
+            {
+              "from": "Joss",
+              "text": "está con el candado. habla a través de la puerta. «brooke. vamos a dar un paseíto»"
+            }
+          ],
+          "choices": [
+            {
+              "text": "El cartel. Ábrelo de un tirón y vete. Ya.",
+              "next": "out_back"
+            },
+            {
+              "text": "Háblale a través de la puerta. Dile que un ayudante del sheriff va de camino a esa dirección y que todavía puede irse sin más.",
+              "next": "no_footage"
+            }
+          ]
+        },
+        "dock": {
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "voy"
+            },
+            {
+              "from": "Joss",
+              "text": "pasillo de atrás. cajas. una puerta que pone MUELLE"
+            },
+            {
+              "from": "Joss",
+              "text": "la furgoneta está pegada marcha atrás al muelle con las puertas de atrás abiertas. dwyer está de pie dentro"
+            },
+            {
+              "from": "Joss",
+              "text": "mikey se ha parado. está ahí quieto"
+            },
+            {
+              "from": "Gwen",
+              "text": "Joss, ¿qué pasa?"
+            },
+            {
+              "from": "Joss",
+              "text": "hay un campo detrás del muelle. kiln road al otro lado. 200 yardas"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Corre. Por el campo hasta la carretera. No esperes a Mikey.",
+              "next": "out_back"
+            },
+            {
+              "text": "Quédate detrás de Mikey. Así sois dos contra uno, y él dijo que no iba a hacer esto.",
+              "next": "off_books"
+            }
+          ]
+        },
+        "off_books": {
+          "ending": "Fuera del juego",
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "mikey se quedó ahí quieto"
+            },
+            {
+              "from": "Joss",
+              "text": "capucha otra vez. dwyer apretó las bridas. estoy en el suelo de la furgoneta"
+            },
+            {
+              "from": "Joss",
+              "text": "su teléfono no para de vibrar. leyó un mensaje. me miró mucho rato"
+            },
+            {
+              "from": "Joss",
+              "text": "luego solo dijo «se acabaron los juegos»"
+            },
+            {
+              "from": "Joss",
+              "text": "hemos girado lejos del pueblo. grava"
+            },
+            {
+              "from": "Joss",
+              "silence": 8
+            },
+            {
+              "from": "Gwen",
+              "text": "¿Joss?"
+            },
+            {
+              "from": "Gwen",
+              "text": "El ayudante del sheriff está en Lockjaw. La furgoneta no está."
+            },
+            {
+              "from": "Gwen",
+              "text": "Joss, escribe lo que sea."
+            }
+          ]
+        },
+        "out_back": {
+          "ending": "Por la puerta de atrás",
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "voy"
+            },
+            {
+              "from": "Joss",
+              "text": "fuera. campo de atrás. corriendo"
+            },
+            {
+              "from": "Joss",
+              "text": "la furgoneta se mueve. viene a por mí"
+            },
+            {
+              "from": "Gwen",
+              "text": "CORRE"
+            },
+            {
+              "from": "Joss",
+              "text": "carretera. coche. es el ayudante del sheriff"
+            },
+            {
+              "from": "Joss",
+              "text": "estoy en su coche. la furgoneta se fue en la otra dirección por kiln. él lo ha avisado por radio"
+            },
+            {
+              "from": "Joss",
+              "text": "la pararon en el límite del condado"
+            },
+            {
+              "from": "Joss",
+              "text": "gwen. el ayudante dice que en la parte de atrás de la furgoneta había un rollo de plástico. de su estantería de montar decorados"
+            },
+            {
+              "from": "Joss",
+              "text": "no estaba ahí cuando me atraparon. yo estaba tumbada justo donde estaba"
+            }
+          ]
+        },
+        "no_footage": {
+          "ending": "Sin grabación",
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "se lo he dicho"
+            },
+            {
+              "from": "Joss",
+              "text": "le dije que viene un ayudante del sheriff y que todavía puede irse sin más"
+            },
+            {
+              "from": "Joss",
+              "text": "nada. mucho rato"
+            },
+            {
+              "from": "Gwen",
+              "text": "¿Joss?"
+            },
+            {
+              "from": "Joss",
+              "text": "la furgoneta acaba de salir. rápido"
+            },
+            {
+              "from": "Joss",
+              "text": "el ayudante del sheriff está aquí. tuvo que cortar el candado de la puerta"
+            },
+            {
+              "from": "Joss",
+              "text": "el disco de la cámara no está. mi bolso tampoco. carnet, llaves, mi dirección"
+            },
+            {
+              "from": "Gwen",
+              "text": "Lo van a encontrar."
+            },
+            {
+              "from": "Joss",
+              "text": "tiene la llave de mi casa, gwen"
+            }
+          ]
+        },
+        "client": {
+          "messages": [
+            {
+              "from": "Gwen",
+              "text": "Voy hacia allí."
+            },
+            {
+              "from": "Gwen",
+              "text": "Es Brooke Haskett. Lo reservó por su 40 cumpleaños. Está horrorizada. La palabra es PUERCOESPÍN."
+            },
+            {
+              "from": "Gwen",
+              "text": "Dice que en el minuto 40:00 te sacan a la furgoneta para el «viaje en el maletero». Está en su paquete. Y les mandó un selfie. Con gafas de sol."
+            },
+            {
+              "from": "Joss",
+              "text": "el reloj marca 40:30"
+            },
+            {
+              "from": "Gwen",
+              "text": "El ayudante del sheriff está a tres minutos."
+            },
+            {
+              "from": "Joss",
+              "text": "se abre la puerta. dwyer. «hora de la furgoneta, brooke»"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Dila. Puercoespín. En voz alta, antes de estar en esa furgoneta.",
+              "next": "great_job"
+            },
+            {
+              "text": "No la digas. En cuanto pare el juego, mirarán ese selfie. Sube a la furgoneta y gana tiempo. Tres minutos.",
+              "next": "off_books"
+            }
+          ]
+        },
+        "great_job": {
+          "ending": "Buen trabajo, Brooke",
+          "messages": [
+            {
+              "from": "Joss",
+              "text": "la he dicho"
+            },
+            {
+              "from": "Joss",
+              "text": "dwyer se quedó de piedra. «¿puercoespín?» dije puercoespín. cortó las bridas. mikey se quitó la máscara y aplaudió"
+            },
+            {
+              "from": "Joss",
+              "text": "ahora dwyer tiene el móvil al lado de mi cara. mirando la foto. mirándome a mí"
+            },
+            {
+              "from": "Gwen",
+              "text": "¿Joss?"
+            },
+            {
+              "from": "Joss",
+              "text": "«sin las gafas pareces otra.» le dije que todo el mundo me lo dice"
+            },
+            {
+              "from": "Joss",
+              "text": "me llevaron a la gasolinera de kiln road y me devolvieron el bolso. «buen trabajo, brooke.» se están yendo"
+            },
+            {
+              "from": "Gwen",
+              "text": "Brooke dejó un mensaje en el teléfono de su oficina antes de que yo llegara hasta ella. Alguien lo va a escuchar."
+            },
+            {
+              "from": "Joss",
+              "text": "y dwyer tuvo mi cara a seis pulgadas de la suya un minuto entero"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

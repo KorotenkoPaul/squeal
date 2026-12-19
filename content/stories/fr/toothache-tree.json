@@ -1,0 +1,627 @@
+{
+  "id": "toothache-tree",
+  "title": "L'arbre aux maux de dents",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 3,
+  "description": "Signe Brekke gagne sa vie en sciant en planches de vieux arbres de cour, et elle a l'habitude d'y trouver des clous. Le chêne blanc de la ferme Lund fait sonner son détecteur de métaux quarante et une fois, toujours à peu près à hauteur de poitrine. À un pied de profondeur dans la bille, sa lame en trouve un auquel une dent humaine est attachée par un fil de fer.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Un orage d'août a fendu le grand chêne blanc de la ferme Lund, à Hemlock Coulee, dans le Wisconsin. Nils Lund, qui a hérité de la ferme de sa grand-mère et vit maintenant à Charlotte, a mis le tronc en vente en ligne : 400 dollars, à enlever sur place. Signe Brekke tient seule une petite scierie au bout d'un chemin de gravier, dans la vallée d'à côté. Un jeudi tiède de fin septembre, après le déjeuner, elle a posé la bille de pied sur sa scie.",
+      "left": "Signe",
+      "right": "Nils",
+      "wallpaper": [
+        "tree",
+        "magnifier"
+      ],
+      "wallpaperEndings": {
+        "grown_over": [
+          "bandage",
+          "flower"
+        ],
+        "exit_holes": [
+          "shards",
+          "hourglass"
+        ],
+        "smoke": [
+          "wind",
+          "candle"
+        ],
+        "heartwood": [
+          "ring",
+          "rose"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "nils, c'est signe brekke. je t'ai acheté le chêne de ta grand-mère, ton annonce. pourquoi il y a des dents dedans"
+            },
+            {
+              "from": "Signe",
+              "call": "missed"
+            },
+            {
+              "from": "Nils",
+              "text": "Désolé, je peux pas décrocher, je suis en open space au boulot. Des dents ??"
+            },
+            {
+              "from": "Signe",
+              "text": "je suis à un pied dans la bille et je tombe sur un clou carré. une molaire m'est tombée sur la botte. je l'ai ramassée. humaine. elle était attachée au clou avec du fil de fer"
+            },
+            {
+              "from": "Signe",
+              "text": "et il y a des chevilles en bois partout dedans. coupées en deux, elles ont des cheveux dedans, tortillés serré. une avait un petit paquet de rognures d'ongles. une un bout de flanelle rouge"
+            },
+            {
+              "from": "Nils",
+              "text": "Beurk. Mamie l'appelait l'arbre aux maux de dents. Je croyais que c'était à cause des glands. Les Lund sont sur cette ferme depuis 1851."
+            },
+            {
+              "from": "Signe",
+              "text": "l'écorce a recouvert chacune. j'ai compté 131 cernes par-dessus une cheville. quelqu'un a percé un arbre vivant en 1895, a mis ça dedans, a bouché avec une cheville, et l'arbre s'est refermé dessus"
+            },
+            {
+              "from": "Signe",
+              "text": "mon détecteur sonne 41 fois le long de cette bille. chaque fois à peu près à hauteur de poitrine sur l'arbre debout"
+            },
+            {
+              "from": "Signe",
+              "text": "et j'ai mal à une dent. au fond à gauche. ça a commencé quand j'ai ramassé la molaire. j'ai jamais eu une carie de ma vie"
+            },
+            {
+              "from": "Nils",
+              "text": "Signe, c'est une coïncidence."
+            },
+            {
+              "from": "Signe",
+              "text": "j'ai une verrue sur le pouce. j'avais le pouce sur une cheville quand la lame l'a traversée. elle est sortie sous mes yeux"
+            },
+            {
+              "from": "Signe",
+              "text": "et j'ai soufflé la sciure sur cette dosse et j'en ai pris dans l'œil. il gonfle, il se ferme"
+            },
+            {
+              "from": "Nils",
+              "text": "Quand j'avais six ans et une laryngite striduleuse, après les urgences, Mamie m'a coupé une mèche de cheveux. J'ai toujours cru que c'était pour un album."
+            },
+            {
+              "from": "Signe",
+              "text": "nils je crois que ta famille a mis ce qui n'allait pas chez eux dans cet arbre. chaque cheville que j'ouvre en laisse sortir un, et ça colle à ce que ça touche. pour l'instant c'est moi"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Alors arrête de scier. Scelle chaque face coupée pour que rien d'autre ne sorte.",
+              "next": "seal"
+            },
+            {
+              "text": "C'est une dent fêlée et de la sciure. Finis la bille et débarrasse ta cour de ça.",
+              "next": "cut"
+            }
+          ]
+        },
+        "seal": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "moteur coupé. deux couches de cire anti-fentes sur tout ce que j'ai ouvert. la cire qu'on passe sur le bois de bout pour qu'il se fende pas"
+            },
+            {
+              "from": "Signe",
+              "text": "rien de nouveau. mais la dent me fait tellement mal que ma mâchoire est bloquée, je pourrais pas te parler même si je voulais. et de la fièvre. 101 fahrenheit sur le thermomètre de la trousse de secours. la flanelle, je parie"
+            },
+            {
+              "from": "Nils",
+              "text": "Tu peux aller aux urgences ?"
+            },
+            {
+              "from": "Signe",
+              "text": "c'est à une heure. et je leur dis quoi"
+            },
+            {
+              "from": "Signe",
+              "text": "je regarde sans arrêt les moitiés de ces chevilles. ils perçaient un arbre vivant, mettaient un bout d'eux dedans, bouchaient et laissaient l'écorce se refermer. et ils ont fait ça pendant cent cinquante ans"
+            },
+            {
+              "from": "Nils",
+              "text": "On ne fait pas un truc pendant cent cinquante ans si ça ne marche pas."
+            },
+            {
+              "from": "Signe",
+              "text": "ou je le brûle. mon voisin brûle tout ce qui porte malheur. peut-être que si l'arbre disparaît, ce qui en est sorti part avec"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Fais comme eux. Tes cheveux, tes ongles, un trou dans un arbre vivant.",
+              "next": "plug"
+            },
+            {
+              "text": "Brûle-le. Toute la bille. S'il disparaît, il emporte peut-être le tien avec lui.",
+              "next": "burn"
+            }
+          ]
+        },
+        "cut": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "t'as raison. c'est une dent fêlée. je scie"
+            },
+            {
+              "from": "Signe",
+              "text": "encore une dosse. encore une. je regarde pas les chevilles"
+            },
+            {
+              "from": "Signe",
+              "text": "j'ai une éruption le long du bras là où j'ai porté une dosse, et de la fièvre. 101 fahrenheit sur le thermomètre de la trousse de secours"
+            },
+            {
+              "from": "Signe",
+              "text": "j'ai tourné la bille. la première dosse de la face du dessous avait une cheville avec des cheveux blonds. plus récente. que 25 cernes par-dessus"
+            },
+            {
+              "from": "Nils",
+              "text": "Attends. Je tousse. Une toux qui aboie. J'ai pas toussé comme ça depuis mes six ans."
+            },
+            {
+              "from": "Nils",
+              "text": "Signe, ce sont mes cheveux. C'est ma laryngite. Elle est revenue sur moi. Je ne peux même pas parler, chaque mot la déclenche."
+            },
+            {
+              "from": "Signe",
+              "text": "c'est rentré chez toi. tous les autres qui sont dans cet arbre sont sous terre, alors le leur reste sur moi. et ils ont continué à le cheviller pendant cent cinquante ans. on continue pas un truc qui marche pas"
+            },
+            {
+              "from": "Signe",
+              "text": "équarri. j'en suis au cœur carré de la bille, l'équarri. le détecteur hurle au milieu. un gros truc en fer. et les planches sur quartier autour du cœur, c'est là qu'est l'argent. trois mille dollars"
+            },
+            {
+              "from": "Nils",
+              "text": "Mamie disait toujours qu'il y a un gros clou au milieu de cet arbre, plus vieux que la maison. Anders, le premier Lund, l'a planté l'année de son arrivée."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Arrête. Fais comme eux. Tes cheveux, tes ongles, un trou dans un arbre vivant.",
+              "next": "plug"
+            },
+            {
+              "text": "Finis le cœur. Ces planches, c'est l'argent, et tu as presque fini.",
+              "next": "heart"
+            }
+          ]
+        },
+        "plug": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "ok. des cheveux de ma tresse, des rognures d'ongles du pick-up. perceuse sans fil, mèche de 3/4 de pouce. je taille une cheville dans une chute de chêne"
+            },
+            {
+              "from": "Signe",
+              "text": "deux arbres vivants chez moi. un chêne à gros fruits à vingt pieds de la porte de mon atelier, peut-être quarante ans. et le grand frêne au fond, le long de la clôture"
+            },
+            {
+              "from": "Signe",
+              "text": "le frêne a l'agrile. tous les frênes du comté l'ont. des petits trous en forme de D le long du tronc depuis l'été, et les pics le martèlent tout l'automne pour les larves. il lui reste deux ou trois ans"
+            },
+            {
+              "from": "Signe",
+              "text": "le chêne, je passerais devant tous les jours pour le restant de ma vie. et si je vends un jour, quelqu'un l'abat"
+            },
+            {
+              "from": "Nils",
+              "text": "Et moi ? Mes cheveux aussi sont dans cet arbre."
+            },
+            {
+              "from": "Signe",
+              "text": "tout ce qui sort de là et qui est à toi, pareil que moi. tes cheveux, une cheville, un arbre vivant, et l'écorce qui se referme. chaque cheville dans l'arbre de ta grand-mère a tenu jusqu'à ce que l'orage le fende pile entre elles et que je le scie. il y a des chênes à charlotte"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Le chêne. Vis à côté. Laisse l'écorce se refermer.",
+              "next": "grown_over"
+            },
+            {
+              "text": "Le frêne, au fond. Personne ne coupe un arbre pris dans une clôture.",
+              "next": "exit_holes"
+            }
+          ]
+        },
+        "burn": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "ok. je traîne tout au tas à brûler avec la chargeuse. la bille, les dosses, chaque planche"
+            },
+            {
+              "from": "Signe",
+              "text": "le chêne vert prendra pas tout seul. j'ai une pile de palettes sèches et du gasoil"
+            },
+            {
+              "from": "Signe",
+              "text": "pas un brin de vent. la fumée montera tout droit. le soleil baisse"
+            },
+            {
+              "from": "Signe",
+              "text": "je pense sans arrêt à cette sciure dans mon œil"
+            },
+            {
+              "from": "Nils",
+              "text": "Recule bien."
+            },
+            {
+              "from": "Signe",
+              "text": "la dent me fait si mal que je sens mon pouls dedans"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Allume et recule loin. Ne reste surtout pas à côté.",
+              "next": "smoke"
+            },
+            {
+              "text": "Pas encore. D'abord sors le tien, dans un arbre vivant. Brûle-le quand tu iras mieux.",
+              "next": "grown_over"
+            }
+          ]
+        },
+        "heart": {
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "ok. première coupe dans le cœur"
+            },
+            {
+              "from": "Signe",
+              "text": "la lame ralentit. elle a touché le clou. elle a calé à mi-chemin"
+            },
+            {
+              "from": "Signe",
+              "text": "je le vois au fond du trait de scie. un clou carré long comme ma main, et quelque chose de sombre enroulé autour. comme une tresse"
+            },
+            {
+              "from": "Signe",
+              "text": "j'ai mal dans la poitrine. pas la dent. comme quand quelqu'un est mort"
+            },
+            {
+              "from": "Signe",
+              "text": "j'ai envie de pleurer nils. j'allais bien toute la journée"
+            },
+            {
+              "from": "Nils",
+              "text": "Signe, arrête. Tu arrives à respirer ?"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Ressors la lame. Des coins le long du trait, fends-le et sors ce clou.",
+              "next": "heartwood"
+            },
+            {
+              "text": "Coupe la lame, tu en rachèteras une. Traîne tout l'équarri au tas et brûle-le.",
+              "next": "smoke"
+            }
+          ]
+        },
+        "grown_over": {
+          "ending": "Refermé",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "c'est fait. un trou dans le chêne près de l'atelier, à hauteur de poitrine. mes cheveux, mes ongles, et la cheville enfoncée à ras"
+            },
+            {
+              "from": "Signe",
+              "text": "la dent s'est arrêtée. pas calmée. arrêtée. comme quand on débranche"
+            },
+            {
+              "from": "Signe",
+              "text": "l'œil s'ouvre. la fièvre tombe, ma chemise est trempée de sueur"
+            },
+            {
+              "from": "Nils",
+              "text": "Signe !!"
+            },
+            {
+              "from": "Signe",
+              "text": "ce soir je passe de la cire sur chaque face coupée du chêne de ta grand-mère, et il reste exactement là où il est. personne le brûle, la fumée c'est juste de la poussière qui vole. personne le scie. le chêne blanc met cinquante ans à pourrir jusqu'au cœur. j'aurai quatre-vingt-quatre ans"
+            },
+            {
+              "from": "Signe",
+              "text": "le soleil se couche dans les arbres. j'ai la main sur le chêne, là où je l'ai chevillé"
+            },
+            {
+              "from": "Signe",
+              "text": "c'est chaud à cet endroit. comme un front"
+            },
+            {
+              "from": "Signe",
+              "text": "je vais passer devant tous les jours pour le restant de ma vie"
+            }
+          ]
+        },
+        "exit_holes": {
+          "ending": "Trous de sortie",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "c'est fait. un trou dans le frêne, à hauteur de poitrine. mes cheveux, mes ongles, et la cheville enfoncée à ras"
+            },
+            {
+              "from": "Signe",
+              "text": "la dent s'est arrêtée. l'œil s'ouvre. la fièvre s'en va. nils ça a marché"
+            },
+            {
+              "from": "Nils",
+              "text": "!!!"
+            },
+            {
+              "from": "Signe",
+              "text": "ça fait neuf jours. tout allait bien pendant une semaine"
+            },
+            {
+              "from": "Signe",
+              "text": "je suis allée voir le frêne ce matin. les pics s'y sont mis. l'écorce arrachée par plaques pour les larves, et une plaque est pile sur ma cheville. ils l'ont déchaussée. elle dépasse d'un quart de pouce"
+            },
+            {
+              "from": "Signe",
+              "text": "ma dent a recommencé au petit-déjeuner. la verrue revient"
+            },
+            {
+              "from": "Signe",
+              "text": "tout le tronc pâlit là où ils l'écaillent. il sera mort au printemps"
+            },
+            {
+              "from": "Signe",
+              "text": "l'écorce se refermera jamais sur cette cheville. et en juin les insectes sortent en rongeant. je vais tout récupérer, un trou après l'autre"
+            }
+          ]
+        },
+        "smoke": {
+          "ending": "Fumée",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "c'est allumé. les palettes ont pris. le chêne siffle, la sève bout au bout des billes"
+            },
+            {
+              "from": "Signe",
+              "text": "je suis à soixante pieds. elle est montée tout droit pendant dix minutes. maintenant elle se couche"
+            },
+            {
+              "from": "Signe",
+              "text": "le soleil a quitté la vallée et l'air fraîchit. elle glisse vers le bas le long de l'herbe. je suis en bas, près du pick-up"
+            },
+            {
+              "from": "Nils",
+              "text": "Monte dans ton pick-up !"
+            },
+            {
+              "from": "Signe",
+              "text": "dedans. vitres fermées. elle s'accumule tout autour du pick-up. elle entre par les aérations"
+            },
+            {
+              "from": "Signe",
+              "silence": 6
+            },
+            {
+              "from": "Nils",
+              "text": "Signe ?"
+            },
+            {
+              "from": "Signe",
+              "text": "175 ans de tout ça. chaque dent, chaque fièvre, le chagrin de quelqu'un. c'est sur ma peau, c'est dans ma bouche. nils tout est descendu sur la seule personne qui est là"
+            }
+          ]
+        },
+        "heartwood": {
+          "ending": "Bois de cœur",
+          "messages": [
+            {
+              "from": "Signe",
+              "text": "j'y vais"
+            },
+            {
+              "from": "Signe",
+              "text": "coins en place. ça a fendu le long du trait. l'équarri s'est ouvert en deux moitiés et le clou est au milieu"
+            },
+            {
+              "from": "Signe",
+              "text": "il y a une tresse de cheveux sombres enroulée serré autour. et une bague. une fine alliance en or"
+            },
+            {
+              "from": "Signe",
+              "text": "c'était qui kari"
+            },
+            {
+              "from": "Nils",
+              "text": "La première femme d'Anders. Elle est morte leur premier hiver ici. Comment tu connais ce nom ?"
+            },
+            {
+              "from": "Signe",
+              "text": "je le connais pas. je le répète sans arrêt. je suis assise sur la bille et j'arrive pas à me lever. elle me manque tellement nils et je l'ai jamais connue"
+            },
+            {
+              "from": "Nils",
+              "text": "Fais comme eux. Tes cheveux, un arbre vivant. S'il te plaît."
+            },
+            {
+              "from": "Signe",
+              "text": "si je mets ça dans un arbre, il reste plus personne pour la regretter"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Signe",
+          "text": "nils, c'est signe brekke. je t'ai acheté le chêne de ta grand-mère, ton annonce. pourquoi il y a des dents dedans"
+        },
+        {
+          "from": "Signe",
+          "call": "missed"
+        },
+        {
+          "from": "Nils",
+          "text": "Désolé, je peux pas décrocher, je suis en open space au boulot. Des dents ??"
+        },
+        {
+          "from": "Signe",
+          "text": "je suis à un pied dans la bille et je tombe sur un clou carré. une molaire m'est tombée sur la botte. je l'ai ramassée. humaine. elle était attachée au clou avec du fil de fer"
+        },
+        {
+          "from": "Signe",
+          "text": "et il y a des chevilles en bois partout dedans. coupées en deux, elles ont des cheveux dedans, tortillés serré. une avait un petit paquet de rognures d'ongles. une un bout de flanelle rouge"
+        },
+        {
+          "from": "Nils",
+          "text": "Beurk. Mamie l'appelait l'arbre aux maux de dents. Je croyais que c'était à cause des glands. Les Lund sont sur cette ferme depuis 1851."
+        },
+        {
+          "from": "Signe",
+          "text": "l'écorce a recouvert chacune. j'ai compté 131 cernes par-dessus une cheville. quelqu'un a percé un arbre vivant en 1895, a mis ça dedans, a bouché avec une cheville, et l'arbre s'est refermé dessus"
+        },
+        {
+          "from": "Signe",
+          "text": "mon détecteur sonne 41 fois le long de cette bille. chaque fois à peu près à hauteur de poitrine sur l'arbre debout"
+        },
+        {
+          "from": "Signe",
+          "text": "et j'ai mal à une dent. au fond à gauche. ça a commencé quand j'ai ramassé la molaire. j'ai jamais eu une carie de ma vie"
+        },
+        {
+          "from": "Nils",
+          "text": "Signe, c'est une coïncidence."
+        },
+        {
+          "from": "Signe",
+          "text": "j'ai une verrue sur le pouce. j'avais le pouce sur une cheville quand la lame l'a traversée. elle est sortie sous mes yeux"
+        },
+        {
+          "from": "Signe",
+          "text": "et j'ai soufflé la sciure sur cette dosse et j'en ai pris dans l'œil. il gonfle, il se ferme"
+        },
+        {
+          "from": "Nils",
+          "text": "Quand j'avais six ans et une laryngite striduleuse, après les urgences, Mamie m'a coupé une mèche de cheveux. J'ai toujours cru que c'était pour un album."
+        },
+        {
+          "from": "Signe",
+          "text": "nils je crois que ta famille a mis ce qui n'allait pas chez eux dans cet arbre. chaque cheville que j'ouvre en laisse sortir un, et ça colle à ce que ça touche. pour l'instant c'est moi"
+        },
+        {
+          "from": "Nils",
+          "text": "C'est une dent fêlée et de la sciure. Finis la bille et débarrasse ta cour de ça."
+        },
+        {
+          "from": "Signe",
+          "text": "t'as raison. c'est une dent fêlée. je scie"
+        },
+        {
+          "from": "Signe",
+          "text": "encore une dosse. encore une. je regarde pas les chevilles"
+        },
+        {
+          "from": "Signe",
+          "text": "j'ai une éruption le long du bras là où j'ai porté une dosse, et de la fièvre. 101 fahrenheit sur le thermomètre de la trousse de secours"
+        },
+        {
+          "from": "Signe",
+          "text": "j'ai tourné la bille. la première dosse de la face du dessous avait une cheville avec des cheveux blonds. plus récente. que 25 cernes par-dessus"
+        },
+        {
+          "from": "Nils",
+          "text": "Attends. Je tousse. Une toux qui aboie. J'ai pas toussé comme ça depuis mes six ans."
+        },
+        {
+          "from": "Nils",
+          "text": "Signe, ce sont mes cheveux. C'est ma laryngite. Elle est revenue sur moi. Je ne peux même pas parler, chaque mot la déclenche."
+        },
+        {
+          "from": "Signe",
+          "text": "c'est rentré chez toi. tous les autres qui sont dans cet arbre sont sous terre, alors le leur reste sur moi. et ils ont continué à le cheviller pendant cent cinquante ans. on continue pas un truc qui marche pas"
+        },
+        {
+          "from": "Signe",
+          "text": "équarri. j'en suis au cœur carré de la bille, l'équarri. le détecteur hurle au milieu. un gros truc en fer. et les planches sur quartier autour du cœur, c'est là qu'est l'argent. trois mille dollars"
+        },
+        {
+          "from": "Nils",
+          "text": "Mamie disait toujours qu'il y a un gros clou au milieu de cet arbre, plus vieux que la maison. Anders, le premier Lund, l'a planté l'année de son arrivée."
+        },
+        {
+          "from": "Nils",
+          "text": "Arrête. Fais comme eux. Tes cheveux, tes ongles, un trou dans un arbre vivant."
+        },
+        {
+          "from": "Signe",
+          "text": "ok. des cheveux de ma tresse, des rognures d'ongles du pick-up. perceuse sans fil, mèche de 3/4 de pouce. je taille une cheville dans une chute de chêne"
+        },
+        {
+          "from": "Signe",
+          "text": "deux arbres vivants chez moi. un chêne à gros fruits à vingt pieds de la porte de mon atelier, peut-être quarante ans. et le grand frêne au fond, le long de la clôture"
+        },
+        {
+          "from": "Signe",
+          "text": "le frêne a l'agrile. tous les frênes du comté l'ont. des petits trous en forme de D le long du tronc depuis l'été, et les pics le martèlent tout l'automne pour les larves. il lui reste deux ou trois ans"
+        },
+        {
+          "from": "Signe",
+          "text": "le chêne, je passerais devant tous les jours pour le restant de ma vie. et si je vends un jour, quelqu'un l'abat"
+        },
+        {
+          "from": "Nils",
+          "text": "Et moi ? Mes cheveux aussi sont dans cet arbre."
+        },
+        {
+          "from": "Signe",
+          "text": "tout ce qui sort de là et qui est à toi, pareil que moi. tes cheveux, une cheville, un arbre vivant, et l'écorce qui se referme. chaque cheville dans l'arbre de ta grand-mère a tenu jusqu'à ce que l'orage le fende pile entre elles et que je le scie. il y a des chênes à charlotte"
+        },
+        {
+          "from": "Nils",
+          "text": "Le chêne. Vis à côté. Laisse l'écorce se refermer."
+        },
+        {
+          "from": "Signe",
+          "text": "c'est fait. un trou dans le chêne près de l'atelier, à hauteur de poitrine. mes cheveux, mes ongles, et la cheville enfoncée à ras"
+        },
+        {
+          "from": "Signe",
+          "text": "la dent s'est arrêtée. pas calmée. arrêtée. comme quand on débranche"
+        },
+        {
+          "from": "Signe",
+          "text": "l'œil s'ouvre. la fièvre tombe, ma chemise est trempée de sueur"
+        },
+        {
+          "from": "Nils",
+          "text": "Signe !!"
+        },
+        {
+          "from": "Signe",
+          "text": "ce soir je passe de la cire sur chaque face coupée du chêne de ta grand-mère, et il reste exactement là où il est. personne le brûle, la fumée c'est juste de la poussière qui vole. personne le scie. le chêne blanc met cinquante ans à pourrir jusqu'au cœur. j'aurai quatre-vingt-quatre ans"
+        },
+        {
+          "from": "Signe",
+          "text": "le soleil se couche dans les arbres. j'ai la main sur le chêne, là où je l'ai chevillé"
+        },
+        {
+          "from": "Signe",
+          "text": "c'est chaud à cet endroit. comme un front"
+        },
+        {
+          "from": "Signe",
+          "text": "je vais passer devant tous les jours pour le restant de ma vie"
+        }
+      ]
+    }
+  ]
+}

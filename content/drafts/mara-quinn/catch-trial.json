@@ -1,0 +1,638 @@
+{
+  "id": "catch-trial",
+  "title": "Catch Trial",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 2,
+  "description": "Margo Sayre finally booked a hearing test because her pickleball partner wouldn't stop nagging. It was supposed to take forty minutes. An hour in, she's still in the sound booth, the audiologist is staring at her through the glass, and Margo has stopped saying anything out loud.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Margo Sayre, 44, has played doubles pickleball with Dorrie Kesh, 61, at the Bramlett Park courts in Tucson every Tuesday and Friday for six years, always on Dorrie's left. In March they both went for the same ball, and Margo spent two weeks with a black eye. Dorrie has been after her ever since to get her ears checked. This morning Margo finally sat down in the sound booth at Tuckett Hearing & Balance.",
+      "left": "Margo",
+      "right": "Dorrie",
+      "wallpaper": [
+        "clipboard",
+        "phone"
+      ],
+      "wallpaperEndings": {
+        "crossover": [
+          "music",
+          "star"
+        ],
+        "white_noise": [
+          "wind",
+          "question"
+        ],
+        "clear": [
+          "car",
+          "road"
+        ],
+        "right_side": [
+          "chair",
+          "people"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "dorrie. in march, when I took your paddle to the eye. what did you yell right before? the exact word"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Aren't you in the hearing booth? I yelled MINE. Same as always."
+            },
+            {
+              "from": "Margo",
+              "text": "I heard yours. for six months I've told everybody you yelled yours"
+            },
+            {
+              "from": "Dorrie",
+              "text": "I know. I let it go. You had a black eye."
+            },
+            {
+              "from": "Margo",
+              "text": "still in the booth. dr imrie's behind the glass and the talkback mic is on, he hears every word I say in here. so I'm typing. he waved at me to put the phone away. I didn't"
+            },
+            {
+              "from": "Margo",
+              "text": "right ear first. I pressed for every beep, even ones he said are too quiet for a person to hear. then a catch trial, where he plays nothing to see if you press anyway. I pressed. I heard it"
+            },
+            {
+              "from": "Margo",
+              "text": "then stickers on my forehead and behind my ears. a test that reads the hearing nerve right off your brainstem. you can't fake it"
+            },
+            {
+              "from": "Margo",
+              "text": "nothing on the right. no response at all. he wants an MRI, but with no other symptoms he thinks I was born without the nerve. that ear may never have heard one single thing in my life"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Margo. You've made me play your right side for six years. You hold your phone to your right ear."
+            },
+            {
+              "from": "Margo",
+              "text": "so who's been telling me what people say on that side"
+            },
+            {
+              "from": "Margo",
+              "text": "he's redoing the right for my file. static in my left ear so the left can't help. his voice only comes in on the right now"
+            },
+            {
+              "from": "Margo",
+              "silence": 5
+            },
+            {
+              "from": "Dorrie",
+              "text": "Margo?"
+            },
+            {
+              "from": "Margo",
+              "text": "it said now. no beep, his hands weren't even moving. it said now. in my voice"
+            },
+            {
+              "from": "Dorrie",
+              "text": "You've never once read a text of mine wrong. This is the one way I can reach you that it can't get into."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Then tell him. Out loud, right now: there's a voice in your right ear.",
+              "next": "told"
+            },
+            {
+              "text": "Don't say a word in there. Type to me, only me. It can't touch what you read.",
+              "next": "typed"
+            }
+          ]
+        },
+        "told": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "I said it. out loud. there's a voice in my right ear"
+            },
+            {
+              "from": "Margo",
+              "text": "he answered, in the right. he says everybody hears their own voice in a booth this quiet. he says just keep pressing"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Is that what his face is saying?"
+            },
+            {
+              "from": "Margo",
+              "text": "no. he's standing up. he looks scared of me"
+            },
+            {
+              "from": "Margo",
+              "text": "it's never changed more than a word before. yours for mine"
+            },
+            {
+              "from": "Margo",
+              "text": "and the static in my left has a shape now. like shhh, with little words in it. it's never once changed anything on my left. only this hiss, because the hiss has no words of its own"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Get that noise out of your good ear."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Ask him to write it down and hold it to the glass. Paper it can't touch.",
+              "next": "paper"
+            },
+            {
+              "text": "Pull the headphones off and walk out. Wait in the lobby, I'm coming.",
+              "next": "lobby"
+            }
+          ]
+        },
+        "typed": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok. not a word"
+            },
+            {
+              "from": "Margo",
+              "text": "now. now. now. he's not playing anything, his hands are flat on the desk. it always sounds like whoever's on my right. in here that's nobody. so it's me"
+            },
+            {
+              "from": "Margo",
+              "text": "it says you play my right so you don't have to hear me",
+              "deleted": 3
+            },
+            {
+              "from": "Dorrie",
+              "text": "What did you delete?"
+            },
+            {
+              "from": "Margo",
+              "text": "something it said about you. I'm pretty sure it's not true"
+            },
+            {
+              "from": "Margo",
+              "text": "and the static in my left has a shape now. like shhh, with little words in it. it's never once changed anything on my left. only this hiss, because the hiss has no words of its own"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Get that noise out of your good ear."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Then type me every word it says. I was there for all of it. I'll tell you which ones are lies.",
+              "next": "listen"
+            },
+            {
+              "text": "Knock on the glass. Get him to write to you instead of talking.",
+              "next": "paper"
+            }
+          ]
+        },
+        "paper": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "he's at the window. I pointed at my right ear and shook my head. he's tapping the glass with his pen",
+              "knock": 2
+            },
+            {
+              "from": "Margo",
+              "text": "clipboard. YOUR RIGHT EAR HAS NO NERVE RESPONSE. WHATEVER YOU HEAR ON THE RIGHT IS NOT COMING FROM THE EAR."
+            },
+            {
+              "from": "Margo",
+              "text": "next page. I CAN FIT A CROS AID TODAY. A MIC ON YOUR RIGHT EAR SENDS RIGHT-SIDE SOUND INTO YOUR LEFT EAR. REAL SOUND."
+            },
+            {
+              "from": "Margo",
+              "text": "last page. OR 2 MORE MINUTES OF MASKING AND THE RIGHT EAR IS ON RECORD."
+            },
+            {
+              "from": "Margo",
+              "text": "if it's on record nobody gets to say I made it up. not my boss. not me, next year"
+            },
+            {
+              "from": "Margo",
+              "text": "the cros puts real voices in my left. real words. it can't change those. but it'll be right there next to them"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Whichever you pick, I'll stand wherever you tell me."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Let him fit it. Real sound from your right, in your good ear.",
+              "next": "crossover"
+            },
+            {
+              "text": "Two minutes. Get it on record first, then we deal with it.",
+              "next": "white_noise"
+            }
+          ]
+        },
+        "listen": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok. typing all of it"
+            },
+            {
+              "from": "Margo",
+              "text": "it says you called this morning and told me don't bother coming"
+            },
+            {
+              "from": "Dorrie",
+              "text": "I said take your time, we'll warm up. You had the phone on your right ear."
+            },
+            {
+              "from": "Margo",
+              "text": "it says march was your fault"
+            },
+            {
+              "from": "Dorrie",
+              "text": "It was my ball. I yelled MINE. I said sorry twice anyway."
+            },
+            {
+              "from": "Margo",
+              "text": "it says it's been on my right since the day I was born. you've had six years. it says it's the only one who's always been there"
+            },
+            {
+              "from": "Margo",
+              "text": "dorrie the static's saying it too. little words in my left. it's in both now"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Stop typing it. Knock till he comes in and takes those headphones off you.",
+              "next": "crossover"
+            },
+            {
+              "text": "Keep going. Every word. We need to know what it is.",
+              "next": "white_noise"
+            }
+          ]
+        },
+        "lobby": {
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "headphones off. walked out. he was saying something behind me and I didn't stop"
+            },
+            {
+              "from": "Margo",
+              "text": "lobby. two old men and a cooking show on the tv. the static's gone. everything sounds normal again"
+            },
+            {
+              "from": "Margo",
+              "text": "the receptionist just leaned over on my right and said your friend called, she says don't wait for her"
+            },
+            {
+              "from": "Dorrie",
+              "text": "I didn't call anybody. I'm driving, talking this into my phone. Twenty minutes out."
+            },
+            {
+              "from": "Margo",
+              "text": "I know. she looked up and smiled and said something. it wasn't that"
+            },
+            {
+              "from": "Margo",
+              "text": "and it heard me tell on it. don't call me. a phone's all hiss under the voice, and I'm not putting hiss in my good ear again"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Get away from anybody who can stand on your right."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Go out to your car and lock the doors. Nobody can be on your right in there.",
+              "next": "clear"
+            },
+            {
+              "text": "Stay inside. Corner chair, right side to the wall, so nothing can stand there.",
+              "next": "right_side"
+            }
+          ]
+        },
+        "crossover": {
+          "ending": "Crossover",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "headphones off. dr imrie's in here with me, writing everything down. he got the cros out of a drawer. one piece on each ear, the right one's only a mic"
+            },
+            {
+              "from": "Margo",
+              "text": "it's on"
+            },
+            {
+              "from": "Margo",
+              "text": "he stood on my right and said can you hear me. it came in my LEFT ear. his own voice. it's lower than I thought it was"
+            },
+            {
+              "from": "Margo",
+              "text": "everybody on my right has always sounded a little like me. I never knew"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Come to the courts. Play my right. I'll yell MINE so loud."
+            },
+            {
+              "from": "Margo",
+              "text": "in my car in the lot. the right side's still talking, all by itself now. it says turn around, she doesn't want you. it's my voice and I can tell. I'm coming to the courts anyway"
+            },
+            {
+              "from": "Margo",
+              "text": "it's never had to talk to me as itself before"
+            },
+            {
+              "from": "Margo",
+              "text": "I don't think it's ever going to stop"
+            }
+          ]
+        },
+        "white_noise": {
+          "ending": "White Noise",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok"
+            },
+            {
+              "from": "Margo",
+              "text": "the static isn't getting quieter. it's all words now. the whole hiss"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Margo, take them off. Now."
+            },
+            {
+              "from": "Margo",
+              "text": "off. it's still in my left. dr imrie came in smiling. he says my hearing's perfect, both ears. he says he was wrong about the nerve"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Did he write that down? Look at his mouth. Is it moving?"
+            },
+            {
+              "from": "Margo",
+              "text": "no. he's just looking at me. it's ok. it sounds like him. it sounds like everybody now"
+            },
+            {
+              "from": "Margo",
+              "text": "it says reading wears my eyes out. it says I should put the phone down for a while"
+            },
+            {
+              "from": "Margo",
+              "text": "it says you're the only one it can't hear"
+            }
+          ]
+        },
+        "clear": {
+          "ending": "Clear",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok. outside. the lot's full and nobody's on my right. it's quiet. first time all morning"
+            },
+            {
+              "from": "Margo",
+              "text": "my car's in the far row, by the palo verdes"
+            },
+            {
+              "from": "Margo",
+              "text": "something's beeping. I can't tell where. then on my right, in my voice: clear"
+            },
+            {
+              "from": "Margo",
+              "text": "a man just yanked me back by my bag. a delivery truck, backing up, right there. on my right"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Are you hurt??"
+            },
+            {
+              "from": "Margo",
+              "text": "no. I'm on the curb. forty years of crossing streets and it always told me where things were. that's why I never knew. there's nothing coming now and it keeps saying clear"
+            },
+            {
+              "from": "Dorrie",
+              "text": "Stay on that curb. Ten minutes."
+            },
+            {
+              "from": "Margo",
+              "text": "the man who grabbed me is still standing on my right. I can see his mouth say are you ok. I hear go ahead. it's clear"
+            }
+          ]
+        },
+        "right_side": {
+          "ending": "Right Side",
+          "messages": [
+            {
+              "from": "Margo",
+              "text": "ok. corner chair. wall on my right. nobody can stand there"
+            },
+            {
+              "from": "Margo",
+              "text": "it's been fifteen minutes. just the tv on my left. normal sound. this is so quiet"
+            },
+            {
+              "from": "Margo",
+              "text": "it's talking again. nobody's on my right, so it's using me. it doesn't even sound like a voice anymore. it sounds like thinking"
+            },
+            {
+              "from": "Dorrie",
+              "text": "What's it thinking?"
+            },
+            {
+              "from": "Margo",
+              "text": "that I'm tired. that I'd like to quit playing. that you only put up with me"
+            },
+            {
+              "from": "Dorrie",
+              "text": "That's it, not you. I'm in the lot."
+            },
+            {
+              "from": "Margo",
+              "text": "dorrie I was wrong about all of it. it's just me. it's always been me, thinking on that side"
+            },
+            {
+              "from": "Margo",
+              "text": "come in. I moved to the middle chair. you'll have to sit on my right. it's always been your side"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Margo",
+          "text": "dorrie. in march, when I took your paddle to the eye. what did you yell right before? the exact word"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Aren't you in the hearing booth? I yelled MINE. Same as always."
+        },
+        {
+          "from": "Margo",
+          "text": "I heard yours. for six months I've told everybody you yelled yours"
+        },
+        {
+          "from": "Dorrie",
+          "text": "I know. I let it go. You had a black eye."
+        },
+        {
+          "from": "Margo",
+          "text": "still in the booth. dr imrie's behind the glass and the talkback mic is on, he hears every word I say in here. so I'm typing. he waved at me to put the phone away. I didn't"
+        },
+        {
+          "from": "Margo",
+          "text": "right ear first. I pressed for every beep, even ones he said are too quiet for a person to hear. then a catch trial, where he plays nothing to see if you press anyway. I pressed. I heard it"
+        },
+        {
+          "from": "Margo",
+          "text": "then stickers on my forehead and behind my ears. a test that reads the hearing nerve right off your brainstem. you can't fake it"
+        },
+        {
+          "from": "Margo",
+          "text": "nothing on the right. no response at all. he wants an MRI, but with no other symptoms he thinks I was born without the nerve. that ear may never have heard one single thing in my life"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Margo. You've made me play your right side for six years. You hold your phone to your right ear."
+        },
+        {
+          "from": "Margo",
+          "text": "so who's been telling me what people say on that side"
+        },
+        {
+          "from": "Margo",
+          "text": "he's redoing the right for my file. static in my left ear so the left can't help. his voice only comes in on the right now"
+        },
+        {
+          "from": "Margo",
+          "silence": 5
+        },
+        {
+          "from": "Dorrie",
+          "text": "Margo?"
+        },
+        {
+          "from": "Margo",
+          "text": "it said now. no beep, his hands weren't even moving. it said now. in my voice"
+        },
+        {
+          "from": "Dorrie",
+          "text": "You've never once read a text of mine wrong. This is the one way I can reach you that it can't get into."
+        },
+        {
+          "from": "Dorrie",
+          "text": "Then tell him. Out loud, right now: there's a voice in your right ear."
+        },
+        {
+          "from": "Margo",
+          "text": "I said it. out loud. there's a voice in my right ear"
+        },
+        {
+          "from": "Margo",
+          "text": "he answered, in the right. he says everybody hears their own voice in a booth this quiet. he says just keep pressing"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Is that what his face is saying?"
+        },
+        {
+          "from": "Margo",
+          "text": "no. he's standing up. he looks scared of me"
+        },
+        {
+          "from": "Margo",
+          "text": "it's never changed more than a word before. yours for mine"
+        },
+        {
+          "from": "Margo",
+          "text": "and the static in my left has a shape now. like shhh, with little words in it. it's never once changed anything on my left. only this hiss, because the hiss has no words of its own"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Get that noise out of your good ear."
+        },
+        {
+          "from": "Dorrie",
+          "text": "Ask him to write it down and hold it to the glass. Paper it can't touch."
+        },
+        {
+          "from": "Margo",
+          "text": "he's at the window. I pointed at my right ear and shook my head. he's tapping the glass with his pen",
+          "knock": 2
+        },
+        {
+          "from": "Margo",
+          "text": "clipboard. YOUR RIGHT EAR HAS NO NERVE RESPONSE. WHATEVER YOU HEAR ON THE RIGHT IS NOT COMING FROM THE EAR."
+        },
+        {
+          "from": "Margo",
+          "text": "next page. I CAN FIT A CROS AID TODAY. A MIC ON YOUR RIGHT EAR SENDS RIGHT-SIDE SOUND INTO YOUR LEFT EAR. REAL SOUND."
+        },
+        {
+          "from": "Margo",
+          "text": "last page. OR 2 MORE MINUTES OF MASKING AND THE RIGHT EAR IS ON RECORD."
+        },
+        {
+          "from": "Margo",
+          "text": "if it's on record nobody gets to say I made it up. not my boss. not me, next year"
+        },
+        {
+          "from": "Margo",
+          "text": "the cros puts real voices in my left. real words. it can't change those. but it'll be right there next to them"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Whichever you pick, I'll stand wherever you tell me."
+        },
+        {
+          "from": "Dorrie",
+          "text": "Let him fit it. Real sound from your right, in your good ear."
+        },
+        {
+          "from": "Margo",
+          "text": "headphones off. dr imrie's in here with me, writing everything down. he got the cros out of a drawer. one piece on each ear, the right one's only a mic"
+        },
+        {
+          "from": "Margo",
+          "text": "it's on"
+        },
+        {
+          "from": "Margo",
+          "text": "he stood on my right and said can you hear me. it came in my LEFT ear. his own voice. it's lower than I thought it was"
+        },
+        {
+          "from": "Margo",
+          "text": "everybody on my right has always sounded a little like me. I never knew"
+        },
+        {
+          "from": "Dorrie",
+          "text": "Come to the courts. Play my right. I'll yell MINE so loud."
+        },
+        {
+          "from": "Margo",
+          "text": "in my car in the lot. the right side's still talking, all by itself now. it says turn around, she doesn't want you. it's my voice and I can tell. I'm coming to the courts anyway"
+        },
+        {
+          "from": "Margo",
+          "text": "it's never had to talk to me as itself before"
+        },
+        {
+          "from": "Margo",
+          "text": "I don't think it's ever going to stop"
+        }
+      ]
+    }
+  ]
+}
