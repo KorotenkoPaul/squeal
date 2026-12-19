@@ -5,6 +5,7 @@
  "genre": "thriller",
  "fear": 4,
  "description": "Aaron reçoit des messages affolés de Jenna, une fille qu'il ne connaît pas et qui affirme être retenue prisonnière, enfermée dans un cercueil enterré. Elle le supplie de l'aider.",
+ "interactive": true,
  "parts": [
   {
    "prologue": "Le numéro d'Aaron appartenait autrefois à quelqu'un d'autre. Il reçoit encore parfois des messages destinés à un inconnu — mauvaises commandes, vœux d'anniversaire. Celui de ce soir dit seulement : aide-moi.",
@@ -12,15 +13,29 @@
    "right": "Aaron",
    "wallpaper": [
     "cross",
-    "flower",
     "moon",
     "train",
-    "phone",
-    "clock",
-    "question",
-    "candle",
-    "star"
+    "phone"
    ],
+   "wallpaperEndings": {
+    "darling": [
+     "candle",
+     "flower"
+    ],
+    "loose_soil": [
+     "rock",
+     "hourglass"
+    ],
+    "take_me": [
+     "car",
+     "wind"
+    ],
+    "wrong_number": [
+     "sms",
+     "star"
+    ]
+   },
+   "start": "start",
    "messages": [
     {
      "from": "Jenna",
@@ -61,6 +76,18 @@
     {
      "from": "Aaron",
      "text": "Je ne sais même pas qui tu es !"
+    },
+    {
+     "from": "Aaron",
+     "text": "Si tu cherches Nate, ce n'est plus son numéro. Je l'ai depuis août."
+    },
+    {
+     "from": "Jenna",
+     "text": "Nate ?"
+    },
+    {
+     "from": "Aaron",
+     "text": "Pas Nate. Sa mère écrit encore à ce numéro la nuit. Elle lui demande de rentrer."
     },
     {
      "from": "Jenna",
@@ -131,6 +158,10 @@
      "text": "Ils m'ont enterrée, oui. Et je ne sais pas pourquoi."
     },
     {
+     "from": "Jenna",
+     "text": "Il faisait si chaud dehors. Tout le monde était en noir, et il faisait si chaud."
+    },
+    {
      "from": "Aaron",
      "text": "Tu essaies de m'arnaquer ?"
     },
@@ -149,6 +180,10 @@
     {
      "from": "Jenna",
      "text": "PAR PITIÉ !"
+    },
+    {
+     "from": "Jenna",
+     "text": "Quand tu m'auras sortie, je rentre avec toi. Je ne reste plus jamais seule ici."
     },
     {
      "from": "Aaron",
@@ -181,6 +216,22 @@
     {
      "from": "Jenna",
      "text": "Je ne sais pas trop."
+    },
+    {
+     "from": "Aaron",
+     "text": "Tu peux pas plutôt m'appeler ? Ça prend une éternité."
+    },
+    {
+     "from": "Jenna",
+     "text": "Ça n'appelle pas. Seuls les messages passent."
+    },
+    {
+     "from": "Jenna",
+     "text": "Et la batterie affiche 3 % depuis le début."
+    },
+    {
+     "from": "Aaron",
+     "text": "Les batteries, ça marche pas comme ça."
     },
     {
      "from": "Aaron",
@@ -248,6 +299,10 @@
     },
     {
      "from": "Aaron",
+     "text": "Ok, j'y suis. La seule autre voiture du parking est couverte de feuilles. Comme si elle n'avait pas bougé depuis des mois."
+    },
+    {
+     "from": "Aaron",
      "text": "Comment je suis censé te trouver ?"
     },
     {
@@ -277,6 +332,14 @@
     {
      "from": "Aaron",
      "text": "Ok. J’ai trouvé une pelle près de la cabane du gardien."
+    },
+    {
+     "from": "Aaron",
+     "text": "Il y a un panneau sur la porte de la cabane. NE PAS ENTRER DANS LES FOSSES OUVERTES. RISQUE D'EFFONDREMENT."
+    },
+    {
+     "from": "Jenna",
+     "text": "Ça ira. Dépêche-toi."
     },
     {
      "from": "Jenna",
@@ -325,6 +388,26 @@
     {
      "from": "Jenna",
      "text": "Je t'entends ! Dieu merci, tu es là !"
+    },
+    {
+     "from": "Aaron",
+     "text": "Il y a une basket dans la terre. Encore lacée."
+    },
+    {
+     "from": "Jenna",
+     "text": "T'arrête pas. Nate s'est arrêté."
+    },
+    {
+     "from": "Aaron",
+     "text": "Nate ? Le gars à qui appartenait ce numéro ? Il est venu ICI ?"
+    },
+    {
+     "from": "Jenna",
+     "text": "S'il te plaît, continue de creuser."
+    },
+    {
+     "from": "Aaron",
+     "text": "Les bords n'arrêtent pas de s'effondrer. J'en ai presque jusqu'à la taille."
     },
     {
      "from": "Aaron",
@@ -418,7 +501,915 @@
      "from": "Aaron",
      "text": "Tu es vraiment, vraiment morte."
     }
-   ]
+   ],
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Jenna",
+       "text": "Aide-moi"
+      },
+      {
+       "from": "Aaron",
+       "text": "Je crois que tu t'es trompée de numéro."
+      },
+      {
+       "from": "Jenna",
+       "text": "S'il te plaît, aide-moi."
+      },
+      {
+       "from": "Aaron",
+       "text": "Sérieux, tu t'es trompée de numéro."
+      },
+      {
+       "from": "Jenna",
+       "text": "Je suis coincée, j'ai besoin d'aide."
+      },
+      {
+       "from": "Aaron",
+       "text": "Tu voulais écrire à qui ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "J'ai juste besoin d'aide, c'est tout !"
+      },
+      {
+       "from": "Aaron",
+       "text": "Tu t'es trompée."
+      },
+      {
+       "from": "Jenna",
+       "text": "S'il te plaît !"
+      },
+      {
+       "from": "Aaron",
+       "text": "Je ne sais même pas qui tu es !"
+      },
+      {
+       "from": "Aaron",
+       "text": "Si tu cherches Nate, ce n'est plus son numéro. Je l'ai depuis août."
+      },
+      {
+       "from": "Jenna",
+       "text": "Nate ?"
+      },
+      {
+       "from": "Aaron",
+       "text": "Pas Nate. Sa mère écrit encore à ce numéro la nuit. Elle lui demande de rentrer."
+      },
+      {
+       "from": "Jenna",
+       "text": "Il faut que tu m'aides à sortir d'ici !"
+      },
+      {
+       "from": "Aaron",
+       "text": "Sortir d'où ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Ils m'ont enterrée !"
+      },
+      {
+       "from": "Aaron",
+       "text": "Qui t'a enterrée ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Ces gens… ils m'ont enterrée."
+      },
+      {
+       "from": "Aaron",
+       "text": "Enterrée où ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Je ne sais pas. Sous terre."
+      },
+      {
+       "from": "Aaron",
+       "text": "Comment tu peux m'écrire, alors ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Je suis dans une boîte."
+      },
+      {
+       "from": "Aaron",
+       "text": "Ils t'ont mise dans une boîte ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Genre un cercueil."
+      },
+      {
+       "from": "Aaron",
+       "text": "Tu es dans un cercueil ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Je suis dans un cercueil."
+      },
+      {
+       "from": "Aaron",
+       "text": "Qui ferait un truc pareil ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Je ne sais pas qui c'était."
+      },
+      {
+       "from": "Aaron",
+       "text": "Et ils t'ont enterrée comme ça, au hasard."
+      },
+      {
+       "from": "Jenna",
+       "text": "Ils m'ont enterrée, oui. Et je ne sais pas pourquoi."
+      },
+      {
+       "from": "Jenna",
+       "text": "Il faisait si chaud dehors. Tout le monde était en noir, et il faisait si chaud."
+      },
+      {
+       "from": "Aaron",
+       "text": "Tu essaies de m'arnaquer ?"
+      },
+      {
+       "from": "Aaron",
+       "text": "C'est une sorte de blague ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Je suis coincée ici."
+      },
+      {
+       "from": "Jenna",
+       "text": "Tu es mon seul espoir !"
+      },
+      {
+       "from": "Jenna",
+       "text": "PAR PITIÉ !"
+      },
+      {
+       "from": "Jenna",
+       "text": "Quand tu m'auras sortie, je rentre avec toi. Je ne reste plus jamais seule ici."
+      },
+      {
+       "from": "Aaron",
+       "text": "Bon, et je suis censé faire quoi ?"
+      },
+      {
+       "from": "Aaron",
+       "text": "Et d'abord, tu es où ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Sous terre."
+      },
+      {
+       "from": "Aaron",
+       "text": "Non, je veux dire où, sous terre."
+      },
+      {
+       "from": "Aaron",
+       "text": "Genre, dans quel cimetière ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Je ne sais pas."
+      },
+      {
+       "from": "Aaron",
+       "text": "Alors comment je suis censé t'aider ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Je ne sais pas trop."
+      },
+      {
+       "from": "Aaron",
+       "text": "Tu peux pas plutôt m'appeler ? Ça prend une éternité."
+      },
+      {
+       "from": "Jenna",
+       "text": "Ça n'appelle pas. Seuls les messages passent."
+      },
+      {
+       "from": "Jenna",
+       "text": "Et la batterie affiche 3 % depuis le début."
+      },
+      {
+       "from": "Aaron",
+       "text": "Les batteries, ça marche pas comme ça."
+      },
+      {
+       "from": "Aaron",
+       "text": "Tu es sûre que ce n'est pas une blague ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Ce n'est pas une blague."
+      },
+      {
+       "from": "Aaron",
+       "text": "Si je ne sais pas où tu es enterrée, je ne peux pas t'aider !"
+      },
+      {
+       "from": "Aaron",
+       "text": "Tu veux que j'appelle la police ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Non, ça ne servira à rien."
+      },
+      {
+       "from": "Jenna",
+       "text": "Je crois qu'il y a une voie ferrée près d'ici. J'entends des trains de temps en temps."
+      },
+      {
+       "from": "Aaron",
+       "text": "Il y a des trains ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Tu peux trouver un cimetière près d'une voie ferrée ?"
+      },
+      {
+       "from": "Aaron",
+       "text": "Comment ça ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Genre, sur une carte ?"
+      },
+      {
+       "from": "Aaron",
+       "text": "Je peux regarder, j'imagine."
+      },
+      {
+       "from": "Aaron",
+       "text": "On dirait qu'il y en a un, au nord de la ville."
+      },
+      {
+       "from": "Jenna",
+       "text": "Il faut que tu y ailles !"
+      },
+      {
+       "from": "Aaron",
+       "text": "Et que je fasse quoi ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Que tu me déterres ! Sauve-moi !"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Bon. J’y vais en voiture.",
+       "next": "drive"
+      },
+      {
+       "text": "Dis-moi d'abord ton nom complet. Si c'est vrai, quelqu'un te cherche déjà.",
+       "next": "name"
+      }
+     ]
+    },
+    "drive": {
+     "messages": [
+      {
+       "from": "Aaron",
+       "text": "Ok, j'y suis. La seule autre voiture du parking est couverte de feuilles. Comme si elle n'avait pas bougé depuis des mois."
+      },
+      {
+       "from": "Aaron",
+       "text": "Comment je suis censé te trouver ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Regarde autour de toi"
+      },
+      {
+       "from": "Aaron",
+       "text": "Je ne sais même pas ce que je cherche !"
+      },
+      {
+       "from": "Jenna",
+       "text": "Cherche une tombe fraîchement creusée"
+      },
+      {
+       "from": "Aaron",
+       "text": "Je n'ai pas de pelle."
+      },
+      {
+       "from": "Jenna",
+       "text": "Continue de chercher…"
+      },
+      {
+       "from": "Jenna",
+       "text": "Il y en a toujours une qui traîne."
+      },
+      {
+       "from": "Aaron",
+       "text": "Ok. J’ai trouvé une pelle près de la cabane du gardien."
+      },
+      {
+       "from": "Aaron",
+       "text": "Il y a un panneau sur la porte de la cabane. NE PAS ENTRER DANS LES FOSSES OUVERTES. RISQUE D'EFFONDREMENT."
+      },
+      {
+       "from": "Jenna",
+       "text": "Ça ira. Dépêche-toi."
+      },
+      {
+       "from": "Jenna",
+       "text": "Tu as trouvé la tombe ?"
+      },
+      {
+       "from": "Aaron",
+       "text": "Je crois."
+      },
+      {
+       "from": "Jenna",
+       "text": "Creuse."
+      },
+      {
+       "from": "Aaron",
+       "text": "Je ne crois pas, non. C'est un cimetière."
+      },
+      {
+       "from": "Jenna",
+       "text": "S'il te plaît, creuse ! Je ne crois pas que je vais tenir."
+      },
+      {
+       "from": "Aaron",
+       "text": "Je vais chercher la police."
+      },
+      {
+       "from": "Jenna",
+       "text": "Je serai morte d'ici là."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ok, d'accord. Je creuse.",
+       "next": "dig"
+      },
+      {
+       "text": "Attends. Il y a une pierre tombale en haut. Je la lis d'abord.",
+       "next": "marker"
+      }
+     ]
+    },
+    "dig": {
+     "messages": [
+      {
+       "from": "Aaron",
+       "text": "Mais dès que la police arrive, je me tire."
+      },
+      {
+       "from": "Jenna",
+       "text": "Tu creuses ?"
+      },
+      {
+       "from": "Aaron",
+       "text": "Je creuse. la terre est meuble, comme si quelqu’un l’avait déjà creusée."
+      },
+      {
+       "from": "Jenna",
+       "text": "Je t'entends ! Dieu merci, tu es là !"
+      },
+      {
+       "from": "Aaron",
+       "text": "Il y a une basket dans la terre. Encore lacée."
+      },
+      {
+       "from": "Jenna",
+       "text": "T'arrête pas. Nate s'est arrêté."
+      },
+      {
+       "from": "Aaron",
+       "text": "Nate ? Le gars à qui appartenait ce numéro ? Il est venu ICI ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "S'il te plaît, continue de creuser."
+      },
+      {
+       "from": "Aaron",
+       "text": "Les bords n'arrêtent pas de s'effondrer. J'en ai presque jusqu'à la taille."
+      },
+      {
+       "from": "Aaron",
+       "text": "Tu as entendu ça ? Je viens d'atteindre le cercueil."
+      },
+      {
+       "from": "Jenna",
+       "text": "Ouvre-le."
+      },
+      {
+       "from": "Aaron",
+       "text": "Ouvrir un cercueil ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Je suis coincée là-dedans !"
+      },
+      {
+       "from": "Jenna",
+       "text": "Il faut que tu me fasses sortir !"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ok, ok. Je le fais.",
+       "next": "darling"
+      },
+      {
+       "text": "Non. Je sors avant que ça s'effondre. Après, j'appelle la mère de Nate.",
+       "next": "wrong_number"
+      }
+     ]
+    },
+    "marker": {
+     "messages": [
+      {
+       "from": "Aaron",
+       "text": "Jenna Marsh."
+      },
+      {
+       "from": "Aaron",
+       "text": "C'est écrit que tu es morte il y a deux ans. En juin."
+      },
+      {
+       "from": "Jenna",
+       "text": "C'est pas moi."
+      },
+      {
+       "from": "Jenna",
+       "text": "Je suis LÀ. Je te parle."
+      },
+      {
+       "from": "Aaron",
+       "text": "La pierre est vieille mais la terre est fraîche. Quelqu'un a creusé ici. Il n'y a pas longtemps."
+      },
+      {
+       "from": "Jenna",
+       "text": "Nate."
+      },
+      {
+       "from": "Jenna",
+       "text": "Nate est venu au printemps. Il creusait exactement là où tu es."
+      },
+      {
+       "from": "Aaron",
+       "text": "Nate ? Le gars à qui appartenait ce numéro ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Il venait toujours quand je lui écrivais."
+      },
+      {
+       "from": "Aaron",
+       "text": "Il est où, maintenant ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Toujours là. Il est devenu tout silencieux."
+      },
+      {
+       "from": "Aaron",
+       "text": "La voiture sur le parking. C'est la sienne, hein."
+      },
+      {
+       "from": "Jenna",
+       "text": "Ouvre et regarde-moi. Si je suis morte comme tu dis, j'arrête de t'écrire. Promis."
+      },
+      {
+       "from": "Jenna",
+       "text": "S'il te plaît. Personne ne regarde jamais."
+      }
+     ],
+     "choices": [
+      {
+       "text": "D'accord. Je l'ouvre. Pour que tu voies.",
+       "next": "take_me"
+      },
+      {
+       "text": "Si Nate est là-dessous, je le sors de là.",
+       "next": "loose_soil"
+      }
+     ]
+    },
+    "name": {
+     "messages": [
+      {
+       "from": "Jenna",
+       "text": "Jenna."
+      },
+      {
+       "from": "Aaron",
+       "text": "Nom complet."
+      },
+      {
+       "from": "Jenna",
+       "text": "Jenna Marsh. Dépêche-toi, s'il te plaît."
+      },
+      {
+       "from": "Aaron",
+       "text": "Ok. Je te cherche."
+      },
+      {
+       "from": "Jenna",
+       "text": "J'ai du mal à respirer."
+      },
+      {
+       "from": "Aaron",
+       "text": "Il y a un avis de décès."
+      },
+      {
+       "from": "Aaron",
+       "text": "Jenna Marsh, 19 ans. Il y a deux ans, en juin."
+      },
+      {
+       "from": "Jenna",
+       "text": "Non."
+      },
+      {
+       "from": "Aaron",
+       "text": "Enterrée au cimetière de Northside. Près des voies."
+      },
+      {
+       "from": "Jenna",
+       "text": "C'est quelqu'un d'autre."
+      },
+      {
+       "from": "Aaron",
+       "text": "« Elle laisse ses parents et son petit ami, Nate Ortiz. »"
+      },
+      {
+       "from": "Aaron",
+       "text": "Nate. C'était le numéro de Nate."
+      },
+      {
+       "from": "Jenna",
+       "text": "Nate venait toujours quand je lui écrivais."
+      },
+      {
+       "from": "Jenna",
+       "text": "Il est venu au printemps. Il creusait. Et puis il est devenu tout silencieux."
+      },
+      {
+       "from": "Aaron",
+       "text": "Sa mère dit qu'il a disparu depuis avril."
+      },
+      {
+       "from": "Jenna",
+       "text": "Alors viens. Tu le trouveras. Il est juste à côté de moi."
+      }
+     ],
+     "choices": [
+      {
+       "text": "J'y vais. Quelqu'un doit retrouver Nate.",
+       "next": "for_nate"
+      },
+      {
+       "text": "Je ne m'approche pas de cette tombe.",
+       "next": "home"
+      }
+     ]
+    },
+    "for_nate": {
+     "messages": [
+      {
+       "from": "Aaron",
+       "text": "Je suis au cimetière."
+      },
+      {
+       "from": "Aaron",
+       "text": "Il y a une autre voiture sur le parking. Couverte de feuilles."
+      },
+      {
+       "from": "Jenna",
+       "text": "Celle de Nate."
+      },
+      {
+       "from": "Aaron",
+       "text": "J'ai trouvé ta tombe. La terre dessus est fraîche."
+      },
+      {
+       "from": "Aaron",
+       "text": "Il y a un panneau sur la cabane. NE PAS ENTRER DANS LES FOSSES OUVERTES. RISQUE D'EFFONDREMENT."
+      },
+      {
+       "from": "Jenna",
+       "text": "Il est du côté gauche. Juste à côté de moi."
+      },
+      {
+       "from": "Aaron",
+       "text": "Il y a une basket qui dépasse de la terre. Encore lacée."
+      },
+      {
+       "from": "Jenna",
+       "text": "Tu vois ? Creuse."
+      },
+      {
+       "from": "Aaron",
+       "text": "Le sol est mou. Il s'enfonce quand je marche dessus."
+      },
+      {
+       "from": "Jenna",
+       "text": "Dépêche-toi. Avant qu'il fasse jour."
+      }
+     ],
+     "choices": [
+      {
+       "text": "D'accord. Je creuse. Juste jusqu'à ce que je le trouve.",
+       "next": "loose_soil"
+      },
+      {
+       "text": "Non. J'envoie une photo à sa mère. Elle viendra avec du monde.",
+       "next": "wrong_number"
+      }
+     ]
+    },
+    "home": {
+     "messages": [
+      {
+       "from": "Aaron",
+       "text": "Je reste chez moi. Je suis désolé."
+      },
+      {
+       "from": "Jenna",
+       "text": "T'es comme tous les autres."
+      },
+      {
+       "from": "Jenna",
+       "text": "Il fait si froid ici."
+      },
+      {
+       "from": "Jenna",
+       "text": "Tu sais depuis combien de temps personne ne m'a regardée ?"
+      },
+      {
+       "from": "Aaron",
+       "text": "Dis-moi où est Nate. Sa mère a besoin de savoir."
+      },
+      {
+       "from": "Jenna",
+       "text": "Viens ouvrir mon couvercle. Regarde-moi. Si je suis morte comme tu dis, j'arrête de t'écrire. Promis."
+      },
+      {
+       "from": "Jenna",
+       "text": "Et je te dirai où est Nate."
+      },
+      {
+       "from": "Aaron",
+       "text": "Et sinon ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Alors je t'écris. Toutes les nuits. Comme je lui écrivais."
+      }
+     ],
+     "choices": [
+      {
+       "text": "D'accord. J'y vais et je l'ouvre. Et après, tu arrêtes.",
+       "next": "take_me"
+      },
+      {
+       "text": "Écris autant que tu veux. Je dis à sa mère quel cimetière.",
+       "next": "wrong_number"
+      }
+     ]
+    },
+    "darling": {
+     "messages": [
+      {
+       "from": "Jenna",
+       "text": "Merci mille fois."
+      },
+      {
+       "from": "Aaron",
+       "text": "Qu'est-ce qui se passe, là ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Comment ça ?"
+      },
+      {
+       "from": "Aaron",
+       "text": "J'ai ouvert le couvercle."
+      },
+      {
+       "from": "Jenna",
+       "text": "Non, tu ne l'as pas ouvert."
+      },
+      {
+       "from": "Aaron",
+       "text": "Si, je l'ai ouvert."
+      },
+      {
+       "from": "Aaron",
+       "text": "C'est un cadavre. Un corps en décomposition."
+      },
+      {
+       "from": "Jenna",
+       "text": "Tu as peut-être ouvert la mauvaise tombe."
+      },
+      {
+       "from": "Aaron",
+       "text": "Je n'ai pas ouvert la mauvaise tombe."
+      },
+      {
+       "from": "Jenna",
+       "text": "Comment tu le sais ?"
+      },
+      {
+       "from": "Aaron",
+       "text": "Parce qu'il y a quelque chose d'écrit sur le couvercle."
+      },
+      {
+       "from": "Jenna",
+       "text": "Écrit quoi ?"
+      },
+      {
+       "from": "Aaron",
+       "text": "« À notre chère Jenna. »"
+      },
+      {
+       "from": "Aaron",
+       "text": "Tu es morte."
+      },
+      {
+       "from": "Jenna",
+       "text": "Non, je suis coincée."
+      },
+      {
+       "from": "Aaron",
+       "text": "Je te regarde, là."
+      },
+      {
+       "from": "Aaron",
+       "text": "Tu es vraiment, vraiment morte."
+      }
+     ],
+     "ending": "À notre chère Jenna"
+    },
+    "take_me": {
+     "messages": [
+      {
+       "from": "Aaron",
+       "text": "C'est ouvert."
+      },
+      {
+       "from": "Aaron",
+       "text": "Tu es morte depuis longtemps, Jenna. Je suis désolé."
+      },
+      {
+       "from": "Jenna",
+       "text": "Oh."
+      },
+      {
+       "from": "Jenna",
+       "text": "Je vois le ciel."
+      },
+      {
+       "from": "Jenna",
+       "text": "Merci."
+      },
+      {
+       "from": "Aaron",
+       "text": "Alors c'est fini ? Tu arrêtes, maintenant ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "J'ai dit que j'arrêterais de t'écrire."
+      },
+      {
+       "from": "Aaron",
+       "text": "Ok. Je rentre."
+      },
+      {
+       "from": "Aaron",
+       "text": "Pourquoi il fait si froid ici ? Le chauffage est à fond."
+      },
+      {
+       "from": "Aaron",
+       "text": "Jenna ?"
+      },
+      {
+       "from": "Aaron",
+       "text": "Il y a de la terre sur le siège passager."
+      },
+      {
+       "from": "Aaron",
+       "text": "La ceinture est bouclée. Je ne l'ai pas bouclée."
+      }
+     ],
+     "ending": "Emmène-moi"
+    },
+    "loose_soil": {
+     "messages": [
+      {
+       "from": "Aaron",
+       "text": "Ok. Je creuse du côté gauche."
+      },
+      {
+       "from": "Aaron",
+       "text": "Il y a du tissu. Une manche de veste."
+      },
+      {
+       "from": "Jenna",
+       "text": "C'est celle de Nate. C'est moi qui lui ai offert cette veste."
+      },
+      {
+       "from": "Aaron",
+       "text": "J'appelle sa mère tout de su"
+      },
+      {
+       "from": "Aaron",
+       "text": "le mur s'est effondré"
+      },
+      {
+       "from": "Aaron",
+       "text": "jusqu'à la poitrine"
+      },
+      {
+       "from": "Jenna",
+       "text": "Aaron ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "Aaron ?"
+      },
+      {
+       "from": "Jenna",
+       "text": "C'est pas grave. Nate aussi est devenu silencieux."
+      },
+      {
+       "from": "Jenna",
+       "text": "Maintenant, vous êtes deux ici avec moi."
+      }
+     ],
+     "ending": "Terre meuble"
+    },
+    "wrong_number": {
+     "messages": [
+      {
+       "from": "Aaron",
+       "text": "Il fait jour."
+      },
+      {
+       "from": "Aaron",
+       "text": "J'ai appelé la mère de Nate. Puis le bureau du cimetière."
+      },
+      {
+       "from": "Aaron",
+       "text": "Ils l'ont trouvé ce matin. Juste à côté de toi, sous la terre meuble."
+      },
+      {
+       "from": "Jenna",
+       "text": "Je t'avais dit qu'il était là."
+      },
+      {
+       "from": "Jenna",
+       "text": "Il va venir me parler ?"
+      },
+      {
+       "from": "Aaron",
+       "text": "Non, Jenna."
+      },
+      {
+       "from": "Jenna",
+       "text": "Tu ne l'as pas ouvert."
+      },
+      {
+       "from": "Aaron",
+       "text": "Non."
+      },
+      {
+       "from": "Jenna",
+       "text": "D'accord."
+      },
+      {
+       "from": "Jenna",
+       "text": "Quelqu'un le fera. Il y en a toujours un."
+      },
+      {
+       "from": "Aaron",
+       "text": "Trois nuits maintenant. Rien. Je crois que c'est fini."
+      },
+      {
+       "from": "Jenna",
+       "text": "Aide-moi"
+      },
+      {
+       "from": "Aaron",
+       "text": "Je crois que tu t'es trompée de personne."
+      }
+     ],
+     "ending": "Mauvais numéro"
+    }
+   }
   }
  ]
 }

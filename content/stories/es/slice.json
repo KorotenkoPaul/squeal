@@ -1,336 +1,1045 @@
 {
-  "id": "slice",
-  "title": "Rebanado",
-  "author": "Rich Samuels",
-  "genre": "thriller",
-  "fear": 4,
-  "description": "Un asesino en serie le escribe a Colin para avisarle de que será su próxima víctima. Al principio Colin no se lo cree, pero el asesino parece saber demasiado sobre él… y sobre dónde está.",
-  "parts": [
+ "id": "slice",
+ "title": "Rebanado",
+ "author": "Rich Samuels",
+ "genre": "thriller",
+ "fear": 4,
+ "description": "Un asesino en serie le escribe a Colin para avisarle de que será su próxima víctima. Al principio Colin no se lo cree, pero el asesino parece saber demasiado sobre él… y sobre dónde está.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Colin hace la compra tarde, cuando el supermercado está casi vacío. Le gusta la tranquilidad. Nunca se ha fijado en la persona a la que también le gusta.",
+   "left": "Desconocido",
+   "right": "Colin",
+   "wallpaper": [
+    "cart",
+    "moon",
+    "phone",
+    "clock"
+   ],
+   "wallpaperEndings": {
+    "off_bone": [
+     "car",
+     "apple"
+    ],
+    "nobody_home": [
+     "house",
+     "key"
+    ],
+    "walk_out": [
+     "bulb",
+     "question"
+    ],
+    "see": [
+     "people",
+     "lamp"
+    ]
+   },
+   "start": "start",
+   "messages": [
     {
-      "prologue": "Colin hace la compra tarde, cuando el supermercado está casi vacío. Le gusta la tranquilidad. Nunca se ha fijado en la persona a la que también le gusta.",
-      "left": "Desconocido",
-      "right": "Colin",
-      "wallpaper": [
-        "cart",
-        "apple",
-        "car",
-        "key",
-        "moon",
-        "phone",
-        "clock",
-        "lamp",
-        "question"
-      ],
-      "messages": [
-        {
-          "from": "Desconocido",
-          "text": "Eres mi próxima víctima."
-        },
-        {
-          "from": "Colin",
-          "text": "¿Qué? ¿Quién eres?"
-        },
-        {
-          "from": "Desconocido",
-          "text": "Eres el siguiente al que voy a cortar."
-        },
-        {
-          "from": "Colin",
-          "text": "Jack, ¿eres tú? Qué broma más tonta."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Esto no es una broma."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Voy a rebanarte en pedacitos diminutos."
-        },
-        {
-          "from": "Colin",
-          "text": "Muy gracioso."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Esto es muy serio."
-        },
-        {
-          "from": "Colin",
-          "text": "Sí, claro."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Se me da muy bien. Rebanar, digo."
-        },
-        {
-          "from": "Colin",
-          "text": "Seguro que sí JAJAJA"
-        },
-        {
-          "from": "Desconocido",
-          "text": "Solo estoy esperando el momento justo…"
-        },
-        {
-          "from": "Desconocido",
-          "text": "Y entonces empezaré mi trabajo."
-        },
-        {
-          "from": "Colin",
-          "text": "¿Tu trabajo?"
-        },
-        {
-          "from": "Desconocido",
-          "text": "Creía que ya lo habías entendido. Voy a rebanarte."
-        },
-        {
-          "from": "Colin",
-          "text": "Claro, en pedacitos diminutos."
-        },
-        {
-          "from": "Desconocido",
-          "text": "En el momento justo."
-        },
-        {
-          "from": "Colin",
-          "text": "¿Y cuándo es eso?"
-        },
-        {
-          "from": "Desconocido",
-          "text": "Lo sabré cuando lo vea."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Por ejemplo, no empezaría ahora mismo, mientras estás en el supermercado."
-        },
-        {
-          "from": "Desconocido",
-          "text": "bonita sudadera. el pasillo 4 te sienta bien."
-        },
-        {
-          "from": "Colin",
-          "text": "¿Me estás siguiendo?"
-        },
-        {
-          "from": "Desconocido",
-          "text": "Y la gasolinera de la que acabas de salir tenía demasiada gente."
-        },
-        {
-          "from": "Colin",
-          "text": "No deberías seguir a la gente."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Si Tom y Alan, tus compañeros de casa, no están, quizás lo haga cuando llegues."
-        },
-        {
-          "from": "Colin",
-          "text": "Ok, esto ya ha ido demasiado lejos. Jack, ¿eres tú?"
-        },
-        {
-          "from": "Desconocido",
-          "text": "No soy Jack."
-        },
-        {
-          "from": "Desconocido",
-          "text": "No me conoces."
-        },
-        {
-          "from": "Colin",
-          "text": "Si no te conozco, ¿por qué ibas a querer rebanarme?"
-        },
-        {
-          "from": "Desconocido",
-          "text": "Tienes pinta de necesitar que te rebanen."
-        },
-        {
-          "from": "Colin",
-          "text": "Eso es muy raro."
-        },
-        {
-          "from": "Desconocido",
-          "text": "¿En serio estás mirando la fruta y la verdura?"
-        },
-        {
-          "from": "Colin",
-          "text": "¿Cómo sabes eso?"
-        },
-        {
-          "from": "Desconocido",
-          "text": "La fruta y la verdura no están muy buenas, para que lo sepas."
-        },
-        {
-          "from": "Colin",
-          "text": "¿Dónde estás?"
-        },
-        {
-          "from": "Desconocido",
-          "text": "De todas formas, creo que has llenado demasiado el carrito."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Creo que ya has comprado suficiente comida por hoy."
-        },
-        {
-          "from": "Colin",
-          "text": "Esto empieza a ser molesto. Voy a llamar a la policía."
-        },
-        {
-          "from": "Desconocido",
-          "text": "¿Por qué miras a esa anciana? ¿Crees que podría ser ella?"
-        },
-        {
-          "from": "Desconocido",
-          "text": "JAJAJA"
-        },
-        {
-          "from": "Colin",
-          "text": "Podrías ser cualquiera."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Exacto."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Nunca me encontrarás."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Pero yo a ti sí JAJAJA"
-        },
-        {
-          "from": "Colin",
-          "text": "Si crees que me creo que eres un asesino en serie, te equivocas."
-        },
-        {
-          "from": "Desconocido",
-          "text": "No sé si «asesino en serie» sería la descripción correcta."
-        },
-        {
-          "from": "Desconocido",
-          "text": "No es buena idea pagar la compra con tarjeta de crédito."
-        },
-        {
-          "from": "Colin",
-          "text": "Deja de vigilarme."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Solo intento darte un pequeño consejo."
-        },
-        {
-          "from": "Colin",
-          "text": "¿Por qué, si vas a matarme?"
-        },
-        {
-          "from": "Desconocido",
-          "text": "¡La costumbre, supongo!"
-        },
-        {
-          "from": "Desconocido",
-          "text": "Llevas mucho rato en el supermercado."
-        },
-        {
-          "from": "Desconocido",
-          "text": "¿Te puedes creer que ya es de noche?"
-        },
-        {
-          "from": "Desconocido",
-          "text": "Me encanta esta época del año."
-        },
-        {
-          "from": "Colin",
-          "text": "Me alegro por ti."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Qué pena que no hayan encendido las luces del estacionamiento."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Bueno, qué pena para ti."
-        },
-        {
-          "from": "Colin",
-          "text": "¿Qué se supone que significa eso?"
-        },
-        {
-          "from": "Desconocido",
-          "text": "Bueno, para mí es bueno, obviamente"
-        },
-        {
-          "from": "Colin",
-          "text": "Obviamente."
-        },
-        {
-          "from": "Colin",
-          "text": "Mi coche tiene luces. No es que esté a oscuras del todo."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Cierto, pero aun así no puedes ver lo que podría salirte de la oscuridad."
-        },
-        {
-          "from": "Colin",
-          "text": "Tendré cuidado."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Esta noche ni siquiera hay luna."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Está muy, muy oscuro."
-        },
-        {
-          "from": "Colin",
-          "text": "Alguien lo va a ver."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Es un estacionamiento oscuro."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Y la verdad, no necesito tanto tiempo para hacer mi trabajo."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Y se nota que eres de esos a los que la carne se les desprende del hueso sin esfuerzo."
-        },
-        {
-          "from": "Colin",
-          "text": "¿Se nota?"
-        },
-        {
-          "from": "Desconocido",
-          "text": "Digamos que soy algo así como un experto."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Mira eso, ya casi llenaste el maletero con la compra. ¡Y todavía te queda más!"
-        },
-        {
-          "from": "Desconocido",
-          "text": "Seguramente puedes hacer un poco más de sitio… solo estírate hacia el fondo."
-        },
-        {
-          "from": "Colin",
-          "text": "Eso estoy haciendo."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Eso esperaba."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Justo lo que pensaba."
-        },
-        {
-          "from": "Desconocido",
-          "text": "Se desprende del hueso sin esfuerzo."
-        }
-      ]
+     "from": "Desconocido",
+     "text": "Eres mi próxima víctima."
+    },
+    {
+     "from": "Colin",
+     "text": "¿Qué? ¿Quién eres?"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Eres el siguiente al que voy a cortar."
+    },
+    {
+     "from": "Colin",
+     "text": "Jack, ¿eres tú? Qué broma más tonta."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Esto no es una broma."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Voy a rebanarte en pedacitos diminutos."
+    },
+    {
+     "from": "Colin",
+     "text": "Muy gracioso."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Esto es muy serio."
+    },
+    {
+     "from": "Colin",
+     "text": "Sí, claro."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Se me da muy bien. Rebanar, digo."
+    },
+    {
+     "from": "Colin",
+     "text": "Seguro que sí JAJAJA"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Solo estoy esperando el momento justo…"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Y entonces empezaré mi trabajo."
+    },
+    {
+     "from": "Colin",
+     "text": "¿Tu trabajo?"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Creía que ya lo habías entendido. Voy a rebanarte."
+    },
+    {
+     "from": "Colin",
+     "text": "Claro, en pedacitos diminutos."
+    },
+    {
+     "from": "Desconocido",
+     "text": "En el momento justo."
+    },
+    {
+     "from": "Colin",
+     "text": "¿Y cuándo es eso?"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Lo sabré cuando lo vea."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Por ejemplo, no empezaría ahora mismo, mientras estás en el supermercado."
+    },
+    {
+     "from": "Desconocido",
+     "text": "bonita sudadera. el pasillo 4 te sienta bien."
+    },
+    {
+     "from": "Colin",
+     "text": "¿Me estás siguiendo?"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Y la gasolinera de la que acabas de salir tenía demasiada gente."
+    },
+    {
+     "from": "Colin",
+     "text": "No deberías seguir a la gente."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Si Tom y Alan, tus compañeros de casa, no están, quizás lo haga cuando llegues."
+    },
+    {
+     "from": "Colin",
+     "text": "Ok, esto ya ha ido demasiado lejos. Jack, ¿eres tú?"
+    },
+    {
+     "from": "Desconocido",
+     "text": "No soy Jack."
+    },
+    {
+     "from": "Desconocido",
+     "text": "No me conoces."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Pero yo te conozco a ti. Los jueves Tom juega al billar y Alan trabaja hasta el cierre."
+    },
+    {
+     "from": "Colin",
+     "text": "Si no te conozco, ¿por qué ibas a querer rebanarme?"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Tienes pinta de necesitar que te rebanen."
+    },
+    {
+     "from": "Colin",
+     "text": "Eso es muy raro."
+    },
+    {
+     "from": "Desconocido",
+     "text": "¿En serio estás mirando la fruta y la verdura?"
+    },
+    {
+     "from": "Colin",
+     "text": "¿Cómo sabes eso?"
+    },
+    {
+     "from": "Desconocido",
+     "text": "La fruta y la verdura no están muy buenas, para que lo sepas."
+    },
+    {
+     "from": "Colin",
+     "text": "¿Dónde estás?"
+    },
+    {
+     "from": "Desconocido",
+     "text": "De todas formas, creo que has llenado demasiado el carrito."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Creo que ya has comprado suficiente comida por hoy."
+    },
+    {
+     "from": "Colin",
+     "text": "Esto empieza a ser molesto. Voy a llamar a la policía."
+    },
+    {
+     "from": "Desconocido",
+     "text": "¿Por qué miras a esa anciana? ¿Crees que podría ser ella?"
+    },
+    {
+     "from": "Desconocido",
+     "text": "JAJAJA"
+    },
+    {
+     "from": "Colin",
+     "text": "Podrías ser cualquiera."
+    },
+    {
+     "from": "Colin",
+     "text": "Hay como cinco personas en toda la tienda."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Exacto."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Nunca me encontrarás."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Pero yo a ti sí JAJAJA"
+    },
+    {
+     "from": "Colin",
+     "text": "Si crees que me creo que eres un asesino en serie, te equivocas."
+    },
+    {
+     "from": "Desconocido",
+     "text": "No sé si «asesino en serie» sería la descripción correcta."
+    },
+    {
+     "from": "Desconocido",
+     "text": "No es buena idea pagar la compra con tarjeta de crédito."
+    },
+    {
+     "from": "Colin",
+     "text": "Deja de vigilarme."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Solo intento darte un pequeño consejo."
+    },
+    {
+     "from": "Colin",
+     "text": "¿Por qué, si vas a matarme?"
+    },
+    {
+     "from": "Desconocido",
+     "text": "¡La costumbre, supongo!"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Llevas mucho rato en el supermercado."
+    },
+    {
+     "from": "Desconocido",
+     "text": "¿Te puedes creer que ya es de noche?"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Me encanta esta época del año."
+    },
+    {
+     "from": "Colin",
+     "text": "Me alegro por ti."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Qué pena que no hayan encendido las luces del estacionamiento."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Bueno, qué pena para ti."
+    },
+    {
+     "from": "Colin",
+     "text": "¿Qué se supone que significa eso?"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Bueno, para mí es bueno, obviamente"
+    },
+    {
+     "from": "Colin",
+     "text": "Obviamente."
+    },
+    {
+     "from": "Colin",
+     "text": "Mi coche tiene luces. No es que esté a oscuras del todo."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Cierto, pero aun así no puedes ver lo que podría salirte de la oscuridad."
+    },
+    {
+     "from": "Colin",
+     "text": "Tendré cuidado."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Esta noche ni siquiera hay luna."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Está muy, muy oscuro."
+    },
+    {
+     "from": "Colin",
+     "text": "Alguien lo va a ver."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Es un estacionamiento oscuro."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Y la verdad, no necesito tanto tiempo para hacer mi trabajo."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Y se nota que eres de esos a los que la carne se les desprende del hueso sin esfuerzo."
+    },
+    {
+     "from": "Colin",
+     "text": "¿Se nota?"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Digamos que soy algo así como un experto."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Mira eso, ya casi llenaste el maletero con la compra. ¡Y todavía te queda más!"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Seguramente puedes hacer un poco más de sitio… solo estírate hacia el fondo."
+    },
+    {
+     "from": "Colin",
+     "text": "Olvida el resto. Me subo al coche y me voy a casa."
+    },
+    {
+     "from": "Colin",
+     "text": "Estoy en casa. Puerta cerrada con llave. Cadena puesta."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Bien."
+    },
+    {
+     "from": "Colin",
+     "text": "La camioneta de Tom no está. No hay nadie."
+    },
+    {
+     "from": "Desconocido",
+     "text": "Jueves. Te lo dije."
+    },
+    {
+     "from": "Colin",
+     "text": "Estoy en mi cuarto. Puerta cerrada. No puedes entrar."
+    },
+    {
+     "from": "Desconocido",
+     "text": "La puerta de atrás no cierra del todo. ¿Lo sabías?"
+    },
+    {
+     "from": "Colin",
+     "text": "estás en la tienda"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Estaba."
+    },
+    {
+     "from": "Colin",
+     "text": "acaban de entrar unas luces al camino de entrada"
+    },
+    {
+     "from": "Colin",
+     "text": "se apagaron"
+    },
+    {
+     "from": "Desconocido",
+     "text": "Está muy, muy oscuro."
     }
-  ]
+   ],
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Desconocido",
+       "text": "Eres mi próxima víctima."
+      },
+      {
+       "from": "Colin",
+       "text": "¿Qué? ¿Quién eres?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Eres el siguiente al que voy a cortar."
+      },
+      {
+       "from": "Colin",
+       "text": "Jack, ¿eres tú? Qué broma más tonta."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Esto no es una broma."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Voy a rebanarte en pedacitos diminutos."
+      },
+      {
+       "from": "Colin",
+       "text": "Muy gracioso."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Esto es muy serio."
+      },
+      {
+       "from": "Colin",
+       "text": "Sí, claro."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Se me da muy bien. Rebanar, digo."
+      },
+      {
+       "from": "Colin",
+       "text": "Seguro que sí JAJAJA"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Solo estoy esperando el momento justo…"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Y entonces empezaré mi trabajo."
+      },
+      {
+       "from": "Colin",
+       "text": "¿Tu trabajo?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Creía que ya lo habías entendido. Voy a rebanarte."
+      },
+      {
+       "from": "Colin",
+       "text": "Claro, en pedacitos diminutos."
+      },
+      {
+       "from": "Desconocido",
+       "text": "En el momento justo."
+      },
+      {
+       "from": "Colin",
+       "text": "¿Y cuándo es eso?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Lo sabré cuando lo vea."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Por ejemplo, no empezaría ahora mismo, mientras estás en el supermercado."
+      },
+      {
+       "from": "Desconocido",
+       "text": "bonita sudadera. el pasillo 4 te sienta bien."
+      },
+      {
+       "from": "Colin",
+       "text": "¿Me estás siguiendo?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Y la gasolinera de la que acabas de salir tenía demasiada gente."
+      },
+      {
+       "from": "Colin",
+       "text": "No deberías seguir a la gente."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Si Tom y Alan, tus compañeros de casa, no están, quizás lo haga cuando llegues."
+      },
+      {
+       "from": "Colin",
+       "text": "Ok, esto ya ha ido demasiado lejos. Jack, ¿eres tú?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "No soy Jack."
+      },
+      {
+       "from": "Desconocido",
+       "text": "No me conoces."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Pero yo te conozco a ti. Los jueves Tom juega al billar y Alan trabaja hasta el cierre."
+      },
+      {
+       "from": "Colin",
+       "text": "Si no te conozco, ¿por qué ibas a querer rebanarme?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Tienes pinta de necesitar que te rebanen."
+      },
+      {
+       "from": "Colin",
+       "text": "Eso es muy raro."
+      },
+      {
+       "from": "Desconocido",
+       "text": "¿En serio estás mirando la fruta y la verdura?"
+      },
+      {
+       "from": "Colin",
+       "text": "¿Cómo sabes eso?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "La fruta y la verdura no están muy buenas, para que lo sepas."
+      },
+      {
+       "from": "Colin",
+       "text": "¿Dónde estás?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "De todas formas, creo que has llenado demasiado el carrito."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Creo que ya has comprado suficiente comida por hoy."
+      },
+      {
+       "from": "Colin",
+       "text": "Esto empieza a ser molesto. Voy a llamar a la policía."
+      },
+      {
+       "from": "Desconocido",
+       "text": "¿Por qué miras a esa anciana? ¿Crees que podría ser ella?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "JAJAJA"
+      },
+      {
+       "from": "Colin",
+       "text": "Podrías ser cualquiera."
+      },
+      {
+       "from": "Colin",
+       "text": "Hay como cinco personas en toda la tienda."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Exacto."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Nunca me encontrarás."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Pero yo a ti sí JAJAJA"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Si crees que me creo que eres un asesino en serie, te equivocas.",
+       "next": "checkout"
+      },
+      {
+       "text": "Ok. Voy a llamar a Tom para que venga por mí.",
+       "next": "call_tom"
+      }
+     ]
+    },
+    "checkout": {
+     "messages": [
+      {
+       "from": "Desconocido",
+       "text": "No sé si «asesino en serie» sería la descripción correcta."
+      },
+      {
+       "from": "Desconocido",
+       "text": "No es buena idea pagar la compra con tarjeta de crédito."
+      },
+      {
+       "from": "Colin",
+       "text": "Deja de vigilarme."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Solo intento darte un pequeño consejo."
+      },
+      {
+       "from": "Colin",
+       "text": "¿Por qué, si vas a matarme?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "¡La costumbre, supongo!"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Llevas mucho rato en el supermercado."
+      },
+      {
+       "from": "Desconocido",
+       "text": "¿Te puedes creer que ya es de noche?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Me encanta esta época del año."
+      },
+      {
+       "from": "Colin",
+       "text": "Me alegro por ti."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Qué pena que no hayan encendido las luces del estacionamiento."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Bueno, qué pena para ti."
+      },
+      {
+       "from": "Colin",
+       "text": "¿Qué se supone que significa eso?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Bueno, para mí es bueno, obviamente"
+      },
+      {
+       "from": "Colin",
+       "text": "Obviamente."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Mi coche tiene luces. No es que esté a oscuras del todo.",
+       "next": "lot"
+      },
+      {
+       "text": "Entonces me quedo adentro hasta que alguien las prenda.",
+       "next": "wait_inside"
+      }
+     ]
+    },
+    "call_tom": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "No contesta."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Te lo dije. Jueves. Su teléfono está boca abajo en una mesa de billar."
+      },
+      {
+       "from": "Colin",
+       "text": "¿Cómo sabes eso?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Yo presto atención. Tú no."
+      },
+      {
+       "from": "Colin",
+       "text": "Llamo a Alan."
+      },
+      {
+       "from": "Colin",
+       "text": "Buzón de voz."
+      },
+      {
+       "from": "Desconocido",
+       "text": "¿Ya miraste afuera? Las luces del estacionamiento siguen apagadas."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Y te estacionaste hasta el fondo, junto a los carritos."
+      },
+      {
+       "from": "Colin",
+       "text": "¿Cómo sabes dónde me estacioné?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Te lo dije. Soy muy bueno en esto."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Entonces me voy ahora mismo. Antes de que estés listo.",
+       "next": "drive_home"
+      },
+      {
+       "text": "Entonces me quedo aquí, donde hay luz.",
+       "next": "wait_inside"
+      }
+     ]
+    },
+    "lot": {
+     "messages": [
+      {
+       "from": "Desconocido",
+       "text": "Cierto, pero aun así no puedes ver lo que podría salirte de la oscuridad."
+      },
+      {
+       "from": "Colin",
+       "text": "Tendré cuidado."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Esta noche ni siquiera hay luna."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Está muy, muy oscuro."
+      },
+      {
+       "from": "Colin",
+       "text": "Alguien lo va a ver."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Es un estacionamiento oscuro."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Y la verdad, no necesito tanto tiempo para hacer mi trabajo."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Y se nota que eres de esos a los que la carne se les desprende del hueso sin esfuerzo."
+      },
+      {
+       "from": "Colin",
+       "text": "¿Se nota?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Digamos que soy algo así como un experto."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Mira eso, ya casi llenaste el maletero con la compra. ¡Y todavía te queda más!"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Seguramente puedes hacer un poco más de sitio… solo estírate hacia el fondo."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Eso estoy haciendo.",
+       "next": "off_bone"
+      },
+      {
+       "text": "Olvida el resto. Me subo al coche y me voy a casa.",
+       "next": "nobody_home"
+      }
+     ]
+    },
+    "wait_inside": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "Estoy junto a las puertas de entrada. Aquí hay mucha luz."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Cierran a las once."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Van a trapear a tu alrededor. Luego te pedirán que te vayas."
+      },
+      {
+       "from": "Colin",
+       "text": "Le pregunté a la cajera quién prende las luces del estacionamiento."
+      },
+      {
+       "from": "Colin",
+       "text": "Dice que el de los carritos. El interruptor está afuera, junto a los carritos."
+      },
+      {
+       "from": "Desconocido",
+       "text": "¿En serio?"
+      },
+      {
+       "from": "Colin",
+       "text": "Un tipo grande con chaleco naranja. Lleva toda la noche afuera."
+      },
+      {
+       "from": "Colin",
+       "text": "La cajera está contando su caja. Ella también se estaciona afuera."
+      },
+      {
+       "from": "Desconocido",
+       "text": "La cajera sabe tu nombre. El de los carritos conoce tu coche."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Pues pídele a uno de los dos que te acompañe afuera."
+      },
+      {
+       "from": "Desconocido",
+       "text": "¿Pero a cuál?"
+      }
+     ],
+     "choices": [
+      {
+       "text": "El de los carritos. Puede prender las luces y llevarme al coche.",
+       "next": "walk_out"
+      },
+      {
+       "text": "La cajera. Espero a que termine y salimos juntos.",
+       "next": "see"
+      }
+     ]
+    },
+    "drive_home": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "Dejo el carrito. Camino rápido."
+      },
+      {
+       "from": "Desconocido",
+       "text": "¿Sin tus compras?"
+      },
+      {
+       "from": "Colin",
+       "text": "Está tan oscuro aquí afuera."
+      },
+      {
+       "from": "Colin",
+       "text": "En el coche. Puertas cerradas."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Nada mal."
+      },
+      {
+       "from": "Colin",
+       "text": "Manejando. Nadie detrás de mí."
+      },
+      {
+       "from": "Desconocido",
+       "text": "¿Vas a casa? No hay nadie. Es jueves, ¿te acuerdas?"
+      },
+      {
+       "from": "Colin",
+       "text": "O voy al billar. Los jueves está lleno."
+      },
+      {
+       "from": "Desconocido",
+       "text": "¿Y luego qué? Algún día tienes que volver a casa."
+      }
+     ],
+     "choices": [
+      {
+       "text": "A casa. Cadena en la puerta. No pienso salir.",
+       "next": "nobody_home"
+      },
+      {
+       "text": "Al billar. Me quedo pegado a Tom hasta que se vaya.",
+       "next": "see"
+      }
+     ]
+    },
+    "off_bone": {
+     "messages": [
+      {
+       "from": "Desconocido",
+       "text": "Eso esperaba."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Justo lo que pensaba."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Se desprende del hueso sin esfuerzo."
+      }
+     ],
+     "ending": "Del hueso"
+    },
+    "nobody_home": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "Estoy en casa. Puerta cerrada con llave. Cadena puesta."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Bien."
+      },
+      {
+       "from": "Colin",
+       "text": "La camioneta de Tom no está. No hay nadie."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Jueves. Te lo dije."
+      },
+      {
+       "from": "Colin",
+       "text": "Estoy en mi cuarto. Puerta cerrada. No puedes entrar."
+      },
+      {
+       "from": "Desconocido",
+       "text": "La puerta de atrás no cierra del todo. ¿Lo sabías?"
+      },
+      {
+       "from": "Colin",
+       "text": "estás en la tienda"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Estaba."
+      },
+      {
+       "from": "Colin",
+       "text": "acaban de entrar unas luces al camino de entrada"
+      },
+      {
+       "from": "Colin",
+       "text": "se apagaron"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Está muy, muy oscuro."
+      }
+     ],
+     "ending": "No hay nadie en casa"
+    },
+    "walk_out": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "Dijo que sí. Va a prender las luces."
+      },
+      {
+       "from": "Colin",
+       "text": "Las luces siguen apagadas."
+      },
+      {
+       "from": "Colin",
+       "text": "Dice que el interruptor se traba. Me acompaña con su linterna."
+      },
+      {
+       "from": "Colin",
+       "text": "Él empuja mi carrito."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Qué caballero."
+      },
+      {
+       "from": "Colin",
+       "text": "No puedes hacer nada. No estoy solo."
+      },
+      {
+       "from": "Desconocido",
+       "text": "No, no lo estás."
+      },
+      {
+       "from": "Colin",
+       "text": "espera"
+      },
+      {
+       "from": "Colin",
+       "text": "le di a enviar y le vibró el bolsillo"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Hola, Colin."
+      }
+     ],
+     "ending": "Te acompaño afuera"
+    },
+    "see": {
+     "messages": [
+      {
+       "from": "Desconocido",
+       "text": "Esta noche no, entonces."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Alguien lo vería."
+      },
+      {
+       "from": "Colin",
+       "text": "¿Entonces te rindes?"
+      },
+      {
+       "from": "Desconocido",
+       "text": "Te lo dije. Espero el momento justo."
+      },
+      {
+       "from": "Colin",
+       "text": "No va a haber uno. Nunca más voy a ir solo a ningún lado."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Todos están solos alguna vez."
+      },
+      {
+       "from": "Colin",
+       "text": "Voy a bloquear este número."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Antes de que lo hagas."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Dile a Alan que la puerta de atrás no cierra del todo."
+      },
+      {
+       "from": "Desconocido",
+       "text": "Hace semanas que no."
+      }
+     ],
+     "ending": "Alguien lo verá"
+    }
+   }
+  }
+ ]
 }

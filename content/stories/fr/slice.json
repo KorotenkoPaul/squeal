@@ -5,6 +5,7 @@
  "genre": "thriller",
  "fear": 4,
  "description": "Un tueur en série écrit à Colin pour lui annoncer qu'il sera sa prochaine victime. Colin n'y croit pas au début, mais le tueur semble en savoir un peu trop sur lui… et sur l'endroit où il se trouve.",
+ "interactive": true,
  "parts": [
   {
    "prologue": "Colin fait ses courses tard, quand le supermarché est presque vide. Il aime le calme. Il n'a jamais remarqué la personne qui l'aime aussi.",
@@ -12,15 +13,29 @@
    "right": "Colin",
    "wallpaper": [
     "cart",
-    "apple",
-    "car",
-    "key",
     "moon",
     "phone",
-    "clock",
-    "lamp",
-    "question"
+    "clock"
    ],
+   "wallpaperEndings": {
+    "off_bone": [
+     "car",
+     "apple"
+    ],
+    "nobody_home": [
+     "house",
+     "key"
+    ],
+    "walk_out": [
+     "bulb",
+     "question"
+    ],
+    "see": [
+     "people",
+     "lamp"
+    ]
+   },
+   "start": "start",
    "messages": [
     {
      "from": "Inconnu",
@@ -135,6 +150,10 @@
      "text": "Tu ne me connais pas."
     },
     {
+     "from": "Inconnu",
+     "text": "Mais moi, je te connais. Le jeudi, Tom joue au billard et Alan bosse jusqu'à la fermeture."
+    },
+    {
      "from": "Colin",
      "text": "Si je ne te connais pas, pourquoi tu voudrais me découper ?"
     },
@@ -185,6 +204,10 @@
     {
      "from": "Colin",
      "text": "Tu pourrais être n'importe qui."
+    },
+    {
+     "from": "Colin",
+     "text": "Il y a genre cinq personnes dans tout le magasin."
     },
     {
      "from": "Inconnu",
@@ -316,21 +339,707 @@
     },
     {
      "from": "Colin",
-     "text": "C'est ce que je fais."
+     "text": "Laisse tomber le reste. Je monte dans la voiture et je rentre."
+    },
+    {
+     "from": "Colin",
+     "text": "Je suis chez moi. Porte d'entrée fermée à clé. Chaîne mise."
     },
     {
      "from": "Inconnu",
-     "text": "C'est ce que j'espérais."
+     "text": "Bien."
+    },
+    {
+     "from": "Colin",
+     "text": "Le pick-up de Tom n'est pas là. Il n'y a personne."
     },
     {
      "from": "Inconnu",
-     "text": "Comme je le pensais."
+     "text": "Jeudi. Je te l'avais dit."
+    },
+    {
+     "from": "Colin",
+     "text": "Je suis dans ma chambre. Porte fermée à clé. Tu peux pas entrer."
     },
     {
      "from": "Inconnu",
-     "text": "Elle se détache toute seule de l'os."
+     "text": "Votre porte de derrière ne ferme pas complètement. Tu le savais ?"
+    },
+    {
+     "from": "Colin",
+     "text": "t'es au magasin"
+    },
+    {
+     "from": "Inconnu",
+     "text": "J'y étais."
+    },
+    {
+     "from": "Colin",
+     "text": "des phares viennent d'entrer dans l'allée"
+    },
+    {
+     "from": "Colin",
+     "text": "ils se sont éteints"
+    },
+    {
+     "from": "Inconnu",
+     "text": "Il fait très, très noir."
     }
-   ]
+   ],
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Inconnu",
+       "text": "Tu es ma prochaine victime."
+      },
+      {
+       "from": "Colin",
+       "text": "Quoi ? C'est qui ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "C'est toi que je découpe ensuite."
+      },
+      {
+       "from": "Colin",
+       "text": "Jack, c'est toi ? C'est une blague débile."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Ce n'est pas une blague."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Je vais te découper en tout petits morceaux."
+      },
+      {
+       "from": "Colin",
+       "text": "Très drôle."
+      },
+      {
+       "from": "Inconnu",
+       "text": "C'est très sérieux."
+      },
+      {
+       "from": "Colin",
+       "text": "Mais bien sûr."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Je suis très doué pour ça. Pour découper, je veux dire."
+      },
+      {
+       "from": "Colin",
+       "text": "J'en suis sûr MDR"
+      },
+      {
+       "from": "Inconnu",
+       "text": "J'attends juste le bon moment…"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Et ensuite, je me mettrai au travail."
+      },
+      {
+       "from": "Colin",
+       "text": "Ton travail ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Je croyais que tu avais compris, depuis le temps. Je vais te découper."
+      },
+      {
+       "from": "Colin",
+       "text": "C'est ça – en tout petits morceaux."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Au moment parfait."
+      },
+      {
+       "from": "Colin",
+       "text": "Et c'est quand, ça ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Je le saurai quand je le verrai."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Par exemple, je ne commencerais pas maintenant, pendant que tu es au supermarché."
+      },
+      {
+       "from": "Inconnu",
+       "text": "joli sweat. le rayon 4 te va bien."
+      },
+      {
+       "from": "Colin",
+       "text": "Tu me suis ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Et la station-service que tu viens de quitter, il y avait trop de monde."
+      },
+      {
+       "from": "Colin",
+       "text": "On ne suit pas les gens comme ça."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Si tes colocs Tom et Alan ne sont pas là, je le ferai peut-être quand tu rentreras."
+      },
+      {
+       "from": "Colin",
+       "text": "Ok, ça va trop loin. Jack, c'est toi ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Je ne suis pas Jack."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Tu ne me connais pas."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Mais moi, je te connais. Le jeudi, Tom joue au billard et Alan bosse jusqu'à la fermeture."
+      },
+      {
+       "from": "Colin",
+       "text": "Si je ne te connais pas, pourquoi tu voudrais me découper ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Tu as une tête à te faire découper."
+      },
+      {
+       "from": "Colin",
+       "text": "C'est juste bizarre."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Tu regardes vraiment les fruits et légumes, là ?"
+      },
+      {
+       "from": "Colin",
+       "text": "Comment tu sais ça ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Les fruits et légumes ne sont pas terribles, je te préviens."
+      },
+      {
+       "from": "Colin",
+       "text": "T'es où ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "De toute façon, je trouve que tu as vraiment trop rempli ton caddie."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Je crois que tu as fait assez de courses pour aujourd'hui."
+      },
+      {
+       "from": "Colin",
+       "text": "Ça commence à être lourd. J’appelle les flics."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Pourquoi tu regardes cette vieille dame ? Tu crois que ça pourrait être moi ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "MDR"
+      },
+      {
+       "from": "Colin",
+       "text": "Tu pourrais être n'importe qui."
+      },
+      {
+       "from": "Colin",
+       "text": "Il y a genre cinq personnes dans tout le magasin."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Exactement."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Tu ne me trouveras jamais."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Mais moi, je te trouverai MDR"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Si tu crois que je vais croire que t'es un genre de tueur en série, tu te trompes.",
+       "next": "checkout"
+      },
+      {
+       "text": "Ok. J'appelle Tom pour qu'il vienne me chercher.",
+       "next": "call_tom"
+      }
+     ]
+    },
+    "checkout": {
+     "messages": [
+      {
+       "from": "Inconnu",
+       "text": "Je ne sais pas si « tueur en série » serait le bon terme."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Ce n'est pas une bonne idée de payer tes courses par carte bancaire."
+      },
+      {
+       "from": "Colin",
+       "text": "Arrête de m'observer."
+      },
+      {
+       "from": "Inconnu",
+       "text": "J'essaie juste de te donner un petit conseil."
+      },
+      {
+       "from": "Colin",
+       "text": "Pourquoi, si tu comptes me tuer ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "La force de l'habitude, j'imagine !"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Ça fait longtemps que tu es dans ce supermarché."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Tu te rends compte qu'il fait déjà nuit dehors ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "J'adore cette période de l'année."
+      },
+      {
+       "from": "Colin",
+       "text": "Tant mieux pour toi."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Dommage qu'ils n'aient pas allumé les lumières du parking."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Enfin, dommage pour toi."
+      },
+      {
+       "from": "Colin",
+       "text": "Ça veut dire quoi, ça ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Bah, c'est bien pour moi, évidemment"
+      },
+      {
+       "from": "Colin",
+       "text": "Évidemment."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Ma voiture a des phares. Je ne suis pas dans le noir complet.",
+       "next": "lot"
+      },
+      {
+       "text": "Alors je reste à l'intérieur jusqu'à ce que quelqu'un les allume.",
+       "next": "wait_inside"
+      }
+     ]
+    },
+    "call_tom": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "Il ne répond pas."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Je te l'avais dit. Jeudi. Son téléphone est retourné sur une table de billard."
+      },
+      {
+       "from": "Colin",
+       "text": "Comment tu sais ça ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Moi, je fais attention. Pas toi."
+      },
+      {
+       "from": "Colin",
+       "text": "J'appelle Alan."
+      },
+      {
+       "from": "Colin",
+       "text": "Messagerie."
+      },
+      {
+       "from": "Inconnu",
+       "text": "T'as regardé dehors ? Les lumières du parking sont toujours éteintes."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Et tu t'es garé tout au fond, près des chariots."
+      },
+      {
+       "from": "Colin",
+       "text": "Comment tu sais où je suis garé ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Je te l'ai dit. Je suis très doué."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Alors je pars tout de suite. Avant que tu sois prêt.",
+       "next": "drive_home"
+      },
+      {
+       "text": "Alors je reste ici, là où c'est éclairé.",
+       "next": "wait_inside"
+      }
+     ]
+    },
+    "lot": {
+     "messages": [
+      {
+       "from": "Inconnu",
+       "text": "C'est vrai, mais tu ne peux quand même pas voir ce qui pourrait surgir du noir."
+      },
+      {
+       "from": "Colin",
+       "text": "Je ferai attention."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Il n'y a même pas de lune ce soir."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Il fait très, très noir."
+      },
+      {
+       "from": "Colin",
+       "text": "Quelqu’un va voir."
+      },
+      {
+       "from": "Inconnu",
+       "text": "C'est un parking plongé dans le noir."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Et franchement, je n'ai pas besoin de beaucoup de temps pour faire mon travail."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Et je le vois bien, tu es du genre dont la viande se détache toute seule de l'os."
+      },
+      {
+       "from": "Colin",
+       "text": "Tu le vois bien ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "On peut dire que je suis un peu un expert."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Et regarde-moi ça, ton coffre est presque plein de courses. Et il t'en reste encore !"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Tu peux sûrement faire un peu plus de place… penche-toi juste là-dedans."
+      }
+     ],
+     "choices": [
+      {
+       "text": "C'est ce que je fais.",
+       "next": "off_bone"
+      },
+      {
+       "text": "Laisse tomber le reste. Je monte dans la voiture et je rentre.",
+       "next": "nobody_home"
+      }
+     ]
+    },
+    "wait_inside": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "Je suis près des portes. C'est éclairé, ici."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Ils ferment à vingt-trois heures."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Ils vont passer la serpillière autour de toi. Puis ils te demanderont de partir."
+      },
+      {
+       "from": "Colin",
+       "text": "J'ai demandé à la caissière qui allume le parking."
+      },
+      {
+       "from": "Colin",
+       "text": "Elle dit que c'est le gars des chariots. L'interrupteur est dehors, près des chariots."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Ah bon."
+      },
+      {
+       "from": "Colin",
+       "text": "Un grand gars en gilet orange. Il est dehors depuis le début de la soirée."
+      },
+      {
+       "from": "Colin",
+       "text": "La caissière compte sa caisse. Elle se gare dehors, elle aussi."
+      },
+      {
+       "from": "Inconnu",
+       "text": "La caissière connaît ton nom. Le gars des chariots connaît ta voiture."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Alors demande à l'un des deux de te raccompagner."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Mais lequel ?"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Le gars des chariots. Il peut allumer et m'accompagner à ma voiture.",
+       "next": "walk_out"
+      },
+      {
+       "text": "La caissière. J'attends qu'elle ait fini et on sort ensemble.",
+       "next": "see"
+      }
+     ]
+    },
+    "drive_home": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "Je laisse le chariot. Je marche vite."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Sans tes courses ?"
+      },
+      {
+       "from": "Colin",
+       "text": "Il fait tellement noir dehors."
+      },
+      {
+       "from": "Colin",
+       "text": "Dans la voiture. Portières verrouillées."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Pas mal."
+      },
+      {
+       "from": "Colin",
+       "text": "Je roule. Personne derrière moi."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Tu rentres ? Il n'y a personne. On est jeudi, tu te souviens ?"
+      },
+      {
+       "from": "Colin",
+       "text": "Ou je vais à la salle de billard. C'est plein le jeudi."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Et après ? Il faudra bien rentrer un jour."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Chez moi. La chaîne sur la porte. Je ne ressors pas.",
+       "next": "nobody_home"
+      },
+      {
+       "text": "La salle de billard. Je reste collé à Tom jusqu'à ce qu'il parte.",
+       "next": "see"
+      }
+     ]
+    },
+    "off_bone": {
+     "messages": [
+      {
+       "from": "Inconnu",
+       "text": "C'est ce que j'espérais."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Comme je le pensais."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Elle se détache toute seule de l'os."
+      }
+     ],
+     "ending": "Détachée de l'os"
+    },
+    "nobody_home": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "Je suis chez moi. Porte d'entrée fermée à clé. Chaîne mise."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Bien."
+      },
+      {
+       "from": "Colin",
+       "text": "Le pick-up de Tom n'est pas là. Il n'y a personne."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Jeudi. Je te l'avais dit."
+      },
+      {
+       "from": "Colin",
+       "text": "Je suis dans ma chambre. Porte fermée à clé. Tu peux pas entrer."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Votre porte de derrière ne ferme pas complètement. Tu le savais ?"
+      },
+      {
+       "from": "Colin",
+       "text": "t'es au magasin"
+      },
+      {
+       "from": "Inconnu",
+       "text": "J'y étais."
+      },
+      {
+       "from": "Colin",
+       "text": "des phares viennent d'entrer dans l'allée"
+      },
+      {
+       "from": "Colin",
+       "text": "ils se sont éteints"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Il fait très, très noir."
+      }
+     ],
+     "ending": "Personne à la maison"
+    },
+    "walk_out": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "Il a dit oui. Il va allumer."
+      },
+      {
+       "from": "Colin",
+       "text": "C'est toujours éteint."
+      },
+      {
+       "from": "Colin",
+       "text": "Il dit que l'interrupteur coince. Il va m'accompagner avec sa lampe torche."
+      },
+      {
+       "from": "Colin",
+       "text": "Il pousse mon chariot pour moi."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Quel gentleman."
+      },
+      {
+       "from": "Colin",
+       "text": "Tu peux rien faire. Je suis pas seul."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Non, en effet."
+      },
+      {
+       "from": "Colin",
+       "text": "attends"
+      },
+      {
+       "from": "Colin",
+       "text": "j'ai appuyé sur envoyer et sa poche a vibré"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Salut, Colin."
+      }
+     ],
+     "ending": "Je te raccompagne"
+    },
+    "see": {
+     "messages": [
+      {
+       "from": "Inconnu",
+       "text": "Pas ce soir, alors."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Quelqu'un verrait."
+      },
+      {
+       "from": "Colin",
+       "text": "Donc tu laisses tomber ?"
+      },
+      {
+       "from": "Inconnu",
+       "text": "Je te l'ai dit. J'attends le bon moment."
+      },
+      {
+       "from": "Colin",
+       "text": "Il n'y en aura pas. Je ne vais plus jamais nulle part seul."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Tout le monde est seul, un jour ou l'autre."
+      },
+      {
+       "from": "Colin",
+       "text": "Je bloque ce numéro."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Avant ça."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Dis à Alan que la porte de derrière ne ferme pas complètement."
+      },
+      {
+       "from": "Inconnu",
+       "text": "Depuis des semaines."
+      }
+     ],
+     "ending": "Quelqu'un verra"
+    }
+   }
   }
  ]
 }

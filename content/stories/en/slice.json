@@ -5,6 +5,7 @@
  "genre": "thriller",
  "fear": 4,
  "description": "A serial killer texts Colin and informs him that he will be the next victim. Colin isn’t convinced at first, but the killer seems to know a little too much about him…and where he is.",
+ "interactive": true,
  "parts": [
   {
    "prologue": "Colin does his shopping late, when the supermarket is nearly empty. He likes the quiet. He has never noticed the person who likes it too.",
@@ -12,15 +13,29 @@
    "right": "Colin",
    "wallpaper": [
     "cart",
-    "apple",
-    "car",
-    "key",
     "moon",
     "phone",
-    "clock",
-    "lamp",
-    "question"
+    "clock"
    ],
+   "wallpaperEndings": {
+    "off_bone": [
+     "car",
+     "apple"
+    ],
+    "nobody_home": [
+     "house",
+     "key"
+    ],
+    "walk_out": [
+     "bulb",
+     "question"
+    ],
+    "see": [
+     "people",
+     "lamp"
+    ]
+   },
+   "start": "start",
    "messages": [
     {
      "from": "Unknown",
@@ -135,6 +150,10 @@
      "text": "You don’t know me."
     },
     {
+     "from": "Unknown",
+     "text": "But I know you. On Thursdays, Tom shoots pool and Alan works till close."
+    },
+    {
      "from": "Colin",
      "text": "If I don’t know you, why would you want to slice me up?"
     },
@@ -185,6 +204,10 @@
     {
      "from": "Colin",
      "text": "You could be anybody."
+    },
+    {
+     "from": "Colin",
+     "text": "There's like five people in this whole store."
     },
     {
      "from": "Unknown",
@@ -316,21 +339,707 @@
     },
     {
      "from": "Colin",
-     "text": "That’s what I’m doing."
+     "text": "Forget the rest. I'm getting in the car and going home."
+    },
+    {
+     "from": "Colin",
+     "text": "I'm home. Front door's locked. Chain's on."
     },
     {
      "from": "Unknown",
-     "text": "That’s what I was hoping."
+     "text": "Good."
+    },
+    {
+     "from": "Colin",
+     "text": "Tom's truck isn't here. Nobody's home."
     },
     {
      "from": "Unknown",
-     "text": "Just as I thought."
+     "text": "Thursday. I told you."
+    },
+    {
+     "from": "Colin",
+     "text": "I'm in my room. Door locked. You can't get in."
     },
     {
      "from": "Unknown",
-     "text": "Slides right off the bone."
+     "text": "Your back door doesn't latch all the way. Did you know that?"
+    },
+    {
+     "from": "Colin",
+     "text": "you're at the store"
+    },
+    {
+     "from": "Unknown",
+     "text": "I was."
+    },
+    {
+     "from": "Colin",
+     "text": "headlights just pulled into the driveway"
+    },
+    {
+     "from": "Colin",
+     "text": "they turned off"
+    },
+    {
+     "from": "Unknown",
+     "text": "It's very, very dark."
     }
-   ]
+   ],
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Unknown",
+       "text": "You’re my next victim."
+      },
+      {
+       "from": "Colin",
+       "text": "What? Who is this?"
+      },
+      {
+       "from": "Unknown",
+       "text": "You’re the one I’m cutting next."
+      },
+      {
+       "from": "Colin",
+       "text": "Jack, is that you? This is a stupid joke."
+      },
+      {
+       "from": "Unknown",
+       "text": "This isn’t a joke."
+      },
+      {
+       "from": "Unknown",
+       "text": "I’m going to slice you into little tiny pieces."
+      },
+      {
+       "from": "Colin",
+       "text": "Very funny."
+      },
+      {
+       "from": "Unknown",
+       "text": "This is very serious."
+      },
+      {
+       "from": "Colin",
+       "text": "Sure it is."
+      },
+      {
+       "from": "Unknown",
+       "text": "I’m very good at it. Slicing, I mean."
+      },
+      {
+       "from": "Colin",
+       "text": "I’m sure you are LOL"
+      },
+      {
+       "from": "Unknown",
+       "text": "I’m just waiting for just the right time…"
+      },
+      {
+       "from": "Unknown",
+       "text": "And then I’ll start my work."
+      },
+      {
+       "from": "Colin",
+       "text": "Your work?"
+      },
+      {
+       "from": "Unknown",
+       "text": "I thought you understood by now. I will slice you."
+      },
+      {
+       "from": "Colin",
+       "text": "Right – into little tiny pieces."
+      },
+      {
+       "from": "Unknown",
+       "text": "At just the right moment."
+      },
+      {
+       "from": "Colin",
+       "text": "And when is that?"
+      },
+      {
+       "from": "Unknown",
+       "text": "I’ll know it when I see it."
+      },
+      {
+       "from": "Unknown",
+       "text": "For example, I wouldn’t start right now, while you’re at the supermarket."
+      },
+      {
+       "from": "Unknown",
+       "text": "nice hoodie. aisle 4 suits you."
+      },
+      {
+       "from": "Colin",
+       "text": "Are you following me?"
+      },
+      {
+       "from": "Unknown",
+       "text": "And the gas station you just left was too crowded."
+      },
+      {
+       "from": "Colin",
+       "text": "You shouldn’t follow people."
+      },
+      {
+       "from": "Unknown",
+       "text": "If your roommates Tom and Alan aren’t home, maybe I’ll do it when you get home."
+      },
+      {
+       "from": "Colin",
+       "text": "Okay this has gone far enough. Jack, is that you?"
+      },
+      {
+       "from": "Unknown",
+       "text": "I’m not Jack."
+      },
+      {
+       "from": "Unknown",
+       "text": "You don’t know me."
+      },
+      {
+       "from": "Unknown",
+       "text": "But I know you. On Thursdays, Tom shoots pool and Alan works till close."
+      },
+      {
+       "from": "Colin",
+       "text": "If I don’t know you, why would you want to slice me up?"
+      },
+      {
+       "from": "Unknown",
+       "text": "You look like you could use slicing."
+      },
+      {
+       "from": "Colin",
+       "text": "That’s just weird."
+      },
+      {
+       "from": "Unknown",
+       "text": "You’re really looking at produce here?"
+      },
+      {
+       "from": "Colin",
+       "text": "How do you know that?"
+      },
+      {
+       "from": "Unknown",
+       "text": "The produce is not very good, just to let you know."
+      },
+      {
+       "from": "Colin",
+       "text": "Where are you?"
+      },
+      {
+       "from": "Unknown",
+       "text": "I think you’ve really overfilled your shopping cart, anyway."
+      },
+      {
+       "from": "Unknown",
+       "text": "I think you’ve done enough food shopping for today."
+      },
+      {
+       "from": "Colin",
+       "text": "This is getting annoying. I’m calling the cops."
+      },
+      {
+       "from": "Unknown",
+       "text": "Why are you looking at that old lady? Do you think I could be her?"
+      },
+      {
+       "from": "Unknown",
+       "text": "LOL"
+      },
+      {
+       "from": "Colin",
+       "text": "You could be anybody."
+      },
+      {
+       "from": "Colin",
+       "text": "There's like five people in this whole store."
+      },
+      {
+       "from": "Unknown",
+       "text": "Exactly."
+      },
+      {
+       "from": "Unknown",
+       "text": "You’ll never find me."
+      },
+      {
+       "from": "Unknown",
+       "text": "But I’ll find you LOL"
+      }
+     ],
+     "choices": [
+      {
+       "text": "If you think I believe you’re some serial killer, you’re wrong.",
+       "next": "checkout"
+      },
+      {
+       "text": "Okay. I'm calling Tom to come get me.",
+       "next": "call_tom"
+      }
+     ]
+    },
+    "checkout": {
+     "messages": [
+      {
+       "from": "Unknown",
+       "text": "I don’t know if “serial killer” would be the right description."
+      },
+      {
+       "from": "Unknown",
+       "text": "It’s not a good idea to pay for your groceries on your credit card."
+      },
+      {
+       "from": "Colin",
+       "text": "Stop watching me."
+      },
+      {
+       "from": "Unknown",
+       "text": "I’m just trying to give you a little bit of advice."
+      },
+      {
+       "from": "Colin",
+       "text": "Why, if you’re going to kill me?"
+      },
+      {
+       "from": "Unknown",
+       "text": "Force of habit, I guess!"
+      },
+      {
+       "from": "Unknown",
+       "text": "You’ve been in the supermarket a long time."
+      },
+      {
+       "from": "Unknown",
+       "text": "Can you believe it’s already dark outside?"
+      },
+      {
+       "from": "Unknown",
+       "text": "I love this time of the year."
+      },
+      {
+       "from": "Colin",
+       "text": "Good for you."
+      },
+      {
+       "from": "Unknown",
+       "text": "Too bad they haven’t turned on the lights in the parking lot."
+      },
+      {
+       "from": "Unknown",
+       "text": "Well, too bad for you."
+      },
+      {
+       "from": "Colin",
+       "text": "What’s that supposed to mean?"
+      },
+      {
+       "from": "Unknown",
+       "text": "Well, it’s good for me, obviously"
+      },
+      {
+       "from": "Colin",
+       "text": "Obviously."
+      }
+     ],
+     "choices": [
+      {
+       "text": "My car has lights. It’s not like I’m in total darkness.",
+       "next": "lot"
+      },
+      {
+       "text": "Then I'm staying inside till somebody turns them on.",
+       "next": "wait_inside"
+      }
+     ]
+    },
+    "call_tom": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "He's not picking up."
+      },
+      {
+       "from": "Unknown",
+       "text": "Told you. Thursday. His phone's face down on a pool table."
+      },
+      {
+       "from": "Colin",
+       "text": "How do you know that?"
+      },
+      {
+       "from": "Unknown",
+       "text": "I pay attention. You don't."
+      },
+      {
+       "from": "Colin",
+       "text": "Calling Alan."
+      },
+      {
+       "from": "Colin",
+       "text": "Voicemail."
+      },
+      {
+       "from": "Unknown",
+       "text": "Have you looked outside? The lot lights still aren't on."
+      },
+      {
+       "from": "Unknown",
+       "text": "And you parked all the way out by the cart return."
+      },
+      {
+       "from": "Colin",
+       "text": "How do you know where I parked?"
+      },
+      {
+       "from": "Unknown",
+       "text": "I told you. I'm very good at this."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Then I'm leaving right now. Before you're ready.",
+       "next": "drive_home"
+      },
+      {
+       "text": "Then I'm staying right here where it's bright.",
+       "next": "wait_inside"
+      }
+     ]
+    },
+    "lot": {
+     "messages": [
+      {
+       "from": "Unknown",
+       "text": "True, but you still can’t see what might come out at you from the dark."
+      },
+      {
+       "from": "Colin",
+       "text": "I’ll be careful."
+      },
+      {
+       "from": "Unknown",
+       "text": "The moon isn’t even out tonight."
+      },
+      {
+       "from": "Unknown",
+       "text": "It’s very, very dark."
+      },
+      {
+       "from": "Colin",
+       "text": "Somebody will see."
+      },
+      {
+       "from": "Unknown",
+       "text": "It’s a dark parking lot."
+      },
+      {
+       "from": "Unknown",
+       "text": "And really, I don’t need that much time to do my work."
+      },
+      {
+       "from": "Unknown",
+       "text": "And I can tell, you’re the kind where the meat will slide right off the bone."
+      },
+      {
+       "from": "Colin",
+       "text": "You can tell?"
+      },
+      {
+       "from": "Unknown",
+       "text": "I guess you can say I’m somewhat of an expert."
+      },
+      {
+       "from": "Unknown",
+       "text": "Now look at that, you’ve almost filled up your trunk with groceries. And you still have more!"
+      },
+      {
+       "from": "Unknown",
+       "text": "You can probably make a little bit more room…just reach back in there."
+      }
+     ],
+     "choices": [
+      {
+       "text": "That’s what I’m doing.",
+       "next": "off_bone"
+      },
+      {
+       "text": "Forget the rest. I'm getting in the car and going home.",
+       "next": "nobody_home"
+      }
+     ]
+    },
+    "wait_inside": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "I'm by the front doors. It's bright in here."
+      },
+      {
+       "from": "Unknown",
+       "text": "They close at eleven."
+      },
+      {
+       "from": "Unknown",
+       "text": "They'll mop around you. Then they'll ask you to leave."
+      },
+      {
+       "from": "Colin",
+       "text": "I asked the cashier who does the lot lights."
+      },
+      {
+       "from": "Colin",
+       "text": "She says the cart guy. The switch is out by the cart return."
+      },
+      {
+       "from": "Unknown",
+       "text": "Is that right."
+      },
+      {
+       "from": "Colin",
+       "text": "Big guy in an orange vest. He's been out there all night."
+      },
+      {
+       "from": "Colin",
+       "text": "The cashier's counting her drawer. She parks out there too."
+      },
+      {
+       "from": "Unknown",
+       "text": "The cashier knows your name. The cart guy knows your car."
+      },
+      {
+       "from": "Unknown",
+       "text": "So ask one of them to walk you out."
+      },
+      {
+       "from": "Unknown",
+       "text": "Which one, though?"
+      }
+     ],
+     "choices": [
+      {
+       "text": "The cart guy. He can hit the lights and walk me to my car.",
+       "next": "walk_out"
+      },
+      {
+       "text": "The cashier. I'll wait till she's done and we go out together.",
+       "next": "see"
+      }
+     ]
+    },
+    "drive_home": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "Leaving the cart. Walking fast."
+      },
+      {
+       "from": "Unknown",
+       "text": "Without your groceries?"
+      },
+      {
+       "from": "Colin",
+       "text": "It's so dark out here."
+      },
+      {
+       "from": "Colin",
+       "text": "In the car. Doors locked."
+      },
+      {
+       "from": "Unknown",
+       "text": "Not bad."
+      },
+      {
+       "from": "Colin",
+       "text": "Driving. Nobody behind me."
+      },
+      {
+       "from": "Unknown",
+       "text": "Going home? Nobody's there. Thursday, remember?"
+      },
+      {
+       "from": "Colin",
+       "text": "Or I go to the pool hall. It's packed on Thursdays."
+      },
+      {
+       "from": "Unknown",
+       "text": "And then what? You have to go home sometime."
+      }
+     ],
+     "choices": [
+      {
+       "text": "Home. Chain on the door. I'm not coming out.",
+       "next": "nobody_home"
+      },
+      {
+       "text": "Pool hall. I'm sticking with Tom till he leaves.",
+       "next": "see"
+      }
+     ]
+    },
+    "off_bone": {
+     "messages": [
+      {
+       "from": "Unknown",
+       "text": "That’s what I was hoping."
+      },
+      {
+       "from": "Unknown",
+       "text": "Just as I thought."
+      },
+      {
+       "from": "Unknown",
+       "text": "Slides right off the bone."
+      }
+     ],
+     "ending": "Off the Bone"
+    },
+    "nobody_home": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "I'm home. Front door's locked. Chain's on."
+      },
+      {
+       "from": "Unknown",
+       "text": "Good."
+      },
+      {
+       "from": "Colin",
+       "text": "Tom's truck isn't here. Nobody's home."
+      },
+      {
+       "from": "Unknown",
+       "text": "Thursday. I told you."
+      },
+      {
+       "from": "Colin",
+       "text": "I'm in my room. Door locked. You can't get in."
+      },
+      {
+       "from": "Unknown",
+       "text": "Your back door doesn't latch all the way. Did you know that?"
+      },
+      {
+       "from": "Colin",
+       "text": "you're at the store"
+      },
+      {
+       "from": "Unknown",
+       "text": "I was."
+      },
+      {
+       "from": "Colin",
+       "text": "headlights just pulled into the driveway"
+      },
+      {
+       "from": "Colin",
+       "text": "they turned off"
+      },
+      {
+       "from": "Unknown",
+       "text": "It's very, very dark."
+      }
+     ],
+     "ending": "Nobody Home"
+    },
+    "walk_out": {
+     "messages": [
+      {
+       "from": "Colin",
+       "text": "He said sure. He's going to hit the lights."
+      },
+      {
+       "from": "Colin",
+       "text": "Lights are still off."
+      },
+      {
+       "from": "Colin",
+       "text": "He says the switch sticks. He'll walk me with his flashlight."
+      },
+      {
+       "from": "Colin",
+       "text": "He's pushing my cart for me."
+      },
+      {
+       "from": "Unknown",
+       "text": "What a gentleman."
+      },
+      {
+       "from": "Colin",
+       "text": "You can't do anything. I'm not alone."
+      },
+      {
+       "from": "Unknown",
+       "text": "No, you're not."
+      },
+      {
+       "from": "Colin",
+       "text": "wait"
+      },
+      {
+       "from": "Colin",
+       "text": "I hit send and his pocket buzzed"
+      },
+      {
+       "from": "Unknown",
+       "text": "Hi, Colin."
+      }
+     ],
+     "ending": "Walk You Out"
+    },
+    "see": {
+     "messages": [
+      {
+       "from": "Unknown",
+       "text": "Not tonight, then."
+      },
+      {
+       "from": "Unknown",
+       "text": "Somebody would see."
+      },
+      {
+       "from": "Colin",
+       "text": "So you give up?"
+      },
+      {
+       "from": "Unknown",
+       "text": "I told you. I wait for just the right moment."
+      },
+      {
+       "from": "Colin",
+       "text": "There won't be one. I'm never going anywhere alone again."
+      },
+      {
+       "from": "Unknown",
+       "text": "Everybody's alone sometime."
+      },
+      {
+       "from": "Colin",
+       "text": "I'm blocking this number."
+      },
+      {
+       "from": "Unknown",
+       "text": "Before you do."
+      },
+      {
+       "from": "Unknown",
+       "text": "Tell Alan the back door doesn't latch all the way."
+      },
+      {
+       "from": "Unknown",
+       "text": "It hasn't for weeks."
+      }
+     ],
+     "ending": "Somebody Will See"
+    }
+   }
   }
  ]
 }
