@@ -1,0 +1,688 @@
+{
+  "id": "cut-in",
+  "title": "Arranque",
+  "author": "Dex Harlan",
+  "genre": "thriller",
+  "fear": 4,
+  "description": "Reyna está acurrucada dentro del buje de un aerogenerador, a 280 pies sobre la hierba de Wyoming, apretando pernos mientras el rotor está bloqueado. Entonces el pasador de bloqueo se sale, la escotilla detrás de ella se cierra desde el otro lado y su tableta dice que el reinicio automático está activado. A ocho millas por hora las palas empiezan a girar. Ahora mismo no corre ni una brisa, y por el oeste se acerca un muro de polvo.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Grayhorse Wind tiene sesenta aerogeneradores repartidos por los ranchos al norte de Corliss, Wyoming, cada uno a 280 pies hasta el buje. En marzo, una pala se soltó de la T-31 de noche y cayó en un campo de heno. Reyna Acosta lleva cuatro años subiendo a estas torres, y cada tarde vuelve a casa cruzando el pasto norte de Hutch Lowry, pasa junto a la T-19 y saluda hacia su porche.",
+      "left": "Reyna",
+      "right": "Hutch",
+      "wallpaper": [
+        "wind",
+        "lock",
+        "clock",
+        "phone"
+      ],
+      "wallpaperEndings": {
+        "feathered": [
+          "star",
+          "car"
+        ],
+        "the_lift": [
+          "stairs",
+          "keyhole"
+        ],
+        "thank_god": [
+          "backpack",
+          "hat"
+        ],
+        "fifteen": [
+          "nostar",
+          "shards"
+        ]
+      },
+      "messages": [
+        {
+          "from": "Reyna",
+          "text": "hutch soy Reyna. la chica de los molinos. ¿estás en el porche?"
+        },
+        {
+          "from": "Hutch",
+          "text": "Aquí mismo. Sales tarde. Tu camioneta lleva en la 19 desde mediodía."
+        },
+        {
+          "from": "Reyna",
+          "text": "estoy en el buje de la 19. adelante en la nariz. y alguien acaba de cerrar la escotilla detrás de mí"
+        },
+        {
+          "from": "Hutch",
+          "call": "missed"
+        },
+        {
+          "from": "Reyna",
+          "text": "NO llames. vibró. lo va a oír. Garrett está en la góndola justo detrás de esta escotilla. a 4 pies de mí"
+        },
+        {
+          "from": "Reyna",
+          "text": "a las 6:12 se salió el pasador de bloqueo. conozco ese golpe. luego el cierre. luego mi tableta: bloqueo liberado por R ACOSTA. reinicio auto ACTIVADO. mi candado está en el panel de ahí fuera. la llave estaba en mi bolsa. él tiene mi bolsa"
+        },
+        {
+          "from": "Hutch",
+          "text": "¿Qué pasa cuando se reinicie?"
+        },
+        {
+          "from": "Reyna",
+          "text": "cuando el viento llegue a 8 mph el freno se suelta y el rotor sube a 15 rpm. conmigo dentro. y él puso las tres palas planas contra el viento. van a agarrar la primera ráfaga. aquí arriba hay 4,6"
+        },
+        {
+          "from": "Hutch",
+          "text": "En el porche ni una brisa. Pero hay un muro de polvo al oeste de la carretera del condado. Viene el frente. 15 minutos, quizá menos."
+        },
+        {
+          "from": "Reyna",
+          "text": "te acuerdas de la T-31. la pala que se soltó en marzo"
+        },
+        {
+          "from": "Hutch",
+          "text": "Me acuerdo."
+        },
+        {
+          "from": "Reyna",
+          "text": "el registro de pernos dice que Garrett apretó la 31 en febrero. el registro de la puerta dice que nadie abrió esa torre en todo febrero. esta mañana le dije que el lunes lo llevo a seguridad"
+        },
+        {
+          "from": "Reyna",
+          "text": "la parada de emergencia del buje está muerta. la luz apagada. mi radio está en la bolsa. tengo mi kit de rescate, 300 pies de cuerda y un descensor, y la escotilla de la nariz abre hacia fuera"
+        },
+        {
+          "from": "Hutch",
+          "text": "Tengo la llave del portón de la plataforma y el código de la puerta de la torre que me dio tu gente para los incendios. 10 minutos hasta la torre. O te quedas quieta hasta que baje en el elevador y se vaya."
+        },
+        {
+          "from": "Hutch",
+          "text": "Baja por cuerda desde la nariz. Ya, mientras el viento está flojo y él sigue dentro."
+        },
+        {
+          "from": "Reyna",
+          "text": "armando. anclaje justo en el centro del anillo de la nariz. arnés puesto"
+        },
+        {
+          "from": "Reyna",
+          "text": "escotilla abierta. hizo ruido. estoy fuera en la nariz. veo la luz de tu porche"
+        },
+        {
+          "from": "Reyna",
+          "text": "lo oyó. algo acaba de sisear en la góndola. soltó el freno a mano"
+        },
+        {
+          "from": "Reyna",
+          "text": "está girando. despacio. con las palas planas como él las dejó, la brisa basta. la pala de debajo viene girando hacia mi cuerda"
+        },
+        {
+          "from": "Hutch",
+          "text": "¿Qué tan rápido?"
+        },
+        {
+          "from": "Reyna",
+          "text": "una vuelta por minuto quizá. cruza mi cuerda en 30 segundos. la escotilla sigue abierta detrás de mí"
+        },
+        {
+          "from": "Hutch",
+          "text": "Estoy en la camioneta. Voy. Llamé al 911."
+        },
+        {
+          "from": "Hutch",
+          "text": "Baja. Ya. Todo lo rápido que te deje ese descensor."
+        },
+        {
+          "from": "Reyna",
+          "text": "voy"
+        },
+        {
+          "from": "Reyna",
+          "text": "el descensor tiene una sola velocidad. lenta. quema a través del guante"
+        },
+        {
+          "from": "Reyna",
+          "text": "la pala bajó junto a mí como un tráiler pasando. falló. 10 pies. viene otra vez"
+        },
+        {
+          "from": "Reyna",
+          "text": "quedan 150 pies. las palas llegan hasta unos 120"
+        },
+        {
+          "from": "Reyna",
+          "text": "cada soplo me empuja hacia la torre. justo por donde pasa la pala"
+        },
+        {
+          "from": "Reyna",
+          "text": "hutch oigo el motor del elevador en la torre. está bajando. va a estar en la puerta cuando yo toque suelo"
+        },
+        {
+          "from": "Reyna",
+          "text": "7,1"
+        },
+        {
+          "from": "Hutch",
+          "text": "No pares. Llega al suelo y corre hacia mis faros."
+        },
+        {
+          "from": "Reyna",
+          "text": "abajo. en la grava. se me torció el tobillo"
+        },
+        {
+          "from": "Hutch",
+          "text": "No veo nada con este polvo. Sigue escribiendo."
+        },
+        {
+          "from": "Reyna",
+          "text": "una linterna frontal. viene rodeando la torre"
+        },
+        {
+          "from": "Reyna",
+          "text": "es él. me está desenganchando. no para de decir gracias a dios, gracias a dios que estás bien"
+        },
+        {
+          "from": "Reyna",
+          "text": "tiene mi kit de rescate en las manos. dice que nadie tiene por qué saber que bajé por la cuerda"
+        },
+        {
+          "from": "Reyna",
+          "text": "dice vamos, te llevo a la camioneta"
+        },
+        {
+          "from": "Hutch",
+          "text": "Reyna, ¿de qué lado estás?"
+        },
+        {
+          "from": "Reyna",
+          "silence": 6
+        },
+        {
+          "from": "Hutch",
+          "text": "¿Reyna?"
+        }
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Reyna",
+              "text": "hutch soy Reyna. la chica de los molinos. ¿estás en el porche?"
+            },
+            {
+              "from": "Hutch",
+              "text": "Aquí mismo. Sales tarde. Tu camioneta lleva en la 19 desde mediodía."
+            },
+            {
+              "from": "Reyna",
+              "text": "estoy en el buje de la 19. adelante en la nariz. y alguien acaba de cerrar la escotilla detrás de mí"
+            },
+            {
+              "from": "Hutch",
+              "call": "missed"
+            },
+            {
+              "from": "Reyna",
+              "text": "NO llames. vibró. lo va a oír. Garrett está en la góndola justo detrás de esta escotilla. a 4 pies de mí"
+            },
+            {
+              "from": "Reyna",
+              "text": "a las 6:12 se salió el pasador de bloqueo. conozco ese golpe. luego el cierre. luego mi tableta: bloqueo liberado por R ACOSTA. reinicio auto ACTIVADO. mi candado está en el panel de ahí fuera. la llave estaba en mi bolsa. él tiene mi bolsa"
+            },
+            {
+              "from": "Hutch",
+              "text": "¿Qué pasa cuando se reinicie?"
+            },
+            {
+              "from": "Reyna",
+              "text": "cuando el viento llegue a 8 mph el freno se suelta y el rotor sube a 15 rpm. conmigo dentro. y él puso las tres palas planas contra el viento. van a agarrar la primera ráfaga. aquí arriba hay 4,6"
+            },
+            {
+              "from": "Hutch",
+              "text": "En el porche ni una brisa. Pero hay un muro de polvo al oeste de la carretera del condado. Viene el frente. 15 minutos, quizá menos."
+            },
+            {
+              "from": "Reyna",
+              "text": "te acuerdas de la T-31. la pala que se soltó en marzo"
+            },
+            {
+              "from": "Hutch",
+              "text": "Me acuerdo."
+            },
+            {
+              "from": "Reyna",
+              "text": "el registro de pernos dice que Garrett apretó la 31 en febrero. el registro de la puerta dice que nadie abrió esa torre en todo febrero. esta mañana le dije que el lunes lo llevo a seguridad"
+            },
+            {
+              "from": "Reyna",
+              "text": "la parada de emergencia del buje está muerta. la luz apagada. mi radio está en la bolsa. tengo mi kit de rescate, 300 pies de cuerda y un descensor, y la escotilla de la nariz abre hacia fuera"
+            },
+            {
+              "from": "Hutch",
+              "text": "Tengo la llave del portón de la plataforma y el código de la puerta de la torre que me dio tu gente para los incendios. 10 minutos hasta la torre. O te quedas quieta hasta que baje en el elevador y se vaya."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Baja por cuerda desde la nariz. Ya, mientras el viento está flojo y él sigue dentro.",
+              "next": "nose"
+            },
+            {
+              "text": "No te muevas. Deja que se vaya primero. Voy para allá con la llave del portón.",
+              "next": "wait"
+            }
+          ]
+        },
+        "nose": {
+          "messages": [
+            {
+              "from": "Reyna",
+              "text": "armando. anclaje justo en el centro del anillo de la nariz. arnés puesto"
+            },
+            {
+              "from": "Reyna",
+              "text": "escotilla abierta. hizo ruido. estoy fuera en la nariz. veo la luz de tu porche"
+            },
+            {
+              "from": "Reyna",
+              "text": "lo oyó. algo acaba de sisear en la góndola. soltó el freno a mano"
+            },
+            {
+              "from": "Reyna",
+              "text": "está girando. despacio. con las palas planas como él las dejó, la brisa basta. la pala de debajo viene girando hacia mi cuerda"
+            },
+            {
+              "from": "Hutch",
+              "text": "¿Qué tan rápido?"
+            },
+            {
+              "from": "Reyna",
+              "text": "una vuelta por minuto quizá. cruza mi cuerda en 30 segundos. la escotilla sigue abierta detrás de mí"
+            },
+            {
+              "from": "Hutch",
+              "text": "Estoy en la camioneta. Voy. Llamé al 911."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Baja. Ya. Todo lo rápido que te deje ese descensor.",
+              "next": "drop"
+            },
+            {
+              "text": "Vuelve al buje antes de que esa pala dé la vuelta.",
+              "next": "back"
+            }
+          ]
+        },
+        "drop": {
+          "messages": [
+            {
+              "from": "Reyna",
+              "text": "voy"
+            },
+            {
+              "from": "Reyna",
+              "text": "el descensor tiene una sola velocidad. lenta. quema a través del guante"
+            },
+            {
+              "from": "Reyna",
+              "text": "la pala bajó junto a mí como un tráiler pasando. falló. 10 pies. viene otra vez"
+            },
+            {
+              "from": "Reyna",
+              "text": "quedan 150 pies. las palas llegan hasta unos 120"
+            },
+            {
+              "from": "Reyna",
+              "text": "cada soplo me empuja hacia la torre. justo por donde pasa la pala"
+            },
+            {
+              "from": "Reyna",
+              "text": "hutch oigo el motor del elevador en la torre. está bajando. va a estar en la puerta cuando yo toque suelo"
+            },
+            {
+              "from": "Reyna",
+              "text": "7,1"
+            }
+          ],
+          "choices": [
+            {
+              "text": "No pares. Llega al suelo y corre hacia mis faros.",
+              "next": "thank_god"
+            },
+            {
+              "text": "Para y quédate colgada ahí. En la cuerda no te alcanza. Espérame.",
+              "next": "fifteen"
+            }
+          ]
+        },
+        "back": {
+          "messages": [
+            {
+              "from": "Reyna",
+              "text": "dentro otra vez. escotilla cerrada"
+            },
+            {
+              "from": "Reyna",
+              "text": "está girando conmigo dentro. despacio. estoy encajada abajo con las botas contra un armario"
+            },
+            {
+              "from": "Reyna",
+              "text": "motor del elevador. está bajando. quiere estar abajo cuando pase"
+            },
+            {
+              "from": "Reyna",
+              "text": "aquí dentro hay un panel de pitch. puedo girar las palas a mano hasta ponerlas de canto. una pala fuera de línea y el controlador da fallo. no puede arrancar"
+            },
+            {
+              "from": "Reyna",
+              "text": "pero el fallo le llega directo a su tableta. sabrá que estoy despierta y sabrá lo que hice"
+            },
+            {
+              "from": "Reyna",
+              "text": "o tú pulsas la parada de emergencia. está justo dentro de la puerta de la torre. tu código, 1919. si llegas antes que el viento"
+            },
+            {
+              "from": "Reyna",
+              "text": "6,4"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Ponlas en bandera. Ya. Que se entere.",
+              "next": "the_lift"
+            },
+            {
+              "text": "No toques ese panel. Quédate encajada. Yo llego antes a la parada de abajo.",
+              "next": "fifteen"
+            }
+          ]
+        },
+        "wait": {
+          "messages": [
+            {
+              "from": "Hutch",
+              "text": "Tengo la llave del portón en la mano. Salgo ya. Llamo al 911 desde la camioneta."
+            },
+            {
+              "from": "Reyna",
+              "text": "motor del elevador. está bajando. ven con las luces apagadas. si ve faros lo va a saber"
+            },
+            {
+              "from": "Hutch",
+              "text": "El 911 manda al sheriff y al camión de bomberos de Corliss. La señora preguntó si alguien por aquí tiene una escalera tan alta."
+            },
+            {
+              "from": "Reyna",
+              "text": "en el buje hay un panel de pitch. puedo girar una pala a mano hasta ponerla de canto. una pala fuera de línea y el controlador da fallo. no puede arrancar"
+            },
+            {
+              "from": "Reyna",
+              "text": "pero el fallo le llega directo a su tableta, y el controlador de abajo puede resetearlo. el controlador y la parada de emergencia están justo dentro de la puerta de la torre. código 1919, el mismo que el tuyo"
+            },
+            {
+              "from": "Hutch",
+              "text": "Estoy en la plataforma. Salió de la torre y me vio. Saluda y sonríe como si fuera domingo."
+            },
+            {
+              "from": "Reyna",
+              "text": "6,9"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Yo lo entretengo hablando aquí fuera. Tú pon esa pala en bandera mientras está ocupado conmigo.",
+              "next": "feather"
+            },
+            {
+              "text": "Nada de charla. Paso derecho junto a él hasta esa puerta y pulso la parada.",
+              "next": "door"
+            }
+          ]
+        },
+        "feather": {
+          "messages": [
+            {
+              "from": "Reyna",
+              "text": "empiezo con la pala A"
+            },
+            {
+              "from": "Hutch",
+              "text": "Le dije que vi una luz arriba y que vine a hacer de buen vecino. Dice que te fuiste a casa a las 5. Que te recogió un amigo."
+            },
+            {
+              "from": "Reyna",
+              "text": "la pala A se mueve. 30 grados. 50"
+            },
+            {
+              "from": "Hutch",
+              "text": "Le acaba de pitar la tableta. La miró. Ya no sonríe."
+            },
+            {
+              "from": "Reyna",
+              "text": "FALLO. entró. no puede arrancar"
+            },
+            {
+              "from": "Hutch",
+              "text": "Dice perdona, Hutch, tengo que revisar una cosa. Va hacia la puerta de la torre."
+            },
+            {
+              "from": "Reyna",
+              "text": "si llega al controlador de abajo lo resetea. o sube aquí y gira la pala A de vuelta él mismo. si hago las tres, el buje queda en modo manual y tiene que subir"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Entonces me pongo entre él y esa puerta. Cueste lo que cueste.",
+              "next": "feathered"
+            },
+            {
+              "text": "Déjalo entrar. Tú sigue con las palas. Con las tres no lo puede arreglar desde abajo.",
+              "next": "the_lift"
+            }
+          ]
+        },
+        "door": {
+          "messages": [
+            {
+              "from": "Hutch",
+              "text": "Pasé derecho junto a él. Me sigue. 'Hutch, amigo, ahí no puedes entrar. Alta tensión.'"
+            },
+            {
+              "from": "Hutch",
+              "text": "Marqué 1919 en la puerta. Luz roja."
+            },
+            {
+              "from": "Reyna",
+              "text": "lo cambió"
+            },
+            {
+              "from": "Hutch",
+              "text": "Lo tengo justo detrás. Dice vete a casa, Hutch, si ella ni siquiera está arriba."
+            },
+            {
+              "from": "Reyna",
+              "text": "7,6. llegó el polvo. ya no veo el suelo"
+            },
+            {
+              "from": "Hutch",
+              "text": "No veo ni mi camioneta. Es una sombra a cinco pies de mí."
+            },
+            {
+              "from": "Reyna",
+              "text": "si te quedas delante de esa puerta no llega al controlador. o bajo por cuerda desde la nariz ahora mismo y tú estás abajo cuando llegue"
+            }
+          ],
+          "choices": [
+            {
+              "text": "No me muevo de esta puerta. Ponla en bandera, Reyna. Ya.",
+              "next": "feathered"
+            },
+            {
+              "text": "Baja por la cuerda. Estoy justo aquí abajo. Baja hasta mí.",
+              "next": "thank_god"
+            }
+          ]
+        },
+        "feathered": {
+          "ending": "De canto",
+          "messages": [
+            {
+              "from": "Hutch",
+              "text": "Estoy delante de la puerta. Lo tengo a un pie de la cara. Me dijo apártate, viejo. Le dije que es mi tierra."
+            },
+            {
+              "from": "Reyna",
+              "text": "pala A en bandera. B. C. luz de fallo roja fija"
+            },
+            {
+              "from": "Hutch",
+              "text": "Me agarró del abrigo. Luego me soltó. Luces rojas y azules en la carretera del condado."
+            },
+            {
+              "from": "Reyna",
+              "text": "viento a 22. aúlla contra el buje y el rotor no se mueve ni un centímetro"
+            },
+            {
+              "from": "Hutch",
+              "text": "Está sentado en la compuerta de su camioneta. No ha dicho ni una palabra desde que aparecieron las luces."
+            },
+            {
+              "from": "Reyna",
+              "text": "hutch. mira al norte"
+            },
+            {
+              "from": "Hutch",
+              "text": "No veo más que polvo."
+            },
+            {
+              "from": "Reyna",
+              "text": "estoy por encima. de la 22 a la 40 están todas girando. él firmó los registros de pernos de 18 de ellas"
+            },
+            {
+              "from": "Hutch",
+              "text": "¿Qué fue ese golpe?"
+            }
+          ]
+        },
+        "the_lift": {
+          "ending": "El elevador",
+          "messages": [
+            {
+              "from": "Reyna",
+              "text": "las tres en bandera. el fallo está bloqueado. no puede arrancar"
+            },
+            {
+              "from": "Reyna",
+              "text": "el elevador se mueve"
+            },
+            {
+              "from": "Reyna",
+              "text": "está subiendo"
+            },
+            {
+              "from": "Hutch",
+              "text": "Estoy abajo. La puerta de la torre está cerrada por dentro."
+            },
+            {
+              "from": "Reyna",
+              "text": "paró arriba. oí la reja"
+            },
+            {
+              "from": "Reyna",
+              "text": "está en la góndola. no dice nada"
+            },
+            {
+              "from": "Reyna",
+              "text": "acaba de llamar a la escotilla. dos veces. educado",
+              "knock": 2
+            },
+            {
+              "from": "Reyna",
+              "text": "dice ¿Reyna? ¿estás bien ahí dentro? vengo a sacarte"
+            }
+          ]
+        },
+        "thank_god": {
+          "ending": "Gracias a Dios",
+          "messages": [
+            {
+              "from": "Reyna",
+              "text": "abajo. en la grava. se me torció el tobillo"
+            },
+            {
+              "from": "Hutch",
+              "text": "No veo nada con este polvo. Sigue escribiendo."
+            },
+            {
+              "from": "Reyna",
+              "text": "una linterna frontal. viene rodeando la torre"
+            },
+            {
+              "from": "Reyna",
+              "text": "es él. me está desenganchando. no para de decir gracias a dios, gracias a dios que estás bien"
+            },
+            {
+              "from": "Reyna",
+              "text": "tiene mi kit de rescate en las manos. dice que nadie tiene por qué saber que bajé por la cuerda"
+            },
+            {
+              "from": "Reyna",
+              "text": "dice vamos, te llevo a la camioneta"
+            },
+            {
+              "from": "Hutch",
+              "text": "Reyna, ¿de qué lado estás?"
+            },
+            {
+              "from": "Reyna",
+              "silence": 6
+            },
+            {
+              "from": "Hutch",
+              "text": "¿Reyna?"
+            }
+          ]
+        },
+        "fifteen": {
+          "ending": "Quince rpm",
+          "messages": [
+            {
+              "from": "Reyna",
+              "text": "8,2"
+            },
+            {
+              "from": "Reyna",
+              "text": "está acelerando. el controlador lo tiene"
+            },
+            {
+              "from": "Reyna",
+              "text": "hutch ya va"
+            },
+            {
+              "from": "Hutch",
+              "text": "1919 no entra. Luz roja."
+            },
+            {
+              "from": "Hutch",
+              "text": "¿Reyna?"
+            },
+            {
+              "from": "Hutch",
+              "text": "Lo oigo desde la plataforma. Las palas van tomando velocidad en el polvo. Bum. Bum. Bum."
+            },
+            {
+              "from": "Hutch",
+              "text": "Reyna, contéstame."
+            },
+            {
+              "from": "Hutch",
+              "text": "La luz de arriba se acaba de poner verde. Funciona como si no pasara nada en el mundo."
+            },
+            {
+              "from": "Hutch",
+              "text": "La camioneta de Garrett acaba de salir pasando a mi lado. Sin faros."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

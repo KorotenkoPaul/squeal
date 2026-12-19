@@ -42,3 +42,48 @@ As written, C1 ("they're coming for you, Della. You told them you keep them" / "
 - Why texting ("open your mouth out here and they're in it"), Southern voice, invented names (Sayler, Redd Pollination). No gore, no children, no romance. The doodles pass the build check (`--check` ok).
 - Paths: P1 37–39, P2 39–40. Every ending is named, and The Telling is good with a chill that follows the rules.
 - The Telling, Keeper and A Bought Bee have route-neutral text on all their incoming routes.
+
+---
+
+# Round 2 (2026-12-19)
+
+| Criterion | R1 | R2 |
+|---|---|---|
+| Hook (first 3 messages) | 7.5 | 8.5 |
+| Chills / tension | 7.5 | 8.5 |
+| Threat logic (facts before choices) | 7 | 8.5 |
+| Pivotal choices | 6 | 8 |
+| Endings | 8.5 | 8.5 |
+| Chat realism (why texting, timing) | 7.5 | 8 |
+| American English | 8.5 | 8.5 |
+| Author style (folklore, rules the reader assembles) | 8.5 | 9 |
+| Rule 8 (16+, no real brands) | 9.5 | 9.5 |
+| Rule 15 (diversity) | 6.5 | 7 |
+| Phone tricks | 9 | 9 |
+| **Overall** | **7.6** | **8.4: PASS** |
+
+## Fixes 1–12: all done
+1–3. P2 `start` 12–14, C1 ("You tell them. They know you." / "Make Martin tell them…"), `d_keeper` 1 and `m_keeper` 1 match the brief word for word. C1 is now a real decision that is true on every part-1 route. The rule behind it ("whoever tells them now, that's who they'll take for keeper") is stated two lines before the tap.
+4. P1 C1 now has a stake (`start` 17 "when it gets to 41 it gets to whoever's at 41") and a price on both sides (`veil` 3 "on my mouth"; `tell` 3 "I'm inside it… it smells like him"). Per Family really goes wrong now (stings, "I'm just somebody standing in it"), so the `tell` route holds the only bad P1 ending and the reader's first tap matters.
+5. Hook: the bees are in message 1, and paperwork is down to one line (#4). Done.
+6. `veil` 2 "into my sleeves. they're looking for something". Done.
+7. Dusk: prologue, `start` 1 and 9 (Della's objection is built into the line), The Telling "9:10", smoker "I lit it for the loading". Timeline checks: a late-June Tennessee sunset is about 8 p.m., the truck comes 40 min early, and strapping is done by 9:10. Plausible.
+8. `m_tell` 3 "the hum went up on SOLD", and Lyle gives only the saying. There's one rule at C3. Done.
+9. `d_go` C3 option and The Telling 1 ("the hum came down on Martin's hands…"). Done.
+10. The stock "doesn't know he's dead" line is gone. Done.
+11. A Bought Bee 5. Done.
+12. OK.
+
+## Route check
+- **P1, 4 paths.** Each ending follows from the reader's two taps. The veil route gives the dead man his veil, so the porch scene earns its fear. The tell route puts Della inside the column, and naming the wrong keeper costs her the yard. No contradictions.
+- **P2 after every P1 ending.** The prologue ("out on the clover as if nothing ever happened") and `start` 3 ("working the clover since Tuesday") are true after His Chair, On Speaker, Three Knocks and Per Family. P2 never mentions who was named keeper on Tuesday, and the sharpened rule 4 ("this going") makes that irrelevant, so nothing contradicts any route. After Per Family, `d_keeper` 2 "not one sting" reads as a quiet payoff.
+- **P2, 8 paths.** Every C2/C3 option has a reason and a price that are known before the tap. `d_keeper` 8 states "it has to be true", so the "given away" trap in `d_give` is fair. `--check` ok.
+
+## Polish (not blocking, one line each)
+- **The Telling 1 on the `d_go` route:** Martin is already "waving the check" (`d_go` 6), so "when he picked up the check" is slightly off. → "the hum came down on Martin's hands, on the check. he tore it in half…" This is neutral for `d_give` (check on the hood) and `m_tell`.
+- **The Telling 3 on the `d_go` route:** the bees are already "back into their boxes" and "all loaded" (`d_go` 2, 6), so "came down out of the air and off of everybody" doesn't fit. → "whatever was still out came down off of everybody and into the boxes on the truck".
+- **Keeper on the `d_go` route:** Lyle asks the same question twice ("When will you be back?" in `d_go` 3, then "When are you coming home?" in Keeper 3) and gets the same answer. → Keeper 3 Lyle: "Della, did you tell them Labor Day?" / 4 "no. I didn't tell them that part". That fits `m_smoke` too.
+- **Optional, `start` 3** after On Speaker ("he's not laughing anymore"): "he's laughing about it **again**" covers that route at no cost.
+
+## Release note
+Rule 15 still applies: don't release next to Ten After Six or Call Light.

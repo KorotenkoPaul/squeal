@@ -40,3 +40,42 @@ This is pure Dex: "somebody just latched the hatch behind me" by message 3, a cl
 - 8 paths of 39–40 messages, 3 choices on each, first tap at 13. Every ending is named and has route-neutral text (Edge-On via feather/door, The Lift via back/feather, Thank God via drop/door, Fifteen RPM via drop/back). One good ending. `--check` passes.
 - Phone tricks: the missed call, The Lift's `knock: 2` ("polite"), and Thank God's `silence: 6` are each placed on the peak beat.
 - Invented names (Grayhorse Wind, Corliss). No weapon, no gore, no child, no romance. A rancher landowner as reader is new.
+
+---
+
+# Round 2 (2026-12-19)
+
+| Criterion | R1 | R2 |
+|---|---|---|
+| Hook (first 3 messages) | 9 | 9 |
+| Chills / tension | 8.5 | 8.5 |
+| Threat logic (facts before choices) | 7.5 | 8.5 |
+| Pivotal choices | 8.5 | 8.5 |
+| Endings | 8.5 | 8.5 |
+| Chat realism (why texting, timing) | 8 | 8.5 |
+| American English | 9 | 9 |
+| Author style | 9 | 9 |
+| Rule 8 (16+, no gore) | 9 | 9 |
+| Rule 15 (diversity) | 7 | 7 |
+| Phone tricks | 9 | 9 |
+| **Overall** | **8.2** | **8.5: PASS after 1 required line (no new round needed)** |
+
+## Fixes 1–11: all done
+1. LOTO: `start` 6 "my lock's on the panel out there. my key was in my bag. he's got my bag". Correct.
+2. 1919 is the tower door code. `start` 14 (fire code from Hutch's side), `back` 6, `wait` 5, `door` 2–3, Fifteen 4. No e-stop has a code anywhere now. Correct.
+3. Feathering: `start` 8 "pitched all three blades flat into the wind", `back` 4 and `wait` 4 "crank… back edge-on", `nose` 4. The logic now holds.
+4. `drop` 2 "descender's one speed". Done.
+5. `drop` 5 "every puff swings me in toward the tower. into where the blade goes" now comes before C3. "Stop and hang" has a known price. Done.
+6. `drop` 6 lift motor. 7. `nose` 1 nose ring. 8. Fifteen 4 "1919 won't take". 9. "it buzzed". 10. "?" added. 11. T-31 split with "I remember." All done.
+
+## Route check (8 paths)
+Facts come before every tap, each ending follows from its route, and both options at every fork make sense. Edge-On, The Lift and Thank God read correctly on all their incoming routes. `--check` ok.
+
+## Required (1 line)
+- **Fifteen RPM 2, "the brake just let go."** Both routes into this ending (`drop`, `back`) go through `nose` 3, "he let the brake off by hand", and the rotor has been turning a turn a minute since (`nose` 4, `back` 2). The brake can't let go twice, and a turbine tech would notice. → Fifteen 2: "it's spinning up. the controller's got it". (`start` 8 "the brake lets go" stays: it's true on the `wait` routes.) This bug was already there in round 1, and I missed it then.
+
+## Polish (optional)
+- **`feather` C3** "Three blades and he can't fix it from down there": the reader takes this on faith, because `feather` 7 only says that one blade can be reset or turned back. One clause in `feather` 7 would set it up: "…or he rides up here and turns blade A back himself. if I get all three, the hub's in hand mode and he has to come up". It also explains why The Lift is the result.
+
+## Release note
+Don't release next to Blue Sky. In the next Dex story, avoid a wind/weather clock and a self-rescue rope.
