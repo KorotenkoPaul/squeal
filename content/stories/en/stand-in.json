@@ -1,0 +1,677 @@
+{
+ "id": "stand-in",
+ "title": "Stand-In",
+ "author": "Mara Quinn",
+ "genre": "horror",
+ "fear": 5,
+ "description": "For three weeks Kit has been paid to be Celeste Orrin: her clothes, her rings, her toothbrush, and her walk along the canyon rim every evening at 6:40, where the neighbor can see her from the road. Tonight the house manager wants her to go a little farther, all the way out to the flat rock, and to leave her phone behind.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Six weeks, forty thousand dollars in cash, and one role: be Celeste Orrin at home in the New Mexico high desert while the real Celeste stays out of sight overseas. Wear her clothes, use her things, keep her lights on. Her house manager asked Greer, a dialect coach in Missouri, for a student who fit a short list: five-seven, dark hair, around forty, nobody at home. She sent him Kit, and they've worked on Celeste's voice over video four nights a week ever since.",
+   "left": "Kit",
+   "right": "Greer",
+   "wallpaper": [
+    "camera",
+    "clock",
+    "rock",
+    "mask"
+   ],
+   "wallpaperEndings": {
+    "her_name": [
+     "receipt",
+     "cutlery"
+    ],
+    "flat_rock": [
+     "moon",
+     "wind"
+    ],
+    "october": [
+     "envelope",
+     "dollar"
+    ],
+    "released": [
+     "plane",
+     "passport"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "don't call me. I'm in her dressing room. it's the only room in this house without a camera, and the cameras pick up sound"
+      },
+      {
+       "from": "Kit",
+       "text": "simone, how many people do you think have ever seen celeste orrin's teeth"
+      },
+      {
+       "from": "Greer",
+       "text": "What? Kit, what's going on?"
+      },
+      {
+       "from": "Kit",
+       "text": "a dentist came out to the house last week and x-rayed my whole mouth at the kitchen table. paul said her insurance wants them for anyone living in. he said he's her dentist. the only one she's let in since her husband harold died"
+      },
+      {
+       "from": "Kit",
+       "text": "and tonight paul changed the walk. not just to the bench. all the way out to the flat rock, 'the way Ms. Orrin always does.' no phone, because she never takes hers. the flat rock is right at the edge. 300 feet straight down. the only other way off the rim is an old cattle trail past it"
+      },
+      {
+       "from": "Greer",
+       "text": "Rich people are strange, Kit. But that's not. What else?"
+      },
+      {
+       "from": "Kit",
+       "text": "day one he threw out my toothbrush and my hairbrush. I use hers. he took my passport for payroll and never gave it back. and he's never once handed me anything. he sets it down on the counter and steps back"
+      },
+      {
+       "from": "Kit",
+       "text": "this afternoon I called harold's sister ro as her. paul wrote the lines. 'well, now. I've started walking out to the flat rock again, Ro. like Harold and I used to.' ro cried. she bought every vowel you taught me. and the grand jury's in october. paul says she's never even been fingerprinted"
+      },
+      {
+       "from": "Greer",
+       "text": "Kit, listen to me. If something happened to Celeste at that rock, how would anybody know it was her?"
+      },
+      {
+       "from": "Kit",
+       "text": "her teeth. her hairbrush"
+      },
+      {
+       "from": "Kit",
+       "text": "oh my god. my teeth. my hair"
+      },
+      {
+       "from": "Kit",
+       "text": "did you know what this was when you sent me here",
+       "deleted": 3
+      },
+      {
+       "from": "Greer",
+       "text": "Kit, I saw that. I swear to God I didn't know. He asked for someone with nobody at home asking questions. I remember thinking, that's half my students. That's me."
+      },
+      {
+       "from": "Kit",
+       "text": "it's 6:20. if I'm not on the path at 6:40 he'll come looking. dale teague drives by on the county road at 6:40 every night and waves at her. that's the whole point of the walk, simone. so somebody sees her"
+      },
+      {
+       "from": "Greer",
+       "text": "Then don't walk. Call the sheriff. Right now."
+      },
+      {
+       "from": "Kit",
+       "text": "and tell them what? that I'm the woman pretending to be her? nothing's happened. they'd call the house, and paul would know I know"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Do the walk like always, so he doesn't know you know. Phone inside your shawl. Stop at the bench, where Dale can see you.",
+       "next": "walk"
+      },
+      {
+       "text": "Don't go out there. Lock that door and text Paul you're sick. He's never laid a finger on you in that house.",
+       "next": "sick"
+      }
+     ]
+    },
+    "walk": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "ok. I'm at the bench. phone's in the shawl. paul's on the deck holding a coffee cup. he isn't drinking it. dale's truck is down by the cattle guard. he waved. I waved"
+      },
+      {
+       "from": "Kit",
+       "text": "simone someone's behind me on the path"
+      },
+      {
+       "from": "Kit",
+       "text": "marta. the housekeeper. she doesn't talk, paul says she's shy. she has never once been in a room with me in daylight"
+      },
+      {
+       "from": "Kit",
+       "text": "she's wearing my jacket. my sneakers with the green laces. and she has MY haircut"
+      },
+      {
+       "from": "Greer",
+       "text": "Kit. Is that Celeste?"
+      },
+      {
+       "from": "Kit",
+       "text": "she stopped when I stopped. she's between me and the house"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Get off the rim. Go down the road side of the hill to Dale's truck, right now, while he can still see you.",
+       "next": "slope"
+      },
+      {
+       "text": "Turn around and say her name. Celeste. Let her know you know.",
+       "next": "name"
+      }
+     ]
+    },
+    "slope": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "going. rocks. cactus. fell twice"
+      },
+      {
+       "from": "Kit",
+       "text": "dale stopped. he's at the fence. 'Ms. Orrin? you all right, Ms. Orrin?'"
+      },
+      {
+       "from": "Kit",
+       "text": "paul's coming down the drive. not running. he never runs. he's smiling at dale like they're old friends"
+      },
+      {
+       "from": "Greer",
+       "text": "Where is she?"
+      },
+      {
+       "from": "Kit",
+       "text": "still up on the path. watching"
+      },
+      {
+       "from": "Kit",
+       "text": "if I say I'm not her I'm a stranger with no ID in a rich woman's house. and paul's standing right there"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Tell Dale your real name, right now, with Paul listening. All of it. Kit Navarro.",
+       "next": "her_name"
+      },
+      {
+       "text": "Be Celeste. Say you slipped and let Dale walk you home. No scene in front of Paul. Leave tomorrow.",
+       "next": "released"
+      }
+     ]
+    },
+    "name": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "I said it. celeste"
+      },
+      {
+       "from": "Kit",
+       "text": "she smiled. she said 'hey, kit. you're shaking'"
+      },
+      {
+       "from": "Kit",
+       "text": "simone that was MY voice. the way I say my own name"
+      },
+      {
+       "from": "Kit",
+       "text": "the cameras"
+      },
+      {
+       "from": "Greer",
+       "text": "Three weeks of you on video between takes. She was listening to you be you."
+      },
+      {
+       "from": "Kit",
+       "text": "sun's down. paul just turned the deck lights off. the path's about three feet wide right here"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Walk past her, back to the house. Tell her I know everything. If anything happens to you, it all goes to the sheriff.",
+       "next": "october"
+      },
+      {
+       "text": "Don't pass her on that edge. Keep going past the flat rock and take the cattle trail down to the road.",
+       "next": "flat_rock"
+      }
+     ]
+    },
+    "sick": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "door's locked. I texted paul I have a migraine. he answered in four seconds. 'Of course, Ms. Orrin. Tomorrow, then.'"
+      },
+      {
+       "from": "Greer",
+       "text": "Tomorrow is not good. Kit, call 911."
+      },
+      {
+       "from": "Kit",
+       "text": "I told you. nothing's happened. there's a little window over the tub. paul's loading the car out front. marta's helping him. the housekeeper. she doesn't talk, and she's never in a room with me in daylight"
+      },
+      {
+       "from": "Kit",
+       "text": "simone, she's wearing my jacket. she has my haircut. she just laughed at something he said. that's my laugh"
+      },
+      {
+       "from": "Greer",
+       "text": "Where's your passport right now?"
+      },
+      {
+       "from": "Kit",
+       "text": "his office. top desk drawer, right across the hall. they're both out front. and the back door goes straight onto the rim path, to the cattle trail past the flat rock"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Go now, while they're outside. Get your passport.",
+       "next": "office"
+      },
+      {
+       "text": "Stay locked in. Don't open that door for anything until it's light. I'm not going anywhere.",
+       "next": "night"
+      }
+     ]
+    },
+    "office": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "drawer's open. my passport. and under it a plane ticket to portugal. 6 a.m. tomorrow. in MY name"
+      },
+      {
+       "from": "Kit",
+       "text": "and a big envelope that says ORRIN, C. DENTAL. it's my x-rays. I know my own crooked tooth"
+      },
+      {
+       "from": "Kit",
+       "text": "and your email to him, printed out. 'she's got nobody. she'll disappear into anything.'"
+      },
+      {
+       "from": "Greer",
+       "text": "I meant roles. Kit, get out of there."
+      },
+      {
+       "from": "Kit",
+       "text": "he's in the doorway"
+      },
+      {
+       "from": "Kit",
+       "text": "he's asking who I'm texting. he's being so nice about it"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Tell him I know. Everything, all of it, in writing. If anything happens to you, it all goes to the sheriff.",
+       "next": "october"
+      },
+      {
+       "text": "Leave the passport. Get past him, out the back, and take the cattle trail down to the road.",
+       "next": "flat_rock"
+      }
+     ]
+    },
+    "night": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "9:30. the car's still in the drive. I can see dale teague's porch light from the tub window. maybe a mile down the road"
+      },
+      {
+       "from": "Greer",
+       "text": "I'm here. I'm not going to sleep."
+      },
+      {
+       "from": "Kit",
+       "text": "11:04. paul texted. 'Kit.'"
+      },
+      {
+       "from": "Kit",
+       "text": "he's never called me kit. not once in three weeks"
+      },
+      {
+       "from": "Kit",
+       "text": "'It's over. Come out, and you'll be paid in full and home by tomorrow night. Your passport is on the kitchen counter. If you're still in there at sunrise, Ms. Orrin will have to report a stranger in her house who took forty thousand dollars to impersonate her.'"
+      },
+      {
+       "from": "Kit",
+       "text": "he sounds so tired, simone. and he's not wrong. that's exactly what I am"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Take it. Come out, take the money, go home.",
+       "next": "released"
+      },
+      {
+       "text": "No. Stay in there till first light, then go out the tub window and walk to Dale's.",
+       "next": "her_name"
+      }
+     ]
+    },
+    "her_name": {
+     "ending": "Her Own Name",
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "two days now at dale teague's kitchen table"
+      },
+      {
+       "from": "Kit",
+       "text": "I told him everything. kit navarro, 38, from down near the border. he wrote my name on a feed store receipt and stuck it on his fridge with a magnet. so somebody has it written down"
+      },
+      {
+       "from": "Kit",
+       "text": "he said he knew. ms. orrin hasn't walked that rim since harold died. eleven years. when the walks started up again he told his wife, that's not her. she told him to mind his business"
+      },
+      {
+       "from": "Kit",
+       "text": "the house up the hill's been dark since that night. paul's car is gone. marta's gone. dale drove up and looked, and my passport isn't there"
+      },
+      {
+       "from": "Greer",
+       "text": "You're okay. You're you. That's all I care about."
+      },
+      {
+       "from": "Greer",
+       "text": "Kit. I just got a voicemail. From a number that starts with +351."
+      },
+      {
+       "from": "Greer",
+       "text": "It's your voice. 'Hey, Greer, it's Kit. Portugal's gorgeous. Don't worry about me, okay?'"
+      },
+      {
+       "from": "Kit",
+       "text": "I've never been to portugal"
+      },
+      {
+       "from": "Kit",
+       "text": "she's going to call everyone I have. it isn't a lot of people. she heard me say every one of their names for three weeks"
+      }
+     ]
+    },
+    "flat_rock": {
+     "ending": "The Flat Rock",
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "it's dark. I'm past the flat rock and I can't find the trail. the phone light only shows rocks"
+      },
+      {
+       "from": "Greer",
+       "text": "Go slow. Feel for it with your feet. Don't look back."
+      },
+      {
+       "from": "Kit",
+       "text": "someone's behind me"
+      },
+      {
+       "from": "Kit",
+       "text": "'well, now.' her voice. her real one"
+      },
+      {
+       "from": "Kit",
+       "silence": 6
+      },
+      {
+       "from": "Greer",
+       "text": "Kit? Kit, answer me."
+      },
+      {
+       "from": "Greer",
+       "text": "They found her this morning. It's on the news here, even. Celeste Orrin, 42, fell from a canyon rim near her home on her evening walk. Identified by dental records."
+      },
+      {
+       "from": "Greer",
+       "text": "They played her last call to her sister-in-law. 'Well, now. I've started walking out to the flat rock again, Ro. Like Harold and I used to.'"
+      },
+      {
+       "from": "Greer",
+       "text": "I taught you every vowel in that sentence."
+      }
+     ]
+    },
+    "october": {
+     "ending": "October Fourteenth",
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "they left in the night. I heard the car at 3. her clothes are all still here. mine are gone. my passport's gone"
+      },
+      {
+       "from": "Kit",
+       "text": "there's an envelope on the kitchen counter. the rest of the money, in cash. and a card in her handwriting"
+      },
+      {
+       "from": "Kit",
+       "text": "'Grand jury. October 14th, 9 a.m., Room 3B. You'll be wonderful.'"
+      },
+      {
+       "from": "Greer",
+       "text": "You're alive. That's what matters. I'm getting on a plane today, and I'll tell anyone who'll listen who you are."
+      },
+      {
+       "from": "Kit",
+       "text": "you've only ever seen me on a screen, simone. and every hair in her brush is mine. her lawyer's never met her. phone only."
+      },
+      {
+       "from": "Kit",
+       "text": "and if I'm not celeste, I'm the woman who took cash to call her sister-in-law as her. that's a crime too"
+      },
+      {
+       "from": "Kit",
+       "text": "the house phone just rang. it was ro"
+      },
+      {
+       "from": "Kit",
+       "text": "I didn't mean to. I picked up and it just came out. 'well, now.' the way she says it"
+      },
+      {
+       "from": "Kit",
+       "text": "ro said 'oh, thank God, Cece. you sound so much better'"
+      }
+     ]
+    },
+    "released": {
+     "ending": "Released Early",
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "it's morning. I slept. I didn't think I would"
+      },
+      {
+       "from": "Kit",
+       "text": "paul was so kind about it. he said I'd had a fright, the job's done early, and I was wonderful. he gave me my passport back, and the cash. he's driving me to the airport at noon"
+      },
+      {
+       "from": "Greer",
+       "text": "Please don't get in that car. Or at least call me the second you're at the airport. Promise me."
+      },
+      {
+       "from": "Kit",
+       "text": "I promise. three weeks being somebody else does things to your head. marta's out there helping him pack the car. she just waved at me"
+      },
+      {
+       "from": "Greer",
+       "text": "Kit, did you land? It's been nine days."
+      },
+      {
+       "from": "Greer",
+       "text": "And nothing about Celeste on the news. Nothing at all. Her lawyer says she's resting."
+      },
+      {
+       "from": "Greer",
+       "text": "Paul emailed me today. 'Kit asked me to thank you. She's staying on overseas with Ms. Orrin. She's having the time of her life.'"
+      },
+      {
+       "from": "Greer",
+       "text": "'Also, a friend of Ms. Orrin's finds herself in a similar position. Do you have another student? Five-five, dark hair. Nobody at home.'"
+      },
+      {
+       "from": "Greer",
+       "text": "Kit, he just described me."
+      }
+     ]
+    }
+   },
+   "messages": [
+    {
+     "from": "Kit",
+     "text": "don't call me. I'm in her dressing room. it's the only room in this house without a camera, and the cameras pick up sound"
+    },
+    {
+     "from": "Kit",
+     "text": "simone, how many people do you think have ever seen celeste orrin's teeth"
+    },
+    {
+     "from": "Greer",
+     "text": "What? Kit, what's going on?"
+    },
+    {
+     "from": "Kit",
+     "text": "a dentist came out to the house last week and x-rayed my whole mouth at the kitchen table. paul said her insurance wants them for anyone living in. he said he's her dentist. the only one she's let in since her husband harold died"
+    },
+    {
+     "from": "Kit",
+     "text": "and tonight paul changed the walk. not just to the bench. all the way out to the flat rock, 'the way Ms. Orrin always does.' no phone, because she never takes hers. the flat rock is right at the edge. 300 feet straight down. the only other way off the rim is an old cattle trail past it"
+    },
+    {
+     "from": "Greer",
+     "text": "Rich people are strange, Kit. But that's not. What else?"
+    },
+    {
+     "from": "Kit",
+     "text": "day one he threw out my toothbrush and my hairbrush. I use hers. he took my passport for payroll and never gave it back. and he's never once handed me anything. he sets it down on the counter and steps back"
+    },
+    {
+     "from": "Kit",
+     "text": "this afternoon I called harold's sister ro as her. paul wrote the lines. 'well, now. I've started walking out to the flat rock again, Ro. like Harold and I used to.' ro cried. she bought every vowel you taught me. and the grand jury's in october. paul says she's never even been fingerprinted"
+    },
+    {
+     "from": "Greer",
+     "text": "Kit, listen to me. If something happened to Celeste at that rock, how would anybody know it was her?"
+    },
+    {
+     "from": "Kit",
+     "text": "her teeth. her hairbrush"
+    },
+    {
+     "from": "Kit",
+     "text": "oh my god. my teeth. my hair"
+    },
+    {
+     "from": "Kit",
+     "text": "did you know what this was when you sent me here",
+     "deleted": 3
+    },
+    {
+     "from": "Greer",
+     "text": "Kit, I saw that. I swear to God I didn't know. He asked for someone with nobody at home asking questions. I remember thinking, that's half my students. That's me."
+    },
+    {
+     "from": "Kit",
+     "text": "it's 6:20. if I'm not on the path at 6:40 he'll come looking. dale teague drives by on the county road at 6:40 every night and waves at her. that's the whole point of the walk, simone. so somebody sees her"
+    },
+    {
+     "from": "Greer",
+     "text": "Then don't walk. Call the sheriff. Right now."
+    },
+    {
+     "from": "Kit",
+     "text": "and tell them what? that I'm the woman pretending to be her? nothing's happened. they'd call the house, and paul would know I know"
+    },
+    {
+     "from": "Greer",
+     "text": "Do the walk like always, so he doesn't know you know. Phone inside your shawl. Stop at the bench, where Dale can see you."
+    },
+    {
+     "from": "Kit",
+     "text": "ok. I'm at the bench. phone's in the shawl. paul's on the deck holding a coffee cup. he isn't drinking it. dale's truck is down by the cattle guard. he waved. I waved"
+    },
+    {
+     "from": "Kit",
+     "text": "simone someone's behind me on the path"
+    },
+    {
+     "from": "Kit",
+     "text": "marta. the housekeeper. she doesn't talk, paul says she's shy. she has never once been in a room with me in daylight"
+    },
+    {
+     "from": "Kit",
+     "text": "she's wearing my jacket. my sneakers with the green laces. and she has MY haircut"
+    },
+    {
+     "from": "Greer",
+     "text": "Kit. Is that Celeste?"
+    },
+    {
+     "from": "Kit",
+     "text": "she stopped when I stopped. she's between me and the house"
+    },
+    {
+     "from": "Greer",
+     "text": "Turn around and say her name. Celeste. Let her know you know."
+    },
+    {
+     "from": "Kit",
+     "text": "I said it. celeste"
+    },
+    {
+     "from": "Kit",
+     "text": "she smiled. she said 'hey, kit. you're shaking'"
+    },
+    {
+     "from": "Kit",
+     "text": "simone that was MY voice. the way I say my own name"
+    },
+    {
+     "from": "Kit",
+     "text": "the cameras"
+    },
+    {
+     "from": "Greer",
+     "text": "Three weeks of you on video between takes. She was listening to you be you."
+    },
+    {
+     "from": "Kit",
+     "text": "sun's down. paul just turned the deck lights off. the path's about three feet wide right here"
+    },
+    {
+     "from": "Greer",
+     "text": "Don't pass her on that edge. Keep going past the flat rock and take the cattle trail down to the road."
+    },
+    {
+     "from": "Kit",
+     "text": "it's dark. I'm past the flat rock and I can't find the trail. the phone light only shows rocks"
+    },
+    {
+     "from": "Greer",
+     "text": "Go slow. Feel for it with your feet. Don't look back."
+    },
+    {
+     "from": "Kit",
+     "text": "someone's behind me"
+    },
+    {
+     "from": "Kit",
+     "text": "'well, now.' her voice. her real one"
+    },
+    {
+     "from": "Kit",
+     "silence": 6
+    },
+    {
+     "from": "Greer",
+     "text": "Kit? Kit, answer me."
+    },
+    {
+     "from": "Greer",
+     "text": "They found her this morning. It's on the news here, even. Celeste Orrin, 42, fell from a canyon rim near her home on her evening walk. Identified by dental records."
+    },
+    {
+     "from": "Greer",
+     "text": "They played her last call to her sister-in-law. 'Well, now. I've started walking out to the flat rock again, Ro. Like Harold and I used to.'"
+    },
+    {
+     "from": "Greer",
+     "text": "I taught you every vowel in that sentence."
+    }
+   ]
+  }
+ ]
+}

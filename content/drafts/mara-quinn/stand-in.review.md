@@ -36,3 +36,61 @@ The premise is strong. It's a new reader role, the reader is complicit, and "my 
 15. **Path length.** start, walk, name, flat_rock is 42 messages including taps, and the norm is 25 to 40. Fix 9 and cutting "Where are you now?" in `walk` bring it to 40.
 
 What should stay as it is: the hook, the deleted message with "I saw that", "he sets it down on the counter and steps back", "I know my own crooked tooth", Dale's receipt on the fridge, and the four different final stings.
+
+---
+
+# Round 2 (2026-12-19)
+
+I read every node of the revised `stand-in.json` (start, walk, slope, name, sick, office, night and the 4 endings), on all 8 paths.
+
+## The 15 fixes
+| # | Fix | Status |
+|---|---|---|
+| 1 | Self-harm framing | **Done.** The Ro line is now "I've started walking out to the flat rock again… like Harold and I used to". "Tired" and "can't do October" are gone. The news clip matches it, and "every vowel" stays. The only "tired" left is Paul's ("he sounds so tired", `night`), which is fine. |
+| 2 | Fingerprints | **Done.** "Grand jury's in october" plus "she's never even been fingerprinted" (`start`). The card says "Grand jury… Room 3B". The word "trial" no longer appears anywhere. |
+| 3 | Resemblance and age | **Done.** 38 and 42. The prologue plants "five-seven, dark hair, around forty, nobody at home", and `released` echoes it. |
+| 4 | Simone lives alone | **Done**, in `start`, so it's on every route. |
+| 5/9 | Voice-learning, short message | **Done.** Kit sends "the cameras" and Simone finishes the thought. |
+| 6 | Why not the sheriff | **Done** before C1 ("they'd call the house, and paul would know I know"). `sick` echoes it with "I told you". |
+| 7 | Real cities | **Done.** A grep finds no Lisbon, Albuquerque, Las Cruces or St. Louis. What's left is New Mexico and Missouri (states), Portugal (a country) and +351. |
+| 8 | `released`: no news | **Done.** "Her lawyer says she's resting." |
+| 10 | Choice levers | **Done.** In `night`, Paul's threat makes "Take it" a real option ("he's not wrong"). In `slope`, "a stranger with no ID… paul's standing right there". |
+| 11 | October lever | **Done** ("that's a crime too"). |
+| 12 | Voice plant on the sick route | **Done** ("that's my laugh"). |
+| 13 | Rule 15 inversion | **Done.** "'well, now.' her voice. her real one", then the 6-second silence. It no longer repeats Two Knocks. |
+| 14 | Dental, DNA | **Done.** "Her dentist… since her husband harold died", and Ro is "harold's sister". This also feeds the payoff in `her_name`: "hasn't walked that rim since harold died. eleven years". Good. |
+| 15 | Length | **Done.** I counted all 8 paths: 16 + 6 + 6 + 9 + 3 taps = 40 on each. |
+
+## Route check
+- **Facts before choices.** Every choice relies only on things already said. The bench, Dale at 6:40 and "never laid a finger" come before C1. Dale's truck and "Is that Celeste?" come before C2 on the walk route. The tub window, the porch light, the passport on the counter, the cattle trail and the back door come before the choices that use them. "Kit Navarro" first appears in a choice, but it's the reader's own line, since Simone knows her student's surname. OK.
+- **Endings from each route.**
+  - `her_name` works from slope (she says her name with Paul there) and from night (out the window at first light). "Since that night" and "my passport isn't there" fit both.
+  - `flat_rock` works from name and from office. Paul letting her "get past him" out the back is consistent with rule 4: he *wants* her on the rim. The 6 a.m. ticket and the evening fall line up.
+  - `october` works from name and from office (an outsider knows, so they run). The passport being "gone" holds even if she took it from the drawer, because they cleaned up in the night.
+  - `released` works from slope and from night. On the night route the passport was "on the counter" and in the ending he "gave it back". That's a small thing and not a contradiction.
+- **Choices viable.** Each pair now has a motive and a price on both sides. Nothing obviously loses.
+- **Suicide framing.** None. The fall reads as an accident on a walk, and the planted line backs up "she went out to the rock on her own" without any despair. "Don't worry about me, okay?" in the voicemail comes from Celeste-as-Kit in Portugal, in the context of travel. OK.
+- **Real cities.** None.
+
+## Scores
+| Criterion | R1 | R2 |
+|---|---|---|
+| Hook | 9 | 9 |
+| Chills | 8.5 | 9 |
+| Plausibility of the scheme | 6 | 8 |
+| Facts before choices | 7.5 | 9 |
+| Choices viable | 7.5 | 8.5 |
+| Endings logical from both routes | 7.5 | 8.5 |
+| Fear 5 without gore | 9 | 9 |
+| Rule 8 | 6 | 9 |
+| Variety (rule 15) | 7.5 | 8.5 |
+| Chat realism / language / author fit | 8.5 | 8.5 |
+| **Overall** | **7.5** | **8.5: PASS** |
+
+## Must-fixes
+None.
+
+## Recommended (optional, does not block)
+1. **`october`, the lawyer.** The person under investigation has a lawyer ("Her lawyer says she's resting" in `released`), and a lawyer would surely have seen her face to face. That's the obvious way out of the `october` trap. One Kit line in `start` or `october` closes it: "her lawyer's never met her. phone only. paul says she hasn't let anyone through the gate in years."
+2. **`office`, wording.** "a ticket. the airport to portugal, 6 a.m. tomorrow" reads oddly. Better: "a plane ticket to portugal. 6 a.m. tomorrow. in MY name".
+3. **`stand-in.notes.md`.** The pitch and threat rules at the top still say Lisbon, Albuquerque, Las Cruces, St. Louis, ages 31/44 and "trial". Bring them in line with draft 2 so the next reader isn't confused. This is the notes file only, not the story.

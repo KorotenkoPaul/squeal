@@ -54,6 +54,7 @@ COVERS = {  # web/covers/*.jpg from the owner's "Messed images" folder
     "something-borrowed": "parking-garage",   # temporary (2026-12-19), dark lot behind the hall; no own cover yet
     "no-photography": "streetlight-man",   # temporary (2026-12-19), lone figure in the dark; no own cover yet
     "one-l": "half-lit-face",   # temporary (2026-12-19), half-lit face, sedated mood; no own cover yet
+    "stand-in": "legs-doorway",   # temporary (2026-12-19), someone standing in a doorway; no own cover yet
 }
 # content version: a short fingerprint of what the reader actually reads (messages, branches). When a story's
 # text changes, its version changes, and saved progress for the old text is reset (see prog() in the app).
@@ -76,6 +77,7 @@ COVER_FIX = {
     "something-borrowed": "temporary photo; needs its own cover",
     "no-photography": "temporary photo (same as Reunion); needs its own cover",
     "one-l": "temporary photo (same as Slice); needs its own cover",
+    "stand-in": "temporary photo (same as Nobody's Home); needs its own cover",
 }
 # stories added by the writers' room without the owner: a temporary NEW badge on the tile until he reads them
 NEW = set(json.loads((ROOT / "content" / "new-stories.json").read_text()))
