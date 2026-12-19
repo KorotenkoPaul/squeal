@@ -50,6 +50,10 @@ COVER_FIX = {
     "curtain-bangs": "temporary photo (same as Haunted); needs its own cover",
     "unclaimed": "temporary photo (same as Last Train Out); needs its own cover",
     "two-cents": "temporary photo (same as The Grave); needs its own cover",
+    "sitting-up": "temporary photo (same as Haunted); needs its own cover",
+    "tuesday-pickup": "temporary photo (same as Something Borrowed); needs its own cover",
+    "quiet-car": "temporary photo (same as Last Train Out); needs its own cover",
+    "long-life": "temporary photo (same as The Doctor); needs its own cover",
 }
 # Home grid order (2026-12-19, App Store re-audit #3): the stories where the reader chooses come first, then the rest;
 # in each group, stories whose cover is still temporary (COVER_FIX below) go to the end; otherwise by file name. Nothing
@@ -114,6 +118,10 @@ COVERS = {  # web/covers/*.jpg from the owner's "Messed images" folder
     "curtain-bangs": "foggy-cabin",   # temporary (2026-12-19), lonely cottage at the end of a country lane; no own cover yet
     "unclaimed": "night-train",   # temporary (2026-12-19), a station after dark, the terminal; no own cover yet
     "two-cents": "rising-hand",   # temporary (2026-12-19), the dead getting up, grass at dusk; no own cover yet
+    "sitting-up": "foggy-cabin",   # temporary (2026-12-19), lonely house up a hollow at night; no own cover yet
+    "tuesday-pickup": "parking-garage",   # temporary (2026-12-19), dark back lot of a strip mall before dawn; no own cover yet
+    "quiet-car": "night-train",   # temporary (2026-12-19), a passenger train in the dark; no own cover yet
+    "long-life": "forest-path",   # temporary (2026-12-19), a figure on a foggy path through the woods; no own cover yet
 }
 # content version: a short fingerprint of what the reader actually reads (messages, branches). When a story's
 # text changes, its version changes, and saved progress for the old text is reset (see prog() in the app).

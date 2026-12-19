@@ -1,4 +1,4 @@
-# Tuesday Pickup: notes (Dex Harlan), draft 2, 2026-12-19 (after critic round 1)
+# Tuesday Pickup: notes (Dex Harlan), draft 3, 2026-12-19 (after critic round 2; must-fix: no unchosen reader line in Not on Silent)
 
 **Logline:** At ten to five on a Tuesday, a baker locked out behind her strip-mall bakery sees a man dragging a rolled rug, with a shoe sticking out, from a minivan. Minutes later she is barred inside her own trash bin with the rug, and the rug is breathing. The garbage truck comes at 5:40, and the only way out of a gravity-locked bin is upside down into the hopper.
 
@@ -29,7 +29,7 @@ start (16) ─┬─ "Get in your bin. Under the flour sacks." ─► hide (4) �
             └─ "Run for the fence."                       ─► fence (4) ─┬─ "Rip it. Over the top, down in the ditch."  ─► SIX FEET
                                                                         └─ "Forget the fence. Front lot. The road."    ─► LIT SIGN
 ```
-- **Not on Silent:** he lets the lid down and walks away; Mercer's relieved "Still there?" buzzes; he comes back, knocks twice, polite, "keep it. it's going where you're going". The reader's own text cost her.
+- **Not on Silent:** he lets the lid down and walks away; then her phone buzzes anyway: the carrier's 911 bounce-back arrives a second time, ten minutes late ("text to 911 is not available in your area"). He comes back, knocks twice, polite, "keep it. it's going where you're going". The reader did everything right; the phone itself gave her away. (Draft 3, 2026-12-19: the reader-side "Still there?" the reader never chose is gone.)
 - **False Alarm:** the siren whoops; he freezes, listens, works out nobody's coming, and opens the lid all the way. He's rushed now: no time to dig for the phone. The siren cuts off. Nobody came.
 - **Six Feet:** he gets her ankle at the top of the fence (silence 6); she hits her head on the post.
 - **Lit Sign:** the van cuts her off under the nail-salon sign on camera 1; his hood comes down; the reader watches it and saves his face, and it changes nothing tonight.
@@ -47,7 +47,7 @@ start (16) ─┬─ "Get in your bin. Under the flour sacks." ─► hide (4) �
 
 ## Phone tricks (5 in the story, the maximum; at least 1 on every path of every part)
 - P1 **knock 1** (start, every Part 1 path): "he's knocking on every lid as he goes. listening".
-- P1 **knock 2** (Not on Silent): "he just knocked on the lid. twice. polite", right after the reader's own text buzzed.
+- P1 **knock 2** (Not on Silent): "he just knocked on the lid. twice. polite", right after the late 911 bounce-back buzzed.
 - P1 **silence 6** (Six Feet): after "he's got my ankle".
 - P2 **deleted 3** (start, every Part 2 path): "if I don't get out, tell my mom it's not her fault I open alone", then Mercer: "You're getting out. Both of you."
 - P2 **silence 8** (Small Talk), as the last beat before "Noemi?"
@@ -58,7 +58,7 @@ Part 1 shared: camera, key, clock, door; silent (phone), alarm (bulb), sixfeet (
 
 ## Self-check against avoid-list.md and the brief
 - **Not a robbery, con or theft:** nothing is taken; it's an abduction and body disposal. **Not weather, heat or nature as the clock:** the clock is a garbage-truck route (5:40, early at 5:33). **Not workplace safety fraud**, no business partners, no insurance. **Not an apartment or hotel stalker.** **No fake police or fake authority:** "raccoons in the trash, I'll get somebody out here" is a passing lie to a neighbor, not a right to enter. **No guns at all**, no event, no crowd. **No subway or tunnels.**
-- Police delay is specific, not "a lone deputy far away": a bounced text-to-911, a deputy who checks the front and is pulled off by an officer-needs-help call. The buzz that gives her away (echo of Roof Access / Cut-In) is now the consequence of the reader's choice, not a given.
+- Police delay is specific, not "a lone deputy far away": a bounced text-to-911, a deputy who checks the front and is pulled off by an officer-needs-help call. The buzz that gives her away (echo of Roof Access / Cut-In) comes from the system that already failed her (a late, repeated 911 bounce-back), not from a reader line the reader didn't pick.
 - Not a car at night, a dead zone, a battery countdown, a threat texting from the victim's phone (he reaches for it at the end, and nothing is sent from it), a staged accident, a live-location pin, a bait vehicle, a TV crew, a wedding, surgery, a turbine, a reenactment, a salt flat or a corn maze.
 - Reader is the landlord: not a parent, sibling, coworker, ex, mechanic, rancher, propane man, organizer, target or victim of a case.
 - No children. Nothing sexual: the man's motive is never sexual, and nothing hints at it. No slurs, no romance with the reader. Violence is offscreen: a grabbed ankle, a bin lid, a blade heard "moving", silence. No gore.
