@@ -95,10 +95,6 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .chrome .back.rb::after, .chrome .reset::after, .chrome .like::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
 .head .back { padding: 0; display: grid; place-items: center; line-height: 0; position: relative; }
 .head .back::after { content: ""; position: absolute; inset: -14px -12px; }   /* a 44 px target round the small arrow (2026-11-12) */
-.head .undo-test { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.08); color: var(--muted); font-size: 17px; line-height: 1; display: grid; place-items: center; flex: none; }   /* TEST-UNDO */
-.head .undo-test { margin-left: 4px; }   /* TEST-UNDO */
-@media (max-width: 380px) { .head { position: relative; } .head .undo-test { position: absolute; top: calc(100% + 8px); right: 12px; z-index: 3; width: 30px; height: 30px; margin: 0; background: var(--tabbar); } .head .undo-test + .ep-seg { margin-left: auto; } }   /* TEST-UNDO: on a narrow phone it hangs just under the header, leaving the name its room */
-.head .undo-test + .ep-seg { margin-left: 8px; }   /* TEST-UNDO */
 .chrome .rb, .chrome .reset, .chrome .like { padding: 0; display: grid; place-items: center; line-height: 0; }
 .chrome .like svg { transform: translateY(-.5px); }
 .chrome .like .ph { grid-area: 1 / 1; display: grid; place-items: center; } .chrome .like .ph-base { color: var(--muted); } .chrome .like .ph-top { color: #fff; }
@@ -498,6 +494,14 @@ img.cover.photo.ld { opacity: 0; }
 .sheet.still .pv-body > * { animation: none; }
 .sheet.still .stat { padding: 8px 4px; }
 .sheet.still .desc { font-size: 15px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: var(--lines, 14); -webkit-box-orient: vertical; overflow: hidden; }
+/* a description cut short (#183): its last line melts into "more" at its right end, as in the App Store; a tap on
+   "more" or on the text opens it whole, and then the page scrolls */
+.desc-w { position: relative; }
+.desc-w .more { position: absolute; right: 0; bottom: 0; padding: 0 0 0 44px; font: inherit; font-size: 15px; line-height: 1.45; font-weight: 700; color: var(--text);
+  background: linear-gradient(90deg, rgba(38,36,63,0), var(--bg) 36px); -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.desc-w .more::after { content: ""; position: absolute; inset: -14px -8px -14px 20px; }   /* a finger-sized target */
+.desc-w .more[hidden] { display: none; }
+.sheet.still .desc.open { display: block; -webkit-line-clamp: none; overflow: visible; }
 .sheet.still .parts { flex-direction: row; }
 .sheet.still .part { flex: 1; justify-content: center; padding: 13px 8px; font-weight: 700; font-size: 15px; }
 .sheet.still .part small { font-size: 12px; }
@@ -506,7 +510,7 @@ img.cover.photo.ld { opacity: 0; }
 .sheet .pv-cover img.cover, .sheet .pv-cover svg.cover { position: absolute; will-change: transform; }
 
 .sheet .cap { position: absolute; left: 18px; bottom: 18px; right: 18px; display: flex; flex-direction: column; gap: 10px; transform-origin: 0 100%; }
-.sheet .cap small { color: var(--muted); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; }
+.sheet .cap small { color: var(--muted); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; text-shadow: 0 0 10px rgba(23,18,44,.9), 0 1px 3px rgba(23,18,44,.75); }   /* its own soft shade: readable over a light part of a cover too (Two Knocks, #183) */
 .sheet .cap h1 { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.1; text-wrap: balance; letter-spacing: -.01em; }   /* big titles a touch tighter (P10) */
 .sheet .chrome { position: absolute; inset: 0 0 auto; height: 64px; pointer-events: none; }
 .sheet .chrome > * { pointer-events: auto; }
@@ -650,6 +654,7 @@ img.cover.photo.ld { opacity: 0; }
 .paywall { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
 .paywall span { color: var(--muted); font-size: 14px; }
 .paywall button { padding: 13px 22px; max-width: 100%; line-height: 1.25; border-radius: 999px; background: var(--red); color: #fff; font-weight: 800; font-size: 16px; }
+@media (max-width: 340px) { .paywall button { padding-inline: 16px; } }   /* the smallest iPhone: every language on one line with room to spare (#184) */
 .cont { color: var(--muted); opacity: .9; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 /* after 10 s without a tap it starts to breathe, as a gentle nudge */
 .foot > * { transition: opacity .25s ease-out; }                /* after a picked answer lands, what comes next fades in over 0.25 s (2026-11-09: twice faster) */
@@ -704,7 +709,7 @@ const UI = {
     search: "Search", cancel: "Cancel", noScary: "No stories this scary yet", nothing: "No stories for “{q}”",
     menu: ["Subscription", "Restore Purchases", "Language", "Suggest a Story", "E-mail Support"],
     subAct: "Active", subNot: "Not active", subOn: "Demo: subscribed — no tap limit", subOff: "Demo: free reader — {n} taps", inApp: "{x} — in the iPhone app",
-    read: "Read", cont: "Continue", by: "Written by {a}", part: "Part {n}", partOver: "Part {n} starts over", storyOver: "Story starts over", allOver: "All parts start over",
+    more: "more", read: "Read", cont: "Continue", by: "Written by {a}", part: "Part {n}", partOver: "Part {n} starts over", storyOver: "Story starts over", allOver: "All parts start over",
     min: "{n} min", online: "online", typing: "typing…", recA: "recording audio…", recV: "recording video…", sending: "sending…",
     tap: "Tap to continue", ask: "What do you say?", next: "Next part", startOver: "Start over", readAgain: "Read again", turns: "Back to a choice",
     ending: "Ending {n} of {m}", payT: "You've used your free taps", payB: "Subscribe to keep reading", back: "Back" },
@@ -715,7 +720,7 @@ const UI = {
     search: "Suchen", cancel: "Abbrechen", noScary: "Noch keine Storys mit dieser Stufe", nothing: "Keine Storys zu „{q}“",
     menu: ["Abo", "Käufe wiederherstellen", "Sprache", "Story vorschlagen", "E-Mail-Support"],
     subAct: "Aktiv", subNot: "Nicht aktiv", subOn: "Demo: Abo aktiv — unbegrenzt tippen", subOff: "Demo: kostenlos — {n} Taps", inApp: "{x} — in der iPhone-App",
-    read: "Lesen", cont: "Weiterlesen", by: "Geschrieben von {a}", part: "Teil {n}", partOver: "Teil {n} beginnt von vorn", storyOver: "Story beginnt von vorn", allOver: "Alle Teile beginnen von vorn",
+    more: "mehr", read: "Lesen", cont: "Weiterlesen", by: "Geschrieben von {a}", part: "Teil {n}", partOver: "Teil {n} beginnt von vorn", storyOver: "Story beginnt von vorn", allOver: "Alle Teile beginnen von vorn",
     min: "{n} Min.", online: "online", typing: "schreibt…", recA: "nimmt Audio auf…", recV: "nimmt Video auf…", sending: "sendet…",
     tap: "Tippen zum Weiterlesen", ask: "Was schreibst du?", next: "Nächster Teil", startOver: "Neu beginnen", readAgain: "Nochmal lesen", turns: "Zurück zur Wahl",
     ending: "Ende {n} von {m}", payT: "Deine Gratis-Taps sind aufgebraucht", payB: "Abonnieren und weiterlesen", back: "Zurück" },
@@ -726,7 +731,7 @@ const UI = {
     search: "Rechercher", cancel: "Annuler", noScary: "Pas encore d'histoire aussi effrayante", nothing: "Aucune histoire pour « {q} »",
     menu: ["Abonnement", "Restaurer les achats", "Langue", "Proposer une histoire", "Assistance par e-mail"],
     subAct: "Actif", subNot: "Non actif", subOn: "Démo : abonné — sans limite", subOff: "Démo : lecture gratuite — {n} touches", inApp: "{x} — dans l'app iPhone",
-    read: "Lire", cont: "Continuer", by: "Écrit par {a}", part: "Partie {n}", partOver: "La partie {n} recommence", storyOver: "L'histoire recommence", allOver: "Toutes les parties recommencent",
+    more: "plus", read: "Lire", cont: "Continuer", by: "Écrit par {a}", part: "Partie {n}", partOver: "La partie {n} recommence", storyOver: "L'histoire recommence", allOver: "Toutes les parties recommencent",
     min: "{n} min", online: "en ligne", typing: "écrit…", recA: "enregistre un audio…", recV: "enregistre une vidéo…", sending: "envoi…",
     tap: "Touchez pour continuer", ask: "Que réponds-tu ?", next: "Partie suivante", startOver: "Recommencer", readAgain: "Relire", turns: "Revenir à un choix",
     ending: "Fin {n} sur {m}", payT: "Vos touches gratuites sont épuisées", payB: "Abonnez-vous pour continuer", back: "Retour" },
@@ -737,7 +742,7 @@ const UI = {
     search: "Buscar", cancel: "Cancelar", noScary: "Aún no hay historias tan aterradoras", nothing: "No hay historias sobre «{q}»",
     menu: ["Suscripción", "Restaurar compras", "Idioma", "Sugerir una historia", "Soporte por correo"],
     subAct: "Activa", subNot: "No activa", subOn: "Demo: suscrito — sin límite de toques", subOff: "Demo: lector gratis — {n} toques", inApp: "{x} — en la app de iPhone",
-    read: "Leer", cont: "Continuar", by: "Escrita por {a}", part: "Parte {n}", partOver: "La parte {n} empieza de nuevo", storyOver: "La historia empieza de nuevo", allOver: "Todas las partes empiezan de nuevo",
+    more: "más", read: "Leer", cont: "Continuar", by: "Escrita por {a}", part: "Parte {n}", partOver: "La parte {n} empieza de nuevo", storyOver: "La historia empieza de nuevo", allOver: "Todas las partes empiezan de nuevo",
     min: "{n} min", online: "en línea", typing: "escribiendo…", recA: "grabando audio…", recV: "grabando video…", sending: "enviando…",
     tap: "Toca para continuar", ask: "¿Qué respondes?", next: "Siguiente parte", startOver: "Empezar de nuevo", readAgain: "Leer de nuevo", turns: "Volver a una elección",
     ending: "Final {n} de {m}", payT: "Ya usaste tus toques gratis", payB: "Suscríbete para seguir leyendo", back: "Atrás" },
@@ -748,10 +753,10 @@ const UI = {
     search: "Поиск", cancel: "Отмена", noScary: "Пока нет таких страшных историй", nothing: "Нет историй про «{q}»",
     menu: ["Подписка", "Восстановить покупки", "Язык", "Предложить историю", "Написать в поддержку"],
     subAct: "Активна", subNot: "Не активна", subOn: "Демо: подписка — без ограничений", subOff: "Демо: бесплатно — {n} нажатий", inApp: "{x} — в приложении для iPhone",
-    read: "Читать", cont: "Продолжить", by: "Автор: {a}", part: "Часть {n}", partOver: "Часть {n} начнётся заново", storyOver: "История начнётся заново", allOver: "Все части начнутся заново",
+    more: "ещё", read: "Читать", cont: "Продолжить", by: "Автор: {a}", part: "Часть {n}", partOver: "Часть {n} начнётся заново", storyOver: "История начнётся заново", allOver: "Все части начнутся заново",
     min: "{n} мин", online: "в сети", typing: "печатает…", recA: "записывает аудио…", recV: "записывает видео…", sending: "отправляет…",
     tap: "Нажмите, чтобы продолжить", ask: "Что ответишь?", next: "Следующая часть", startOver: "Начать заново", readAgain: "Читать снова", turns: "Вернуться к выбору",
-    ending: "Концовка {n} из {m}", payT: "Бесплатные нажатия закончились", payB: "Оформите подписку, чтобы читать дальше", back: "Назад" },
+    ending: "Концовка {n} из {m}", payT: "Бесплатные нажатия закончились", payB: "Подписаться и читать дальше", back: "Назад" },
 };
 let LANG = "en";
 /* one word of the interface in the current language; {n}, {m}, {a}, {x} are filled in */
@@ -2424,7 +2429,7 @@ function sheetHTML(s) {
     <div class="pv-cover" data-tint="${s.id}">${cover(s)}<span class="shade"></span>
       <div class="cap"><small>${GENRES[s.genre]}<span class="dot" aria-hidden="true"></span><span id="pv-time">${readMin(s)}</span>${padMark(s, true)}</small><h1>${esc(s.title)}</h1></div></div>
     <div class="pv-body">
-      <p class="desc">${esc(s.description)}</p>
+      <div class="desc-w"><p class="desc">${esc(s.description)}</p><button class="more" id="pv-more" hidden>${tr("more")}</button></div>
       ${s.author ? `<span class="by">${esc(tr("by", { a: s.author }))}</span>` : ""}
       ${multi ? `<div class="parts" data-at="${at}">${s.episodes.map((e, i) => `<button class="part${i === at && pct < 100 ? " here" : ""}${partPct(s, pr, i) >= 1 ? " done" : ""}" data-ep="${i}" style="--f:${partPct(s, pr, i)}">${partPct(s, pr, i) > 0 ? `<span class="water" aria-hidden="true"><i style="animation-delay:${i * 90}ms">${WAVES}</i></span>` : ""}<span>${tr("part", { n: i + 1 })}</span></button>`).join("")}</div>` : ""}
       <button class="read" id="pv-read"><span>${readLabel}</span></button>
@@ -2671,14 +2676,21 @@ function closeSheet(sheet, now) {
 }
 
 /* Fit the still page to one screen: the photo gives way first (down to its minimum), then the
-   description loses lines from the end, only as many as needed. */
+   description loses lines from the end, only as many as needed.
+   #183 (2026-12-19): the photo's minimum is a quarter of the screen and never less than what stands on it needs —
+   the round buttons, 8 px, the genre line and the title, 18 px. A description that lost lines ends in "more". */
 function fitStill(sheet) {
   if (!sheet.classList.contains("still")) return;
   const sc = sheet.querySelector(".scroll"), desc = sheet.querySelector(".desc");
   if (!desc) return;
-  let n = 14; desc.style.setProperty("--lines", n);
-  while (sc.scrollHeight > sc.clientHeight + 1 && n > 2) desc.style.setProperty("--lines", --n);
-  sc.style.overflowY = sc.scrollHeight > sc.clientHeight + 1 ? "auto" : "";   // still too tall (landscape, a small phone): it scrolls, "Read" is never cut off (2026-11-11)
+  const cov = sheet.querySelector(".pv-cover"), cap = cov?.querySelector(".cap"), back = sheet.querySelector("#pv-back"), more = sheet.querySelector("#pv-more");
+  if (cov) { const under = back ? back.offsetTop + back.offsetHeight + (back.offsetParent && back.offsetParent !== sheet ? back.offsetParent.offsetTop : 0) : 50;
+    cov.style.minHeight = Math.max(150, Math.round(sheet.clientHeight * .25), cap ? under + 8 + cap.offsetHeight + 18 : 0) + "px"; }
+  if (!desc.classList.contains("open")) {
+    let n = 14; desc.style.setProperty("--lines", n);
+    while (sc.scrollHeight > sc.clientHeight + 1 && n > 3) desc.style.setProperty("--lines", --n);
+    if (more) more.hidden = desc.scrollHeight <= desc.clientHeight + 1; }
+  sc.style.overflowY = sc.scrollHeight > sc.clientHeight + 1 ? "auto" : "";   // still too tall (landscape, a small phone, the description opened): it scrolls, "Read" is never cut off (2026-11-11)
 }
 
 function wire(sheet, s) {
@@ -2686,6 +2698,9 @@ function wire(sheet, s) {
   sheet._wired?.abort(); const sig = (sheet._wired = new AbortController()).signal;
   requestAnimationFrame(() => fitStill(sheet));
   const id = s.id, scroller = sheet.querySelector(".scroll");
+  { const more = sheet.querySelector("#pv-more"), desc = sheet.querySelector(".desc");                // #183: "more" (or the cut text itself) opens the description whole
+    const open = e => { if (!more || more.hidden) return; e.stopPropagation(); desc.classList.add("open"); more.hidden = true; fitStill(sheet); };
+    if (more) { more.onclick = open; desc.onclick = open; } }
   /* the cross closes the moment it is touched (no waiting for the finger to lift; holding means nothing) */
   const back = sheet.querySelector("#pv-back");
   /* …and the lift of that same finger must not land as a tap on whatever lies under the cross once the
@@ -3287,7 +3302,6 @@ const FREE_TAPS = 100;
 const premium = () => store.get("premium", true);   // prototype: the owner reads as a subscriber by default (Menu → Subscription switches it)
 const freeTaps = () => store.get("taps", FREE_TAPS);
 let timer = null;
-let UNDO_OPEN = false;                                              // TEST-UNDO reopened the chat
 let OPEN_FROM = "right";                                            // where a new chat slides in from ("Read" and a swipe left: right; a swipe up: bottom)
 /* Messages sliding sideways (a part switch, a chat opening) — rewritten simply, like the doodles (2026-11-09):
    every message has one sideways offset pulled by a spring towards its goal: home (0) or just past its own side of
@@ -3413,7 +3427,6 @@ function openStory(id, epIndex, opt) {
   scr.innerHTML = `<section class="chat">
       <div class="head"><button class="back" id="back" aria-label="Back"><svg viewBox="0 0 16 16" aria-hidden="true" style="width:16px;height:16px"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="avatar">${esc(ep.left[0])}</div>
         <div class="who"><b>${esc(ep.left)}</b><small id="status">${tr("online")}</small></div>
-        <button class="undo-test" id="undo-test" aria-label="Test: back one message">↶</button><!-- TEST-UNDO -->
         ${s.episodes.length > 1 ? `<div class="ep-seg" role="tablist" aria-label="Parts"><span class="ep-ind" style="transform:translateX(${st.ep * SEG_STEP}px)"></span>${s.episodes.map((e, k) => `<button role="tab" data-ep="${k}" aria-selected="${k === st.ep}" aria-label="Part ${k + 1}">${k + 1}</button>`).join("")}</div>` : ""}</div>
       <div class="log" id="log" aria-live="polite"><div class="intro">${esc(ep.prologue || "")}</div></div>
       <div class="foot" id="foot"></div></section>`;
@@ -3460,24 +3473,6 @@ function openStory(id, epIndex, opt) {
   const inReach = () => path && base.wallpaperEndings ? new Set(["*", ...endingsFrom(base.nodes, path.at(-1))]) : null;
   if (wallItems(wallCfg, s.id + ":" + st.ep).length) { const c = scr.querySelector(".chat"); c.classList.add("doodles");
     wallTo(c, { cfg: wallCfg, seed: s.id + ":" + st.ep, vis: inReach(), intro: scr.querySelector(".log .intro"), prevIntro, same: prevEp === st.ep, box: scrBox }); }
-  /* TEST-UNDO (temporary, for the owner's testing; remove everything marked TEST-UNDO when asked):
-     the ↶ button takes the chat one message back, as if it had not been read; going back over the
-     reader's own choice in an interactive story brings the choice back. */
-  scr.querySelector("#undo-test").onclick = e => {
-    e.stopPropagation();
-    if (st.i <= 0) return;                        // nothing to take back: whatever is being typed goes on
-    /* something under way ("typing…", recording, an answer picked but not yet flying): ↶ cancels just that (2026-11-13) */
-    const pending = !!log.querySelector(".typing") || !!scr._picking;
-    scr._stop(); busy = false;
-    const n = pending ? st.i : st.i - 1, p = prog(s);
-    if (path) {                                   // where each chosen branch starts in the chat: drop the ones undone
-      let at = 0; const keep = [];
-      for (let k = 0; k < path.length; k++) { if (k) { if (n <= at) break; at++; } keep.push(path[k]); at += base.nodes[path[k]].messages.length; }
-      p.path = keep;
-    }
-    p.ep = st.ep; p.pos[st.ep] = n; setProg(s, p);
-    UNDO_OPEN = true; openStory(id, st.ep);                         // (its reply does not come by itself: ↶ again steps over the answer)
-  };
   /* back: same as the swipe: the chat slides away right and you land where you opened the story */
   /* leaving the chat (back, swipe, another part): the message being typed or recorded is dropped */
   let rec = null;
@@ -3557,7 +3552,10 @@ function openStory(id, epIndex, opt) {
        left for theirs, bottom right for yours; it is never taller than the room already opened for it (2026-11-09) */
     /* (#178) the room is all given when the bubble is 97 % grown: the last 3 % (1–2 px) took a third of the time and came as
        single 1-px ticks 30–60 ms apart, after everything seemed to stand */
-    el.animate([{ transform: "scale(0)", opacity: 0, marginTop: mt + m0 + "px" }, { marginTop: mt + "px", offset: .97 }, { transform: "none", opacity: 1, marginTop: mt + "px" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" }); };
+    el.animate([{ transform: "scale(0)", opacity: 0, marginTop: mt + m0 + "px" }, { marginTop: mt + "px", offset: .97 }, { transform: "none", opacity: 1, marginTop: mt + "px" }],
+      /* a tall one (the reader's own long message, 8 lines: 200 px of room) starts softer, as in morph below: with the quick
+         curve the chat was pushed 64 px in its first frame — a jump, not a glide (BUGS #192) */
+      { duration: 260, easing: m0 < -100 ? "cubic-bezier(.3,.6,.3,1)" : "cubic-bezier(.2,.9,.3,1)" }); };
   /* "typing…" turns into the message (2026-11-09): the same bubble stretches from its size to the message's, from its
      pointed corner, while the words fade in — no second bubble grows */
   const morph = (el, from) => { if (reduce() || !el.animate) return;
@@ -3727,10 +3725,18 @@ function openStory(id, epIndex, opt) {
           const f1 = foot._h1 ?? foot.getBoundingClientRect().height;    // the panel's height once it has settled
           holdHeight(s0 + ch0 + Math.max(0, f0 - f1)); log.scrollTop = s0;   // exactly the screen as it stands: nothing above moves
           const msg = log.lastElementChild;
-          /* sent: it grows out of its own corner — 0.11 s after the panel has begun to close: by then the panel's edge has
-             passed below it (the edge used to wipe across the growing bubble for its first 0.1 s, BUGS #189) */
-          if (msg?.classList.contains("me") && !reduce() && msg.animate)
-            msg.animate([{ transform: "scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: 110, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" });
+          /* sent: it grows out of its own corner — but only once the closing panel's edge has passed below it (BUGS #189,
+             #191). Not by the clock (0.11 s was right for a one-line answer under three buttons only: a three-line answer
+             under two buttons was still 12 px behind the edge when it began to show): each frame the bottom of what is
+             seen of the conversation is compared with the bubble's own bottom, and it stays unseen until it is clear. */
+          if (msg?.classList.contains("me") && !reduce() && msg.animate) {
+            const bottom = msg.offsetTop + msg.offsetHeight, t0 = performance.now();
+            msg.style.opacity = "0";
+            const show = () => { if (!msg.isConnected) return;
+              if (log.scrollTop + log.clientHeight < bottom - .5 && performance.now() - t0 < 900) return requestAnimationFrame(show);
+              msg.style.opacity = "";
+              msg.animate([{ transform: "scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" }); };
+            requestAnimationFrame(show); }
           /* the answer must be in sight: if the panel under it did not give enough room (it grew: a paywall, an ending
              right after the answer), the chat glides up to it as for any message */
           if (msg && msg.offsetTop + msg.offsetHeight > s0 + ch0 + (f0 - f1) + .5) glideDown();
@@ -3870,12 +3876,11 @@ function openStory(id, epIndex, opt) {
   log.scrollTop = log.scrollHeight;                                // the panel is in: land on the last message read
   slides();
   swipeBack(scr);
-  /* opened just after the reader's own answer (left before the reply came, or ↶ over the reply): the other side answers
+  /* opened just after the reader's own answer (left before the reply came): the other side answers
      by itself, 1 s on, free — as it does right after picking (2026-11-13) */
-  if (path && !UNDO_OPEN && st.i > 0 && ep.messages[st.i - 1]?.answer && ep.messages[st.i] && ep.messages[st.i].from !== ep.right) {
+  if (path && st.i > 0 && ep.messages[st.i - 1]?.answer && ep.messages[st.i] && ep.messages[st.i].from !== ep.right) {
     const at = st.i; busy = true;                                   // a tap meanwhile does not read (it would cost a free tap for a free reply)
     setTimeout(() => { busy = false; if (scr.isConnected && !scr._leaving && st.i === at) step(true); }, 1000); }
-  UNDO_OPEN = false;
 }
 
 /* Messenger-style swipe back: drag the chat to the right; it follows the finger and, let go far enough
