@@ -36,3 +36,46 @@ This is a fresh Dex: no villain, the system is the trap, the clock is the OR boa
 ## Checked and fine
 - Why texting: slurred speech, curtains, noisy bays, Dom 300 m away. The typing that stops (`calm`) and the silence (`red_band`) are real phone beats.
 - 4 named endings, 1 good (No Harm, earned chill). Paths are 39–40 messages. Only Allison and Dom speak. The doodles are all in DOODLE.
+
+---
+
+# Round 2 (2026-12-19)
+
+| Criterion | R1 | R2 |
+|---|---|---|
+| Hook | 9 | 9 |
+| Chills / tension | 8 | 8.5 |
+| Threat logic (facts before choices) | 7 | 8.5 |
+| Pivotal choices | 9 | 9 |
+| Endings | 8.5 | 8.5 |
+| Chat realism (why texting, timing) | 8 | 8.5 |
+| American English | 8.5 | 8.5 |
+| Author style (timer, tactical choices with cost) | 8.5 | 8.5 |
+| Rule 8 (16+, no real brands) | 6 | 9.5 |
+| Rule 15 (diversity) | 8 | 8 |
+| **Overall** | **7.6: REVISE** | **8.6: PASS** |
+
+All 8 paths checked node by node (39–42 messages, 3 choices each, first tap at 15).
+
+## Round-1 fixes
+1. Done. Sagebrook Surgery Center: a web search for the exact name finds no real facility. Ridley, NV stays.
+2. Done. The other Reyes is 03/14/1988, "about my age, on crutches". Same month and day as Allison makes the mix-up believable, and Voss reading "March 14th" in `surgeon` 6 is now a real near-miss. `no_harm` 3 says "1988", and `other_knee` 7 says "the good one".
+3. Done. The PA with the marker ("left knee, right?" / "Im saying yes to everything") is a human protocol break tied to the sedation, and it comes before C1.
+4. Done. Cefazolin label zoomed in after Terri left (`idrun` 3).
+5. Done. "Last check" replaces "time-out", and "name and birthday for me?" with Terri answering "it's on her band" appears in `desk`, `doors` and `calm`. That's the scariest beat in the story.
+6. Done. AMA is now a real gamble: pins and needles / toes coming back before the choice, then a partly recovered block that gives way. That's a known real fall risk after a femoral or adductor block, so the loss is earned, not arbitrary.
+7. Done. The band goes in the sharps bin as routine procedure, so there's no villain.
+8. Done. The disclosure form signed under sedation is plausible and cold.
+9. Done ("next bay"; "I'll add it to your chart" / "her chart").
+
+## Route check
+- Medical plausibility holds: a wrong-side block, pre-incision cefazolin in pre-op, ID by band while the patient is sedated, rescheduling after an ID near-miss (consent signed while sedated isn't valid). Nothing a nurse reader would trip on.
+- Facts before choices: the allergy, the ID's location and the dead leg (and then the recovering leg) are all known before each tap. The design that "the same sentence works only with corroboration or a clear head" still holds. `desk` works because the ID is at the counter and they're verifying, `pull` works because she's awake. `doors` loses because the ID is confiscated, and `calm` loses because she's sedated.
+- Endings are logical from both routes. Red Band works from `doors` and from `calm` (Dom is in the waiting room by 10:30 on either).
+
+## Must-fix
+None.
+
+## Optional
+- `ama` 7: after a fall with "something popped", a center would at least look at the knee before AMA paperwork. Half a line fixes it, e.g. "nurse pressed on it, said probably a sprain".
+- Notes say the longest path is `surgeon→pull→ama` (42). It's actually `idrun→doors→ama` (42; `surgeon→pull→ama` is 40). `messages` = 42 is correct either way.

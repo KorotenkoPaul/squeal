@@ -36,3 +36,43 @@ This is a strong premise. The reader's own act of looking is the threat ("you ju
 - Four named endings, one good (A Man on the Ridge, earned chill: the man now "facing the glass"). Each ending is reachable two ways with route-neutral text. C1 is truly pivotal.
 - Paths are 38–40 messages. Only Ines and Constance speak. The doodles are all in DOODLE. Cardell / Elk Hall are invented, there's no gore, no children and no romance.
 - The patron as reader is a new role. Kansas, a museum, evening: not on the avoid list.
+
+---
+
+# Round 2 (2026-12-19)
+
+| Criterion | R1 | R2 |
+|---|---|---|
+| Hook | 9 | 9 |
+| Chills / tension | 8.5 | 8.5 |
+| Threat logic (facts before choices) | 7 | 8 |
+| Pivotal choices | 8 | 8.5 |
+| Endings | 8.5 | 8.5 |
+| Chat realism (why texting, timing) | 7.5 | 8 |
+| American English | 8.5 | 8.5 |
+| Author style (folklore, rules the reader assembles) | 8.5 | 9 |
+| Rule 8 (16+, no real brands) | 9.5 | 9.5 |
+| Rule 15 (diversity) | 7 | 7.5 |
+| **Overall** | **7.8: REVISE** | **8.3: PASS (after the one-line edit below)** |
+
+All 8 paths checked node by node (41–42 messages, 3 choices each, first tap at 15, every ending reachable two ways).
+
+## Round-1 fixes
+1. Done. The aphorism is gone. Ray's second reply-all ("at seven he was by the elk. now he's at the bench?") lets the reader work out "a look is a step". `look` 4 ("you just moved him") confirms it.
+2. Done. The pencil work log ("not in my hand") replaces Lusk's imperative in both `look` 6 and `walk` 8, before C2. "An empty ridge takes a man" is now inferred, not stated. The prologue now attributes the signature to "the docents". Good.
+3. **Half done. See must-fix 1.**
+4. Done. `paint` 2's reply-all "where'd he go?" causes the exit, and it's the best chill in the story.
+5. Done. Hank's "either I walk it or I call it in. cops'll want pictures of the hall" plus camera 7 on his phone means both `run` options now feed the threat. Taking the blame gives the Empty Ridge write-up a cost.
+6. Done. On `seal` Hank sees a man and Ines, standing behind him, sees only the prints. That isn't fully explained, but it reads as him showing himself to the one he wants. Hank is the one taken in Rounds, so it works as a chill. Leave it.
+7. Done. In `start`, no more than two clue messages from Ines run together, and the Constance lines between them are natural.
+8. Done ("umber. not red. never red" in `paint` and `paint2`).
+9. Done (release order noted, Mezzotint not named).
+10. Done.
+
+## Route check
+- No list of rules anywhere. The 1971 memo is an institutional ban with a false reason, which is fine.
+- C1, every C2 and every C3 have their facts in place before the tap. The hatch and the "real ridge" dirt come before every Rice choice, the log comes before every Paint choice, and views and cameras come before every Hank choice.
+- Endings are logical from both routes. Small and acceptable: in `seal`→`rounds`, Constance's "get away from that door" assumes Ines followed Hank up. That's implied enough.
+
+## Must-fix (one line, no round 3 needed)
+1. **`walk` 5: "Gordon put it on the museum's page ten minutes ago. ... 300 views."** "Ten minutes ago" puts 300 public views *before* the `start` conversation (8:40). That contradicts `start` 6/8 (after ninety minutes of board views he's only at the bench) and the whole `look` route (Constance's single look is what moves him, and he's not out yet). This is the round-1 timeline hole again. Make the post happen after C1 and start the counter small: **"Ines. Gordon just put it on the museum's page. \"Behind the scenes in Elk Hall!\" 60 views."** → `walk` 7 "300." → `seal` 1 "It's down. 412 views." Same ticking clock, no contradiction.
