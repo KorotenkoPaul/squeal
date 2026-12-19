@@ -1,0 +1,650 @@
+{
+ "id": "something-borrowed",
+ "title": "Quelque chose d'emprunté",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 2,
+ "description": "Il y a deux ans, Teddy a remboursé les derniers dollars qu'il avait « empruntés » au fonds d'études de sa sœur. Ce soir, sa famille lui confie enfin quelque chose : l'urne à enveloppes de son mariage. Une femme en robe argentée lui renverse du vin sur la chemise. Quand il revient quatre minutes plus tard, la cage à oiseaux blanche est toujours sur la table. Sauf que ce n'est pas la leur. Et il a dans la poche cinq cents dollars qu'il n'y a pas mis.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "À 22 ans, Teddy Ruiz a « emprunté » 2 400 dollars au fonds d'études de sa petite sœur ; il a mis sept ans à les rembourser, et deux ans plus tard, personne dans la famille n'a oublié. Ce soir, Marisol se marie à la Corsi Hall, près de Sacramento, et sa mère lui a confié l'urne : toutes les enveloppes d'argent des 160 invités. Bev, l'organisatrice du mariage, gère une autre noce à l'autre bout de la ville, et elle lui a laissé une seule règle : s'il arrive quoi que ce soit à l'urne, tu m'écris d'abord à moi, pas à ta mère. Moi, je règle les problèmes.",
+   "left": "Teddy",
+   "right": "Bev",
+   "wallpaper": [
+    "gift",
+    "envelope",
+    "clock"
+   ],
+   "wallpaperEndings": {
+    "double_knot": [
+     "ring",
+     "camera"
+    ],
+    "sparklers": [
+     "star",
+     "people"
+    ],
+    "pockets": [
+     "receipt",
+     "moon"
+    ],
+    "clean_hands": [
+     "dollar",
+     "sms"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "quelqu'un vient de braquer le mariage de ma sœur. et ça va avoir l'air d'être moi"
+      },
+      {
+       "from": "Bev",
+       "text": "Je suis en plein discours au mariage Hadley. L'urne est devant toi ?"
+      },
+      {
+       "from": "Teddy",
+       "text": "non. putain. toilettes des hommes à la réception"
+      },
+      {
+       "from": "Bev",
+       "text": "Je t'appelle."
+      },
+      {
+       "from": "Teddy",
+       "text": "refusé, désolé. mon oncle est dans la cabine. je peux pas dire ça à voix haute ici"
+      },
+      {
+       "from": "Teddy",
+       "text": "maman m'a confié l'urne. cage à oiseaux blanche, toutes les enveloppes. 21h40 une femme en robe argentée me renverse du vin rouge sur la chemise"
+      },
+      {
+       "from": "Teddy",
+       "text": "je reste quatre minutes ici. je reviens, la cage est toujours sur la table. c'est pas notre cage"
+      },
+      {
+       "from": "Bev",
+       "text": "Comment tu sais que ce n'est pas la vôtre ?"
+      },
+      {
+       "from": "Teddy",
+       "text": "le ruban fait une boucle. maman fait un double nœud, j'en ai fait quarante sur les dragées. et la fente est scotchée de l'intérieur"
+      },
+      {
+       "from": "Bev",
+       "text": "Ok. Respire. Pourquoi ça aurait l'air d'être toi ?"
+      },
+      {
+       "from": "Teddy",
+       "text": "enveloppe dans ma poche intérieure. « bisous, tante Pat. » cinq cents en liquide. elle avait les deux mains sur ma veste avec sa serviette"
+      },
+      {
+       "from": "Bev",
+       "text": "Évidemment. Ils choisissent toujours quelqu'un pour porter le chapeau."
+      },
+      {
+       "from": "Teddy",
+       "text": "et maman a posté ma photo ce matin. « mon Teddy surveille l'argent ce soir !! 😂 pas de panique, j'ai compté »"
+      },
+      {
+       "from": "Teddy",
+       "text": "tout le monde là-bas connaît l'histoire du fonds d'études. je suis l'emprunteur qui garde l'urne"
+      },
+      {
+       "from": "Teddy",
+       "text": "cierges magiques devant l'entrée à 22h. après, les cadeaux sortent par la porte de côté. quelqu'un ouvre cette cage ce soir"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Va voir ta mère. Montre-lui l'enveloppe avant que quelqu'un d'autre la trouve.",
+       "next": "tell"
+      },
+      {
+       "text": "Ne dis rien à personne pour l'instant. Trouve d'abord la vraie cage.",
+       "next": "quiet"
+      }
+     ]
+    },
+    "tell": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "je l'ai coincée au vestiaire. je lui ai montré l'enveloppe et la boucle"
+      },
+      {
+       "from": "Teddy",
+       "text": "elle a d'abord regardé mes mains. puis elle a dit ok et l'a mise dans son sac. elle va chercher M. Petrakis, c'est lui qui gère la salle. la seule caméra est au-dessus de la porte d'entrée"
+      },
+      {
+       "from": "Bev",
+       "text": "Où est la robe argentée ?"
+      },
+      {
+       "from": "Teddy",
+       "text": "elle danse. Bev elle est arrivée à 20h avec un énorme paquet argenté, sans carte. une cage tient dans ce paquet"
+      },
+      {
+       "from": "Teddy",
+       "text": "oh non. costume beige vient de la prendre. « le coloc de fac de Tomás. » il a proposé à maman d'aider à charger les cadeaux"
+      },
+      {
+       "from": "Teddy",
+       "text": "il l'emporte vers la porte de côté. c'est le quai de chargement. benne au pied des marches, puis le parking tout au fond. aucune caméra par là"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Vas-y. Arrête-le dans le couloir avant qu'il sorte.",
+       "next": "hall"
+      },
+      {
+       "text": "Ne le touche pas. Amène ta mère et Petrakis à cette porte.",
+       "next": "dock"
+      }
+     ]
+    },
+    "hall": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "j'y vais"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy ?"
+      },
+      {
+       "from": "Teddy",
+       "text": "je l'ai chopé près des portes de la cuisine. « c'est pour le camion, mon pote. » fort, pour les serveurs"
+      },
+      {
+       "from": "Teddy",
+       "text": "puis tout bas. « ta mère a trouvé l'enveloppe ? »"
+      },
+      {
+       "from": "Bev",
+       "text": "??"
+      },
+      {
+       "from": "Teddy",
+       "text": "il est plus grand que moi"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Déchire le papier. Là, tout de suite.",
+       "next": "double_knot"
+      },
+      {
+       "text": "Lâche-le ici. Rattrape-le dehors à la benne, loin des serveurs.",
+       "next": "sparklers"
+      }
+     ]
+    },
+    "dock": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "Petrakis était en plein discours. maman l'a traîné par la manche"
+      },
+      {
+       "from": "Teddy",
+       "text": "on arrive au quai et costume beige est en train de rentrer. mains vides. « je prends juste un peu d'avance, madame. » maman a dit merci"
+      },
+      {
+       "from": "Bev",
+       "text": "Il est resté dehors combien de temps ?"
+      },
+      {
+       "from": "Teddy",
+       "text": "40 secondes peut-être. le parking est loin"
+      },
+      {
+       "from": "Teddy",
+       "text": "et la robe argentée est au vestiaire en train de récupérer son étole. Petrakis veut fermer toutes les portes et fouiller tout le monde avant qu'elle parte"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fermez tout. Personne ne sort.",
+       "next": "pockets"
+      },
+      {
+       "text": "Laisse-la partir. Va voir dans la benne.",
+       "next": "double_knot"
+      }
+     ]
+    },
+    "quiet": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "ok. de retour à la table. chemise rose. je souris aux gens à côté d'une fausse cage"
+      },
+      {
+       "from": "Teddy",
+       "text": "Bev la robe argentée est arrivée à 20h avec un paquet argenté géant. pas de carte. il est sur la table des cadeaux. une cage tient dans ce paquet"
+      },
+      {
+       "from": "Bev",
+       "text": "N'y touche pas. Elle est avec qui ?"
+      },
+      {
+       "from": "Teddy",
+       "text": "costume beige. « le coloc de fac de Tomás. » personne du côté de Tomás ne lui parle"
+      },
+      {
+       "from": "Teddy",
+       "text": "elle vient vers moi"
+      },
+      {
+       "from": "Teddy",
+       "text": "« Teddy, c'est ça ? j'adore les posts de ta mère. regarde dans ta poche, mon chou. maintenant imagine ta mère qui regarde »"
+      },
+      {
+       "from": "Teddy",
+       "text": "« à dix heures on est partis et personne ne te regarde jamais de travers. ça, c'est la version gentille »"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fais-lui un signe de tête. Laisse-la croire que tu joues le jeu.",
+       "next": "play"
+      },
+      {
+       "text": "Dis-lui non. Va chercher ta mère tout de suite.",
+       "next": "refuse"
+      }
+     ]
+    },
+    "play": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "j'ai hoché la tête. elle a souri comme si j'avais réussi un examen"
+      },
+      {
+       "from": "Teddy",
+       "text": "costume beige est sorti fumer par la porte de côté. leur paquet est sur la table des cadeaux avec les autres"
+      },
+      {
+       "from": "Teddy",
+       "text": "elle me surveille toutes les minutes. mais ici je fais partie des meubles. je suis assis à cette table depuis 18h"
+      },
+      {
+       "from": "Teddy",
+       "text": "je pourrais les échanger. notre cage hors de leur paquet, la leur dedans, je refais le nœud de maman. 30 secondes. ils repartent avec des serviettes et personne n'en saura jamais rien"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy. Tu as l'air content."
+      },
+      {
+       "from": "Bev",
+       "text": "Je vois que tu as lu."
+      },
+      {
+       "from": "Teddy",
+       "text": "21h52. elle vient de regarder par ici. si maman passe par là, elle comprendra en une seconde"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Échange-les. En silence. Seul.",
+       "next": "clean_hands"
+      },
+      {
+       "text": "Non. Fais signe à ta mère et ouvrez le paquet ensemble.",
+       "next": "pockets"
+      }
+     ]
+    },
+    "refuse": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "je lui ai dit non"
+      },
+      {
+       "from": "Teddy",
+       "text": "elle a touché son oreille. costume beige a pris le paquet argenté. il l'emporte vers la porte de côté comme s'il donnait un coup de main"
+      },
+      {
+       "from": "Teddy",
+       "text": "c'est le quai de chargement. benne au pied des marches, le parking tout au fond. aucune caméra par là"
+      },
+      {
+       "from": "Teddy",
+       "text": "maman est sur la piste avec Marisol. la danse mère-fille. là, maintenant"
+      },
+      {
+       "from": "Bev",
+       "text": "Il est où ?"
+      },
+      {
+       "from": "Teddy",
+       "text": "à la porte"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Oublie la danse. Cours après le paquet.",
+       "next": "sparklers"
+      },
+      {
+       "text": "Laisse filer le paquet. Sors ta mère de la piste.",
+       "next": "pockets"
+      }
+     ]
+    },
+    "double_knot": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "cage blanche. double nœud. le nœud de maman"
+      },
+      {
+       "from": "Teddy",
+       "text": "costume beige s'est enfui. les frères de Tomás l'ont rattrapé sur le parking en chaussettes. Petrakis a la robe argentée sur la caméra de l'entrée, étole comprise"
+      },
+      {
+       "from": "Bev",
+       "text": "Bien. Cette cage reste dans les mains de ta mère maintenant."
+      },
+      {
+       "from": "Teddy",
+       "text": "22h25. un flic vient de me montrer le téléphone de costume beige. il m'a demandé si c'était moi"
+      },
+      {
+       "from": "Teddy",
+       "text": "le post de maman. ma photo. quelqu'un a entouré mon visage"
+      },
+      {
+       "from": "Teddy",
+       "text": "il a fait défiler. trois autres visages entourés. trois autres mariages"
+      },
+      {
+       "from": "Teddy",
+       "text": "ils ont pas choisi le mariage de Marisol, Bev. ils m'ont choisi moi"
+      }
+     ],
+     "ending": "Double nœud"
+    },
+    "sparklers": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "il est à la benne, il soulève le couvercle"
+      },
+      {
+       "from": "Teddy",
+       "text": "je le tiens"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy ??"
+      },
+      {
+       "from": "Teddy",
+       "text": "le papier s'est déchiré. la cage a heurté le bitume. des enveloppes partout"
+      },
+      {
+       "from": "Teddy",
+       "text": "et toute la file des cierges magiques vient de faire le tour du bâtiment"
+      },
+      {
+       "from": "Teddy",
+       "text": "il a crié le premier. « le frère vole les cadeaux ! » puis il est parti vers le parking. personne ne l'a arrêté"
+      },
+      {
+       "from": "Teddy",
+       "text": "le père de Tomás compte les enveloppes à voix haute. il me regarde après chacune"
+      },
+      {
+       "from": "Teddy",
+       "text": "maman l'aide à compter. elle ne m'a pas regardé une seule fois"
+      }
+     ],
+     "ending": "Cierges magiques"
+    },
+    "pockets": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "22h40. la musique est coupée. la cage est ouverte sur la table d'honneur. des serviettes pliées"
+      },
+      {
+       "from": "Teddy",
+       "text": "le temps que quelqu'un se mette à chercher, le paquet argenté avait disparu"
+      },
+      {
+       "from": "Teddy",
+       "text": "costume beige a aidé à chercher sous les tables. tellement gentil. quand les portes se sont ouvertes, lui et la robe argentée étaient partis"
+      },
+      {
+       "from": "Teddy",
+       "text": "l'oncle de Tomás m'a demandé de vider mes poches. sur la piste de danse. je l'ai fait"
+      },
+      {
+       "from": "Teddy",
+       "text": "sur le trajet du retour maman n'a pas dit un mot. elle a gardé son sac sur les genoux tout le long"
+      },
+      {
+       "from": "Bev",
+       "text": "J'appelle ta mère à 8 h demain matin. Elle l'apprendra de moi."
+      },
+      {
+       "from": "Teddy",
+       "text": "lundi. l'agent d'entretien a trouvé une cage à oiseaux blanche dans la benne derrière. vide. double nœud sur la porte"
+      }
+     ],
+     "ending": "Videz vos poches"
+    },
+    "clean_hands": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "fait. 30 secondes. double nœud. mes mains ont même pas tremblé"
+      },
+      {
+       "from": "Teddy",
+       "text": "costume beige est revenu, a pris son paquet, m'a fait un clin d'œil"
+      },
+      {
+       "from": "Teddy",
+       "text": "22h04. ils viennent de sortir avec la foule des cierges magiques en le portant comme un gâteau"
+      },
+      {
+       "from": "Teddy",
+       "text": "la cage de Marisol est juste là. toutes les enveloppes. tante Pat est de retour dans la fente"
+      },
+      {
+       "from": "Bev",
+       "text": "Appelle-moi."
+      },
+      {
+       "from": "Teddy",
+       "text": "Bev je tremble. pas de peur. l'autre genre. la dernière fois que j'ai ressenti ça c'était le fonds d'études"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy. Tout de suite."
+      },
+      {
+       "from": "Bev",
+       "text": "C'est marqué Lu."
+      }
+     ],
+     "ending": "Mains propres"
+    }
+   },
+   "messages": [
+    {
+     "from": "Teddy",
+     "text": "quelqu'un vient de braquer le mariage de ma sœur. et ça va avoir l'air d'être moi"
+    },
+    {
+     "from": "Bev",
+     "text": "Je suis en plein discours au mariage Hadley. L'urne est devant toi ?"
+    },
+    {
+     "from": "Teddy",
+     "text": "non. putain. toilettes des hommes à la réception"
+    },
+    {
+     "from": "Bev",
+     "text": "Je t'appelle."
+    },
+    {
+     "from": "Teddy",
+     "text": "refusé, désolé. mon oncle est dans la cabine. je peux pas dire ça à voix haute ici"
+    },
+    {
+     "from": "Teddy",
+     "text": "maman m'a confié l'urne. cage à oiseaux blanche, toutes les enveloppes. 21h40 une femme en robe argentée me renverse du vin rouge sur la chemise"
+    },
+    {
+     "from": "Teddy",
+     "text": "je reste quatre minutes ici. je reviens, la cage est toujours sur la table. c'est pas notre cage"
+    },
+    {
+     "from": "Bev",
+     "text": "Comment tu sais que ce n'est pas la vôtre ?"
+    },
+    {
+     "from": "Teddy",
+     "text": "le ruban fait une boucle. maman fait un double nœud, j'en ai fait quarante sur les dragées. et la fente est scotchée de l'intérieur"
+    },
+    {
+     "from": "Bev",
+     "text": "Ok. Respire. Pourquoi ça aurait l'air d'être toi ?"
+    },
+    {
+     "from": "Teddy",
+     "text": "enveloppe dans ma poche intérieure. « bisous, tante Pat. » cinq cents en liquide. elle avait les deux mains sur ma veste avec sa serviette"
+    },
+    {
+     "from": "Bev",
+     "text": "Évidemment. Ils choisissent toujours quelqu'un pour porter le chapeau."
+    },
+    {
+     "from": "Teddy",
+     "text": "et maman a posté ma photo ce matin. « mon Teddy surveille l'argent ce soir !! 😂 pas de panique, j'ai compté »"
+    },
+    {
+     "from": "Teddy",
+     "text": "tout le monde là-bas connaît l'histoire du fonds d'études. je suis l'emprunteur qui garde l'urne"
+    },
+    {
+     "from": "Teddy",
+     "text": "cierges magiques devant l'entrée à 22h. après, les cadeaux sortent par la porte de côté. quelqu'un ouvre cette cage ce soir"
+    },
+    {
+     "from": "Bev",
+     "text": "Ne dis rien à personne pour l'instant. Trouve d'abord la vraie cage."
+    },
+    {
+     "from": "Teddy",
+     "text": "ok. de retour à la table. chemise rose. je souris aux gens à côté d'une fausse cage"
+    },
+    {
+     "from": "Teddy",
+     "text": "Bev la robe argentée est arrivée à 20h avec un paquet argenté géant. pas de carte. il est sur la table des cadeaux. une cage tient dans ce paquet"
+    },
+    {
+     "from": "Bev",
+     "text": "N'y touche pas. Elle est avec qui ?"
+    },
+    {
+     "from": "Teddy",
+     "text": "costume beige. « le coloc de fac de Tomás. » personne du côté de Tomás ne lui parle"
+    },
+    {
+     "from": "Teddy",
+     "text": "elle vient vers moi"
+    },
+    {
+     "from": "Teddy",
+     "text": "« Teddy, c'est ça ? j'adore les posts de ta mère. regarde dans ta poche, mon chou. maintenant imagine ta mère qui regarde »"
+    },
+    {
+     "from": "Teddy",
+     "text": "« à dix heures on est partis et personne ne te regarde jamais de travers. ça, c'est la version gentille »"
+    },
+    {
+     "from": "Bev",
+     "text": "Fais-lui un signe de tête. Laisse-la croire que tu joues le jeu."
+    },
+    {
+     "from": "Teddy",
+     "text": "j'ai hoché la tête. elle a souri comme si j'avais réussi un examen"
+    },
+    {
+     "from": "Teddy",
+     "text": "costume beige est sorti fumer par la porte de côté. leur paquet est sur la table des cadeaux avec les autres"
+    },
+    {
+     "from": "Teddy",
+     "text": "elle me surveille toutes les minutes. mais ici je fais partie des meubles. je suis assis à cette table depuis 18h"
+    },
+    {
+     "from": "Teddy",
+     "text": "je pourrais les échanger. notre cage hors de leur paquet, la leur dedans, je refais le nœud de maman. 30 secondes. ils repartent avec des serviettes et personne n'en saura jamais rien"
+    },
+    {
+     "from": "Bev",
+     "text": "Teddy. Tu as l'air content."
+    },
+    {
+     "from": "Bev",
+     "text": "Je vois que tu as lu."
+    },
+    {
+     "from": "Teddy",
+     "text": "21h52. elle vient de regarder par ici. si maman passe par là, elle comprendra en une seconde"
+    },
+    {
+     "from": "Bev",
+     "text": "Échange-les. En silence. Seul."
+    },
+    {
+     "from": "Teddy",
+     "text": "fait. 30 secondes. double nœud. mes mains ont même pas tremblé"
+    },
+    {
+     "from": "Teddy",
+     "text": "costume beige est revenu, a pris son paquet, m'a fait un clin d'œil"
+    },
+    {
+     "from": "Teddy",
+     "text": "22h04. ils viennent de sortir avec la foule des cierges magiques en le portant comme un gâteau"
+    },
+    {
+     "from": "Teddy",
+     "text": "la cage de Marisol est juste là. toutes les enveloppes. tante Pat est de retour dans la fente"
+    },
+    {
+     "from": "Bev",
+     "text": "Appelle-moi."
+    },
+    {
+     "from": "Teddy",
+     "text": "Bev je tremble. pas de peur. l'autre genre. la dernière fois que j'ai ressenti ça c'était le fonds d'études"
+    },
+    {
+     "from": "Bev",
+     "text": "Teddy. Tout de suite."
+    },
+    {
+     "from": "Bev",
+     "text": "C'est marqué Lu."
+    }
+   ]
+  }
+ ]
+}

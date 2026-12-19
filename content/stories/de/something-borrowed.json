@@ -1,0 +1,650 @@
+{
+ "id": "something-borrowed",
+ "title": "Etwas Geliehenes",
+ "author": "Dex Harlan",
+ "genre": "thriller",
+ "fear": 2,
+ "description": "Vor zwei Jahren hat Teddy den letzten Rest des Geldes zurückgezahlt, das er sich aus dem College-Fonds seiner Schwester „geliehen“ hatte. Heute Abend vertraut ihm die Familie endlich etwas an: die Kartenbox auf ihrer Hochzeit. Eine Frau im silbernen Kleid kippt ihm Wein aufs Hemd. Als er vier Minuten später zurückkommt, steht der weiße Vogelkäfig noch auf dem Tisch. Nur ist es nicht ihrer. Und in seiner Tasche stecken fünfhundert Dollar, die er da nicht reingesteckt hat.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Mit 22 hat sich Teddy Ruiz 2.400 Dollar aus dem College-Fonds seiner kleinen Schwester „geliehen“; sieben Jahre hat er gebraucht, um sie zurückzuzahlen, und zwei Jahre später hat es in der Familie noch keiner vergessen. Heute heiratet Marisol in der Corsi Hall bei Sacramento, und seine Mutter hat ihm die Kartenbox anvertraut: jeden Umschlag mit Bargeld von 160 Gästen. Bev, die Hochzeitsplanerin, betreut gerade eine andere Hochzeit am anderen Ende der Stadt, und sie hat ihm eine Regel dagelassen: Wenn mit der Box irgendwas schiefgeht, schreib zuerst mir, nicht deiner Mutter. Ich bring das in Ordnung.",
+   "left": "Teddy",
+   "right": "Bev",
+   "wallpaper": [
+    "gift",
+    "envelope",
+    "clock"
+   ],
+   "wallpaperEndings": {
+    "double_knot": [
+     "ring",
+     "camera"
+    ],
+    "sparklers": [
+     "star",
+     "people"
+    ],
+    "pockets": [
+     "receipt",
+     "moon"
+    ],
+    "clean_hands": [
+     "dollar",
+     "sms"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "jemand hat gerade die Hochzeit meiner Schwester ausgeraubt. und es wird so aussehen, als wär ich's gewesen"
+      },
+      {
+       "from": "Bev",
+       "text": "Ich stecke mitten in den Reden auf der Hadley-Hochzeit. Steht die Box vor dir?"
+      },
+      {
+       "from": "Teddy",
+       "text": "nein. gott. Herrenklo im Festsaal"
+      },
+      {
+       "from": "Bev",
+       "text": "Ich ruf dich an."
+      },
+      {
+       "from": "Teddy",
+       "text": "weggedrückt, sorry. mein Onkel ist in der Kabine. ich kann das hier nicht laut sagen"
+      },
+      {
+       "from": "Teddy",
+       "text": "Mom hat mir die Kartenbox gegeben. weißer Vogelkäfig, alle Umschläge. 9:40 kippt mir eine Frau im silbernen Kleid Rotwein übers Hemd"
+      },
+      {
+       "from": "Teddy",
+       "text": "ich bin vier Minuten hier drin. komm zurück, Käfig steht noch auf dem Tisch. es ist nicht unser Käfig"
+      },
+      {
+       "from": "Bev",
+       "text": "Woher weißt du, dass es nicht eurer ist?"
+      },
+      {
+       "from": "Teddy",
+       "text": "das Band ist eine Schleife. Mom macht einen Doppelknoten, ich hab vierzig davon an die Gastgeschenke gebunden. und der Schlitz ist von innen zugeklebt"
+      },
+      {
+       "from": "Bev",
+       "text": "Okay. Atmen. Warum sollte es nach dir aussehen?"
+      },
+      {
+       "from": "Teddy",
+       "text": "Umschlag in meiner Innentasche. „alles Liebe, Tante Pat.“ fünfhundert bar. sie hatte mit der Serviette beide Hände an meinem Jackett"
+      },
+      {
+       "from": "Bev",
+       "text": "Natürlich hatte sie das. Die suchen sich immer einen, der am Ende dumm dasteht."
+      },
+      {
+       "from": "Teddy",
+       "text": "und Mom hat heute Morgen mein Foto gepostet. „mein Teddy bewacht heute Abend das Geld!! 😂 keine Sorge, ich hab nachgezählt“"
+      },
+      {
+       "from": "Teddy",
+       "text": "jeder da draußen weiß vom College-Fonds. ich bin der Schuldner mit der Box"
+      },
+      {
+       "from": "Teddy",
+       "text": "um 10 Wunderkerzen vorm Eingang. dann gehen die Geschenke durch die Seitentür raus. heute Nacht macht jemand den Käfig auf"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Geh zu deiner Mom. Zeig ihr den Umschlag, bevor ihn jemand anders findet.",
+       "next": "tell"
+      },
+      {
+       "text": "Noch niemandem was sagen. Erst den echten Käfig finden.",
+       "next": "quiet"
+      }
+     ]
+    },
+    "tell": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "hab sie an der Garderobe erwischt. ihr den Umschlag und die Schleife gezeigt"
+      },
+      {
+       "from": "Teddy",
+       "text": "sie hat zuerst auf meine Hände geschaut. dann hat sie ok gesagt und ihn in ihre Handtasche gesteckt. sie holt Mr. Petrakis, ihm gehört der Saal. die einzige Kamera hängt über der Vordertür"
+      },
+      {
+       "from": "Bev",
+       "text": "Wo ist das silberne Kleid?"
+      },
+      {
+       "from": "Teddy",
+       "text": "tanzt. Bev sie kam um 8 mit einer riesigen silbernen Schachtel, ohne Karte. da passt ein Käfig rein"
+      },
+      {
+       "from": "Teddy",
+       "text": "oh nein. beiger Anzug hat sie gerade hochgenommen. „Tomás' Mitbewohner vom College.“ hat Mom angeboten, beim Geschenkeeinladen zu helfen"
+      },
+      {
+       "from": "Teddy",
+       "text": "trägt sie zur Seitentür. das ist die Laderampe. Container neben der Treppe, dann der Parkplatz weit drüben. da hinten keine Kamera"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Los. Halt ihn im Flur auf, bevor er draußen ist.",
+       "next": "hall"
+      },
+      {
+       "text": "Fass ihn nicht an. Hol deine Mom und Petrakis an diese Tür.",
+       "next": "dock"
+      }
+     ]
+    },
+    "hall": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "bin unterwegs"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy?"
+      },
+      {
+       "from": "Teddy",
+       "text": "hab ihn an der Küchentür erwischt. „ist für den Wagen, Kumpel.“ laut, für die Kellner"
+      },
+      {
+       "from": "Teddy",
+       "text": "dann leise. „hat deine Mom den Umschlag schon gefunden?“"
+      },
+      {
+       "from": "Bev",
+       "text": "??"
+      },
+      {
+       "from": "Teddy",
+       "text": "er ist größer"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Reiß das Papier auf. Sofort.",
+       "next": "double_knot"
+      },
+      {
+       "text": "Lass hier drin los. Pass ihn draußen am Container ab, weg von den Kellnern.",
+       "next": "sparklers"
+      }
+     ]
+    },
+    "dock": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "Petrakis war mitten in seiner Rede. Mom hat ihn am Ärmel mitgezerrt"
+      },
+      {
+       "from": "Teddy",
+       "text": "wir kommen zur Rampe und beiger Anzug kommt gerade wieder rein. Hände leer. „wollte nur schon mal anfangen, Ma'am.“ Mom hat danke gesagt"
+      },
+      {
+       "from": "Bev",
+       "text": "Wie lange war er draußen?"
+      },
+      {
+       "from": "Teddy",
+       "text": "vielleicht 40 Sekunden. der Parkplatz ist weit weg"
+      },
+      {
+       "from": "Teddy",
+       "text": "und das silberne Kleid holt an der Garderobe ihr Tuch. Petrakis will alle Türen abschließen und jeden durchsuchen, bevor sie weg ist"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Alles abschließen. Keiner geht.",
+       "next": "pockets"
+      },
+      {
+       "text": "Lass sie gehen. Check den Container.",
+       "next": "double_knot"
+      }
+     ]
+    },
+    "quiet": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "ok. wieder am Tisch. Hemd ist rosa. ich lächle Leute an, neben einem falschen Käfig"
+      },
+      {
+       "from": "Teddy",
+       "text": "Bev das silberne Kleid kam um 8 mit einer riesigen silbernen Schachtel. keine Karte. steht auf dem Geschenketisch. da passt ein Käfig rein"
+      },
+      {
+       "from": "Bev",
+       "text": "Fass sie nicht an. Mit wem ist sie da?"
+      },
+      {
+       "from": "Teddy",
+       "text": "beiger Anzug. „Tomás' Mitbewohner vom College.“ von Tomás' Seite redet keiner mit ihm"
+      },
+      {
+       "from": "Teddy",
+       "text": "sie kommt rüber"
+      },
+      {
+       "from": "Teddy",
+       "text": "„Teddy, oder? ich liebe die Posts deiner Mom. schau mal in deine Tasche, Schatz. und jetzt stell dir vor, deine Mom schaut nach“"
+      },
+      {
+       "from": "Teddy",
+       "text": "„um zehn sind wir weg und keiner schaut dich je schief an. das ist die nette Version“"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Nick ihr zu. Lass sie glauben, dass du mitspielst.",
+       "next": "play"
+      },
+      {
+       "text": "Sag nein. Geh sofort zu deiner Mom.",
+       "next": "refuse"
+      }
+     ]
+    },
+    "play": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "genickt. sie hat gelächelt, als hätt ich eine Prüfung bestanden"
+      },
+      {
+       "from": "Teddy",
+       "text": "beiger Anzug ist zum Rauchen durch die Seitentür raus. ihre Schachtel steht mit den anderen auf dem Geschenketisch"
+      },
+      {
+       "from": "Teddy",
+       "text": "sie schaut jede Minute nach mir. aber ich bin hier Möbel. ich sitz seit 6 an diesem Tisch"
+      },
+      {
+       "from": "Teddy",
+       "text": "ich könnte sie tauschen. unseren Käfig aus ihrer Schachtel, ihren rein, Moms Knoten neu binden. 30 Sekunden. sie ziehen mit Servietten ab und keiner erfährt es je"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy. Du klingst glücklich."
+      },
+      {
+       "from": "Bev",
+       "text": "Ich seh, dass du das gelesen hast."
+      },
+      {
+       "from": "Teddy",
+       "text": "9:52. sie hat gerade rübergeschaut. wenn Mom hier rüberkommt, weiß sie's in einer Sekunde"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Tausch sie. Leise. Allein.",
+       "next": "clean_hands"
+      },
+      {
+       "text": "Lass es. Wink deine Mom her und macht die Schachtel zusammen auf.",
+       "next": "pockets"
+      }
+     ]
+    },
+    "refuse": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "hab nein gesagt"
+      },
+      {
+       "from": "Teddy",
+       "text": "sie hat sich ans Ohr gefasst. beiger Anzug hat die silberne Schachtel genommen. trägt sie zur Seitentür, als würd er helfen"
+      },
+      {
+       "from": "Teddy",
+       "text": "das ist die Laderampe. Container neben der Treppe, der Parkplatz weit drüben. da hinten keine Kamera"
+      },
+      {
+       "from": "Teddy",
+       "text": "Mom ist mit Marisol auf der Tanzfläche. Mutter-Tochter-Tanz. genau jetzt"
+      },
+      {
+       "from": "Bev",
+       "text": "Wo ist er?"
+      },
+      {
+       "from": "Teddy",
+       "text": "an der Tür"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Vergiss den Tanz. Hinter der Schachtel her.",
+       "next": "sparklers"
+      },
+      {
+       "text": "Lass die Schachtel. Hol deine Mom von der Tanzfläche.",
+       "next": "pockets"
+      }
+     ]
+    },
+    "double_knot": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "weißer Käfig. Doppelknoten. Moms Knoten"
+      },
+      {
+       "from": "Teddy",
+       "text": "beiger Anzug ist abgehauen. Tomás' Brüder haben ihn auf dem Parkplatz geschnappt, in Socken. Petrakis hat das silberne Kleid auf der vorderen Kamera, mit Tuch und allem"
+      },
+      {
+       "from": "Bev",
+       "text": "Gut. Der Käfig bleibt jetzt in den Händen deiner Mom."
+      },
+      {
+       "from": "Teddy",
+       "text": "10:25. ein Cop hat mir gerade das Handy vom beigen Anzug gezeigt. gefragt, ob ich das bin"
+      },
+      {
+       "from": "Teddy",
+       "text": "Moms Post. mein Foto. jemand hat einen Kreis um mein Gesicht gemalt"
+      },
+      {
+       "from": "Teddy",
+       "text": "er hat gescrollt. drei weitere eingekreiste Gesichter. drei weitere Hochzeiten"
+      },
+      {
+       "from": "Teddy",
+       "text": "die haben sich nicht Marisols Hochzeit ausgesucht, Bev. die haben sich mich ausgesucht"
+      }
+     ],
+     "ending": "Doppelknoten"
+    },
+    "sparklers": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "er ist am Container und macht den Deckel auf"
+      },
+      {
+       "from": "Teddy",
+       "text": "hab ihn"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy??"
+      },
+      {
+       "from": "Teddy",
+       "text": "Papier gerissen. Käfig auf den Asphalt geknallt. überall Umschläge"
+      },
+      {
+       "from": "Teddy",
+       "text": "und die ganze Wunderkerzen-Reihe kommt gerade ums Gebäude"
+      },
+      {
+       "from": "Teddy",
+       "text": "er hat zuerst gebrüllt. „der Bruder klaut die Geschenke!“ dann ist er zum Parkplatz gegangen. keiner hat ihn aufgehalten"
+      },
+      {
+       "from": "Teddy",
+       "text": "Tomás' Dad zählt die Umschläge laut. nach jedem schaut er mich an"
+      },
+      {
+       "from": "Teddy",
+       "text": "Mom hilft ihm zählen. mich hat sie kein einziges Mal angeschaut"
+      }
+     ],
+     "ending": "Wunderkerzen"
+    },
+    "pockets": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "10:40. Musik ist aus. der Käfig steht offen auf dem Brauttisch. gefaltete Servietten"
+      },
+      {
+       "from": "Teddy",
+       "text": "bis jemand angefangen hat zu suchen, war die silberne Schachtel weg"
+      },
+      {
+       "from": "Teddy",
+       "text": "beiger Anzug hat unter den Tischen mitgesucht. so nett. als die Türen aufgingen, waren er und das silberne Kleid weg"
+      },
+      {
+       "from": "Teddy",
+       "text": "Tomás' Onkel hat mich gebeten, meine Taschen auszuleeren. auf der Tanzfläche. hab ich gemacht"
+      },
+      {
+       "from": "Teddy",
+       "text": "auf der Heimfahrt hat Mom kein Wort gesagt. sie hatte die ganze Zeit ihre Handtasche auf dem Schoß"
+      },
+      {
+       "from": "Bev",
+       "text": "Ich rufe deine Mutter um 8 Uhr morgens an. Sie hört es von mir."
+      },
+      {
+       "from": "Teddy",
+       "text": "Montag. der Reinigungstyp hat hinten im Container einen weißen Vogelkäfig gefunden. leer. Doppelknoten an der Klappe"
+      }
+     ],
+     "ending": "Taschen ausleeren"
+    },
+    "clean_hands": {
+     "messages": [
+      {
+       "from": "Teddy",
+       "text": "fertig. 30 Sekunden. Doppelknoten. meine Hände haben nicht mal gezittert"
+      },
+      {
+       "from": "Teddy",
+       "text": "beiger Anzug kam wieder rein, hat seine Schachtel genommen, mir zugezwinkert"
+      },
+      {
+       "from": "Teddy",
+       "text": "10:04. sie sind gerade mit der Wunderkerzen-Menge raus und haben sie getragen wie eine Torte"
+      },
+      {
+       "from": "Teddy",
+       "text": "Marisols Käfig steht genau hier. jeder Umschlag. Tante Pat steckt wieder im Schlitz"
+      },
+      {
+       "from": "Bev",
+       "text": "Ruf mich an."
+      },
+      {
+       "from": "Teddy",
+       "text": "Bev ich zittere. nicht vor Angst. die andere Art. das letzte Mal hab ich mich so gefühlt beim College-Fonds"
+      },
+      {
+       "from": "Bev",
+       "text": "Teddy. Sofort."
+      },
+      {
+       "from": "Bev",
+       "text": "Da steht Gelesen."
+      }
+     ],
+     "ending": "Saubere Hände"
+    }
+   },
+   "messages": [
+    {
+     "from": "Teddy",
+     "text": "jemand hat gerade die Hochzeit meiner Schwester ausgeraubt. und es wird so aussehen, als wär ich's gewesen"
+    },
+    {
+     "from": "Bev",
+     "text": "Ich stecke mitten in den Reden auf der Hadley-Hochzeit. Steht die Box vor dir?"
+    },
+    {
+     "from": "Teddy",
+     "text": "nein. gott. Herrenklo im Festsaal"
+    },
+    {
+     "from": "Bev",
+     "text": "Ich ruf dich an."
+    },
+    {
+     "from": "Teddy",
+     "text": "weggedrückt, sorry. mein Onkel ist in der Kabine. ich kann das hier nicht laut sagen"
+    },
+    {
+     "from": "Teddy",
+     "text": "Mom hat mir die Kartenbox gegeben. weißer Vogelkäfig, alle Umschläge. 9:40 kippt mir eine Frau im silbernen Kleid Rotwein übers Hemd"
+    },
+    {
+     "from": "Teddy",
+     "text": "ich bin vier Minuten hier drin. komm zurück, Käfig steht noch auf dem Tisch. es ist nicht unser Käfig"
+    },
+    {
+     "from": "Bev",
+     "text": "Woher weißt du, dass es nicht eurer ist?"
+    },
+    {
+     "from": "Teddy",
+     "text": "das Band ist eine Schleife. Mom macht einen Doppelknoten, ich hab vierzig davon an die Gastgeschenke gebunden. und der Schlitz ist von innen zugeklebt"
+    },
+    {
+     "from": "Bev",
+     "text": "Okay. Atmen. Warum sollte es nach dir aussehen?"
+    },
+    {
+     "from": "Teddy",
+     "text": "Umschlag in meiner Innentasche. „alles Liebe, Tante Pat.“ fünfhundert bar. sie hatte mit der Serviette beide Hände an meinem Jackett"
+    },
+    {
+     "from": "Bev",
+     "text": "Natürlich hatte sie das. Die suchen sich immer einen, der am Ende dumm dasteht."
+    },
+    {
+     "from": "Teddy",
+     "text": "und Mom hat heute Morgen mein Foto gepostet. „mein Teddy bewacht heute Abend das Geld!! 😂 keine Sorge, ich hab nachgezählt“"
+    },
+    {
+     "from": "Teddy",
+     "text": "jeder da draußen weiß vom College-Fonds. ich bin der Schuldner mit der Box"
+    },
+    {
+     "from": "Teddy",
+     "text": "um 10 Wunderkerzen vorm Eingang. dann gehen die Geschenke durch die Seitentür raus. heute Nacht macht jemand den Käfig auf"
+    },
+    {
+     "from": "Bev",
+     "text": "Noch niemandem was sagen. Erst den echten Käfig finden."
+    },
+    {
+     "from": "Teddy",
+     "text": "ok. wieder am Tisch. Hemd ist rosa. ich lächle Leute an, neben einem falschen Käfig"
+    },
+    {
+     "from": "Teddy",
+     "text": "Bev das silberne Kleid kam um 8 mit einer riesigen silbernen Schachtel. keine Karte. steht auf dem Geschenketisch. da passt ein Käfig rein"
+    },
+    {
+     "from": "Bev",
+     "text": "Fass sie nicht an. Mit wem ist sie da?"
+    },
+    {
+     "from": "Teddy",
+     "text": "beiger Anzug. „Tomás' Mitbewohner vom College.“ von Tomás' Seite redet keiner mit ihm"
+    },
+    {
+     "from": "Teddy",
+     "text": "sie kommt rüber"
+    },
+    {
+     "from": "Teddy",
+     "text": "„Teddy, oder? ich liebe die Posts deiner Mom. schau mal in deine Tasche, Schatz. und jetzt stell dir vor, deine Mom schaut nach“"
+    },
+    {
+     "from": "Teddy",
+     "text": "„um zehn sind wir weg und keiner schaut dich je schief an. das ist die nette Version“"
+    },
+    {
+     "from": "Bev",
+     "text": "Nick ihr zu. Lass sie glauben, dass du mitspielst."
+    },
+    {
+     "from": "Teddy",
+     "text": "genickt. sie hat gelächelt, als hätt ich eine Prüfung bestanden"
+    },
+    {
+     "from": "Teddy",
+     "text": "beiger Anzug ist zum Rauchen durch die Seitentür raus. ihre Schachtel steht mit den anderen auf dem Geschenketisch"
+    },
+    {
+     "from": "Teddy",
+     "text": "sie schaut jede Minute nach mir. aber ich bin hier Möbel. ich sitz seit 6 an diesem Tisch"
+    },
+    {
+     "from": "Teddy",
+     "text": "ich könnte sie tauschen. unseren Käfig aus ihrer Schachtel, ihren rein, Moms Knoten neu binden. 30 Sekunden. sie ziehen mit Servietten ab und keiner erfährt es je"
+    },
+    {
+     "from": "Bev",
+     "text": "Teddy. Du klingst glücklich."
+    },
+    {
+     "from": "Bev",
+     "text": "Ich seh, dass du das gelesen hast."
+    },
+    {
+     "from": "Teddy",
+     "text": "9:52. sie hat gerade rübergeschaut. wenn Mom hier rüberkommt, weiß sie's in einer Sekunde"
+    },
+    {
+     "from": "Bev",
+     "text": "Tausch sie. Leise. Allein."
+    },
+    {
+     "from": "Teddy",
+     "text": "fertig. 30 Sekunden. Doppelknoten. meine Hände haben nicht mal gezittert"
+    },
+    {
+     "from": "Teddy",
+     "text": "beiger Anzug kam wieder rein, hat seine Schachtel genommen, mir zugezwinkert"
+    },
+    {
+     "from": "Teddy",
+     "text": "10:04. sie sind gerade mit der Wunderkerzen-Menge raus und haben sie getragen wie eine Torte"
+    },
+    {
+     "from": "Teddy",
+     "text": "Marisols Käfig steht genau hier. jeder Umschlag. Tante Pat steckt wieder im Schlitz"
+    },
+    {
+     "from": "Bev",
+     "text": "Ruf mich an."
+    },
+    {
+     "from": "Teddy",
+     "text": "Bev ich zittere. nicht vor Angst. die andere Art. das letzte Mal hab ich mich so gefühlt beim College-Fonds"
+    },
+    {
+     "from": "Bev",
+     "text": "Teddy. Sofort."
+    },
+    {
+     "from": "Bev",
+     "text": "Da steht Gelesen."
+    }
+   ]
+  }
+ ]
+}
