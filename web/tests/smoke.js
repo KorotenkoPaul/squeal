@@ -103,7 +103,36 @@ const path = require('path');
     if (legs.length !== 2 || legs.some(n => rm === 'reduce' ? n !== 'none' : n === 'none')) fails.push(`menu owl legs with ${rm}: ${legs.join(', ')}`);
     await p.close();
   }
+  /* Home shows the interactivity (2026-12-19, App Store re-audit): on a fresh install all five slides and the grid's first
+     stories are interactive; every interactive tile carries "Interactive · N endings" with its own number, in one line and
+     inside its tile (at 320 only "N endings"); no red cover crosses; the menu ends with the AI line — in all 5 languages */
+  for (const [w, h] of [[393, 852], [375, 667], [320, 568]]) {
+    const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('pageerror', e => fails.push(`home ${w}: ${e.message}`));
+    await p.goto(url); await p.waitForTimeout(300);
+    for (const l of ['en', 'de', 'fr', 'es', 'ru']) {
+      const r = await p.evaluate(l => { localStorage.clear(); setLang(l); tab = 'home'; render(); const o = [], v = document.getElementById('view');
+        const slides = [...v.querySelectorAll('#slider .hero:not(.loop)')].map(e => STORIES.find(s => s.id === e.dataset.id));
+        if (slides.length !== 5 || slides.some(s => !s.interactive)) o.push('slider: ' + slides.map(s => s.id + (s.interactive ? '' : ' (not interactive)')).join(', '));
+        const tiles = [...v.querySelectorAll('#grid .tile')], st = tiles.map(t => STORIES.find(s => s.id === t.dataset.id)), n = st.filter(s => s.interactive).length;
+        if (st.slice(0, n).some(s => !s.interactive)) o.push('grid: interactive stories are not all first');
+        tiles.forEach((t, k) => { const s = st[k], pill = t.querySelector('.pill.ix');
+          if (!!pill !== !!s.interactive) { o.push(`${s.id}: endings pill ${pill ? 'on a plain story' : 'missing'}`); return; }
+          if (!pill) return; const ends = s.episodes.reduce((a, e) => a + Object.values(e.nodes || {}).filter(x => x.ending).length, 0);
+          if (s.endings !== ends || !pill.textContent.includes(String(ends))) o.push(`${s.id}: pill says "${pill.textContent}", the story has ${ends} endings`);
+          const pr = pill.getBoundingClientRect(), tr = t.getBoundingClientRect(), b = t.querySelector('b').getBoundingClientRect();
+          if (pr.height > 24 || pr.right > tr.right - 11 || pr.left < tr.left + 11) o.push(`${s.id}: pill "${pill.textContent}" not in one line inside the tile (${pr.width.toFixed(0)}×${pr.height.toFixed(0)})`);
+          if (b.top < tr.top + 8) o.push(`${s.id}: title runs out of the top of its tile`);   // (under the temporary NEW badge a 3-line title at 320 may touch it: BUGS 203)
+          if (innerWidth <= 320 && getComputedStyle(pill.querySelector('.ix-w')).display !== 'none') o.push(`${s.id}: the first word of the pill shows at 320`); });
+        if (v.querySelector('.tile .fix')) o.push('a red cover cross is shown');
+        tab = 'menu'; render(); const a = document.getElementById('m-about'), g = document.querySelector('.group').getBoundingClientRect();
+        if (!a || a.textContent !== tr('ai') || !/AI|KI|IA|ИИ/.test(a.textContent)) o.push('menu: no AI line'); else if (a.getBoundingClientRect().top + parseFloat(getComputedStyle(a).paddingTop) < g.bottom + 19) o.push('menu: the AI line crowds the tiles');
+        else if (innerHeight >= 667 && document.getElementById('view').scrollHeight > document.getElementById('view').clientHeight + 1) o.push('menu: the AI line makes the menu scroll');   // (on the 568-px-tall SE it is reached by a short scroll)
+        tab = 'home'; render(); return o; }, l);
+      r.forEach(x => fails.push(`home ${w} ${l}: ${x}`));
+    }
+    await p.close();
+  }
   await b.close();
   if (fails.length) { console.error('SMOKE FAILED\n  ' + fails.join('\n  ')); process.exit(1); }
-  console.log(`smoke ok: ${stories.length} stories x 5 progress states, 4 tabs, slider titles fit at 320/390/430, chat doodles fall and fly in, 5 languages`);
+  console.log(`smoke ok: ${stories.length} stories x 5 progress states, 4 tabs, slider titles fit at 320/390/430, chat doodles fall and fly in, 5 languages, home: interactive slider/grid first, endings pills, AI line`);
 })();
