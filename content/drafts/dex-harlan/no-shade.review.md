@@ -33,3 +33,54 @@ Strong Dex premise. A clean motive arrives by message 10 ("How long a person las
 12. **Small.** `walk` 8 packs two plans into one line. Split it with a Rudy "Which is closer?" `start` 3 is long, but it comes before any danger, so that's fine.
 
 The part 2 first choice is new, and part 2 reads after every part 1 ending without contradiction, apart from fix 4's jug. Once fixes 1–5 are done, I'd expect 8.5.
+
+---
+
+# Round 2
+
+| Criterion | Score |
+|---|---|
+| Hook | 8 |
+| Chills / tension | 8.5 |
+| Threat logic (facts before choices) | 8 |
+| Pivotal choices | 8 |
+| Endings | 8.5 |
+| Chat realism | 8.5 |
+| Natural American English | 9 |
+| Author style (timer, tactics, real mechanics) | 9 |
+| Rule 8 (16+) | 9 |
+| Rule 15 (variety) | 7.5 |
+| Phone tricks | 8.5 |
+| **Overall** | **8.5: PASS** (one must-fix line below, no round 3 needed) |
+
+## Fix check (all 12 done)
+
+1. Done. Rudy sees Boone himself in `tow` 6–8; "I never looked back" stays last. Fits all three routes (drive: he climbed out from under the shell at the mush; jug/keep: he followed). Once a witness has seen him, his "accident" plan is dead, so walking off unhurried is logical and cold.
+2. Done. The rule is now Shay's own ("on 6 I'm crawling the last miles", part 2 `start` 8) and `tow` 4–5 shows the cost.
+3. Done. 6:30 / sunset 8:14 everywhere: prologue, `start` 13, `jug` 5, `lies` 2 and 5. No "four" left; id `lies` matches wallpaperEndings.
+4. Done, and well. Stay (he knows about Rudy, doesn't care), Sip (he watched her dot), Too Hot (the jug goes back to the truck, which sets up `truck` 4), White (he saw her and pretended not to). Four different last facts.
+5. Done. Gate key line plus Boone calling SAR himself at 2 ("heat-confused") is a strong addition. See must-fix 1.
+6. Done. Camper shell planted in `start` 8, paid off in `drive` 3 and `hot` 6.
+7. Done. `start` 6, part 2 `start` 6, `keep` 3, `forty` 5–7. The jumping dot reads true.
+8. Done. `start` 15 is on every part-1 path; part 2 `start` 3 is the update.
+9. Done. "200k. boone did the forms. I signed where he pointed" is a clue the reader collects.
+10. Done. Prologue is the partnership and the loan; Rudy gives no survival tips; no white truck in `keep`. Still the same broad family as Blue Sky (stranded in the Southwest, weak signal), but the human villain keeps it distinct.
+11. Done. "Stop. Let him drive past you." and "Turn back toward the shore" are new decisions, not repeats.
+12. Done. `walk` 8–10 split with "Which is closer?"
+
+## Route check
+
+- **Part 1 timeline:** 11:12 > 11:14 / 11:26 > 11:40 > ~noon (11:58, 12:01, 12:02, 12:03) > 12:24 (Sip). Part 2 opens at 12:31: fits every part-1 ending.
+- **Part 2 after each part-1 ending:** consistent. She's at/near the tables, Boone is unseen, his truck idles "somewhere east" (Sip sent her west; others leave direction open). After Too Hot the jug in the truck is explained. After Sip the location is off, and part 2 shares it only with Rudy. After Stay, Boone knowing about Rudy fits him later calling SAR first.
+- **Water:** 20 > 10 (11:40) > 6 (12:31) > 2 (12:58) > 0 (1:10). Half gallon on `jug`. Adds up.
+- **Facts before choices:** the shimmer, the ridges, the mush, the push-start, the gate and key, and the live dot all come before the choices that use them.
+- **Choices** are all Rudy's own texts and all viable, each with a price.
+
+## Must-fix
+
+1. **`lies` vs. Rudy's live dot.** Rudy has had her live location since part 2 `start` 6 and is standing with SAR. So "he's the one who tells them where I wandered off to" (`lies` 8) loses its bite: Rudy can just show them the dot. Add one line before it, e.g. Rudy at `lies` 3–4: "Your dot hasn't moved since 2:40. Data's gone out there. They're going by his map." Or Shay at `lies` 8: "they've got my dot from 3 hours ago. they've got him standing right there." Then the gate key and "sunset's 8:14" land.
+
+## Should-fix (small)
+
+- **`tow` 4 on the drive route.** After AC and the jug, "can't feel my legs" after half a mile reads like heat collapse she shouldn't have yet. Make the cost come from the mush, so it fits every route: "it's to my shins. I keep going down. I'm on my knees in it. 200 yards".
+- **`down` > `lies`.** She stopped sweating at 1:10 with no water and lies flat on open salt until 6:34. That's a long time to live through. One line in `lies` 1 ("I crawled back to the tables. under the lip of a ridge, out of the wind") or a time nudge makes it more believable. Optional.

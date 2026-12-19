@@ -69,7 +69,7 @@ Not family, partner or home: they're two old summer-job coworkers, and it's set 
 8. **Hook:** `start` 3 adds "I drove 2 hrs. I've been watching this auction list since march."
 9. **Description** now ends "And she knows exactly which tape she wants."
 10. **Phone trick on the `same` paths:** `swap` "nobody remembers it was the monday but me" is now `deleted: 3`, followed by the visible "how'd you know which night I meant. I said labor day weekend". Tricks per path: at most 2 (where>back>clocked), and the swap paths have 1.
-11. **Found Footage speed:** `quiet` Wendell: "'tarrant's? that's the missing kid car wash. people are gonna eat this up'". Found Footage (which also works for the bluff route): "'missing kid car wash, labor day 2007.' it's everywhere."
+11. **Found Footage speed:** `quiet` Wendell: "'tarrant's? that's the car wash where that guy vanished. people are gonna eat this up'". Found Footage (which also works for the bluff route): "'tarrant's car wash, labor day 2007. the guy who walked off.' it's everywhere."
 12. Rule 8: no change, as the reviewer advised.
 
 Counts: start 17, and every path is 40 (3 taps). `messages` = the longest path, with taps. `--check` passes.

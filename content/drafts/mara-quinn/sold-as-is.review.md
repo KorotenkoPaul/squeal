@@ -33,3 +33,53 @@ This is pure Mara: a cheerful nostalgia text that the reader slowly re-reads as 
 12. **Rule 8, offscreen.** Handled well. Cody's fate is only "he wasn't supposed to get in the car" and "how low her car sits". No change.
 
 Once fixes 1–4 are done, I'd expect 8.5.
+
+---
+
+# Round 2
+
+| Criterion | Score |
+|---|---|
+| Hook | 8 |
+| Chills / tension | 8.5 |
+| Threat logic (facts before choices) | 8.5 |
+| Pivotal choices | 8.5 |
+| Endings | 8.5 |
+| Chat realism | 8 |
+| Natural American English | 8.5 |
+| Author style (quiet, everyday, irreversible) | 9 |
+| Rule 8 (16+) | 8 (9 after must-fix 1) |
+| Rule 15 (variety) | 8 |
+| Phone tricks | 8.5 |
+| **Overall** | **8.5: PASS** (one must-fix wording change below, no round 3 needed) |
+
+## Fix check (all 12 done)
+
+1. Done. `same` choices are Toni's own texts; "Sounds right. Sell him the rest." makes silence an active lie.
+2. Done. The Monday fact is Toni's ("Payday Monday", `start` 12). Darcy's 8/27 slip is now natural, "lol you remember the DRAWER" sets up "you never remember anything", and the `bluff` choice "His weeks started on Monday" is earned.
+3. Done. `start` 10: bay cams only, booth cam called a dummy.
+4. Done. Description says "a guy they worked with"; `start` 17 "cody was 20, he'd be 38". But see must-fix 1.
+5. Done. "half of yours I punched for you" / "your name, my hand on the lever".
+6. Done. "I've got the unit till they lock the gate at 9".
+7. Done. The pie ritual is gone; "you'll remember it right. right?" / "Right." is colder and its own thing.
+8. Done. "I drove 2 hrs. I've been watching this auction list since march" is the off note the opening needed.
+9. Done.
+10. Done. `swap` 3 `deleted: 3` then "how'd you know which night I meant" works as a quiet tell. At most 2 tricks on any path.
+11. Done in `quiet` 2 and `found` 2, but the wording trips must-fix 1.
+12. No change needed.
+
+## Route check
+
+- **Facts before choices:** the week labels, Monday weeks, Sept 3, the hoodie collector, the punched cards and Toni's own false statement all come before the choices that use them, on every route.
+- **Endings from each route:** Found Footage works after `quiet` (Toni said nothing) and after `bluff` (Toni said 8/27 on purpose). "you knew that this afternoon" fits both, because of "Payday Monday". Same as Always works after `swap`, the buy-back and the `bluff` 9/3 answer. Clocked Out and Back Row fit `back`. Back Row's "the tape's in" fits `swap` and `back`.
+- **Timeline:** Saturday 2 p.m. auction > office gone at 6 > gate locks at 9 > Found Footage at 11:30 p.m. 2007 + 18 = 37/38: consistent.
+- **Choices:** all Toni's own texts, all viable, each with a price.
+
+## Must-fix
+
+1. **"kid" wording (rule 8).** `quiet` 2: "that's the missing kid car wash" and `found` 2: "'missing kid car wash, labor day 2007.'" Cody was 20, but "missing kid" makes a reader picture a child, and that undoes fix 4. Change both, e.g. `quiet` 2: "'tarrant's? that's the car wash where that guy vanished. people are gonna eat this up'"; `found` 2: "'tarrant's car wash, labor day 2007. the guy who walked off.' it's everywhere." The phrase also appears in the Round 2 log in notes.md; fix it there too.
+
+## Should-fix (small)
+
+- `start` 10 "he taped us count the drawer" should be "he taped us counting the drawer".
+- `found` 1 "I watched mine": on `quiet`/`bluff` the break-room TV and VCR were never mentioned (only in `swap`). Optional: "took the old vcr home. watched mine."
