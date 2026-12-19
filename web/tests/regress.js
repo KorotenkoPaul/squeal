@@ -8,12 +8,13 @@ const { pageUrl, PHONES, SMALL, phone, watch, sleep } = require('./lib');
 const only = process.argv[2] || '';
 const fails = [], notes = [];
 (async () => {
-  const b = await chromium.launch(), url = pageUrl();
-  const open = async (size = PHONES.iphone16, { ls = {}, throttle = 1, lang = 'en', premium = true } = {}) => {
+  const b = await chromium.launch(), url = pageUrl(), urlFast = pageUrl({ fast: true });
+  const open = async (size = PHONES.iphone16, { ls = {}, throttle = 1, lang = 'en', premium = true, fast = false } = {}) => {
     const ctx = await phone(b, size), p = await ctx.newPage(), errs = watch(p);
-    await p.goto(url); await p.evaluate(({ ls, lang, premium }) => { localStorage.clear(); localStorage.setItem('squeal:premium', String(premium)); localStorage.setItem('squeal:lang', JSON.stringify(lang));
+    const url_ = fast ? urlFast : url;
+    await p.goto(url_); await p.evaluate(({ ls, lang, premium }) => { localStorage.clear(); localStorage.setItem('squeal:premium', String(premium)); localStorage.setItem('squeal:lang', JSON.stringify(lang));
       for (const [k, v] of Object.entries(ls)) localStorage.setItem('squeal:' + k, JSON.stringify(v)); }, { ls, lang, premium });
-    await p.goto(url); await sleep(1500);
+    await p.goto(url_); await sleep(1500);
     const cdp = await ctx.newCDPSession(p); if (throttle > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
     const T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
     const tap = async (x, y, hold = 40) => { await T('touchStart', [{ x, y }]); await sleep(hold); await T('touchEnd', []); };
@@ -200,6 +201,22 @@ const fails = [], notes = [];
       t.errs.forEach(e => bad(name, e)); await t.ctx.close();
     });
   }
+
+  /* ---------- #204: a new reader's first tile reaches a choice and an ending inside the free taps ---------- */
+  for (const pick of ['first', 'last']) test(`first tile: a new reader reaches an ending before the paywall (${pick} answers)`, async () => {
+    const name = `first tile (${pick} answers)`, t = await open(PHONES.iphone16, { premium: false, fast: true }), { p } = t;
+    const first = await p.evaluate(() => { const s = STORIES.find(x => x.id === document.querySelector('#grid .tile').dataset.id); openStory(s.id, 0); return { id: s.id, ix: !!s.interactive }; });
+    if (!first.ix) bad(name, `the first tile (${first.id}) is not interactive`);
+    await sleep(1500); let choices = 0, out = null;
+    for (let n = 0; n < 400 && !out; n++) {
+      const st = await p.evaluate(() => ({ end: !!document.querySelector('.screen .end'), pay: !!document.querySelector('.paywall'), opts: document.querySelectorAll('.screen .opt').length, taps: +localStorage.getItem('squeal:taps') }));
+      if (st.end || st.pay) { out = st; break; }
+      if (st.opts) { await sleep(700); await p.evaluate(k => { const o = [...document.querySelectorAll('.screen .opt')]; (k === 'first' ? o[0] : o[o.length - 1]).click(); }, pick); choices++; await sleep(1500); continue; }
+      await p.evaluate(() => document.querySelector('.screen .foot')?.click()); await sleep(420); }
+    if (!out?.end) bad(name, `${first.id}: the paywall came before any ending (${choices} choices made)`);
+    else if (!choices) bad(name, `${first.id}: an ending with no choice on the way`);
+    else notes.push(`${name}: ${first.id}, ending after ${choices} choices, ${out.taps} free taps left of 100`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
 
   /* ---------- #177: reading on through the end of a part never wipes it ---------- */
   const nearEnd = (p, id, epi, left = 2) => p.evaluate(({ id, epi, left }) => { const s = STORIES.find(x => x.id === id); const pos = s.episodes.map(e => e.messages.length); pos[epi] = pos[epi] - left;
