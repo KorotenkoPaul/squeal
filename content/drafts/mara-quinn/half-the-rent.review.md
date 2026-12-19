@@ -31,3 +31,43 @@
 8. **Optional:** in `warn`, Ike doesn't answer Cory's missed call. Add one line to Ike's next message, "I was on with the store", so the silence reads as a choice, not a gap.
 
 Keep as is: the pothos thread through every ending, "you sound like Dev", "Five hundred feet is a very specific joke", Larch Street's FOR RENT sign, and "every Sunday, Ike".
+
+# Round 2 (2026-12-19)
+
+**Score: 8.5 / 10. PASS** (fix one line before publishing; no new round needed).
+
+I checked all 8 fixes and all 12 paths (4 in part 1, 8 in part 2). `build.py --check` passes. Part 1 paths are 31 messages including taps, part 2 paths 37–40.
+
+| Item | R1 | R2 | Note |
+|---|---|---|---|
+| Hook | 7.5 | 8 | "she always wanted to work with plants" is a slip the reader catches early. |
+| Chills / tension | 8 | 8.5 | Pushback before Room for Rent, and the police car in the mirror. |
+| Threat logic | 7 | 8.5 | Narrator rules 1–5 hold on every route. One wording slip in Same Shift (fix below). |
+| Pivotal choices | 8 | 8.5 | P1 C1 decides something again. "garden center(s)" on the `hold` route is now a slip, not a leak. |
+| Endings | 8.5 | 8.5 | |
+| Chat realism | 8 | 8.5 | "I was on with the store" fills the missed call. |
+| American English | 9 | 9 | |
+| Author style | 9 | 9 | |
+| Rule 8 | 7.5 | 9 | Juniper is shown safe in the good ending, and Same Shift no longer reads as a legal loophole. |
+| Rule 15 | 8 | 8 | |
+| Phone tricks | 8.5 | 8.5 | At most 3 per path, never two silences in a row. |
+
+## Fix check
+1. P1 #12: **done**. Across the Road ("I didn't need the garden center") and 9:14 ("how many garden centers") now give her away, because Ike never said "garden center" on the `hold` route. That's a good extra.
+2. Apron man and owner: **done**. "he just got in" separates Russ from the man at the door.
+3. Same Shift misreading: **done, but one detail breaks** (fix before publishing).
+4. Victim safe: **done**. "a police car was pulling out of their lot with her in it. taking her home."
+5. 2 a.m. search: **done**. The case listing plus the roommate ad is believable, and it sets up the Room for Rent ad.
+6. Every Sunday: **done**. It reads true after both the Halvern lie and "sit down and wait".
+7. Pushback before Room for Rent: **done**. "you don't get to be sorry" fits all three routes, since every choice into it says "I'm sorry".
+8. Missed call: **done**.
+
+**Part 2 after each part-1 ending:** "good morning! I'm here. booth by the window" fits all four. After Across the Road she's already at the motel. After Green Apron she said she'd be there when they open. After Five Hundred Feet and 9:14 she found the place on her own. The prologue's "ran the name on his client's money order" works whether or not Ike raised "C. Vail" in part 1. **Victim safe in the good ending:** yes, from `leave`, `lie` and `threat`.
+
+## Fix before publishing (one line)
+- **`same_shift` #8: "it lists our apartment and the bakery in Columbus."** "Our apartment" is Cory's own home. She still lives there and pays the half rent ("there's nowhere to go but our apartment"). An order can't list Juniper's residence as the apartment the respondent lives in. Juniper had already left in March and filed in April from a sealed address. Suggest: "it says her residence and her place of employment. her residence says CONFIDENTIAL. her employment says the bakery in Columbus. I read it this time." That's still Cory's kind of wrong, and it echoes the sealed address from part 1.
+
+## Optional
+- Green Apron → part 2: Ike took $800 to "try" for the address, and Cory never brings it up the next morning. A route-neutral "anything new for me?" after P2 #1 would cover it. It fits every route.
+- `talk` route: Juniper saw Cory at 7:50 and dropped her coffee, yet nothing happens until noon. The man at the door is the response. If it's easy, one Cory line could show it ("he's been standing there all morning").
+- `threat` → Room for Rent: Ike calls at #1, and by #6 the police are already leaving with Juniper. The gaps between texts can carry that, so it's fine as is.

@@ -1,0 +1,1125 @@
+{
+  "id": "half-the-rent",
+  "title": "La mitad de la renta",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 3,
+  "description": "Ike Barros encuentra gente para ganarse la vida. Hace tres semanas, una mujer llamada Cory le pagó cuatrocientos dólares para encontrar a Juniper, su mejor amiga desde séptimo grado, que se fue de su departamento en marzo y cambió de número esa misma semana. Cory está segura de que un hombre llamado Dev no la deja llamar. Esta noche Ike tiene una respuesta, y Cory lleva desde las seis mirando el teléfono.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Ike Barros trabaja solo, en un cuarto encima de una ferretería en Ohio. Casi todos sus clientes quieren una dirección: un inquilino que se fue sin pagar, un heredero perdido, un viejo amor. Cory Lind pagó todo por adelantado, con giro postal, y desde entonces le escribe cada noche para preguntar si hay noticias.",
+      "left": "Cory",
+      "right": "Ike",
+      "wallpaper": [
+        "phone",
+        "magnifier",
+        "flower",
+        "dollar"
+      ],
+      "wallpaperEndings": {
+        "green_apron": [
+          "receipt",
+          "envelope"
+        ],
+        "five_hundred": [
+          "road",
+          "lock"
+        ],
+        "across_the_road": [
+          "coffee",
+          "window"
+        ],
+        "nine_fourteen": [
+          "clock",
+          "sms"
+        ]
+      },
+      "messages": [
+        {
+          "from": "Cory",
+          "text": "ya son más de las 9. dijiste que esta noche"
+        },
+        {
+          "from": "Ike",
+          "text": "Sí. Perdón, quería estar seguro. La encontré."
+        },
+        {
+          "from": "Cory",
+          "text": "dios mío. está bien? está con él?"
+        },
+        {
+          "from": "Ike",
+          "text": "Está viva y está trabajando. En Pensilvania. Un pueblito que se llama Bracken Creek."
+        },
+        {
+          "from": "Cory",
+          "text": "Bracken Creek. ok. ok. lo estoy anotando"
+        },
+        {
+          "from": "Ike",
+          "text": "Antes que nada, un par de cosas. Cambió de número la misma semana que se fue y cerró todas sus cuentas. La gente hace eso cuando empieza de cero a propósito."
+        },
+        {
+          "from": "Cory",
+          "text": "o cuando Dev los obliga. te dije, él lee todo lo que ella manda"
+        },
+        {
+          "from": "Ike",
+          "text": "Además su correo pasa por el programa estatal de confidencialidad de domicilio. Su dirección está sellada. No la puedo conseguir, y no la daría aunque pudiera."
+        },
+        {
+          "from": "Ike",
+          "text": "Ese programa es para gente que se esconde de alguien, Cory."
+        },
+        {
+          "from": "Cory",
+          "text": "SÍ. de ÉL"
+        },
+        {
+          "from": "Cory",
+          "text": "Ike es mi mejor amiga desde 7º. mantuve viva su potus, ahora está enorme. todavía pago su mitad de la renta para que su cuarto esté ahí cuando se escape de él"
+        },
+        {
+          "from": "Ike",
+          "text": "También sé dónde trabaja."
+        },
+        {
+          "from": "Cory",
+          "text": "siempre quiso trabajar con plantas"
+        },
+        {
+          "from": "Cory",
+          "text": "por favor. solo quiero verle la cara. es lo único que quiero desde marzo"
+        },
+        {
+          "from": "Ike",
+          "text": "En el vivero de Bracken Creek. Trabaja de día. Para eso me pagaste."
+        },
+        {
+          "from": "Cory",
+          "text": "lo SABÍA. el delantal verde. es tan ella"
+        },
+        {
+          "from": "Ike",
+          "text": "¿Qué delantal verde?"
+        },
+        {
+          "from": "Cory",
+          "text": "del tipo que usan en esos lugares. sabes a qué me refiero"
+        },
+        {
+          "from": "Cory",
+          "text": "mañana manejo para allá. son cuatro horas. voy a estar ahí cuando abran"
+        },
+        {
+          "from": "Cory",
+          "text": "una cosa más. su dirección. te pago el doble. $800, esta noche"
+        },
+        {
+          "from": "Ike",
+          "text": "Te lo dije. Está sellada."
+        },
+        {
+          "from": "Cory",
+          "text": "sellada no es imposible. eres bueno en esto. la encontraste en tres semanas"
+        },
+        {
+          "from": "Ike",
+          "text": "Está bien. Manda los $800. Voy a intentarlo. Sin promesas."
+        },
+        {
+          "from": "Cory",
+          "text": "enviado!! $800"
+        },
+        {
+          "from": "Cory",
+          "text": "gracias. eres la primera persona en meses que está de mi lado"
+        },
+        {
+          "from": "Ike",
+          "text": "Cory, ¿cómo sabías lo del delantal? Nunca dije qué ropa usa."
+        },
+        {
+          "from": "Cory",
+          "text": "adiviné"
+        },
+        {
+          "from": "Cory",
+          "text": "la vi con él puesto el día 2",
+          "deleted": 2
+        },
+        {
+          "from": "Ike",
+          "text": "¿Qué acabas de borrar?"
+        },
+        {
+          "from": "Cory",
+          "text": "nada. error de dedo"
+        },
+        {
+          "from": "Cory",
+          "text": "buenas noches Ike. te escribo desde Bracken Creek"
+        }
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "ya son más de las 9. dijiste que esta noche"
+            },
+            {
+              "from": "Ike",
+              "text": "Sí. Perdón, quería estar seguro. La encontré."
+            },
+            {
+              "from": "Cory",
+              "text": "dios mío. está bien? está con él?"
+            },
+            {
+              "from": "Ike",
+              "text": "Está viva y está trabajando. En Pensilvania. Un pueblito que se llama Bracken Creek."
+            },
+            {
+              "from": "Cory",
+              "text": "Bracken Creek. ok. ok. lo estoy anotando"
+            },
+            {
+              "from": "Ike",
+              "text": "Antes que nada, un par de cosas. Cambió de número la misma semana que se fue y cerró todas sus cuentas. La gente hace eso cuando empieza de cero a propósito."
+            },
+            {
+              "from": "Cory",
+              "text": "o cuando Dev los obliga. te dije, él lee todo lo que ella manda"
+            },
+            {
+              "from": "Ike",
+              "text": "Además su correo pasa por el programa estatal de confidencialidad de domicilio. Su dirección está sellada. No la puedo conseguir, y no la daría aunque pudiera."
+            },
+            {
+              "from": "Ike",
+              "text": "Ese programa es para gente que se esconde de alguien, Cory."
+            },
+            {
+              "from": "Cory",
+              "text": "SÍ. de ÉL"
+            },
+            {
+              "from": "Cory",
+              "text": "Ike es mi mejor amiga desde 7º. mantuve viva su potus, ahora está enorme. todavía pago su mitad de la renta para que su cuarto esté ahí cuando se escape de él"
+            },
+            {
+              "from": "Ike",
+              "text": "También sé dónde trabaja."
+            },
+            {
+              "from": "Cory",
+              "text": "siempre quiso trabajar con plantas"
+            },
+            {
+              "from": "Cory",
+              "text": "por favor. solo quiero verle la cara. es lo único que quiero desde marzo"
+            }
+          ],
+          "choices": [
+            {
+              "text": "En el vivero de Bracken Creek. Trabaja de día. Para eso me pagaste.",
+              "next": "send"
+            },
+            {
+              "text": "Todavía no. Primero tengo unas preguntas para ti.",
+              "next": "hold"
+            }
+          ]
+        },
+        "send": {
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "lo SABÍA. el delantal verde. es tan ella"
+            },
+            {
+              "from": "Ike",
+              "text": "¿Qué delantal verde?"
+            },
+            {
+              "from": "Cory",
+              "text": "del tipo que usan en esos lugares. sabes a qué me refiero"
+            },
+            {
+              "from": "Cory",
+              "text": "mañana manejo para allá. son cuatro horas. voy a estar ahí cuando abran"
+            },
+            {
+              "from": "Cory",
+              "text": "una cosa más. su dirección. te pago el doble. $800, esta noche"
+            },
+            {
+              "from": "Ike",
+              "text": "Te lo dije. Está sellada."
+            },
+            {
+              "from": "Cory",
+              "text": "sellada no es imposible. eres bueno en esto. la encontraste en tres semanas"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Está bien. Manda los $800. Voy a intentarlo. Sin promesas.",
+              "next": "green_apron"
+            },
+            {
+              "text": "No. Dime para qué necesitas una dirección que alguien mandó sellar.",
+              "next": "five_hundred"
+            }
+          ]
+        },
+        "hold": {
+          "messages": [
+            {
+              "from": "Ike",
+              "text": "¿Quién es Dev? No lo encuentro. Ningún Dev, Devin ni Devon cerca de ella. Ni en marzo ni ahora."
+            },
+            {
+              "from": "Cory",
+              "text": "porque es cuidadoso. así es como opera"
+            },
+            {
+              "from": "Ike",
+              "text": "Tu giro postal vino de una tal C. Vail. Me dijiste que te llamabas Cory Lind."
+            },
+            {
+              "from": "Cory",
+              "text": "Lind es el apellido de mi mamá. lo uso en internet. la gente es rara"
+            },
+            {
+              "from": "Ike",
+              "text": "Y Juniper creció en Oregon. Tú hiciste séptimo grado en Ohio."
+            },
+            {
+              "from": "Cory",
+              "text": "primero fuimos amigas por correspondencia"
+            },
+            {
+              "from": "Cory",
+              "text": "por qué haces esto? te pagué para que me ayudaras, no para que escarbaras en MÍ"
+            },
+            {
+              "from": "Ike",
+              "text": "Escarbar es el trabajo."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Te devuelvo tus $400. Dejo el caso. Lo siento.",
+              "next": "across_the_road"
+            },
+            {
+              "text": "Déjame llamar a su trabajo mañana y preguntarle a Juniper misma si quiere saber de ti.",
+              "next": "nine_fourteen"
+            }
+          ]
+        },
+        "green_apron": {
+          "ending": "El delantal verde",
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "enviado!! $800"
+            },
+            {
+              "from": "Cory",
+              "text": "gracias. eres la primera persona en meses que está de mi lado"
+            },
+            {
+              "from": "Ike",
+              "text": "Cory, ¿cómo sabías lo del delantal? Nunca dije qué ropa usa."
+            },
+            {
+              "from": "Cory",
+              "text": "adiviné"
+            },
+            {
+              "from": "Cory",
+              "text": "la vi con él puesto el día 2",
+              "deleted": 2
+            },
+            {
+              "from": "Ike",
+              "text": "¿Qué acabas de borrar?"
+            },
+            {
+              "from": "Cory",
+              "text": "nada. error de dedo"
+            },
+            {
+              "from": "Cory",
+              "text": "buenas noches Ike. te escribo desde Bracken Creek"
+            }
+          ]
+        },
+        "five_hundred": {
+          "ending": "Quinientos pies",
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "para dejarle la potus en la puerta. nada más. ni siquiera tiene que verme"
+            },
+            {
+              "from": "Cory",
+              "text": "ella bromeaba con que tenía que quedarme a 500 pies cuando estudiaba jaja"
+            },
+            {
+              "from": "Ike",
+              "text": "Quinientos pies es una broma muy específica."
+            },
+            {
+              "from": "Cory",
+              "text": "es una persona muy específica"
+            },
+            {
+              "from": "Cory",
+              "text": "hablas igual que Dev"
+            },
+            {
+              "from": "Cory",
+              "text": "está bien. voy a preguntar en el vivero como una persona normal. gracias por el pueblo"
+            },
+            {
+              "from": "Ike",
+              "text": "Cory, espera."
+            },
+            {
+              "from": "Cory",
+              "text": "buenas noches Ike"
+            }
+          ]
+        },
+        "across_the_road": {
+          "ending": "Enfrente",
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "quédatelos"
+            },
+            {
+              "from": "Cory",
+              "text": "no necesitaba el vivero. necesitaba dónde duerme"
+            },
+            {
+              "from": "Ike",
+              "text": "¿Ya sabes dónde trabaja?"
+            },
+            {
+              "from": "Cory",
+              "text": "Ike, estuve toda la tarde en un gabinete del diner de enfrente. la vi cerrar"
+            },
+            {
+              "from": "Cory",
+              "text": "ahora tiene fleco. no le queda. se lo voy a decir con cariño"
+            },
+            {
+              "from": "Ike",
+              "text": "Cory. Vete a casa."
+            },
+            {
+              "from": "Cory",
+              "text": "agarré un cuarto en el motel junto a la iglesia. hasta el domingo"
+            }
+          ]
+        },
+        "nine_fourteen": {
+          "ending": "9:14",
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "no. si un desconocido llama preguntando por ella, Dev la vuelve a mudar. lo arruinarías todo"
+            },
+            {
+              "from": "Ike",
+              "text": "Entonces no te voy a dar nada más."
+            },
+            {
+              "from": "Cory",
+              "text": "está bien"
+            },
+            {
+              "from": "Cory",
+              "text": "ya me diste Bracken Creek. a las 9:14"
+            },
+            {
+              "from": "Cory",
+              "text": "es un pueblo chico Ike. una calle principal. cuántos viveros puede tener"
+            },
+            {
+              "from": "Ike",
+              "text": "Cory."
+            },
+            {
+              "from": "Cory",
+              "text": "buenas noches Ike. gracias. en serio"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "prologue": "Bracken Creek, Pensilvania, tiene una calle principal, dos iglesias, un diner que abre a las seis y, enfrente, un vivero con un letrero pintado a mano que dice SE BUSCA PERSONAL. Ike casi no durmió. Como a las dos de la mañana hizo lo que debió hacer hace tres semanas y buscó el nombre del giro postal de su clienta.",
+      "left": "Cory",
+      "right": "Ike",
+      "wallpaper": [
+        "flower",
+        "coffee",
+        "phone",
+        "house"
+      ],
+      "wallpaperEndings": {
+        "room_for_rent": [
+          "key",
+          "heart"
+        ],
+        "cutting": [
+          "window",
+          "drop"
+        ],
+        "every_sunday": [
+          "door",
+          "clock"
+        ],
+        "same_shift": [
+          "clipboard",
+          "people"
+        ]
+      },
+      "messages": [
+        {
+          "from": "Cory",
+          "text": "buenos días! ya llegué. gabinete junto a la ventana. algo nuevo para mí?"
+        },
+        {
+          "from": "Cory",
+          "text": "llegó a las 7:50. un hatchback azul chiquito. miró directo hacia mí al otro lado de la calle y sonrió"
+        },
+        {
+          "from": "Ike",
+          "text": "¿Sonrió?"
+        },
+        {
+          "from": "Cory",
+          "text": "bueno, se detuvo. se le cayó el café. estaba sorprendida. luego entró rápido, hace frío"
+        },
+        {
+          "from": "Cory",
+          "text": "ahora salió un hombre con delantal verde y se paró junto a su puerta. ese es Dev. sabía que iba a estar aquí"
+        },
+        {
+          "from": "Ike",
+          "text": "Cory, anoche busqué tu nombre real."
+        },
+        {
+          "from": "Ike",
+          "text": "Corinne Vail. El buscador de casos del tribunal muestra una orden civil de protección en Ohio. Sorensen contra Vail, concedida en abril. Una orden así te mantiene a 500 pies de ella."
+        },
+        {
+          "from": "Cory",
+          "text": "esas son cosas de su abogado. él la obligó a firmar"
+        },
+        {
+          "from": "Ike",
+          "text": "La ficha solo trae nombres y fechas. Pero tu viejo anuncio de roomie sigue publicado, Cory. De hace catorce meses. No se conocieron en séptimo grado. Ella contestó tu anuncio."
+        },
+        {
+          "from": "Cory",
+          "text": "catorce meses es mucho tiempo cuando son mejores amigas"
+        },
+        {
+          "from": "Cory",
+          "text": "voy a esperar hasta el mediodía. traje su potus, está en el asiento junto a mí. cuando la vea se va a acordar de cómo era"
+        },
+        {
+          "from": "Ike",
+          "text": "¿A qué distancia está ese gabinete de su puerta?"
+        },
+        {
+          "from": "Cory",
+          "text": "como a cien pies. los conté a pasos"
+        },
+        {
+          "from": "Cory",
+          "text": "no hagas nada raro Ike. desde aquí veo toda la calle"
+        },
+        {
+          "from": "Ike",
+          "text": "Cory, voy a llamar al vivero. Tiene derecho a saber que estás ahí."
+        },
+        {
+          "from": "Cory",
+          "text": "ni se te ocurra"
+        },
+        {
+          "from": "Cory",
+          "text": "un hombre en su mostrador acaba de contestar el teléfono. está mirando directo al diner"
+        },
+        {
+          "from": "Cory",
+          "text": "ahora está bajando las persianas"
+        },
+        {
+          "from": "Cory",
+          "text": "LO llamaste a ÉL. Dev la va a volver a mudar y es por tu culpa"
+        },
+        {
+          "from": "Cory",
+          "call": "missed"
+        },
+        {
+          "from": "Cory",
+          "text": "contesta. Ike contesta. qué te dijo"
+        },
+        {
+          "from": "Ike",
+          "text": "Estaba hablando con la tienda. Es su jefe, no Dev. Saben que estás ahí, y la policía va en camino. Vete a casa, Cory."
+        },
+        {
+          "from": "Cory",
+          "text": "la policía. contra MÍ"
+        },
+        {
+          "from": "Cory",
+          "text": "te conté de su potus. te conté de su cuarto. confié en ti"
+        },
+        {
+          "from": "Ike",
+          "text": "Dev no es un hombre, Cory. Devora Kane es su abogada. Sale ahí mismo en la ficha del caso."
+        },
+        {
+          "from": "Cory",
+          "silence": 4
+        },
+        {
+          "from": "Cory",
+          "text": "no. manejé cuatro horas. no me voy sin verle la cara"
+        },
+        {
+          "from": "Cory",
+          "text": "y a dónde voy a ir. no tengo a dónde ir más que a nuestro departamento"
+        },
+        {
+          "from": "Ike",
+          "text": "Lo siento, Cory. Vete a casa, al departamento. Me quedo contigo hasta que estés en la autopista."
+        },
+        {
+          "from": "Cory",
+          "text": "no. tú no tienes derecho a sentirlo"
+        },
+        {
+          "from": "Cory",
+          "text": "se suponía que tú eras el que estaba de mi lado"
+        },
+        {
+          "from": "Ike",
+          "text": "Lo estoy. Por eso te lo digo. Súbete al carro, Cory."
+        },
+        {
+          "from": "Cory",
+          "text": "ok. ya estoy en el carro. pasando la iglesia. el letrero. la salida del pueblo"
+        },
+        {
+          "from": "Cory",
+          "text": "no pude verle la cara. ni una vez"
+        },
+        {
+          "from": "Cory",
+          "text": "en el espejo vi una patrulla saliendo de su estacionamiento con ella adentro. llevándola a su casa. como si yo fuera de quien hay que protegerla"
+        },
+        {
+          "from": "Ike",
+          "text": "Sigue manejando. Aquí estoy."
+        },
+        {
+          "from": "Cory",
+          "text": "en la autopista. ya puedes parar. gracias por decirme la verdad. nadie nunca lo hace"
+        },
+        {
+          "from": "Cory",
+          "text": "hola. es domingo. estoy bien. en serio. hoy publiqué su cuarto. soleado, muchas plantas, $450, servicios incluidos"
+        },
+        {
+          "from": "Cory",
+          "text": "una chica viene a verlo el sábado. se acaba de mudar aquí por un trabajo. todavía no conoce a nadie"
+        },
+        {
+          "from": "Cory",
+          "text": "suena tan linda, Ike. ya sé que vamos a ser mejores amigas"
+        }
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "buenos días! ya llegué. gabinete junto a la ventana. algo nuevo para mí?"
+            },
+            {
+              "from": "Cory",
+              "text": "llegó a las 7:50. un hatchback azul chiquito. miró directo hacia mí al otro lado de la calle y sonrió"
+            },
+            {
+              "from": "Ike",
+              "text": "¿Sonrió?"
+            },
+            {
+              "from": "Cory",
+              "text": "bueno, se detuvo. se le cayó el café. estaba sorprendida. luego entró rápido, hace frío"
+            },
+            {
+              "from": "Cory",
+              "text": "ahora salió un hombre con delantal verde y se paró junto a su puerta. ese es Dev. sabía que iba a estar aquí"
+            },
+            {
+              "from": "Ike",
+              "text": "Cory, anoche busqué tu nombre real."
+            },
+            {
+              "from": "Ike",
+              "text": "Corinne Vail. El buscador de casos del tribunal muestra una orden civil de protección en Ohio. Sorensen contra Vail, concedida en abril. Una orden así te mantiene a 500 pies de ella."
+            },
+            {
+              "from": "Cory",
+              "text": "esas son cosas de su abogado. él la obligó a firmar"
+            },
+            {
+              "from": "Ike",
+              "text": "La ficha solo trae nombres y fechas. Pero tu viejo anuncio de roomie sigue publicado, Cory. De hace catorce meses. No se conocieron en séptimo grado. Ella contestó tu anuncio."
+            },
+            {
+              "from": "Cory",
+              "text": "catorce meses es mucho tiempo cuando son mejores amigas"
+            },
+            {
+              "from": "Cory",
+              "text": "voy a esperar hasta el mediodía. traje su potus, está en el asiento junto a mí. cuando la vea se va a acordar de cómo era"
+            },
+            {
+              "from": "Ike",
+              "text": "¿A qué distancia está ese gabinete de su puerta?"
+            },
+            {
+              "from": "Cory",
+              "text": "como a cien pies. los conté a pasos"
+            },
+            {
+              "from": "Cory",
+              "text": "no hagas nada raro Ike. desde aquí veo toda la calle"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Cory, voy a llamar al vivero. Tiene derecho a saber que estás ahí.",
+              "next": "warn"
+            },
+            {
+              "text": "Está bien. Te escucho. Dime qué pasa al mediodía.",
+              "next": "talk"
+            }
+          ]
+        },
+        "warn": {
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "ni se te ocurra"
+            },
+            {
+              "from": "Cory",
+              "text": "un hombre en su mostrador acaba de contestar el teléfono. está mirando directo al diner"
+            },
+            {
+              "from": "Cory",
+              "text": "ahora está bajando las persianas"
+            },
+            {
+              "from": "Cory",
+              "text": "LO llamaste a ÉL. Dev la va a volver a mudar y es por tu culpa"
+            },
+            {
+              "from": "Cory",
+              "call": "missed"
+            },
+            {
+              "from": "Cory",
+              "text": "contesta. Ike contesta. qué te dijo"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Estaba hablando con la tienda. Es su jefe, no Dev. Saben que estás ahí, y la policía va en camino. Vete a casa, Cory.",
+              "next": "leave"
+            },
+            {
+              "text": "Estaba hablando con la tienda. Cálmate. Ni siquiera está ahí. Su jefe dice que salió por atrás a hacer una entrega.",
+              "next": "lie"
+            }
+          ]
+        },
+        "leave": {
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "la policía. contra MÍ"
+            },
+            {
+              "from": "Cory",
+              "text": "te conté de su potus. te conté de su cuarto. confié en ti"
+            },
+            {
+              "from": "Ike",
+              "text": "Dev no es un hombre, Cory. Devora Kane es su abogada. Sale ahí mismo en la ficha del caso."
+            },
+            {
+              "from": "Cory",
+              "silence": 4
+            },
+            {
+              "from": "Cory",
+              "text": "no. manejé cuatro horas. no me voy sin verle la cara"
+            },
+            {
+              "from": "Cory",
+              "text": "y a dónde voy a ir. no tengo a dónde ir más que a nuestro departamento"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Lo siento, Cory. Vete a casa, al departamento. Me quedo contigo hasta que estés en la autopista.",
+              "next": "room_for_rent"
+            },
+            {
+              "text": "Ese ya no es mi trabajo, Cory. Adiós.",
+              "next": "cutting"
+            }
+          ]
+        },
+        "lie": {
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "por atrás?? a dónde"
+            },
+            {
+              "from": "Cory",
+              "text": "a dónde iba Ike. tú sabes. tú siempre sabes"
+            },
+            {
+              "from": "Cory",
+              "text": "una patrulla acaba de entrar a su estacionamiento"
+            },
+            {
+              "from": "Cory",
+              "text": "ni siquiera están mirando para acá. solo están hablando con el hombre del delantal. ves. es por otra cosa"
+            },
+            {
+              "from": "Cory",
+              "text": "eres el único que me dice la verdad, sabes?"
+            },
+            {
+              "from": "Cory",
+              "text": "entonces a dónde fue"
+            }
+          ],
+          "choices": [
+            {
+              "text": "A su otra tienda, en Halvern. Ve. Yo sigo averiguando por ti.",
+              "next": "every_sunday"
+            },
+            {
+              "text": "Te mentí, Cory. Lo siento. Está adentro. La policía está ahí por ti. Vete a casa.",
+              "next": "room_for_rent"
+            }
+          ]
+        },
+        "talk": {
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "ok entonces. su almuerzo es de 12 a 12:30. voy a entrar con la potus"
+            },
+            {
+              "from": "Cory",
+              "text": "la va a ver y va a llorar, y le voy a decir ves? la mantuve viva. guardé todo"
+            },
+            {
+              "from": "Ike",
+              "text": "¿Sabes a qué hora almuerza?"
+            },
+            {
+              "from": "Cory",
+              "text": "ya había venido. solo a mirar. nunca entré"
+            },
+            {
+              "from": "Cory",
+              "text": "y tienen un letrero de SE BUSCA PERSONAL. no es chistoso? como si fuera el destino"
+            },
+            {
+              "from": "Cory",
+              "text": "solo tengo que estar una vez en el mismo cuarto que ella y se va a acordar"
+            }
+          ],
+          "choices": [
+            {
+              "text": "No hables con ella. Deja la planta en el mostrador y sal. Es lo máximo que puedo aceptar.",
+              "next": "note"
+            },
+            {
+              "text": "Si cruzas esa calle, llamo a la policía. Lo digo en serio.",
+              "next": "threat"
+            }
+          ]
+        },
+        "note": {
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "en el mostrador. sin hablar. ok"
+            },
+            {
+              "from": "Cory",
+              "text": "puedo poner aunque sea una notita? solo “te extrañó”"
+            },
+            {
+              "from": "Ike",
+              "text": "Nada de notas."
+            },
+            {
+              "from": "Cory",
+              "text": "ok. nada de notas. qué estricto jaja"
+            },
+            {
+              "from": "Cory",
+              "text": "son las 11:58. voy"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Bien. Escríbeme en cuanto estés de vuelta en tu carro.",
+              "next": "same_shift"
+            },
+            {
+              "text": "Espera. No entres. Déjala en su carro y vete a casa.",
+              "next": "cutting"
+            }
+          ]
+        },
+        "threat": {
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "me echarías a la policía"
+            },
+            {
+              "from": "Cory",
+              "text": "después de todo lo que te conté"
+            },
+            {
+              "from": "Cory",
+              "text": "pensé que eras la única persona que entendía"
+            },
+            {
+              "from": "Cory",
+              "text": "me estoy parando. me estoy poniendo el abrigo"
+            },
+            {
+              "from": "Cory",
+              "text": "Ike por favor. di que no lo decías en serio"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Lo decía en serio. Voy a llamar ahora. Lo siento, Cory.",
+              "next": "room_for_rent"
+            },
+            {
+              "text": "No lo decía en serio. Estoy de tu lado. Solo siéntate y espera.",
+              "next": "every_sunday"
+            }
+          ]
+        },
+        "room_for_rent": {
+          "ending": "Se renta cuarto",
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "no. tú no tienes derecho a sentirlo"
+            },
+            {
+              "from": "Cory",
+              "text": "se suponía que tú eras el que estaba de mi lado"
+            },
+            {
+              "from": "Ike",
+              "text": "Lo estoy. Por eso te lo digo. Súbete al carro, Cory."
+            },
+            {
+              "from": "Cory",
+              "text": "ok. ya estoy en el carro. pasando la iglesia. el letrero. la salida del pueblo"
+            },
+            {
+              "from": "Cory",
+              "text": "no pude verle la cara. ni una vez"
+            },
+            {
+              "from": "Cory",
+              "text": "en el espejo vi una patrulla saliendo de su estacionamiento con ella adentro. llevándola a su casa. como si yo fuera de quien hay que protegerla"
+            },
+            {
+              "from": "Ike",
+              "text": "Sigue manejando. Aquí estoy."
+            },
+            {
+              "from": "Cory",
+              "text": "en la autopista. ya puedes parar. gracias por decirme la verdad. nadie nunca lo hace"
+            },
+            {
+              "from": "Cory",
+              "text": "hola. es domingo. estoy bien. en serio. hoy publiqué su cuarto. soleado, muchas plantas, $450, servicios incluidos"
+            },
+            {
+              "from": "Cory",
+              "text": "una chica viene a verlo el sábado. se acaba de mudar aquí por un trabajo. todavía no conoce a nadie"
+            },
+            {
+              "from": "Cory",
+              "text": "suena tan linda, Ike. ya sé que vamos a ser mejores amigas"
+            }
+          ]
+        },
+        "cutting": {
+          "ending": "El esqueje",
+          "messages": [
+            {
+              "from": "Cory",
+              "silence": 5
+            },
+            {
+              "from": "Cory",
+              "text": "ya puedes dejar de preocuparte. ya no estoy en el diner"
+            },
+            {
+              "from": "Cory",
+              "text": "estaba en el estacionamiento de la iglesia, calle abajo. desde ahí se ve todo su estacionamiento"
+            },
+            {
+              "from": "Cory",
+              "text": "salió a las 5:10"
+            },
+            {
+              "from": "Ike",
+              "text": "Cory, ¿dónde estás?"
+            },
+            {
+              "from": "Cory",
+              "text": "Larch Street. tercer piso, ventana izquierda. ni siquiera cierra las persianas"
+            },
+            {
+              "from": "Cory",
+              "text": "hay un frasco en el alféizar con un esqueje de potus. se llevó un pedazo en marzo"
+            },
+            {
+              "from": "Cory",
+              "text": "se quedó con un pedazo de mí, Ike"
+            },
+            {
+              "from": "Cory",
+              "text": "y el departamento debajo del suyo tiene un letrero de SE RENTA"
+            }
+          ]
+        },
+        "every_sunday": {
+          "ending": "Cada domingo",
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "ok. confío en ti. vas a seguir averiguando por mí, verdad?"
+            },
+            {
+              "from": "Cory",
+              "text": "me voy a casa. que tenga su espacio. ya entendí"
+            },
+            {
+              "from": "Ike",
+              "text": "Eso está bien, Cory."
+            },
+            {
+              "from": "Cory",
+              "text": "ya ni la necesito. te tengo a ti"
+            },
+            {
+              "from": "Cory",
+              "text": "buenos días! te busqué. estás encima de la ferretería, verdad? la puerta verde"
+            },
+            {
+              "from": "Cory",
+              "text": "anoche de camino a casa te dejé algo en la puerta"
+            },
+            {
+              "from": "Cory",
+              "text": "es un esqueje de su potus, en un frasco. va a echar raíces si lo dejas en agua"
+            },
+            {
+              "from": "Cory",
+              "text": "cámbiale el agua cada domingo. voy a pasar a revisarlo"
+            },
+            {
+              "from": "Cory",
+              "text": "cada domingo, Ike"
+            }
+          ]
+        },
+        "same_shift": {
+          "ending": "El mismo turno",
+          "messages": [
+            {
+              "from": "Cory",
+              "text": "listo. ya estoy en mi carro"
+            },
+            {
+              "from": "Cory",
+              "text": "la dejé en el mostrador como dijiste. sin nota. ni siquiera la vi"
+            },
+            {
+              "from": "Ike",
+              "text": "Gracias. Ahora maneja a casa."
+            },
+            {
+              "from": "Cory",
+              "text": "Ike el hombre de la caja no es Dev. es Russ, el dueño. acaba de llegar. es tan amable"
+            },
+            {
+              "from": "Cory",
+              "text": "me preguntó si iba por lo del letrero"
+            },
+            {
+              "from": "Cory",
+              "text": "empiezo el sábado. fines de semana. el mismo turno que ella"
+            },
+            {
+              "from": "Ike",
+              "text": "Cory, no puedes. Tienes que mantenerte lejos de ELLA."
+            },
+            {
+              "from": "Cory",
+              "text": "dice su domicilio y su lugar de trabajo. en domicilio dice CONFIDENCIAL. en trabajo dice la panadería de Columbus. esta vez sí lo leí."
+            },
+            {
+              "from": "Cory",
+              "text": "todavía no sabe. Russ puso la potus junto a su caja, para que esté ahí cuando llegue"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
