@@ -129,7 +129,7 @@ const path = require('path');
         if (v.querySelector('.tile .fix')) o.push('a red cover cross is shown');
         tab = 'menu'; render(); const a = document.getElementById('m-about'), g = document.querySelector('.group').getBoundingClientRect();
         if (!a || a.textContent !== tr('ai') || !/AI|KI|IA|ИИ/.test(a.textContent)) o.push('menu: no AI line'); else if (a.getBoundingClientRect().top + parseFloat(getComputedStyle(a).paddingTop) < g.bottom + 19) o.push('menu: the AI line crowds the tiles');
-        else if (innerHeight >= 667 && document.getElementById('view').scrollHeight > document.getElementById('view').clientHeight + 1) o.push('menu: the AI line makes the menu scroll');   // (on the 568-px-tall SE it is reached by a short scroll)
+        else if (innerHeight >= 667 && document.getElementById('view').scrollHeight - ((u => u ? u.offsetHeight + parseFloat(getComputedStyle(u).marginTop) : 0)(document.getElementById('ui-test'))) > document.getElementById('view').clientHeight + 1)   /* (TEST-VARIANTS: the temporary «Design test» switch is not counted) */ o.push('menu: the AI line makes the menu scroll');   // (on the 568-px-tall SE it is reached by a short scroll)
         tab = 'home'; render(); return o; }, l);
       r.forEach(x => fails.push(`home ${w} ${l}: ${x}`));
     }
