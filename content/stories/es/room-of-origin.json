@@ -1,0 +1,679 @@
+{
+  "id": "room-of-origin",
+  "title": "La habitación de origen",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 3,
+  "description": "En los libros del condado, la casa Marrow de Tamarack Road tiene cuatro habitaciones. Bryn Toller lleva midiéndola desde las dos de la tarde y no deja de encontrar más. Una es una cocina de azulejos verdes que se quemó al otro lado del pueblo en 1977. La sopa en la estufa sigue caliente. En algún lugar más adentro de la casa, gira un picaporte.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Cada octubre, Bryn Toller recorre casas para el tasador del condado de Alder, en Michigan, con un medidor láser y una tablilla, para que los registros de impuestos sean honestos. La casa Marrow, en Ninebark, nunca ha sido inspeccionada: durante más de un siglo, la dueña devolvió cada formulario a tiempo. Omar Haddad es el investigador de incendios del condado. Esta tarde está en un granero quemado al otro lado del condado. Las medidas son estadounidenses: un pie cuadrado son unos 0,09 m², un pie unos 30 cm.",
+      "left": "Bryn",
+      "right": "Omar",
+      "wallpaper": [
+        "house",
+        "keyhole",
+        "candle"
+      ],
+      "wallpaperEndings": {
+        "no_nails": [
+          "key",
+          "car"
+        ],
+        "total_loss": [
+          "envelope",
+          "document"
+        ],
+        "moved_away": [
+          "lamp",
+          "chair"
+        ],
+        "undetermined": [
+          "stairs",
+          "question"
+        ]
+      },
+      "start": "start",
+      "messages": [
+        {
+          "from": "Bryn",
+          "text": "¿es el investigador de incendios? ¿se quemó una casa en Spruce Lane en 1977? cocina de azulejos verdes, estufa amarilla"
+        },
+        {
+          "from": "Bryn",
+          "text": "porque estoy parada en ella. la sopa está caliente"
+        },
+        {
+          "from": "Omar",
+          "text": "¿Quién es? Estoy en el incendio de un granero, no puedo hablar. Escríbame."
+        },
+        {
+          "from": "Bryn",
+          "text": "Bryn Toller, tasadora del condado. la secretaria me dio su número. la cocina está dentro de la casa Marrow en Tamarack Road. el libro dice 4 habitaciones, 1.100 pies cuadrados. mi láser dice 4.600 y no he terminado. cada habitación tiene una puerta al fondo que da a otra"
+        },
+        {
+          "from": "Omar",
+          "text": "Espere. Los expedientes viejos están escaneados, los tengo en la laptop de la camioneta. Haugen, Spruce Lane, 1977. Incendio en la cocina, causa indeterminada. Marcas de quemadura en las paredes alrededor, todas apuntando hacia dentro. Y la cocina no estaba."
+        },
+        {
+          "from": "Bryn",
+          "text": "cómo que no estaba"
+        },
+        {
+          "from": "Omar",
+          "text": "No se quemó. Desapareció. Sin capa de ceniza, sin bisagras, sin clavos. Los clavos no se queman, Bryn. Siempre quedan clavos. Habitación de origen: desaparecida."
+        },
+        {
+          "from": "Omar",
+          "text": "Tenemos once así desde 1931. Mi antiguo jefe escribió «¿dónde están los clavos?» en el margen de cada uno."
+        },
+        {
+          "from": "Bryn",
+          "text": "antes de esta había un baño azul con tina de patas. antes, un cuarto de costura, con los alfileres todavía en el cojín"
+        },
+        {
+          "from": "Omar",
+          "text": "Baño de los Brandvold, 1949. Cuarto de costura de los Wieczorek, 1962. Los dos están en la lista."
+        },
+        {
+          "from": "Bryn",
+          "text": "me dejó entrar la cuidadora. Elsie. una viejita diminuta, un amor, haciendo café en la sala de enfrente. me dijo «mida todo lo que quiera, querida, es una casa amplia»"
+        },
+        {
+          "from": "Bryn",
+          "text": "algo está sacudiendo un picaporte. más adentro",
+          "knock": 3
+        },
+        {
+          "from": "Bryn",
+          "text": "5:20. aquí no hay luz. solo el farol de Elsie, y dice que le queda quizá una hora de aceite. el teléfono está al 15%, lo guardo para usted"
+        },
+        {
+          "from": "Omar",
+          "text": "Vuelve a la sala y sal pasando junto a Elsie. Ya."
+        },
+        {
+          "from": "Bryn",
+          "text": "voy de vuelta. cocina, cuarto de costura, baño. las puertas están justo donde las dejé"
+        },
+        {
+          "from": "Omar",
+          "text": "Saqué la escritura. Propietaria registrada desde 1903: Ilse Marrow. Nunca se vendió. Y la primera casa Marrow en ese terreno se quemó en 1902. «Ilse Marrow, 24 años, sobrevivió.»"
+        },
+        {
+          "from": "Omar",
+          "text": "Bryn. Ilse, en inglés, se pronuncia Elsie."
+        },
+        {
+          "from": "Bryn",
+          "text": "estoy en la sala. me sirvió café y cerró la puerta principal con llave detrás de mí. la llave está en su cinturón. y las ventanas están mal. afuera no hay camino de grava. un sendero de tierra y un caballo, y los arces todavía están verdes"
+        },
+        {
+          "from": "Omar",
+          "text": "Está en cada expediente. Una visita del condado a Tamarack Road dos semanas antes del incendio. Censo, lector de medidores, tasador. Papá fue allá en el 89. Algo de deslinde de terrenos."
+        },
+        {
+          "from": "Bryn",
+          "text": "estuve aquí hace dos semanas. nadie abrió. dejé un aviso en la puerta"
+        },
+        {
+          "from": "Omar",
+          "text": "La señora Haugen volvió allá el día de su incendio. Le dijo a su hija que había abierto «la puerta equivocada». La cocina se quemó esa noche."
+        },
+        {
+          "from": "Omar",
+          "text": "Después todos «se mudaron». Ella nunca llegó a casa de su hermana en Ohio. Papá se fue dos semanas después de que se quemara su estudio. Yo tenía once años. Volvieron a entrar, Bryn."
+        },
+        {
+          "from": "Bryn",
+          "text": "solo me dio unas palmaditas en la mano. «Su cuarto ya casi está listo, querida. El picaporte gira cuando está listo.» 5:40"
+        },
+        {
+          "from": "Omar",
+          "text": "Dile que sabes que es Ilse Marrow."
+        },
+        {
+          "from": "Bryn",
+          "text": "lo dije. «usted es Ilse Marrow.»"
+        },
+        {
+          "from": "Bryn",
+          "text": "ni parpadeó. «Eso se lo dijo el muchacho del señor Haddad. Pregunta las cosas igual que su padre.»"
+        },
+        {
+          "from": "Bryn",
+          "text": "dice que la casa apareció aquí una mañana de 1903, con su dormitorio adentro. entró y ya"
+        },
+        {
+          "from": "Bryn",
+          "text": "luego puso la llave en la mesa. sin decir nada"
+        },
+        {
+          "from": "Bryn",
+          "text": "«El padre del señor Haddad está justo al lado del estudio, querida. La puertita junto al librero. Le encantaría una visita.» 5:52"
+        },
+        {
+          "from": "Omar",
+          "text": "Bryn."
+        },
+        {
+          "from": "Omar",
+          "text": "Pídele que te lleve con mi papá. Tengo que saber."
+        },
+        {
+          "from": "Bryn",
+          "text": "me lleva. la puertita junto al librero. hay un hombre con un cárdigan café en un sillón junto a la ventana. de espaldas. haciendo un crucigrama"
+        },
+        {
+          "from": "Omar",
+          "text": "Pregúntale cómo se llama."
+        },
+        {
+          "from": "Bryn",
+          "text": "no se dio la vuelta. dijo «Dile a Omar que siento lo del estudio.»"
+        },
+        {
+          "from": "Bryn",
+          "text": "6:20. el farol se apagó. ella se fue. solo la linterna del teléfono. la puerta por la que entramos no está. el cuarto siguiente tiene una estufa de leña y una mantequera"
+        },
+        {
+          "from": "Omar",
+          "text": "Eso es más viejo que cualquier cosa de nuestros expedientes. Bryn, deja de caminar."
+        },
+        {
+          "from": "Bryn",
+          "text": "cada habitación es más vieja que la anterior. algo sacude un picaporte más adelante",
+          "knock": 2
+        },
+        {
+          "from": "Bryn",
+          "silence": 6
+        },
+        {
+          "from": "Omar",
+          "text": "8:15. Estoy en la casa Marrow. Cuatro habitaciones. Tu medidor láser está en el piso de la sala. La última lectura dice 9.212 pies."
+        },
+        {
+          "from": "Omar",
+          "text": "¿Bryn?"
+        }
+      ],
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "¿es el investigador de incendios? ¿se quemó una casa en Spruce Lane en 1977? cocina de azulejos verdes, estufa amarilla"
+            },
+            {
+              "from": "Bryn",
+              "text": "porque estoy parada en ella. la sopa está caliente"
+            },
+            {
+              "from": "Omar",
+              "text": "¿Quién es? Estoy en el incendio de un granero, no puedo hablar. Escríbame."
+            },
+            {
+              "from": "Bryn",
+              "text": "Bryn Toller, tasadora del condado. la secretaria me dio su número. la cocina está dentro de la casa Marrow en Tamarack Road. el libro dice 4 habitaciones, 1.100 pies cuadrados. mi láser dice 4.600 y no he terminado. cada habitación tiene una puerta al fondo que da a otra"
+            },
+            {
+              "from": "Omar",
+              "text": "Espere. Los expedientes viejos están escaneados, los tengo en la laptop de la camioneta. Haugen, Spruce Lane, 1977. Incendio en la cocina, causa indeterminada. Marcas de quemadura en las paredes alrededor, todas apuntando hacia dentro. Y la cocina no estaba."
+            },
+            {
+              "from": "Bryn",
+              "text": "cómo que no estaba"
+            },
+            {
+              "from": "Omar",
+              "text": "No se quemó. Desapareció. Sin capa de ceniza, sin bisagras, sin clavos. Los clavos no se queman, Bryn. Siempre quedan clavos. Habitación de origen: desaparecida."
+            },
+            {
+              "from": "Omar",
+              "text": "Tenemos once así desde 1931. Mi antiguo jefe escribió «¿dónde están los clavos?» en el margen de cada uno."
+            },
+            {
+              "from": "Bryn",
+              "text": "antes de esta había un baño azul con tina de patas. antes, un cuarto de costura, con los alfileres todavía en el cojín"
+            },
+            {
+              "from": "Omar",
+              "text": "Baño de los Brandvold, 1949. Cuarto de costura de los Wieczorek, 1962. Los dos están en la lista."
+            },
+            {
+              "from": "Bryn",
+              "text": "me dejó entrar la cuidadora. Elsie. una viejita diminuta, un amor, haciendo café en la sala de enfrente. me dijo «mida todo lo que quiera, querida, es una casa amplia»"
+            },
+            {
+              "from": "Bryn",
+              "text": "algo está sacudiendo un picaporte. más adentro",
+              "knock": 3
+            },
+            {
+              "from": "Bryn",
+              "text": "5:20. aquí no hay luz. solo el farol de Elsie, y dice que le queda quizá una hora de aceite. el teléfono está al 15%, lo guardo para usted"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Vuelve a la sala y sal pasando junto a Elsie. Ya.",
+              "next": "back"
+            },
+            {
+              "text": "Primero encuentra esa puerta. Tenemos que saber qué es esto.",
+              "next": "deeper"
+            }
+          ]
+        },
+        "back": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "voy de vuelta. cocina, cuarto de costura, baño. las puertas están justo donde las dejé"
+            },
+            {
+              "from": "Omar",
+              "text": "Saqué la escritura. Propietaria registrada desde 1903: Ilse Marrow. Nunca se vendió. Y la primera casa Marrow en ese terreno se quemó en 1902. «Ilse Marrow, 24 años, sobrevivió.»"
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn. Ilse, en inglés, se pronuncia Elsie."
+            },
+            {
+              "from": "Bryn",
+              "text": "estoy en la sala. me sirvió café y cerró la puerta principal con llave detrás de mí. la llave está en su cinturón. y las ventanas están mal. afuera no hay camino de grava. un sendero de tierra y un caballo, y los arces todavía están verdes"
+            },
+            {
+              "from": "Omar",
+              "text": "Está en cada expediente. Una visita del condado a Tamarack Road dos semanas antes del incendio. Censo, lector de medidores, tasador. Papá fue allá en el 89. Algo de deslinde de terrenos."
+            },
+            {
+              "from": "Bryn",
+              "text": "estuve aquí hace dos semanas. nadie abrió. dejé un aviso en la puerta"
+            },
+            {
+              "from": "Omar",
+              "text": "La señora Haugen volvió allá el día de su incendio. Le dijo a su hija que había abierto «la puerta equivocada». La cocina se quemó esa noche."
+            },
+            {
+              "from": "Omar",
+              "text": "Después todos «se mudaron». Ella nunca llegó a casa de su hermana en Ohio. Papá se fue dos semanas después de que se quemara su estudio. Yo tenía once años. Volvieron a entrar, Bryn."
+            },
+            {
+              "from": "Bryn",
+              "text": "solo me dio unas palmaditas en la mano. «Su cuarto ya casi está listo, querida. El picaporte gira cuando está listo.» 5:40"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Dile que sabes que es Ilse Marrow.",
+              "next": "name"
+            },
+            {
+              "text": "No le dejes ver nada. Hazla hablar de las habitaciones.",
+              "next": "talk"
+            }
+          ]
+        },
+        "deeper": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "voy hacia allá. pasando la cocina de los Haugen hay un estudio. paneles de madera, sillón reclinable café, una taza que dice EL PAPÁ MÁS PASABLE DEL MUNDO"
+            },
+            {
+              "from": "Omar",
+              "text": "¿Hay una diana de dardos en la puerta del clóset?"
+            },
+            {
+              "from": "Bryn",
+              "text": "sí. cómo sabías eso"
+            },
+            {
+              "from": "Omar",
+              "text": "Es el estudio de mi papá. 1989. Un calefactor, dijeron. Dos semanas antes había ido a Tamarack Road por algo de deslinde de terrenos."
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn, está en cada expediente. Censo, lector de medidores, tasador. Una visita del condado allá dos semanas antes de cada incendio."
+            },
+            {
+              "from": "Bryn",
+              "text": "estuve aquí hace dos semanas. nadie abrió. dejé un aviso en la puerta"
+            },
+            {
+              "from": "Omar",
+              "text": "La señora Haugen volvió allá el día de su incendio. Le dijo a su hija que había abierto «la puerta equivocada». La cocina se quemó esa noche. Después «se mudó». Papá también. Volvieron a entrar."
+            },
+            {
+              "from": "Bryn",
+              "text": "hay una puerta con pintura fresca. el picaporte gira solo. miré por el ojo de la cerradura. es mi cuarto. mi edredón, mi suéter en la silla donde lo dejé esta mañana. mi lámpara está prendida"
+            },
+            {
+              "from": "Bryn",
+              "text": "y Elsie está justo detrás de mí con el farol. «Ay, la encontró. Siempre prepara el cuarto primero.» 5:40"
+            }
+          ],
+          "choices": [
+            {
+              "text": "No la abras. Pregúntale qué pasa si la abres.",
+              "next": "whose"
+            },
+            {
+              "text": "Corre. Vuelve por donde viniste. Yo te leo las habitaciones.",
+              "next": "run"
+            }
+          ]
+        },
+        "name": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "lo dije. «usted es Ilse Marrow.»"
+            },
+            {
+              "from": "Bryn",
+              "text": "ni parpadeó. «Eso se lo dijo el muchacho del señor Haddad. Pregunta las cosas igual que su padre.»"
+            },
+            {
+              "from": "Bryn",
+              "text": "dice que la casa apareció aquí una mañana de 1903, con su dormitorio adentro. entró y ya"
+            },
+            {
+              "from": "Bryn",
+              "text": "luego puso la llave en la mesa. sin decir nada"
+            },
+            {
+              "from": "Bryn",
+              "text": "«El padre del señor Haddad está justo al lado del estudio, querida. La puertita junto al librero. Le encantaría una visita.» 5:52"
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Toma la llave y vete. No mires atrás.",
+              "next": "no_nails"
+            },
+            {
+              "text": "Pídele que te lleve con mi papá. Tengo que saber.",
+              "next": "undetermined"
+            }
+          ]
+        },
+        "talk": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "me hago la tonta. le pregunté cómo mantiene una casa tan grande"
+            },
+            {
+              "from": "Bryn",
+              "text": "se le iluminó la cara. «Guarda todo lo que se habría perdido, querida. Cada habitación de aquí se iba a quemar. Aquí están a salvo.»"
+            },
+            {
+              "from": "Bryn",
+              "text": "la llave sigue en su cinturón. no voy a pelearme con una señora de 148 años por ella"
+            },
+            {
+              "from": "Bryn",
+              "text": "luego me hizo una oferta. «Solo abra su puerta. No tiene que entrar. Luego la dejo salir.»"
+            },
+            {
+              "from": "Bryn",
+              "text": "o me quedo aquí sentada. «Hace tanto frío cuando se acaba el aceite. Menos en su propio cuarto. En el cuarto de uno siempre hace calor.» ya hace frío, Omar. 5:55"
+            },
+            {
+              "from": "Omar",
+              "text": "Si la abres, tu casa se quema esta noche. Sin nadie adentro."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Ábrela. No entres. Que te deje salir.",
+              "next": "total_loss"
+            },
+            {
+              "text": "Niégate. Quédate quieta. Voy para allá.",
+              "next": "moved_away"
+            }
+          ]
+        },
+        "whose": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "le pregunté. «¿qué pasa si la abro?»"
+            },
+            {
+              "from": "Bryn",
+              "text": "solo sonrió. «Entonces se guarda, querida. Como la cocina de la señora Haugen. Como el estudio del señor Haddad.» dijo su nombre como si nada"
+            },
+            {
+              "from": "Omar",
+              "text": "Mi padre está ahí adentro."
+            },
+            {
+              "from": "Bryn",
+              "text": "justo al lado del estudio, dice. la puertita junto al librero. «Le encantaría una visita.»"
+            },
+            {
+              "from": "Bryn",
+              "text": "luego me hizo una oferta. «Solo abra su puerta, querida. No tiene que entrar. Luego la acompaño a la salida.» 5:52"
+            },
+            {
+              "from": "Bryn",
+              "text": "al farol le queda una llamita azul, Omar. sin él no sé volver"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Ábrela. No entres. Que te acompañe a la salida.",
+              "next": "total_loss"
+            },
+            {
+              "text": "Pídele que te lleve con mi papá. Tengo que saber.",
+              "next": "undetermined"
+            }
+          ]
+        },
+        "run": {
+          "messages": [
+            {
+              "from": "Omar",
+              "text": "Cada uno de estos expedientes tiene un croquis del lugar. Puertas y ventanas. Yo te guío de vuelta."
+            },
+            {
+              "from": "Bryn",
+              "text": "corriendo. el estudio. el porche cerrado. qué puerta"
+            },
+            {
+              "from": "Omar",
+              "text": "Sigue la cocina de los Haugen. El croquis tiene dos puertas: la trasera junto al fregadero, la del pasillo a la izquierda de la estufa. La del pasillo va hacia la sala."
+            },
+            {
+              "from": "Bryn",
+              "text": "en la cocina. la sopa sigue caliente. no veo nada, tengo prendida la linterna del teléfono. 8%. 5:50"
+            },
+            {
+              "from": "Bryn",
+              "text": "Elsie está justo detrás de mí con el farol. ni se apura. «Esa no, querida. Esa puerta ya no está donde estaba. Venga conmigo, la llevo por el otro lado.»"
+            },
+            {
+              "from": "Bryn",
+              "text": "lleva 120 años viviendo aquí, Omar. tu croquis es de 1977"
+            },
+            {
+              "from": "Omar",
+              "text": "Los croquis han acertado con cada puerta hasta ahora."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Confía en el croquis. La puerta del pasillo, a la izquierda de la estufa.",
+              "next": "no_nails"
+            },
+            {
+              "text": "Ve con su farol. Ella conoce la casa.",
+              "next": "moved_away"
+            }
+          ]
+        },
+        "no_nails": {
+          "ending": "Sin clavos",
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "afuera. estoy AFUERA. la puerta principal se abrió a la grava. mi carro. hoy."
+            },
+            {
+              "from": "Bryn",
+              "text": "la luz del porche se prendió sola. está en la puerta con su farol. lo levantó para que yo viera el camino"
+            },
+            {
+              "from": "Omar",
+              "text": "Estoy al final de su entrada. Veo tus faros. Vete. Voy justo detrás de ti."
+            },
+            {
+              "from": "Bryn",
+              "text": "en casa. mi cuarto está bien. edredón, suéter, lámpara apagada. pero hay un montoncito de clavos en el piso bajo el marco de la puerta. como si alguien hubiera empezado a sacarlos desde el otro lado y lo hubiera dejado"
+            },
+            {
+              "from": "Omar",
+              "text": "No los toques. No abras esta noche ninguna puerta que no tengas que abrir."
+            },
+            {
+              "from": "Bryn",
+              "text": "te noto raro. dónde estás"
+            },
+            {
+              "from": "Omar",
+              "text": "Acabo de llegar a casa."
+            },
+            {
+              "from": "Omar",
+              "text": "Hay un montón de clavos bajo el marco de la puerta de mi cocina también."
+            }
+          ]
+        },
+        "total_loss": {
+          "ending": "Pérdida total",
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "la abrí. no entré. olía a mi champú"
+            },
+            {
+              "from": "Bryn",
+              "text": "cumplió su palabra. me acompañó con el farol, me sostuvo la puerta. grava. mi carro. 6:20"
+            },
+            {
+              "from": "Omar",
+              "text": "Hay un aviso en el radio. Incendio de vivienda, Birch Street."
+            },
+            {
+              "from": "Bryn",
+              "text": "soy yo. Birch 18"
+            },
+            {
+              "from": "Omar",
+              "text": "9:40. Estoy donde estaba tu cuarto. Hollín en cada pared alrededor. Sin ceniza. Sin bisagras. Sin clavos. El resto de la casa está bien."
+            },
+            {
+              "from": "Bryn",
+              "text": "estoy en casa de mi hermana. no para de preguntar qué pasó. le dije que causa indeterminada"
+            },
+            {
+              "from": "Bryn",
+              "text": "esta mañana llegó algo a mi oficina. sin estampilla. una llave de latón y una tarjeta. «Su cuarto está a salvo, querida. Cuando guste. —I.M.»"
+            }
+          ]
+        },
+        "moved_away": {
+          "ending": "Se mudó",
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "6:40. su farol se apagó. hace tanto frío que veo mi aliento. pero aquí hay una puerta que antes no estaba. luz por debajo. huele a mi champú"
+            },
+            {
+              "from": "Omar",
+              "text": "Voy para allá. No te acerques a esa puerta."
+            },
+            {
+              "from": "Bryn",
+              "text": "la puerta está tibia. oigo mi despertador haciendo tictac ahí dentro",
+              "deleted": 3
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn. ¿Qué borraste?"
+            },
+            {
+              "from": "Bryn",
+              "silence": 5
+            },
+            {
+              "from": "Omar",
+              "text": "Acaba de sonar el radio. Incendio de vivienda, Birch Street. Bryn, ¿eres tú?"
+            },
+            {
+              "from": "Omar",
+              "text": "Estoy en la casa Marrow. La puerta principal está abierta. Sala, cocina, dos dormitorios. Es todo lo que hay. Una taza de café en la mesa, todavía caliente."
+            },
+            {
+              "from": "Bryn",
+              "text": "no te preocupes. aquí hace tanto calor. diles en el trabajo que me mudé"
+            }
+          ]
+        },
+        "undetermined": {
+          "ending": "Causa indeterminada",
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "me lleva. la puertita junto al librero. hay un hombre con un cárdigan café en un sillón junto a la ventana. de espaldas. haciendo un crucigrama"
+            },
+            {
+              "from": "Omar",
+              "text": "Pregúntale cómo se llama."
+            },
+            {
+              "from": "Bryn",
+              "text": "no se dio la vuelta. dijo «Dile a Omar que siento lo del estudio.»"
+            },
+            {
+              "from": "Bryn",
+              "text": "6:20. el farol se apagó. ella se fue. solo la linterna del teléfono. la puerta por la que entramos no está. el cuarto siguiente tiene una estufa de leña y una mantequera"
+            },
+            {
+              "from": "Omar",
+              "text": "Eso es más viejo que cualquier cosa de nuestros expedientes. Bryn, deja de caminar."
+            },
+            {
+              "from": "Bryn",
+              "text": "cada habitación es más vieja que la anterior. algo sacude un picaporte más adelante",
+              "knock": 2
+            },
+            {
+              "from": "Bryn",
+              "silence": 6
+            },
+            {
+              "from": "Omar",
+              "text": "8:15. Estoy en la casa Marrow. Cuatro habitaciones. Tu medidor láser está en el piso de la sala. La última lectura dice 9.212 pies."
+            },
+            {
+              "from": "Omar",
+              "text": "¿Bryn?"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

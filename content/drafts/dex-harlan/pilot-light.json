@@ -1,0 +1,683 @@
+{
+  "id": "pilot-light",
+  "title": "Pilot Light",
+  "author": "Dex Harlan",
+  "genre": "thriller",
+  "fear": 2,
+  "description": "Noon on the courthouse square in Merritt Springs, Texas: twelve food trucks, one big check, and at one o'clock sharp every griddle lights at once, live on Channel 6. Sol Treviño needs that check or her truck goes back to the bank. Then she smells gas, and the hose her propane man put on Tuesday has a fresh, clean cut in it.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Sol Treviño has run Sol's Birria, a taco truck, for three years, and she's two payments behind on it. The Merritt Springs Food Truck Throwdown pays $15,000 for first, $10,000 for second. Mack Odom has filled her tanks and fixed her lines since her first week. This Saturday he's forty miles south on his route, topping off ranch tanks.",
+      "left": "Sol",
+      "right": "Mack",
+      "wallpaper": [
+        "cutlery",
+        "clock",
+        "camera"
+      ],
+      "wallpaperEndings": {
+        "pilot": [
+          "star",
+          "magnifier"
+        ],
+        "live": [
+          "bandage",
+          "sms"
+        ],
+        "eighty_six": [
+          "receipt",
+          "dollar"
+        ],
+        "hero": [
+          "gift",
+          "people"
+        ]
+      },
+      "start": "start",
+      "messages": [
+        {
+          "from": "Sol",
+          "text": "mack. I smell gas. a LOT of gas"
+        },
+        {
+          "from": "Mack",
+          "call": "missed"
+        },
+        {
+          "from": "Sol",
+          "text": "cant hear a thing, 12 generators and a PA. TEXT"
+        },
+        {
+          "from": "Mack",
+          "text": "Close the tank valve. Righty-tighty, all the way. Shut your generator off. Don't flip a switch, don't light anything."
+        },
+        {
+          "from": "Sol",
+          "text": "closed. generator's off. smell's fading. it was worst under the truck by the back wheel"
+        },
+        {
+          "from": "Mack",
+          "text": "Look at the short hose from the tank to the regulator. I put it on Tuesday."
+        },
+        {
+          "from": "Sol",
+          "text": "the nut on the end is two turns loose. and theres a slit on the underside of the hose. clean. box cutter clean"
+        },
+        {
+          "from": "Mack",
+          "text": "That nut doesn't back off by itself. I tightened it myself. Somebody did that."
+        },
+        {
+          "from": "Mack",
+          "text": "And they cut it underneath, where nobody looks. A slit there runs at full tank pressure. Propane's heavier than air. It pools under the truck and waits for a flame."
+        },
+        {
+          "from": "Sol",
+          "text": "its not just me. at 10 the dumpling truck's generator died, the Channel 6 guy says sugar in the gas tank. at 11 the waffle truck got two flat tires"
+        },
+        {
+          "from": "Sol",
+          "text": "and Dwayne from Big Dwayne BBQ, parked right next to me, keeps laughing. \"y'all won't make it to one o'clock.\" big joke"
+        },
+        {
+          "from": "Mack",
+          "text": "Sugar in a gas tank is a movie thing. It doesn't even dissolve. What happens at one o'clock?"
+        },
+        {
+          "from": "Sol",
+          "text": "every griddle on the square lights at once, live on Channel 6, whole square counts down. burners stay cold till then, we sell cold drinks and wait. Carla's rule, it's for the shot. you don't light at one, you don't get judged"
+        },
+        {
+          "from": "Sol",
+          "text": "no top 3, the bank takes my truck Nov 1. 11:58. Arlo's out getting ice. I can go to Carla, she runs this thing. or I fix it quiet and watch who comes back to check their work"
+        },
+        {
+          "from": "Mack",
+          "text": "Tell Carla. Every tank on the square gets checked before one."
+        },
+        {
+          "from": "Sol",
+          "text": "told her. she went white. she's on the radio telling every truck to check its tanks. I swapped in the spare hose, soap test clean"
+        },
+        {
+          "from": "Sol",
+          "text": "but she won't move one o'clock. Channel 6 has the slot. their producer, Travis, says his crew will help check. truck to truck, camera rolling. his \"gas sniffer\" is the fuzzy microphone"
+        },
+        {
+          "from": "Mack",
+          "text": "Travis. That the Channel 6 guy who said sugar?"
+        },
+        {
+          "from": "Sol",
+          "text": "...yeah. and they were filming the dumpling lady when it died. and at 11:20 he had me out front for a \"walk-up shot\" while his camera guy Ricky went around back to \"check a cable\""
+        },
+        {
+          "from": "Sol",
+          "text": "12:38. Dwayne just leaned in my window. both hands on my counter. \"somebody's telling Carla stories, neighbor. folks who tell stories don't make it to one o'clock.\" smiling the whole time"
+        },
+        {
+          "from": "Mack",
+          "text": "Is he still there?"
+        },
+        {
+          "from": "Sol",
+          "text": "walked off. 12:41. the crew's at his truck now. Arlo's back with the ice, he's prepping"
+        },
+        {
+          "from": "Mack",
+          "text": "Leave Arlo on the truck. Follow the crew and film them."
+        },
+        {
+          "from": "Sol",
+          "text": "following. phone up like I'm filming the crowd. they skipped three trucks and went right behind the van. Travis and Ricky. I'm behind the kettle corn tent"
+        },
+        {
+          "from": "Sol",
+          "text": "GOT IT on video"
+        },
+        {
+          "from": "Mack",
+          "text": "What'd they say?"
+        },
+        {
+          "from": "Sol",
+          "text": "Travis: \"she fixed it.\" Ricky: \"so I hit it again at 12:58, right before the count.\" Travis: \"keep Dwayne on her side, he's the shot\""
+        },
+        {
+          "from": "Sol",
+          "text": "12:54. Dwayne just grabbed my arm. \"Sol! come try my new sauce.\" he's squeezing. he won't let go"
+        },
+        {
+          "from": "Sol",
+          "text": "loose. Arlo's alone on the truck and he never looks at his phone on the line"
+        },
+        {
+          "from": "Mack",
+          "text": "Ricky hits it at 12:58. Four minutes. Carla's at the stage with the PA and the deputy."
+        },
+        {
+          "from": "Mack",
+          "text": "Run the video to Carla. Make her kill the countdown."
+        },
+        {
+          "from": "Sol",
+          "text": "Carla on the PA, dead serious: \"NOBODY LIGHTS. TANKS OFF.\" the whole square went quiet"
+        },
+        {
+          "from": "Sol",
+          "text": "deputy pulled Ricky out from under my truck. box cutter in his hand. hose cut again, same spot"
+        },
+        {
+          "from": "Mack",
+          "text": "Arlo?"
+        },
+        {
+          "from": "Sol",
+          "text": "fine. he had the lighter in his hand. Travis is telling the deputy he barely knows Ricky. Ricky's camera bag says different"
+        },
+        {
+          "from": "Sol",
+          "text": "typed shot list. \"12:59 ROYCE in frame w/ extinguisher. 1:00 FLARE, Sol's Birria. 1:01 ROYCE saves neighbor.\""
+        },
+        {
+          "from": "Mack",
+          "text": "Dwayne was in on it."
+        },
+        {
+          "from": "Sol",
+          "text": "$1,500 and his own cooking segment. he told the deputy he thought it'd be \"a little fire.\""
+        },
+        {
+          "from": "Sol",
+          "text": "Carla relit the whole square at 1:20. judges walked at 1:30. I got second. $10,000. the truck stays mine"
+        },
+        {
+          "from": "Sol",
+          "text": "and Mack. Dwayne won best brisket before they took him away. the judges are arguing about whether he keeps the trophy"
+        }
+      ],
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "mack. I smell gas. a LOT of gas"
+            },
+            {
+              "from": "Mack",
+              "call": "missed"
+            },
+            {
+              "from": "Sol",
+              "text": "cant hear a thing, 12 generators and a PA. TEXT"
+            },
+            {
+              "from": "Mack",
+              "text": "Close the tank valve. Righty-tighty, all the way. Shut your generator off. Don't flip a switch, don't light anything."
+            },
+            {
+              "from": "Sol",
+              "text": "closed. generator's off. smell's fading. it was worst under the truck by the back wheel"
+            },
+            {
+              "from": "Mack",
+              "text": "Look at the short hose from the tank to the regulator. I put it on Tuesday."
+            },
+            {
+              "from": "Sol",
+              "text": "the nut on the end is two turns loose. and theres a slit on the underside of the hose. clean. box cutter clean"
+            },
+            {
+              "from": "Mack",
+              "text": "That nut doesn't back off by itself. I tightened it myself. Somebody did that."
+            },
+            {
+              "from": "Mack",
+              "text": "And they cut it underneath, where nobody looks. A slit there runs at full tank pressure. Propane's heavier than air. It pools under the truck and waits for a flame."
+            },
+            {
+              "from": "Sol",
+              "text": "its not just me. at 10 the dumpling truck's generator died, the Channel 6 guy says sugar in the gas tank. at 11 the waffle truck got two flat tires"
+            },
+            {
+              "from": "Sol",
+              "text": "and Dwayne from Big Dwayne BBQ, parked right next to me, keeps laughing. \"y'all won't make it to one o'clock.\" big joke"
+            },
+            {
+              "from": "Mack",
+              "text": "Sugar in a gas tank is a movie thing. It doesn't even dissolve. What happens at one o'clock?"
+            },
+            {
+              "from": "Sol",
+              "text": "every griddle on the square lights at once, live on Channel 6, whole square counts down. burners stay cold till then, we sell cold drinks and wait. Carla's rule, it's for the shot. you don't light at one, you don't get judged"
+            },
+            {
+              "from": "Sol",
+              "text": "no top 3, the bank takes my truck Nov 1. 11:58. Arlo's out getting ice. I can go to Carla, she runs this thing. or I fix it quiet and watch who comes back to check their work"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Tell Carla. Every tank on the square gets checked before one.",
+              "next": "carla"
+            },
+            {
+              "text": "Tell nobody. Fix it quiet and see who comes back.",
+              "next": "quiet"
+            }
+          ]
+        },
+        "carla": {
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "told her. she went white. she's on the radio telling every truck to check its tanks. I swapped in the spare hose, soap test clean"
+            },
+            {
+              "from": "Sol",
+              "text": "but she won't move one o'clock. Channel 6 has the slot. their producer, Travis, says his crew will help check. truck to truck, camera rolling. his \"gas sniffer\" is the fuzzy microphone"
+            },
+            {
+              "from": "Mack",
+              "text": "Travis. That the Channel 6 guy who said sugar?"
+            },
+            {
+              "from": "Sol",
+              "text": "...yeah. and they were filming the dumpling lady when it died. and at 11:20 he had me out front for a \"walk-up shot\" while his camera guy Ricky went around back to \"check a cable\""
+            },
+            {
+              "from": "Sol",
+              "text": "12:38. Dwayne just leaned in my window. both hands on my counter. \"somebody's telling Carla stories, neighbor. folks who tell stories don't make it to one o'clock.\" smiling the whole time"
+            },
+            {
+              "from": "Mack",
+              "text": "Is he still there?"
+            },
+            {
+              "from": "Sol",
+              "text": "walked off. 12:41. the crew's at his truck now. Arlo's back with the ice, he's prepping"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Leave Arlo on the truck. Follow the crew and film them.",
+              "next": "film"
+            },
+            {
+              "text": "Stay in your truck. Nobody gets near that tank.",
+              "next": "guard"
+            }
+          ]
+        },
+        "quiet": {
+          "messages": [
+            {
+              "from": "Mack",
+              "text": "Fine. You've got the spare hose in the side box. The one I made you buy."
+            },
+            {
+              "from": "Sol",
+              "text": "got it. swapping. the nut keeps slipping, my hands are shaking"
+            },
+            {
+              "from": "Mack",
+              "text": "Snug, then a quarter turn. Open the valve slow. Soapy water on both ends. Bubbles mean a leak."
+            },
+            {
+              "from": "Sol",
+              "text": "no bubbles. no smell. ok. I'm at the window selling aguas frescas like nothing happened"
+            },
+            {
+              "from": "Sol",
+              "text": "12:28. the Channel 6 camera guy, Ricky, just went around behind my truck alone. got on his knees and sniffed under it. then he looked confused"
+            },
+            {
+              "from": "Mack",
+              "text": "Confused like he smelled nothing and expected something."
+            },
+            {
+              "from": "Sol",
+              "text": "now he's at my window. ordered a horchata. opened the straw with a box cutter. slow. looking right at me. \"smell anything funny today, chef?\""
+            },
+            {
+              "from": "Sol",
+              "text": "I said just Dwayne's brisket from last night. he said \"give it time.\" 12:34, he went straight to the Channel 6 van"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Walk over and ask what Ricky was doing under your truck.",
+              "next": "confront"
+            },
+            {
+              "text": "Stay put. Let them think it's still leaking.",
+              "next": "bait"
+            }
+          ]
+        },
+        "film": {
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "following. phone up like I'm filming the crowd. they skipped three trucks and went right behind the van. Travis and Ricky. I'm behind the kettle corn tent"
+            },
+            {
+              "from": "Sol",
+              "text": "GOT IT on video"
+            },
+            {
+              "from": "Mack",
+              "text": "What'd they say?"
+            },
+            {
+              "from": "Sol",
+              "text": "Travis: \"she fixed it.\" Ricky: \"so I hit it again at 12:58, right before the count.\" Travis: \"keep Dwayne on her side, he's the shot\""
+            },
+            {
+              "from": "Sol",
+              "text": "12:54. Dwayne just grabbed my arm. \"Sol! come try my new sauce.\" he's squeezing. he won't let go"
+            },
+            {
+              "from": "Sol",
+              "text": "loose. Arlo's alone on the truck and he never looks at his phone on the line"
+            },
+            {
+              "from": "Mack",
+              "text": "Ricky hits it at 12:58. Four minutes. Carla's at the stage with the PA and the deputy."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Run the video to Carla. Make her kill the countdown.",
+              "next": "pilot"
+            },
+            {
+              "text": "Run back to the truck. Check the hose and take the griddle yourself.",
+              "next": "live"
+            }
+          ]
+        },
+        "guard": {
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "in the truck. back door locked. Arlo's prepping, I'm by the tank side"
+            },
+            {
+              "from": "Sol",
+              "text": "Dwayne just showed up at my window with a plate of brisket. \"peace offering, neighbor.\" three years, he never brought me a napkin"
+            },
+            {
+              "from": "Sol",
+              "text": "wait. why is Dwayne",
+              "deleted": 2
+            },
+            {
+              "from": "Mack",
+              "text": "Sol? What did you delete?"
+            },
+            {
+              "from": "Sol",
+              "text": "nothing. now Travis is at the window too. quick interview, phone right in my face. says Ricky's \"getting a wide shot from behind the trucks\""
+            },
+            {
+              "from": "Mack",
+              "text": "Behind the trucks is where your tank is."
+            },
+            {
+              "from": "Sol",
+              "text": "12:54. something's scraping under the truck. Dwayne is talking louder. Carla's two trucks down with the deputy"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Close the tank valve. Don't light at one, whatever it costs.",
+              "next": "eighty_six"
+            },
+            {
+              "text": "Go out the back. Catch him at it and yell for Carla.",
+              "next": "pilot"
+            }
+          ]
+        },
+        "confront": {
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "walked over smiling. I'm great at smiling. Ricky says he was \"checking the cable run.\" there are no cables behind my truck, Mack"
+            },
+            {
+              "from": "Sol",
+              "text": "then Travis did the big grin. \"Sol! We'd love you as our featured truck at one. Hero camera right on your griddle. Local girl, bank breathing down her neck. Great story.\""
+            },
+            {
+              "from": "Sol",
+              "text": "how does he know about the bank"
+            },
+            {
+              "from": "Mack",
+              "text": "He thinks your hose is still cut. He wants his camera on it when you light."
+            },
+            {
+              "from": "Sol",
+              "text": "and Dwayne gets the second camera. \"neighbor jumps in to help.\" he actually said that. 12:44"
+            },
+            {
+              "from": "Mack",
+              "text": "Say no, and he finds another truck. Say yes, and his camera's on you and nobody else."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Say yes. Then don't light. Let his camera catch nothing.",
+              "next": "hero"
+            },
+            {
+              "text": "Say no. Tell Carla everything and keep your tank shut.",
+              "next": "eighty_six"
+            }
+          ]
+        },
+        "bait": {
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "staying put. hose fixed, tank open, selling aguas frescas like a dummy. soap test twice, no bubbles"
+            },
+            {
+              "from": "Sol",
+              "text": "12:40. Travis just came to my window. \"Sol! We'd love you as our featured truck at one. Hero camera right on your griddle.\" then he looked under my truck. and smiled"
+            },
+            {
+              "from": "Sol",
+              "text": "says Dwayne gets the other camera. \"neighbor jumps in.\" 12:46. and Ricky's not with him. haven't seen Ricky since the van"
+            },
+            {
+              "from": "Mack",
+              "text": "If you don't light, he knows you fixed it and he tries something else. If you light, he figures his trick fizzled and you're on TV cooking."
+            },
+            {
+              "from": "Mack",
+              "text": "And if Ricky gets back under there, you'll smell it before you light. Your nose works."
+            },
+            {
+              "from": "Mack",
+              "text": "Your call, chef."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Light up at one like nothing's wrong. You fixed it.",
+              "next": "live"
+            },
+            {
+              "text": "At one, shut the tank and yell for everybody to hold.",
+              "next": "hero"
+            }
+          ]
+        },
+        "pilot": {
+          "ending": "Pilot Light",
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "Carla on the PA, dead serious: \"NOBODY LIGHTS. TANKS OFF.\" the whole square went quiet"
+            },
+            {
+              "from": "Sol",
+              "text": "deputy pulled Ricky out from under my truck. box cutter in his hand. hose cut again, same spot"
+            },
+            {
+              "from": "Mack",
+              "text": "Arlo?"
+            },
+            {
+              "from": "Sol",
+              "text": "fine. he had the lighter in his hand. Travis is telling the deputy he barely knows Ricky. Ricky's camera bag says different"
+            },
+            {
+              "from": "Sol",
+              "text": "typed shot list. \"12:59 ROYCE in frame w/ extinguisher. 1:00 FLARE, Sol's Birria. 1:01 ROYCE saves neighbor.\""
+            },
+            {
+              "from": "Mack",
+              "text": "Dwayne was in on it."
+            },
+            {
+              "from": "Sol",
+              "text": "$1,500 and his own cooking segment. he told the deputy he thought it'd be \"a little fire.\""
+            },
+            {
+              "from": "Sol",
+              "text": "Carla relit the whole square at 1:20. judges walked at 1:30. I got second. $10,000. the truck stays mine"
+            },
+            {
+              "from": "Sol",
+              "text": "and Mack. Dwayne won best brisket before they took him away. the judges are arguing about whether he keeps the trophy"
+            }
+          ]
+        },
+        "live": {
+          "ending": "Live at One",
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "12:56. checked the hose, underneath too. fine. no smell up here. I'm on the griddle, Arlo's on the window"
+            },
+            {
+              "from": "Sol",
+              "text": "whole square's counting down. TEN. NINE."
+            },
+            {
+              "from": "Sol",
+              "silence": 5
+            },
+            {
+              "from": "Mack",
+              "text": "Sol? Answer me."
+            },
+            {
+              "from": "Sol",
+              "text": "ok. I'm ok. mostly"
+            },
+            {
+              "from": "Sol",
+              "text": "big orange whump under the truck. awning's gone, eyebrows gone. right arm's red to the elbow. Arlo's fine, he was at the window. nobody else got hurt"
+            },
+            {
+              "from": "Sol",
+              "text": "fire marshal says fresh slit, same spot. had to be right before the count. full tank pressure, it was all on the ground before I ever smelled it"
+            },
+            {
+              "from": "Sol",
+              "text": "Dwayne had an extinguisher on it before anybody else moved. Channel 6 has played it six times. they slow it down when he runs in"
+            },
+            {
+              "from": "Sol",
+              "text": "and Travis told the reporter \"looks like a bad propane hose.\" Mack. your name's on my tank"
+            }
+          ]
+        },
+        "eighty_six": {
+          "ending": "Eighty-Sixed",
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "tank's off. Sol's Birria is out"
+            },
+            {
+              "from": "Sol",
+              "text": "1:00. eleven griddles lit, the square cheering, live on TV. no light at one, no judging. Carla had to scratch me"
+            },
+            {
+              "from": "Sol",
+              "text": "she's sorry. I think she believes me. but nobody saw a thing and Travis is all smiles"
+            },
+            {
+              "from": "Sol",
+              "text": "I checked the hose after. cut again. fresh. deputy took a picture and wrote \"person unknown\""
+            },
+            {
+              "from": "Sol",
+              "text": "and nobody touched another truck. not one. it was always me. Travis found out about the bank somehow. that was his story"
+            },
+            {
+              "from": "Mack",
+              "text": "Then nobody got hurt. That's worth something."
+            },
+            {
+              "from": "Sol",
+              "text": "it's worth a truck. the bank takes it Nov 1"
+            },
+            {
+              "from": "Sol",
+              "text": "Travis left his card under my wiper. \"Tough break, chef. If you ever want to tell your story, call me.\""
+            },
+            {
+              "from": "Sol",
+              "text": "Dwayne won. he's on Channel 6 right now holding the big check"
+            }
+          ]
+        },
+        "hero": {
+          "ending": "Hero Shot",
+          "messages": [
+            {
+              "from": "Sol",
+              "text": "square's counting down. I crouched to shut the tank at FIVE"
+            },
+            {
+              "from": "Sol",
+              "text": "and I smelled it. gas, rolling out from under the truck. right at the ground"
+            },
+            {
+              "from": "Sol",
+              "text": "jumped up on my counter and screamed HOLD at the whole square. hero camera right in my face. every truck held"
+            },
+            {
+              "from": "Sol",
+              "text": "fire dept found my hose cut again. fresh. and Dwayne standing right there with an extinguisher already pulled. for a fire that never happened"
+            },
+            {
+              "from": "Mack",
+              "text": "You're not hurt?"
+            },
+            {
+              "from": "Sol",
+              "text": "not a scratch. can't prove a thing though. Travis is calling it \"a bad hose and a hero chef\""
+            },
+            {
+              "from": "Sol",
+              "text": "no light, no judging for me. but the clip's at 2 million views. people's choice award, $5,000. bank'll take that. truck stays. for now"
+            },
+            {
+              "from": "Sol",
+              "text": "Travis just sent a fruit basket. card says \"Same time next year? —Your friends at Channel 6\""
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

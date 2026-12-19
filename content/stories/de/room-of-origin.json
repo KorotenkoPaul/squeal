@@ -1,0 +1,679 @@
+{
+  "id": "room-of-origin",
+  "title": "Brandherd",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 3,
+  "description": "In den Büchern des Countys hat das Marrow-Haus an der Tamarack Road vier Zimmer. Bryn Toller vermisst es seit zwei Uhr, und sie findet immer mehr. Eins davon ist eine grün geflieste Küche, die 1977 am anderen Ende der Stadt abgebrannt ist. Die Suppe auf dem Herd ist noch warm. Irgendwo tiefer im Haus dreht sich ein Türknauf.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Jeden Oktober geht Bryn Toller für die Steuerschätzungsbehörde von Alder County in Michigan Häuser ab, mit Laser-Entfernungsmesser und Klemmbrett, damit die Steuerlisten stimmen. Das Marrow-Haus in Ninebark wurde noch nie begangen: Über hundert Jahre lang hat die Besitzerin jedes Formular pünktlich zurückgeschickt. Omar Haddad ist der Brandermittler des Countys. Heute Nachmittag steht er in einer abgebrannten Scheune am anderen Ende des Countys. Die Maße sind amerikanisch: ein Quadratfuß sind etwa 0,09 m², ein Fuß etwa 30 cm.",
+      "left": "Bryn",
+      "right": "Omar",
+      "wallpaper": [
+        "house",
+        "keyhole",
+        "candle"
+      ],
+      "wallpaperEndings": {
+        "no_nails": [
+          "key",
+          "car"
+        ],
+        "total_loss": [
+          "envelope",
+          "document"
+        ],
+        "moved_away": [
+          "lamp",
+          "chair"
+        ],
+        "undetermined": [
+          "stairs",
+          "question"
+        ]
+      },
+      "start": "start",
+      "messages": [
+        {
+          "from": "Bryn",
+          "text": "sind sie der brandermittler? ist 1977 ein haus in der Spruce Lane abgebrannt. grün geflieste küche, gelber herd"
+        },
+        {
+          "from": "Bryn",
+          "text": "weil ich gerade drin stehe. die suppe ist warm"
+        },
+        {
+          "from": "Omar",
+          "text": "Wer ist da? Bin an einem Scheunenbrand, kann nicht reden. Schreiben Sie."
+        },
+        {
+          "from": "Bryn",
+          "text": "Bryn Toller, steuerschätzerin vom county. die sachbearbeiterin hat mir ihre nummer gegeben. die küche ist im Marrow-haus an der Tamarack Road. laut buch 4 zimmer, 1.100 quadratfuß. mein laser sagt 4.600 und ich bin nicht fertig. jedes zimmer hat eine hintertür in ein anderes"
+        },
+        {
+          "from": "Omar",
+          "text": "Moment. Die alten Akten sind eingescannt, ich hab sie auf dem Laptop im Wagen. Haugen, Spruce Lane, 1977. Küchenbrand, Ursache ungeklärt. Brandspuren an den Wänden rundherum, alle zeigen nach innen. Und die Küche war weg."
+        },
+        {
+          "from": "Bryn",
+          "text": "weg wie"
+        },
+        {
+          "from": "Omar",
+          "text": "Nicht abgebrannt. Weg. Keine Ascheschicht, keine Scharniere, keine Nägel. Nägel brennen nicht, Bryn. Nägel bleiben immer. Brandausbruchsraum: fehlt."
+        },
+        {
+          "from": "Omar",
+          "text": "Wir haben elf solche seit 1931. Mein alter Chef hat auf jede einzelne an den Rand geschrieben: „wo sind die Nägel?“"
+        },
+        {
+          "from": "Bryn",
+          "text": "davor war ein blaues bad mit löwenfuß-wanne. davor ein nähzimmer, die nadeln noch im kissen"
+        },
+        {
+          "from": "Omar",
+          "text": "Bad der Brandvolds, 1949. Nähzimmer der Wieczoreks, 1962. Beide auf der Liste."
+        },
+        {
+          "from": "Bryn",
+          "text": "die hausverwalterin hat mich reingelassen. Elsie. winzige alte dame, zuckersüß, kocht kaffee im vorderen salon. sie hat gesagt „messen sie, so viel sie wollen, kindchen, es ist ein geräumiges haus“"
+        },
+        {
+          "from": "Bryn",
+          "text": "irgendwas rüttelt an einem türknauf. weiter drinnen",
+          "knock": 3
+        },
+        {
+          "from": "Bryn",
+          "text": "5:20. hier drin gibt's keinen strom. nur Elsies laterne, und sie sagt, das öl reicht vielleicht noch eine stunde. handy hat 15%, das spar ich für sie"
+        },
+        {
+          "from": "Omar",
+          "text": "Geh zurück in den Salon und raus an Elsie vorbei. Sofort."
+        },
+        {
+          "from": "Bryn",
+          "text": "geh zurück. küche, nähzimmer, bad. die türen sind genau da, wo ich sie gelassen hab"
+        },
+        {
+          "from": "Omar",
+          "text": "Hab die Eigentumsurkunde rausgesucht. Eigentümerin seit 1903: Ilse Marrow. Nie verkauft. Und das erste Marrow-Haus auf dem Grundstück ist 1902 abgebrannt. „Ilse Marrow, 24, überlebte.“"
+        },
+        {
+          "from": "Omar",
+          "text": "Bryn. Sprich Ilse mal englisch aus: Elsie."
+        },
+        {
+          "from": "Bryn",
+          "text": "bin im salon. sie hat mir kaffee eingeschenkt und die haustür hinter mir abgeschlossen. schlüssel am gürtel. und die fenster stimmen nicht. da draußen ist keine schotterstraße. ein feldweg und ein pferd, und die ahornbäume sind noch grün"
+        },
+        {
+          "from": "Omar",
+          "text": "Steht in jeder Akte. Ein Besuch vom County an der Tamarack Road zwei Wochen vor dem Brand. Volkszählung, Zählerableser, Steuerschätzer. Dad war '89 da draußen. Irgendwas mit Landvermessung."
+        },
+        {
+          "from": "Bryn",
+          "text": "ich war vor zwei wochen hier. keiner hat aufgemacht. ich hab einen türanhänger dagelassen"
+        },
+        {
+          "from": "Omar",
+          "text": "Mrs. Haugen ist am Tag ihres Brandes wieder hin. Hat ihrer Tochter gesagt, sie hätte „die falsche Tür“ aufgemacht. Die Küche brannte in der Nacht."
+        },
+        {
+          "from": "Omar",
+          "text": "Danach sind sie alle „weggezogen“. Bei ihrer Schwester in Ohio kam sie nie an. Dad ist zwei Wochen, nachdem sein Hobbyraum abgebrannt war, weg. Ich war elf. Sie sind wieder rein, Bryn."
+        },
+        {
+          "from": "Bryn",
+          "text": "sie hat mir nur die hand getätschelt. „Ihr Zimmer ist fast fertig, Kindchen. Der Knauf dreht sich, wenn es fertig ist.“ 5:40"
+        },
+        {
+          "from": "Omar",
+          "text": "Sag ihr, dass du weißt, dass sie Ilse Marrow ist."
+        },
+        {
+          "from": "Bryn",
+          "text": "hab's gesagt. „sie sind Ilse Marrow.“"
+        },
+        {
+          "from": "Bryn",
+          "text": "sie hat nicht mal geblinzelt. „Das hat Ihnen bestimmt Mr. Haddads Junge erzählt. Er fragt so wie sein Vater.“"
+        },
+        {
+          "from": "Bryn",
+          "text": "sie sagt, es stand eines morgens 1903 einfach da, mit ihrem schlafzimmer drin. sie ist reingegangen, und das war's"
+        },
+        {
+          "from": "Bryn",
+          "text": "dann hat sie den schlüssel auf den tisch gelegt. ohne ein wort"
+        },
+        {
+          "from": "Bryn",
+          "text": "„Mr. Haddads Vater ist gleich hinter dem Hobbyraum, Kindchen. Die kleine Tür beim Bücherregal. Er freut sich über Besuch.“ 5:52"
+        },
+        {
+          "from": "Omar",
+          "text": "Bryn."
+        },
+        {
+          "from": "Omar",
+          "text": "Bitte sie, dich zu meinem Dad zu bringen. Ich muss es wissen."
+        },
+        {
+          "from": "Bryn",
+          "text": "sie bringt mich hin. die kleine tür beim bücherregal. da sitzt ein mann in brauner strickjacke in einem sessel am fenster. mit dem rücken zu mir. macht ein kreuzworträtsel"
+        },
+        {
+          "from": "Omar",
+          "text": "Frag ihn, wie er heißt."
+        },
+        {
+          "from": "Bryn",
+          "text": "er hat sich nicht umgedreht. er hat gesagt: „Sag Omar, das mit dem Hobbyraum tut mir leid.“"
+        },
+        {
+          "from": "Bryn",
+          "text": "6:20. die laterne ist aus. sie ist weg. nur noch handylicht. die tür, durch die wir gekommen sind, ist nicht mehr da. im nächsten zimmer stehen ein holzofen und ein butterfass"
+        },
+        {
+          "from": "Omar",
+          "text": "Das ist älter als alles in unseren Akten. Bryn, bleib stehen."
+        },
+        {
+          "from": "Bryn",
+          "text": "jedes zimmer ist älter als das davor. weiter vorne rüttelt was an einem türknauf",
+          "knock": 2
+        },
+        {
+          "from": "Bryn",
+          "silence": 6
+        },
+        {
+          "from": "Omar",
+          "text": "8:15. Ich bin im Marrow-Haus. Vier Zimmer. Dein Laser-Entfernungsmesser liegt auf dem Boden im Salon. Die letzte Messung sagt 9.212 Fuß."
+        },
+        {
+          "from": "Omar",
+          "text": "Bryn?"
+        }
+      ],
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "sind sie der brandermittler? ist 1977 ein haus in der Spruce Lane abgebrannt. grün geflieste küche, gelber herd"
+            },
+            {
+              "from": "Bryn",
+              "text": "weil ich gerade drin stehe. die suppe ist warm"
+            },
+            {
+              "from": "Omar",
+              "text": "Wer ist da? Bin an einem Scheunenbrand, kann nicht reden. Schreiben Sie."
+            },
+            {
+              "from": "Bryn",
+              "text": "Bryn Toller, steuerschätzerin vom county. die sachbearbeiterin hat mir ihre nummer gegeben. die küche ist im Marrow-haus an der Tamarack Road. laut buch 4 zimmer, 1.100 quadratfuß. mein laser sagt 4.600 und ich bin nicht fertig. jedes zimmer hat eine hintertür in ein anderes"
+            },
+            {
+              "from": "Omar",
+              "text": "Moment. Die alten Akten sind eingescannt, ich hab sie auf dem Laptop im Wagen. Haugen, Spruce Lane, 1977. Küchenbrand, Ursache ungeklärt. Brandspuren an den Wänden rundherum, alle zeigen nach innen. Und die Küche war weg."
+            },
+            {
+              "from": "Bryn",
+              "text": "weg wie"
+            },
+            {
+              "from": "Omar",
+              "text": "Nicht abgebrannt. Weg. Keine Ascheschicht, keine Scharniere, keine Nägel. Nägel brennen nicht, Bryn. Nägel bleiben immer. Brandausbruchsraum: fehlt."
+            },
+            {
+              "from": "Omar",
+              "text": "Wir haben elf solche seit 1931. Mein alter Chef hat auf jede einzelne an den Rand geschrieben: „wo sind die Nägel?“"
+            },
+            {
+              "from": "Bryn",
+              "text": "davor war ein blaues bad mit löwenfuß-wanne. davor ein nähzimmer, die nadeln noch im kissen"
+            },
+            {
+              "from": "Omar",
+              "text": "Bad der Brandvolds, 1949. Nähzimmer der Wieczoreks, 1962. Beide auf der Liste."
+            },
+            {
+              "from": "Bryn",
+              "text": "die hausverwalterin hat mich reingelassen. Elsie. winzige alte dame, zuckersüß, kocht kaffee im vorderen salon. sie hat gesagt „messen sie, so viel sie wollen, kindchen, es ist ein geräumiges haus“"
+            },
+            {
+              "from": "Bryn",
+              "text": "irgendwas rüttelt an einem türknauf. weiter drinnen",
+              "knock": 3
+            },
+            {
+              "from": "Bryn",
+              "text": "5:20. hier drin gibt's keinen strom. nur Elsies laterne, und sie sagt, das öl reicht vielleicht noch eine stunde. handy hat 15%, das spar ich für sie"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Geh zurück in den Salon und raus an Elsie vorbei. Sofort.",
+              "next": "back"
+            },
+            {
+              "text": "Such zuerst diese Tür. Wir müssen wissen, was das ist.",
+              "next": "deeper"
+            }
+          ]
+        },
+        "back": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "geh zurück. küche, nähzimmer, bad. die türen sind genau da, wo ich sie gelassen hab"
+            },
+            {
+              "from": "Omar",
+              "text": "Hab die Eigentumsurkunde rausgesucht. Eigentümerin seit 1903: Ilse Marrow. Nie verkauft. Und das erste Marrow-Haus auf dem Grundstück ist 1902 abgebrannt. „Ilse Marrow, 24, überlebte.“"
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn. Sprich Ilse mal englisch aus: Elsie."
+            },
+            {
+              "from": "Bryn",
+              "text": "bin im salon. sie hat mir kaffee eingeschenkt und die haustür hinter mir abgeschlossen. schlüssel am gürtel. und die fenster stimmen nicht. da draußen ist keine schotterstraße. ein feldweg und ein pferd, und die ahornbäume sind noch grün"
+            },
+            {
+              "from": "Omar",
+              "text": "Steht in jeder Akte. Ein Besuch vom County an der Tamarack Road zwei Wochen vor dem Brand. Volkszählung, Zählerableser, Steuerschätzer. Dad war '89 da draußen. Irgendwas mit Landvermessung."
+            },
+            {
+              "from": "Bryn",
+              "text": "ich war vor zwei wochen hier. keiner hat aufgemacht. ich hab einen türanhänger dagelassen"
+            },
+            {
+              "from": "Omar",
+              "text": "Mrs. Haugen ist am Tag ihres Brandes wieder hin. Hat ihrer Tochter gesagt, sie hätte „die falsche Tür“ aufgemacht. Die Küche brannte in der Nacht."
+            },
+            {
+              "from": "Omar",
+              "text": "Danach sind sie alle „weggezogen“. Bei ihrer Schwester in Ohio kam sie nie an. Dad ist zwei Wochen, nachdem sein Hobbyraum abgebrannt war, weg. Ich war elf. Sie sind wieder rein, Bryn."
+            },
+            {
+              "from": "Bryn",
+              "text": "sie hat mir nur die hand getätschelt. „Ihr Zimmer ist fast fertig, Kindchen. Der Knauf dreht sich, wenn es fertig ist.“ 5:40"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Sag ihr, dass du weißt, dass sie Ilse Marrow ist.",
+              "next": "name"
+            },
+            {
+              "text": "Lass dir nichts anmerken. Bring sie dazu, über die Zimmer zu reden.",
+              "next": "talk"
+            }
+          ]
+        },
+        "deeper": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "geh hin. hinter der Haugen-küche ist ein hobbyraum. holzvertäfelung, brauner fernsehsessel, ein becher mit WELTBESTER PAPA (GEHT SO)"
+            },
+            {
+              "from": "Omar",
+              "text": "Hängt eine Dartscheibe an der Schranktür?"
+            },
+            {
+              "from": "Bryn",
+              "text": "ja. woher weißt du das"
+            },
+            {
+              "from": "Omar",
+              "text": "Das ist der Hobbyraum von meinem Dad. 1989. Heizlüfter, hieß es. Zwei Wochen davor war er wegen irgendwas mit Landvermessung an der Tamarack Road."
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn, es steht in jeder Akte. Volkszählung, Zählerableser, Steuerschätzer. Ein Besuch vom County da draußen, zwei Wochen vor jedem Brand."
+            },
+            {
+              "from": "Bryn",
+              "text": "ich war vor zwei wochen hier. keiner hat aufgemacht. ich hab einen türanhänger dagelassen"
+            },
+            {
+              "from": "Omar",
+              "text": "Mrs. Haugen ist am Tag ihres Brandes wieder hin. Hat ihrer Tochter gesagt, sie hätte „die falsche Tür“ aufgemacht. Die Küche brannte in der Nacht. Dann ist sie „weggezogen“. Dad auch. Sie sind wieder rein."
+            },
+            {
+              "from": "Bryn",
+              "text": "hier ist eine tür mit frischer farbe. der knauf dreht sich von allein. ich hab durchs schlüsselloch geschaut. das ist mein schlafzimmer. meine steppdecke, mein pulli auf dem stuhl, wo ich ihn heute früh hingelegt hab. meine lampe brennt"
+            },
+            {
+              "from": "Bryn",
+              "text": "und Elsie steht direkt hinter mir mit der laterne. „Ach, Sie haben es gefunden. Es macht immer zuerst das Zimmer fertig.“ 5:40"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Mach sie nicht auf. Frag sie, was passiert, wenn du es tust.",
+              "next": "whose"
+            },
+            {
+              "text": "Lauf. Den Weg zurück, den du gekommen bist. Ich lese dir die Zimmer vor.",
+              "next": "run"
+            }
+          ]
+        },
+        "name": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "hab's gesagt. „sie sind Ilse Marrow.“"
+            },
+            {
+              "from": "Bryn",
+              "text": "sie hat nicht mal geblinzelt. „Das hat Ihnen bestimmt Mr. Haddads Junge erzählt. Er fragt so wie sein Vater.“"
+            },
+            {
+              "from": "Bryn",
+              "text": "sie sagt, es stand eines morgens 1903 einfach da, mit ihrem schlafzimmer drin. sie ist reingegangen, und das war's"
+            },
+            {
+              "from": "Bryn",
+              "text": "dann hat sie den schlüssel auf den tisch gelegt. ohne ein wort"
+            },
+            {
+              "from": "Bryn",
+              "text": "„Mr. Haddads Vater ist gleich hinter dem Hobbyraum, Kindchen. Die kleine Tür beim Bücherregal. Er freut sich über Besuch.“ 5:52"
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Nimm den Schlüssel und geh. Schau nicht zurück.",
+              "next": "no_nails"
+            },
+            {
+              "text": "Bitte sie, dich zu meinem Dad zu bringen. Ich muss es wissen.",
+              "next": "undetermined"
+            }
+          ]
+        },
+        "talk": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "stell mich dumm. hab gefragt, wie sie so ein großes haus in schuss hält"
+            },
+            {
+              "from": "Bryn",
+              "text": "sie hat richtig gestrahlt. „Es bewahrt alles auf, was sonst verloren wäre, Kindchen. Jedes Zimmer hier wäre verbrannt. Hier sind sie sicher.“"
+            },
+            {
+              "from": "Bryn",
+              "text": "der schlüssel hängt immer noch an ihrem gürtel. ich ring doch nicht mit einer 148-jährigen dame darum"
+            },
+            {
+              "from": "Bryn",
+              "text": "dann hat sie mir ein angebot gemacht. „Machen Sie einfach Ihre Tür auf. Reingehen müssen Sie nicht. Dann lass ich Sie raus.“"
+            },
+            {
+              "from": "Bryn",
+              "text": "oder ich bleib hier sitzen. „Es wird so kalt, wenn das Öl aus ist. Außer in Ihrem eigenen Zimmer. Im eigenen Zimmer ist es immer warm.“ es ist schon kalt, Omar. 5:55"
+            },
+            {
+              "from": "Omar",
+              "text": "Wenn du sie aufmachst, brennt dein Haus heute Nacht. Mit niemandem drin."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Mach sie auf. Geh nicht rein. Sie soll dich rauslassen.",
+              "next": "total_loss"
+            },
+            {
+              "text": "Weigere dich. Bleib sitzen. Ich fahr raus.",
+              "next": "moved_away"
+            }
+          ]
+        },
+        "whose": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "hab sie gefragt. „was passiert, wenn ich sie aufmache?“"
+            },
+            {
+              "from": "Bryn",
+              "text": "sie hat nur gelächelt. „Dann wird es aufbewahrt, Kindchen. Wie Mrs. Haugens Küche. Wie Mr. Haddads Hobbyraum.“ sie hat seinen namen gesagt, als wär's nichts"
+            },
+            {
+              "from": "Omar",
+              "text": "Mein Vater ist da drin."
+            },
+            {
+              "from": "Bryn",
+              "text": "gleich hinter dem hobbyraum, sagt sie. die kleine tür beim bücherregal. „Er freut sich über Besuch.“"
+            },
+            {
+              "from": "Bryn",
+              "text": "dann hat sie mir ein angebot gemacht. „Machen Sie einfach Ihre Tür auf, Kindchen. Reingehen müssen Sie nicht. Dann bring ich Sie raus.“ 5:52"
+            },
+            {
+              "from": "Bryn",
+              "text": "die laterne ist nur noch ein kleines blaues flämmchen, Omar. ohne sie find ich nicht zurück"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Mach sie auf. Geh nicht rein. Sie soll dich rausbringen.",
+              "next": "total_loss"
+            },
+            {
+              "text": "Bitte sie, dich zu meinem Dad zu bringen. Ich muss es wissen.",
+              "next": "undetermined"
+            }
+          ]
+        },
+        "run": {
+          "messages": [
+            {
+              "from": "Omar",
+              "text": "Jede dieser Akten hat eine Skizze vom Brandort. Türen und Fenster. Ich lotse dich zurück."
+            },
+            {
+              "from": "Bryn",
+              "text": "renne. hobbyraum. die veranda. welche tür"
+            },
+            {
+              "from": "Omar",
+              "text": "Als Nächstes die Haugen-Küche. Die Skizze hat zwei Türen: Hintertür an der Spüle, Flurtür links vom Herd. Die Flurtür geht Richtung Salon."
+            },
+            {
+              "from": "Bryn",
+              "text": "bin in der küche. die suppe ist immer noch warm. seh nichts, handylicht ist an. 8%. 5:50"
+            },
+            {
+              "from": "Bryn",
+              "text": "Elsie ist direkt hinter mir mit der laterne. beeilt sich nicht mal. „Nicht die, Kindchen. Die Tür ist nicht mehr, wo sie war. Kommen Sie mit, ich führ Sie rum.“"
+            },
+            {
+              "from": "Bryn",
+              "text": "sie lebt hier seit 120 jahren, Omar. deine skizze ist von 1977"
+            },
+            {
+              "from": "Omar",
+              "text": "Bis jetzt hatten die Skizzen bei jeder Tür recht."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Trau der Skizze. Flurtür, links vom Herd.",
+              "next": "no_nails"
+            },
+            {
+              "text": "Geh mit ihrer Laterne. Sie kennt das Haus.",
+              "next": "moved_away"
+            }
+          ]
+        },
+        "no_nails": {
+          "ending": "Keine Nägel",
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "raus. ich bin DRAUSSEN. die haustür ging auf schotter auf. mein auto. heute."
+            },
+            {
+              "from": "Bryn",
+              "text": "das licht auf der veranda ist von allein angegangen. sie steht mit ihrer laterne in der tür. sie hat sie hochgehalten, damit ich die straße seh"
+            },
+            {
+              "from": "Omar",
+              "text": "Ich bin am Ende ihrer Einfahrt. Ich seh deine Scheinwerfer. Fahr. Ich bin direkt hinter dir."
+            },
+            {
+              "from": "Bryn",
+              "text": "zuhause. mein schlafzimmer ist ok. steppdecke, pulli, lampe aus. aber auf dem boden unter dem türrahmen liegt ein kleiner haufen nägel. als hätte jemand angefangen, sie von der anderen seite rauszuziehen, und aufgehört"
+            },
+            {
+              "from": "Omar",
+              "text": "Fass sie nicht an. Mach heute Nacht keine Tür auf, die du nicht aufmachen musst."
+            },
+            {
+              "from": "Bryn",
+              "text": "du klingst komisch. wo bist du"
+            },
+            {
+              "from": "Omar",
+              "text": "Grad heimgekommen."
+            },
+            {
+              "from": "Omar",
+              "text": "Unter meinem Küchentürrahmen liegt auch ein Haufen Nägel."
+            }
+          ]
+        },
+        "total_loss": {
+          "ending": "Totalschaden",
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "ich hab sie aufgemacht. bin nicht rein. es roch nach meinem shampoo"
+            },
+            {
+              "from": "Bryn",
+              "text": "sie hat ihr wort gehalten. hat mich mit der laterne rausgebracht, mir die haustür aufgehalten. schotter. mein auto. 6:20"
+            },
+            {
+              "from": "Omar",
+              "text": "Auf dem Funk kommt ein Einsatz. Wohnhausbrand, Birch Street."
+            },
+            {
+              "from": "Bryn",
+              "text": "das bin ich. Birch 18"
+            },
+            {
+              "from": "Omar",
+              "text": "9:40. Ich steh da, wo dein Schlafzimmer war. Ruß an jeder Wand drumherum. Keine Asche. Keine Scharniere. Keine Nägel. Der Rest vom Haus ist heil."
+            },
+            {
+              "from": "Bryn",
+              "text": "ich bin bei meiner schwester. sie fragt dauernd, was passiert ist. ich hab gesagt, ungeklärt"
+            },
+            {
+              "from": "Bryn",
+              "text": "heute früh kam was ins büro. keine briefmarke. ein messingschlüssel und eine karte. „Ihr Zimmer wird aufbewahrt, Kindchen. Wann immer Sie möchten. – I. M.“"
+            }
+          ]
+        },
+        "moved_away": {
+          "ending": "Weggezogen",
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "6:40. ihre laterne ist aus. so kalt, dass ich meinen atem seh. aber hier ist eine tür, die vorher nicht da war. licht drunter. es riecht nach meinem shampoo"
+            },
+            {
+              "from": "Omar",
+              "text": "Ich bin unterwegs. Geh nicht an diese Tür."
+            },
+            {
+              "from": "Bryn",
+              "text": "die tür ist warm. ich hör drinnen meinen wecker ticken",
+              "deleted": 3
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn. Was hast du gelöscht?"
+            },
+            {
+              "from": "Bryn",
+              "silence": 5
+            },
+            {
+              "from": "Omar",
+              "text": "Grad kam's über Funk. Wohnhausbrand, Birch Street. Bryn, bist du das?"
+            },
+            {
+              "from": "Omar",
+              "text": "Ich bin im Marrow-Haus. Haustür ist offen. Salon, Küche, zwei Schlafzimmer. Mehr gibt's nicht. Eine Kaffeetasse auf dem Tisch, noch warm."
+            },
+            {
+              "from": "Bryn",
+              "text": "keine sorge. es ist so warm hier drin. sag der arbeit, ich bin weggezogen"
+            }
+          ]
+        },
+        "undetermined": {
+          "ending": "Ungeklärt",
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "sie bringt mich hin. die kleine tür beim bücherregal. da sitzt ein mann in brauner strickjacke in einem sessel am fenster. mit dem rücken zu mir. macht ein kreuzworträtsel"
+            },
+            {
+              "from": "Omar",
+              "text": "Frag ihn, wie er heißt."
+            },
+            {
+              "from": "Bryn",
+              "text": "er hat sich nicht umgedreht. er hat gesagt: „Sag Omar, das mit dem Hobbyraum tut mir leid.“"
+            },
+            {
+              "from": "Bryn",
+              "text": "6:20. die laterne ist aus. sie ist weg. nur noch handylicht. die tür, durch die wir gekommen sind, ist nicht mehr da. im nächsten zimmer stehen ein holzofen und ein butterfass"
+            },
+            {
+              "from": "Omar",
+              "text": "Das ist älter als alles in unseren Akten. Bryn, bleib stehen."
+            },
+            {
+              "from": "Bryn",
+              "text": "jedes zimmer ist älter als das davor. weiter vorne rüttelt was an einem türknauf",
+              "knock": 2
+            },
+            {
+              "from": "Bryn",
+              "silence": 6
+            },
+            {
+              "from": "Omar",
+              "text": "8:15. Ich bin im Marrow-Haus. Vier Zimmer. Dein Laser-Entfernungsmesser liegt auf dem Boden im Salon. Die letzte Messung sagt 9.212 Fuß."
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn?"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

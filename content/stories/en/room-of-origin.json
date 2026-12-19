@@ -1,0 +1,679 @@
+{
+  "id": "room-of-origin",
+  "title": "Room of Origin",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 3,
+  "description": "The county books list the Marrow house on Tamarack Road as four rooms. Bryn Toller has been measuring it since two o'clock, and she keeps finding more. One of them is a green-tiled kitchen that burned down across town in 1977. The soup on its stove is still warm. Somewhere deeper in the house, a doorknob is turning.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Every October, Bryn Toller walks houses for the Alder County assessor in Michigan with a laser measure and a clipboard, so the tax rolls stay honest. The Marrow house in Ninebark has never once been walked: for over a century, the owner mailed back every form on time. Omar Haddad is the county fire investigator. This afternoon he's standing in a burned-out barn on the far side of the county.",
+      "left": "Bryn",
+      "right": "Omar",
+      "wallpaper": [
+        "house",
+        "keyhole",
+        "candle"
+      ],
+      "wallpaperEndings": {
+        "no_nails": [
+          "key",
+          "car"
+        ],
+        "total_loss": [
+          "envelope",
+          "document"
+        ],
+        "moved_away": [
+          "lamp",
+          "chair"
+        ],
+        "undetermined": [
+          "stairs",
+          "question"
+        ]
+      },
+      "start": "start",
+      "messages": [
+        {
+          "from": "Bryn",
+          "text": "is this the fire investigator? did a house on Spruce Lane burn in 1977. green tile kitchen, yellow stove"
+        },
+        {
+          "from": "Bryn",
+          "text": "because I'm standing in it. the soup's warm"
+        },
+        {
+          "from": "Omar",
+          "text": "Who is this? I'm on a barn fire, can't talk. Text me."
+        },
+        {
+          "from": "Bryn",
+          "text": "Bryn Toller, county assessor. the clerk gave me your number. the kitchen's inside the Marrow house on Tamarack Road. book says 4 rooms, 1,100 square feet. my laser says 4,600 and I'm not done. every room has a back door into another one"
+        },
+        {
+          "from": "Omar",
+          "text": "Hang on. Old files are scanned, I've got them on the truck laptop. Haugen, Spruce Lane, 1977. Kitchen fire, cause undetermined. Burn patterns on the walls all around it, all pointing in. And the kitchen was gone."
+        },
+        {
+          "from": "Bryn",
+          "text": "gone how"
+        },
+        {
+          "from": "Omar",
+          "text": "Not burned down. Gone. No ash layer, no hinges, no nails. Nails don't burn, Bryn. There are always nails. Room of origin: missing."
+        },
+        {
+          "from": "Omar",
+          "text": "We have eleven like that since 1931. My old boss wrote \"where are the nails?\" in the margin of every single one."
+        },
+        {
+          "from": "Bryn",
+          "text": "before this there was a blue bathroom with a claw-foot tub. before that a sewing room, pins still in the cushion"
+        },
+        {
+          "from": "Omar",
+          "text": "Brandvold bathroom, 1949. Wieczorek sewing room, 1962. Both on the list."
+        },
+        {
+          "from": "Bryn",
+          "text": "the caretaker let me in. Elsie. tiny old lady, sweet as pie, making coffee in the front parlor. she said \"measure all you like, dear, it's a roomy house\""
+        },
+        {
+          "from": "Bryn",
+          "text": "something's rattling a doorknob. further in",
+          "knock": 3
+        },
+        {
+          "from": "Bryn",
+          "text": "5:20. no power in here. just Elsie's lantern, and she says it's got maybe an hour of oil. phone's at 15%, I'm saving it for you"
+        },
+        {
+          "from": "Omar",
+          "text": "Go back to the parlor and get out past Elsie. Now."
+        },
+        {
+          "from": "Bryn",
+          "text": "going back. kitchen, sewing room, bathroom. the doors are right where I left them"
+        },
+        {
+          "from": "Omar",
+          "text": "Pulled the deed. Owner of record since 1903: Ilse Marrow. Never sold. And the first Marrow house on that lot burned in 1902. \"Ilse Marrow, 24, survived.\""
+        },
+        {
+          "from": "Omar",
+          "text": "Bryn. Ilse is how you'd say Elsie."
+        },
+        {
+          "from": "Bryn",
+          "text": "I'm in the parlor. she poured me coffee and locked the front door behind me. key's on her belt. and the windows are wrong. no gravel road out there. a dirt track and a horse, and the maples are still green"
+        },
+        {
+          "from": "Omar",
+          "text": "It's in every file. A county visit to Tamarack Road two weeks before the fire. Census, meter reader, assessor. Dad went out there in '89. Some land-survey thing."
+        },
+        {
+          "from": "Bryn",
+          "text": "I was out here two weeks ago. nobody answered. I left a door hanger"
+        },
+        {
+          "from": "Omar",
+          "text": "Mrs. Haugen went back out there the day of her fire. Told her daughter she'd opened \"the wrong door.\" The kitchen burned that night."
+        },
+        {
+          "from": "Omar",
+          "text": "Then they all \"moved away.\" She never reached her sister's in Ohio. Dad left two weeks after his den burned. I was eleven. They went back in, Bryn."
+        },
+        {
+          "from": "Bryn",
+          "text": "she just patted my hand. \"Your room's nearly ready, dear. The knob turns when it's ready.\" 5:40"
+        },
+        {
+          "from": "Omar",
+          "text": "Tell her you know she's Ilse Marrow."
+        },
+        {
+          "from": "Bryn",
+          "text": "I said it. \"you're Ilse Marrow.\""
+        },
+        {
+          "from": "Bryn",
+          "text": "she didn't even blink. \"That'll be Mr. Haddad's boy telling you. He asks things the way his father did.\""
+        },
+        {
+          "from": "Bryn",
+          "text": "she says it was just here one morning in 1903, with her bedroom inside it. she went in and that was that"
+        },
+        {
+          "from": "Bryn",
+          "text": "then she put the key on the table. didn't say a word"
+        },
+        {
+          "from": "Bryn",
+          "text": "\"Mr. Haddad's father is just off the den, dear. The little door by the bookcase. He'd love a visitor.\" 5:52"
+        },
+        {
+          "from": "Omar",
+          "text": "Bryn."
+        },
+        {
+          "from": "Omar",
+          "text": "Ask her to take you to my dad. I have to know."
+        },
+        {
+          "from": "Bryn",
+          "text": "she's taking me. the little door by the bookcase. there's a man in a brown cardigan in a chair by the window. back to me. doing a crossword"
+        },
+        {
+          "from": "Omar",
+          "text": "Ask him his name."
+        },
+        {
+          "from": "Bryn",
+          "text": "he didn't turn around. he said \"Tell Omar I'm sorry about the den.\""
+        },
+        {
+          "from": "Bryn",
+          "text": "6:20. the lantern's out. she's gone. phone light only. the door we came through isn't there. the next room has a woodstove and a butter churn"
+        },
+        {
+          "from": "Omar",
+          "text": "That's older than anything in our files. Bryn, stop walking."
+        },
+        {
+          "from": "Bryn",
+          "text": "every room is older than the last. a doorknob's rattling up ahead",
+          "knock": 2
+        },
+        {
+          "from": "Bryn",
+          "silence": 6
+        },
+        {
+          "from": "Omar",
+          "text": "8:15. I'm in the Marrow house. Four rooms. Your laser measure's on the parlor floor. The last reading says 9,212 feet."
+        },
+        {
+          "from": "Omar",
+          "text": "Bryn?"
+        }
+      ],
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "is this the fire investigator? did a house on Spruce Lane burn in 1977. green tile kitchen, yellow stove"
+            },
+            {
+              "from": "Bryn",
+              "text": "because I'm standing in it. the soup's warm"
+            },
+            {
+              "from": "Omar",
+              "text": "Who is this? I'm on a barn fire, can't talk. Text me."
+            },
+            {
+              "from": "Bryn",
+              "text": "Bryn Toller, county assessor. the clerk gave me your number. the kitchen's inside the Marrow house on Tamarack Road. book says 4 rooms, 1,100 square feet. my laser says 4,600 and I'm not done. every room has a back door into another one"
+            },
+            {
+              "from": "Omar",
+              "text": "Hang on. Old files are scanned, I've got them on the truck laptop. Haugen, Spruce Lane, 1977. Kitchen fire, cause undetermined. Burn patterns on the walls all around it, all pointing in. And the kitchen was gone."
+            },
+            {
+              "from": "Bryn",
+              "text": "gone how"
+            },
+            {
+              "from": "Omar",
+              "text": "Not burned down. Gone. No ash layer, no hinges, no nails. Nails don't burn, Bryn. There are always nails. Room of origin: missing."
+            },
+            {
+              "from": "Omar",
+              "text": "We have eleven like that since 1931. My old boss wrote \"where are the nails?\" in the margin of every single one."
+            },
+            {
+              "from": "Bryn",
+              "text": "before this there was a blue bathroom with a claw-foot tub. before that a sewing room, pins still in the cushion"
+            },
+            {
+              "from": "Omar",
+              "text": "Brandvold bathroom, 1949. Wieczorek sewing room, 1962. Both on the list."
+            },
+            {
+              "from": "Bryn",
+              "text": "the caretaker let me in. Elsie. tiny old lady, sweet as pie, making coffee in the front parlor. she said \"measure all you like, dear, it's a roomy house\""
+            },
+            {
+              "from": "Bryn",
+              "text": "something's rattling a doorknob. further in",
+              "knock": 3
+            },
+            {
+              "from": "Bryn",
+              "text": "5:20. no power in here. just Elsie's lantern, and she says it's got maybe an hour of oil. phone's at 15%, I'm saving it for you"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Go back to the parlor and get out past Elsie. Now.",
+              "next": "back"
+            },
+            {
+              "text": "Find that door first. We need to know what this is.",
+              "next": "deeper"
+            }
+          ]
+        },
+        "back": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "going back. kitchen, sewing room, bathroom. the doors are right where I left them"
+            },
+            {
+              "from": "Omar",
+              "text": "Pulled the deed. Owner of record since 1903: Ilse Marrow. Never sold. And the first Marrow house on that lot burned in 1902. \"Ilse Marrow, 24, survived.\""
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn. Ilse is how you'd say Elsie."
+            },
+            {
+              "from": "Bryn",
+              "text": "I'm in the parlor. she poured me coffee and locked the front door behind me. key's on her belt. and the windows are wrong. no gravel road out there. a dirt track and a horse, and the maples are still green"
+            },
+            {
+              "from": "Omar",
+              "text": "It's in every file. A county visit to Tamarack Road two weeks before the fire. Census, meter reader, assessor. Dad went out there in '89. Some land-survey thing."
+            },
+            {
+              "from": "Bryn",
+              "text": "I was out here two weeks ago. nobody answered. I left a door hanger"
+            },
+            {
+              "from": "Omar",
+              "text": "Mrs. Haugen went back out there the day of her fire. Told her daughter she'd opened \"the wrong door.\" The kitchen burned that night."
+            },
+            {
+              "from": "Omar",
+              "text": "Then they all \"moved away.\" She never reached her sister's in Ohio. Dad left two weeks after his den burned. I was eleven. They went back in, Bryn."
+            },
+            {
+              "from": "Bryn",
+              "text": "she just patted my hand. \"Your room's nearly ready, dear. The knob turns when it's ready.\" 5:40"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Tell her you know she's Ilse Marrow.",
+              "next": "name"
+            },
+            {
+              "text": "Don't let on. Get her talking about the rooms.",
+              "next": "talk"
+            }
+          ]
+        },
+        "deeper": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "going toward it. past the Haugen kitchen there's a den. wood paneling, brown recliner, a mug that says WORLD'S OKAYEST DAD"
+            },
+            {
+              "from": "Omar",
+              "text": "Is there a dartboard on the closet door?"
+            },
+            {
+              "from": "Bryn",
+              "text": "yes. how did you know that"
+            },
+            {
+              "from": "Omar",
+              "text": "That's my dad's den. 1989. Space heater, they said. Two weeks before, he'd gone out to Tamarack Road on some land-survey thing."
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn, it's in every file. Census, meter reader, assessor. A county visit out there two weeks before each fire."
+            },
+            {
+              "from": "Bryn",
+              "text": "I was out here two weeks ago. nobody answered. I left a door hanger"
+            },
+            {
+              "from": "Omar",
+              "text": "Mrs. Haugen went back out the day of her fire. Told her daughter she'd opened \"the wrong door.\" Kitchen burned that night. Then she \"moved away.\" So did Dad. They went back in."
+            },
+            {
+              "from": "Bryn",
+              "text": "there's a door with fresh paint. the knob's turning by itself. I looked through the keyhole. it's my bedroom. my quilt, my sweater on the chair where I left it this morning. my lamp's on"
+            },
+            {
+              "from": "Bryn",
+              "text": "and Elsie's right behind me with the lantern. \"Oh, you found it. It always gets the room ready first.\" 5:40"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Don't open it. Ask her what happens if you do.",
+              "next": "whose"
+            },
+            {
+              "text": "Run. Back the way you came. I'll read you the rooms.",
+              "next": "run"
+            }
+          ]
+        },
+        "name": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "I said it. \"you're Ilse Marrow.\""
+            },
+            {
+              "from": "Bryn",
+              "text": "she didn't even blink. \"That'll be Mr. Haddad's boy telling you. He asks things the way his father did.\""
+            },
+            {
+              "from": "Bryn",
+              "text": "she says it was just here one morning in 1903, with her bedroom inside it. she went in and that was that"
+            },
+            {
+              "from": "Bryn",
+              "text": "then she put the key on the table. didn't say a word"
+            },
+            {
+              "from": "Bryn",
+              "text": "\"Mr. Haddad's father is just off the den, dear. The little door by the bookcase. He'd love a visitor.\" 5:52"
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Take the key and go. Don't look back.",
+              "next": "no_nails"
+            },
+            {
+              "text": "Ask her to take you to my dad. I have to know.",
+              "next": "undetermined"
+            }
+          ]
+        },
+        "talk": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "playing dumb. asked her how she keeps up such a big place"
+            },
+            {
+              "from": "Bryn",
+              "text": "she lit right up. \"It keeps everything that would've been lost, dear. Every room in here was going to burn. Here they're safe.\""
+            },
+            {
+              "from": "Bryn",
+              "text": "the key's still on her belt. I'm not wrestling a 148-year-old lady for it"
+            },
+            {
+              "from": "Bryn",
+              "text": "then she made me an offer. \"Just open your door. You needn't go in. Then I'll let you out.\""
+            },
+            {
+              "from": "Bryn",
+              "text": "or I sit here. \"It gets so cold when the oil's gone. Except in your own room. It's always warm in your own room.\" it's already cold, Omar. 5:55"
+            },
+            {
+              "from": "Omar",
+              "text": "If you open it, your house burns tonight. With nobody in it."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Open it. Don't step in. Make her let you out.",
+              "next": "total_loss"
+            },
+            {
+              "text": "Refuse. Sit tight. I'm driving out there.",
+              "next": "moved_away"
+            }
+          ]
+        },
+        "whose": {
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "asked her. \"what happens if I open it?\""
+            },
+            {
+              "from": "Bryn",
+              "text": "she just smiled. \"Then it's kept, dear. Like Mrs. Haugen's kitchen. Like Mr. Haddad's den.\" she said his name like it was nothing"
+            },
+            {
+              "from": "Omar",
+              "text": "My father is in there."
+            },
+            {
+              "from": "Bryn",
+              "text": "just off the den, she says. the little door by the bookcase. \"He'd love a visitor.\""
+            },
+            {
+              "from": "Bryn",
+              "text": "then she made me an offer. \"Just open your door, dear. You needn't go in. Then I'll walk you out.\" 5:52"
+            },
+            {
+              "from": "Bryn",
+              "text": "the lantern's down to a little blue flame, Omar. I don't know the way back without it"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Open it. Don't step in. Make her walk you out.",
+              "next": "total_loss"
+            },
+            {
+              "text": "Ask her to take you to my dad. I have to know.",
+              "next": "undetermined"
+            }
+          ]
+        },
+        "run": {
+          "messages": [
+            {
+              "from": "Omar",
+              "text": "Every one of these files has a scene sketch. Doors and windows. I'll walk you back."
+            },
+            {
+              "from": "Bryn",
+              "text": "running. den. the sunporch. which door"
+            },
+            {
+              "from": "Omar",
+              "text": "Haugen kitchen next. The sketch has two doors: back door by the sink, hall door left of the stove. The hall door goes toward the parlor."
+            },
+            {
+              "from": "Bryn",
+              "text": "in the kitchen. the soup's still warm. can't see a thing, phone light's on. 8%. 5:50"
+            },
+            {
+              "from": "Bryn",
+              "text": "Elsie's right behind me with the lantern. not even hurrying. \"Not that one, dear. That door's not where it was. Come with me, I'll take you round.\""
+            },
+            {
+              "from": "Bryn",
+              "text": "she's lived in here 120 years, Omar. your sketch is from 1977"
+            },
+            {
+              "from": "Omar",
+              "text": "The sketches have been right about every door so far."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Trust the sketch. Hall door, left of the stove.",
+              "next": "no_nails"
+            },
+            {
+              "text": "Go with her lantern. She knows the house.",
+              "next": "moved_away"
+            }
+          ]
+        },
+        "no_nails": {
+          "ending": "No Nails",
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "out. I'm OUT. front door opened on gravel. my car. today."
+            },
+            {
+              "from": "Bryn",
+              "text": "the porch light just came on by itself. she's in the doorway with her lantern. she held it up so I could see the road"
+            },
+            {
+              "from": "Omar",
+              "text": "I'm at the end of her driveway. I see your headlights. Go. I'm right behind you."
+            },
+            {
+              "from": "Bryn",
+              "text": "home. my bedroom's fine. quilt, sweater, lamp off. but there's a little pile of nails on the floor under the door frame. like someone started pulling them out from the other side and quit"
+            },
+            {
+              "from": "Omar",
+              "text": "Don't touch them. Don't open any door tonight you don't have to."
+            },
+            {
+              "from": "Bryn",
+              "text": "you sound weird. where are you"
+            },
+            {
+              "from": "Omar",
+              "text": "Just got home."
+            },
+            {
+              "from": "Omar",
+              "text": "There's a pile of nails under my kitchen door frame too."
+            }
+          ]
+        },
+        "total_loss": {
+          "ending": "Total Loss",
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "I opened it. didn't go in. it smelled like my shampoo"
+            },
+            {
+              "from": "Bryn",
+              "text": "she kept her word. walked me out with the lantern, held the front door for me. gravel. my car. 6:20"
+            },
+            {
+              "from": "Omar",
+              "text": "There's a call on the scanner. Structure fire, Birch Street."
+            },
+            {
+              "from": "Bryn",
+              "text": "that's me. 18 Birch"
+            },
+            {
+              "from": "Omar",
+              "text": "9:40. I'm standing where your bedroom was. Scorch on every wall around it. No ash. No hinges. No nails. The rest of the house is fine."
+            },
+            {
+              "from": "Bryn",
+              "text": "I'm at my sister's. she keeps asking what happened. I said undetermined"
+            },
+            {
+              "from": "Bryn",
+              "text": "something came to my office this morning. no stamp. a brass key, and a card. \"Your room's kept safe, dear. Whenever you like. —I.M.\""
+            }
+          ]
+        },
+        "moved_away": {
+          "ending": "Moved Away",
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "6:40. her lantern's out. so cold I can see my breath. but there's a door in here that wasn't here before. light under it. it smells like my shampoo"
+            },
+            {
+              "from": "Omar",
+              "text": "I'm on my way. Don't go near that door."
+            },
+            {
+              "from": "Bryn",
+              "text": "the door's warm. I can hear my alarm clock ticking in there",
+              "deleted": 3
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn. What did you delete?"
+            },
+            {
+              "from": "Bryn",
+              "silence": 5
+            },
+            {
+              "from": "Omar",
+              "text": "Scanner just went. Structure fire, Birch Street. Bryn, is that you?"
+            },
+            {
+              "from": "Omar",
+              "text": "I'm at the Marrow house. Front door's open. Parlor, kitchen, two bedrooms. That's all there is. One coffee cup on the table, still warm."
+            },
+            {
+              "from": "Bryn",
+              "text": "don't worry. it's so warm in here. tell work I moved away"
+            }
+          ]
+        },
+        "undetermined": {
+          "ending": "Undetermined",
+          "messages": [
+            {
+              "from": "Bryn",
+              "text": "she's taking me. the little door by the bookcase. there's a man in a brown cardigan in a chair by the window. back to me. doing a crossword"
+            },
+            {
+              "from": "Omar",
+              "text": "Ask him his name."
+            },
+            {
+              "from": "Bryn",
+              "text": "he didn't turn around. he said \"Tell Omar I'm sorry about the den.\""
+            },
+            {
+              "from": "Bryn",
+              "text": "6:20. the lantern's out. she's gone. phone light only. the door we came through isn't there. the next room has a woodstove and a butter churn"
+            },
+            {
+              "from": "Omar",
+              "text": "That's older than anything in our files. Bryn, stop walking."
+            },
+            {
+              "from": "Bryn",
+              "text": "every room is older than the last. a doorknob's rattling up ahead",
+              "knock": 2
+            },
+            {
+              "from": "Bryn",
+              "silence": 6
+            },
+            {
+              "from": "Omar",
+              "text": "8:15. I'm in the Marrow house. Four rooms. Your laser measure's on the parlor floor. The last reading says 9,212 feet."
+            },
+            {
+              "from": "Omar",
+              "text": "Bryn?"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
