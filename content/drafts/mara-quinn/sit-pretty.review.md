@@ -59,3 +59,38 @@ I read every node and all 6 paths: start→stall→teach→(There You Are | Regi
 ## Verdict
 
 The structure, the clues and the phone tricks are pass-level. Fix MF-1 first: without a change of villain and final chill, this reads as Paraffin 2. Then fix the three logic holes (MF-2, MF-3, MF-4) and the clock (MF-5). If MF-1 to MF-5 are fixed and MF-6 is softened, I expect 8.5.
+
+## Round 2 (2026-12-19, fresh critic)
+
+I reread all 8 paths of draft 2: stall→teach→(There You Are | Registered Owner), stall→truth→(Registered Owner | Over the Rise), ask→truth→(Registered Owner | Over the Rise), ask→ride→(The Drop | Over the Rise). Paths are 38–39 messages including taps (≤40). Every path has the `start` missed call. There are 3 tricks in total. `build.py --check` is clean.
+
+**Round-1 must-fixes**
+- MF-1 (Paraffin skeleton): **resolved.** The client is a brisk couple in their late twenties running a dog account. The booking is a monthly shoot day. There are no tips and no "honey". The menace is procedural: a list on Sloane's phone, an NDA, "he's a liability", "free is free", a release on a tablet, "Reid does the drop". Nobody recruits Tessa. Registered Owner's chill is the backup from the garage, planted in `start` #10. The motive is also new: keeping a brand alive, not youth or grief.
+- MF-2 (Vonnie timeline): **resolved.** "Vonnie asked a lot of questions too" is now general. Vonnie knows only up to May (Reid asking if anybody takes deaf dogs) and what she could see afterwards.
+- MF-3 (Gone Home causality): **resolved.** The ending is now Over the Rise. `start` #13 sets the rule (yell Tater the second he bolts, or he won't hear it). The ending gives the mechanism: the loose collar, panic, and "by the time I got my feet on the dirt". The grab route (pinned in Reid's passenger seat) and the follow route (in her van behind him) both lose for that one visible reason. The Drop wins because she gets out with him first.
+- MF-4 (Dobbins Road last beat): **resolved.** The supernatural-looking "something stood up" is gone. The new last beat is real and follows from the rules: the scale-house man has taken in the October dewclaw dog and the August dog, "I dyed that sock in August."
+- MF-5 (clock in There You Are): **resolved.** The time jump sits in its own message after a Calvin line ("it's december. shoot day.").
+- MF-6 (App Store): **resolved and softened.** No harm or remains anywhere. Over the Rise has a sighting. The Drop shows two earlier dogs rescued. Still flag it for App Store: "animal abandonment, implied, no harm shown".
+- MF-7 (chip source): **resolved** (`start` #14).
+- SF-1 to SF-8: the money was refused and left under the wiper; Tessa supplies the count; the harness is blue and the collar red; animal control is in The Drop; Sloane gives "you have till 1:30" before the second test; the street is invented (Mallowgate Court); the title is now Over the Rise; the van is left open in `ride`.
+
+**Still a repeat of a catalog story?** No. The groomer and old-owner core is the story's own. Paraffin's beats are gone. The replacement-dog engine is distant from Prodigal and Stand-In (it isn't the hero being replaced). Nothing in the catalog uses an influencer account.
+
+**New problems found (none blocking)**
+- N-1. `start` #5 and #8 are long for a woman ten feet from the client. That's acceptable: Sloane is on a call, and Tessa types while she works. Left as is.
+- N-2. One timing slip: There You Are said "first of every month" while today is November 3. **Fixed during this check:** now "every shoot day" and "it's december. shoot day."
+- N-3. Reid opening the door in the grab route is implied rather than stated ("the door opened"). It reads fine: he was "reaching across me for my door".
+
+| Item | Score |
+|---|---|
+| Hook | 9 |
+| Chills | 8.5 (the camera-cue sit, the backup's first take, "I dyed that sock in August") |
+| Threat logic | 8.5 |
+| Pivotal choices | 8.5 |
+| Endings | 8.5 |
+| Chat realism | 8.5 |
+| Language | 9 |
+| Author style | 8.5 (quiet, procedural, the small mismatches the reader catches first; not family or home) |
+| App Store | 8.5 |
+
+**Score: 8.6 / 10. PASS.**

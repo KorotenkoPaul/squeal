@@ -60,3 +60,38 @@ I read every node and all 6 paths: start→room→sing_on→(Sung Crooked | Tomo
 ## Verdict
 
 This is the strongest hook and the best last line in this batch. It fails rule 15 against Asked Nothing and the Wren omen ban, and two endings (the skip route of Tomorrow's Verse, and Clear Sky) don't follow from the song's rules. Fix MF-1 to MF-5 and the mill, and I expect 8.5 or higher.
+
+## Round 2 (2026-12-19, fresh critic)
+
+I reread all 8 paths of draft 2: room→sing_on→(Sung Crooked | Tomorrow's Verse), room→rewrite→(Rider's Verse | Tomorrow's Verse), wanda→rewrite→(Rider's Verse | Tomorrow's Verse), wanda→hill→(Sung Crooked | Clear Sky). Paths are 37–38 messages including taps (≤40). Every path has the `start` missed call. There are 4 tricks in total. `build.py --check` is clean.
+
+**Round-1 must-fixes**
+- MF-1 (Asked Nothing): **resolved.** The texting reason is now a scholar's: a timestamped written record, nothing to do with speech. She talks to the rider and to Wanda freely. There's no year (it happened "when her mamaw was a girl") and no "got in through my mouth". The engine is now sequence. Verses happen one after another and each waits for the one before ("it can't do 5 till 4 happens"). Crooked is safe because that order is impossible to live: the maid is struck in verse 3 and walks on after. The choices are all about order and wording. No question gets a yes.
+- MF-2 (omens): **resolved.** The verses are now a dry well, a rider sent the wrong way, and a loose brown mare (the slip is kept). No clock, no dog at the door, no three knocks (the rider's knock is plain text).
+- MF-3 (skip route): **resolved.** Skipping the sky verse makes the order livable, so it takes. Its last verse kills nobody, so it isn't finished. Tomorrow's Verse gives one route-neutral reason: "the last verse I sang took nobody." Rule 2 (`start` #6) and rule 5 (`start` #13) come before the choice, and the choice text states the risk.
+- MF-4 (Clear Sky): **resolved.** "I never sang that she died. it got every word it was owed." Wanda's "it's got to take somebody" is honored by the cost: "it still took somebody", meaning her ear for music. That's on the wanda→hill route, where the rule was given.
+- MF-5 (whose singing counts): **resolved.** On every path it's stated before C2 that the song goes by the last singing and the last singer (`room` #5; `wanda` #3: "that's you, not me"). Sung Crooked's chill now follows from it: Ollie hasn't checked her words yet, he sings them under his breath, "which order".
+- MF-6 (Clear Sky call): **resolved.** The unanswered call is Ollie's, after her silence. The total is 4 tricks.
+- MF-7 (mill): **resolved.** The mill is down on the creek, reached by the creek road. The ridge road goes over the top past the cemetery. On the hill route the creek road is "closed for bridge work" (the song bending). The rider is struck at the ridge top.
+- SF-1 to SF-6: done ("this long"; three unsigned forks and "office told me your room"; turn of the day ≈3, stated in `start`; the fence is planted in `hill` #6; the motel cat). SF-7: "Cundiff" was a real Kentucky community, so the place is renamed Gilder Fork (invented, unused in content).
+
+**Still a repeat of a catalog story?** No. Asked Nothing's beats (speech, yes-answers, the silent hero, 1958) are gone. No other catalog story has a song or a fixed sequence of events. SF-8 still stands: this is Wren's 6th–7th strict-rules story, so his next one should not be.
+
+**New problems found (none blocking)**
+- N-1. `start` #6 is a long message (Wanda's order plus the impossibility rule). It's the one place the rule has to land, and Ollie's line just before it breaks up the dump. Acceptable.
+- N-2. In Sung Crooked from the room route, the rider on the bench isn't mentioned after. "it's just a song again" covers it. Not worth the length.
+- N-3. "it wanted him high" (Rider's Verse) is a slight personification of the song. That's within Wren's voice and consistent with "it bends".
+
+| Item | Score |
+|---|---|
+| Hook | 9.5 |
+| Chills | 8.5 (the hair in a motel room, "your people", "where the strangers came from", "which order") |
+| Threat logic | 8.5 |
+| Pivotal choices | 8.5 |
+| Endings | 8.5 |
+| Chat realism | 8 |
+| Language | 9 |
+| Author style | 8.5 |
+| App Store | 9 |
+
+**Score: 8.6 / 10. PASS.**
