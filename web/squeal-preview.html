@@ -2645,13 +2645,17 @@ function menu() {
   /* menu ⇄ languages (2026-11-09): the words fade out where they stand (0.3 s) and the others fade in in the very
      same places (0.3 s); nothing moves. Back: the arrow, or a swipe from left to right anywhere on the page —
      the words do not follow the finger, the swipe just starts the same change */
-  let swapAt = -1e9;
+  /* the rows that just came take no tap until they have (nearly) faded in: counted from when their fade-in really began,
+     not from the tap — a calm tap right after the change always works (BUGS 242: with taps 0.76 s apart, 4 of 8 language
+     picks were lost, the guard of 0.75 s from the start ran on past the fade's end), and the second tap of a double tap
+     (≤ 0.5 s) still never picks a language or the subscription */
+  let tapsFrom = -1e9;
   const swap = to => {
-    if (busy || mode === to) return; busy = true; swapAt = performance.now();
+    if (busy || mode === to) return; busy = true; tapsFrom = 1e12;
     back.classList.toggle("on", to === "lang");
-    if (reduce() || !rows[0].animate) { mode = to; fill(); busy = false; return; }
+    if (reduce() || !rows[0].animate) { mode = to; fill(); busy = false; tapsFrom = performance.now() + 450; return; }
     [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-in", fill: "forwards" }); });
-    setTimeout(() => { mode = to; fill();
+    setTimeout(() => { mode = to; fill(); tapsFrom = performance.now() + 240;     // (the rows are 80 % there by then)
       [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out", fill: "backwards" }); });
       busy = false; }, 300);
   };
@@ -2669,7 +2673,7 @@ function menu() {
   view.addEventListener("touchend", let_go); view.addEventListener("touchcancel", () => { sx = null; });   // the phone took the touch: nothing (2026-11-12)
   rows.forEach(b => b.onclick = () => {
     const m = b.dataset.m;
-    if (busy || performance.now() - swapAt < 750) return;          // the rows that just faded in take no tap yet: a double tap never picks a language or the subscription (2026-11-13)
+    if (busy || performance.now() < tapsFrom) return;              // the rows that just faded in take no tap yet: a double tap never picks a language or the subscription (2026-11-13; BUGS 242)
     if (m.startsWith("l:")) {                                      // a language: the app speaks it from now on
       const code = m.slice(2); if (code === LANG) return;
       store.set("lang", code); setLang(code); app.querySelector("#m-about").textContent = tr("ai");

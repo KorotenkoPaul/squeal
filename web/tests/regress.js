@@ -486,6 +486,24 @@ const fails = [], notes = [];
       }
       t.errs.forEach(e => bad(name, e)); await t.ctx.close(); } });
 
+  /* #242: the Menu's languages — calm taps 0.76 s apart always land (4 of 8 were lost); a double tap still picks nothing */
+  test('menu languages: calm taps 0.76 s apart always work, a double tap picks nothing', async () => { const name = 'menu languages';
+    const t = await open(PHONES.iphone16), { p } = t;
+    await t.tapSel('#tab-menu'); await sleep(700);
+    const langs = ['de', 'fr', 'es', 'ru', 'en', 'de', 'ru', 'en'], lost = [];
+    for (const L of langs) { await t.tapSel('[data-m="lang"]'); await sleep(760); const ok = await t.tapSel(`[data-m="l:${L}"]`); await sleep(760);
+      const cur = await p.evaluate(() => LANG); if (!ok || cur !== L) lost.push(`${L}: got ${cur}${ok ? '' : ' (row not found)'}`); }
+    if (lost.length) bad(name, `${lost.length} of ${langs.length} picks lost — ${lost.join('; ')}`);
+    /* a double tap on "Language": its second tap lands on the language row that fades in at the same place */
+    for (const gap of [150, 300, 450]) { await sleep(900); const lang0 = await p.evaluate(() => LANG), r = await t.box('[data-m="lang"]');
+      await t.tap(r.x, r.y); await sleep(gap); await t.tap(r.x, r.y); await sleep(900);
+      const st = await p.evaluate(() => ({ lang: LANG, list: !!document.querySelector('[data-m^="l:"]') }));
+      if (st.lang !== lang0) bad(name, `a double tap (${gap} ms) picked a language: ${lang0} → ${st.lang}`);
+      if (!st.list) bad(name, `a double tap (${gap} ms) did not leave the language list open`);
+      await t.tapSel('#m-back'); await sleep(900);
+      if (await p.evaluate(() => !!document.querySelector('[data-m^="l:"]'))) { await t.drag(40, 400, 300, 400, 10, 16); await sleep(900); } }
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
+
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
     console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }
