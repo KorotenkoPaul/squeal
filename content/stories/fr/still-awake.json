@@ -1,0 +1,611 @@
+{
+  "id": "still-awake",
+  "title": "Toujours éveillée",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 4,
+  "description": "Depuis douze ans, Gail répond aux téléphones de nuit chez Lamplight, et elle ne s'est jamais endormie pendant son service. À 3 heures du matin, une locataire des appartements de l'autre côté du parking appelle pour se plaindre d'une femme qui se tient depuis vingt minutes à la fenêtre de Lamplight et fixe son immeuble. Gail est seule au bureau.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Lamplight Answering Service prend les appels après les heures d'ouverture pour une quarantaine de petites entreprises de Carrow, dans l'Ohio : des plombiers, des propriétaires, un serrurier, une fourrière. Le bureau, deux postes, est au-dessus d'une quincaillerie fermée, et Gail y fait les nuits depuis douze ans. Son fils Toby est en deuxième année de fac en Arizona, trois heures de décalage, et il veille avant un examen.",
+      "left": "Gail",
+      "right": "Toby",
+      "wallpaper": [
+        "phone",
+        "moon",
+        "coffee",
+        "pill"
+      ],
+      "wallpaperEndings": {
+        "day": [
+          "clock",
+          "lamp"
+        ],
+        "said": [
+          "heart",
+          "music"
+        ],
+        "sumner": [
+          "car",
+          "house"
+        ],
+        "halfway": [
+          "stairs",
+          "lock"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "Mrs. Deane est rentrée chez elle ? Tu es au lit ?",
+              "deleted": 2
+            },
+            {
+              "from": "Toby",
+              "text": "Maman ? Mrs. Deane ?? Tu viens d'effacer quoi ?"
+            },
+            {
+              "from": "Gail",
+              "text": "message parti dans la poche, pardon mon chéri. ça fait des années que j'ai pas dit ce nom. pourquoi t'es debout"
+            },
+            {
+              "from": "Toby",
+              "text": "Partiel de chimie orga à 8 h. Ici il est minuit. Et TOI, pourquoi t'es au boulot ? T'étais en repos ce soir. Tu allais enfin dormir."
+            },
+            {
+              "from": "Gail",
+              "text": "Gary a appelé à 21 h 30. Shayla a démissionné, donc me voilà chez Lamplight. peux pas parler, le casque est ouvert et tout ce qui se dit dans la pièce est enregistré"
+            },
+            {
+              "from": "Toby",
+              "text": "Ça fait toutes les nuits depuis lundi."
+            },
+            {
+              "from": "Gail",
+              "text": "bizarre ce soir quand même. Harrow Court vient d'appeler. les appartements en face de notre parking. la dame du 4C"
+            },
+            {
+              "from": "Gail",
+              "text": "elle dit qu'une femme est debout à notre fenêtre depuis 20 minutes. elle bouge pas. elle fixe son immeuble. je suis toute seule ici"
+            },
+            {
+              "from": "Toby",
+              "text": "Ta localisation dit Lamplight. Je t'ai écrit deux fois. T'as jamais répondu."
+            },
+            {
+              "from": "Gail",
+              "text": "ah bon ? tiens. y a une tasse de café sur le rebord de la fenêtre. ma tasse. pleine et glacée. je me souviens pas de l'avoir faite"
+            },
+            {
+              "from": "Toby",
+              "text": "Maman. T'as pris un de tes somnifères ce soir ?"
+            },
+            {
+              "from": "Gail",
+              "text": "un entier, avant l'appel de Gary. je croyais avoir toute la nuit"
+            },
+            {
+              "from": "Toby",
+              "text": "Je lis la notice là. Les gens se lèvent, passent des appels, conduisent même, et ne s'en souviennent pas. C'est écrit de les réveiller doucement. Ils se réveillent paniqués."
+            },
+            {
+              "from": "Gail",
+              "text": "MAINTENANT je suis bien réveillée. et je dis rien à Gary. l'an dernier il a viré une fille qui s'était assoupie pendant sa pause. ce boulot c'est tes frais de fac, mon chéri. Pam ouvre à 7 h, je dois juste tenir jusqu'à 7 h"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Appelle Gary. Dis-lui pour le cachet et qu'il envoie quelqu'un.",
+              "next": "gary"
+            },
+            {
+              "text": "Lui dis rien. Reste avec moi. Je te garde éveillée.",
+              "next": "stay"
+            }
+          ]
+        },
+        "gary": {
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "ok. je l'ai appelé. il a dit un mot que j'écrirai pas à mon propre fils"
+            },
+            {
+              "from": "Gail",
+              "text": "il est chez sa fille, à deux heures de route. Pam vient plus tôt, à 5 h 30. je dois toucher à aucune ligne. tout bascule sur la messagerie"
+            },
+            {
+              "from": "Toby",
+              "text": "Bien. Maintenant tu restes assise. Écris-moi toutes les deux minutes. N'importe quoi."
+            },
+            {
+              "from": "Gail",
+              "text": "3 h 33. toujours là. va réviser"
+            },
+            {
+              "from": "Gail",
+              "call": "missed"
+            },
+            {
+              "from": "Toby",
+              "text": "Maman ? Tu viens de m'appeler. Mon coloc dort."
+            },
+            {
+              "from": "Gail",
+              "text": "Mon trésor, Mrs. Deane est rentrée chez elle, hein ? Tu as appelé Maman au travail. Tu es tout seul. Je prends mon manteau."
+            },
+            {
+              "from": "Toby",
+              "text": "Encore Mrs. Deane ? Maman, j'avais 8 ans."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Je suis au lit, Maman. Ça va. Reste au travail.",
+              "next": "bug"
+            },
+            {
+              "text": "Maman, réveille-toi. J'ai 20 ans. Tu dors au boulot.",
+              "next": "wake"
+            }
+          ]
+        },
+        "stay": {
+          "messages": [
+            {
+              "from": "Toby",
+              "text": "Alors c'est moi ton équipe de nuit. Dis-moi trois choses que tu vois."
+            },
+            {
+              "from": "Gail",
+              "text": "mon casque. le cactus mort de Shayla. la fenêtre. la lumière du 4C est allumée et elle est debout dedans. elle me regarde droit dans les yeux"
+            },
+            {
+              "from": "Toby",
+              "text": "Ferme les stores. Il y a quoi dans le bureau de Gary ?"
+            },
+            {
+              "from": "Gail",
+              "text": "stores fermés. la boîte à clés où on garde les doubles des clients. elle se verrouille toute seule quand on la ferme. le code est sur un post-it sous son clavier, tout le monde le sait"
+            },
+            {
+              "from": "Gail",
+              "text": "ligne 4. je reviens. 3 h 20"
+            },
+            {
+              "from": "Gail",
+              "text": "Mon trésor, Mrs. Deane est rentrée chez elle, hein ? Tu as appelé Maman au travail. J'aurais dû rentrer cette nuit-là. J'arrive."
+            },
+            {
+              "from": "Toby",
+              "text": "Encore Mrs. Deane ? Maman, j'avais 8 ans."
+            },
+            {
+              "from": "Gail",
+              "text": "J'ai mes clés, ma puce. Une demi-heure."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Je suis au lit, Maman. Ça va. Reste au travail.",
+              "next": "bug"
+            },
+            {
+              "text": "Maman, mets tes clés dans la boîte de Gary. Tout de suite.",
+              "next": "keys"
+            }
+          ]
+        },
+        "bug": {
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "C'est bien, mon grand. Tu as mangé les crackers que je t'ai laissés ?"
+            },
+            {
+              "from": "Gail",
+              "text": "J'entends que tu as pleuré. Tu as encore le hoquet."
+            },
+            {
+              "from": "Gail",
+              "text": "D'accord. Maman pose ses clés. Maman s'assoit."
+            },
+            {
+              "from": "Toby",
+              "text": "Tu me chantes la chanson du bateau ? Comme cette nuit-là ?"
+            },
+            {
+              "from": "Gail",
+              "text": "Le petit bateau qui revient toujours. Je t'appelle et je te la chante, ma puce. Tu décroches."
+            }
+          ],
+          "choices": [
+            {
+              "text": "D'accord. Appelle-moi. Je fredonnerai avec toi.",
+              "next": "day"
+            },
+            {
+              "text": "Maman, pourquoi t'es pas rentrée cette nuit-là ?",
+              "next": "said"
+            }
+          ]
+        },
+        "wake": {
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "c'est qui"
+            },
+            {
+              "from": "Gail",
+              "text": "Ne me parle pas sur ce ton. Où est mon petit ?"
+            },
+            {
+              "from": "Toby",
+              "text": "Maman. C'est Toby. Regarde la date sur ton téléphone."
+            },
+            {
+              "from": "Gail",
+              "text": "toby ?? pourquoi je suis dans l'escalier de service"
+            },
+            {
+              "from": "Gail",
+              "text": "j'ai mes clés de voiture dans la main. la porte s'est refermée derrière moi et mon badge est resté en haut sur mon bureau"
+            },
+            {
+              "from": "Gail",
+              "text": "il fait glacial ici, mon chéri. je suis tellement fatiguée que je pourrais m'allonger sur les marches"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Va t'asseoir dans ta voiture. Verrouille et mets le chauffage. Mais roule pas.",
+              "next": "sumner"
+            },
+            {
+              "text": "Reste sur les marches. Écris-moi jusqu'à ce que Pam arrive.",
+              "next": "halfway"
+            }
+          ]
+        },
+        "keys": {
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "Maman a mis les clés dans la boîte. Ça a fait clic."
+            },
+            {
+              "from": "Toby",
+              "text": "Bien. Maintenant va t'asseoir à ton bureau, d'accord ?"
+            },
+            {
+              "from": "Gail",
+              "text": "Maman sait où sont les chiffres. Clic. Je les ai."
+            },
+            {
+              "from": "Gail",
+              "text": "Je suis dans l'escalier de derrière, ma puce. N'aie pas peur."
+            },
+            {
+              "from": "Gail",
+              "text": "Parle-moi pendant que je conduis. Comme au téléphone cette nuit-là."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Maman, je t'appelle. Décroche.",
+              "next": "day"
+            },
+            {
+              "text": "D'accord, Maman. Doucement dans l'escalier. Je suis là.",
+              "next": "sumner"
+            }
+          ]
+        },
+        "day": {
+          "ending": "Équipe de jour",
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "Pam est là. elle m'a regardée une seconde et elle a mis mes clés de voiture dans son sac"
+            },
+            {
+              "from": "Gail",
+              "text": "je me souviens presque de rien des dernières heures. je me souviens de ta voix. c'est à peu près tout"
+            },
+            {
+              "from": "Toby",
+              "text": "Ça va ? Vraiment ?"
+            },
+            {
+              "from": "Gail",
+              "text": "ça va. Pam me ramène. Gary pourra me virer lundi s'il veut"
+            },
+            {
+              "from": "Gail",
+              "text": "elle a d'abord ouvert le journal des appels, pour savoir ce que j'avais fait sur les lignes"
+            },
+            {
+              "from": "Gail",
+              "text": "4 h 12. appel sortant sur la ligne 1. vers notre ancien numéro. la maison de Sumner. 11 minutes"
+            },
+            {
+              "from": "Gail",
+              "text": "ce numéro n'existe plus depuis 11 ans, Toby. elle l'a écouté. c'est juste moi. qui parle doucement, puis qui s'arrête, comme si quelqu'un répondait"
+            },
+            {
+              "from": "Gail",
+              "text": "il est dans le journal mardi aussi. et mercredi. 4 h 12 à chaque fois. j'ai pris aucun cachet ces deux nuits-là. je travaillais."
+            }
+          ]
+        },
+        "said": {
+          "ending": "Ce qu'elle a dit",
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "Parce que Gary avait dit que si je passais cette porte, c'était pas la peine de revenir."
+            },
+            {
+              "from": "Gail",
+              "text": "Alors j'ai posé le téléphone à l'envers sur le bureau, ma puce. Et j'ai répondu aux autres lignes."
+            },
+            {
+              "from": "Gail",
+              "text": "Tu as pleuré dans ce téléphone pendant une heure. Je t'entendais entre deux appels. Puis tu t'es arrêté, et je me suis dit que tu t'étais endormi."
+            },
+            {
+              "from": "Gail",
+              "text": "Je n'ai jamais chanté. Pas une seule chanson."
+            },
+            {
+              "from": "Gail",
+              "silence": 5
+            },
+            {
+              "from": "Gail",
+              "text": "pardon mon chéri, j'ai décroché une seconde. il est quelle heure ? j'ai raté quelque chose"
+            },
+            {
+              "from": "Gail",
+              "text": "t'es bien silencieux. tu te souviens de la nuit avec Mrs. Deane ? tu t'étais endormi au téléphone et je t'ai chanté la chanson du bateau jusqu'au matin. j'aurais jamais posé ce téléphone. pour rien au monde"
+            }
+          ]
+        },
+        "sumner": {
+          "ending": "Sumner Street",
+          "messages": [
+            {
+              "from": "Gail",
+              "silence": 6
+            },
+            {
+              "from": "Toby",
+              "text": "Maman ?"
+            },
+            {
+              "from": "Gail",
+              "text": "toby. je suis dans une allée. le moteur tourne. je suis en chaussettes"
+            },
+            {
+              "from": "Gail",
+              "text": "c'est la vieille maison de Sumner. elle est grise maintenant. avant elle était bleue"
+            },
+            {
+              "from": "Gail",
+              "text": "le tableau de bord dit 4 h 51. ça fait 26 miles et je me souviens d'aucun"
+            },
+            {
+              "from": "Toby",
+              "text": "T'es blessée ? La voiture, ça va ?"
+            },
+            {
+              "from": "Gail",
+              "text": "je sais pas. j'ai peur de sortir regarder l'avant"
+            },
+            {
+              "from": "Gail",
+              "text": "une lumière vient de s'allumer en haut. ton ancienne chambre. quelqu'un est debout à la fenêtre. il me regarde d'en haut"
+            }
+          ]
+        },
+        "halfway": {
+          "ending": "Au milieu de l'escalier",
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "ok. je suis assise. dos contre la porte. j'entends les lignes sonner là-haut et basculer, l'une après l'autre"
+            },
+            {
+              "from": "Gail",
+              "text": "parle-moi. raconte-moi la chimie orga. je m'en fiche de pas comprendre un mot"
+            },
+            {
+              "from": "Toby",
+              "text": "Le carbone veut toujours quatre liaisons. Il s'accroche à n'importe quoi pour les avoir."
+            },
+            {
+              "from": "Gail",
+              "text": "ça va, mon chéri. j'ai juste froid. continue"
+            },
+            {
+              "from": "Gail",
+              "text": "Ma puce, ça fait longtemps que tu devrais être couché. Maman est là, dans l'escalier."
+            },
+            {
+              "from": "Toby",
+              "text": "Maman."
+            },
+            {
+              "from": "Gail",
+              "text": "quoi ? j'ai pas écrit ça. Toby, il est 4 h 02. Pam arrive qu'à 5 h 30. arrête pas de m'écrire. pas une seconde"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Gail",
+          "text": "Mrs. Deane est rentrée chez elle ? Tu es au lit ?",
+          "deleted": 2
+        },
+        {
+          "from": "Toby",
+          "text": "Maman ? Mrs. Deane ?? Tu viens d'effacer quoi ?"
+        },
+        {
+          "from": "Gail",
+          "text": "message parti dans la poche, pardon mon chéri. ça fait des années que j'ai pas dit ce nom. pourquoi t'es debout"
+        },
+        {
+          "from": "Toby",
+          "text": "Partiel de chimie orga à 8 h. Ici il est minuit. Et TOI, pourquoi t'es au boulot ? T'étais en repos ce soir. Tu allais enfin dormir."
+        },
+        {
+          "from": "Gail",
+          "text": "Gary a appelé à 21 h 30. Shayla a démissionné, donc me voilà chez Lamplight. peux pas parler, le casque est ouvert et tout ce qui se dit dans la pièce est enregistré"
+        },
+        {
+          "from": "Toby",
+          "text": "Ça fait toutes les nuits depuis lundi."
+        },
+        {
+          "from": "Gail",
+          "text": "bizarre ce soir quand même. Harrow Court vient d'appeler. les appartements en face de notre parking. la dame du 4C"
+        },
+        {
+          "from": "Gail",
+          "text": "elle dit qu'une femme est debout à notre fenêtre depuis 20 minutes. elle bouge pas. elle fixe son immeuble. je suis toute seule ici"
+        },
+        {
+          "from": "Toby",
+          "text": "Ta localisation dit Lamplight. Je t'ai écrit deux fois. T'as jamais répondu."
+        },
+        {
+          "from": "Gail",
+          "text": "ah bon ? tiens. y a une tasse de café sur le rebord de la fenêtre. ma tasse. pleine et glacée. je me souviens pas de l'avoir faite"
+        },
+        {
+          "from": "Toby",
+          "text": "Maman. T'as pris un de tes somnifères ce soir ?"
+        },
+        {
+          "from": "Gail",
+          "text": "un entier, avant l'appel de Gary. je croyais avoir toute la nuit"
+        },
+        {
+          "from": "Toby",
+          "text": "Je lis la notice là. Les gens se lèvent, passent des appels, conduisent même, et ne s'en souviennent pas. C'est écrit de les réveiller doucement. Ils se réveillent paniqués."
+        },
+        {
+          "from": "Gail",
+          "text": "MAINTENANT je suis bien réveillée. et je dis rien à Gary. l'an dernier il a viré une fille qui s'était assoupie pendant sa pause. ce boulot c'est tes frais de fac, mon chéri. Pam ouvre à 7 h, je dois juste tenir jusqu'à 7 h"
+        },
+        {
+          "from": "Toby",
+          "text": "Appelle Gary. Dis-lui pour le cachet et qu'il envoie quelqu'un."
+        },
+        {
+          "from": "Gail",
+          "text": "ok. je l'ai appelé. il a dit un mot que j'écrirai pas à mon propre fils"
+        },
+        {
+          "from": "Gail",
+          "text": "il est chez sa fille, à deux heures de route. Pam vient plus tôt, à 5 h 30. je dois toucher à aucune ligne. tout bascule sur la messagerie"
+        },
+        {
+          "from": "Toby",
+          "text": "Bien. Maintenant tu restes assise. Écris-moi toutes les deux minutes. N'importe quoi."
+        },
+        {
+          "from": "Gail",
+          "text": "3 h 33. toujours là. va réviser"
+        },
+        {
+          "from": "Gail",
+          "call": "missed"
+        },
+        {
+          "from": "Toby",
+          "text": "Maman ? Tu viens de m'appeler. Mon coloc dort."
+        },
+        {
+          "from": "Gail",
+          "text": "Mon trésor, Mrs. Deane est rentrée chez elle, hein ? Tu as appelé Maman au travail. Tu es tout seul. Je prends mon manteau."
+        },
+        {
+          "from": "Toby",
+          "text": "Encore Mrs. Deane ? Maman, j'avais 8 ans."
+        },
+        {
+          "from": "Toby",
+          "text": "Maman, réveille-toi. J'ai 20 ans. Tu dors au boulot."
+        },
+        {
+          "from": "Gail",
+          "text": "c'est qui"
+        },
+        {
+          "from": "Gail",
+          "text": "Ne me parle pas sur ce ton. Où est mon petit ?"
+        },
+        {
+          "from": "Toby",
+          "text": "Maman. C'est Toby. Regarde la date sur ton téléphone."
+        },
+        {
+          "from": "Gail",
+          "text": "toby ?? pourquoi je suis dans l'escalier de service"
+        },
+        {
+          "from": "Gail",
+          "text": "j'ai mes clés de voiture dans la main. la porte s'est refermée derrière moi et mon badge est resté en haut sur mon bureau"
+        },
+        {
+          "from": "Gail",
+          "text": "il fait glacial ici, mon chéri. je suis tellement fatiguée que je pourrais m'allonger sur les marches"
+        },
+        {
+          "from": "Toby",
+          "text": "Va t'asseoir dans ta voiture. Verrouille et mets le chauffage. Mais roule pas."
+        },
+        {
+          "from": "Gail",
+          "silence": 6
+        },
+        {
+          "from": "Toby",
+          "text": "Maman ?"
+        },
+        {
+          "from": "Gail",
+          "text": "toby. je suis dans une allée. le moteur tourne. je suis en chaussettes"
+        },
+        {
+          "from": "Gail",
+          "text": "c'est la vieille maison de Sumner. elle est grise maintenant. avant elle était bleue"
+        },
+        {
+          "from": "Gail",
+          "text": "le tableau de bord dit 4 h 51. ça fait 26 miles et je me souviens d'aucun"
+        },
+        {
+          "from": "Toby",
+          "text": "T'es blessée ? La voiture, ça va ?"
+        },
+        {
+          "from": "Gail",
+          "text": "je sais pas. j'ai peur de sortir regarder l'avant"
+        },
+        {
+          "from": "Gail",
+          "text": "une lumière vient de s'allumer en haut. ton ancienne chambre. quelqu'un est debout à la fenêtre. il me regarde d'en haut"
+        }
+      ]
+    }
+  ]
+}

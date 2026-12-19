@@ -1,0 +1,611 @@
+{
+  "id": "still-awake",
+  "title": "Still Awake",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 4,
+  "description": "Gail has answered the night phones at Lamplight for twelve years, and she has never once fallen asleep on shift. At 3 a.m. a tenant in the apartments across the parking lot calls to complain about the woman who has been standing in Lamplight's window for twenty minutes, staring at her building. Gail is the only one there.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Lamplight Answering Service picks up the after-hours calls for forty small businesses in Carrow, Ohio: plumbers, landlords, a locksmith, a tow yard. It runs out of a two-desk office over a closed hardware store, and Gail has worked the overnight there for twelve years. Her son Toby is a sophomore in Arizona now, three hours behind, up late before an exam.",
+      "left": "Gail",
+      "right": "Toby",
+      "wallpaper": [
+        "phone",
+        "moon",
+        "coffee",
+        "pill"
+      ],
+      "wallpaperEndings": {
+        "day": [
+          "clock",
+          "lamp"
+        ],
+        "said": [
+          "heart",
+          "music"
+        ],
+        "sumner": [
+          "car",
+          "house"
+        ],
+        "halfway": [
+          "stairs",
+          "lock"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "Did Mrs. Deane go home? Are you in bed?",
+              "deleted": 2
+            },
+            {
+              "from": "Toby",
+              "text": "Mom? Mrs. Deane?? What did you just delete?"
+            },
+            {
+              "from": "Gail",
+              "text": "pocket text, sorry hon. haven't said that name in years. why are you up"
+            },
+            {
+              "from": "Toby",
+              "text": "Orgo midterm at 8. It's midnight here. Why are YOU at work? You were off tonight. You were finally going to sleep."
+            },
+            {
+              "from": "Gail",
+              "text": "Gary called at 9:30. Shayla quit, so here I am at Lamplight. can't talk, the headset's open and everything in this room gets recorded"
+            },
+            {
+              "from": "Toby",
+              "text": "That's every night since Monday."
+            },
+            {
+              "from": "Gail",
+              "text": "weird one though. Harrow Court just called. the apartments across our lot. the lady in 4C"
+            },
+            {
+              "from": "Gail",
+              "text": "she says a woman's been standing in our window for 20 minutes. not moving. just staring at her building. I'm the only one here"
+            },
+            {
+              "from": "Toby",
+              "text": "Your location says Lamplight. I texted you twice. You never answered."
+            },
+            {
+              "from": "Gail",
+              "text": "you did? huh. there's a cup of coffee on the windowsill. my mug. full and stone cold. I don't remember making it"
+            },
+            {
+              "from": "Toby",
+              "text": "Mom. Did you take one of your sleeping pills tonight?"
+            },
+            {
+              "from": "Gail",
+              "text": "a whole one, before Gary called. I thought I had all night"
+            },
+            {
+              "from": "Toby",
+              "text": "I'm reading the label info right now. People walk around, make calls, even drive, and don't remember. It says wake them gently. They come out of it scared."
+            },
+            {
+              "from": "Gail",
+              "text": "I'm wide awake NOW. and I'm not telling Gary. he fired a girl last year for nodding off on her break. this job is your tuition, hon. Pam opens at 7, I just have to make it to 7"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Call Gary. Tell him about the pill and get somebody in there.",
+              "next": "gary"
+            },
+            {
+              "text": "Don't tell him. Stay on with me. I'll keep you awake.",
+              "next": "stay"
+            }
+          ]
+        },
+        "gary": {
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "ok. called him. he said a word I'm not typing to my own son"
+            },
+            {
+              "from": "Gail",
+              "text": "he's at his daughter's, two hours away. Pam's coming in early, 5:30. I'm not to touch a line. everything rolls to voicemail"
+            },
+            {
+              "from": "Toby",
+              "text": "Good. Now just sit. Text me every two minutes. Anything."
+            },
+            {
+              "from": "Gail",
+              "text": "3:33. still here. go study"
+            },
+            {
+              "from": "Gail",
+              "call": "missed"
+            },
+            {
+              "from": "Toby",
+              "text": "Mom? You just called me. My roommate's asleep."
+            },
+            {
+              "from": "Gail",
+              "text": "Sweetheart, Mrs. Deane went home, didn't she? You called Mommy at work. You're all by yourself. I'm getting my coat."
+            },
+            {
+              "from": "Toby",
+              "text": "Mrs. Deane again? Mom, I was 8."
+            }
+          ],
+          "choices": [
+            {
+              "text": "I'm in bed, Mommy. I'm okay. Stay at work.",
+              "next": "bug"
+            },
+            {
+              "text": "Mom, wake up. I'm 20. You're asleep at work.",
+              "next": "wake"
+            }
+          ]
+        },
+        "stay": {
+          "messages": [
+            {
+              "from": "Toby",
+              "text": "Then I'm your night shift. Tell me three things you can see."
+            },
+            {
+              "from": "Gail",
+              "text": "my headset. Shayla's dead cactus. the window. 4C's light is on and she's standing in it. looking right at me"
+            },
+            {
+              "from": "Toby",
+              "text": "Close the blinds. What's in Gary's office?"
+            },
+            {
+              "from": "Gail",
+              "text": "blinds shut. the lockbox where we keep the clients' spare keys. it locks itself when you close it. the code's on a sticky under his keyboard, everybody knows"
+            },
+            {
+              "from": "Gail",
+              "text": "line 4. brb. 3:20"
+            },
+            {
+              "from": "Gail",
+              "text": "Sweetheart, Mrs. Deane went home, didn't she? You called Mommy at work. I should have come home that night. I'm coming now."
+            },
+            {
+              "from": "Toby",
+              "text": "Mrs. Deane again? Mom, I was 8."
+            },
+            {
+              "from": "Gail",
+              "text": "I've got my keys, Bug. Half an hour."
+            }
+          ],
+          "choices": [
+            {
+              "text": "I'm in bed, Mommy. I'm okay. Stay at work.",
+              "next": "bug"
+            },
+            {
+              "text": "Mom, put your keys in Gary's lockbox. Right now.",
+              "next": "keys"
+            }
+          ]
+        },
+        "bug": {
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "Good boy. Did you eat the crackers I left you?"
+            },
+            {
+              "from": "Gail",
+              "text": "I can hear you've been crying. You've got the hiccups again."
+            },
+            {
+              "from": "Gail",
+              "text": "Okay. Mommy's putting her keys down. Mommy's sitting down."
+            },
+            {
+              "from": "Toby",
+              "text": "Will you sing the boat song? Like that night?"
+            },
+            {
+              "from": "Gail",
+              "text": "The little boat that always comes back. I'll call you and sing it, Bug. You pick up."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Okay. Call me. I'll hum along.",
+              "next": "day"
+            },
+            {
+              "text": "Mommy, why didn't you come home that night?",
+              "next": "said"
+            }
+          ]
+        },
+        "wake": {
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "who is this"
+            },
+            {
+              "from": "Gail",
+              "text": "Don't you talk to me like that. Where's my boy?"
+            },
+            {
+              "from": "Toby",
+              "text": "Mom. It's Toby. Look at the date on your phone."
+            },
+            {
+              "from": "Gail",
+              "text": "toby?? why am I in the back stairwell"
+            },
+            {
+              "from": "Gail",
+              "text": "I've got my car keys in my hand. the door locked behind me and my badge is up on my desk"
+            },
+            {
+              "from": "Gail",
+              "text": "it's freezing in here, hon. I'm so tired I could lie down right on these steps"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Go sit in your car. Lock it and run the heat. Just don't drive.",
+              "next": "sumner"
+            },
+            {
+              "text": "Stay on the steps. Keep texting me till Pam gets there.",
+              "next": "halfway"
+            }
+          ]
+        },
+        "keys": {
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "Mommy put the keys in the box. It went click."
+            },
+            {
+              "from": "Toby",
+              "text": "Good. Now go sit at your desk, okay?"
+            },
+            {
+              "from": "Gail",
+              "text": "Mommy knows where the numbers are. Click. Got them."
+            },
+            {
+              "from": "Gail",
+              "text": "I'm on the back stairs, Bug. Don't be scared."
+            },
+            {
+              "from": "Gail",
+              "text": "Keep talking to me while I drive. Like you did on the phone that night."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Mom, I'm calling you. Pick up.",
+              "next": "day"
+            },
+            {
+              "text": "Okay, Mommy. Go slow on the stairs. I'm right here.",
+              "next": "sumner"
+            }
+          ]
+        },
+        "day": {
+          "ending": "Day Shift",
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "Pam's here. she took one look at me and put my car keys in her purse"
+            },
+            {
+              "from": "Gail",
+              "text": "I don't remember most of the last few hours. I remember your voice. that's about it"
+            },
+            {
+              "from": "Toby",
+              "text": "Are you okay? Really?"
+            },
+            {
+              "from": "Gail",
+              "text": "I'm okay. Pam's driving me home. Gary can fire me Monday if he wants"
+            },
+            {
+              "from": "Gail",
+              "text": "she pulled up the call log first, so we'd know what I did on the lines"
+            },
+            {
+              "from": "Gail",
+              "text": "4:12. outgoing call on line 1. to our old number. the house on Sumner. 11 minutes"
+            },
+            {
+              "from": "Gail",
+              "text": "that number's been dead for 11 years, Toby. she played it. it's just me. talking soft, then stopping, like somebody's answering"
+            },
+            {
+              "from": "Gail",
+              "text": "it's on the log Tuesday too. and Wednesday. 4:12 every time. I didn't take a pill either night. I was working."
+            }
+          ]
+        },
+        "said": {
+          "ending": "What She Said",
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "Because Gary said if I walked out that door I didn't need to come back."
+            },
+            {
+              "from": "Gail",
+              "text": "So I put the phone face down on the desk, Bug. And I answered the other lines."
+            },
+            {
+              "from": "Gail",
+              "text": "You cried into that phone for an hour. I could hear you between calls. Then you stopped, and I told myself you fell asleep."
+            },
+            {
+              "from": "Gail",
+              "text": "I never sang. Not one song."
+            },
+            {
+              "from": "Gail",
+              "silence": 5
+            },
+            {
+              "from": "Gail",
+              "text": "sorry hon, I zoned out for a sec. what time is it? did I miss anything"
+            },
+            {
+              "from": "Gail",
+              "text": "you're quiet. you remember the night with Mrs. Deane? you fell asleep on the phone and I sang you the boat song till it got light. I'd never have put that phone down. not for anything"
+            }
+          ]
+        },
+        "sumner": {
+          "ending": "Sumner Street",
+          "messages": [
+            {
+              "from": "Gail",
+              "silence": 6
+            },
+            {
+              "from": "Toby",
+              "text": "Mom?"
+            },
+            {
+              "from": "Gail",
+              "text": "toby. I'm in a driveway. the engine's running. I'm in my socks"
+            },
+            {
+              "from": "Gail",
+              "text": "it's the old house on Sumner. it's gray now. it used to be blue"
+            },
+            {
+              "from": "Gail",
+              "text": "the dash says 4:51. that's 26 miles and I don't remember one of them"
+            },
+            {
+              "from": "Toby",
+              "text": "Are you hurt? Is the car okay?"
+            },
+            {
+              "from": "Gail",
+              "text": "I don't know. I'm scared to get out and look at the front"
+            },
+            {
+              "from": "Gail",
+              "text": "a light just came on upstairs. your old room. somebody's standing in the window. just looking down at me"
+            }
+          ]
+        },
+        "halfway": {
+          "ending": "Halfway Down",
+          "messages": [
+            {
+              "from": "Gail",
+              "text": "ok. I'm sitting. back against the door. I can hear the lines ringing up there and rolling over, one after another"
+            },
+            {
+              "from": "Gail",
+              "text": "talk to me. tell me about orgo. I don't care if I understand a word"
+            },
+            {
+              "from": "Toby",
+              "text": "Carbon always wants four bonds. It'll grab onto anything to get them."
+            },
+            {
+              "from": "Gail",
+              "text": "I'm fine, hon. just cold. keep going"
+            },
+            {
+              "from": "Gail",
+              "text": "Bug, it's way past your bedtime. Mommy's right here on the stairs."
+            },
+            {
+              "from": "Toby",
+              "text": "Mom."
+            },
+            {
+              "from": "Gail",
+              "text": "what? I didn't write that. Toby, it's 4:02. Pam's not here till 5:30. don't you stop texting me. not for one second"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Gail",
+          "text": "Did Mrs. Deane go home? Are you in bed?",
+          "deleted": 2
+        },
+        {
+          "from": "Toby",
+          "text": "Mom? Mrs. Deane?? What did you just delete?"
+        },
+        {
+          "from": "Gail",
+          "text": "pocket text, sorry hon. haven't said that name in years. why are you up"
+        },
+        {
+          "from": "Toby",
+          "text": "Orgo midterm at 8. It's midnight here. Why are YOU at work? You were off tonight. You were finally going to sleep."
+        },
+        {
+          "from": "Gail",
+          "text": "Gary called at 9:30. Shayla quit, so here I am at Lamplight. can't talk, the headset's open and everything in this room gets recorded"
+        },
+        {
+          "from": "Toby",
+          "text": "That's every night since Monday."
+        },
+        {
+          "from": "Gail",
+          "text": "weird one though. Harrow Court just called. the apartments across our lot. the lady in 4C"
+        },
+        {
+          "from": "Gail",
+          "text": "she says a woman's been standing in our window for 20 minutes. not moving. just staring at her building. I'm the only one here"
+        },
+        {
+          "from": "Toby",
+          "text": "Your location says Lamplight. I texted you twice. You never answered."
+        },
+        {
+          "from": "Gail",
+          "text": "you did? huh. there's a cup of coffee on the windowsill. my mug. full and stone cold. I don't remember making it"
+        },
+        {
+          "from": "Toby",
+          "text": "Mom. Did you take one of your sleeping pills tonight?"
+        },
+        {
+          "from": "Gail",
+          "text": "a whole one, before Gary called. I thought I had all night"
+        },
+        {
+          "from": "Toby",
+          "text": "I'm reading the label info right now. People walk around, make calls, even drive, and don't remember. It says wake them gently. They come out of it scared."
+        },
+        {
+          "from": "Gail",
+          "text": "I'm wide awake NOW. and I'm not telling Gary. he fired a girl last year for nodding off on her break. this job is your tuition, hon. Pam opens at 7, I just have to make it to 7"
+        },
+        {
+          "from": "Toby",
+          "text": "Call Gary. Tell him about the pill and get somebody in there."
+        },
+        {
+          "from": "Gail",
+          "text": "ok. called him. he said a word I'm not typing to my own son"
+        },
+        {
+          "from": "Gail",
+          "text": "he's at his daughter's, two hours away. Pam's coming in early, 5:30. I'm not to touch a line. everything rolls to voicemail"
+        },
+        {
+          "from": "Toby",
+          "text": "Good. Now just sit. Text me every two minutes. Anything."
+        },
+        {
+          "from": "Gail",
+          "text": "3:33. still here. go study"
+        },
+        {
+          "from": "Gail",
+          "call": "missed"
+        },
+        {
+          "from": "Toby",
+          "text": "Mom? You just called me. My roommate's asleep."
+        },
+        {
+          "from": "Gail",
+          "text": "Sweetheart, Mrs. Deane went home, didn't she? You called Mommy at work. You're all by yourself. I'm getting my coat."
+        },
+        {
+          "from": "Toby",
+          "text": "Mrs. Deane again? Mom, I was 8."
+        },
+        {
+          "from": "Toby",
+          "text": "Mom, wake up. I'm 20. You're asleep at work."
+        },
+        {
+          "from": "Gail",
+          "text": "who is this"
+        },
+        {
+          "from": "Gail",
+          "text": "Don't you talk to me like that. Where's my boy?"
+        },
+        {
+          "from": "Toby",
+          "text": "Mom. It's Toby. Look at the date on your phone."
+        },
+        {
+          "from": "Gail",
+          "text": "toby?? why am I in the back stairwell"
+        },
+        {
+          "from": "Gail",
+          "text": "I've got my car keys in my hand. the door locked behind me and my badge is up on my desk"
+        },
+        {
+          "from": "Gail",
+          "text": "it's freezing in here, hon. I'm so tired I could lie down right on these steps"
+        },
+        {
+          "from": "Toby",
+          "text": "Go sit in your car. Lock it and run the heat. Just don't drive."
+        },
+        {
+          "from": "Gail",
+          "silence": 6
+        },
+        {
+          "from": "Toby",
+          "text": "Mom?"
+        },
+        {
+          "from": "Gail",
+          "text": "toby. I'm in a driveway. the engine's running. I'm in my socks"
+        },
+        {
+          "from": "Gail",
+          "text": "it's the old house on Sumner. it's gray now. it used to be blue"
+        },
+        {
+          "from": "Gail",
+          "text": "the dash says 4:51. that's 26 miles and I don't remember one of them"
+        },
+        {
+          "from": "Toby",
+          "text": "Are you hurt? Is the car okay?"
+        },
+        {
+          "from": "Gail",
+          "text": "I don't know. I'm scared to get out and look at the front"
+        },
+        {
+          "from": "Gail",
+          "text": "a light just came on upstairs. your old room. somebody's standing in the window. just looking down at me"
+        }
+      ]
+    }
+  ]
+}

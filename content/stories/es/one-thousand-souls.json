@@ -1,0 +1,1082 @@
+{
+  "id": "one-thousand-souls",
+  "title": "Mil almas",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 2,
+  "description": "Todo el mundo en Ellery, Missouri, se acuerda de Ida Wainwright. Ella plantó los árboles de Judas de Front Street, le llevaba un pay a cada bebé recién nacido, y alguien todavía siembra tomates en su terreno cada abril. La nueva secretaria del ayuntamiento no encuentra ni un solo registro de que haya nacido.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Desde 1931, Ellery, Missouri, tiene el mismo letrero a la entrada del pueblo: Pob. 1.000. Juno Ferris aceptó el puesto de secretaria del ayuntamiento en marzo; el secretario anterior se había ido en octubre sin decirle nada a nadie, y lo primero que le pidió el concejo fue un folleto para el centenario del pueblo. El viernes escribió a la línea Pregúntale a un Archivista del archivo estatal sobre el censo de 1950, y el archivista que le contestó, Desmond, le dio su celular.",
+      "left": "Juno",
+      "right": "Desmond",
+      "wallpaper": [
+        "document",
+        "flower",
+        "lock",
+        "moon"
+      ],
+      "wallpaperEndings": {
+        "found": [
+          "chair",
+          "glasses"
+        ],
+        "notspoken": [
+          "door",
+          "question"
+        ],
+        "girl": [
+          "hat",
+          "rose"
+        ],
+        "flag": [
+          "mailbox",
+          "envelope"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "todo el mundo en este pueblo se acuerda de una mujer que nunca nació. aparece Ida Wainwright en las hojas del censo de 1950 de Ellery? sí o no"
+            },
+            {
+              "from": "Desmond",
+              "text": "Buenas noches a usted también. Es sábado en la noche. No. Revisé a las 604 personas dos veces. Ninguna Wainwright."
+            },
+            {
+              "from": "Juno",
+              "text": "¿¿604?? el letrero a la entrada del pueblo dice Pob. 1.000. todos los informes del pueblo desde 1931 dicen 1.000"
+            },
+            {
+              "from": "Desmond",
+              "text": "Los pueblos redondean. No por cuatrocientos."
+            },
+            {
+              "from": "Juno",
+              "text": "y Ida. ella plantó todos los árboles de Judas de Front Street. Vern, el de la ferretería, dice que le enseñó a amarrar una mosca de pesca cuando tenía seis años"
+            },
+            {
+              "from": "Juno",
+              "text": "tiene una placa en una banca de la First Baptist. tiene lápida. y esta semana alguien sembró plantitas de tomate en su terreno de Front Street"
+            },
+            {
+              "from": "Desmond",
+              "text": "¿Quién lo siembra? ¿De quién es según el condado?"
+            },
+            {
+              "from": "Juno",
+              "text": "según el condado es terreno del pueblo desde 1931. así que le pregunté a Lorna. es la alcaldesa. dijo 'de Ida.' y luego no se rio"
+            },
+            {
+              "from": "Juno",
+              "text": "ok. Ned, el secretario de antes. nunca lo conocí. mi primera mañana había un mensaje de voz de él en la línea de la oficina. la combinación de la caja fuerte. luego 'Lo siento, Juno.' nunca la había abierto. acabo de hacerlo"
+            },
+            {
+              "from": "Juno",
+              "text": "un solo libro adentro. Padrón de Residentes, Pueblo de Ellery. de 1931 a hoy. cinco letras distintas. 999 nombres, y una línea vacía hasta abajo con el número 1.000"
+            },
+            {
+              "from": "Juno",
+              "text": "algunas líneas tienen una o chiquita a lápiz en el margen. la de Ida tiene"
+            },
+            {
+              "from": "Desmond",
+              "text": "Léame cinco con o."
+            },
+            {
+              "from": "Juno",
+              "text": "Ida Wainwright. Abel Belk. Clara Belk. Henry Orme. Sadie Orme"
+            },
+            {
+              "from": "Desmond",
+              "text": "Ninguno está en las hojas de 1950. Le apuesto una comida a que son 396 oes."
+            },
+            {
+              "from": "Juno",
+              "text": "contando. Desmond, se acaba de prender la luz del porche de Lorna. vive justo enfrente del ayuntamiento, cruzando Main. puede ver mi ventana"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Tómele foto a cada página y mándemelas. Ya, antes de que llegue alguien.",
+              "next": "photos"
+            },
+            {
+              "text": "Devuélvalo. Cierre la caja, apague la luz, salga como si nada.",
+              "next": "back"
+            }
+          ]
+        },
+        "photos": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ok. celular boca arriba en el escritorio. página por página"
+            },
+            {
+              "from": "Juno",
+              "text": "la primera página no son nombres. está escrita a máquina y pegada"
+            },
+            {
+              "from": "Juno",
+              "text": "'Del testamento de Josiah Wick, 1926. El Fondo Wick pagará al Pueblo de Ellery cada año, mientras Ellery siga siendo un pueblo de mil almas, según jure su Secretario.'"
+            },
+            {
+              "from": "Desmond",
+              "text": "Y el aserradero Wick cerró en 1930. Está en la historia del condado. La mitad del pueblo se fue en menos de un año."
+            },
+            {
+              "from": "Juno",
+              "text": "o sea que en 1931 el secretario nomás se los quedó. en papel"
+            },
+            {
+              "from": "Juno",
+              "text": "y el secretario jura el conteo la mañana después del Founders' Day. esa soy yo. en 14 días"
+            },
+            {
+              "from": "Juno",
+              "text": "ya le van llegando las páginas. alguien viene por la escalera. no es Lorna, Lorna está mal de la rodilla"
+            },
+            {
+              "from": "Juno",
+              "text": "es Vern. está en la puerta. está mirando el padrón en mi escritorio"
+            },
+            {
+              "from": "Juno",
+              "text": "dice 'ah, qué bien. nos encontraste'"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Pregúntele por Ida. Así, directo. ¿Quién era?",
+              "next": "found"
+            },
+            {
+              "text": "Pregúntele por qué renunció Ned de verdad.",
+              "next": "notspoken"
+            }
+          ]
+        },
+        "back": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "caja cerrada. luz apagada. salgo por la puerta de un lado"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna está en su porche en bata. me saludó con la mano. la saludé"
+            },
+            {
+              "from": "Juno",
+              "text": "me gritó '¿encontraste algo bueno para el folleto?' le dije que mucho sobre Ida"
+            },
+            {
+              "from": "Juno",
+              "text": "dijo 'esa es mi niña.' no sé a quién se refería"
+            },
+            {
+              "from": "Desmond",
+              "text": "¿Adónde va?"
+            },
+            {
+              "from": "Juno",
+              "text": "a Front Street. el terreno de Ida está a dos cuadras. quiero ver quién lo siembra"
+            },
+            {
+              "from": "Juno",
+              "text": "ya casi está oscuro. las ranitas hacen un ruidazo. los árboles de Judas están en flor a lo largo de toda la calle"
+            },
+            {
+              "from": "Juno",
+              "text": "hay alguien en el terreno. una mujer con sombrero de paja, hincada, sembrando plantitas de tomate en fila"
+            },
+            {
+              "from": "Juno",
+              "text": "está de espaldas a mí"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Salúdela. Pregúntele cómo se llama.",
+              "next": "girl"
+            },
+            {
+              "text": "No. Quédese atrás y mire adónde va.",
+              "next": "flag"
+            }
+          ]
+        },
+        "found": {
+          "ending": "Nos encontraste",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "le pregunté. quién era Ida Wainwright"
+            },
+            {
+              "from": "Juno",
+              "text": "se sentó en la silla vieja de Ned como si le dolieran los pies. dijo que ella le enseñó a amarrar una mosca junto al estanque del molino cuando tenía seis años, y que sus manos olían a mata de tomate"
+            },
+            {
+              "from": "Juno",
+              "text": "luego dijo 'mi mamá me lo empezó a contar cuando yo tenía seis. llevo 80 años contándolo.'"
+            },
+            {
+              "from": "Desmond",
+              "text": "O sea que sabe que es inventada."
+            },
+            {
+              "from": "Juno",
+              "text": "sabe. no dijo nada más. nomás se le llenaron los ojos de lágrimas"
+            },
+            {
+              "from": "Juno",
+              "text": "dijo que el concejo se reúne el jueves. 'ellos lo cuentan mejor que yo'"
+            },
+            {
+              "from": "Juno",
+              "text": "le dio palmaditas al padrón como si fuera un perro y dijo 'te va a caer bien quien hagas. siempre nos pasa'"
+            },
+            {
+              "from": "Juno",
+              "text": "luego vio mi celular encima de las páginas. dijo 'así que alguien en el estado tiene fotos.' y luego, muy amable, 'Lorna va a querer su nombre'"
+            }
+          ]
+        },
+        "notspoken": {
+          "ending": "De eso no se habla",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "le pregunté por qué renunció Ned de verdad"
+            },
+            {
+              "from": "Juno",
+              "text": "me miró directo y dijo '¿quién?'"
+            },
+            {
+              "from": "Juno",
+              "text": "le dije Ned Loomis. secretario por 22 años. su nombre estaba en la puerta de la oficina. hay un rectángulo limpio en el vidrio donde alguien lo raspó"
+            },
+            {
+              "from": "Juno",
+              "text": "dijo 'nunca ha habido un secretario con ese nombre, mija. tuviste un día largo.' y lo dijo con cariño. con tanto cariño"
+            },
+            {
+              "from": "Desmond",
+              "text": "Ned Loomis firmó todos los informes del pueblo de Ellery de 2003 a 2025. Los tengo enfrente."
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond. la línea de Ned en el padrón. está tachada. una raya limpia de tinta. con fecha de octubre pasado"
+            },
+            {
+              "from": "Juno",
+              "text": "Vern dice que el concejo se reúne el jueves y que debería ir. dice que voy a querer oírlo de ellos"
+            },
+            {
+              "from": "Juno",
+              "text": "al salir señaló con la cabeza mi celular sobre el padrón. 'alguien en el estado ya tiene fotos, mija. Lorna va a querer su nombre'"
+            }
+          ]
+        },
+        "girl": {
+          "ending": "Esa es mi niña",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "le dije hola. le dije soy Juno, la nueva secretaria. usted es la que siembra el terreno de Ida"
+            },
+            {
+              "from": "Juno",
+              "text": "dijo 'cada primavera.' no se volteó"
+            },
+            {
+              "from": "Juno",
+              "text": "dijo 'lo devolviste. buena niña. vas a escribir a alguien en tu primer mayo. Lorna te va a decir. no le hace daño a nadie'"
+            },
+            {
+              "from": "Juno",
+              "silence": 4
+            },
+            {
+              "from": "Desmond",
+              "text": "¿Juno? ¿Quién es?"
+            },
+            {
+              "from": "Juno",
+              "text": "se paró, se sacudió las rodillas y se fue por el callejón. el sombrero le tapaba toda la cara. camina como Lorna. la rodilla mala"
+            },
+            {
+              "from": "Juno",
+              "text": "pero desde aquí veo el porche de Lorna, allá arriba en Main. sigue ahí. en bata. saludándome"
+            }
+          ]
+        },
+        "flag": {
+          "ending": "Bandera arriba",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "estoy detrás del árbol de Judas de la esquina. no me puede ver"
+            },
+            {
+              "from": "Juno",
+              "text": "ya terminó. fue al buzón viejo del poste. dice WAINWRIGHT. metió algo y levantó la banderita"
+            },
+            {
+              "from": "Juno",
+              "text": "ahora se va por el callejón. el sombrero le tapa toda la cara"
+            },
+            {
+              "from": "Desmond",
+              "text": "No abra el correo de otra persona. ...Bueno, ábralo."
+            },
+            {
+              "from": "Juno",
+              "text": "está dirigido a mí. Srta. Ferris, Secretaria. a lápiz"
+            },
+            {
+              "from": "Juno",
+              "text": "'Abriste la caja fuerte. Bien, ya es hora. El concejo se reúne el jueves. Trae una pluma que te guste.'"
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond, abrí esa caja fuerte hace 25 minutos"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Juno",
+          "text": "todo el mundo en este pueblo se acuerda de una mujer que nunca nació. aparece Ida Wainwright en las hojas del censo de 1950 de Ellery? sí o no"
+        },
+        {
+          "from": "Desmond",
+          "text": "Buenas noches a usted también. Es sábado en la noche. No. Revisé a las 604 personas dos veces. Ninguna Wainwright."
+        },
+        {
+          "from": "Juno",
+          "text": "¿¿604?? el letrero a la entrada del pueblo dice Pob. 1.000. todos los informes del pueblo desde 1931 dicen 1.000"
+        },
+        {
+          "from": "Desmond",
+          "text": "Los pueblos redondean. No por cuatrocientos."
+        },
+        {
+          "from": "Juno",
+          "text": "y Ida. ella plantó todos los árboles de Judas de Front Street. Vern, el de la ferretería, dice que le enseñó a amarrar una mosca de pesca cuando tenía seis años"
+        },
+        {
+          "from": "Juno",
+          "text": "tiene una placa en una banca de la First Baptist. tiene lápida. y esta semana alguien sembró plantitas de tomate en su terreno de Front Street"
+        },
+        {
+          "from": "Desmond",
+          "text": "¿Quién lo siembra? ¿De quién es según el condado?"
+        },
+        {
+          "from": "Juno",
+          "text": "según el condado es terreno del pueblo desde 1931. así que le pregunté a Lorna. es la alcaldesa. dijo 'de Ida.' y luego no se rio"
+        },
+        {
+          "from": "Juno",
+          "text": "ok. Ned, el secretario de antes. nunca lo conocí. mi primera mañana había un mensaje de voz de él en la línea de la oficina. la combinación de la caja fuerte. luego 'Lo siento, Juno.' nunca la había abierto. acabo de hacerlo"
+        },
+        {
+          "from": "Juno",
+          "text": "un solo libro adentro. Padrón de Residentes, Pueblo de Ellery. de 1931 a hoy. cinco letras distintas. 999 nombres, y una línea vacía hasta abajo con el número 1.000"
+        },
+        {
+          "from": "Juno",
+          "text": "algunas líneas tienen una o chiquita a lápiz en el margen. la de Ida tiene"
+        },
+        {
+          "from": "Desmond",
+          "text": "Léame cinco con o."
+        },
+        {
+          "from": "Juno",
+          "text": "Ida Wainwright. Abel Belk. Clara Belk. Henry Orme. Sadie Orme"
+        },
+        {
+          "from": "Desmond",
+          "text": "Ninguno está en las hojas de 1950. Le apuesto una comida a que son 396 oes."
+        },
+        {
+          "from": "Juno",
+          "text": "contando. Desmond, se acaba de prender la luz del porche de Lorna. vive justo enfrente del ayuntamiento, cruzando Main. puede ver mi ventana"
+        },
+        {
+          "from": "Desmond",
+          "text": "Tómele foto a cada página y mándemelas. Ya, antes de que llegue alguien."
+        },
+        {
+          "from": "Juno",
+          "text": "ok. celular boca arriba en el escritorio. página por página"
+        },
+        {
+          "from": "Juno",
+          "text": "la primera página no son nombres. está escrita a máquina y pegada"
+        },
+        {
+          "from": "Juno",
+          "text": "'Del testamento de Josiah Wick, 1926. El Fondo Wick pagará al Pueblo de Ellery cada año, mientras Ellery siga siendo un pueblo de mil almas, según jure su Secretario.'"
+        },
+        {
+          "from": "Desmond",
+          "text": "Y el aserradero Wick cerró en 1930. Está en la historia del condado. La mitad del pueblo se fue en menos de un año."
+        },
+        {
+          "from": "Juno",
+          "text": "o sea que en 1931 el secretario nomás se los quedó. en papel"
+        },
+        {
+          "from": "Juno",
+          "text": "y el secretario jura el conteo la mañana después del Founders' Day. esa soy yo. en 14 días"
+        },
+        {
+          "from": "Juno",
+          "text": "ya le van llegando las páginas. alguien viene por la escalera. no es Lorna, Lorna está mal de la rodilla"
+        },
+        {
+          "from": "Juno",
+          "text": "es Vern. está en la puerta. está mirando el padrón en mi escritorio"
+        },
+        {
+          "from": "Juno",
+          "text": "dice 'ah, qué bien. nos encontraste'"
+        },
+        {
+          "from": "Desmond",
+          "text": "Pregúntele por Ida. Así, directo. ¿Quién era?"
+        },
+        {
+          "from": "Juno",
+          "text": "le pregunté. quién era Ida Wainwright"
+        },
+        {
+          "from": "Juno",
+          "text": "se sentó en la silla vieja de Ned como si le dolieran los pies. dijo que ella le enseñó a amarrar una mosca junto al estanque del molino cuando tenía seis años, y que sus manos olían a mata de tomate"
+        },
+        {
+          "from": "Juno",
+          "text": "luego dijo 'mi mamá me lo empezó a contar cuando yo tenía seis. llevo 80 años contándolo.'"
+        },
+        {
+          "from": "Desmond",
+          "text": "O sea que sabe que es inventada."
+        },
+        {
+          "from": "Juno",
+          "text": "sabe. no dijo nada más. nomás se le llenaron los ojos de lágrimas"
+        },
+        {
+          "from": "Juno",
+          "text": "dijo que el concejo se reúne el jueves. 'ellos lo cuentan mejor que yo'"
+        },
+        {
+          "from": "Juno",
+          "text": "le dio palmaditas al padrón como si fuera un perro y dijo 'te va a caer bien quien hagas. siempre nos pasa'"
+        },
+        {
+          "from": "Juno",
+          "text": "luego vio mi celular encima de las páginas. dijo 'así que alguien en el estado tiene fotos.' y luego, muy amable, 'Lorna va a querer su nombre'"
+        }
+      ]
+    },
+    {
+      "prologue": "1 de mayo, Founders' Day: una mesa de pays en Main Street, la banda de la escuela, lilas en latas de café en cada porche. El jueves pasado el concejo sentó a Juno y le contó todo. Mañana a las 8 a. m. jura el conteo, y esta noche, por una costumbre tan vieja como el padrón, escribe en él su primera línea.",
+      "left": "Juno",
+      "right": "Desmond",
+      "wallpaper": [
+        "document",
+        "flower",
+        "people",
+        "clock"
+      ],
+      "wallpaperEndings": {
+        "line1001": [
+          "book",
+          "star"
+        ],
+        "nedwho": [
+          "phone",
+          "question"
+        ],
+        "struck": [
+          "door",
+          "nostar"
+        ],
+        "mae": [
+          "coffee",
+          "house"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "está despierto? estoy en el ayuntamiento. el padrón está abierto en mi escritorio. Lorna me dejó una pluma fuente con un listón amarrado"
+            },
+            {
+              "from": "Desmond",
+              "text": "Despierto. ¿Qué tal el Founders' Day?"
+            },
+            {
+              "from": "Juno",
+              "text": "pay. la banda de la escuela. lilas en latas de café en cada porche. Vern me volvió a contar su historia de Ida y volvió a llorar"
+            },
+            {
+              "from": "Desmond",
+              "text": "Dígamelo claro. ¿Qué le contó el concejo el jueves?"
+            },
+            {
+              "from": "Juno",
+              "text": "cada o es una persona que nunca estuvo aquí. ya son 410. cada familia tiene unas cuantas. cuentan sus historias, cuidan sus tumbas, saludan a sus porches. los niños se los aprenden como primos. por eso todos se acuerdan de Ida. 95 años de contarla"
+            },
+            {
+              "from": "Desmond",
+              "text": "Cuatrocientas diez personas con tumba."
+            },
+            {
+              "from": "Juno",
+              "text": "el dinero Wick son 380.000 dólares al año. con eso funcionan la escuela, la biblioteca y la planta de agua. debajo de 1.000 se acaba, y el condado cierra la escuela"
+            },
+            {
+              "from": "Desmond",
+              "text": "Y nadie ha revisado en 95 años."
+            },
+            {
+              "from": "Juno",
+              "text": "dos personas de verdad se murieron este invierno. yo me mudé, al cuarto de arriba de la panadería. así que son 999. a las 8 a. m. juro el conteo y lo mando"
+            },
+            {
+              "from": "Desmond",
+              "text": "Y la línea 1.000 es suya."
+            },
+            {
+              "from": "Juno",
+              "text": "esta noche. es la costumbre. la nueva secretaria escribe su primera línea. un nombre y una casa, y el pueblo se encarga del resto. Lorna hasta tenía un nombre listo. Mae Gentry. lo dijo como si se estuviera acordando de alguien"
+            },
+            {
+              "from": "Desmond",
+              "text": "¿Y si no lo hace?"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna dijo 'entonces sería como con Ned.' y todo el concejo bajó la vista a su pay. su línea está tachada. nadie dice su nombre. lo rasparon de la puerta de la oficina"
+            },
+            {
+              "from": "Desmond",
+              "text": "Localicé a Ned. Está en Kansas. Le dejé un mensaje. No me ha regresado la llamada. Su hermana dice que él 'no habla de Missouri'. Lo dijo como si ella tampoco hubiera oído hablar de Missouri."
+            },
+            {
+              "from": "Juno",
+              "text": "ah, y Lorna me preguntó con quién me estoy escribiendo tan tarde. le dije que con un tipo del archivo estatal. le dije su nombre. lo anotó en su servilleta"
+            },
+            {
+              "from": "Juno",
+              "text": "son las 11:40. quieren la línea antes de medianoche"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Escriba a alguien. Que la escuela siga abierta.",
+              "next": "write"
+            },
+            {
+              "text": "No escriba a nadie. Esta noche no.",
+              "next": "refuse"
+            }
+          ]
+        },
+        "write": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ok. pluma abierta. me tiembla un poco la mano"
+            },
+            {
+              "from": "Desmond",
+              "text": "¿A quién va a escribir?"
+            },
+            {
+              "from": "Juno",
+              "text": "ese es el punto. podría nomás usar el de Lorna. Mae Gentry. le encantaría"
+            },
+            {
+              "from": "Juno",
+              "text": "o a Ned. su línea está aquí mismo. Edward Loomis, secretario, 22 años. podría volver a escribirlo en la línea 1.000. un hombre de verdad, no una historia"
+            },
+            {
+              "from": "Desmond",
+              "text": "Estaría contado aquí y viviendo en Kansas."
+            },
+            {
+              "from": "Juno",
+              "text": "como otros 410. por lo menos él sí estuvo aquí alguna vez"
+            },
+            {
+              "from": "Juno",
+              "text": "11:51. acaba de azotarse la puerta de mosquitero de Lorna, enfrente"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Escriba a Mae Gentry. El nombre de Lorna. Hágala una buena.",
+              "next": "made"
+            },
+            {
+              "text": "Vuelva a escribir a Ned. Él era real.",
+              "next": "ned"
+            }
+          ]
+        },
+        "refuse": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ok. pluma tapada. no voy a inventar a una persona"
+            },
+            {
+              "from": "Desmond",
+              "text": "¿Qué pasa en la mañana?"
+            },
+            {
+              "from": "Juno",
+              "text": "firmo 589 y lo mando, y la escuela cierra en junio. o no firmo nada y dejo que Lorna se encargue. el jueves dijo 'alguien siempre lo escribe, mija'"
+            },
+            {
+              "from": "Desmond",
+              "text": "No tiene que inventar a nadie. Ned es real. Su línea está ahí."
+            },
+            {
+              "from": "Juno",
+              "text": "volver a escribirlo. un hombre de verdad. el conteo da 1.000 y nadie es inventado"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna está cruzando Main. oigo su rodilla mala en la escalera"
+            },
+            {
+              "from": "Juno",
+              "silence": 4
+            },
+            {
+              "from": "Juno",
+              "text": "está justo del otro lado del vidrio. nomás parada. no ha intentado abrir la puerta"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Vuelva a escribir a Ned. Rápido, antes de que abra la puerta.",
+              "next": "ned"
+            },
+            {
+              "text": "No escriba nada. Dígale que no en su cara.",
+              "next": "truth"
+            }
+          ]
+        },
+        "made": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "Mae Gentry. línea 1.000. se ve bonito en tinta"
+            },
+            {
+              "from": "Juno",
+              "text": "y cómo es ella? la línea tiene espacio para toda una vida. nacimiento, casa, iglesia, cómo es"
+            },
+            {
+              "from": "Desmond",
+              "text": "O nomás el nombre. Usted dijo que el pueblo se encarga del resto."
+            },
+            {
+              "from": "Juno",
+              "text": "el jueves Lorna dijo que una línea sin espacio adentro es un desperdicio. 'entonces tendríamos que buscar otro'"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna está en la escalera. 11:58"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Dele una vida entera. Cada detalle. No les deje espacio.",
+              "next": "line1001"
+            },
+            {
+              "text": "Nomás su nombre. Que el pueblo la llene.",
+              "next": "mae"
+            }
+          ]
+        },
+        "ned": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "Edward Loomis. línea 1.000. copié su cumpleaños de la línea tachada"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna está en la puerta. lo leyó al revés. dijo 'ese nombre no se dice, mija.' bien bajito"
+            },
+            {
+              "from": "Juno",
+              "text": "dice que si lo escribo, lo escriba como a los otros. con una o. una historia. o nada. dice que el pueblo necesita a alguien a quien contar"
+            },
+            {
+              "from": "Desmond",
+              "text": "Sin la o es un residente real. Con ella, es Ida. Y su hermana ya habla como si Missouri no fuera un lugar."
+            },
+            {
+              "from": "Juno",
+              "text": "tengo el lápiz en la mano. está esperando"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Póngale la o. Que se lo queden. Sigue siendo él.",
+              "next": "nedwho"
+            },
+            {
+              "text": "Sin o. Dígale que es real.",
+              "next": "line1001"
+            }
+          ]
+        },
+        "truth": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "está en la puerta. con la mano en el marco. miró la línea vacía y luego a mí"
+            },
+            {
+              "from": "Juno",
+              "text": "le dije que no. no voy a jurar mil y no voy a inventar a nadie"
+            },
+            {
+              "from": "Juno",
+              "text": "dijo 'está bien.' no discutió. dijo 'te vamos a extrañar, Juno.' yo no me voy a ningún lado"
+            },
+            {
+              "from": "Juno",
+              "text": "ahora me está estirando la mano para que le dé la pluma"
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond, qué hago"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Quédese con la pluma. Firme 589 y mándelo usted misma a las 8.",
+              "next": "struck"
+            },
+            {
+              "text": "Dele la pluma. Si se tiene que escribir, que sea de su mano.",
+              "next": "mae"
+            }
+          ]
+        },
+        "line1001": {
+          "ending": "Línea 1.001",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "Lorna leyó la línea un buen rato. luego me puso la mano en el hombro y dijo 'está bien. esa es tuya'"
+            },
+            {
+              "from": "Juno",
+              "text": "firmé el conteo a las 8. 1.000. la escuela se queda. la biblioteca se queda. Vern me invitó una dona"
+            },
+            {
+              "from": "Desmond",
+              "text": "Pues ya está. ¿Cómo se siente?"
+            },
+            {
+              "from": "Juno",
+              "text": "como si perteneciera a algún lado por primera vez en años. lo cual da su propio tipo de miedo"
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond, acabo de abrir el padrón para guardarlo en la caja fuerte"
+            },
+            {
+              "from": "Juno",
+              "text": "hay una línea 1.001. tinta fresca. no es mi letra. 'Desmond, del archivo estatal. viene los fines de semana. alto. sabe todo de 1950.' y una o chiquita a lápiz"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna dice que está bien tener uno de sobra para el próximo invierno. Vern quiere saber cuándo viene. dice que ya hace mucho, y que usted siempre se sienta a la izquierda en la iglesia"
+            }
+          ]
+        },
+        "nedwho": {
+          "ending": "¿Ned quién?",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "Ned volvió. línea 1.000. Edward Loomis, con una o chiquita"
+            },
+            {
+              "from": "Juno",
+              "text": "para el mediodía toda la calle hablaba de él. Ned esto, Ned lo otro. Dot, la de la panadería, dice que Ned le llevaba lilas a su mamá"
+            },
+            {
+              "from": "Juno",
+              "text": "Ned nunca le llevó lilas a nadie. estuvo aquí 22 años y nadie le llevó lilas a ÉL nunca. ahora hablan de él como de Ida. con cariño. una historia"
+            },
+            {
+              "from": "Desmond",
+              "text": "Me regresó la llamada. Hace un momento."
+            },
+            {
+              "from": "Desmond",
+              "text": "Le dije que llamaba por Ellery, Missouri. Me dijo: '¿Dónde?' No era broma. Me pidió que se lo deletreara."
+            },
+            {
+              "from": "Juno",
+              "text": "Vern me acaba de decir que Ned le enseñó a amarrar una mosca. allá en el estanque del molino. cuando tenía seis años"
+            }
+          ]
+        },
+        "struck": {
+          "ending": "Tachada",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "firmé. 589. lo mandé a las 8 cuando abrió el correo"
+            },
+            {
+              "from": "Juno",
+              "text": "en la panadería nadie dijo nada. Dot me cobró. 'son 3.50, señorita.' señorita"
+            },
+            {
+              "from": "Juno",
+              "text": "Vern me miró como si no estuviera en la banqueta. no enojado. como si yo fuera un buzón"
+            },
+            {
+              "from": "Desmond",
+              "text": "Vaya a ver el padrón."
+            },
+            {
+              "from": "Juno",
+              "text": "mi línea, casi hasta abajo. Juno Ferris, marzo. una raya limpia de tinta encima. con fecha de hoy. la letra de Lorna"
+            },
+            {
+              "from": "Juno",
+              "text": "y mi nombre ya no está en la puerta de la oficina. hay un rectángulo limpio en el vidrio"
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond, diga mi nombre. necesito que alguien lo diga",
+              "deleted": 3
+            }
+          ]
+        },
+        "mae": {
+          "ending": "Mae",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "bajé por un café a las 7. la panadería abre temprano toda la semana del Founders' Day"
+            },
+            {
+              "from": "Juno",
+              "text": "Dot en el mostrador me dijo 'tu pan de centeno está atrás, mija.' en mi vida he comprado pan de centeno"
+            },
+            {
+              "from": "Juno",
+              "text": "me lo comí de todos modos, ahí en el mostrador. sabía como si llevara años comiéndolo"
+            },
+            {
+              "from": "Juno",
+              "text": "el padrón. alguien terminó la línea 1.000 en la noche. Mae Gentry. nacida en 1995. el cuarto de arriba de la panadería. 'callada. le gusta el pan de centeno. vino a llevar los libros'"
+            },
+            {
+              "from": "Desmond",
+              "text": "Juno, esa es usted. Ese es su cuarto."
+            },
+            {
+              "from": "Juno",
+              "text": "mi propia línea sigue ahí, casi hasta abajo. Juno Ferris, marzo. alguien le dibujó al lado una o chiquita a lápiz"
+            },
+            {
+              "from": "Juno",
+              "text": "Vern me acaba de saludar desde la ferretería. '¡buenos días, Mae!' todos están tan contentos de verme"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Juno",
+          "text": "está despierto? estoy en el ayuntamiento. el padrón está abierto en mi escritorio. Lorna me dejó una pluma fuente con un listón amarrado"
+        },
+        {
+          "from": "Desmond",
+          "text": "Despierto. ¿Qué tal el Founders' Day?"
+        },
+        {
+          "from": "Juno",
+          "text": "pay. la banda de la escuela. lilas en latas de café en cada porche. Vern me volvió a contar su historia de Ida y volvió a llorar"
+        },
+        {
+          "from": "Desmond",
+          "text": "Dígamelo claro. ¿Qué le contó el concejo el jueves?"
+        },
+        {
+          "from": "Juno",
+          "text": "cada o es una persona que nunca estuvo aquí. ya son 410. cada familia tiene unas cuantas. cuentan sus historias, cuidan sus tumbas, saludan a sus porches. los niños se los aprenden como primos. por eso todos se acuerdan de Ida. 95 años de contarla"
+        },
+        {
+          "from": "Desmond",
+          "text": "Cuatrocientas diez personas con tumba."
+        },
+        {
+          "from": "Juno",
+          "text": "el dinero Wick son 380.000 dólares al año. con eso funcionan la escuela, la biblioteca y la planta de agua. debajo de 1.000 se acaba, y el condado cierra la escuela"
+        },
+        {
+          "from": "Desmond",
+          "text": "Y nadie ha revisado en 95 años."
+        },
+        {
+          "from": "Juno",
+          "text": "dos personas de verdad se murieron este invierno. yo me mudé, al cuarto de arriba de la panadería. así que son 999. a las 8 a. m. juro el conteo y lo mando"
+        },
+        {
+          "from": "Desmond",
+          "text": "Y la línea 1.000 es suya."
+        },
+        {
+          "from": "Juno",
+          "text": "esta noche. es la costumbre. la nueva secretaria escribe su primera línea. un nombre y una casa, y el pueblo se encarga del resto. Lorna hasta tenía un nombre listo. Mae Gentry. lo dijo como si se estuviera acordando de alguien"
+        },
+        {
+          "from": "Desmond",
+          "text": "¿Y si no lo hace?"
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna dijo 'entonces sería como con Ned.' y todo el concejo bajó la vista a su pay. su línea está tachada. nadie dice su nombre. lo rasparon de la puerta de la oficina"
+        },
+        {
+          "from": "Desmond",
+          "text": "Localicé a Ned. Está en Kansas. Le dejé un mensaje. No me ha regresado la llamada. Su hermana dice que él 'no habla de Missouri'. Lo dijo como si ella tampoco hubiera oído hablar de Missouri."
+        },
+        {
+          "from": "Juno",
+          "text": "ah, y Lorna me preguntó con quién me estoy escribiendo tan tarde. le dije que con un tipo del archivo estatal. le dije su nombre. lo anotó en su servilleta"
+        },
+        {
+          "from": "Juno",
+          "text": "son las 11:40. quieren la línea antes de medianoche"
+        },
+        {
+          "from": "Desmond",
+          "text": "No escriba a nadie. Esta noche no."
+        },
+        {
+          "from": "Juno",
+          "text": "ok. pluma tapada. no voy a inventar a una persona"
+        },
+        {
+          "from": "Desmond",
+          "text": "¿Qué pasa en la mañana?"
+        },
+        {
+          "from": "Juno",
+          "text": "firmo 589 y lo mando, y la escuela cierra en junio. o no firmo nada y dejo que Lorna se encargue. el jueves dijo 'alguien siempre lo escribe, mija'"
+        },
+        {
+          "from": "Desmond",
+          "text": "No tiene que inventar a nadie. Ned es real. Su línea está ahí."
+        },
+        {
+          "from": "Juno",
+          "text": "volver a escribirlo. un hombre de verdad. el conteo da 1.000 y nadie es inventado"
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna está cruzando Main. oigo su rodilla mala en la escalera"
+        },
+        {
+          "from": "Juno",
+          "silence": 4
+        },
+        {
+          "from": "Juno",
+          "text": "está justo del otro lado del vidrio. nomás parada. no ha intentado abrir la puerta"
+        },
+        {
+          "from": "Desmond",
+          "text": "Vuelva a escribir a Ned. Rápido, antes de que abra la puerta."
+        },
+        {
+          "from": "Juno",
+          "text": "Edward Loomis. línea 1.000. copié su cumpleaños de la línea tachada"
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna está en la puerta. lo leyó al revés. dijo 'ese nombre no se dice, mija.' bien bajito"
+        },
+        {
+          "from": "Juno",
+          "text": "dice que si lo escribo, lo escriba como a los otros. con una o. una historia. o nada. dice que el pueblo necesita a alguien a quien contar"
+        },
+        {
+          "from": "Desmond",
+          "text": "Sin la o es un residente real. Con ella, es Ida. Y su hermana ya habla como si Missouri no fuera un lugar."
+        },
+        {
+          "from": "Juno",
+          "text": "tengo el lápiz en la mano. está esperando"
+        },
+        {
+          "from": "Desmond",
+          "text": "Sin o. Dígale que es real."
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna leyó la línea un buen rato. luego me puso la mano en el hombro y dijo 'está bien. esa es tuya'"
+        },
+        {
+          "from": "Juno",
+          "text": "firmé el conteo a las 8. 1.000. la escuela se queda. la biblioteca se queda. Vern me invitó una dona"
+        },
+        {
+          "from": "Desmond",
+          "text": "Pues ya está. ¿Cómo se siente?"
+        },
+        {
+          "from": "Juno",
+          "text": "como si perteneciera a algún lado por primera vez en años. lo cual da su propio tipo de miedo"
+        },
+        {
+          "from": "Juno",
+          "text": "Desmond, acabo de abrir el padrón para guardarlo en la caja fuerte"
+        },
+        {
+          "from": "Juno",
+          "text": "hay una línea 1.001. tinta fresca. no es mi letra. 'Desmond, del archivo estatal. viene los fines de semana. alto. sabe todo de 1950.' y una o chiquita a lápiz"
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna dice que está bien tener uno de sobra para el próximo invierno. Vern quiere saber cuándo viene. dice que ya hace mucho, y que usted siempre se sienta a la izquierda en la iglesia"
+        }
+      ]
+    }
+  ]
+}
