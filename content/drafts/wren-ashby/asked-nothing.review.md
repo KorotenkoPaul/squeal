@@ -31,3 +31,47 @@
 9. **`start` #13 is a long block.** Split it after "locked." (it pairs well with fix 2): Gil "??", then the theory.
 
 Keep as is: the lid log, "I don't think it has anything to turn", "it wants me to ask what that was", the Saturday cut on "does it want to dance?", and the final "like I know my own phone number".
+
+# Round 2 (2026-12-19)
+
+**Score: 7.9 / 10. REVISE** (one ending, two messages; everything else is ready).
+
+I checked all 9 fixes and every one of the 8 paths. `build.py --check` passes. Paths are 39–40 messages including taps, with at most 3 phone tricks each.
+
+| Item | R1 | R2 | Note |
+|---|---|---|---|
+| Hook | 8.5 | 8.5 | Unchanged and still strong. |
+| Chills / tension | 8.5 | 8.5 | "it said yes" deleted is a better peak than before. |
+| Threat logic | 6.5 | 7.5 | Fixes 1–5 and 7 close the old holes. One new hole in Still Here (must-fix 1). |
+| Pivotal choices | 8 | 8.5 | Every choice has its facts first. Fix 3 makes the order of proof clean. |
+| Endings | 8 | 8 | Next December and Did It Move are now airtight. Still Here has a gap. |
+| Chat realism | 7.5 | 8.5 | "pulled over" and the split #12–14 work. |
+| American English | 9 | 9 | |
+| Author style | 9 | 9 | The lid with signatures only is better. Petra working out Marsh's question herself is pure Wren. |
+| Rule 8 | 10 | 10 | |
+| Rule 15 (variety) | 7 | 7.5 | Softer now that the lid gives no instructions. Still a rules story. |
+| Phone tricks | 9 | 9 | |
+
+## Fix check
+1. Did It Move: **done**. She asks the question aloud, and the deleted "it said yes" follows rule 4. Gil finding only the phone is clean.
+2. First yes said outright: **done** (#13 "now someone is.").
+3. #8 no longer gets ahead of the proof: **done**.
+4. Still Here exploit: **partly**. "am I outside?" is covered, and "it hears everything" explains the last instruction. But the bigger exploit opened (must-fix 1), and "hers came first" clashes with the story's own rule (must-fix 2).
+5. Storm, not the thing: **done**. Gil is the right person to say it.
+6. Next December fits every route: **done**. "the cold's gone" works in the dark (`home`) and with the lights on (`coat`). Bonnie walking in fits both.
+7. Who's Playing: **done**. The key, "first time anybody's been in since Wednesday", and "beat me to it".
+8. "pulled over": **done**.
+9. Split: **done**.
+
+Route check: Next December (`home`, `coat`), Did It Move (`home`) and Who's Playing (`coat`, `lot`, `standing`) are logical from every route. The felt is "that old red felt" whether it was woven in or left in the case. Gil's ETA, the keys and the coat match each route. Still Here works from `lot` and `standing` as far as the teleport goes. The issue is what Petra doesn't do afterward.
+
+## Must-fix
+1. **`still_here` #7–10: nobody tries "are you home?"** The whole story has taught the reader that this question is the fix. In Still Here, Petra is standing next to the piano. On the `lot` route the strip is in her case right there. She writes "you can't. just listen", and Gil, who said "say the home thing" in Did It Move, says nothing. Readers will shout it at the screen. Close it in the existing messages so the count stays at 40. For example:
+   - Gil #9: "say the home thing. I'm almost there"
+   - Petra #10: "I did. every string hummed, it's home, the felt's in. and I'm still here. a yes doesn't come undone. when you get here, don't ever let anybody pull that felt and ask 'is she gone?'"
+   That keeps the chill: she is stuck in the hall for good, with it asleep beside her, and the "is she gone?" warning still has teeth. (If the author would rather keep it awake by the curtain, Petra needs one stated reason not to send it home. I couldn't find one that holds up, so I recommend the version above.)
+2. **`still_here` #8, "hers came first".** In this story the latest yes always wins: "did it just move?" overrides "someone is there", and "are you home?" overrides both. "First wins" for Petra alone reads like an author rule. Make it about the word Bonnie used: "I said 'am I outside?' and for one second I was. snow on my face. then back. she asked if I'm STILL here. still doesn't stop." Her yes was true for one moment. Bonnie's "still" is a yes that keeps being true.
+
+## Optional
+- `whos_playing` #10: "beat me to it" can read as if the guy said "are you home?". "a guy by the punch bowl yelled first. he's laughing. 'does it want to dance?'" is clearer.
+- `whos_playing`: Gil has known the exact words for three days and is in the hall before the piano starts. A half line would stop readers asking why he didn't just say it at the door, e.g. #6 "…I came in to tell them. felt like a fool".
