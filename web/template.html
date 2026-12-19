@@ -4053,7 +4053,8 @@ function openStory(id, epIndex, opt) {
   }
   function controlsNow() {
     const node = path && base.nodes[path.at(-1)];
-    const logW = log.clientWidth;   // (read before the panel changes: read after, the panel had already lost its old height for that moment and the chat fell by it)
+    const V = uiVar().choice, atChoice = node && node.choices && st.i >= ep.messages.length;
+    const logW = atChoice && V !== "A" ? log.clientWidth : 0;   // (read before the panel changes: read after, the panel had already lost its old height for that moment and the chat fell by it; only when it is needed — a layout read in the frame a long chat opens cost it 30–50 ms)
     foot.classList.remove("pick", "ans-a", "ans-b", "ans-c"); foot.style.removeProperty("--mw"); scr._nudge = null;
     if (!(node && node.choices && st.i >= ep.messages.length)) dropDrafts();
     if (node && node.choices && st.i >= ep.messages.length) {          // your turn: pick what you write
