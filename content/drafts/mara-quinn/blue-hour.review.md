@@ -37,3 +37,43 @@ Felix's missed call that doesn't ring "in her day" is exactly the right use. Sil
 
 ## Variety check
 New reader (fill-in DJ), new setting (city square, daytime), no villain, no family threat, not "the crowd believes the villain". The weak point is only fix 8.
+
+---
+
+# Round 2 (2026-12-19)
+
+I read every node again (start, clock, call_n, hold, bench, send, long, and all 4 endings) and walked all 6 routes: clock>call_n>birthday/both, clock>hold>birthday/twelve_oh_four, bench>send>one_fifteen/both, bench>long>birthday/one_fifteen.
+
+## Fix check
+1. **Done.** The 1:15 freeze is planted in `start` #14 ("They're stuck, like the minute never finished"), and Hazel says the rule herself in `bench` #7. Both bench-route gambles ("sit back down", "stay in that doorway") are now fair.
+2. **Done.** `send` #4 is 1:14 and `send` #5 rules out "walk her to the clock" (the clock is across the square) and says the bench isn't the door. Good.
+3. **Done.** Nadia's number in the log, in `clock` #6 and `bench` #2. It covers `call_n` and `send`. On the hold and long routes Felix never calls her, but she comes for the song on her own ("She still comes"), so "Nadia's standing right where you are" (`birthday` #2) and "Nadia's still there" (`one_fifteen` #4) hold on every route.
+4. **Done.** `hold` #2 "1:09??" puts the clock back in view. Nit (not required): this is the only drift with no visible silence, and clock>hold>birthday is now the one path with no silence at all, even though the notes say "one silence per path". If there's room, put `{silence: 4}` before `hold` #2 and cut #1. "while you were reading the traffic" reads fine without a setup, because he's on the air.
+5. **Done.** In `long` #4–5 Felix's late reply makes "you went quiet" true, and the 1:02 → 1:13 jump has a reason now.
+6. **Done.** The arcade doors are one place in `start` #15, `clock` #4, `hold` #4, `call_n` #6 and `twelve_oh_four` #2. "Take the box at the door" clearly means the arcade doorway.
+7. **Done.** "it says missed call. it never rang" and "before today".
+8. **Done.** The broom in `long` #2 and the refilled lemonade in `one_fifteen` #7–8 are loop beats, not ghost beats. "I can taste that I've done that before" is a strong last touch. "Noon" is gone from the description and prologue. The overlap with Ten After Six and Tell the Bees is now acceptable.
+9. **Done.** "Both of Us" ends one detail off ("me and my sister", "hi Felix", "it's so sunny"), so the reader sees two people loop now.
+
+## Did anything break?
+- **Time logic:** 12:06 → 12:09 → 12:31 → 1:09/1:11 → 1:13 → 1:14 → 1:15 is clean on every route. On bench>send, 1:02 (`bench` #6) → 1:14 (`send` #4) covers two calls and Nadia's trip without a timestamp in between. That's acceptable, because the calls take real time. Optional: add "1:08" to `send` #3.
+- **Endings from each route:** Happy Birthday (Hazel at the clock at 1:15, Nadia under it), 12:04 (she went through the door), 1:15 (she wasn't at the clock at 1:15), Both of Us (Nadia followed her through the door). Each one follows from the rule as the reader knows it on that route.
+- **Choices:** all 12 are viable and none is a gotcha.
+- **Wording nit:** `start` #14 "The clock stopped at 1:15… Bunny says the hands didn't stop. They're stuck" reads like a contradiction for a moment. Suggest: "Bunny says it didn't just stop. The hands are stuck, like the minute never finished."
+
+| Criterion | R1 | R2 |
+|---|---|---|
+| Hook | 9 | 9 |
+| Chills / tension | 7.5 | 8 |
+| Threat logic (facts before choices) | 7 | 8.5 |
+| Pivotal choices | 8 | 8.5 |
+| Endings | 8.5 | 8.5 |
+| Chat realism | 8 | 8.5 |
+| American English | 9 | 9 |
+| Author style | 8.5 | 9 |
+| Rule 8 | 10 | 10 |
+| Rule 15 | 7 | 8 |
+| Phone tricks | 8.5 | 8.5 |
+| **Overall** | **8.0** | **8.6: PASS** |
+
+No must-fixes. Optional polish: the `start` #14 wording, a silence in `hold`, and a timestamp in `send` #3.

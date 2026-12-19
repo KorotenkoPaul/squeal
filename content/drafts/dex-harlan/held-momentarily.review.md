@@ -32,3 +32,48 @@ What works: "vince sully is on my train" / "his knee's against mine" by message 
 
 ## After fixes
 Fixes 1–5 bring threat logic to 8.5 and the overall score to about 8.4. The story is one revision away. Its skeleton (an evidence run under a clock, a stalker who's paid either way) is new for the catalog.
+
+---
+
+# Round 2 (2026-12-19)
+
+I read every node in both parts again. Part 1 has 4 routes (intercom>car_one/vest, quiet>strap/record). Part 2 has 8 (stairs>cutters>stand/without, stairs>down>without/last_one, line>shout>stand/late, line>niche>late/last_one). I opened part 2 after each of the 4 part-1 endings.
+
+## Fix check
+1. **Done.** The prologue now explains why a civilian is carrying the original on the subway, and why it has to be her. "Rhee says no camera, no video. And I never saw who hit me" (`start` #15). `late` #4 is the motion for acquittal at 9:40, and #6 is double jeopardy, which is a stronger chill. `without` #4 and #6 work: she still testifies as an eyewitness, and it's her word against his. Nit: "Jury's out" by about 10 a.m. squeezes closings into minutes. That's fine for a chat story.
+2. **Done.** The emergency brake plus a sick passenger is a hold with a reason. "away from the conductor" is right.
+3. **Done.** The chained grate is planted in P2 `start` #9. The stairs are a fair gamble.
+4. **Done.** The hardware store, "Bought cutters." Abe leaves 4B at about 9:10, walks six blocks with a bad knee, buys the cutters, and is at the grate soon after 9:21. That's tight but believable.
+5. **Mostly done, but one line broke.** The choice text and `stand` #1 "out. running. 9:38. courthouse doors" are good. But `stand` #3 Abe "I see you." only works on the `shout` route, where he's waiting outside 4B. On the `cutters` route Abe is standing at the grate on Dunlap and 6th, six blocks away with a bad knee and bolt cutters in his hand, and Tamsin has just run off. He can't be at the courthouse before her. **Must-fix (below).**
+6. **Done.** `last_one` #2 "he's between me and the light" works after "Yank it and run" and after the niche.
+7. **Done.** P2 `start` #3 "helmet's off, hugging it to my chest" fits all 4 part-1 endings. The strap in `down` #4 and `line` #4 now makes sense.
+8. **Done.** The prices show: Ozzie's blood in Orange Vest #9, the useless recording and the mom's bus in On the Record #5–6, and the money echoed in `stairs` #5. Part-1 choices now leave a mark.
+9. **Done.** 40 minutes (8:50 → 9:30).
+10. **Done.** "if this goes bad tell my mom I was on my way". On the On the Record route it also echoes the bus threat, which is a good bonus.
+11. **Done.** (a) The court is the only clock, the rail is said once in the P2 prologue, and only the hum stays. (b) On the Record is no longer a frame-up. Its threat moves to the family, and there's no overlap with Something Borrowed. (c) Abe got no new lore.
+
+## Did anything break?
+- **Part 2 after each part-1 ending:** after Car One ("nice try, tam"), Orange Vest ("he says go, I'll watch him"), Chin Strap (helmet now off) and On the Record ("after you"), P2 `start` #1–3 "9:07. off the train… lost him when they lined us up" reads clean. 9:40 is set on both part-1 branches (`intercom` #5, `quiet` #3) before P2 `start` #5 repeats it. The nephew's door is the cause of the evacuation on all 4 endings, and it's the same event.
+- **Time logic:** platform 2,000 ft at the halfway door (4,100 ft tunnel). 9:31 platform + 7 min = 9:38 (`stand`). 9:31 + 10 min of statements = 9:41 (`late` from shout). Niche, then out behind the sweep, then the platform after 9:30, then the run = 9:41 (`late` from niche). Down, then "let go", then the back of the line = 9:36 in 4B (`without`): tight but possible. Cutters: grate cut around 9:25–9:28, six blocks running = 9:38 at the latest. It all checks out.
+- **Subway realism:** the brake/EMS hold, a door open onto the tracks so Control kills the power, the evacuation count, the emergency stair alarm at Control, and the chained city grate are all believable.
+- **Choices:** all 14 are viable. The stairs are a fair gamble now.
+
+| Criterion | R1 | R2 |
+|---|---|---|
+| Hook | 9 | 9 |
+| Chills / tension | 8.5 | 8.5 |
+| Threat logic (facts before choices) | 6.5 | 8.5 |
+| Pivotal choices | 7.5 | 8.5 |
+| Endings | 8 | 8.5 |
+| Chat realism | 8.5 | 8.5 |
+| American English | 9 | 9 |
+| Author style | 8 | 8.5 |
+| Rule 8 | 9.5 | 9.5 |
+| Rule 15 | 7 | 8 |
+| Phone tricks | 9 | 9 |
+| **Overall** | **7.7** | **8.5: PASS (after a one-line fix, no re-review needed)** |
+
+## Must-fix
+- **P2 `stand` #3** Abe "I see you." It's wrong on the `cutters` route, where Abe is six blocks away at the grate. Replace it with a route-neutral line, for example Abe: "Rhee's got you. Go." or "Don't stop for anything. Go in."
+
+Optional: on the `cutters` route nobody says what happened to Vince after the grate. That's fine, because the chill of "the sick guy" in `stand` #7–8 covers it.
