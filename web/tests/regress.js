@@ -469,6 +469,23 @@ const fails = [], notes = [];
       if (!back.length || back.some(v => !v)) bad(name, `${size.width}: after the network came back ${back.filter(v => !v).length} of ${back.length} covers on screen still missing`);
       errs.filter(e => !/ERR_FAILED|Failed to load resource/.test(e)).forEach(e => bad(name, e)); await ctx.close(); } });
 
+  /* #241 (#218): the phone turned to landscape and back — the chat stands at its end, the last message above the panel.
+     Safari has no scroll anchoring (Chrome has, and hid the bug): the test turns it off to read like Safari, and also runs as is */
+  for (const anchor of ['none', 'auto']) test(`turned phone: the chat stays at its end (scroll anchoring ${anchor})`, async () => { const name = `turned phone, anchoring ${anchor}`;
+    for (const size of [SMALL, { width: 430, height: 932 }]) { const t = await open(size, { ls: { 'p:under-wrong-hands': { ep: 0, pos: [120] } } }), { p } = t;
+      await p.evaluate(a => { const s = document.createElement('style'); s.textContent = `.log { overflow-anchor: ${a} !important; }`; document.head.append(s); openStory('under-wrong-hands', 0); }, anchor); await sleep(1500);
+      const where = () => p.evaluate(() => { const scr = [...document.querySelectorAll('#layer .screen')].pop(), log = scr.querySelector('.log:not(.log-ghost)'), foot = scr.querySelector('#foot') || scr.querySelector('.foot');
+        const ms = [...log.querySelectorAll(':scope > .msg')], last = ms[ms.length - 1].getBoundingClientRect(), lr = log.getBoundingClientRect();
+        return { off: Math.round(log.scrollHeight - log.clientHeight - log.scrollTop), under: Math.round(last.bottom - Math.min(lr.bottom, foot ? foot.getBoundingClientRect().top : 1e9)), above: Math.round(lr.top - last.top) }; });
+      const w0 = await where(); if (w0.off > 8) bad(name, `${size.width}: the chat did not open at its end (${w0.off} px)`);
+      for (const k of [0, 1]) {
+        await p.setViewportSize({ width: size.height, height: size.width }); await sleep(500);
+        const l = await where(); if (l.off > 8 || l.under > 2) bad(name, `${size.width}, turn ${k + 1}, landscape: ${l.off} px from the end, last message ${l.under} px under the panel`);
+        await p.setViewportSize(size); await sleep(500);
+        const q = await where(); if (q.off > 8 || q.under > 2) bad(name, `${size.width}, turn ${k + 1}, back upright: ${q.off} px from the end, last message ${q.under} px under the panel`);
+      }
+      t.errs.forEach(e => bad(name, e)); await t.ctx.close(); } });
+
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
     console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }
