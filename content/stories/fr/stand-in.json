@@ -1,0 +1,677 @@
+{
+ "id": "stand-in",
+ "title": "La Doublure",
+ "author": "Mara Quinn",
+ "genre": "horror",
+ "fear": 5,
+ "description": "Depuis trois semaines, Kit est payée pour être Celeste Orrin : ses vêtements, ses bagues, sa brosse à dents, et sa promenade au bord du canyon tous les soirs à 6 h 40, là où le voisin peut la voir depuis la route. Ce soir, l'intendant veut qu'elle aille un peu plus loin, jusqu'au rocher plat, et qu'elle laisse son téléphone.",
+ "interactive": true,
+ "parts": [
+  {
+   "prologue": "Six semaines, quarante mille dollars en liquide et un seul rôle : être Celeste Orrin chez elle, dans le haut désert du Nouveau-Mexique, pendant que la vraie Celeste se cache à l'étranger. Porter ses vêtements, utiliser ses affaires, laisser ses lumières allumées. Son intendant a demandé à Greer, coach en accents dans le Missouri, une élève qui corresponde à une courte liste : 1,70 m, cheveux bruns, la quarantaine, personne à la maison. Elle lui a envoyé Kit, et depuis, elles travaillent la voix de Celeste en visio quatre soirs par semaine.",
+   "left": "Kit",
+   "right": "Greer",
+   "wallpaper": [
+    "camera",
+    "clock",
+    "rock",
+    "mask"
+   ],
+   "wallpaperEndings": {
+    "her_name": [
+     "receipt",
+     "cutlery"
+    ],
+    "flat_rock": [
+     "moon",
+     "wind"
+    ],
+    "october": [
+     "envelope",
+     "dollar"
+    ],
+    "released": [
+     "plane",
+     "passport"
+    ]
+   },
+   "start": "start",
+   "nodes": {
+    "start": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "m'appelle pas. je suis dans son dressing. c'est la seule pièce de la maison sans caméra, et les caméras captent le son"
+      },
+      {
+       "from": "Kit",
+       "text": "simone, à ton avis combien de gens ont déjà vu les dents de celeste orrin"
+      },
+      {
+       "from": "Greer",
+       "text": "Quoi ? Kit, qu'est-ce qui se passe ?"
+      },
+      {
+       "from": "Kit",
+       "text": "la semaine dernière un dentiste est venu à la maison et m'a radiographié toute la bouche sur la table de la cuisine. paul a dit que son assurance l'exige pour tous ceux qui vivent ici. il a dit que c'est son dentiste. le seul qu'elle laisse entrer depuis la mort de son mari harold"
+      },
+      {
+       "from": "Kit",
+       "text": "et ce soir paul a changé la promenade. pas juste jusqu'au banc. jusqu'au rocher plat, \"comme Mme Orrin le fait toujours\". sans téléphone, parce qu'elle ne prend jamais le sien. le rocher plat est pile au bord. 90 mètres à pic. le seul autre chemin pour descendre de la crête, c'est un vieux sentier à bétail juste après"
+      },
+      {
+       "from": "Greer",
+       "text": "Les riches sont bizarres, Kit. Mais là, c'est autre chose. Quoi d'autre ?"
+      },
+      {
+       "from": "Kit",
+       "text": "le premier jour il a jeté ma brosse à dents et ma brosse à cheveux. j'utilise les siennes. il m'a pris mon passeport pour la paie et ne me l'a jamais rendu. et il ne m'a jamais rien tendu de la main. il pose les choses sur le comptoir et il recule"
+      },
+      {
+       "from": "Kit",
+       "text": "cet après-midi j'ai appelé ro, la sœur de harold, en me faisant passer pour elle. paul a écrit le texte. \"eh bien, dis donc. je me suis remise à marcher jusqu'au rocher plat, Ro. comme Harold et moi avant.\" ro a pleuré. elle a gobé chaque voyelle que tu m'as apprise. et le grand jury, c'est en octobre. paul dit qu'on n'a même jamais pris ses empreintes"
+      },
+      {
+       "from": "Greer",
+       "text": "Kit, écoute-moi. S'il arrivait quelque chose à Celeste à ce rocher, comment on saurait que c'est elle ?"
+      },
+      {
+       "from": "Kit",
+       "text": "ses dents. sa brosse à cheveux"
+      },
+      {
+       "from": "Kit",
+       "text": "mon dieu. mes dents. mes cheveux"
+      },
+      {
+       "from": "Kit",
+       "text": "tu savais ce que c'était quand tu m'as envoyée ici",
+       "deleted": 3
+      },
+      {
+       "from": "Greer",
+       "text": "Kit, je l'ai vu. Je te jure devant Dieu que je ne savais pas. Il voulait quelqu'un sans personne à la maison pour poser des questions. Je me souviens d'avoir pensé : c'est la moitié de mes élèves. C'est moi."
+      },
+      {
+       "from": "Kit",
+       "text": "il est 6 h 20. si je suis pas sur le chemin à 6 h 40, il va venir me chercher. dale teague passe sur la route du comté à 6 h 40 tous les soirs et lui fait signe. c'est tout l'intérêt de la promenade, simone. que quelqu'un la voie"
+      },
+      {
+       "from": "Greer",
+       "text": "Alors n'y va pas. Appelle le shérif. Tout de suite."
+      },
+      {
+       "from": "Kit",
+       "text": "et je leur dis quoi ? que je suis la femme qui se fait passer pour elle ? il s'est rien passé. ils appelleraient la maison, et paul saurait que je sais"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Fais la promenade comme d'habitude, pour qu'il ne sache pas que tu sais. Le téléphone dans ton châle. Arrête-toi au banc, là où Dale peut te voir.",
+       "next": "walk"
+      },
+      {
+       "text": "N'y va pas. Ferme cette porte à clé et écris à Paul que tu es malade. Il ne t'a jamais touchée dans cette maison.",
+       "next": "sick"
+      }
+     ]
+    },
+    "walk": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "ok. je suis au banc. téléphone dans le châle. paul est sur la terrasse avec une tasse de café. il la boit pas. le pick-up de dale est en bas près de la grille à bétail. il a fait signe. j'ai fait signe"
+      },
+      {
+       "from": "Kit",
+       "text": "simone y a quelqu'un derrière moi sur le chemin"
+      },
+      {
+       "from": "Kit",
+       "text": "marta. la gouvernante. elle parle pas, paul dit qu'elle est timide. elle a jamais été dans la même pièce que moi en plein jour"
+      },
+      {
+       "from": "Kit",
+       "text": "elle porte ma veste. mes baskets aux lacets verts. et elle a MA coupe de cheveux"
+      },
+      {
+       "from": "Greer",
+       "text": "Kit. C'est Celeste ?"
+      },
+      {
+       "from": "Kit",
+       "text": "elle s'est arrêtée quand je me suis arrêtée. elle est entre moi et la maison"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Quitte la crête. Descends la colline côté route jusqu'au pick-up de Dale, maintenant, tant qu'il te voit encore.",
+       "next": "slope"
+      },
+      {
+       "text": "Retourne-toi et dis son nom. Celeste. Montre-lui que tu sais.",
+       "next": "name"
+      }
+     ]
+    },
+    "slope": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "j'y vais. des cailloux. des cactus. tombée deux fois"
+      },
+      {
+       "from": "Kit",
+       "text": "dale s'est arrêté. il est à la clôture. \"Mme Orrin ? ça va, Mme Orrin ?\""
+      },
+      {
+       "from": "Kit",
+       "text": "paul descend l'allée. il court pas. il court jamais. il sourit à dale comme à un vieil ami"
+      },
+      {
+       "from": "Greer",
+       "text": "Elle est où ?"
+      },
+      {
+       "from": "Kit",
+       "text": "toujours en haut sur le chemin. elle regarde"
+      },
+      {
+       "from": "Kit",
+       "text": "si je dis que je suis pas elle, je suis une inconnue sans papiers dans la maison d'une femme riche. et paul est juste là"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Dis ton vrai nom à Dale, tout de suite, devant Paul. Tout. Kit Navarro.",
+       "next": "her_name"
+      },
+      {
+       "text": "Sois Celeste. Dis que tu as glissé et laisse Dale te raccompagner. Pas de scène devant Paul. Pars demain.",
+       "next": "released"
+      }
+     ]
+    },
+    "name": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "je l'ai dit. celeste"
+      },
+      {
+       "from": "Kit",
+       "text": "elle a souri. elle a dit \"salut, kit. tu trembles\""
+      },
+      {
+       "from": "Kit",
+       "text": "simone c'était MA voix. ma façon de dire mon propre nom"
+      },
+      {
+       "from": "Kit",
+       "text": "les caméras"
+      },
+      {
+       "from": "Greer",
+       "text": "Trois semaines de toi en vidéo entre les prises. Elle t'écoutait être toi."
+      },
+      {
+       "from": "Kit",
+       "text": "le soleil est couché. paul vient d'éteindre les lumières de la terrasse. le chemin fait à peine un mètre de large ici"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Passe devant elle, retourne à la maison. Dis-lui que je sais tout. S'il t'arrive quoi que ce soit, tout part chez le shérif.",
+       "next": "october"
+      },
+      {
+       "text": "Ne la croise pas au bord du vide. Continue après le rocher plat et prends le sentier à bétail jusqu'à la route.",
+       "next": "flat_rock"
+      }
+     ]
+    },
+    "sick": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "porte fermée à clé. j'ai écrit à paul que j'ai une migraine. il a répondu en quatre secondes. \"Bien sûr, Mme Orrin. Demain, alors.\""
+      },
+      {
+       "from": "Greer",
+       "text": "Demain, ce n'est pas bon. Kit, appelle le 911."
+      },
+      {
+       "from": "Kit",
+       "text": "je te l'ai dit. il s'est rien passé. y a une petite fenêtre au-dessus de la baignoire. paul charge la voiture devant. marta l'aide. la gouvernante. elle parle pas, et elle est jamais dans la même pièce que moi en plein jour"
+      },
+      {
+       "from": "Kit",
+       "text": "simone, elle porte ma veste. elle a ma coupe. elle vient de rire à un truc qu'il a dit. c'est mon rire"
+      },
+      {
+       "from": "Greer",
+       "text": "Il est où, ton passeport, là ?"
+      },
+      {
+       "from": "Kit",
+       "text": "dans son bureau. tiroir du haut, juste en face dans le couloir. ils sont tous les deux devant. et la porte de derrière donne direct sur le chemin de la crête, vers le sentier à bétail après le rocher plat"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Vas-y maintenant, pendant qu'ils sont dehors. Récupère ton passeport.",
+       "next": "office"
+      },
+      {
+       "text": "Reste enfermée. N'ouvre cette porte pour rien au monde avant qu'il fasse jour. Je ne bouge pas.",
+       "next": "night"
+      }
+     ]
+    },
+    "office": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "tiroir ouvert. mon passeport. et dessous un billet d'avion pour le portugal. demain 6 h. à MON nom"
+      },
+      {
+       "from": "Kit",
+       "text": "et une grande enveloppe marquée ORRIN, C. DENTAIRE. c'est mes radios. je reconnais ma dent de travers"
+      },
+      {
+       "from": "Kit",
+       "text": "et ton mail à lui, imprimé. \"elle n'a personne. elle peut disparaître dans n'importe quoi.\""
+      },
+      {
+       "from": "Greer",
+       "text": "Je parlais de rôles. Kit, sors de là."
+      },
+      {
+       "from": "Kit",
+       "text": "il est dans l'encadrement de la porte"
+      },
+      {
+       "from": "Kit",
+       "text": "il me demande à qui j'écris. il est tellement gentil"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Dis-lui que je sais. Tout, absolument tout, par écrit. S'il t'arrive quoi que ce soit, tout part chez le shérif.",
+       "next": "october"
+      },
+      {
+       "text": "Laisse le passeport. Passe devant lui, sors par derrière et prends le sentier à bétail jusqu'à la route.",
+       "next": "flat_rock"
+      }
+     ]
+    },
+    "night": {
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "21 h 30. la voiture est toujours dans l'allée. je vois la lumière du porche de dale teague depuis la fenêtre de la baignoire. peut-être à un kilomètre et demi sur la route"
+      },
+      {
+       "from": "Greer",
+       "text": "Je suis là. Je ne vais pas dormir."
+      },
+      {
+       "from": "Kit",
+       "text": "23 h 04. paul m'a écrit. \"Kit.\""
+      },
+      {
+       "from": "Kit",
+       "text": "il m'a jamais appelée kit. pas une fois en trois semaines"
+      },
+      {
+       "from": "Kit",
+       "text": "\"C'est fini. Sors, tu seras payée en entier et chez toi demain soir. Ton passeport est sur le comptoir de la cuisine. Si tu es encore là-dedans au lever du soleil, Mme Orrin devra signaler une inconnue chez elle qui a pris quarante mille dollars pour se faire passer pour elle.\""
+      },
+      {
+       "from": "Kit",
+       "text": "il a l'air tellement fatigué, simone. et il a pas tort. c'est exactement ce que je suis"
+      }
+     ],
+     "choices": [
+      {
+       "text": "Accepte. Sors, prends l'argent, rentre chez toi.",
+       "next": "released"
+      },
+      {
+       "text": "Non. Reste là jusqu'aux premières lueurs, puis sors par la fenêtre de la baignoire et va à pied chez Dale.",
+       "next": "her_name"
+      }
+     ]
+    },
+    "her_name": {
+     "ending": "Son propre nom",
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "ça fait deux jours que je suis à la table de cuisine de dale teague"
+      },
+      {
+       "from": "Kit",
+       "text": "je lui ai tout dit. kit navarro, 38 ans, de là-bas près de la frontière. il a écrit mon nom sur un ticket du magasin d'aliments pour bétail et l'a collé sur son frigo avec un aimant. pour que quelqu'un l'ait écrit quelque part"
+      },
+      {
+       "from": "Kit",
+       "text": "il a dit qu'il savait. mme orrin n'a plus marché sur cette crête depuis la mort de harold. onze ans. quand les promenades ont repris, il a dit à sa femme, c'est pas elle. elle lui a dit de se mêler de ses affaires"
+      },
+      {
+       "from": "Kit",
+       "text": "la maison en haut de la colline est éteinte depuis cette nuit-là. la voiture de paul a disparu. marta a disparu. dale est monté voir, et mon passeport n'y est pas"
+      },
+      {
+       "from": "Greer",
+       "text": "Tu vas bien. Tu es toi. C'est tout ce qui compte."
+      },
+      {
+       "from": "Greer",
+       "text": "Kit. Je viens de recevoir un message vocal. D'un numéro qui commence par +351."
+      },
+      {
+       "from": "Greer",
+       "text": "C'est ta voix. \"Salut Greer, c'est Kit. Le Portugal, c'est magnifique. T'inquiète pas pour moi, d'accord ?\""
+      },
+      {
+       "from": "Kit",
+       "text": "j'ai jamais mis les pieds au portugal"
+      },
+      {
+       "from": "Kit",
+       "text": "elle va appeler tous ceux que j'ai. ça fait pas beaucoup de monde. elle m'a entendue dire chacun de leurs noms pendant trois semaines"
+      }
+     ]
+    },
+    "flat_rock": {
+     "ending": "Le rocher plat",
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "il fait noir. j'ai dépassé le rocher plat et je trouve pas le sentier. la lampe du téléphone montre que des cailloux"
+      },
+      {
+       "from": "Greer",
+       "text": "Doucement. Cherche-le avec tes pieds. Ne te retourne pas."
+      },
+      {
+       "from": "Kit",
+       "text": "y a quelqu'un derrière moi"
+      },
+      {
+       "from": "Kit",
+       "text": "\"eh bien, dis donc.\" sa voix. sa vraie"
+      },
+      {
+       "from": "Kit",
+       "silence": 6
+      },
+      {
+       "from": "Greer",
+       "text": "Kit ? Kit, réponds-moi."
+      },
+      {
+       "from": "Greer",
+       "text": "On l'a retrouvée ce matin. Ça passe même aux infos ici. Celeste Orrin, 42 ans, a chuté du bord d'un canyon près de chez elle pendant sa promenade du soir. Identifiée grâce à son dossier dentaire."
+      },
+      {
+       "from": "Greer",
+       "text": "Ils ont diffusé son dernier appel à sa belle-sœur. \"Eh bien, dis donc. Je me suis remise à marcher jusqu'au rocher plat, Ro. Comme Harold et moi avant.\""
+      },
+      {
+       "from": "Greer",
+       "text": "Chaque voyelle de cette phrase, c'est moi qui te l'ai apprise."
+      }
+     ]
+    },
+    "october": {
+     "ending": "Le quatorze octobre",
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "ils sont partis dans la nuit. j'ai entendu la voiture à 3 h. ses vêtements sont tous encore là. les miens ont disparu. mon passeport a disparu"
+      },
+      {
+       "from": "Kit",
+       "text": "y a une enveloppe sur le comptoir de la cuisine. le reste de l'argent, en liquide. et une carte de sa main"
+      },
+      {
+       "from": "Kit",
+       "text": "\"Grand jury. 14 octobre, 9 h, salle 3B. Tu seras merveilleuse.\""
+      },
+      {
+       "from": "Greer",
+       "text": "Tu es vivante. C'est ce qui compte. Je prends l'avion aujourd'hui, et je dirai à tous ceux qui voudront l'entendre qui tu es."
+      },
+      {
+       "from": "Kit",
+       "text": "tu m'as jamais vue que sur un écran, simone. et chaque cheveu dans sa brosse est à moi. son avocat l'a jamais rencontrée. que par téléphone."
+      },
+      {
+       "from": "Kit",
+       "text": "et si je suis pas celeste, je suis la femme qui a pris du liquide pour appeler sa belle-sœur en se faisant passer pour elle. ça aussi c'est un crime"
+      },
+      {
+       "from": "Kit",
+       "text": "le téléphone de la maison vient de sonner. c'était ro"
+      },
+      {
+       "from": "Kit",
+       "text": "je voulais pas. j'ai décroché et c'est sorti tout seul. \"eh bien, dis donc.\" comme elle le dit"
+      },
+      {
+       "from": "Kit",
+       "text": "ro a dit \"oh, Dieu merci, Cece. tu as l'air d'aller tellement mieux\""
+      }
+     ]
+    },
+    "released": {
+     "ending": "Libérée plus tôt",
+     "messages": [
+      {
+       "from": "Kit",
+       "text": "c'est le matin. j'ai dormi. je pensais pas y arriver"
+      },
+      {
+       "from": "Kit",
+       "text": "paul a été tellement gentil. il a dit que j'avais eu peur, que le boulot était fini plus tôt et que j'avais été merveilleuse. il m'a rendu mon passeport, et l'argent. il me conduit à l'aéroport à midi"
+      },
+      {
+       "from": "Greer",
+       "text": "S'il te plaît, ne monte pas dans cette voiture. Ou au moins appelle-moi dès que tu es à l'aéroport. Promets-le-moi."
+      },
+      {
+       "from": "Kit",
+       "text": "promis. trois semaines à être quelqu'un d'autre, ça te retourne la tête. marta l'aide à charger la voiture dehors. elle vient de me faire coucou"
+      },
+      {
+       "from": "Greer",
+       "text": "Kit, tu as atterri ? Ça fait neuf jours."
+      },
+      {
+       "from": "Greer",
+       "text": "Et rien sur Celeste aux infos. Rien du tout. Son avocat dit qu'elle se repose."
+      },
+      {
+       "from": "Greer",
+       "text": "Paul m'a écrit aujourd'hui. \"Kit m'a demandé de vous remercier. Elle reste à l'étranger avec Mme Orrin. Elle vit les plus beaux jours de sa vie.\""
+      },
+      {
+       "from": "Greer",
+       "text": "\"Par ailleurs, une amie de Mme Orrin se trouve dans une situation similaire. Auriez-vous une autre élève ? 1,65 m, cheveux bruns. Personne à la maison.\""
+      },
+      {
+       "from": "Greer",
+       "text": "Kit, il vient de me décrire."
+      }
+     ]
+    }
+   },
+   "messages": [
+    {
+     "from": "Kit",
+     "text": "m'appelle pas. je suis dans son dressing. c'est la seule pièce de la maison sans caméra, et les caméras captent le son"
+    },
+    {
+     "from": "Kit",
+     "text": "simone, à ton avis combien de gens ont déjà vu les dents de celeste orrin"
+    },
+    {
+     "from": "Greer",
+     "text": "Quoi ? Kit, qu'est-ce qui se passe ?"
+    },
+    {
+     "from": "Kit",
+     "text": "la semaine dernière un dentiste est venu à la maison et m'a radiographié toute la bouche sur la table de la cuisine. paul a dit que son assurance l'exige pour tous ceux qui vivent ici. il a dit que c'est son dentiste. le seul qu'elle laisse entrer depuis la mort de son mari harold"
+    },
+    {
+     "from": "Kit",
+     "text": "et ce soir paul a changé la promenade. pas juste jusqu'au banc. jusqu'au rocher plat, \"comme Mme Orrin le fait toujours\". sans téléphone, parce qu'elle ne prend jamais le sien. le rocher plat est pile au bord. 90 mètres à pic. le seul autre chemin pour descendre de la crête, c'est un vieux sentier à bétail juste après"
+    },
+    {
+     "from": "Greer",
+     "text": "Les riches sont bizarres, Kit. Mais là, c'est autre chose. Quoi d'autre ?"
+    },
+    {
+     "from": "Kit",
+     "text": "le premier jour il a jeté ma brosse à dents et ma brosse à cheveux. j'utilise les siennes. il m'a pris mon passeport pour la paie et ne me l'a jamais rendu. et il ne m'a jamais rien tendu de la main. il pose les choses sur le comptoir et il recule"
+    },
+    {
+     "from": "Kit",
+     "text": "cet après-midi j'ai appelé ro, la sœur de harold, en me faisant passer pour elle. paul a écrit le texte. \"eh bien, dis donc. je me suis remise à marcher jusqu'au rocher plat, Ro. comme Harold et moi avant.\" ro a pleuré. elle a gobé chaque voyelle que tu m'as apprise. et le grand jury, c'est en octobre. paul dit qu'on n'a même jamais pris ses empreintes"
+    },
+    {
+     "from": "Greer",
+     "text": "Kit, écoute-moi. S'il arrivait quelque chose à Celeste à ce rocher, comment on saurait que c'est elle ?"
+    },
+    {
+     "from": "Kit",
+     "text": "ses dents. sa brosse à cheveux"
+    },
+    {
+     "from": "Kit",
+     "text": "mon dieu. mes dents. mes cheveux"
+    },
+    {
+     "from": "Kit",
+     "text": "tu savais ce que c'était quand tu m'as envoyée ici",
+     "deleted": 3
+    },
+    {
+     "from": "Greer",
+     "text": "Kit, je l'ai vu. Je te jure devant Dieu que je ne savais pas. Il voulait quelqu'un sans personne à la maison pour poser des questions. Je me souviens d'avoir pensé : c'est la moitié de mes élèves. C'est moi."
+    },
+    {
+     "from": "Kit",
+     "text": "il est 6 h 20. si je suis pas sur le chemin à 6 h 40, il va venir me chercher. dale teague passe sur la route du comté à 6 h 40 tous les soirs et lui fait signe. c'est tout l'intérêt de la promenade, simone. que quelqu'un la voie"
+    },
+    {
+     "from": "Greer",
+     "text": "Alors n'y va pas. Appelle le shérif. Tout de suite."
+    },
+    {
+     "from": "Kit",
+     "text": "et je leur dis quoi ? que je suis la femme qui se fait passer pour elle ? il s'est rien passé. ils appelleraient la maison, et paul saurait que je sais"
+    },
+    {
+     "from": "Greer",
+     "text": "Fais la promenade comme d'habitude, pour qu'il ne sache pas que tu sais. Le téléphone dans ton châle. Arrête-toi au banc, là où Dale peut te voir."
+    },
+    {
+     "from": "Kit",
+     "text": "ok. je suis au banc. téléphone dans le châle. paul est sur la terrasse avec une tasse de café. il la boit pas. le pick-up de dale est en bas près de la grille à bétail. il a fait signe. j'ai fait signe"
+    },
+    {
+     "from": "Kit",
+     "text": "simone y a quelqu'un derrière moi sur le chemin"
+    },
+    {
+     "from": "Kit",
+     "text": "marta. la gouvernante. elle parle pas, paul dit qu'elle est timide. elle a jamais été dans la même pièce que moi en plein jour"
+    },
+    {
+     "from": "Kit",
+     "text": "elle porte ma veste. mes baskets aux lacets verts. et elle a MA coupe de cheveux"
+    },
+    {
+     "from": "Greer",
+     "text": "Kit. C'est Celeste ?"
+    },
+    {
+     "from": "Kit",
+     "text": "elle s'est arrêtée quand je me suis arrêtée. elle est entre moi et la maison"
+    },
+    {
+     "from": "Greer",
+     "text": "Retourne-toi et dis son nom. Celeste. Montre-lui que tu sais."
+    },
+    {
+     "from": "Kit",
+     "text": "je l'ai dit. celeste"
+    },
+    {
+     "from": "Kit",
+     "text": "elle a souri. elle a dit \"salut, kit. tu trembles\""
+    },
+    {
+     "from": "Kit",
+     "text": "simone c'était MA voix. ma façon de dire mon propre nom"
+    },
+    {
+     "from": "Kit",
+     "text": "les caméras"
+    },
+    {
+     "from": "Greer",
+     "text": "Trois semaines de toi en vidéo entre les prises. Elle t'écoutait être toi."
+    },
+    {
+     "from": "Kit",
+     "text": "le soleil est couché. paul vient d'éteindre les lumières de la terrasse. le chemin fait à peine un mètre de large ici"
+    },
+    {
+     "from": "Greer",
+     "text": "Ne la croise pas au bord du vide. Continue après le rocher plat et prends le sentier à bétail jusqu'à la route."
+    },
+    {
+     "from": "Kit",
+     "text": "il fait noir. j'ai dépassé le rocher plat et je trouve pas le sentier. la lampe du téléphone montre que des cailloux"
+    },
+    {
+     "from": "Greer",
+     "text": "Doucement. Cherche-le avec tes pieds. Ne te retourne pas."
+    },
+    {
+     "from": "Kit",
+     "text": "y a quelqu'un derrière moi"
+    },
+    {
+     "from": "Kit",
+     "text": "\"eh bien, dis donc.\" sa voix. sa vraie"
+    },
+    {
+     "from": "Kit",
+     "silence": 6
+    },
+    {
+     "from": "Greer",
+     "text": "Kit ? Kit, réponds-moi."
+    },
+    {
+     "from": "Greer",
+     "text": "On l'a retrouvée ce matin. Ça passe même aux infos ici. Celeste Orrin, 42 ans, a chuté du bord d'un canyon près de chez elle pendant sa promenade du soir. Identifiée grâce à son dossier dentaire."
+    },
+    {
+     "from": "Greer",
+     "text": "Ils ont diffusé son dernier appel à sa belle-sœur. \"Eh bien, dis donc. Je me suis remise à marcher jusqu'au rocher plat, Ro. Comme Harold et moi avant.\""
+    },
+    {
+     "from": "Greer",
+     "text": "Chaque voyelle de cette phrase, c'est moi qui te l'ai apprise."
+    }
+   ]
+  }
+ ]
+}
