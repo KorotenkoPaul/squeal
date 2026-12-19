@@ -1,0 +1,983 @@
+{
+  "id": "tuesday-pickup",
+  "title": "Tuesday Pickup",
+  "author": "Dex Harlan",
+  "genre": "thriller",
+  "fear": 4,
+  "description": "At ten to five on a Tuesday, Noemi took the bakery trash out and the back door locked behind her. Two doors down, behind the empty unit, a man is pulling a rolled-up rug out of a minivan. There's a shoe sticking out of one end. The garbage truck comes at 5:40.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Larkspur Plaza is six storefronts on the edge of Wexley, Ohio: a nail salon, a tax office, a vape shop that closed in May, and at the end, Noemi's bakery. She starts the ovens alone at four. Her landlord, Mercer, put cameras on the back row after somebody kept dumping mattresses there.",
+      "left": "Noemi",
+      "right": "Mercer",
+      "wallpaper": [
+        "camera",
+        "key",
+        "clock",
+        "door"
+      ],
+      "wallpaperEndings": {
+        "silent": [
+          "phone"
+        ],
+        "alarm": [
+          "bulb"
+        ],
+        "sixfeet": [
+          "bandage"
+        ],
+        "sign": [
+          "lamp"
+        ]
+      },
+      "messages": [
+        {
+          "from": "Noemi",
+          "text": "mercer it's noemi. from the bakery. pull up your back cameras. right now"
+        },
+        {
+          "from": "Mercer",
+          "text": "It's ten to five. I'm up with the baby. What's going on?"
+        },
+        {
+          "from": "Noemi",
+          "text": "I took the trash out and the back door locked behind me. keys are on the counter. there's a man back here"
+        },
+        {
+          "from": "Noemi",
+          "text": "he backed a minivan up to the old vape shop's bin with the lights off. he's dragging a rolled-up rug out of it"
+        },
+        {
+          "from": "Noemi",
+          "text": "there's a shoe sticking out the end"
+        },
+        {
+          "from": "Mercer",
+          "text": "Opening the app. Cameras and your alarm are on the same one."
+        },
+        {
+          "from": "Mercer",
+          "text": "Camera 3. I see the van. He's got his hood up, I can't see a face. I don't see you."
+        },
+        {
+          "from": "Noemi",
+          "text": "behind our grease barrel. my screen lit up my face. he stopped and looked this way"
+        },
+        {
+          "from": "Noemi",
+          "text": "I texted 911 and it bounced back. text to 911 isn't available in this county. I can't call. it's dead quiet back here, he'd hear every word"
+        },
+        {
+          "from": "Mercer",
+          "text": "I'm calling them. I'm at my daughter's, other side of the county. Forty-five minutes. Walking out to the truck."
+        },
+        {
+          "from": "Mercer",
+          "text": "911's got it. Every deputy they have is at a pileup on the interstate. They're pulling one off."
+        },
+        {
+          "from": "Mercer",
+          "text": "He put the rug down. He's walking up the row toward you. Slow. Looking between the bins."
+        },
+        {
+          "from": "Noemi",
+          "text": "where do I go"
+        },
+        {
+          "from": "Mercer",
+          "text": "The fence at the end by the ditch is six feet. Or your trash bin right next to you. It's half empty."
+        },
+        {
+          "from": "Mercer",
+          "text": "But I put lock bars on every lid last spring. If he drops the bar on you, nobody opens that lid from inside."
+        },
+        {
+          "from": "Noemi",
+          "text": "he's three bins away. he's knocking on every lid as he goes. listening",
+          "knock": 1
+        },
+        {
+          "from": "Mercer",
+          "text": "Run for the fence. Now, while there's bins between you and him."
+        },
+        {
+          "from": "Noemi",
+          "text": "running"
+        },
+        {
+          "from": "Mercer",
+          "text": "He sees you. He's running."
+        },
+        {
+          "from": "Noemi",
+          "text": "fence. my sleeve's caught on the top"
+        },
+        {
+          "from": "Mercer",
+          "text": "He's two bins behind you."
+        },
+        {
+          "from": "Mercer",
+          "text": "Forget the fence. Back along the far side of the bins and around the end of the building. Front lot. The road."
+        },
+        {
+          "from": "Noemi",
+          "text": "going"
+        },
+        {
+          "from": "Mercer",
+          "text": "Camera 1. I've got you. Front lot. Go for the road."
+        },
+        {
+          "from": "Mercer",
+          "text": "The van. Coming around the end of the building. No lights."
+        },
+        {
+          "from": "Noemi",
+          "text": "he cut me off under the nail salon sign"
+        },
+        {
+          "from": "Mercer",
+          "text": "He's got you by the arm. His hood came down. I can see his whole face, Noemi. I saved it."
+        },
+        {
+          "from": "Mercer",
+          "text": "He's putting you in the van. He's driving around back."
+        },
+        {
+          "from": "Noemi",
+          "text": "he threw me in our bin. he found my phone in my apron, looked at the screen and dropped it in after me. like it doesn't matter"
+        },
+        {
+          "from": "Noemi",
+          "text": "the bar. clank"
+        },
+        {
+          "from": "Mercer",
+          "text": "He's dragging the rug over to your bin."
+        },
+        {
+          "from": "Noemi",
+          "text": "bar's up. lid's open. he dropped it on me. I can't move under it. clank again"
+        },
+        {
+          "from": "Noemi",
+          "text": "mercer the rug just moved"
+        }
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "mercer it's noemi. from the bakery. pull up your back cameras. right now"
+            },
+            {
+              "from": "Mercer",
+              "text": "It's ten to five. I'm up with the baby. What's going on?"
+            },
+            {
+              "from": "Noemi",
+              "text": "I took the trash out and the back door locked behind me. keys are on the counter. there's a man back here"
+            },
+            {
+              "from": "Noemi",
+              "text": "he backed a minivan up to the old vape shop's bin with the lights off. he's dragging a rolled-up rug out of it"
+            },
+            {
+              "from": "Noemi",
+              "text": "there's a shoe sticking out the end"
+            },
+            {
+              "from": "Mercer",
+              "text": "Opening the app. Cameras and your alarm are on the same one."
+            },
+            {
+              "from": "Mercer",
+              "text": "Camera 3. I see the van. He's got his hood up, I can't see a face. I don't see you."
+            },
+            {
+              "from": "Noemi",
+              "text": "behind our grease barrel. my screen lit up my face. he stopped and looked this way"
+            },
+            {
+              "from": "Noemi",
+              "text": "I texted 911 and it bounced back. text to 911 isn't available in this county. I can't call. it's dead quiet back here, he'd hear every word"
+            },
+            {
+              "from": "Mercer",
+              "text": "I'm calling them. I'm at my daughter's, other side of the county. Forty-five minutes. Walking out to the truck."
+            },
+            {
+              "from": "Mercer",
+              "text": "911's got it. Every deputy they have is at a pileup on the interstate. They're pulling one off."
+            },
+            {
+              "from": "Mercer",
+              "text": "He put the rug down. He's walking up the row toward you. Slow. Looking between the bins."
+            },
+            {
+              "from": "Noemi",
+              "text": "where do I go"
+            },
+            {
+              "from": "Mercer",
+              "text": "The fence at the end by the ditch is six feet. Or your trash bin right next to you. It's half empty."
+            },
+            {
+              "from": "Mercer",
+              "text": "But I put lock bars on every lid last spring. If he drops the bar on you, nobody opens that lid from inside."
+            },
+            {
+              "from": "Noemi",
+              "text": "he's three bins away. he's knocking on every lid as he goes. listening",
+              "knock": 1
+            }
+          ],
+          "choices": [
+            {
+              "text": "Get in your bin. Down under the flour sacks. Not a sound.",
+              "next": "hide"
+            },
+            {
+              "text": "Run for the fence. Now, while there's bins between you and him.",
+              "next": "fence"
+            }
+          ]
+        },
+        "hide": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "in. under the sacks. lid's down"
+            },
+            {
+              "from": "Mercer",
+              "text": "He's at your grease barrel. Looking at the ground."
+            },
+            {
+              "from": "Mercer",
+              "text": "Now he's right next to your bin."
+            },
+            {
+              "from": "Noemi",
+              "text": "he's lifting the edge of the lid. I can see his fingers. what do I do"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Phone face down. Don't text me back. Don't even breathe.",
+              "next": "silent"
+            },
+            {
+              "text": "Hold on. I'm setting off your alarm from the app. He'll think somebody's coming.",
+              "next": "alarm"
+            }
+          ]
+        },
+        "fence": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "running"
+            },
+            {
+              "from": "Mercer",
+              "text": "He sees you. He's running."
+            },
+            {
+              "from": "Noemi",
+              "text": "fence. my sleeve's caught on the top"
+            },
+            {
+              "from": "Mercer",
+              "text": "He's two bins behind you."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Rip it. Over the top and down in the ditch. Lie flat.",
+              "next": "sixfeet"
+            },
+            {
+              "text": "Forget the fence. Back along the far side of the bins and around the end of the building. Front lot. The road.",
+              "next": "sign"
+            }
+          ]
+        },
+        "silent": {
+          "messages": [
+            {
+              "from": "Mercer",
+              "text": "He let the lid down. He's walking away."
+            },
+            {
+              "from": "Mercer",
+              "text": "Still there?"
+            },
+            {
+              "from": "Noemi",
+              "text": "you buzzed. he heard it. he's back"
+            },
+            {
+              "from": "Noemi",
+              "text": "he just knocked on the lid. twice. polite",
+              "knock": 2
+            },
+            {
+              "from": "Noemi",
+              "text": "he says I know you've got a phone in there. keep it. it's going where you're going"
+            },
+            {
+              "from": "Noemi",
+              "text": "the bar just came down. clank"
+            },
+            {
+              "from": "Mercer",
+              "text": "He's walking back to the van. He's dragging the rug over to your bin."
+            },
+            {
+              "from": "Noemi",
+              "text": "bar's up. lid's open. he dropped it right on me. I can't move under it. lid down. clank again. phone's on silent now"
+            },
+            {
+              "from": "Noemi",
+              "text": "mercer the rug just moved"
+            }
+          ],
+          "ending": "Not on Silent"
+        },
+        "alarm": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "it's going. the whole building's whooping"
+            },
+            {
+              "from": "Mercer",
+              "text": "He let go of the lid. He's staring at the corner of the building."
+            },
+            {
+              "from": "Mercer",
+              "text": "He's just standing there listening. Nobody's coming. He's figured that out."
+            },
+            {
+              "from": "Noemi",
+              "text": "lid's up. all the way. he's looking right at me"
+            },
+            {
+              "from": "Noemi",
+              "text": "he held his hand out for my phone. I shoved it down in the sacks. he didn't bother digging. he kept looking at the corner"
+            },
+            {
+              "from": "Noemi",
+              "text": "the bar. clank"
+            },
+            {
+              "from": "Mercer",
+              "text": "He ran for the rug. He's dragging it over. Fast."
+            },
+            {
+              "from": "Noemi",
+              "text": "bar's up. lid's open. he threw it in on top of me. it's so heavy I can't move. clank again"
+            },
+            {
+              "from": "Noemi",
+              "text": "the siren just cut off. it's so quiet"
+            },
+            {
+              "from": "Noemi",
+              "text": "mercer the rug just moved"
+            }
+          ],
+          "ending": "False Alarm"
+        },
+        "sixfeet": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "ripped it. I'm at the top"
+            },
+            {
+              "from": "Noemi",
+              "text": "he's got my ankle"
+            },
+            {
+              "from": "Noemi",
+              "silence": 6
+            },
+            {
+              "from": "Mercer",
+              "text": "Noemi!"
+            },
+            {
+              "from": "Noemi",
+              "text": "he pulled me down off the fence. hit my head on the post. everything's ringing"
+            },
+            {
+              "from": "Noemi",
+              "text": "I'm in our bin. he never patted me down. phone's in my apron bib"
+            },
+            {
+              "from": "Noemi",
+              "text": "the bar just came down. clank"
+            },
+            {
+              "from": "Mercer",
+              "text": "He's dragging the rug over to your bin."
+            },
+            {
+              "from": "Noemi",
+              "text": "bar's up. lid's open. he dropped it on me. I can't move under it. clank again"
+            },
+            {
+              "from": "Noemi",
+              "text": "mercer the rug just moved"
+            }
+          ],
+          "ending": "Six Feet"
+        },
+        "sign": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "going"
+            },
+            {
+              "from": "Mercer",
+              "text": "Camera 1. I've got you. Front lot. Go for the road."
+            },
+            {
+              "from": "Mercer",
+              "text": "The van. Coming around the end of the building. No lights."
+            },
+            {
+              "from": "Noemi",
+              "text": "he cut me off under the nail salon sign"
+            },
+            {
+              "from": "Mercer",
+              "text": "He's got you by the arm. His hood came down. I can see his whole face, Noemi. I saved it."
+            },
+            {
+              "from": "Mercer",
+              "text": "He's putting you in the van. He's driving around back."
+            },
+            {
+              "from": "Noemi",
+              "text": "he threw me in our bin. he found my phone in my apron, looked at the screen and dropped it in after me. like it doesn't matter"
+            },
+            {
+              "from": "Noemi",
+              "text": "the bar. clank"
+            },
+            {
+              "from": "Mercer",
+              "text": "He's dragging the rug over to your bin."
+            },
+            {
+              "from": "Noemi",
+              "text": "bar's up. lid's open. he dropped it on me. I can't move under it. clank again"
+            },
+            {
+              "from": "Noemi",
+              "text": "mercer the rug just moved"
+            }
+          ],
+          "ending": "Lit Sign"
+        }
+      }
+    },
+    {
+      "prologue": "Ottoway Hauling's front-load truck works the back of Larkspur Plaza every Tuesday before six. It slides two forks into each bin, lifts it over the cab and tips it into the hopper, and a steel wall packs the load. The lids on Mercer's bins have gravity locks: steel bars that swing open by themselves only when a bin is upside down.",
+      "left": "Noemi",
+      "right": "Mercer",
+      "wallpaper": [
+        "lock",
+        "clock",
+        "car",
+        "camera"
+      ],
+      "wallpaperEndings": {
+        "camera": [
+          "phone",
+          "star"
+        ],
+        "held": [
+          "heart"
+        ],
+        "quiet": [
+          "mask",
+          "question"
+        ],
+        "talk": [
+          "people",
+          "nostar"
+        ]
+      },
+      "messages": [
+        {
+          "from": "Noemi",
+          "text": "it's a woman. she's alive. tape on her mouth and her wrists"
+        },
+        {
+          "from": "Noemi",
+          "text": "her eyes are open. she's looking at me in the phone light"
+        },
+        {
+          "from": "Mercer",
+          "text": "5:06. A deputy just pulled into the front lot. Camera 1. He put his spotlight on your windows for half a minute, then his lights came on and he took off."
+        },
+        {
+          "from": "Mercer",
+          "text": "911 says a trooper at the pileup called for help and every car went. Next one that clears. I told them the back row. Twice."
+        },
+        {
+          "from": "Noemi",
+          "text": "when does the garbage truck come"
+        },
+        {
+          "from": "Mercer",
+          "text": "5:40. Every Tuesday. I've stood out back with that driver a dozen times at 5:40, fighting about the noise. I'm driving, talk-to-text, cameras up on my dash."
+        },
+        {
+          "from": "Noemi",
+          "text": "it's 5:16"
+        },
+        {
+          "from": "Mercer",
+          "text": "Listen to me. That bar is a gravity lock. It swings open by itself when the forks tip the bin upside down over the cab. The only other way is a release lever on the outside, down low, and you can't reach that from in there."
+        },
+        {
+          "from": "Noemi",
+          "text": "so the only way out of here is into the truck"
+        },
+        {
+          "from": "Mercer",
+          "text": "After every dump he looks at the hopper on a screen, then he runs the blade. If he sees anything alive in there, he doesn't. I've watched him do it."
+        },
+        {
+          "from": "Noemi",
+          "text": "in the dark? he'll see bags and a rug"
+        },
+        {
+          "from": "Noemi",
+          "text": "if I don't get out, tell my mom it's not her fault I open alone",
+          "deleted": 3
+        },
+        {
+          "from": "Mercer",
+          "text": "You're getting out. Both of you."
+        },
+        {
+          "from": "Mercer",
+          "text": "Camera 3. The van's sitting in the row with the engine running. He'll have seen those lights come and go, same as I did. Now he's waiting to watch the truck do it."
+        },
+        {
+          "from": "Noemi",
+          "text": "she's pulling at her tape. there's apartments right behind the fence. if I scream somebody might wake up. so will he"
+        },
+        {
+          "from": "Mercer",
+          "text": "Those bins are steel, and you're under a rug. From out here, yelling is just banging."
+        },
+        {
+          "from": "Mercer",
+          "text": "Get her loose first. Quiet. Two of you have a better shot at anything than one."
+        },
+        {
+          "from": "Noemi",
+          "text": "working on her wrists. fingernails and teeth. it's so much tape"
+        },
+        {
+          "from": "Noemi",
+          "text": "one hand's loose. she got the tape off her own mouth. she whispered her name's yolanda"
+        },
+        {
+          "from": "Noemi",
+          "text": "she doesn't know him. he grabbed her in a parking garage after her shift"
+        },
+        {
+          "from": "Noemi",
+          "text": "we pushed on the lid together. it came up an inch and the bar banged"
+        },
+        {
+          "from": "Mercer",
+          "text": "He heard that. He's out of the van."
+        },
+        {
+          "from": "Noemi",
+          "text": "he's stacking something on the lid. heavy. pallets. no more crack. no more air from up there"
+        },
+        {
+          "from": "Mercer",
+          "text": "The truck's early. Lights at the far end of the row on camera 1. It's 5:33. I'm five minutes out. He's taking the pallets off your lid and stacking them back by the fence, like nothing."
+        },
+        {
+          "from": "Noemi",
+          "text": "we're on our knees in the dark. tell me what to do"
+        },
+        {
+          "from": "Mercer",
+          "text": "When it tips, grab the rim and hang on. Don't let go, and don't go in."
+        },
+        {
+          "from": "Noemi",
+          "text": "lifting. going up"
+        },
+        {
+          "from": "Noemi",
+          "text": "upside down. I've got the rim. I've got yolanda's wrist"
+        },
+        {
+          "from": "Noemi",
+          "text": "he's shaking it. he's shaking the bin"
+        },
+        {
+          "from": "Noemi",
+          "text": "I lost her. the bags and the rug came down on top of her"
+        },
+        {
+          "from": "Noemi",
+          "text": "it came back down and I let go. fell off the side. hit the step. I'm on the ground"
+        },
+        {
+          "from": "Noemi",
+          "text": "banging on the side of the truck. he can't hear me. the blade's moving"
+        },
+        {
+          "from": "Mercer",
+          "text": "I'm here. I'm out of my pickup. Where are you?"
+        },
+        {
+          "from": "Noemi",
+          "text": "he saw me in his mirror. he stopped. he's climbing up to look in. he isn't saying anything"
+        }
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "it's a woman. she's alive. tape on her mouth and her wrists"
+            },
+            {
+              "from": "Noemi",
+              "text": "her eyes are open. she's looking at me in the phone light"
+            },
+            {
+              "from": "Mercer",
+              "text": "5:06. A deputy just pulled into the front lot. Camera 1. He put his spotlight on your windows for half a minute, then his lights came on and he took off."
+            },
+            {
+              "from": "Mercer",
+              "text": "911 says a trooper at the pileup called for help and every car went. Next one that clears. I told them the back row. Twice."
+            },
+            {
+              "from": "Noemi",
+              "text": "when does the garbage truck come"
+            },
+            {
+              "from": "Mercer",
+              "text": "5:40. Every Tuesday. I've stood out back with that driver a dozen times at 5:40, fighting about the noise. I'm driving, talk-to-text, cameras up on my dash."
+            },
+            {
+              "from": "Noemi",
+              "text": "it's 5:16"
+            },
+            {
+              "from": "Mercer",
+              "text": "Listen to me. That bar is a gravity lock. It swings open by itself when the forks tip the bin upside down over the cab. The only other way is a release lever on the outside, down low, and you can't reach that from in there."
+            },
+            {
+              "from": "Noemi",
+              "text": "so the only way out of here is into the truck"
+            },
+            {
+              "from": "Mercer",
+              "text": "After every dump he looks at the hopper on a screen, then he runs the blade. If he sees anything alive in there, he doesn't. I've watched him do it."
+            },
+            {
+              "from": "Noemi",
+              "text": "in the dark? he'll see bags and a rug"
+            },
+            {
+              "from": "Noemi",
+              "text": "if I don't get out, tell my mom it's not her fault I open alone",
+              "deleted": 3
+            },
+            {
+              "from": "Mercer",
+              "text": "You're getting out. Both of you."
+            },
+            {
+              "from": "Mercer",
+              "text": "Camera 3. The van's sitting in the row with the engine running. He'll have seen those lights come and go, same as I did. Now he's waiting to watch the truck do it."
+            },
+            {
+              "from": "Noemi",
+              "text": "she's pulling at her tape. there's apartments right behind the fence. if I scream somebody might wake up. so will he"
+            },
+            {
+              "from": "Mercer",
+              "text": "Those bins are steel, and you're under a rug. From out here, yelling is just banging."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Get her loose first. Quiet. Two of you have a better shot at anything than one.",
+              "next": "free"
+            },
+            {
+              "text": "Scream anyway. Bang the walls. Wake up those apartments.",
+              "next": "noise"
+            }
+          ]
+        },
+        "free": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "working on her wrists. fingernails and teeth. it's so much tape"
+            },
+            {
+              "from": "Noemi",
+              "text": "one hand's loose. she got the tape off her own mouth. she whispered her name's yolanda"
+            },
+            {
+              "from": "Noemi",
+              "text": "she doesn't know him. he grabbed her in a parking garage after her shift"
+            },
+            {
+              "from": "Noemi",
+              "text": "we pushed on the lid together. it came up an inch and the bar banged"
+            },
+            {
+              "from": "Mercer",
+              "text": "He heard that. He's out of the van."
+            },
+            {
+              "from": "Noemi",
+              "text": "he's stacking something on the lid. heavy. pallets. no more crack. no more air from up there"
+            },
+            {
+              "from": "Mercer",
+              "text": "The truck's early. Lights at the far end of the row on camera 1. It's 5:33. I'm five minutes out. He's taking the pallets off your lid and stacking them back by the fence, like nothing."
+            },
+            {
+              "from": "Noemi",
+              "text": "we're on our knees in the dark. tell me what to do"
+            }
+          ],
+          "choices": [
+            {
+              "text": "When it tips, grab the rim and hang on. Don't let go, and don't go in.",
+              "next": "held"
+            },
+            {
+              "text": "Lie flat, both of you. Phone light pointed up, both of you waving. Give that screen something alive to see.",
+              "next": "camera"
+            }
+          ]
+        },
+        "noise": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "banging. both fists. screaming into the rug. it all just comes out as noise"
+            },
+            {
+              "from": "Mercer",
+              "text": "A light just came on in the apartments."
+            },
+            {
+              "from": "Noemi",
+              "text": "a man on a balcony yelled shut up"
+            },
+            {
+              "from": "Noemi",
+              "text": "and the van guy called up to him. raccoons in the trash, sorry, I'll get somebody out here"
+            },
+            {
+              "from": "Mercer",
+              "text": "The balcony guy's still up there with his light on. Leaning on the rail. Watching your bin."
+            },
+            {
+              "from": "Mercer",
+              "text": "The van guy's standing right by your bin now. Just standing there."
+            },
+            {
+              "from": "Mercer",
+              "text": "The truck's early. Lights at the far end of the row. It's 5:33. I'm five minutes out."
+            },
+            {
+              "from": "Noemi",
+              "text": "he's going to stand there and watch it. mercer what do we do"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Stop. Go quiet, both of you. Let him think you passed out, and save your air for when it tips.",
+              "next": "quiet"
+            },
+            {
+              "text": "Keep banging. Louder. That driver has to hear you.",
+              "next": "talk"
+            }
+          ]
+        },
+        "camera": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "it's lifting. we're going up"
+            },
+            {
+              "from": "Noemi",
+              "text": "upside down. falling. bags everywhere"
+            },
+            {
+              "from": "Noemi",
+              "text": "we're in the hopper. phone's up over my head. yolanda's waving both arms"
+            },
+            {
+              "from": "Noemi",
+              "text": "the truck stopped. it's dead quiet"
+            },
+            {
+              "from": "Noemi",
+              "text": "the driver's up on the side looking down at us with a flashlight. he keeps saying oh god oh god"
+            },
+            {
+              "from": "Mercer",
+              "text": "I'm pulling in. The van's gone. There's a police car at the front."
+            },
+            {
+              "from": "Noemi",
+              "text": "he got us out. yolanda's in the ambulance. I'm sitting on his bumper"
+            },
+            {
+              "from": "Noemi",
+              "text": "the driver keeps saying the same thing. last month there was a rug in his hopper behind the plaza out on haskin road. he packed it. he thought it was just a rug"
+            }
+          ],
+          "ending": "Something Alive"
+        },
+        "held": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "lifting. going up"
+            },
+            {
+              "from": "Noemi",
+              "text": "upside down. I've got the rim. I've got yolanda's wrist"
+            },
+            {
+              "from": "Noemi",
+              "text": "he's shaking it. he's shaking the bin"
+            },
+            {
+              "from": "Noemi",
+              "text": "I lost her. the bags and the rug came down on top of her"
+            },
+            {
+              "from": "Noemi",
+              "text": "it came back down and I let go. fell off the side. hit the step. I'm on the ground"
+            },
+            {
+              "from": "Noemi",
+              "text": "banging on the side of the truck. he can't hear me. the blade's moving"
+            },
+            {
+              "from": "Mercer",
+              "text": "I'm here. I'm out of my pickup. Where are you?"
+            },
+            {
+              "from": "Noemi",
+              "text": "he saw me in his mirror. he stopped. he's climbing up to look in. he isn't saying anything"
+            }
+          ],
+          "ending": "Held On"
+        },
+        "quiet": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "quiet. holding our breath. she's squeezing my hand"
+            },
+            {
+              "from": "Noemi",
+              "text": "he knocked on the side. once. we didn't answer"
+            },
+            {
+              "from": "Noemi",
+              "text": "something's scraping on the outside of the bin. down low by my head"
+            },
+            {
+              "from": "Mercer",
+              "text": "That's the release lever. Noemi, he's opening it himself."
+            },
+            {
+              "from": "Noemi",
+              "text": "the bar's up. the lid's coming up"
+            },
+            {
+              "from": "Noemi",
+              "text": "he's whispering. your friend upstairs is still watching, ladies. we'll take the van"
+            },
+            {
+              "from": "Noemi",
+              "text": "he's got yolanda by the arm. he's reaching in for my phone"
+            },
+            {
+              "from": "Mercer",
+              "text": "I'm pulling into the lot. I see the garbage truck. I don't see a van."
+            }
+          ],
+          "ending": "Quiet Now"
+        },
+        "talk": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "banging. both of us. screaming"
+            },
+            {
+              "from": "Noemi",
+              "text": "the truck's here. the hydraulics are so loud, nobody can hear anything over that"
+            },
+            {
+              "from": "Noemi",
+              "text": "through the crack under the lid I can see the van guy walk up to the cab. he's talking to the driver at the window"
+            },
+            {
+              "from": "Noemi",
+              "text": "lifting"
+            },
+            {
+              "from": "Noemi",
+              "text": "we're in. light's up. we're both screaming at the camera"
+            },
+            {
+              "from": "Noemi",
+              "text": "the driver's still turned to the window. he's laughing at something"
+            },
+            {
+              "from": "Noemi",
+              "silence": 8
+            },
+            {
+              "from": "Mercer",
+              "text": "Noemi?"
+            }
+          ],
+          "ending": "Small Talk"
+        }
+      }
+    }
+  ]
+}
