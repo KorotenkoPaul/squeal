@@ -39,3 +39,47 @@ She is **not a 911 dispatcher.** The prologue makes Lamplight an after-hours ans
 
 ## Checked and fine
 - 4 named endings, a clear good one (Day Shift) with a cold chill. Each choice has a reason and a price, and paths run 37–39 messages. Shared nodes are route-neutral. Readers already used never include an adult child, and an answering service is a new setting. Names are unused in any story text. Phone tricks: the deleted hook, the missed call she doesn't know she made and the silence at the drop are each earned, two or three per path. Wallpaper passes `build.py --check`.
+
+# Round 2 (2026-12-19)
+
+All 11 items checked against the revised JSON, every node and all 8 paths.
+
+| # | Fix | Status |
+|---|---|---|
+| 1 | Pam introduced on every route (`start` 14 "Pam opens at 7"; `gary` 2 at 5:30; `day` 2 "last few hours") | Done |
+| 2 | Time zone ("Orgo midterm at 8. It's midnight here", fall, three hours behind) | Done, correct (Arizona has no DST, Ohio is on EDT until early November) |
+| 3 | `start` 9 location sharing, no mixed clocks | Done |
+| 4 | `start` 5 "the headset's open and everything in this room gets recorded" | Done, and it sets up Pam's recording in Day Shift |
+| 5 | Hook moved from "Bug" to Mrs. Deane (`start` 1–3, `gary` 8, `stay` 7) | Done. The weight is on the time now, so it no longer reads like Birdie |
+| 6–8 | Shelf notes (no text change; sticky note stays here) | Accepted. Wren's sticky note is gone |
+| 9 | `start` 13 label read naturally | Done |
+| 10 | `bug` 3 "putting her keys down" (works after "coat" and after "keys") | Done |
+| 11 | `keys` 3 "Click. Got them." | Done, the reopened box is clear now |
+
+## Route check
+- **start>gary>bug>day / said**: Pam comes at 5:30. "Gary can fire me Monday" still fits after he's been told. The 4:12 line-1 call fits "I'm not to touch a line": she did it asleep.
+- **start>gary>wake>sumner / halfway**: 3:33, then a missed call, then she wakes in the stairwell. 4:02 (Halfway) and 4:51 for 26 miles (Sumner) both fit. "till Pam gets there" and "Pam's not here till 5:30" are only reachable on this route. Good.
+- **start>stay>bug>day / said**: Pam comes at 7 and "the last few hours" holds. Gary is never told, and "fire me Monday" fits.
+- **start>stay>keys>day / sumner**: the box locks itself and she knows the code from `stay` 4. Every fact comes before the choice that needs it.
+- Every choice still has a reason and a price, and each ending follows from the rules (label, Mrs. Deane night, keys, stairwell door). Nothing broke.
+
+## Nice to have (not blocking)
+- `day` 8 "I didn't take a pill on Tuesday": she worked Tuesday and Wednesday nights, so naming only Tuesday hints she took one at work on Wednesday. "I didn't take a pill either night. I was working." makes the chill airtight.
+- `stay` has no clock time. On stay>keys>day she goes down the back stairs, and per `wake` 5 that door locks behind her, yet the 4:12 call is on line 1 upstairs. The 4:12 call is already eerie, but one timestamp in `stay` (e.g. `stay` 5 "line 4. brb. 3:20") would show the stairs happen later. Optional: `said` 3 "cried into that desk" → "cried into that phone".
+
+| Criterion | R1 | R2 |
+|---|---|---|
+| Hook | 9 | 9 |
+| Chills / tension | 8.5 | 8.5 |
+| Threat logic | 7.5 | 9 |
+| Pivotal choices | 8.5 | 8.5 |
+| Endings | 9 | 9 |
+| Chat realism | 8 | 9 |
+| American English | 9 | 9 |
+| Author style | 8.5 | 8.5 |
+| Rule 8 | 8.5 | 8.5 |
+| Rule 15 | 7 | 8 |
+| Phone tricks | 9 | 9 |
+| **Overall** | 8.4 | **8.8: PASS** |
+
+No must-fixes. Release note: keep it apart from Blue Hour and Tonic, and Mara's next story should not be a parent story.

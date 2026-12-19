@@ -44,3 +44,53 @@ Yes, in practice. There's no creature, but the Roll acts as a rule-bound artifac
 
 ## Checked and fine
 - 2 parts, Part 1 has 2 choices and 4 cliffhanger endings, Part 2 has 3 choices and 4 named endings, and Line 1,001 is good for Juno with a chill. Part 2 restates every fact it needs, so it reads after any Part 1 ending. The numbers hold: 999 − 410 = 589, 1950 gives 396 o's, and April 18 is a Saturday. No real institutions. An archivist reader is new. No harm to anyone at 16+.
+
+# Round 2 (2026-12-19)
+
+All 12 items checked against the revised JSON: every node, 4 Part 1 paths and 6 Part 2 paths, plus Part 2 read after each of the 4 Part 1 endings.
+
+| # | Fix | Status |
+|---|---|---|
+| 1 | The o's effect planted (P2 `start` 14 Ned's sister; `ned` 4 repeats it) | Done. "Give him the o" is now a known risk |
+| 2 | Oath date (`photos` 6 "morning after Founders' Day… in 14 days") | Done. April 18 + 14 = May 2, 8 a.m., which matches the P2 prologue |
+| 3 | `girl` 7 Lorna still on her porch, waving | Done. Clear and creepy |
+| 4 | Line 1,001 cause (`made` 4 "find another one") | Done on the Mae route. On the Ned route it rests on "with an o… or not at all", the napkin and "one extra for next winter". Enough (see nice-to-have) |
+| 5 | P1 choices have consequences (`found` 8, `notspoken` 8, `girl` 3, `flag` 6) | Done. The photos route explains the napkin and Line 1,001 |
+| 6 | P2 recap broken up (5–11 alternate) | Done |
+| 7 | Voicemail with the safe combination replaces the sticky note; prologue updated | Done, and it's a better hook beat |
+| 8 | Vern's explainer cut (`found` 3, 5, 6) | Done |
+| 9 | Mae made less like Ten After Six | Done, but it removed the only plant for "That's your room" (must-fix 1) |
+| 10 | `knock` → `silence: 4` + "hasn't tried the door" | Done |
+| 11 | Notes (Ellery, artifact with a condition) | Done |
+| 12 | Hook in `start` 1 | Done. Much stronger |
+
+## Route check
+- **Numbers**: 999 − 410 = 589, 1,000 − 604 = 396, and Mae born 1995 = Juno at 31 in 2026. The 2003–2025 reports and "last October" fit. Good.
+- **P2 after each P1 ending**: You Found Us / Not Spoken Of → the napkin pays off Vern's "Lorna'll want his name". That's My Girl → the town already knows, and the planter stays open (fine). Flag Up → "Bring a pen you like" ties to Lorna's ribbon pen in P2 `start` 1. No contradictions.
+- **Doors and timing**: on write the screen door bangs at 11:51, she's on the stairs at 11:58 (`made`) or in the doorway (`ned`). On refuse she's at the glass → `ned`/`truth` "in the doorway". Consistent.
+- **Endings**: Struck, Ned Who? and Line 1,001 (with Desmond, a real person, given an o, which is now a known consequence) follow from the planted rules. Mae follows from "the town takes it from there" and refuse 3 "somebody always writes it". Its one gap is below.
+
+## Must-fix
+1. **`mae` 5 "Juno, that's you. That's your room."** Nothing in either part says Juno lives over the bakery. Round 1 got there through "I said it's Juno"; with that line gone (fix 9), the reveal rests on "I went down for coffee" alone, and Desmond can't know it. Plant it before the choices, route-neutral: P2 `start` 9 "two real people died this winter. I moved in, the room over the bakery. so it's 999…" (or P1 `start` 15 / `back` 1 "walk home, I'm over the bakery"). One line, no count change.
+
+## Nice to have (not blocking)
+- P2 `start` 15 "who I've been texting at the state archives": on the `back` routes nothing told Lorna about the archives. "Lorna asked who I've been texting so late. I said a guy at the state archives. I told her your name." works on every route.
+- "Thursday": every P1 ending says the council meets Thursday (April 23), but P2 `start` 4 and the prologue read like yesterday (April 30). "last Thursday" in the prologue or one word in `start` 4 settles it.
+- `ned` 3 on the refuse route: the reader hasn't seen `made` 4. Add "she says the town needs somebody it can tell" for a firmer Line 1,001 there.
+
+| Criterion | R1 | R2 |
+|---|---|---|
+| Hook | 7.5 | 8.5 |
+| Chills / tension | 7 | 8 |
+| Threat logic | 7.5 | 8.5 |
+| Pivotal choices | 7 | 8 |
+| Endings | 8.5 | 8.5 |
+| Chat realism | 7.5 | 8.5 |
+| American English | 9 | 9 |
+| Author style | 8 | 8.5 |
+| Rule 8 | 9.5 | 9.5 |
+| Rule 15 | 6.5 | 7 |
+| Phone tricks | 8 | 8 |
+| **Overall** | 7.8 | **8.4: PASS after must-fix 1 (one line)** |
+
+Release note: not in the same batch as Room of Origin. Wren's next story: no records, no officials.

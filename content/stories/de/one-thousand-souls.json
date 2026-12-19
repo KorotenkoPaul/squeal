@@ -1,0 +1,1082 @@
+{
+  "id": "one-thousand-souls",
+  "title": "Tausend Seelen",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 2,
+  "description": "Jeder in Ellery, Missouri, erinnert sich an Ida Wainwright. Sie hat die Judasbäume an der Front Street gepflanzt, sie hat jedem Neugeborenen einen Kuchen gebracht, und irgendwer setzt immer noch jeden April Tomaten auf ihr Grundstück. Die neue Gemeindeschreiberin findet keinen einzigen Beleg, dass sie je geboren wurde.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Ellery, Missouri, hat seit 1931 dasselbe Schild am Ortseingang: Einw. 1.000. Juno Ferris hat im März die Stelle als Gemeindeschreiberin angetreten; ihr Vorgänger war im Oktober ohne ein Wort gegangen, und der erste Auftrag des Gemeinderats war eine Festschrift zum hundertsten Stadtjubiläum. Am Freitag hat sie an die Ask-an-Archivist-Hotline des Staatsarchivs geschrieben, wegen der Volkszählung von 1950, und der Archivar, der geantwortet hat, Desmond, hat ihr seine Handynummer gegeben.",
+      "left": "Juno",
+      "right": "Desmond",
+      "wallpaper": [
+        "document",
+        "flower",
+        "lock",
+        "moon"
+      ],
+      "wallpaperEndings": {
+        "found": [
+          "chair",
+          "glasses"
+        ],
+        "notspoken": [
+          "door",
+          "question"
+        ],
+        "girl": [
+          "hat",
+          "rose"
+        ],
+        "flag": [
+          "mailbox",
+          "envelope"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "jeder in diesem ort erinnert sich an eine frau, die nie geboren wurde. steht Ida Wainwright auf den zählbögen von 1950 für Ellery? ja oder nein"
+            },
+            {
+              "from": "Desmond",
+              "text": "Ihnen auch einen guten Abend. Es ist Samstagabend. Nein. Ich bin alle 604 Personen zweimal durchgegangen. Keine Wainwright."
+            },
+            {
+              "from": "Juno",
+              "text": "604?? auf dem schild am ortseingang steht Einw. 1.000. in jedem gemeindebericht seit 1931 steht 1.000"
+            },
+            {
+              "from": "Desmond",
+              "text": "Orte runden auf. Aber nicht um vierhundert."
+            },
+            {
+              "from": "Juno",
+              "text": "und Ida. sie hat jeden judasbaum an der Front Street gepflanzt. Vern aus dem eisenwarenladen sagt, sie hat ihm mit sechs das fliegenbinden beigebracht"
+            },
+            {
+              "from": "Juno",
+              "text": "sie hat ein namensschild an einer kirchenbank in der First Baptist. sie hat einen grabstein. und diese woche hat jemand tomatensetzlinge auf ihr grundstück an der Front Street gepflanzt"
+            },
+            {
+              "from": "Desmond",
+              "text": "Wer pflanzt da? Wem gehört es laut County?"
+            },
+            {
+              "from": "Juno",
+              "text": "laut County seit 1931 gemeindeland. also hab ich Lorna gefragt. sie ist die bürgermeisterin. sie hat gesagt 'Ida.' und dann hat sie nicht gelacht"
+            },
+            {
+              "from": "Juno",
+              "text": "ok. Ned, mein vorgänger. hab ihn nie kennengelernt. an meinem ersten morgen war eine nachricht von ihm auf dem anrufbeantworter im büro. die kombination vom safe. dann 'Es tut mir leid, Juno.' ich hab ihn nie aufgemacht. bis eben"
+            },
+            {
+              "from": "Juno",
+              "text": "ein buch drin. Einwohnerrolle, Gemeinde Ellery. 1931 bis heute. fünf verschiedene handschriften. 999 namen, und ganz unten eine leere zeile mit der nummer 1.000"
+            },
+            {
+              "from": "Juno",
+              "text": "manche zeilen haben am rand ein winziges o mit bleistift. Idas auch"
+            },
+            {
+              "from": "Desmond",
+              "text": "Lesen Sie mir fünf mit o vor."
+            },
+            {
+              "from": "Juno",
+              "text": "Ida Wainwright. Abel Belk. Clara Belk. Henry Orme. Sadie Orme"
+            },
+            {
+              "from": "Desmond",
+              "text": "Kein einziger davon steht auf den Bögen von 1950. Ich wette ein Mittagessen, es sind 396 o's."
+            },
+            {
+              "from": "Juno",
+              "text": "ich zähl. Desmond, bei Lorna ist grad das verandalicht angegangen. sie wohnt direkt gegenüber vom rathaus, auf der anderen seite der Main. sie kann mein fenster sehen"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Fotografieren Sie jede Seite und schicken Sie sie mir. Jetzt, bevor jemand kommt.",
+              "next": "photos"
+            },
+            {
+              "text": "Legen Sie es zurück. Safe zu, Licht aus, gehen Sie raus, als wäre nichts.",
+              "next": "back"
+            }
+          ]
+        },
+        "photos": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ok. handy flach auf den tisch. seite für seite"
+            },
+            {
+              "from": "Juno",
+              "text": "die erste seite sind keine namen. die ist getippt und eingeklebt"
+            },
+            {
+              "from": "Juno",
+              "text": "'Aus dem Testament von Josiah Wick, 1926. Der Wick-Fonds zahlt der Gemeinde Ellery jedes Jahr, solange Ellery eine Gemeinde von tausend Seelen bleibt, beschworen von ihrem Schreiber.'"
+            },
+            {
+              "from": "Desmond",
+              "text": "Und die Wick-Mühle hat 1930 zugemacht. Steht in der Chronik des County. Die halbe Stadt ist innerhalb eines Jahres weg."
+            },
+            {
+              "from": "Juno",
+              "text": "also hat der schreiber sie 1931 einfach behalten. auf papier"
+            },
+            {
+              "from": "Juno",
+              "text": "und der schreiber beschwört die zahl am morgen nach dem Founders' Day. das bin ich. in 14 tagen"
+            },
+            {
+              "from": "Juno",
+              "text": "die seiten gehen raus. jemand ist auf der treppe. nicht Lorna, Lorna hat ein kaputtes knie"
+            },
+            {
+              "from": "Juno",
+              "text": "es ist Vern. er steht in der tür. er schaut auf die rolle auf meinem schreibtisch"
+            },
+            {
+              "from": "Juno",
+              "text": "er sagt 'ach schön. du hast uns gefunden'"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Fragen Sie ihn nach Ida. Ganz direkt. Wer war sie?",
+              "next": "found"
+            },
+            {
+              "text": "Fragen Sie ihn, warum Ned wirklich gegangen ist.",
+              "next": "notspoken"
+            }
+          ]
+        },
+        "back": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "safe ist zu. licht ist aus. ich bin zur seitentür raus"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna steht im bademantel auf der veranda. sie hat gewinkt. ich hab zurückgewinkt"
+            },
+            {
+              "from": "Juno",
+              "text": "sie hat rübergerufen 'was gutes für die festschrift gefunden?' ich hab gesagt, jede menge über Ida"
+            },
+            {
+              "from": "Juno",
+              "text": "sie hat gesagt 'das ist mein mädchen.' ich weiß nicht, wen sie gemeint hat"
+            },
+            {
+              "from": "Desmond",
+              "text": "Wo gehen Sie hin?"
+            },
+            {
+              "from": "Juno",
+              "text": "Front Street. Idas grundstück ist zwei blocks weiter. ich will sehen, wer da pflanzt"
+            },
+            {
+              "from": "Juno",
+              "text": "es ist fast dunkel. die frösche sind so laut. die judasbäume blühen die ganze straße lang"
+            },
+            {
+              "from": "Juno",
+              "text": "da ist jemand auf dem grundstück. eine frau mit strohhut, kniet und setzt tomatensetzlinge in eine reihe"
+            },
+            {
+              "from": "Juno",
+              "text": "sie hat mir den rücken zugedreht"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Sagen Sie hallo. Fragen Sie nach ihrem Namen.",
+              "next": "girl"
+            },
+            {
+              "text": "Nicht. Bleiben Sie zurück und schauen Sie, wo sie hingeht.",
+              "next": "flag"
+            }
+          ]
+        },
+        "found": {
+          "ending": "Du hast uns gefunden",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ich hab gefragt. wer war Ida Wainwright"
+            },
+            {
+              "from": "Juno",
+              "text": "er hat sich auf Neds alten stuhl gesetzt, als täten ihm die füße weh. er hat gesagt, sie hat ihm mit sechs am mühlteich das fliegenbinden beigebracht, und ihre hände haben nach tomatenranken gerochen"
+            },
+            {
+              "from": "Juno",
+              "text": "dann hat er gesagt 'meine mutter hat mir das erzählt, als ich sechs war. ich erzähl es seit 80 jahren.'"
+            },
+            {
+              "from": "Desmond",
+              "text": "Er weiß also, dass sie erfunden ist."
+            },
+            {
+              "from": "Juno",
+              "text": "er weiß es. er hat sonst nichts gesagt. er hatte nur tränen in den augen"
+            },
+            {
+              "from": "Juno",
+              "text": "er hat gesagt, der gemeinderat tagt am donnerstag. 'die erzählen es besser als ich'"
+            },
+            {
+              "from": "Juno",
+              "text": "er hat die rolle getätschelt wie einen hund und gesagt 'du wirst den mögen, den du machst. das tun wir immer'"
+            },
+            {
+              "from": "Juno",
+              "text": "dann hat er mein handy auf den seiten liegen sehen. er hat gesagt 'also hat jemand beim staat jetzt fotos.' und dann, ganz freundlich, 'Lorna wird seinen namen wissen wollen'"
+            }
+          ]
+        },
+        "notspoken": {
+          "ending": "Darüber spricht man nicht",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ich hab gefragt, warum Ned wirklich gegangen ist"
+            },
+            {
+              "from": "Juno",
+              "text": "er hat mich direkt angesehen und gesagt 'wer?'"
+            },
+            {
+              "from": "Juno",
+              "text": "ich hab gesagt Ned Loomis. 22 jahre schreiber. sein name stand an der bürotür. auf dem glas ist ein sauberes rechteck, wo ihn jemand abgekratzt hat"
+            },
+            {
+              "from": "Juno",
+              "text": "er hat gesagt 'einen schreiber mit dem namen gab's nie, kindchen. du hattest einen langen tag.' und er war nett dabei. so nett"
+            },
+            {
+              "from": "Desmond",
+              "text": "Ned Loomis hat jeden Gemeindebericht von Ellery von 2003 bis 2025 unterschrieben. Ich hab sie vor mir."
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond. Neds zeile in der rolle. sie ist durchgestrichen. ein sauberer tintenstrich. datiert letzten oktober"
+            },
+            {
+              "from": "Juno",
+              "text": "Vern sagt, der gemeinderat tagt am donnerstag und ich soll kommen. er sagt, ich will es von denen hören"
+            },
+            {
+              "from": "Juno",
+              "text": "im rausgehen hat er auf mein handy auf der rolle genickt. 'beim staat hat jetzt jemand fotos, kindchen. Lorna wird seinen namen wissen wollen'"
+            }
+          ]
+        },
+        "girl": {
+          "ending": "Das ist mein Mädchen",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ich hab hallo gesagt. ich hab gesagt, ich bin Juno, die neue schreiberin. sind sie die, die Idas grundstück bepflanzt"
+            },
+            {
+              "from": "Juno",
+              "text": "sie hat gesagt 'jeden frühling.' sie hat sich nicht umgedreht"
+            },
+            {
+              "from": "Juno",
+              "text": "sie hat gesagt 'du hast es zurückgelegt. braves mädchen. du schreibst eine rein, in deinem ersten mai. Lorna sagt es dir. es tut niemandem weh'"
+            },
+            {
+              "from": "Juno",
+              "silence": 4
+            },
+            {
+              "from": "Desmond",
+              "text": "Juno? Wer ist es?"
+            },
+            {
+              "from": "Juno",
+              "text": "sie ist aufgestanden, hat sich die knie abgeklopft und ist die gasse runter. der hut hat ihr ganzes gesicht verdeckt. sie geht wie Lorna. das kaputte knie"
+            },
+            {
+              "from": "Juno",
+              "text": "aber von hier aus seh ich Lornas veranda, ganz oben an der Main. sie steht noch drauf. im bademantel. und winkt mir"
+            }
+          ]
+        },
+        "flag": {
+          "ending": "Fähnchen hoch",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ich steh hinter dem judasbaum an der ecke. sie kann mich nicht sehen"
+            },
+            {
+              "from": "Juno",
+              "text": "sie ist fertig. sie ist zu dem alten briefkasten am pfosten gegangen. da steht WAINWRIGHT drauf. sie hat was reingelegt und das fähnchen hochgeklappt"
+            },
+            {
+              "from": "Juno",
+              "text": "jetzt geht sie die gasse runter. der hut verdeckt ihr ganzes gesicht"
+            },
+            {
+              "from": "Desmond",
+              "text": "Machen Sie keine fremde Post auf. ...Okay, machen Sie sie auf."
+            },
+            {
+              "from": "Juno",
+              "text": "sie ist an mich adressiert. Miss Ferris, Schreiberin. mit bleistift"
+            },
+            {
+              "from": "Juno",
+              "text": "'Du hast den Safe geöffnet. Gut, es ist Zeit. Der Gemeinderat tagt am Donnerstag. Bring einen Füller mit, den du magst.'"
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond, ich hab den safe vor 25 minuten aufgemacht"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Juno",
+          "text": "jeder in diesem ort erinnert sich an eine frau, die nie geboren wurde. steht Ida Wainwright auf den zählbögen von 1950 für Ellery? ja oder nein"
+        },
+        {
+          "from": "Desmond",
+          "text": "Ihnen auch einen guten Abend. Es ist Samstagabend. Nein. Ich bin alle 604 Personen zweimal durchgegangen. Keine Wainwright."
+        },
+        {
+          "from": "Juno",
+          "text": "604?? auf dem schild am ortseingang steht Einw. 1.000. in jedem gemeindebericht seit 1931 steht 1.000"
+        },
+        {
+          "from": "Desmond",
+          "text": "Orte runden auf. Aber nicht um vierhundert."
+        },
+        {
+          "from": "Juno",
+          "text": "und Ida. sie hat jeden judasbaum an der Front Street gepflanzt. Vern aus dem eisenwarenladen sagt, sie hat ihm mit sechs das fliegenbinden beigebracht"
+        },
+        {
+          "from": "Juno",
+          "text": "sie hat ein namensschild an einer kirchenbank in der First Baptist. sie hat einen grabstein. und diese woche hat jemand tomatensetzlinge auf ihr grundstück an der Front Street gepflanzt"
+        },
+        {
+          "from": "Desmond",
+          "text": "Wer pflanzt da? Wem gehört es laut County?"
+        },
+        {
+          "from": "Juno",
+          "text": "laut County seit 1931 gemeindeland. also hab ich Lorna gefragt. sie ist die bürgermeisterin. sie hat gesagt 'Ida.' und dann hat sie nicht gelacht"
+        },
+        {
+          "from": "Juno",
+          "text": "ok. Ned, mein vorgänger. hab ihn nie kennengelernt. an meinem ersten morgen war eine nachricht von ihm auf dem anrufbeantworter im büro. die kombination vom safe. dann 'Es tut mir leid, Juno.' ich hab ihn nie aufgemacht. bis eben"
+        },
+        {
+          "from": "Juno",
+          "text": "ein buch drin. Einwohnerrolle, Gemeinde Ellery. 1931 bis heute. fünf verschiedene handschriften. 999 namen, und ganz unten eine leere zeile mit der nummer 1.000"
+        },
+        {
+          "from": "Juno",
+          "text": "manche zeilen haben am rand ein winziges o mit bleistift. Idas auch"
+        },
+        {
+          "from": "Desmond",
+          "text": "Lesen Sie mir fünf mit o vor."
+        },
+        {
+          "from": "Juno",
+          "text": "Ida Wainwright. Abel Belk. Clara Belk. Henry Orme. Sadie Orme"
+        },
+        {
+          "from": "Desmond",
+          "text": "Kein einziger davon steht auf den Bögen von 1950. Ich wette ein Mittagessen, es sind 396 o's."
+        },
+        {
+          "from": "Juno",
+          "text": "ich zähl. Desmond, bei Lorna ist grad das verandalicht angegangen. sie wohnt direkt gegenüber vom rathaus, auf der anderen seite der Main. sie kann mein fenster sehen"
+        },
+        {
+          "from": "Desmond",
+          "text": "Fotografieren Sie jede Seite und schicken Sie sie mir. Jetzt, bevor jemand kommt."
+        },
+        {
+          "from": "Juno",
+          "text": "ok. handy flach auf den tisch. seite für seite"
+        },
+        {
+          "from": "Juno",
+          "text": "die erste seite sind keine namen. die ist getippt und eingeklebt"
+        },
+        {
+          "from": "Juno",
+          "text": "'Aus dem Testament von Josiah Wick, 1926. Der Wick-Fonds zahlt der Gemeinde Ellery jedes Jahr, solange Ellery eine Gemeinde von tausend Seelen bleibt, beschworen von ihrem Schreiber.'"
+        },
+        {
+          "from": "Desmond",
+          "text": "Und die Wick-Mühle hat 1930 zugemacht. Steht in der Chronik des County. Die halbe Stadt ist innerhalb eines Jahres weg."
+        },
+        {
+          "from": "Juno",
+          "text": "also hat der schreiber sie 1931 einfach behalten. auf papier"
+        },
+        {
+          "from": "Juno",
+          "text": "und der schreiber beschwört die zahl am morgen nach dem Founders' Day. das bin ich. in 14 tagen"
+        },
+        {
+          "from": "Juno",
+          "text": "die seiten gehen raus. jemand ist auf der treppe. nicht Lorna, Lorna hat ein kaputtes knie"
+        },
+        {
+          "from": "Juno",
+          "text": "es ist Vern. er steht in der tür. er schaut auf die rolle auf meinem schreibtisch"
+        },
+        {
+          "from": "Juno",
+          "text": "er sagt 'ach schön. du hast uns gefunden'"
+        },
+        {
+          "from": "Desmond",
+          "text": "Fragen Sie ihn nach Ida. Ganz direkt. Wer war sie?"
+        },
+        {
+          "from": "Juno",
+          "text": "ich hab gefragt. wer war Ida Wainwright"
+        },
+        {
+          "from": "Juno",
+          "text": "er hat sich auf Neds alten stuhl gesetzt, als täten ihm die füße weh. er hat gesagt, sie hat ihm mit sechs am mühlteich das fliegenbinden beigebracht, und ihre hände haben nach tomatenranken gerochen"
+        },
+        {
+          "from": "Juno",
+          "text": "dann hat er gesagt 'meine mutter hat mir das erzählt, als ich sechs war. ich erzähl es seit 80 jahren.'"
+        },
+        {
+          "from": "Desmond",
+          "text": "Er weiß also, dass sie erfunden ist."
+        },
+        {
+          "from": "Juno",
+          "text": "er weiß es. er hat sonst nichts gesagt. er hatte nur tränen in den augen"
+        },
+        {
+          "from": "Juno",
+          "text": "er hat gesagt, der gemeinderat tagt am donnerstag. 'die erzählen es besser als ich'"
+        },
+        {
+          "from": "Juno",
+          "text": "er hat die rolle getätschelt wie einen hund und gesagt 'du wirst den mögen, den du machst. das tun wir immer'"
+        },
+        {
+          "from": "Juno",
+          "text": "dann hat er mein handy auf den seiten liegen sehen. er hat gesagt 'also hat jemand beim staat jetzt fotos.' und dann, ganz freundlich, 'Lorna wird seinen namen wissen wollen'"
+        }
+      ]
+    },
+    {
+      "prologue": "1. Mai, Founders' Day: ein Kuchentisch auf der Main Street, die Schulband, Flieder in Kaffeedosen auf jeder Veranda. Letzten Donnerstag hat der Gemeinderat Juno hingesetzt und ihr alles erzählt. Morgen um 8 Uhr beschwört sie die Zahl, und heute Nacht schreibt sie, nach einem Brauch so alt wie die Rolle, ihre erste Zeile hinein.",
+      "left": "Juno",
+      "right": "Desmond",
+      "wallpaper": [
+        "document",
+        "flower",
+        "people",
+        "clock"
+      ],
+      "wallpaperEndings": {
+        "line1001": [
+          "book",
+          "star"
+        ],
+        "nedwho": [
+          "phone",
+          "question"
+        ],
+        "struck": [
+          "door",
+          "nostar"
+        ],
+        "mae": [
+          "coffee",
+          "house"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "noch wach? ich bin im rathaus. die rolle liegt offen auf meinem schreibtisch. Lorna hat mir einen füller dagelassen, mit einer schleife dran"
+            },
+            {
+              "from": "Desmond",
+              "text": "Bin wach. Wie war der Founders' Day?"
+            },
+            {
+              "from": "Juno",
+              "text": "kuchen. die schulband. flieder in kaffeedosen auf jeder veranda. Vern hat mir seine Ida-geschichte nochmal erzählt und wieder geweint"
+            },
+            {
+              "from": "Desmond",
+              "text": "Sagen Sie's mir ganz klar. Was hat der Gemeinderat Ihnen am Donnerstag erzählt?"
+            },
+            {
+              "from": "Juno",
+              "text": "jedes o ist ein mensch, der nie hier war. inzwischen 410. jede familie hat ein paar. sie erzählen ihre geschichten, pflegen ihre gräber, winken zu ihren veranden. die kinder lernen sie wie cousins. deshalb erinnern sich alle an Ida. 95 jahre erzählen"
+            },
+            {
+              "from": "Desmond",
+              "text": "Vierhundertzehn Menschen mit Gräbern."
+            },
+            {
+              "from": "Juno",
+              "text": "das Wick-geld sind 380.000 dollar im jahr. davon laufen die schule, die bücherei und das wasserwerk. unter 1.000 hört es auf, und das County macht die schule zu"
+            },
+            {
+              "from": "Desmond",
+              "text": "Und in 95 Jahren hat niemand nachgeprüft."
+            },
+            {
+              "from": "Juno",
+              "text": "zwei echte menschen sind diesen winter gestorben. ich bin hergezogen, in das zimmer über der bäckerei. also 999. um 8 uhr beschwör ich die zahl und schick sie ab"
+            },
+            {
+              "from": "Desmond",
+              "text": "Und Zeile 1.000 gehört Ihnen."
+            },
+            {
+              "from": "Juno",
+              "text": "heute nacht. so ist der brauch. die neue schreiberin schreibt ihre erste zeile. ein name und ein haus, und den rest übernimmt der ort. Lorna hatte sogar schon einen namen parat. Mae Gentry. sie hat ihn gesagt, als würde sie sich an jemanden erinnern"
+            },
+            {
+              "from": "Desmond",
+              "text": "Und wenn Sie's nicht tun?"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna hat gesagt 'dann wär es wie bei Ned.' und der ganze gemeinderat hat auf seinen kuchen geschaut. seine zeile ist gestrichen. keiner sagt seinen namen. er ist von der bürotür abgekratzt"
+            },
+            {
+              "from": "Desmond",
+              "text": "Ich hab Ned aufgespürt. Er ist in Kansas. Ich hab ihm eine Nachricht hinterlassen. Er hat nicht zurückgerufen. Seine Schwester sagt, er 'redet nicht über Missouri'. Sie hat es gesagt, als hätte sie auch noch nie davon gehört."
+            },
+            {
+              "from": "Juno",
+              "text": "ach, und Lorna hat gefragt, mit wem ich so spät noch schreibe. ich hab gesagt, mit einem typen vom staatsarchiv. ich hab ihr Ihren namen gesagt. sie hat ihn auf ihre serviette geschrieben"
+            },
+            {
+              "from": "Juno",
+              "text": "es ist 23:40. sie wollen die zeile vor mitternacht drin haben"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Schreiben Sie jemanden rein. Halten Sie die Schule offen.",
+              "next": "write"
+            },
+            {
+              "text": "Schreiben Sie niemanden rein. Nicht heute Nacht.",
+              "next": "refuse"
+            }
+          ]
+        },
+        "write": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ok. füller ist offen. meine hand zittert ein bisschen"
+            },
+            {
+              "from": "Desmond",
+              "text": "Wen schreiben Sie?"
+            },
+            {
+              "from": "Juno",
+              "text": "das ist es ja. ich könnte einfach Lornas nehmen. Mae Gentry. sie würde sich freuen"
+            },
+            {
+              "from": "Juno",
+              "text": "oder Ned. seine zeile ist genau hier. Edward Loomis, schreiber, 22 jahre. ich könnte ihn auf zeile 1.000 wieder reinschreiben. ein echter mensch, keine geschichte"
+            },
+            {
+              "from": "Desmond",
+              "text": "Er wäre hier gezählt und würde in Kansas leben."
+            },
+            {
+              "from": "Juno",
+              "text": "wie 410 andere. er war wenigstens mal hier"
+            },
+            {
+              "from": "Juno",
+              "text": "23:51. bei Lorna ist grad die fliegengittertür zugeknallt, gegenüber"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Schreiben Sie Mae Gentry. Lornas Namen. Machen Sie eine Gute aus ihr.",
+              "next": "made"
+            },
+            {
+              "text": "Schreiben Sie Ned wieder rein. Er war echt.",
+              "next": "ned"
+            }
+          ]
+        },
+        "refuse": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ok. füller ist zu. ich erfinde keinen menschen"
+            },
+            {
+              "from": "Desmond",
+              "text": "Was passiert morgen früh?"
+            },
+            {
+              "from": "Juno",
+              "text": "ich unterschreib 589 und schick es ab, und im juni macht die schule zu. oder ich unterschreib gar nichts und lass Lorna das regeln. am donnerstag hat sie gesagt 'irgendwer schreibt sie immer, kindchen'"
+            },
+            {
+              "from": "Desmond",
+              "text": "Sie müssen niemanden erfinden. Ned ist echt. Seine Zeile ist genau da."
+            },
+            {
+              "from": "Juno",
+              "text": "ihn wieder reinschreiben. ein echter mensch. die zahl ist 1.000 und keiner ist erfunden"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna kommt über die Main. ich hör ihr kaputtes knie auf der treppe"
+            },
+            {
+              "from": "Juno",
+              "silence": 4
+            },
+            {
+              "from": "Juno",
+              "text": "sie steht direkt vor der glastür. steht einfach da. sie hat nicht mal versucht, die tür aufzumachen"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Schreiben Sie Ned wieder rein. Schnell, bevor sie die Tür aufmacht.",
+              "next": "ned"
+            },
+            {
+              "text": "Schreiben Sie nichts. Sagen Sie ihr ins Gesicht, dass Sie nein sagen.",
+              "next": "truth"
+            }
+          ]
+        },
+        "made": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "Mae Gentry. zeile 1.000. sieht schön aus in tinte"
+            },
+            {
+              "from": "Juno",
+              "text": "und wie ist sie so? in der zeile ist platz für ein ganzes leben. geboren, haus, kirche, wie sie ist"
+            },
+            {
+              "from": "Desmond",
+              "text": "Oder nur der Name. Sie haben gesagt, den Rest übernimmt der Ort."
+            },
+            {
+              "from": "Juno",
+              "text": "am donnerstag hat Lorna gesagt, eine zeile ohne platz drin ist verschwendung. 'dann müssten wir uns eben einen anderen suchen'"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna ist auf der treppe. 23:58"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Geben Sie ihr ein ganzes Leben. Jedes Detail. Lassen Sie denen keinen Platz.",
+              "next": "line1001"
+            },
+            {
+              "text": "Nur ihren Namen. Den Rest soll der Ort ausfüllen.",
+              "next": "mae"
+            }
+          ]
+        },
+        "ned": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "Edward Loomis. zeile 1.000. seinen geburtstag hab ich von der gestrichenen zeile abgeschrieben"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna steht in der tür. sie hat es auf dem kopf gelesen. sie hat gesagt 'den namen sagen wir nicht, kindchen.' ganz leise"
+            },
+            {
+              "from": "Juno",
+              "text": "sie sagt, wenn ich ihn schreibe, dann wie die anderen. mit einem o. als geschichte. oder gar nicht. sie sagt, der ort braucht jemanden, den er erzählen kann"
+            },
+            {
+              "from": "Desmond",
+              "text": "Ohne das o ist er ein echter Einwohner. Mit o ist er Ida. Und seine Schwester redet jetzt schon, als wäre Missouri kein Ort."
+            },
+            {
+              "from": "Juno",
+              "text": "der bleistift ist in meiner hand. sie wartet"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Geben Sie ihm das o. Sollen sie ihn behalten. Er ist es trotzdem.",
+              "next": "nedwho"
+            },
+            {
+              "text": "Kein o. Sagen Sie ihr, dass er echt ist.",
+              "next": "line1001"
+            }
+          ]
+        },
+        "truth": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "sie steht in der tür. hand am rahmen. sie hat auf die leere zeile geschaut und dann auf mich"
+            },
+            {
+              "from": "Juno",
+              "text": "ich hab nein gesagt. ich beschwöre keine tausend und ich erfinde niemanden"
+            },
+            {
+              "from": "Juno",
+              "text": "sie hat gesagt 'na gut.' sie hat nicht widersprochen. sie hat gesagt 'wir werden dich vermissen, Juno.' ich geh nirgendwohin"
+            },
+            {
+              "from": "Juno",
+              "text": "jetzt streckt sie die hand nach dem füller aus"
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond, was soll ich machen"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Behalten Sie den Füller. Unterschreiben Sie 589 und schicken Sie es um 8 selbst ab.",
+              "next": "struck"
+            },
+            {
+              "text": "Geben Sie ihr den Füller. Wenn es geschrieben werden muss, dann von ihrer Hand.",
+              "next": "mae"
+            }
+          ]
+        },
+        "line1001": {
+          "ending": "Zeile 1.001",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "Lorna hat die zeile lange gelesen. dann hat sie mir die hand auf die schulter gelegt und gesagt 'na gut. die gehört dir'"
+            },
+            {
+              "from": "Juno",
+              "text": "ich hab die zahl um 8 unterschrieben. 1.000. die schule bleibt. die bücherei bleibt. Vern hat mir einen donut spendiert"
+            },
+            {
+              "from": "Desmond",
+              "text": "Das wär's dann also. Wie fühlen Sie sich?"
+            },
+            {
+              "from": "Juno",
+              "text": "als würde ich zum ersten mal seit jahren irgendwo dazugehören. was auf seine eigene art unheimlich ist"
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond, ich hab grad die rolle aufgeschlagen, um sie zurück in den safe zu legen"
+            },
+            {
+              "from": "Juno",
+              "text": "da ist eine zeile 1.001. frische tinte. nicht meine schrift. 'Desmond, vom Staatsarchiv. kommt am Wochenende runter. groß. weiß alles über 1950.' und ein kleines o mit bleistift"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna sagt, es ist gut, einen extra für den nächsten winter zu haben. Vern will wissen, wann Sie runterkommen. er sagt, es ist zu lange her, und Sie sitzen in der kirche immer links"
+            }
+          ]
+        },
+        "nedwho": {
+          "ending": "Ned wer?",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "Ned ist wieder drin. zeile 1.000. Edward Loomis, mit einem kleinen o"
+            },
+            {
+              "from": "Juno",
+              "text": "bis mittag hat die ganze straße über ihn geredet. Ned hier, Ned da. Dot aus der bäckerei sagt, Ned hat ihrer mutter immer flieder gebracht"
+            },
+            {
+              "from": "Juno",
+              "text": "Ned hat nie jemandem flieder gebracht. er war 22 jahre hier und keiner hat IHM je flieder gebracht. sie reden über ihn wie über Ida. warm. eine geschichte"
+            },
+            {
+              "from": "Desmond",
+              "text": "Er hat zurückgerufen. Gerade eben."
+            },
+            {
+              "from": "Desmond",
+              "text": "Ich hab gesagt, ich rufe wegen Ellery, Missouri, an. Er hat gesagt: 'Wo?' Das war kein Witz. Er hat mich gebeten, es zu buchstabieren."
+            },
+            {
+              "from": "Juno",
+              "text": "Vern hat mir grad erzählt, dass Ned ihm das fliegenbinden beigebracht hat. unten am mühlteich. als er sechs war"
+            }
+          ]
+        },
+        "struck": {
+          "ending": "Gestrichen",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ich hab unterschrieben. 589. ich hab es um 8 abgeschickt, als die post aufgemacht hat"
+            },
+            {
+              "from": "Juno",
+              "text": "in der bäckerei hat keiner ein wort gesagt. Dot hat kassiert. 'macht 3,50, miss.' miss"
+            },
+            {
+              "from": "Juno",
+              "text": "Vern hat auf dem gehweg durch mich durchgeschaut. nicht sauer. als wär ich ein briefkasten"
+            },
+            {
+              "from": "Desmond",
+              "text": "Gehen Sie, schauen Sie in die Rolle."
+            },
+            {
+              "from": "Juno",
+              "text": "meine zeile, unten fast am ende. Juno Ferris, März. ein sauberer tintenstrich durch. datiert heute. Lornas schrift"
+            },
+            {
+              "from": "Juno",
+              "text": "und mein name ist von der bürotür weg. auf dem glas ist ein sauberes rechteck"
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond, sagen Sie meinen namen. ich brauch jemanden, der ihn sagt",
+              "deleted": 3
+            }
+          ]
+        },
+        "mae": {
+          "ending": "Mae",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ich bin um 7 runter, kaffee holen. die bäckerei macht die ganze founders-woche früh auf"
+            },
+            {
+              "from": "Juno",
+              "text": "Dot an der theke hat gesagt 'dein roggenbrot liegt hinten, kindchen.' ich hab in meinem leben noch nie roggenbrot gekauft"
+            },
+            {
+              "from": "Juno",
+              "text": "ich hab es trotzdem gegessen, gleich an der theke. es hat geschmeckt, als würd ich es seit jahren essen"
+            },
+            {
+              "from": "Juno",
+              "text": "die rolle. jemand hat zeile 1.000 über nacht fertig geschrieben. Mae Gentry. geboren 1995. das zimmer über der bäckerei. 'still. mag roggenbrot. kam, um die bücher zu führen'"
+            },
+            {
+              "from": "Desmond",
+              "text": "Juno, das sind Sie. Das ist Ihr Zimmer."
+            },
+            {
+              "from": "Juno",
+              "text": "meine eigene zeile ist noch da, unten fast am ende. Juno Ferris, März. jemand hat ein kleines o mit bleistift danebengemalt"
+            },
+            {
+              "from": "Juno",
+              "text": "Vern hat mir grad vom eisenwarenladen aus gewinkt. 'morgen, Mae!' alle freuen sich so, mich zu sehen"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Juno",
+          "text": "noch wach? ich bin im rathaus. die rolle liegt offen auf meinem schreibtisch. Lorna hat mir einen füller dagelassen, mit einer schleife dran"
+        },
+        {
+          "from": "Desmond",
+          "text": "Bin wach. Wie war der Founders' Day?"
+        },
+        {
+          "from": "Juno",
+          "text": "kuchen. die schulband. flieder in kaffeedosen auf jeder veranda. Vern hat mir seine Ida-geschichte nochmal erzählt und wieder geweint"
+        },
+        {
+          "from": "Desmond",
+          "text": "Sagen Sie's mir ganz klar. Was hat der Gemeinderat Ihnen am Donnerstag erzählt?"
+        },
+        {
+          "from": "Juno",
+          "text": "jedes o ist ein mensch, der nie hier war. inzwischen 410. jede familie hat ein paar. sie erzählen ihre geschichten, pflegen ihre gräber, winken zu ihren veranden. die kinder lernen sie wie cousins. deshalb erinnern sich alle an Ida. 95 jahre erzählen"
+        },
+        {
+          "from": "Desmond",
+          "text": "Vierhundertzehn Menschen mit Gräbern."
+        },
+        {
+          "from": "Juno",
+          "text": "das Wick-geld sind 380.000 dollar im jahr. davon laufen die schule, die bücherei und das wasserwerk. unter 1.000 hört es auf, und das County macht die schule zu"
+        },
+        {
+          "from": "Desmond",
+          "text": "Und in 95 Jahren hat niemand nachgeprüft."
+        },
+        {
+          "from": "Juno",
+          "text": "zwei echte menschen sind diesen winter gestorben. ich bin hergezogen, in das zimmer über der bäckerei. also 999. um 8 uhr beschwör ich die zahl und schick sie ab"
+        },
+        {
+          "from": "Desmond",
+          "text": "Und Zeile 1.000 gehört Ihnen."
+        },
+        {
+          "from": "Juno",
+          "text": "heute nacht. so ist der brauch. die neue schreiberin schreibt ihre erste zeile. ein name und ein haus, und den rest übernimmt der ort. Lorna hatte sogar schon einen namen parat. Mae Gentry. sie hat ihn gesagt, als würde sie sich an jemanden erinnern"
+        },
+        {
+          "from": "Desmond",
+          "text": "Und wenn Sie's nicht tun?"
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna hat gesagt 'dann wär es wie bei Ned.' und der ganze gemeinderat hat auf seinen kuchen geschaut. seine zeile ist gestrichen. keiner sagt seinen namen. er ist von der bürotür abgekratzt"
+        },
+        {
+          "from": "Desmond",
+          "text": "Ich hab Ned aufgespürt. Er ist in Kansas. Ich hab ihm eine Nachricht hinterlassen. Er hat nicht zurückgerufen. Seine Schwester sagt, er 'redet nicht über Missouri'. Sie hat es gesagt, als hätte sie auch noch nie davon gehört."
+        },
+        {
+          "from": "Juno",
+          "text": "ach, und Lorna hat gefragt, mit wem ich so spät noch schreibe. ich hab gesagt, mit einem typen vom staatsarchiv. ich hab ihr Ihren namen gesagt. sie hat ihn auf ihre serviette geschrieben"
+        },
+        {
+          "from": "Juno",
+          "text": "es ist 23:40. sie wollen die zeile vor mitternacht drin haben"
+        },
+        {
+          "from": "Desmond",
+          "text": "Schreiben Sie niemanden rein. Nicht heute Nacht."
+        },
+        {
+          "from": "Juno",
+          "text": "ok. füller ist zu. ich erfinde keinen menschen"
+        },
+        {
+          "from": "Desmond",
+          "text": "Was passiert morgen früh?"
+        },
+        {
+          "from": "Juno",
+          "text": "ich unterschreib 589 und schick es ab, und im juni macht die schule zu. oder ich unterschreib gar nichts und lass Lorna das regeln. am donnerstag hat sie gesagt 'irgendwer schreibt sie immer, kindchen'"
+        },
+        {
+          "from": "Desmond",
+          "text": "Sie müssen niemanden erfinden. Ned ist echt. Seine Zeile ist genau da."
+        },
+        {
+          "from": "Juno",
+          "text": "ihn wieder reinschreiben. ein echter mensch. die zahl ist 1.000 und keiner ist erfunden"
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna kommt über die Main. ich hör ihr kaputtes knie auf der treppe"
+        },
+        {
+          "from": "Juno",
+          "silence": 4
+        },
+        {
+          "from": "Juno",
+          "text": "sie steht direkt vor der glastür. steht einfach da. sie hat nicht mal versucht, die tür aufzumachen"
+        },
+        {
+          "from": "Desmond",
+          "text": "Schreiben Sie Ned wieder rein. Schnell, bevor sie die Tür aufmacht."
+        },
+        {
+          "from": "Juno",
+          "text": "Edward Loomis. zeile 1.000. seinen geburtstag hab ich von der gestrichenen zeile abgeschrieben"
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna steht in der tür. sie hat es auf dem kopf gelesen. sie hat gesagt 'den namen sagen wir nicht, kindchen.' ganz leise"
+        },
+        {
+          "from": "Juno",
+          "text": "sie sagt, wenn ich ihn schreibe, dann wie die anderen. mit einem o. als geschichte. oder gar nicht. sie sagt, der ort braucht jemanden, den er erzählen kann"
+        },
+        {
+          "from": "Desmond",
+          "text": "Ohne das o ist er ein echter Einwohner. Mit o ist er Ida. Und seine Schwester redet jetzt schon, als wäre Missouri kein Ort."
+        },
+        {
+          "from": "Juno",
+          "text": "der bleistift ist in meiner hand. sie wartet"
+        },
+        {
+          "from": "Desmond",
+          "text": "Kein o. Sagen Sie ihr, dass er echt ist."
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna hat die zeile lange gelesen. dann hat sie mir die hand auf die schulter gelegt und gesagt 'na gut. die gehört dir'"
+        },
+        {
+          "from": "Juno",
+          "text": "ich hab die zahl um 8 unterschrieben. 1.000. die schule bleibt. die bücherei bleibt. Vern hat mir einen donut spendiert"
+        },
+        {
+          "from": "Desmond",
+          "text": "Das wär's dann also. Wie fühlen Sie sich?"
+        },
+        {
+          "from": "Juno",
+          "text": "als würde ich zum ersten mal seit jahren irgendwo dazugehören. was auf seine eigene art unheimlich ist"
+        },
+        {
+          "from": "Juno",
+          "text": "Desmond, ich hab grad die rolle aufgeschlagen, um sie zurück in den safe zu legen"
+        },
+        {
+          "from": "Juno",
+          "text": "da ist eine zeile 1.001. frische tinte. nicht meine schrift. 'Desmond, vom Staatsarchiv. kommt am Wochenende runter. groß. weiß alles über 1950.' und ein kleines o mit bleistift"
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna sagt, es ist gut, einen extra für den nächsten winter zu haben. Vern will wissen, wann Sie runterkommen. er sagt, es ist zu lange her, und Sie sitzen in der kirche immer links"
+        }
+      ]
+    }
+  ]
+}

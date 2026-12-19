@@ -1,0 +1,1082 @@
+{
+  "id": "one-thousand-souls",
+  "title": "One Thousand Souls",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 2,
+  "description": "Everybody in Ellery, Missouri, remembers Ida Wainwright. She planted the redbuds on Front Street, she brought a pie to every new baby, and somebody still sets out tomatoes in her lot every April. The new town clerk can't find a single record that she was ever born.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Ellery, Missouri, has had the same sign at the edge of town since 1931: Pop. 1,000. Juno Ferris took the town clerk job in March; the last clerk had left in October without a word to anyone, and the council's first request was a booklet for the town's centennial. On Friday she wrote to the state archives' Ask an Archivist line about the 1950 census, and the archivist who answered, Desmond, gave her his cell.",
+      "left": "Juno",
+      "right": "Desmond",
+      "wallpaper": [
+        "document",
+        "flower",
+        "lock",
+        "moon"
+      ],
+      "wallpaperEndings": {
+        "found": [
+          "chair",
+          "glasses"
+        ],
+        "notspoken": [
+          "door",
+          "question"
+        ],
+        "girl": [
+          "hat",
+          "rose"
+        ],
+        "flag": [
+          "mailbox",
+          "envelope"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "everybody in this town remembers a woman who was never born. is Ida Wainwright on the 1950 census sheets for Ellery? yes or no"
+            },
+            {
+              "from": "Desmond",
+              "text": "Hello to you too. It's Saturday night. No. I went through all 604 people twice. No Wainwright."
+            },
+            {
+              "from": "Juno",
+              "text": "604?? the sign at the edge of town says Pop. 1,000. every town report since 1931 says 1,000"
+            },
+            {
+              "from": "Desmond",
+              "text": "Towns round up. Not by four hundred."
+            },
+            {
+              "from": "Juno",
+              "text": "and Ida. she planted every redbud on Front Street. Vern at the hardware store says she taught him to tie a fly when he was six"
+            },
+            {
+              "from": "Juno",
+              "text": "she has a pew plate at First Baptist. she has a headstone. and somebody set out tomato starts in her lot on Front Street this week"
+            },
+            {
+              "from": "Desmond",
+              "text": "Who plants it? Who does the county say owns it?"
+            },
+            {
+              "from": "Juno",
+              "text": "county says town land since 1931. so I asked Lorna. she's the mayor. she said 'Ida does.' and then she didn't laugh"
+            },
+            {
+              "from": "Juno",
+              "text": "ok. Ned, the clerk before me. I never met him. my first morning there was one voicemail from him on the office line. the safe combination. then 'I'm sorry, Juno.' I never opened it. Till tonight."
+            },
+            {
+              "from": "Juno",
+              "text": "one book inside. Roll of Residents, Town of Ellery. 1931 to now. five different handwritings. 999 names, and one empty line at the bottom numbered 1,000"
+            },
+            {
+              "from": "Juno",
+              "text": "some lines have a tiny pencil o in the margin. Ida's does"
+            },
+            {
+              "from": "Desmond",
+              "text": "Read me five with an o."
+            },
+            {
+              "from": "Juno",
+              "text": "Ida Wainwright. Abel Belk. Clara Belk. Henry Orme. Sadie Orme"
+            },
+            {
+              "from": "Desmond",
+              "text": "Not one of them is on the 1950 sheets. I'd bet you lunch there are 396 o's."
+            },
+            {
+              "from": "Juno",
+              "text": "counting. Desmond, Lorna's porch light just came on. she lives right across Main from town hall. she can see my window"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Photograph every page and send it to me. Now, before anyone comes.",
+              "next": "photos"
+            },
+            {
+              "text": "Put it back. Lock the safe, kill the light, walk out like nothing happened.",
+              "next": "back"
+            }
+          ]
+        },
+        "photos": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ok. phone flat on the desk. page by page"
+            },
+            {
+              "from": "Juno",
+              "text": "the first page isn't names. it's typed and pasted in"
+            },
+            {
+              "from": "Juno",
+              "text": "'From the will of Josiah Wick, 1926. The Wick Fund shall pay the Town of Ellery each year, so long as Ellery remains a town of one thousand souls, as sworn by its Clerk.'"
+            },
+            {
+              "from": "Desmond",
+              "text": "And the Wick mill closed in 1930. It's in the county history. Half the town left inside a year."
+            },
+            {
+              "from": "Juno",
+              "text": "so in 1931 the clerk just kept them. on paper"
+            },
+            {
+              "from": "Juno",
+              "text": "and the clerk swears the count the morning after Founders' Day. that's me. in 14 days"
+            },
+            {
+              "from": "Juno",
+              "text": "pages are going to you now. somebody's on the stairs. it's not Lorna, Lorna's got a bad knee"
+            },
+            {
+              "from": "Juno",
+              "text": "it's Vern. he's in the doorway. he's looking at the Roll on my desk"
+            },
+            {
+              "from": "Juno",
+              "text": "he says 'oh good. you found us'"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Ask him about Ida. Straight out. Who was she?",
+              "next": "found"
+            },
+            {
+              "text": "Ask him why Ned really quit.",
+              "next": "notspoken"
+            }
+          ]
+        },
+        "back": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "safe's locked. light's off. I'm out the side door"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna's on her porch in her robe. she waved. I waved"
+            },
+            {
+              "from": "Juno",
+              "text": "she called over 'find anything good for the booklet?' I said lots about Ida"
+            },
+            {
+              "from": "Juno",
+              "text": "she said 'that's my girl.' I don't know who she meant"
+            },
+            {
+              "from": "Desmond",
+              "text": "Where are you going?"
+            },
+            {
+              "from": "Juno",
+              "text": "Front Street. Ida's lot is two blocks down. I want to see who plants it"
+            },
+            {
+              "from": "Juno",
+              "text": "it's almost dark. the peepers are so loud. the redbuds are out the whole length of the street"
+            },
+            {
+              "from": "Juno",
+              "text": "there's somebody in the lot. a woman in a straw hat, kneeling, setting tomato starts in a row"
+            },
+            {
+              "from": "Juno",
+              "text": "she's got her back to me"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Say hello. Ask her name.",
+              "next": "girl"
+            },
+            {
+              "text": "Don't. Stay back and watch where she goes.",
+              "next": "flag"
+            }
+          ]
+        },
+        "found": {
+          "ending": "You Found Us",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "I asked. who was Ida Wainwright"
+            },
+            {
+              "from": "Juno",
+              "text": "he sat down in Ned's old chair like his feet hurt. he said she taught him to tie a fly by the millpond when he was six, and her hands smelled like tomato vines"
+            },
+            {
+              "from": "Juno",
+              "text": "then he said 'my mother started telling me that when I was six. I've been telling it 80 years.'"
+            },
+            {
+              "from": "Desmond",
+              "text": "So he knows she was made up."
+            },
+            {
+              "from": "Juno",
+              "text": "he knows. he didn't say anything else. he just teared up"
+            },
+            {
+              "from": "Juno",
+              "text": "he said the council meets Thursday. 'they'll tell it better than me'"
+            },
+            {
+              "from": "Juno",
+              "text": "he patted the Roll like it was a dog and said 'you'll like who you make. we always do'"
+            },
+            {
+              "from": "Juno",
+              "text": "then he saw my phone lying on the pages. he said 'so somebody at the state's got pictures.' and then, real friendly, 'Lorna'll want his name'"
+            }
+          ]
+        },
+        "notspoken": {
+          "ending": "Not Spoken Of",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "I asked why Ned really quit"
+            },
+            {
+              "from": "Juno",
+              "text": "he looked right at me and said 'who?'"
+            },
+            {
+              "from": "Juno",
+              "text": "I said Ned Loomis. clerk for 22 years. his name was on the office door. there's a clean rectangle on the glass where somebody scraped it off"
+            },
+            {
+              "from": "Juno",
+              "text": "he said 'never been a clerk by that name, hon. you've had a long day.' and he was kind about it. so kind"
+            },
+            {
+              "from": "Desmond",
+              "text": "Ned Loomis signed every Ellery town report from 2003 to 2025. I'm looking at them."
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond. Ned's line in the Roll. it's struck through. one clean line of ink. dated last October"
+            },
+            {
+              "from": "Juno",
+              "text": "Vern says the council meets Thursday and I should come. he says I'll want to hear it from them"
+            },
+            {
+              "from": "Juno",
+              "text": "on his way out he nodded at my phone on the Roll. 'somebody at the state's got pictures now, hon. Lorna'll want his name'"
+            }
+          ]
+        },
+        "girl": {
+          "ending": "That's My Girl",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "I said hi. I said I'm Juno, the new clerk. are you the one who plants Ida's lot"
+            },
+            {
+              "from": "Juno",
+              "text": "she said 'every spring.' she didn't turn around"
+            },
+            {
+              "from": "Juno",
+              "text": "she said 'you put it back. good girl. you'll write one in, your first May. Lorna will tell you. it doesn't hurt anybody'"
+            },
+            {
+              "from": "Juno",
+              "silence": 4
+            },
+            {
+              "from": "Desmond",
+              "text": "Juno? Who is it?"
+            },
+            {
+              "from": "Juno",
+              "text": "she stood up and brushed off her knees and went down the alley. the hat hid her whole face. she walks like Lorna. the bad knee"
+            },
+            {
+              "from": "Juno",
+              "text": "but from here I can see Lorna's porch, all the way up at Main. she's still on it. in her robe. waving at me"
+            }
+          ]
+        },
+        "flag": {
+          "ending": "Flag Up",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "I'm behind the redbud on the corner. she can't see me"
+            },
+            {
+              "from": "Juno",
+              "text": "she's done. she went to the old mailbox on the post. it says WAINWRIGHT. she put something in and put the flag up"
+            },
+            {
+              "from": "Juno",
+              "text": "now she's going down the alley. the hat hides her whole face"
+            },
+            {
+              "from": "Desmond",
+              "text": "Don't open someone else's mail. ...Okay, open it."
+            },
+            {
+              "from": "Juno",
+              "text": "it's addressed to me. Miss Ferris, Clerk. in pencil"
+            },
+            {
+              "from": "Juno",
+              "text": "'You opened the safe. Good, it's time. Council meets Thursday. Bring a pen you like.'"
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond, I opened that safe 25 minutes ago"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Juno",
+          "text": "everybody in this town remembers a woman who was never born. is Ida Wainwright on the 1950 census sheets for Ellery? yes or no"
+        },
+        {
+          "from": "Desmond",
+          "text": "Hello to you too. It's Saturday night. No. I went through all 604 people twice. No Wainwright."
+        },
+        {
+          "from": "Juno",
+          "text": "604?? the sign at the edge of town says Pop. 1,000. every town report since 1931 says 1,000"
+        },
+        {
+          "from": "Desmond",
+          "text": "Towns round up. Not by four hundred."
+        },
+        {
+          "from": "Juno",
+          "text": "and Ida. she planted every redbud on Front Street. Vern at the hardware store says she taught him to tie a fly when he was six"
+        },
+        {
+          "from": "Juno",
+          "text": "she has a pew plate at First Baptist. she has a headstone. and somebody set out tomato starts in her lot on Front Street this week"
+        },
+        {
+          "from": "Desmond",
+          "text": "Who plants it? Who does the county say owns it?"
+        },
+        {
+          "from": "Juno",
+          "text": "county says town land since 1931. so I asked Lorna. she's the mayor. she said 'Ida does.' and then she didn't laugh"
+        },
+        {
+          "from": "Juno",
+          "text": "ok. Ned, the clerk before me. I never met him. my first morning there was one voicemail from him on the office line. the safe combination. then 'I'm sorry, Juno.' I never opened it. Till tonight."
+        },
+        {
+          "from": "Juno",
+          "text": "one book inside. Roll of Residents, Town of Ellery. 1931 to now. five different handwritings. 999 names, and one empty line at the bottom numbered 1,000"
+        },
+        {
+          "from": "Juno",
+          "text": "some lines have a tiny pencil o in the margin. Ida's does"
+        },
+        {
+          "from": "Desmond",
+          "text": "Read me five with an o."
+        },
+        {
+          "from": "Juno",
+          "text": "Ida Wainwright. Abel Belk. Clara Belk. Henry Orme. Sadie Orme"
+        },
+        {
+          "from": "Desmond",
+          "text": "Not one of them is on the 1950 sheets. I'd bet you lunch there are 396 o's."
+        },
+        {
+          "from": "Juno",
+          "text": "counting. Desmond, Lorna's porch light just came on. she lives right across Main from town hall. she can see my window"
+        },
+        {
+          "from": "Desmond",
+          "text": "Photograph every page and send it to me. Now, before anyone comes."
+        },
+        {
+          "from": "Juno",
+          "text": "ok. phone flat on the desk. page by page"
+        },
+        {
+          "from": "Juno",
+          "text": "the first page isn't names. it's typed and pasted in"
+        },
+        {
+          "from": "Juno",
+          "text": "'From the will of Josiah Wick, 1926. The Wick Fund shall pay the Town of Ellery each year, so long as Ellery remains a town of one thousand souls, as sworn by its Clerk.'"
+        },
+        {
+          "from": "Desmond",
+          "text": "And the Wick mill closed in 1930. It's in the county history. Half the town left inside a year."
+        },
+        {
+          "from": "Juno",
+          "text": "so in 1931 the clerk just kept them. on paper"
+        },
+        {
+          "from": "Juno",
+          "text": "and the clerk swears the count the morning after Founders' Day. that's me. in 14 days"
+        },
+        {
+          "from": "Juno",
+          "text": "pages are going to you now. somebody's on the stairs. it's not Lorna, Lorna's got a bad knee"
+        },
+        {
+          "from": "Juno",
+          "text": "it's Vern. he's in the doorway. he's looking at the Roll on my desk"
+        },
+        {
+          "from": "Juno",
+          "text": "he says 'oh good. you found us'"
+        },
+        {
+          "from": "Desmond",
+          "text": "Ask him about Ida. Straight out. Who was she?"
+        },
+        {
+          "from": "Juno",
+          "text": "I asked. who was Ida Wainwright"
+        },
+        {
+          "from": "Juno",
+          "text": "he sat down in Ned's old chair like his feet hurt. he said she taught him to tie a fly by the millpond when he was six, and her hands smelled like tomato vines"
+        },
+        {
+          "from": "Juno",
+          "text": "then he said 'my mother started telling me that when I was six. I've been telling it 80 years.'"
+        },
+        {
+          "from": "Desmond",
+          "text": "So he knows she was made up."
+        },
+        {
+          "from": "Juno",
+          "text": "he knows. he didn't say anything else. he just teared up"
+        },
+        {
+          "from": "Juno",
+          "text": "he said the council meets Thursday. 'they'll tell it better than me'"
+        },
+        {
+          "from": "Juno",
+          "text": "he patted the Roll like it was a dog and said 'you'll like who you make. we always do'"
+        },
+        {
+          "from": "Juno",
+          "text": "then he saw my phone lying on the pages. he said 'so somebody at the state's got pictures.' and then, real friendly, 'Lorna'll want his name'"
+        }
+      ]
+    },
+    {
+      "prologue": "May 1, Founders' Day: a pie table on Main Street, the school band, lilacs in coffee cans on every porch. Last Thursday the council sat Juno down and told her everything. Tomorrow at 8 a.m. she swears to the count, and tonight, by a custom as old as the Roll, she writes her first line in it.",
+      "left": "Juno",
+      "right": "Desmond",
+      "wallpaper": [
+        "document",
+        "flower",
+        "people",
+        "clock"
+      ],
+      "wallpaperEndings": {
+        "line1001": [
+          "book",
+          "star"
+        ],
+        "nedwho": [
+          "phone",
+          "question"
+        ],
+        "struck": [
+          "door",
+          "nostar"
+        ],
+        "mae": [
+          "coffee",
+          "house"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "you up? I'm at town hall. the Roll's open on my desk. Lorna left me a fountain pen with a ribbon tied on it"
+            },
+            {
+              "from": "Desmond",
+              "text": "I'm up. How was Founders' Day?"
+            },
+            {
+              "from": "Juno",
+              "text": "pie. the school band. lilacs in coffee cans on every porch. Vern told me his Ida story again and cried again"
+            },
+            {
+              "from": "Desmond",
+              "text": "Say it plainly for me. What did the council tell you Thursday?"
+            },
+            {
+              "from": "Juno",
+              "text": "every o is a person who was never here. 410 now. every family keeps a few. they tell their stories, tend their graves, wave at their porches. kids learn them like cousins. that's why everybody remembers Ida. 95 years of telling"
+            },
+            {
+              "from": "Desmond",
+              "text": "Four hundred and ten people with graves."
+            },
+            {
+              "from": "Juno",
+              "text": "the Wick money is $380,000 a year. it runs the school, the library and the water plant. under 1,000 it stops, and the county closes the school"
+            },
+            {
+              "from": "Desmond",
+              "text": "And nobody's checked in 95 years."
+            },
+            {
+              "from": "Juno",
+              "text": "two real people died this winter. I moved in, the room over the bakery. so it's 999. at 8 a.m. I swear to the count and mail it"
+            },
+            {
+              "from": "Desmond",
+              "text": "And line 1,000 is yours."
+            },
+            {
+              "from": "Juno",
+              "text": "tonight. that's the custom. the new clerk writes her first line. a name and a house, and the town takes it from there. Lorna even had a name ready. Mae Gentry. she said it like she was remembering somebody"
+            },
+            {
+              "from": "Desmond",
+              "text": "And if you don't?"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna said 'then it would be like Ned.' and the whole council looked down at their pie. his line's struck. nobody will say his name. it's scraped off the office door"
+            },
+            {
+              "from": "Desmond",
+              "text": "I tracked Ned down. He's in Kansas. I left him a message. He hasn't called back. His sister says he 'doesn't talk about Missouri.' She said it like she'd never heard of it either."
+            },
+            {
+              "from": "Juno",
+              "text": "oh, and Lorna asked who I've been texting so late. I said a guy at the state archives. I told her your name. she wrote it on her napkin"
+            },
+            {
+              "from": "Juno",
+              "text": "it's 11:40. they want the line in before midnight"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Write someone in. Keep the school open.",
+              "next": "write"
+            },
+            {
+              "text": "Don't write anyone. Not tonight.",
+              "next": "refuse"
+            }
+          ]
+        },
+        "write": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ok. pen's open. my hand's shaking a little"
+            },
+            {
+              "from": "Desmond",
+              "text": "Who are you writing?"
+            },
+            {
+              "from": "Juno",
+              "text": "that's the thing. I could just take Lorna's. Mae Gentry. she'd love that"
+            },
+            {
+              "from": "Juno",
+              "text": "or Ned. his line's right here. Edward Loomis, clerk, 22 years. I could write him back in on line 1,000. a real man, not a story"
+            },
+            {
+              "from": "Desmond",
+              "text": "He'd be counted here and living in Kansas."
+            },
+            {
+              "from": "Juno",
+              "text": "so are 410 others. at least he was ever here"
+            },
+            {
+              "from": "Juno",
+              "text": "11:51. Lorna's screen door just banged across the street"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Write Mae Gentry. Lorna's name. Make her a good one.",
+              "next": "made"
+            },
+            {
+              "text": "Write Ned back in. He was real.",
+              "next": "ned"
+            }
+          ]
+        },
+        "refuse": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "ok. pen's capped. I'm not making up a person"
+            },
+            {
+              "from": "Desmond",
+              "text": "What happens in the morning?"
+            },
+            {
+              "from": "Juno",
+              "text": "I sign 589 and mail it, and the school closes in June. or I don't sign anything and let Lorna handle it. Thursday she said 'somebody always writes it, hon'"
+            },
+            {
+              "from": "Desmond",
+              "text": "You don't have to make anyone up. Ned's real. His line's right there."
+            },
+            {
+              "from": "Juno",
+              "text": "write him back in. a real man. the count's 1,000 and nobody's invented"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna's crossing Main. I can hear her bad knee on the stairs"
+            },
+            {
+              "from": "Juno",
+              "silence": 4
+            },
+            {
+              "from": "Juno",
+              "text": "she's right outside the glass. just standing there. she hasn't tried the door"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Write Ned back in. Quick, before she opens the door.",
+              "next": "ned"
+            },
+            {
+              "text": "Don't write anything. Tell her no to her face.",
+              "next": "truth"
+            }
+          ]
+        },
+        "made": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "Mae Gentry. line 1,000. it looks nice in ink"
+            },
+            {
+              "from": "Juno",
+              "text": "now what's she like? the line's got room for a whole life. born, house, church, what she's like"
+            },
+            {
+              "from": "Desmond",
+              "text": "Or just the name. You said the town takes it from there."
+            },
+            {
+              "from": "Juno",
+              "text": "Thursday Lorna said a line with no room in it is a waste. 'then we'd just have to find another one'"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna's on the stairs. 11:58"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Give her a whole life. Every detail. Leave them no room.",
+              "next": "line1001"
+            },
+            {
+              "text": "Just her name. Let the town fill her in.",
+              "next": "mae"
+            }
+          ]
+        },
+        "ned": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "Edward Loomis. line 1,000. I copied his birthday off the struck line"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna's in the doorway. she read it upside down. she said 'we don't say that name, hon.' very soft"
+            },
+            {
+              "from": "Juno",
+              "text": "she says if I write him, I write him like the others. with an o. a story. or not at all. she says the town needs somebody it can tell"
+            },
+            {
+              "from": "Desmond",
+              "text": "Without the o he's a real resident. With it, he's Ida. And his sister already talks like Missouri isn't a place."
+            },
+            {
+              "from": "Juno",
+              "text": "pencil's in my hand. she's waiting"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Give him the o. Let them keep him. It's still him.",
+              "next": "nedwho"
+            },
+            {
+              "text": "No o. Tell her he's real.",
+              "next": "line1001"
+            }
+          ]
+        },
+        "truth": {
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "she's in the doorway. hand on the frame. she looked at the empty line and then at me"
+            },
+            {
+              "from": "Juno",
+              "text": "I said no. I won't swear to a thousand and I won't make anybody up"
+            },
+            {
+              "from": "Juno",
+              "text": "she said 'all right.' she didn't argue. she said 'we'll miss you, Juno.' I'm not going anywhere"
+            },
+            {
+              "from": "Juno",
+              "text": "now she's holding her hand out for the pen"
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond, what do I do"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Keep the pen. Sign 589 and mail it yourself at 8.",
+              "next": "struck"
+            },
+            {
+              "text": "Give her the pen. If it has to be written, let it be her hand.",
+              "next": "mae"
+            }
+          ]
+        },
+        "line1001": {
+          "ending": "Line 1,001",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "Lorna read the line for a long time. then she put her hand on my shoulder and said 'all right. that one's yours'"
+            },
+            {
+              "from": "Juno",
+              "text": "I signed the count at 8. 1,000. the school stays. the library stays. Vern bought me a donut"
+            },
+            {
+              "from": "Desmond",
+              "text": "So that's that. How do you feel?"
+            },
+            {
+              "from": "Juno",
+              "text": "like I belong somewhere for the first time in years. which is its own kind of scary"
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond, I just opened the Roll to put it back in the safe"
+            },
+            {
+              "from": "Juno",
+              "text": "there's a line 1,001. fresh ink. not my writing. 'Desmond, from the state archives. comes down on weekends. tall. knows everything about 1950.' and a little pencil o"
+            },
+            {
+              "from": "Juno",
+              "text": "Lorna says it's good to have one extra for next winter. Vern wants to know when you're coming down. he says it's been too long, and you always sit on the left at church"
+            }
+          ]
+        },
+        "nedwho": {
+          "ending": "Ned Who?",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "Ned's back in. line 1,000. Edward Loomis, with a little o"
+            },
+            {
+              "from": "Juno",
+              "text": "by noon the whole street was talking about him. Ned this, Ned that. Dot at the bakery says Ned used to bring her mother lilacs"
+            },
+            {
+              "from": "Juno",
+              "text": "Ned never brought anybody lilacs. he was here 22 years and nobody ever brought HIM lilacs. they talk about him like Ida now. warm. a story"
+            },
+            {
+              "from": "Desmond",
+              "text": "He called me back. Just now."
+            },
+            {
+              "from": "Desmond",
+              "text": "I said I was calling about Ellery, Missouri. He said, 'Where?' He wasn't joking. He asked me to spell it."
+            },
+            {
+              "from": "Juno",
+              "text": "Vern just told me Ned taught him to tie a fly. down at the millpond. when he was six"
+            }
+          ]
+        },
+        "struck": {
+          "ending": "Struck",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "I signed. 589. I mailed it at 8 when the post office opened"
+            },
+            {
+              "from": "Juno",
+              "text": "nobody said a word at the bakery. Dot rang me up. 'that's 3.50, miss.' miss"
+            },
+            {
+              "from": "Juno",
+              "text": "Vern looked right through me on the sidewalk. not mad. like I was a mailbox"
+            },
+            {
+              "from": "Desmond",
+              "text": "Go look at the Roll."
+            },
+            {
+              "from": "Juno",
+              "text": "my line, down near the bottom. Juno Ferris, March. one clean line of ink through it. dated today. Lorna's writing"
+            },
+            {
+              "from": "Juno",
+              "text": "and my name's gone off the office door. there's a clean rectangle on the glass"
+            },
+            {
+              "from": "Juno",
+              "text": "Desmond, say my name. I need somebody to say it",
+              "deleted": 3
+            }
+          ]
+        },
+        "mae": {
+          "ending": "Mae",
+          "messages": [
+            {
+              "from": "Juno",
+              "text": "I went down for coffee at 7. the bakery opens early all Founders' week"
+            },
+            {
+              "from": "Juno",
+              "text": "Dot at the counter said 'your rye's in the back, hon.' I have never bought rye in my life"
+            },
+            {
+              "from": "Juno",
+              "text": "I ate it anyway, right there at the counter. it tasted like I'd been eating it for years"
+            },
+            {
+              "from": "Juno",
+              "text": "the Roll. somebody finished line 1,000 overnight. Mae Gentry. born 1995. the room over the bakery. 'quiet. likes rye. came to keep the books'"
+            },
+            {
+              "from": "Desmond",
+              "text": "Juno, that's you. That's your room."
+            },
+            {
+              "from": "Juno",
+              "text": "my own line's still there, near the bottom. Juno Ferris, March. somebody drew a little pencil o next to it"
+            },
+            {
+              "from": "Juno",
+              "text": "Vern just waved at me from the hardware store. 'morning, Mae!' everybody's so glad to see me"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Juno",
+          "text": "you up? I'm at town hall. the Roll's open on my desk. Lorna left me a fountain pen with a ribbon tied on it"
+        },
+        {
+          "from": "Desmond",
+          "text": "I'm up. How was Founders' Day?"
+        },
+        {
+          "from": "Juno",
+          "text": "pie. the school band. lilacs in coffee cans on every porch. Vern told me his Ida story again and cried again"
+        },
+        {
+          "from": "Desmond",
+          "text": "Say it plainly for me. What did the council tell you Thursday?"
+        },
+        {
+          "from": "Juno",
+          "text": "every o is a person who was never here. 410 now. every family keeps a few. they tell their stories, tend their graves, wave at their porches. kids learn them like cousins. that's why everybody remembers Ida. 95 years of telling"
+        },
+        {
+          "from": "Desmond",
+          "text": "Four hundred and ten people with graves."
+        },
+        {
+          "from": "Juno",
+          "text": "the Wick money is $380,000 a year. it runs the school, the library and the water plant. under 1,000 it stops, and the county closes the school"
+        },
+        {
+          "from": "Desmond",
+          "text": "And nobody's checked in 95 years."
+        },
+        {
+          "from": "Juno",
+          "text": "two real people died this winter. I moved in, the room over the bakery. so it's 999. at 8 a.m. I swear to the count and mail it"
+        },
+        {
+          "from": "Desmond",
+          "text": "And line 1,000 is yours."
+        },
+        {
+          "from": "Juno",
+          "text": "tonight. that's the custom. the new clerk writes her first line. a name and a house, and the town takes it from there. Lorna even had a name ready. Mae Gentry. she said it like she was remembering somebody"
+        },
+        {
+          "from": "Desmond",
+          "text": "And if you don't?"
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna said 'then it would be like Ned.' and the whole council looked down at their pie. his line's struck. nobody will say his name. it's scraped off the office door"
+        },
+        {
+          "from": "Desmond",
+          "text": "I tracked Ned down. He's in Kansas. I left him a message. He hasn't called back. His sister says he 'doesn't talk about Missouri.' She said it like she'd never heard of it either."
+        },
+        {
+          "from": "Juno",
+          "text": "oh, and Lorna asked who I've been texting so late. I said a guy at the state archives. I told her your name. she wrote it on her napkin"
+        },
+        {
+          "from": "Juno",
+          "text": "it's 11:40. they want the line in before midnight"
+        },
+        {
+          "from": "Desmond",
+          "text": "Don't write anyone. Not tonight."
+        },
+        {
+          "from": "Juno",
+          "text": "ok. pen's capped. I'm not making up a person"
+        },
+        {
+          "from": "Desmond",
+          "text": "What happens in the morning?"
+        },
+        {
+          "from": "Juno",
+          "text": "I sign 589 and mail it, and the school closes in June. or I don't sign anything and let Lorna handle it. Thursday she said 'somebody always writes it, hon'"
+        },
+        {
+          "from": "Desmond",
+          "text": "You don't have to make anyone up. Ned's real. His line's right there."
+        },
+        {
+          "from": "Juno",
+          "text": "write him back in. a real man. the count's 1,000 and nobody's invented"
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna's crossing Main. I can hear her bad knee on the stairs"
+        },
+        {
+          "from": "Juno",
+          "silence": 4
+        },
+        {
+          "from": "Juno",
+          "text": "she's right outside the glass. just standing there. she hasn't tried the door"
+        },
+        {
+          "from": "Desmond",
+          "text": "Write Ned back in. Quick, before she opens the door."
+        },
+        {
+          "from": "Juno",
+          "text": "Edward Loomis. line 1,000. I copied his birthday off the struck line"
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna's in the doorway. she read it upside down. she said 'we don't say that name, hon.' very soft"
+        },
+        {
+          "from": "Juno",
+          "text": "she says if I write him, I write him like the others. with an o. a story. or not at all. she says the town needs somebody it can tell"
+        },
+        {
+          "from": "Desmond",
+          "text": "Without the o he's a real resident. With it, he's Ida. And his sister already talks like Missouri isn't a place."
+        },
+        {
+          "from": "Juno",
+          "text": "pencil's in my hand. she's waiting"
+        },
+        {
+          "from": "Desmond",
+          "text": "No o. Tell her he's real."
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna read the line for a long time. then she put her hand on my shoulder and said 'all right. that one's yours'"
+        },
+        {
+          "from": "Juno",
+          "text": "I signed the count at 8. 1,000. the school stays. the library stays. Vern bought me a donut"
+        },
+        {
+          "from": "Desmond",
+          "text": "So that's that. How do you feel?"
+        },
+        {
+          "from": "Juno",
+          "text": "like I belong somewhere for the first time in years. which is its own kind of scary"
+        },
+        {
+          "from": "Juno",
+          "text": "Desmond, I just opened the Roll to put it back in the safe"
+        },
+        {
+          "from": "Juno",
+          "text": "there's a line 1,001. fresh ink. not my writing. 'Desmond, from the state archives. comes down on weekends. tall. knows everything about 1950.' and a little pencil o"
+        },
+        {
+          "from": "Juno",
+          "text": "Lorna says it's good to have one extra for next winter. Vern wants to know when you're coming down. he says it's been too long, and you always sit on the left at church"
+        }
+      ]
+    }
+  ]
+}
