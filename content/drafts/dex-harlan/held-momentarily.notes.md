@@ -55,3 +55,21 @@ Not a theft, heist or con: the helmet is evidence, and Vince is paid to make her
 
 ## Where a voice note would help (only with the owner's yes)
 - Last One Off: a 6-second voice note from Tamsin. Her breathing, the click and hum of the rail, Vince's voice close by.
+
+## Round 2 changes (2026-12-19, after review round 1)
+1. **Court realism.** P1 prologue now says Abe "was hit from behind and never saw who did it", and that yesterday the defense called the copy edited, so the judge ruled the video "can be shown only from the original camera, card inside, brought to Courtroom 4B by the person who filmed it, by 9:30". That's why a civilian is carrying evidence on the subway. P1 `start` #15: "Rhee says no camera, no video. And I never saw who hit me." `late` #4: "Rhee had to rest without you. Defense moved for acquittal. Granted. 9:40 on the dot." A new Abe line follows the camera-in-hand beat: "Acquitted, Tam. He can't be tried for it again. Not ever." `without` #6: "…your word against his now. I never saw his face."
+2. **The hold is real transit practice.** P1 `start` #8: "someone pulled the emergency brake in car 3. sick passenger. we're held till EMS clears him". #9: "Brake pulled and a man down, the crew can't move till EMS says so." `intercom` #7: the nephew walks "away from the conductor".
+3. **The chained grate is planted.** P2 `start` #9: "Some of those grates get chained by the city, too." The stairs are now a fair gamble.
+4. **Bolt cutters** come from "a hardware store on Dunlap and 5th" (`stairs` #7), and `cutters` #2 is "Bought cutters."
+5. **Chain of custody and the way out.** The choice is now "Pass me the camera through the slats. I'll put it right back in your hand." `stand` #1 (route-neutral): "out. running. 9:38. courthouse doors".
+6. **Last One Off** #2: "it's me and him. he's between me and the light". That explains why she can't catch the line after "Yank it and run", and it fits the niche too.
+7. **Helmet after Chin Strap.** P2 `start` #3: "lost him when they lined us up. helmet's off, hugging it to my chest. I'm somewhere in the middle". The "200 people and phone lights" detail moved to #4.
+8. **Part-1 prices now show.** Orange Vest gets a 9th line: "ozzie's up. blood on his sleeve. he says go, I'll watch him". On the Record is rewritten (see 11b), and its price is Abe's "the defense gets anything you record… Don't let him near your phone" plus "he knows my mom's bus". In part 2 (route-neutral) Vince repeats the money on the landing: "500 if I'm late, 2000 for the camera. he's fine either way" (`stairs` #5). That's an echo on the `quiet` routes and the first time the price is heard on the `intercom` routes.
+9. "You've got 40 minutes." (8:50 → 9:30.)
+10. Deleted line (`niche` #5, `deleted: 3`): "if this goes bad tell my mom I was on my way". On the Record route readers also hear it as a callback to the mom threat.
+11. **Rule 15.**
+   (a) **The court is the only clock; the rail is a hazard.** The rail is stated once, as a fact, in the P2 prologue ("It's dead now, and it stays dead until the crew has counted everyone off the tracks"). Abe's `start` #11 is now about the count as safety, not a timer: "Stay where the crew can count you. Nobody walks back down here for somebody who isn't on the count." Vince's niche line is now "after the sweep it's nobody. just us" (it used to be "the rail comes back on"). "the rail just clicked" is cut from Last One Off, and only the hum stays as the consequence. P2 `start` #5 makes the clock "9:40. Not one minute more."
+   (b) **On the Record is no longer a frame-up.** Vince doesn't plant a line that makes her sound guilty. He sees the pocket, says "ma'am, I don't know you. I'm going to work" loudly for the mic, then whispers too quietly for any phone: "your mom still takes the 14 home at six?" The recording is useless (it only proves he's polite), and the threat moves to her family. No overlap with Something Borrowed.
+   (c) Abe's lore is unchanged; nothing was added.
+
+Counts: P1 start 16, middles 8, endings 8 (Orange Vest 9). Paths are 34–35, and `messages` = start>intercom>vest (35). P2 start 13, middles 7, endings 8 (9:41 is 9, Last One Off is 8). Paths are 38–39, and `messages` = start>line>shout>late (39). Phone tricks unchanged: missed call, knock 1, deleted 3, silence 7. `python3 web/build.py --check` passes.

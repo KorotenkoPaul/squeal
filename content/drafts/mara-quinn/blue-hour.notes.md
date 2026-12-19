@@ -44,3 +44,16 @@ Not family, partner or home, and nobody is believing a villain: there is no vill
 
 ## Where a voice note would help (only with the owner's yes)
 - Happy Birthday: an 8-second voice note from Hazel. Rain on the phone mic, Nadia saying her name, Blue Hour faint from Nadia's phone speaker.
+
+## Round 2 changes (2026-12-19, after review round 1)
+1. **The 1:15 freeze rule is planted before the choices.** `start` #14: "Bunny says the hands didn't stop. They're stuck, like the minute never finished." `bench` #7 adds Hazel's own read: "if I'm not under it at 1:15, I don't think the minute ever ends." So `send` → "sit back down" and `long` → "stay in that doorway" are now fair gambles, not gotchas.
+2. **"Walk her to the clock" is ruled out, and the bench isn't the door.** `send` #4 is now 1:14. `send` #5: "it's raining on her side and not one drop on me. it's not the bench, it's the clock. and the clock's all the way across the square."
+3. **Nadia's number comes from the request log.** `clock` #6 and `bench` #2: "She calls in every 12th at 1:15 and asks for Blue Hour. Her number's in the log. Bunny wrote next to it…" This covers both `call_n` and `send`.
+4. **`hold` time jump.** `hold` #2: "1:09?? I only just got here. I lost time again while you were reading the traffic." The drift happens while Felix is on the air, so rule 3 holds, and 1:13 four lines later reads right.
+5. **`long` drift while typing.** Felix gets a late reply (`long` #4: "Hazel, slow down, I had to read a traffic report."), and #5 merges the blink with the doorway: "sorry. it's like I blinked. you went quiet and now I'm standing in the side door. 1:13". Node is still 7 messages.
+6. **Dottie's is inside the arcade, one place.** `clock` #4: "the arcade doors are maybe 30 feet away. Dottie's is right inside." `hold` #4: Dottie "stepped out the arcade doors". `call_n` #6: "I'm at the arcade doors." Taking the box at the door = standing in the arcade doorway.
+7. `start` #9: "it says missed call. it never rang" and "I'd never texted a radio station in my life before today".
+8. **Ghost beats replaced with loop beats.** `long` #2: "he's going to drop his broom in 3, 2... he dropped it. he does that every day, doesn't he". In `1:15` the old-fashioned woman is gone; #7–8 are now "I finished my lemonade. I looked down and the cup's full again. ice and everything" / "I've done that before. I can taste that I've done that before." The minute resets around her: she is stuck in a loop, not a ghost. "Noon" is gone from the description and prologue ("the lunch-hour show").
+9. **Both of Us** last request is one detail off the original: "…at 1:15. it's her birthday. it's so sunny. 88 and not a cloud" (it's for "me and my sister" and goes to Felix, not Bunny).
+
+Counts unchanged: start 15, every middle node 7, endings 7–8. Paths are 39–40 with taps, and `messages` = start>clock>call_n>birthday (40). Phone tricks unchanged (missed call, one silence per path). `python3 web/build.py --check` passes.
