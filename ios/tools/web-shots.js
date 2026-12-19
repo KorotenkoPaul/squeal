@@ -76,7 +76,6 @@ const only = process.env.ONLY;
       const raw = JSON.parse(localStorage.getItem('squeal:p:' + id) || 'null');
       if (raw) { raw.v = s.v; localStorage.setItem('squeal:p:' + id, JSON.stringify(raw)); }
       openStory(id, part);
-      document.querySelector('#undo-test')?.remove();          // the owner's test button is not ported
     }, st);
     await page.waitForTimeout(2600);                            // the doodles have landed
     for (let k = 0; k < (st.taps || 0); k++) { await page.click('#foot'); await page.waitForTimeout(2400); }

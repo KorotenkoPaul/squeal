@@ -370,6 +370,82 @@ const fails = [], notes = [];
       notes.push(`${name}: ${fade.length} frames, ${ms.toFixed(0)} ms`); }
     await done(t, name); });
 
+  /* ---------- chat fixes of 2026-12-19: BUGS #183, #184, #185, #191 ---------- */
+  test('fixes #183: story page at 320x568 — the cover keeps a quarter of the screen, nothing under the round buttons, "more"', async () => { const name = 'fixes 183';
+    const WORD = { en: 'more', de: 'mehr', fr: 'plus', es: 'más', ru: 'ещё' }; let cutSeen = 0;
+    for (const lang of ['en', 'de', 'fr', 'es', 'ru']) { const t = await open({ size: { width: 320, height: 568 }, lang });
+      const rows = await t.p.evaluate(async () => { const out = [];
+        for (const s of STORIES) { document.querySelectorAll('.sheet').forEach(e => e.remove()); preview(s.id); await new Promise(r => setTimeout(r, 30)); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const sh = document.querySelector('.sheet'), cov = sh.querySelector('.pv-cover'), cap = sh.querySelector('.cap'), back = sh.querySelector('#pv-back'), desc = sh.querySelector('.desc'), more = sh.querySelector('#pv-more'), sc = sh.querySelector('.scroll');
+          const lh = parseFloat(getComputedStyle(desc).lineHeight);
+          out.push({ id: s.id, H: sh.clientHeight, cover: cov.offsetHeight, capTop: cov.offsetHeight - 18 - cap.offsetHeight, backBottom: back.offsetTop + back.offsetHeight + (back.offsetParent !== sh ? back.offsetParent.offsetTop : 0),
+            lines: Math.round(desc.clientHeight / lh), cut: desc.scrollHeight > desc.clientHeight + 1, more: !more.hidden, word: more.textContent, scrolls: sc.scrollHeight > sc.clientHeight + 1 }); }
+        return out; });
+      for (const r of rows) { const at = `${lang} ${r.id}`;
+        if (r.cover < Math.floor(r.H * .25)) bad(name, `${at}: the cover is ${r.cover} px of ${r.H} (less than a quarter)`);
+        if (r.capTop < r.backBottom + 4) bad(name, `${at}: the genre line is ${(r.backBottom - r.capTop).toFixed(0)} px under the round buttons`);
+        if (r.cut !== r.more) bad(name, `${at}: description cut = ${r.cut}, but "more" shown = ${r.more}`);
+        if (r.lines < 3) bad(name, `${at}: only ${r.lines} lines of the description left`);
+        if (r.scrolls) bad(name, `${at}: the page does not fit one screen`);
+        if (r.word !== WORD[lang]) bad(name, `${at}: "more" reads ${r.word}`);
+        if (r.cut) cutSeen++; }
+      if (lang === 'fr') {   // "more" opens the whole text, and then the page scrolls down to "Read"
+        await t.p.evaluate(async () => { document.querySelectorAll('.sheet').forEach(e => e.remove()); preview('nobodys-home'); await new Promise(r => setTimeout(r, 900)); });
+        const m = await t.box('#pv-more'); if (!m) bad(name, 'fr nobodys-home: no "more" to tap');
+        else { await t.p.touchscreen.tap(m.x, m.y); await sleep(250);
+          const o = await t.p.evaluate(() => { const sh = document.querySelector('.sheet'), d = sh.querySelector('.desc'), sc = sh.querySelector('.scroll'); sc.scrollTop = 1e4;
+            const r = sh.querySelector('#pv-read').getBoundingClientRect(); return { whole: d.scrollHeight <= d.clientHeight + 1, more: !sh.querySelector('#pv-more').hidden, readBottom: r.bottom, H: innerHeight, cover: sh.querySelector('.pv-cover').offsetHeight }; });
+          if (!o.whole || o.more) bad(name, 'fr nobodys-home: a tap on "more" does not open the whole description');
+          if (o.readBottom > o.H + 1) bad(name, 'fr nobodys-home: with the description open "Read" cannot be reached');
+          if (o.cover < 142) bad(name, `fr nobodys-home: with the description open the cover is ${o.cover} px`); } }
+      await done(t, name); }
+    if (!cutSeen) bad(name, 'no description was cut at 320 px: the check has nothing to look at');
+    notes.push(`${name}: ${cutSeen} descriptions cut with "more" (38 stories x 5 languages at 320x568)`); });
+
+  test('fixes #184: the paywall button is one line in every language (320 and 375 px)', async () => { const name = 'fixes 184';
+    for (const size of [{ width: 320, height: 568 }, { width: 375, height: 667 }]) for (const lang of ['en', 'de', 'fr', 'es', 'ru']) { const t = await open({ size, lang, ls: { premium: false, taps: 0 } });
+      const r = await t.p.evaluate(async () => { openStory('two-knocks', 0); await new Promise(r => setTimeout(r, 800)); document.querySelector('.screen .log').click(); await new Promise(r => setTimeout(r, 700));
+        const b = document.querySelector('#pay'); if (!b) return null; const f = document.querySelector('.screen .foot').getBoundingClientRect(), q = b.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(b);
+        return { lines: new Set([...rg.getClientRects()].map(x => Math.round(x.top))).size, h: q.height, left: q.left - f.left, right: f.right - q.right, text: b.textContent }; });
+      if (!r) bad(name, `${size.width} ${lang}: no paywall`);
+      else { if (r.lines !== 1 || r.h > 48) bad(name, `${size.width} ${lang}: the button is ${r.lines} lines, ${r.h} px tall`);
+        if (r.left < 18 || r.right < 18) bad(name, `${size.width} ${lang}: the button is ${Math.min(r.left, r.right).toFixed(0)} px from the edge`);
+        if (lang === 'ru' && r.text !== 'Подписаться и читать дальше') bad(name, `ru: the button reads "${r.text}"`); }
+      await done(t, name); } });
+
+  test('fixes #185: the test "back one message" button is gone', async () => { const name = 'fixes 185';
+    for (const size of [{ width: 320, height: 568 }, PHONES.iphone16]) { const t = await open({ size });
+      const r = await t.p.evaluate(async () => { openStory('nobodys-home', 0); await new Promise(r => setTimeout(r, 800));
+        const head = document.querySelector('.screen .head'); return { btn: !!document.querySelector('#undo-test, .undo-test'), text: head.textContent.includes('↶'), src: document.documentElement.innerHTML.includes('undo-test') }; });
+      if (r.btn || r.text || r.src) bad(name, `${size.width}: the test button is still there`);
+      await done(t, name); } });
+
+  /* #191: every answer of the first choice of every interactive story, on two screens and in two languages: from the tap
+     to the end, frame by frame, the sent answer is never seen behind the closing panel, and nothing written before moves */
+  test('fixes #191: a sent answer never shows behind the closing panel, nothing above it moves', async () => { const name = 'fixes 191'; let picks = 0, worst = 0;
+    for (const [size, lang] of [[{ width: 390, height: 800 }, 'en'], [{ width: 320, height: 568 }, 'de'], [{ width: 320, height: 568 }, 'ru']]) { const t = await open({ size, lang });
+      const list = await t.p.evaluate(() => STORIES.filter(s => s.episodes[0].nodes).map(s => ({ id: s.id, n: s.episodes[0].nodes[s.episodes[0].start].choices?.length || 0, len: s.episodes[0].nodes[s.episodes[0].start].messages.length })));
+      for (const s of list) for (let k = 0; k < s.n; k++) {
+        await t.p.evaluate(async ({ s, k }) => { document.querySelectorAll('.screen,.sheet').forEach(e => e.remove()); const st = STORIES.find(x => x.id === s.id);
+          const p = prog(st); p.ep = 0; p.pos[0] = s.len; p.path = [st.episodes[0].start]; setProg(st, p); openStory(s.id, 0); await new Promise(r => setTimeout(r, 1100));
+          window.W191 = { below: 0, moved: 0, frames: 0, on: true }; const L = document.querySelector('.screen .log'), old = [...L.querySelectorAll('.msg')], tops = old.map(m => m.getBoundingClientRect().top);
+          const g = () => { if (!W191.on) return; const Lr = L.getBoundingClientRect(); W191.frames++;
+            old.forEach((m, i) => { W191.moved = Math.max(W191.moved, Math.abs(m.getBoundingClientRect().top - tops[i])); });
+            const me = [...L.querySelectorAll('.msg')].filter(m => !old.includes(m))[0];
+            if (me && +getComputedStyle(me).opacity > .05) W191.below = Math.max(W191.below, me.getBoundingClientRect().bottom - Lr.bottom);
+            requestAnimationFrame(g); }; requestAnimationFrame(g); }, { s, k });
+        const b = await t.p.evaluate(k => { const e = document.querySelectorAll('.screen .foot .opt')[k]; if (!e) return null; const q = e.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; }, k);
+        if (!b) { bad(name, `${lang} ${s.id}: answer ${k + 1} is not on screen`); continue; }
+        await t.p.touchscreen.tap(b.x, b.y); await sleep(950);
+        const w = await t.p.evaluate(() => { W191.on = false; const me = document.querySelector('.screen .log .msg.me:last-of-type'), L = document.querySelector('.screen .log').getBoundingClientRect();
+          return { ...W191, sent: !!document.querySelector('.screen .log .msg.me'), shown: [...document.querySelectorAll('.screen .log .msg.me')].every(m => +getComputedStyle(m).opacity > .99 && m.getBoundingClientRect().bottom <= L.bottom + 1) }; });
+        picks++; worst = Math.max(worst, w.below);
+        if (!w.sent || !w.shown) bad(name, `${size.width} ${lang} ${s.id} answer ${k + 1}: the answer is not there (or not whole) 0.95 s after the tap`);
+        if (w.below > 1.5) bad(name, `${size.width} ${lang} ${s.id} answer ${k + 1}: the answer showed ${w.below.toFixed(1)} px behind the panel`);
+        if (w.moved > 1.5) bad(name, `${size.width} ${lang} ${s.id} answer ${k + 1}: what was written before moved ${w.moved.toFixed(1)} px`); }
+      await done(t, name); }
+    notes.push(`${name}: ${picks} answers picked, at most ${worst.toFixed(1)} px behind the panel`); });
+
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
     console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }

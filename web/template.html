@@ -95,10 +95,6 @@ img.cover { object-fit: cover; object-position: center 35%; filter: saturate(.85
 .chrome .back.rb::after, .chrome .reset::after, .chrome .like::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
 .head .back { padding: 0; display: grid; place-items: center; line-height: 0; position: relative; }
 .head .back::after { content: ""; position: absolute; inset: -14px -12px; }   /* a 44 px target round the small arrow (2026-11-12) */
-.head .undo-test { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.08); color: var(--muted); font-size: 17px; line-height: 1; display: grid; place-items: center; flex: none; }   /* TEST-UNDO */
-.head .undo-test { margin-left: 4px; }   /* TEST-UNDO */
-@media (max-width: 380px) { .head { position: relative; } .head .undo-test { position: absolute; top: calc(100% + 8px); right: 12px; z-index: 3; width: 30px; height: 30px; margin: 0; background: var(--tabbar); } .head .undo-test + .ep-seg { margin-left: auto; } }   /* TEST-UNDO: on a narrow phone it hangs just under the header, leaving the name its room */
-.head .undo-test + .ep-seg { margin-left: 8px; }   /* TEST-UNDO */
 .chrome .rb, .chrome .reset, .chrome .like { padding: 0; display: grid; place-items: center; line-height: 0; }
 .chrome .like svg { transform: translateY(-.5px); }
 .chrome .like .ph { grid-area: 1 / 1; display: grid; place-items: center; } .chrome .like .ph-base { color: var(--muted); } .chrome .like .ph-top { color: #fff; }
@@ -494,6 +490,10 @@ img.cover.photo.ld { opacity: 0; }
 /* Still preview: one iPhone screen, nothing scrolls; the photo takes whatever height is left */
 .sheet.still .scroll { overflow: hidden; display: flex; flex-direction: column; }
 .sheet.still .pv-cover { flex: 1 1 auto; height: auto; min-height: 150px; }
+.sheet.still .pv-body { flex: none; gap: 12px; padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+.sheet.still .pv-body > * { animation: none; }
+.sheet.still .stat { padding: 8px 4px; }
+.sheet.still .desc { font-size: 15px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: var(--lines, 14); -webkit-box-orient: vertical; overflow: hidden; }
 /* a description cut short (#183): its last line melts into "more" at its right end, as in the App Store; a tap on
    "more" or on the text opens it whole, and then the page scrolls */
 .desc-w { position: relative; }
@@ -502,10 +502,6 @@ img.cover.photo.ld { opacity: 0; }
 .desc-w .more::after { content: ""; position: absolute; inset: -14px -8px -14px 20px; }   /* a finger-sized target */
 .desc-w .more[hidden] { display: none; }
 .sheet.still .desc.open { display: block; -webkit-line-clamp: none; overflow: visible; }
-.sheet.still .pv-body { flex: none; gap: 12px; padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
-.sheet.still .pv-body > * { animation: none; }
-.sheet.still .stat { padding: 8px 4px; }
-.sheet.still .desc { font-size: 15px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: var(--lines, 14); -webkit-box-orient: vertical; overflow: hidden; }
 .sheet.still .parts { flex-direction: row; }
 .sheet.still .part { flex: 1; justify-content: center; padding: 13px 8px; font-weight: 700; font-size: 15px; }
 .sheet.still .part small { font-size: 12px; }
@@ -654,11 +650,11 @@ img.cover.photo.ld { opacity: 0; }
 .log > .strut { position: absolute; left: 0; top: 0; width: 1px; visibility: hidden; pointer-events: none; translate: none; }   /* the room kept after a choice (#173) */
 .foot { padding: 10px max(18px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); display: flex; gap: 10px; }
 .foot.hint { justify-content: center; padding-top: 26px; padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)); cursor: pointer; }
-@media (max-width: 340px) { .paywall button { padding-inline: 16px; } }   /* the smallest iPhone: every language on one line with room to spare (#184) */
 /* Free taps are counted quietly (never shown); when they run out, the paywall replaces "Tap to continue" */
 .paywall { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
 .paywall span { color: var(--muted); font-size: 14px; }
 .paywall button { padding: 13px 22px; max-width: 100%; line-height: 1.25; border-radius: 999px; background: var(--red); color: #fff; font-weight: 800; font-size: 16px; }
+@media (max-width: 340px) { .paywall button { padding-inline: 16px; } }   /* the smallest iPhone: every language on one line with room to spare (#184) */
 .cont { color: var(--muted); opacity: .9; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 /* after 10 s without a tap it starts to breathe, as a gentle nudge */
 .foot > * { transition: opacity .25s ease-out; }                /* after a picked answer lands, what comes next fades in over 0.25 s (2026-11-09: twice faster) */
@@ -2699,12 +2695,12 @@ function fitStill(sheet) {
 
 function wire(sheet, s) {
   /* a reset redraws the page and wires it again: the swipe listeners on the page itself are replaced, never added on top (2026-11-11) */
-  { const more = sheet.querySelector("#pv-more"), desc = sheet.querySelector(".desc");                // #183: "more" (or the cut text itself) opens the description whole
-    const open = e => { if (!more || more.hidden) return; e.stopPropagation(); desc.classList.add("open"); more.hidden = true; fitStill(sheet); };
-    if (more) { more.onclick = open; desc.onclick = open; } }
   sheet._wired?.abort(); const sig = (sheet._wired = new AbortController()).signal;
   requestAnimationFrame(() => fitStill(sheet));
   const id = s.id, scroller = sheet.querySelector(".scroll");
+  { const more = sheet.querySelector("#pv-more"), desc = sheet.querySelector(".desc");                // #183: "more" (or the cut text itself) opens the description whole
+    const open = e => { if (!more || more.hidden) return; e.stopPropagation(); desc.classList.add("open"); more.hidden = true; fitStill(sheet); };
+    if (more) { more.onclick = open; desc.onclick = open; } }
   /* the cross closes the moment it is touched (no waiting for the finger to lift; holding means nothing) */
   const back = sheet.querySelector("#pv-back");
   /* …and the lift of that same finger must not land as a tap on whatever lies under the cross once the
@@ -3306,7 +3302,6 @@ const FREE_TAPS = 100;
 const premium = () => store.get("premium", true);   // prototype: the owner reads as a subscriber by default (Menu → Subscription switches it)
 const freeTaps = () => store.get("taps", FREE_TAPS);
 let timer = null;
-let UNDO_OPEN = false;                                              // TEST-UNDO reopened the chat
 let OPEN_FROM = "right";                                            // where a new chat slides in from ("Read" and a swipe left: right; a swipe up: bottom)
 /* Messages sliding sideways (a part switch, a chat opening) — rewritten simply, like the doodles (2026-11-09):
    every message has one sideways offset pulled by a spring towards its goal: home (0) or just past its own side of
@@ -3432,7 +3427,6 @@ function openStory(id, epIndex, opt) {
   scr.innerHTML = `<section class="chat">
       <div class="head"><button class="back" id="back" aria-label="Back"><svg viewBox="0 0 16 16" aria-hidden="true" style="width:16px;height:16px"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="avatar">${esc(ep.left[0])}</div>
         <div class="who"><b>${esc(ep.left)}</b><small id="status">${tr("online")}</small></div>
-        <button class="undo-test" id="undo-test" aria-label="Test: back one message">↶</button><!-- TEST-UNDO -->
         ${s.episodes.length > 1 ? `<div class="ep-seg" role="tablist" aria-label="Parts"><span class="ep-ind" style="transform:translateX(${st.ep * SEG_STEP}px)"></span>${s.episodes.map((e, k) => `<button role="tab" data-ep="${k}" aria-selected="${k === st.ep}" aria-label="Part ${k + 1}">${k + 1}</button>`).join("")}</div>` : ""}</div>
       <div class="log" id="log" aria-live="polite"><div class="intro">${esc(ep.prologue || "")}</div></div>
       <div class="foot" id="foot"></div></section>`;
@@ -3479,24 +3473,6 @@ function openStory(id, epIndex, opt) {
   const inReach = () => path && base.wallpaperEndings ? new Set(["*", ...endingsFrom(base.nodes, path.at(-1))]) : null;
   if (wallItems(wallCfg, s.id + ":" + st.ep).length) { const c = scr.querySelector(".chat"); c.classList.add("doodles");
     wallTo(c, { cfg: wallCfg, seed: s.id + ":" + st.ep, vis: inReach(), intro: scr.querySelector(".log .intro"), prevIntro, same: prevEp === st.ep, box: scrBox }); }
-  /* TEST-UNDO (temporary, for the owner's testing; remove everything marked TEST-UNDO when asked):
-     the ↶ button takes the chat one message back, as if it had not been read; going back over the
-     reader's own choice in an interactive story brings the choice back. */
-  scr.querySelector("#undo-test").onclick = e => {
-    e.stopPropagation();
-    if (st.i <= 0) return;                        // nothing to take back: whatever is being typed goes on
-    /* something under way ("typing…", recording, an answer picked but not yet flying): ↶ cancels just that (2026-11-13) */
-    const pending = !!log.querySelector(".typing") || !!scr._picking;
-    scr._stop(); busy = false;
-    const n = pending ? st.i : st.i - 1, p = prog(s);
-    if (path) {                                   // where each chosen branch starts in the chat: drop the ones undone
-      let at = 0; const keep = [];
-      for (let k = 0; k < path.length; k++) { if (k) { if (n <= at) break; at++; } keep.push(path[k]); at += base.nodes[path[k]].messages.length; }
-      p.path = keep;
-    }
-    p.ep = st.ep; p.pos[st.ep] = n; setProg(s, p);
-    UNDO_OPEN = true; openStory(id, st.ep);                         // (its reply does not come by itself: ↶ again steps over the answer)
-  };
   /* back: same as the swipe: the chat slides away right and you land where you opened the story */
   /* leaving the chat (back, swipe, another part): the message being typed or recorded is dropped */
   let rec = null;
@@ -3900,12 +3876,11 @@ function openStory(id, epIndex, opt) {
   log.scrollTop = log.scrollHeight;                                // the panel is in: land on the last message read
   slides();
   swipeBack(scr);
-  /* opened just after the reader's own answer (left before the reply came, or ↶ over the reply): the other side answers
+  /* opened just after the reader's own answer (left before the reply came): the other side answers
      by itself, 1 s on, free — as it does right after picking (2026-11-13) */
-  if (path && !UNDO_OPEN && st.i > 0 && ep.messages[st.i - 1]?.answer && ep.messages[st.i] && ep.messages[st.i].from !== ep.right) {
+  if (path && st.i > 0 && ep.messages[st.i - 1]?.answer && ep.messages[st.i] && ep.messages[st.i].from !== ep.right) {
     const at = st.i; busy = true;                                   // a tap meanwhile does not read (it would cost a free tap for a free reply)
     setTimeout(() => { busy = false; if (scr.isConnected && !scr._leaving && st.i === at) step(true); }, 1000); }
-  UNDO_OPEN = false;
 }
 
 /* Messenger-style swipe back: drag the chat to the right; it follows the finger and, let go far enough
