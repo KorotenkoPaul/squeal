@@ -1001,17 +1001,19 @@ const haptic = (() => {
       lab.style.cssText = "position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
       lab.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(lab); }
     lab.click(); } catch (e) {} };
-  const tick = ms => { if (navigator.vibrate) navigator.vibrate(ms); else iosTick(); };
+  /* not before the reader has touched the page at all: the browser blocks it then and logs an error (#208) */
+  const may = () => navigator.userActivation ? navigator.userActivation.hasBeenActive : true;
+  const tick = ms => { if (!may()) return; if (navigator.vibrate) navigator.vibrate(ms); else iosTick(); };
   let rampT = [];
   return {
     tap: () => tick(10),                                   // one light, very short tap
     /* growing: taps closer together and (where the phone can) longer, from faint to strong, over ms */
     ramp: ms => { haptic.stop(); const n = 6;
       for (let k = 0; k < n; k++) { const at = ms * (1 - Math.pow(1 - k / n, 1.6)); rampT.push(setTimeout(() => tick(4 + k * 4), at)); } },
-    stop: () => { rampT.forEach(clearTimeout); rampT = []; if (navigator.vibrate) navigator.vibrate(0); },
+    stop: () => { rampT.forEach(clearTimeout); rampT = []; if (navigator.vibrate && may()) navigator.vibrate(0); },
     /* a pattern (phone tricks, 2026-12-19): [buzz, pause, buzz, …] in ms — a knock, a ringing phone. Android: as given;
        iPhone (web): one light tick at the start of each buzz, where the trick works at all */
-    pattern: p => { haptic.last = p; if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} return; }
+    pattern: p => { haptic.last = p; if (!may()) return; if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} return; }
       let at = 0; p.forEach((ms, k) => { if (k % 2 === 0) setTimeout(iosTick, at); at += ms; }); },
   };
 })();
@@ -2332,10 +2334,14 @@ function search() {
      a short list by itself, the same rubber band is done here; no scroll bar ever shows. */
   const sv = document.getElementById("view");
   sv.classList.add("s-tab");
+  /* the size is written only when it really changes, and a change of the list's own size is answered in the next frame:
+     written inside the size watcher it made Safari log "ResizeObserver loop completed with undelivered notifications" (#211) */
   const fit = () => { const inner = results.firstElementChild; if (!inner) return;
-    inner.style.minHeight = results.querySelector("[data-id]") ? (results.clientHeight - parseFloat(getComputedStyle(results).paddingBottom) + 1) + "px" : ""; };
+    const h = results.querySelector("[data-id]") ? (results.clientHeight - parseFloat(getComputedStyle(results).paddingBottom) + 1) + "px" : "";
+    if (inner.style.minHeight !== h) inner.style.minHeight = h; };
   new MutationObserver(fit).observe(results, { childList: true });
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(results);
+  let fitF = 0;
+  if (window.ResizeObserver) new ResizeObserver(() => { cancelAnimationFrame(fitF); fitF = requestAnimationFrame(fit); }).observe(results);
   /* the rubber band: the further you pull, the stiffer it gets; let go and a critically damped spring brings
      the list home from the finger's own speed, frame by frame (no CSS transition to skip or snap). Grab it
      again on the way back and it carries on from where it is. */
@@ -3136,7 +3142,8 @@ function wire(sheet, s) {
     /* the parts may still be settling into their row when the page opens (and on resize): keep the frame on
        the selected part whenever the row changes size */
     const home = () => { if (p0 == null && box.isConnected) put(cells()[Math.max(0, parts.findIndex(b => +b.dataset.ep === sel))].c); };
-    if (window.ResizeObserver) new ResizeObserver(home).observe(box); else addEventListener("resize", home);
+    let homeF = 0;   // (answered in the next frame, not inside the size watcher itself: #211)
+    if (window.ResizeObserver) new ResizeObserver(() => { cancelAnimationFrame(homeF); homeF = requestAnimationFrame(home); }).observe(box); else addEventListener("resize", home);
     requestAnimationFrame(() => requestAnimationFrame(home));
   }
   /* Two swipes close the page (besides the cross): left to right (anywhere, mostly sideways), and down
