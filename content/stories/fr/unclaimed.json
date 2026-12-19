@@ -1,0 +1,660 @@
+{
+  "id": "unclaimed",
+  "title": "Non réclamée",
+  "author": "Mara Quinn",
+  "genre": "horror",
+  "fear": 3,
+  "description": "En six ans au pied de la goulotte, Junie n'a jamais vu un objet arriver avant d'être perdu. Puis le thermos vert d'un navetteur est arrivé, étiqueté pour le soir même, avec son café de l'après-midi encore chaud dedans. Toute la semaine, ses propres affaires sont descendues en avance. Ce matin, c'était un manteau de laine gris, et Junie le porte.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Tout ce qu'on oublie dans les trains et les bus du terminal de Bellmont Street descend par une seule goulotte jusqu'à une pièce au sous-sol, avec une porte à guichet, un banc devant, et Junie Szabo, qui y travaille seule depuis six ans. Les objets non réclamés attendent trente jours sur ses étagères. Elle écrit aux propriétaires depuis le portable du bureau, parce que personne ne répond à un numéro inconnu.",
+      "left": "Junie",
+      "right": "Del",
+      "wallpaper": [
+        "train",
+        "key",
+        "clipboard"
+      ],
+      "wallpaperEndings": {
+        "found": [
+          "coffee",
+          "heart"
+        ],
+        "mind_yourself": [
+          "glasses",
+          "hourglass"
+        ],
+        "turned_in": [
+          "people",
+          "stairs"
+        ],
+        "lost_in_thought": [
+          "question",
+          "phone"
+        ]
+      },
+      "messages": [
+        {
+          "from": "Junie",
+          "text": "salut, c'est Junie, aux objets trouvés du terminal de Bellmont Street. tu m'as écrit pour un thermos vert avec DEL sur du scotch en dessous ? je l'ai. mais je dois d'abord te demander un truc bizarre"
+        },
+        {
+          "from": "Del",
+          "text": "Oh, Dieu merci. Demande-moi ce que tu veux."
+        },
+        {
+          "from": "Junie",
+          "text": "à quelle heure tu l'as perdu lundi. exactement"
+        },
+        {
+          "from": "Del",
+          "text": "5:40, peut-être 5:41. Le quai 3 était bondé, heure de pointe. Je l'ai posé sur le banc pour refaire mon lacet, et quand je me suis relevé, il avait disparu. Pourquoi ?"
+        },
+        {
+          "from": "Junie",
+          "text": "parce qu'il est descendu par ma goulotte à 7 h ce matin-là. déjà étiqueté, au crayon, en capitales : THERMOS VERT. TROUVÉ : BANC QUAI 3, 5:41 PM. il y avait du café dedans. encore chaud quand je l'ai ouvert mardi"
+        },
+        {
+          "from": "Del",
+          "text": "C'est le latte à l'avoine du chariot du quai 3. Je l'ai acheté lundi à 5:30. L'après-midi."
+        },
+        {
+          "from": "Junie",
+          "text": "je sais. six ans ici en bas et jamais rien n'est arrivé avant d'être perdu. mais toute la semaine, ce sont mes affaires à moi qui arrivent. lundi mon parapluie : BUS LIGNE 9, BANQUETTE DU FOND, 6:20 PM. je l'ai tenu toute la journée. à 6:20 je l'ai lâché une seconde pour sortir ma carte de bus. disparu"
+        },
+        {
+          "from": "Del",
+          "text": "Ok, c'est flippant. Mais c'est un parapluie, Junie."
+        },
+        {
+          "from": "Junie",
+          "text": "il y a deux ans, il en est descendu une pour m. kostas, qui tenait ce guichet avant moi. CARDIGAN MARRON AVEC CONTENU. 1 HOMME, RÉPOND AU NOM DE KOSTAS. TROUVÉ : BANC DES OBJETS TROUVÉS, 5:15 PM"
+        },
+        {
+          "from": "Del",
+          "text": "Qu'est-ce qui lui est arrivé ?"
+        },
+        {
+          "from": "Junie",
+          "text": "il s'est assis sur le banc devant mon guichet pour faire ses mots croisés. à 5:15, augie de la sécurité l'a trouvé là, cardigan boutonné, souriant. il ne savait plus son propre nom. il est à linden court maintenant, et tous les jours il demande si quelqu'un vient le chercher"
+        },
+        {
+          "from": "Junie",
+          "text": "ça, c'est descendu à 7 h ce matin. MANTEAU FEMME LAINE GRISE AVEC CONTENU. 1 FEMME, 5'4\", RÉPOND AU NOM DE JUNIE. TROUVÉ : BANC DES OBJETS TROUVÉS, 5:30 PM. je porte ce manteau. à celui sur mon crochet, il manque le même bouton"
+        },
+        {
+          "from": "Del",
+          "call": "missed"
+        },
+        {
+          "from": "Junie",
+          "text": "peux pas parler. un type au guichet réclame un tuba. je tiens le coup depuis 7 h et si je le dis à voix haute je vais craquer devant lui"
+        },
+        {
+          "from": "Junie",
+          "text": "une fois, ça ne s'est pas réalisé. en juin une bague est descendue en avance, la dame est venue à midi et je lui ai dit. elle s'est assise dans l'espace restauration, la bague dans la main, à la regarder, sans penser à rien d'autre jusqu'à 6 h. après 6 h la bague sur mon étagère avait juste disparu, et l'étiquette était vierge"
+        },
+        {
+          "from": "Del",
+          "text": "Donc ça part à la seconde où plus personne n'y fait attention. Mon lacet. Ta carte de bus. Ses mots croisés."
+        },
+        {
+          "from": "Del",
+          "text": "Je suis dans le 4:40, je venais chercher le thermos de toute façon. J'arrive à 5:20. Voiture silence, donc pas d'appels, mais je vais écrire tout le trajet. Tu veux être où ?"
+        },
+        {
+          "from": "Del",
+          "text": "Sors de ce sous-sol. Va t'asseoir dans le hall principal, avec mille personnes qui passent. Il y a toujours quelqu'un qui surveille une foule."
+        },
+        {
+          "from": "Junie",
+          "text": "en haut. le banc sous le grand panneau. heure de pointe, du monde partout"
+        },
+        {
+          "from": "Junie",
+          "text": "mais personne ne me regarde. les yeux se posent sur moi et glissent. comme si j'étais un poteau"
+        },
+        {
+          "from": "Del",
+          "text": "Dans le train. Dis-moi ce que tu vois."
+        },
+        {
+          "from": "Junie",
+          "text": "le panneau. chaque fois qu'un train change, les lettres tournent, on dirait qu'on bat des cartes. je le relis de haut en bas et je recommence"
+        },
+        {
+          "from": "Del",
+          "text": "Je change à Ardmoor à 5:02. Deux minutes dans les escaliers avec mon sac et mon billet. Je ne pourrai pas écrire."
+        },
+        {
+          "from": "Junie",
+          "text": "alors qui me surveille pendant deux minutes. augie est au poste de sécurité de l'autre côté du hall, mais il a quarante caméras à regarder"
+        },
+        {
+          "from": "Del",
+          "text": "Va voir Augie. Ne sois pas une de ses quarante caméras. Mets-toi juste là où il te voit."
+        },
+        {
+          "from": "Junie",
+          "text": "au poste. augie m'a dit salut ma puce, t'as l'air d'avoir vu un fantôme. il sait que je prends deux sucres. ça aide"
+        },
+        {
+          "from": "Junie",
+          "text": "il a mis les caméras. je suis sur la caméra 4. un petit carré gris qui fait coucou"
+        },
+        {
+          "from": "Del",
+          "text": "Ardmoor. Hors ligne deux minutes. Reste près de lui."
+        },
+        {
+          "from": "Junie",
+          "text": "sa radio vient de grésiller. bagarre sur le quai 2. il se lève"
+        },
+        {
+          "from": "Junie",
+          "text": "il dit viens avec moi ma puce, reste près de moi"
+        },
+        {
+          "from": "Del",
+          "text": "De retour. Dans le train pour Bellmont, 18 minutes. Qu'est-ce qui se passe ?"
+        },
+        {
+          "from": "Del",
+          "text": "Va avec lui. Reste collée à son épaule tout le temps."
+        },
+        {
+          "from": "Junie",
+          "text": "tellement de monde. tout le monde regarde autre chose"
+        },
+        {
+          "from": "Junie",
+          "text": "laquelle de ces femmes c'est moi",
+          "deleted": 3
+        },
+        {
+          "from": "Del",
+          "text": "Junie, qu'est-ce que tu viens d'effacer ?"
+        },
+        {
+          "from": "Del",
+          "text": "5:20. Je suis dans le hall principal. Manteau gris, c'est ça ? T'es où ?"
+        },
+        {
+          "from": "Junie",
+          "text": "pardon. une gentille dame dit que j'ai l'air perdue. elle m'a accompagnée en bas. elle dit que c'est ici qu'on rapporte les choses quand on les trouve"
+        },
+        {
+          "from": "Junie",
+          "text": "elle dit que si c'est toi qui m'as perdue, tu dois d'abord me décrire. c'est la moindre des choses"
+        },
+        {
+          "from": "Del",
+          "text": "Manteau gris. Un bouton qui manque. Cinq pieds quatre. Junie, je n'ai jamais vu ton visage."
+        },
+        {
+          "from": "Junie",
+          "text": "elle dit que n'importe qui peut avoir des messages, et que plein de femmes ont un manteau gris. je peux attendre sur le banc que quelqu'un vienne me réclamer"
+        }
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Junie",
+              "text": "salut, c'est Junie, aux objets trouvés du terminal de Bellmont Street. tu m'as écrit pour un thermos vert avec DEL sur du scotch en dessous ? je l'ai. mais je dois d'abord te demander un truc bizarre"
+            },
+            {
+              "from": "Del",
+              "text": "Oh, Dieu merci. Demande-moi ce que tu veux."
+            },
+            {
+              "from": "Junie",
+              "text": "à quelle heure tu l'as perdu lundi. exactement"
+            },
+            {
+              "from": "Del",
+              "text": "5:40, peut-être 5:41. Le quai 3 était bondé, heure de pointe. Je l'ai posé sur le banc pour refaire mon lacet, et quand je me suis relevé, il avait disparu. Pourquoi ?"
+            },
+            {
+              "from": "Junie",
+              "text": "parce qu'il est descendu par ma goulotte à 7 h ce matin-là. déjà étiqueté, au crayon, en capitales : THERMOS VERT. TROUVÉ : BANC QUAI 3, 5:41 PM. il y avait du café dedans. encore chaud quand je l'ai ouvert mardi"
+            },
+            {
+              "from": "Del",
+              "text": "C'est le latte à l'avoine du chariot du quai 3. Je l'ai acheté lundi à 5:30. L'après-midi."
+            },
+            {
+              "from": "Junie",
+              "text": "je sais. six ans ici en bas et jamais rien n'est arrivé avant d'être perdu. mais toute la semaine, ce sont mes affaires à moi qui arrivent. lundi mon parapluie : BUS LIGNE 9, BANQUETTE DU FOND, 6:20 PM. je l'ai tenu toute la journée. à 6:20 je l'ai lâché une seconde pour sortir ma carte de bus. disparu"
+            },
+            {
+              "from": "Del",
+              "text": "Ok, c'est flippant. Mais c'est un parapluie, Junie."
+            },
+            {
+              "from": "Junie",
+              "text": "il y a deux ans, il en est descendu une pour m. kostas, qui tenait ce guichet avant moi. CARDIGAN MARRON AVEC CONTENU. 1 HOMME, RÉPOND AU NOM DE KOSTAS. TROUVÉ : BANC DES OBJETS TROUVÉS, 5:15 PM"
+            },
+            {
+              "from": "Del",
+              "text": "Qu'est-ce qui lui est arrivé ?"
+            },
+            {
+              "from": "Junie",
+              "text": "il s'est assis sur le banc devant mon guichet pour faire ses mots croisés. à 5:15, augie de la sécurité l'a trouvé là, cardigan boutonné, souriant. il ne savait plus son propre nom. il est à linden court maintenant, et tous les jours il demande si quelqu'un vient le chercher"
+            },
+            {
+              "from": "Junie",
+              "text": "ça, c'est descendu à 7 h ce matin. MANTEAU FEMME LAINE GRISE AVEC CONTENU. 1 FEMME, 5'4\", RÉPOND AU NOM DE JUNIE. TROUVÉ : BANC DES OBJETS TROUVÉS, 5:30 PM. je porte ce manteau. à celui sur mon crochet, il manque le même bouton"
+            },
+            {
+              "from": "Del",
+              "call": "missed"
+            },
+            {
+              "from": "Junie",
+              "text": "peux pas parler. un type au guichet réclame un tuba. je tiens le coup depuis 7 h et si je le dis à voix haute je vais craquer devant lui"
+            },
+            {
+              "from": "Junie",
+              "text": "une fois, ça ne s'est pas réalisé. en juin une bague est descendue en avance, la dame est venue à midi et je lui ai dit. elle s'est assise dans l'espace restauration, la bague dans la main, à la regarder, sans penser à rien d'autre jusqu'à 6 h. après 6 h la bague sur mon étagère avait juste disparu, et l'étiquette était vierge"
+            },
+            {
+              "from": "Del",
+              "text": "Donc ça part à la seconde où plus personne n'y fait attention. Mon lacet. Ta carte de bus. Ses mots croisés."
+            },
+            {
+              "from": "Del",
+              "text": "Je suis dans le 4:40, je venais chercher le thermos de toute façon. J'arrive à 5:20. Voiture silence, donc pas d'appels, mais je vais écrire tout le trajet. Tu veux être où ?"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Sors de ce sous-sol. Va t'asseoir dans le hall principal, avec mille personnes qui passent. Il y a toujours quelqu'un qui surveille une foule.",
+              "next": "concourse"
+            },
+            {
+              "text": "Reste à ton guichet. Écris-moi toutes les minutes, et je penserai à toi jusqu'à ce que j'entre.",
+              "next": "counter"
+            }
+          ]
+        },
+        "concourse": {
+          "messages": [
+            {
+              "from": "Junie",
+              "text": "en haut. le banc sous le grand panneau. heure de pointe, du monde partout"
+            },
+            {
+              "from": "Junie",
+              "text": "mais personne ne me regarde. les yeux se posent sur moi et glissent. comme si j'étais un poteau"
+            },
+            {
+              "from": "Del",
+              "text": "Dans le train. Dis-moi ce que tu vois."
+            },
+            {
+              "from": "Junie",
+              "text": "le panneau. chaque fois qu'un train change, les lettres tournent, on dirait qu'on bat des cartes. je le relis de haut en bas et je recommence"
+            },
+            {
+              "from": "Del",
+              "text": "Je change à Ardmoor à 5:02. Deux minutes dans les escaliers avec mon sac et mon billet. Je ne pourrai pas écrire."
+            },
+            {
+              "from": "Junie",
+              "text": "alors qui me surveille pendant deux minutes. augie est au poste de sécurité de l'autre côté du hall, mais il a quarante caméras à regarder"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Va voir Augie. Ne sois pas une de ses quarante caméras. Mets-toi juste là où il te voit.",
+              "next": "augie"
+            },
+            {
+              "text": "Toi. Écris-moi ton nom, encore et encore, jusqu'à ce que je revienne.",
+              "next": "name"
+            }
+          ]
+        },
+        "counter": {
+          "messages": [
+            {
+              "from": "Junie",
+              "text": "je reste. le tuba est parti. guichet ouvert"
+            },
+            {
+              "from": "Del",
+              "text": "Dans le train. Continue à me parler."
+            },
+            {
+              "from": "Junie",
+              "text": "une dame au guichet maintenant. mme vance. le chapeau de son mari, feutre gris, plume bleue. il est mort en août et elle l'a oublié hier dans le bus 40. elle a déjà fait trois gares"
+            },
+            {
+              "from": "Junie",
+              "text": "j'ai un bac là-derrière avec 200 chapeaux dedans. je suis douée pour ça, del. je peux retrouver n'importe quoi dans cette pièce"
+            },
+            {
+              "from": "Del",
+              "text": "C'est justement en cherchant que tu te perdrais dans cette pièce."
+            },
+            {
+              "from": "Junie",
+              "text": "elle pleure à mon guichet"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Ferme le guichet. Dis-lui de revenir lundi. C'est juste toi et moi jusqu'à 5:30.",
+              "next": "closed"
+            },
+            {
+              "text": "Trouve son chapeau. Continue d'écrire pendant que tu fouilles, et je te tirerai de là à chaque fois.",
+              "next": "searching"
+            }
+          ]
+        },
+        "augie": {
+          "messages": [
+            {
+              "from": "Junie",
+              "text": "au poste. augie m'a dit salut ma puce, t'as l'air d'avoir vu un fantôme. il sait que je prends deux sucres. ça aide"
+            },
+            {
+              "from": "Junie",
+              "text": "il a mis les caméras. je suis sur la caméra 4. un petit carré gris qui fait coucou"
+            },
+            {
+              "from": "Del",
+              "text": "Ardmoor. Hors ligne deux minutes. Reste près de lui."
+            },
+            {
+              "from": "Junie",
+              "text": "sa radio vient de grésiller. bagarre sur le quai 2. il se lève"
+            },
+            {
+              "from": "Junie",
+              "text": "il dit viens avec moi ma puce, reste près de moi"
+            },
+            {
+              "from": "Del",
+              "text": "De retour. Dans le train pour Bellmont, 18 minutes. Qu'est-ce qui se passe ?"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Va avec lui. Reste collée à son épaule tout le temps.",
+              "next": "turned_in"
+            },
+            {
+              "text": "Laisse-le partir. Assieds-toi à son bureau et regarde-toi sur la caméra 4. Ne la quitte pas des yeux.",
+              "next": "mind_yourself"
+            }
+          ]
+        },
+        "name": {
+          "messages": [
+            {
+              "from": "Junie",
+              "text": "junie junie junie junie junie junie"
+            },
+            {
+              "from": "Junie",
+              "text": "junie junie junie junie junie junie junie junie junie junie"
+            },
+            {
+              "from": "Junie",
+              "text": "ça se défait. c'est juste des lettres. j u n i e. on dirait un nom qu'on donne à un chat"
+            },
+            {
+              "from": "Junie",
+              "text": "je sais plus si je l'aime"
+            },
+            {
+              "from": "Del",
+              "text": "De retour. Dans le train pour Bellmont, 18 minutes. Junie ?"
+            },
+            {
+              "from": "Junie",
+              "text": "oui. pardon. oui. c'est comme ça que je m'appelle"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Arrête de l'écrire. Parle-moi plutôt de toi. Où tu as grandi, comment tu prends ton café, n'importe quoi.",
+              "next": "found"
+            },
+            {
+              "text": "N'arrête pas. Si tu t'arrêtes, c'est une seconde où personne ne fait attention à toi. Continue jusqu'à ce que j'entre.",
+              "next": "turned_in"
+            }
+          ]
+        },
+        "closed": {
+          "messages": [
+            {
+              "from": "Junie",
+              "text": "fermé. elle a dit lundi, bien sûr, ma chérie, et elle est partie. je me sens nulle"
+            },
+            {
+              "from": "Junie",
+              "text": "c'est tellement silencieux ici avec le guichet fermé. juste le déshumidificateur"
+            },
+            {
+              "from": "Del",
+              "text": "Je suis là. Continue à parler."
+            },
+            {
+              "from": "Junie",
+              "text": "le manteau est sur son crochet de l'autre côté de la pièce. le même bouton qui manque. je n'arrête pas de le regarder et d'oublier lequel je porte"
+            },
+            {
+              "from": "Junie",
+              "text": "4:52. qu'est-ce que je fais de 38 minutes"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Remplis une fiche de réclamation. Pour toi. Décris-toi comme un objet que tu as perdu, chaque détail, et n'arrête pas avant que je sois là.",
+              "next": "mind_yourself"
+            },
+            {
+              "text": "Sors de la pièce où est ce manteau. Va t'asseoir dans l'espace restauration, là où la dame à la bague s'en est sortie, là où la caméra d'Augie peut te voir.",
+              "next": "lost_in_thought"
+            }
+          ]
+        },
+        "searching": {
+          "messages": [
+            {
+              "from": "Junie",
+              "text": "dans le bac à chapeaux. feutre gris feutre gris feutre gris. j'écris d'une main"
+            },
+            {
+              "from": "Junie",
+              "text": "plume bleue !! non. faisan. je continue"
+            },
+            {
+              "from": "Del",
+              "text": "Toujours là. Parle-moi."
+            },
+            {
+              "from": "Junie",
+              "text": "del je l'ai trouvé. plume bleue, W.V. à l'intérieur du ruban"
+            },
+            {
+              "from": "Junie",
+              "text": "elle le serre contre son visage. elle a dit merci ma chérie, comment tu t'appelles, je veux parler de toi à ma fille"
+            },
+            {
+              "from": "Junie",
+              "text": "et j'ai dû réfléchir. del, j'ai dû y réfléchir"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Dis-le-lui. Puis demande-lui de rester avec toi jusqu'à 5:30 et de te poser des questions. Où tu as grandi. Comment tu prends ton café.",
+              "next": "found"
+            },
+            {
+              "text": "Non. Elle t'a déjà happée une fois. Donne-lui le chapeau, ferme le guichet, et écris-moi, c'est tout.",
+              "next": "lost_in_thought"
+            }
+          ]
+        },
+        "found": {
+          "ending": "Encore chaud",
+          "messages": [
+            {
+              "from": "Junie",
+              "text": "junie szabo. deux sucres. peur des oies. j'ai grandi au-dessus d'une cordonnerie à dayton, et tout ce qu'on avait sentait la colle"
+            },
+            {
+              "from": "Junie",
+              "text": "chaque réponse pèse plus lourd. comme des cailloux dans mes poches. attention, je pourrais me perdre dans dayton"
+            },
+            {
+              "from": "Del",
+              "text": "5:20. Je suis descendu. Je suis dans le bâtiment. Tu portes quoi ?"
+            },
+            {
+              "from": "Junie",
+              "text": "manteau gris, un bouton qui manque. une pince rouge au passant de ceinture avec trop de clés"
+            },
+            {
+              "from": "Del",
+              "text": "Écharpe verte, je fais des grands signes comme un idiot. C'est moi."
+            },
+            {
+              "from": "Junie",
+              "text": "5:34. je suis encore là. je sais exactement qui je suis"
+            },
+            {
+              "from": "Junie",
+              "text": "je suis allée chercher ton thermos. mon manteau n'est plus sur son crochet. l'étiquette est par terre, vierge"
+            },
+            {
+              "from": "Junie",
+              "text": "del. ton café est encore chaud"
+            }
+          ]
+        },
+        "mind_yourself": {
+          "ending": "Garde-toi à l'œil",
+          "messages": [
+            {
+              "from": "Junie",
+              "text": "je le fais. je me lâche pas une seconde. c'est comme porter une tasse pleine à travers une pièce"
+            },
+            {
+              "from": "Del",
+              "text": "5:20. Je suis dans le bâtiment. J'arrive."
+            },
+            {
+              "from": "Junie",
+              "text": "ne me raconte rien d'intéressant. dis juste mon nom de temps en temps"
+            },
+            {
+              "from": "Del",
+              "text": "Junie."
+            },
+            {
+              "from": "Junie",
+              "text": "5:41. t'es là. je suis toujours moi. j'ai regardé le crochet. manteau parti. étiquette vierge"
+            },
+            {
+              "from": "Del",
+              "text": "Alors c'est fini."
+            },
+            {
+              "from": "Junie",
+              "text": "plus tard. dans le bus du retour j'ai essayé de lire. au bout de trois lignes je me suis sentie m'amincir. comme une chaussette qui s'use au talon"
+            },
+            {
+              "from": "Junie",
+              "text": "je pourrai plus jamais me perdre dans quoi que ce soit, hein. ni dans un livre. ni dans une chanson. ni dans quelqu'un"
+            }
+          ]
+        },
+        "turned_in": {
+          "ending": "Rapportée",
+          "messages": [
+            {
+              "from": "Junie",
+              "text": "tellement de monde. tout le monde regarde autre chose"
+            },
+            {
+              "from": "Junie",
+              "text": "laquelle de ces femmes c'est moi",
+              "deleted": 3
+            },
+            {
+              "from": "Del",
+              "text": "Junie, qu'est-ce que tu viens d'effacer ?"
+            },
+            {
+              "from": "Del",
+              "text": "5:20. Je suis dans le hall principal. Manteau gris, c'est ça ? T'es où ?"
+            },
+            {
+              "from": "Junie",
+              "text": "pardon. une gentille dame dit que j'ai l'air perdue. elle m'a accompagnée en bas. elle dit que c'est ici qu'on rapporte les choses quand on les trouve"
+            },
+            {
+              "from": "Junie",
+              "text": "elle dit que si c'est toi qui m'as perdue, tu dois d'abord me décrire. c'est la moindre des choses"
+            },
+            {
+              "from": "Del",
+              "text": "Manteau gris. Un bouton qui manque. Cinq pieds quatre. Junie, je n'ai jamais vu ton visage."
+            },
+            {
+              "from": "Junie",
+              "text": "elle dit que n'importe qui peut avoir des messages, et que plein de femmes ont un manteau gris. je peux attendre sur le banc que quelqu'un vienne me réclamer"
+            }
+          ]
+        },
+        "lost_in_thought": {
+          "ending": "Perdue dans ses pensées",
+          "messages": [
+            {
+              "from": "Junie",
+              "text": "ok. juste toi et moi maintenant"
+            },
+            {
+              "from": "Junie",
+              "text": "quelqu'un a laissé des mots croisés devant moi. à moitié faits, au crayon. en capitales"
+            },
+            {
+              "from": "Junie",
+              "text": "7 vertical. cinq lettres. parti sans but. je la connais celle-là"
+            },
+            {
+              "from": "Del",
+              "text": "Junie. Ne fais pas les mots croisés."
+            },
+            {
+              "from": "Junie",
+              "silence": 6
+            },
+            {
+              "from": "Del",
+              "text": "5:20. Je suis descendu du train, je cours. Junie, dis n'importe quoi."
+            },
+            {
+              "from": "Junie",
+              "text": "pardon, c'est qui ?"
+            },
+            {
+              "from": "Junie",
+              "text": "j'ai trouvé ce téléphone dans la poche de mon manteau. il est à vous ? vous pouvez le récupérer au guichet. je garde les objets trente jours"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
