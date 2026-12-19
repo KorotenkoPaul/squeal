@@ -28,7 +28,7 @@ Rutaba Shahzad), **не использовать** — ни как подпис�
 9. Без откровенных сцен и смакования жестокости (App Store, рейтинг 12+/17+): страх — через намёк, звук, последствия.
 10. Не повторять сюжеты существующих 21 истории.
 11. Описание для превью — о чём история, без «ты выбираешь». Предисловие — 2–4 предложения, без спойлеров.
-12. **Занятые имена** — не брать для новых героев (дополнять при каждом принятии): Royce (Held Momentarily), Virgil (Forty Yards), Junie, Szabo, Del, Augie, Kostas, Vance (Unclaimed), Lottie, Mabry, Emmett, Arliss, Vick, Pettibone (Two Cents), Darlene, Marlys, Opal, Ancel, Tuel, Varner (Sitting Up), Noemi, Mercer, Yolanda (Tuesday Pickup). Перед выбором имени — `grep -rw <Имя> content/stories/en`.
+12. **Занятые имена** — не брать для новых героев (дополнять при каждом принятии): Royce (Held Momentarily), Virgil (Forty Yards), Junie, Szabo, Del, Augie, Kostas, Vance (Unclaimed), Lottie, Mabry, Emmett, Arliss, Vick, Pettibone (Two Cents), Darlene, Marlys, Opal, Ancel, Tuel, Varner (Sitting Up), Noemi, Mercer, Yolanda (Tuesday Pickup), Leigh, Anand, Faye, Harriet, Ostrander (Quiet Car), Rae, Kearney, Dutch, Aucoin (Long Life). Перед выбором имени — `grep -rw <Имя> content/stories/en`.
 
 ## Критики
 
