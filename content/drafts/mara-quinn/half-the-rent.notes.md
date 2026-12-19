@@ -73,3 +73,17 @@ Genre horror (quiet psychological), fear 3, interactive, **2 parts**. Part 1 has
 - Safety: no children, no violence, nothing sexual, no romance with the reader. The protection order is generic, with no real statute or program names.
 
 Validated: `python3 web/build.py --check content/drafts/mara-quinn/half-the-rent.json` passes. Part 1 paths have 31 messages including taps, part 2 paths 37–38; the first choice comes after message 14 in each part.
+
+## Round 2 changes (2026-12-19, after critic review round 1)
+
+Every numbered fix in `half-the-rent.review.md` is applied, the optional one included.
+
+1. **P1 `start` #12** (fix 1): it's now just "I also have where she works." Cory's "she always wanted to work with plants" is a slip the reader can catch, because Ike never said plants. C1 (name the garden center / hold) now decides something again. 9:14 still works ("how many garden centers can it have" is the same slip).
+2. **The apron man and the owner are two people** (fix 2): P2 #5 is now "a man in a green apron came out and stood by their door", with no crossed arms. In Same Shift: "the man at the register isn't Dev. he's Russ, the owner. he just got in."
+3. **Same Shift misreading** (fix 3): Ike: "You're supposed to stay away from HER." Cory: "it says her residence and her place of employment. it lists our apartment and the bakery in Columbus. I read it this time." The order really does list Juniper's old Ohio home and job. Cory reads the list as the whole order. It's wrong in her way, not as an author slip.
+4. **Room for Rent shows Juniper safe** (fix 4): after "I didn't get to see her face", Cory adds "in my mirror a police car was pulling out of their lot with her in it. taking her home. like I'm the one she needs protecting from".
+5. **The 2 a.m. search** (fix 5): it now finds only a case listing ("Sorensen v. Vail, granted in April… names and dates"). The fourteen months come from Cory's old roommate ad, which is still online. That also sets up the Room for Rent ad. "Devora Kane" is on the case listing as the lawyer, so `leave` no longer cites "the first page of the order".
+6. **Every Sunday fits both routes** (fix 6): "ok. I trust you. you'll keep checking for me, right?" / "I'm going home. she can have her space. I get it now". This fits the Halvern lie and "sit down and wait" alike.
+7. **Cory resists before Room for Rent** (fix 7): all three choices into it now say "I'm sorry". The shared opening is Cory's pushback: "don't. you don't get to be sorry" / "you were supposed to be the one on my side" / Ike: "I am. That's why I'm telling you. Get in the car." It hits hardest after the admitted lie and still reads true after `leave` and `threat`. To fit, `leave` no longer has her already in the car ("no. I drove four hours. I'm not leaving without seeing her face"), which also sets up "I didn't get to see her face".
+8. **The missed call** (fix 8, optional): both `warn` choices begin "I was on with the store."
+9. **Length:** P1 paths have 31 messages, P2 paths 37–40 including taps. The flattened `messages` are the longest path in each part. Endings, wallpaperEndings and phone tricks are unchanged. `python3 web/build.py --check` passes.

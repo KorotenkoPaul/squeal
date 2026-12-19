@@ -62,3 +62,18 @@ Each ending is reached from 1–3 routes. Ending text is route-neutral: no light
 - No children, no gore, no real brands or places ("Silent Night" is a public-domain carol).
 
 Validated: `python3 web/build.py --check content/drafts/wren-ashby/asked-nothing.json` passes. Every path has 39–40 messages including taps; the first choice comes after message 15.
+
+## Round 2 changes (2026-12-19, after critic review round 1)
+
+Every numbered fix in `asked-nothing.review.md` is applied, plus the lid note.
+
+1. **Did It Move** (fix 1): she now breaks rule 3 out loud. "I asked it. I didn't mean to. I whispered 'are you going to take me'", then the deleted message is "it said yes". The freezer image moved into the "stage steps" line. Gil's "what did you delete" and "I'm in the lot" are now one message.
+2. **The first yes is stated** (fixes 2, 9): `start` splits after "locked." Gil: "??". Petra: "and I asked if someone was there. now someone is." Then the theory.
+3. **Order of proof** (fix 3): `start` #8 is now "DON'T call. don't make me answer out loud. I'll explain. type". The rule ("out loud ones") comes only after the two proofs.
+4. **Still Here exploit closed** (fix 4): "I said 'am I outside?' and for one second I was. snow on my face. then I was back. hers came first." The last instruction now says "it's still by the curtain, and it hears everything", which is why "is she gone?" still matters on the `standing` route, where the strip is in.
+5. **Storm, not the thing** (fix 5): `home` gets Gil's line "not it. the whole Corners just went dark. line's down on the county road, I'm looking at it". He is the person who'd know.
+6. **Good ending fits every route** (fix 6): "Bonnie just came in the front with a box of lights", with no "I couldn't stop her". "it's not by the curtain anymore" was something she couldn't see on the dark `home` route, so it's now "and the cold's gone. like a door shut somewhere".
+7. **Who's Playing exploit closed** (fix 7): Bonnie "took her key back and locked up", and Saturday is "first time anybody's been in since Wednesday". At the end, Petra tells Gil to say "are you home?", and "a guy by the punch bowl beat me to it". So the Saturday question beats the fix instead of nobody thinking of it.
+8. **Gil "pulled over"** (fix 8): at his first long exchange, `start` #15.
+9. **The lid is softer** (an extra note, about the inherited-rules feel): the lid has signatures only. "asked nothing" after most names, then "E. Marsh 1940. it was home." and "W. Pratt 1958. asked it." No instructions. Petra works out the question herself ("Marsh asked was it home, and it was"). `cross` says "like Marsh… hope I'm not Pratt".
+10. **Length:** to stay at 40 or under, "what strip" became part of Petra's 1:30 line. `cross` merged "at the piano" into the knock line, `coat` merged "at the bench" into the knock line, and `home` merged "ok. saying it" into the lights line. Every path now has 39–40 messages including taps. The flattened `messages` are the longest path. Phone tricks per path: at most 3, and no two silences in a row. `python3 web/build.py --check` passes.
