@@ -1,6 +1,6 @@
 # Drop Line: notes (Dex Harlan), draft 2, 2026-12-19
 
-**Pitch.** A dawn flight at Ardell County Balloon Days, Kansas (all names invented). Rowan, the pilot of Bluestem Balloon Rides, is 250 ft over wheat stubble with two passengers, the Gundersons, when a barefoot woman runs out of a farm shed waving at the balloon and screaming for the sheriff. A man comes out after her, then gets in his truck. A balloon can't steer and can't stop: it goes up or down and the wind decides. The man has read the company name and Rowan's cell number off the envelope, 8 ft tall.
+**Pitch.** A dawn flight at Ardell County Balloon Days, Kansas (all names invented). Rowan, the pilot of Corvane Balloon Rides, is 250 ft over wheat stubble with two passengers, the Gundersons, when a barefoot woman runs out of a farm shed waving at the balloon and screaming for the sheriff. A man comes out after her, then gets in his truck. A balloon can't steer and can't stop: it goes up or down and the wind decides. The man has read the company name and Rowan's cell number off the envelope, 8 ft tall.
 
 - **Left (hero):** Rowan, balloon pilot, 11 years flying. She gives every rule herself. From `descend` / `overhead` on, **Mrs Gunderson types for her** ("Rowan's flying with both hands, so I'm typing what she says"), so the danger texts are Rowan's words, Mrs G's thumbs.
 - **Right (reader):** **Otis, a spectator / amateur photographer** on the gravel road a mile south with a long lens, who texted the number painted on the balloon to offer his photos. He calls 911 and relays; dispatch tells him to stay in his car.
@@ -16,7 +16,7 @@
 3. **Weight** (start #5): take the weight out of a hot balloon and it jumps. Heavy balloons climb slowly and run hot (`descend`, `touch`); venting low and heavy isn't a descent, it's a fall (`dead_weight`).
 4. **The truck** (start #13): he can drive the section roads faster than she flies. The creek is dry, he drives through it (`touch`).
 5. **Quiet** (start #7): between burns, you can hear the ground and the ground can hear you.
-6. **What he knows:** BLUESTEM and her number (start #12). **What he wants:** the only person who saw the shed, and then whoever she told.
+6. **What he knows:** CORVANE and her number (start #12). **What he wants:** the only person who saw the shed, and then whoever she told.
 7. **Where help is:** the deputy is coming from the east (start #11), so the high east wind carries them toward him (`touch_and_go`).
 
 ## Branch map (3 choices on every path; 38 to 40 messages including taps)
@@ -40,5 +40,9 @@ Shared: balloon, camera, wind. Touch and Go: suitcase, wineglass. Dead Weight: p
 - Mrs G types from the first danger node on; `shout` options merged into one message.
 - Otis no longer reads a plate from a mile; dispatch tells him to stay in his car. Weight Off's "lights on 14" replaced by the crew truck at the gate, deputy still coming (no number, fits both routes).
 - Dry creek (`touch`), route-neutral `dead_weight` #1, crew radio, the FCC line, "the state highway" instead of Highway 9.
-- Names checked with grep (Rowan, Otis, Vera, Hagen, Gunderson, Bluestem, Ardell, Plainsway): none in content/stories/en or on rule 12's list. Bluestem is a common word; check against real Kansas ride companies before it ships.
+- Names checked with grep (Rowan, Otis, Vera, Hagen, Gunderson, Corvane, Ardell, Plainsway): none in content/stories/en or on rule 12's list.
 - `python3 web/build.py --check content/drafts/dex-harlan/drop-line.json` is clean.
+
+## Accept fixes (2026-12-19)
+- Company name: **Bluestem → Corvane** (a real word and likely a real company name; Corvane is invented, grep: unused in the catalog). CORVANE on the envelope.
+- Weight Off, last message: nobody can read a phone number off a balloon at 1500 ft, so he "watched it go up, reading it off the side" (he read it while it was still low).

@@ -61,3 +61,6 @@ Shared: chair, coffee, people. Excused: key, door. Juror Twelve: document, clock
 - Should-fixes: Ezra's wife in `start` #2 (platonic); Loretta's chair ("you just sat down", after the purse); "can't leave the counter till Manny's back at 2"; the number given "so she could tell him how it all came out" (prologue); window table on the `deny` route.
 - New name: Manny (grep: unused in content/stories/en and drafts; not on rule 12's list). "Rick" was rejected, it's used in the catalog.
 - `python3 web/build.py --check content/drafts/mara-quinn/you-two.json` is clean. Paths: 34–37 messages including taps.
+
+## Accept fixes (2026-12-19)
+- Juror Twelve #4 (new): "you can go home, Ezra. it stayed in the courtroom". On the `coming` route Ezra said he'd wait out front in the truck; now she lets him go. (Courtroom, not "upstairs": she's on the hall bench outside it.) Paths: 34–37 messages including taps.
