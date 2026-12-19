@@ -269,14 +269,14 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .poll-fly { -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* C: a poll card — a round mark before each reply; the words wrap at the sent bubble's width */
 .poll { align-self: stretch; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: rgba(52,49,90,.62); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-.poll .opt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; line-height: 1.38; transition: background-color .2s ease-out; }
-.poll .opt + .opt { box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
-.poll .opt span { flex: 0 1 auto; max-width: calc(var(--mw, 90%) - 28px); }
+.poll :is(.opt, .opt-gh) { display: flex; align-items: center; gap: 12px; padding: 12px 14px; line-height: 1.38; transition: background-color .2s ease-out; }
+.poll :is(.opt, .opt-gh) + :is(.opt, .opt-gh) { box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.poll :is(.opt, .opt-gh) span { flex: 0 1 auto; max-width: calc(var(--mw, 90%) - 28px); }
 .foot .rchip { max-width: var(--mw, 78%); }
-.poll .opt i { flex: none; position: relative; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(155,127,240,.75); transition: background-color .18s ease-out, box-shadow .18s; }
-.poll .opt i::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform .26s cubic-bezier(.3,1.5,.5,1); }
+.poll :is(.opt, .opt-gh) i { flex: none; position: relative; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(155,127,240,.75); transition: background-color .18s ease-out, box-shadow .18s; }
+.poll :is(.opt, .opt-gh) i::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform .26s cubic-bezier(.3,1.5,.5,1); }
 .poll .opt:active { background: rgba(123,87,201,.16); }
-.poll .opt.on i { background: var(--me); box-shadow: inset 0 0 0 2px var(--me); } .poll .opt.on i::after { transform: scale(1); }
+.poll :is(.opt, .opt-gh).on i { background: var(--me); box-shadow: inset 0 0 0 2px var(--me); } .poll :is(.opt, .opt-gh).on i::after { transform: scale(1); }
 /* TEST-VARIANTS: the switch in Menu, under the tiles */
 .ui-test { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
 .ui-test .ui-h { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
@@ -3907,7 +3907,7 @@ function openStory(id, epIndex, opt) {
     requestAnimationFrame(tick); };
   /* B, C: what was in the panel stays where it stood, as a picture, and fades (0.2 s) while the panel closes under it */
   const ghostFoot = k => { const o = scr.getBoundingClientRect(), r = foot.getBoundingClientRect(), g = foot.cloneNode(true);
-    const ch = g.querySelector(`.opt[data-k="${k}"]`); if (ch && ch.classList.contains("rchip")) ch.style.visibility = "hidden";   // B: the chosen one is the flyer
+    const ch = g.querySelector(`.opt[data-k="${k}"]`); if (ch) (ch.classList.contains("rchip") ? ch : ch.querySelector("span") || ch).style.visibility = "hidden";   // B: the chosen one is the flyer; C: its words are (the ghost showed them a second time under the flyer)
     g.removeAttribute("id"); g.classList.add("foot-ghost"); g.querySelectorAll(".opt").forEach(x => { x.classList.remove("opt"); x.classList.add("opt-gh"); });
     Object.assign(g.style, { position: "absolute", left: r.left - o.left + "px", top: r.top - o.top + "px", width: r.width + "px", height: r.height + "px", margin: 0, zIndex: 6, pointerEvents: "none", boxSizing: "border-box" });
     scr.appendChild(g); const a = g.animate?.([{ opacity: 1 }, { opacity: 0, transform: "translateY(6px)" }], { duration: 200, easing: "ease-in", fill: "forwards" });
