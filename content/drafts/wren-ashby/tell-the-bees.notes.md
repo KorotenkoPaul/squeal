@@ -59,3 +59,27 @@ No rules list (rules come from an act Della remembers, one contract line and a s
 
 ## Where a voice note or video would help (only with the owner's yes)
 - P1 `veil`: a ≤10 s circle video, the green porch chair with the veil "sitting" on a column of bees, at noon. Seen from the honey house door, shaky, with a loud hum.
+
+## Round 2 changes (2026-12-19, after review round 1)
+
+This section replaces "What part 1 decides and how part 2 restates it" above. Part 2 no longer asks the reader to repeat part 1.
+
+**Rule 4, sharpened:** the bees take as keeper **whoever tells them about this going**. Part 1's keeper choice pays off in part 1's own four endings. Part 2 starts fresh, and its C1 is true on every part-1 route.
+
+1. P2 `start`, end: "it isn't going for the truck. it's hanging over the hood. over me and Martin and that check" → Lyle: "Nobody's told them they're going." → Della: "whoever tells them now, that's who they'll take for keeper". The old "nobody's told them they're moving" came out of #7, so Lyle's line lands.
+2. P2 C1 is now "You tell them. They know you." → `d_keeper` / "Make Martin tell them. He sold them, it's his to say." → `m_keeper`.
+3. `d_keeper` 1: "knocked on the hood 3 times. told them they're going north. they came down on me". `m_keeper` 1: "Martin laughed and said fine, bugs, you're moving. they went for him". Follow-on lines: Martin is "standing at the hood with the check" and they walk him "away from the truck", and in `d_keeper` he "backed off to the porch".
+4. **P1 C1 has a stake and a price.** New `start` last line: "it hasn't skipped one. 40 hives, and it stopped at every single one. when it gets to 41 it gets to whoever's at 41". The options now name the price: "Let it have the veil instead of you" / "Stay put… tell them before it gets to you".
+   - `veil` price: "they're on my face now. on my mouth. I can't back up any faster", and they only let go "the second it found the veil". The dead man now has his veil, so the reader must face him at the chair.
+   - `tell` price: the column reaches her. "it came over me before I got a word out. I'm inside it, lyle. it's dark in here and it smells like him". She says the telling "with them on my lips", and the boots stay "on me. from my knees down".
+   - **Per Family now goes wrong:** the bees no longer go around Della. "one just stung me on the wrist. then 2 more" / "six summers and they never once… I'm not part of the yard. I'm just somebody standing in it". Part 2 stays true on this route: the yard is working, and in P2 they cover her "not one sting" because she's the one telling them.
+5. Hook: bees are in message 1: "is this Lyle Stroud? from the funeral home. Earl's bees haven't flown in 9 days". The old #1–4 are now #1–4 (Lyle asks who it is / Della / "item 14's crossed out. telling of the bees. next to it: per family"). Lyle's "Has something happened?" became "What do you mean, they haven't flown?"
+6. `veil` 2: "…just walking on me. into my sleeves. they're looking for something".
+7. Dusk loading. P2 prologue: "At dusk, when the field bees come home, a flatbed…". `start` 1: "…40 minutes early. sun's not even down". Forklift line: "Lonnie won't wait for full dark. 900 miles to the Dakotas. half the field bees aren't even home yet and the forklift's got hive 1 up off the ground" (Della's objection is built in). The Telling: "at 9:10". The smoker is "I lit it for the loading" instead of "still lit from this morning".
+8. `m_tell`: "the hum went up on SOLD. just that word". Lyle only gives Earl's saying ("A bought bee don't stay bought."), so there's one rule at C3.
+9. `d_go` C3: "Not yet. Tell them the whole truth. You're staying, and Martin trades them." The Telling 1 starts with "the hum came down on Martin's hands when he picked up the check. he tore it in half…". It is route-neutral on all three incoming routes.
+10. Rule 15: cut "I don't think he knows / Knows what? / that he's dead". `veil` now: "like every noon. like it's waiting on news" → "nobody told the bees so they couldn't tell him…". **Don't release next to Ten After Six or Call Light.**
+11. A Bought Bee 5: "headed for the airport. I can see them from the hill. a brown smudge going west".
+12. P2: "Did you tell Martin that?" was cut, and the moon-landing line became "I told Martin. he says his dad also thought the moon landing was fake" (to make room for the 3 new C1 lines).
+
+**Counts (node messages + taps):** P1 veil>chair 40, veil>speaker 39, tell>keeper 38, tell>family 39, `messages` = 40. P2 39–40 on every path, `messages` = 40. Phone tricks are unchanged (silence 4, knock 3, deleted 3). Wallpaper and ending ids are unchanged. `--check` ok.

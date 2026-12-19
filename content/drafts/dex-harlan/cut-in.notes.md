@@ -48,3 +48,22 @@ Not a theft or con (Dex's last two were). No police clock, no fake authority, no
 
 ## Where a voice note or video would help (only with the owner's yes)
 - Fifteen RPM: an ≤8 s voice note from Hutch at the pad with the blade whump in the dust and wind.
+
+## Round 2 changes (2026-12-19, after review round 1)
+
+1. **LOTO:** `start` 6 is now "…lockout released by R ACOSTA. auto restart ON. my lock's on the panel out there. my key was in my bag. he's got my bag". He took her own lock off with her own key.
+2. **1919 is the tower door keypad, not an e-stop code.** E-stops are bare buttons. Hutch's `start` last line: "I've got the gate key to your pad, and the tower door code your people gave me for fires." `back` 6: "or you hit the e-stop. it's right inside the tower door. your code, 1919." `wait` 5: "base controller and the e-stop are right inside the tower door. door code 1919, same as yours". `door` 2: "Punched 1919 on the door. Red light." / "he changed it". Because Hutch knows the code from `start`, "1919 won't take" works on the `drop` route too.
+3. **Feathering:** `start` (answer to "What happens when it restarts?"): "and he's pitched all three blades flat into the wind. it'll grab the first gust". The pitch panel now "cranks the blades **back** edge-on", which undoes his work and leaves one blade out of line (a fault). `nose` 4: "with the blades flat like he set them, the breeze is enough".
+4. `drop` 2: "descender's one speed. slow. it's hot through my glove".
+5. **Planted before the `drop` choice:** "every puff swings me in toward the tower. into where the blade goes". Now "Stop and hang" has a clear price (the swing into the sweep) and a clear reason (he can't reach her on the rope).
+6. `drop`: "hutch I can hear the lift motor in the tower. he's coming down…"
+7. `nose` 1: "anchor's dead center on the nose ring".
+8. Fifteen RPM: Hutch's "1919 won't take. Red light." comes right after "hutch it's going". It's route-neutral for `drop` and `back`.
+9. Missed call: "DON'T call. it buzzed. he'll hear that."
+10. Hutch's "What happens when it restarts?" and "How fast?" now end in "?".
+11. T-31 clue is split: "you know T-31. the blade that came off in march" / Hutch: "I remember." / bolt log + door log + "safety monday".
+12. Rule 15: **don't put it next to Blue Sky in the release order.** Avoid "wind/weather clock, self-rescue rope" in the next Dex story.
+
+**Room for the new lines** (to stay at 40): the R ACOSTA line merged into the pin/latch/tablet message. "steel ball full of cabinets" was cut, and so was "hydraulic whine… 10 times a week" ("I know that clunk" stays). `nose`: hatch/clank and "out on the nose" are merged. `wait`: "lights off" and "lift motor" are merged. `drop`: "blade's coming down" and "missed, 10 ft" are merged.
+
+**Counts:** start 14, nose 7, wait 7, drop 7, back 7, feather 7, door 7. Endings: Edge-On 9, The Lift 8, Thank God 9, Fifteen RPM 9. Paths are 39–40, and `messages` = start>nose>drop>thank_god (40). Phone tricks (missed call, knock 2, silence 6), wallpaper and ending ids are unchanged. `--check` ok.
