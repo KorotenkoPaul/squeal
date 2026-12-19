@@ -1,0 +1,593 @@
+{
+  "id": "pin-deck",
+  "title": "Pin Deck",
+  "author": "Dex Harlan",
+  "genre": "thriller",
+  "fear": 3,
+  "description": "Thursday is league night at Ruckle Lanes, and the machine behind lane 12 just choked on a house ball. Tobin Petrak pulled it apart and found what was riding inside. Out front, the man who put it there has stopped bowling and is asking the girl at the desk where the mechanic is.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Behind the pins of a bowling alley runs a walkway nobody out front ever sees: twenty-four machines in a row, each one sweeping, sorting and resetting ten pins every frame, so loud the mechanic wears earmuffs all night. Tobin Petrak, 31, has kept the machines running at Ruckle Lanes in central Nebraska for six years. When one acts up, he texts Delia, the night-shift tech on the Vandermolen Pinsetters support line in Wisconsin. It's April, the last month of Thursday men's league.",
+      "left": "Tobin",
+      "right": "Delia",
+      "wallpaper": [
+        "clock",
+        "door"
+      ],
+      "wallpaperEndings": {
+        "strike": [
+          "star",
+          "people"
+        ],
+        "gutter": [
+          "nostar",
+          "shards"
+        ],
+        "same_time": [
+          "dollar",
+          "receipt"
+        ],
+        "machines_down": [
+          "car",
+          "key"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "delia call the sheriff out here for me. not a joke"
+            },
+            {
+              "from": "Tobin",
+              "text": "that ugly green house ball on 12 popped a plug in my machine. there was a bag riding inside it. pills. hundreds"
+            },
+            {
+              "from": "Delia",
+              "call": "missed"
+            },
+            {
+              "from": "Tobin",
+              "text": "can't hear a phone back here, you know that. text"
+            },
+            {
+              "from": "Delia",
+              "text": "Okay. I've got the county on my other line. Who's out there?"
+            },
+            {
+              "from": "Tobin",
+              "text": "big guy bowling on 12. DUANE on the front of his shirt, KROLL on the back. his buddy grabbed the green ball off the rack for a spare and duane about came over the ball return yelling at him"
+            },
+            {
+              "from": "Tobin",
+              "text": "4 of our green house balls have walked out since january. always on a friday morning. I figured it was just people stealing balls"
+            },
+            {
+              "from": "Delia",
+              "text": "So every few weeks he leaves one loaded on a Thursday night, and somebody else picks it up Friday morning."
+            },
+            {
+              "from": "Delia",
+              "text": "Dispatch says their one deputy out your way is on a wreck on 30. 14 minutes."
+            },
+            {
+              "from": "Tobin",
+              "text": "the plug jammed my ball lift. I pulled the ball out, it's at my feet with a hole in it. his lane screen out front says CALL MECHANIC"
+            },
+            {
+              "from": "Tobin",
+              "text": "he's at the desk. nadine's pointing down at my end"
+            },
+            {
+              "from": "Tobin",
+              "text": "door's got a keypad but nadine walks people back when they drop their keys down a lane. it's the only door back here. at the 24 end"
+            },
+            {
+              "from": "Tobin",
+              "text": "I could stuff the bag back in the ball and put it on the lift. 10 seconds and it's sitting on his rack"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Do it. Send it back up to him. If he's holding it, he's got no reason to come back there.",
+              "next": "returned"
+            },
+            {
+              "text": "Keep it. That bag is the only proof. Stay out of sight back there till the deputy gets there.",
+              "next": "hide"
+            }
+          ]
+        },
+        "returned": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "bag's back in the hole. ball's on the lift"
+            },
+            {
+              "from": "Tobin",
+              "text": "he's got it. turning it over and over. he put his thumb in the hole and stopped"
+            },
+            {
+              "from": "Tobin",
+              "text": "he's not sitting down. nadine's punching in the code"
+            },
+            {
+              "from": "Tobin",
+              "text": "he's in. she went back up front. she gave him her flashlight. he took a spare pin off the shelf by 24. carrying it by the neck"
+            },
+            {
+              "from": "Delia",
+              "text": "Deputy's 11 minutes out. That breaker panel you sent me a picture of in March, the one for all 24 machines. Where is it?"
+            },
+            {
+              "from": "Tobin",
+              "text": "end of the walkway by machine 1. kills all 24 at once. every lane stops dead and 90 people turn around and stare at the pins"
+            },
+            {
+              "from": "Tobin",
+              "text": "and then it's dead quiet back here and he hears every step I take. he's coming down the walkway from 24. he saw that tape. he knows I've been inside it"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Meet him. Tell him the machine popped the plug on his ball and you never looked inside. Be bored about it.",
+              "next": "bluff"
+            },
+            {
+              "text": "Get to the panel and kill all 24. Let ninety people turn around and look.",
+              "next": "quiet"
+            }
+          ]
+        },
+        "hide": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "bag's zipped in my coverall pocket. I'm all the way down at machine 3"
+            },
+            {
+              "from": "Tobin",
+              "text": "door's open. nadine let him in and went back up front. she gave him her flashlight. he took a spare pin off the shelf by 24. carrying it by the neck"
+            },
+            {
+              "from": "Tobin",
+              "text": "he's shining it behind every machine. 24. 23. he can't hear a thing back here either"
+            },
+            {
+              "from": "Delia",
+              "text": "Deputy's 11 minutes out. That breaker panel you sent me a picture of in March, the one for all 24 machines. Where is it?"
+            },
+            {
+              "from": "Tobin",
+              "text": "right here by machine 1. kills all 24 at once. every lane stops dead and 90 people turn around and stare at the pins. and then it's dead quiet back here and he hears me breathe"
+            },
+            {
+              "from": "Tobin",
+              "text": "or I hit the stop on 3 and crawl through under the table onto the pin deck. lie down with the pins. 1 through 6 are open bowling tonight. from there it's 60 feet of lane out to the people"
+            },
+            {
+              "from": "Tobin",
+              "text": "19. 18."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Stop 3 and get on the pin deck. Lie flat behind the pins.",
+              "next": "deck"
+            },
+            {
+              "text": "Kill all 24. Let ninety people turn around and look.",
+              "next": "quiet"
+            }
+          ]
+        },
+        "deck": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "on the deck. pins right by my face"
+            },
+            {
+              "from": "Tobin",
+              "text": "lane's lit up like a stage. the two couples on 3 gave up on the dead machine and went to the desk to complain. lane's empty. nobody out front is looking down here"
+            },
+            {
+              "from": "Tobin",
+              "text": "flashlight's on the walkway right behind me. stopped"
+            },
+            {
+              "from": "Delia",
+              "text": "Tobin? Deputy's 6 minutes out."
+            },
+            {
+              "from": "Tobin",
+              "text": "I can see his boots past the pit. he's crouching. shining it under 4. 3's the only machine in the row not running. he's going to notice"
+            },
+            {
+              "from": "Tobin",
+              "text": "back end of the lane is dry. the front 40 feet are oiled like glass. I'd be crawling out in front of the whole place on my hands and knees"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Go. Crawl out down the lane in front of everybody. Now.",
+              "next": "strike"
+            },
+            {
+              "text": "Don't move. The pins rattle if you do. He hasn't seen you yet. Six minutes.",
+              "next": "gutter"
+            }
+          ]
+        },
+        "quiet": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "killed it. phone's on silent"
+            },
+            {
+              "from": "Tobin",
+              "text": "everything stopped. I can hear the whole alley. HEY. what happened to the machines. somebody laughing"
+            },
+            {
+              "from": "Tobin",
+              "text": "and I can hear him. real friendly. 'tobin? nadine says you're back here, bud'"
+            },
+            {
+              "from": "Tobin",
+              "text": "he's tapping every machine with the flashlight as he goes. one at a time",
+              "knock": 2
+            },
+            {
+              "from": "Delia",
+              "text": "Deputy is 8 minutes out."
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine's on the PA. 'sorry folks, rolling again in a minute.' she's coming back to reset. she'll open the door at his end"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Yell. As loud as you can, right through the pins. 'CALL THE SHERIFF.' Ninety people can hear you now.",
+              "next": "strike"
+            },
+            {
+              "text": "Don't make a sound. When Nadine opens that door, he has to walk out with her.",
+              "next": "machines_down"
+            }
+          ]
+        },
+        "bluff": {
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "walked up to him. yelled hey bud, machine popped the plug on your ball, never seen that"
+            },
+            {
+              "from": "Tobin",
+              "text": "he looked at me a long time"
+            },
+            {
+              "from": "Tobin",
+              "text": "then he laughed and pulled a fold of 20s out of his pocket. leaned in and yelled it in my ear over the machines. 'for your trouble'"
+            },
+            {
+              "from": "Tobin",
+              "text": "'now and then there's a green one on 12 on a thursday. somebody asks for it friday, you set it on the return for him. same money every time'"
+            },
+            {
+              "from": "Delia",
+              "text": "Deputy's 6 minutes out, Tobin."
+            },
+            {
+              "from": "Tobin",
+              "text": "told him I gotta clear the lift on 12 first. typing behind the machine. he's standing right there with the money out. between me and the door"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Take it. Say sure. Anything that walks him out of there before he finds out we called.",
+              "next": "same_time"
+            },
+            {
+              "text": "Tell him there's a deputy 6 minutes out and he'd better start driving.",
+              "next": "gutter"
+            }
+          ]
+        },
+        "strike": {
+          "ending": "Strike",
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "whole alley's staring down the lanes at my end"
+            },
+            {
+              "from": "Tobin",
+              "text": "he ran. out the door at the 24 end and up through the bar"
+            },
+            {
+              "from": "Delia",
+              "text": "I gave dispatch his name. The deputy's coming in on 30 from the east."
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine says a black pickup just tore out of the lot. headed east"
+            },
+            {
+              "from": "Delia",
+              "text": "Dispatch says the deputy met him a few miles out. He's in cuffs on the shoulder."
+            },
+            {
+              "from": "Delia",
+              "text": "The deputy wants to know who opens on Friday mornings. Who's at the desk when somebody asks for a ball."
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine. every friday since I started"
+            },
+            {
+              "from": "Tobin",
+              "text": "she's the one who let him back here tonight. she's walking over from the desk right now with two coffees. smiling at me"
+            }
+          ]
+        },
+        "gutter": {
+          "ending": "Gutter",
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "he"
+            },
+            {
+              "from": "Tobin",
+              "silence": 8
+            },
+            {
+              "from": "Delia",
+              "text": "Tobin? Type anything."
+            },
+            {
+              "from": "Delia",
+              "text": "Tobin, it's been five minutes."
+            },
+            {
+              "from": "Delia",
+              "text": "The deputy's pulling into the lot now."
+            },
+            {
+              "from": "Delia",
+              "text": "I called the alley. Nadine says he came up front, told her you slipped in a pit and he'd go get help. Then he walked out the front door."
+            },
+            {
+              "from": "Delia",
+              "text": "She's back there with her phone light. She found your earmuffs in a pit. She keeps calling your name."
+            }
+          ]
+        },
+        "same_time": {
+          "ending": "Same Time Next Week",
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "took it. said sure"
+            },
+            {
+              "from": "Tobin",
+              "text": "he patted my shoulder and walked out the door and up through the bar"
+            },
+            {
+              "from": "Tobin",
+              "text": "he's gone. truck's gone"
+            },
+            {
+              "from": "Delia",
+              "text": "The deputy's pulling in. Tell him everything."
+            },
+            {
+              "from": "Tobin",
+              "text": "told him. no ball, no bag, no kroll. just me with 200 bucks in 20s"
+            },
+            {
+              "from": "Tobin",
+              "text": "he wrote it down. said it's my word against his and left"
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine just came back with a ball. 'some guy left this on the counter for you. said you'd know where it goes.' it's green"
+            }
+          ]
+        },
+        "machines_down": {
+          "ending": "Machines Down",
+          "messages": [
+            {
+              "from": "Tobin",
+              "text": "not breathing"
+            },
+            {
+              "from": "Tobin",
+              "text": "door opened. nadine. 'oh hey, find your keys?' 'found em.' 'tobin'll reset, come on hon'"
+            },
+            {
+              "from": "Tobin",
+              "text": "they walked out together. door's shut"
+            },
+            {
+              "from": "Tobin",
+              "text": "reset everything. lanes are rolling"
+            },
+            {
+              "from": "Delia",
+              "text": "Deputy's 2 minutes out."
+            },
+            {
+              "from": "Tobin",
+              "text": "went up front. his truck's gone from the lot"
+            },
+            {
+              "from": "Tobin",
+              "text": "nadine came back. 'your buddy asked me which car was yours. said he wanted to leave you a little something for your trouble'"
+            }
+          ]
+        }
+      },
+      "messages": [
+        {
+          "from": "Tobin",
+          "text": "delia call the sheriff out here for me. not a joke"
+        },
+        {
+          "from": "Tobin",
+          "text": "that ugly green house ball on 12 popped a plug in my machine. there was a bag riding inside it. pills. hundreds"
+        },
+        {
+          "from": "Delia",
+          "call": "missed"
+        },
+        {
+          "from": "Tobin",
+          "text": "can't hear a phone back here, you know that. text"
+        },
+        {
+          "from": "Delia",
+          "text": "Okay. I've got the county on my other line. Who's out there?"
+        },
+        {
+          "from": "Tobin",
+          "text": "big guy bowling on 12. DUANE on the front of his shirt, KROLL on the back. his buddy grabbed the green ball off the rack for a spare and duane about came over the ball return yelling at him"
+        },
+        {
+          "from": "Tobin",
+          "text": "4 of our green house balls have walked out since january. always on a friday morning. I figured it was just people stealing balls"
+        },
+        {
+          "from": "Delia",
+          "text": "So every few weeks he leaves one loaded on a Thursday night, and somebody else picks it up Friday morning."
+        },
+        {
+          "from": "Delia",
+          "text": "Dispatch says their one deputy out your way is on a wreck on 30. 14 minutes."
+        },
+        {
+          "from": "Tobin",
+          "text": "the plug jammed my ball lift. I pulled the ball out, it's at my feet with a hole in it. his lane screen out front says CALL MECHANIC"
+        },
+        {
+          "from": "Tobin",
+          "text": "he's at the desk. nadine's pointing down at my end"
+        },
+        {
+          "from": "Tobin",
+          "text": "door's got a keypad but nadine walks people back when they drop their keys down a lane. it's the only door back here. at the 24 end"
+        },
+        {
+          "from": "Tobin",
+          "text": "I could stuff the bag back in the ball and put it on the lift. 10 seconds and it's sitting on his rack"
+        },
+        {
+          "from": "Delia",
+          "text": "Do it. Send it back up to him. If he's holding it, he's got no reason to come back there."
+        },
+        {
+          "from": "Tobin",
+          "text": "bag's back in the hole. ball's on the lift"
+        },
+        {
+          "from": "Tobin",
+          "text": "he's got it. turning it over and over. he put his thumb in the hole and stopped"
+        },
+        {
+          "from": "Tobin",
+          "text": "he's not sitting down. nadine's punching in the code"
+        },
+        {
+          "from": "Tobin",
+          "text": "he's in. she went back up front. she gave him her flashlight. he took a spare pin off the shelf by 24. carrying it by the neck"
+        },
+        {
+          "from": "Delia",
+          "text": "Deputy's 11 minutes out. That breaker panel you sent me a picture of in March, the one for all 24 machines. Where is it?"
+        },
+        {
+          "from": "Tobin",
+          "text": "end of the walkway by machine 1. kills all 24 at once. every lane stops dead and 90 people turn around and stare at the pins"
+        },
+        {
+          "from": "Tobin",
+          "text": "and then it's dead quiet back here and he hears every step I take. he's coming down the walkway from 24. he saw that tape. he knows I've been inside it"
+        },
+        {
+          "from": "Delia",
+          "text": "Get to the panel and kill all 24. Let ninety people turn around and look."
+        },
+        {
+          "from": "Tobin",
+          "text": "killed it. phone's on silent"
+        },
+        {
+          "from": "Tobin",
+          "text": "everything stopped. I can hear the whole alley. HEY. what happened to the machines. somebody laughing"
+        },
+        {
+          "from": "Tobin",
+          "text": "and I can hear him. real friendly. 'tobin? nadine says you're back here, bud'"
+        },
+        {
+          "from": "Tobin",
+          "text": "he's tapping every machine with the flashlight as he goes. one at a time",
+          "knock": 2
+        },
+        {
+          "from": "Delia",
+          "text": "Deputy is 8 minutes out."
+        },
+        {
+          "from": "Tobin",
+          "text": "nadine's on the PA. 'sorry folks, rolling again in a minute.' she's coming back to reset. she'll open the door at his end"
+        },
+        {
+          "from": "Delia",
+          "text": "Yell. As loud as you can, right through the pins. 'CALL THE SHERIFF.' Ninety people can hear you now."
+        },
+        {
+          "from": "Tobin",
+          "text": "whole alley's staring down the lanes at my end"
+        },
+        {
+          "from": "Tobin",
+          "text": "he ran. out the door at the 24 end and up through the bar"
+        },
+        {
+          "from": "Delia",
+          "text": "I gave dispatch his name. The deputy's coming in on 30 from the east."
+        },
+        {
+          "from": "Tobin",
+          "text": "nadine says a black pickup just tore out of the lot. headed east"
+        },
+        {
+          "from": "Delia",
+          "text": "Dispatch says the deputy met him a few miles out. He's in cuffs on the shoulder."
+        },
+        {
+          "from": "Delia",
+          "text": "The deputy wants to know who opens on Friday mornings. Who's at the desk when somebody asks for a ball."
+        },
+        {
+          "from": "Tobin",
+          "text": "nadine. every friday since I started"
+        },
+        {
+          "from": "Tobin",
+          "text": "she's the one who let him back here tonight. she's walking over from the desk right now with two coffees. smiling at me"
+        }
+      ]
+    }
+  ]
+}
