@@ -254,25 +254,25 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .foot.pick { flex-direction: column; gap: 8px; padding-top: 14px; }
 .foot.pick .ask { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-align: center; margin-bottom: 2px; }
 .opt { -webkit-tap-highlight-color: transparent; cursor: pointer; font: inherit; color: var(--text); text-align: left; overflow-wrap: anywhere; }
-.draft, .chip { max-width: 78%; padding: 9px 14px; border-radius: 18px; line-height: 1.38; overflow-wrap: anywhere; text-align: left; color: #f3efff;
+.draft, .rchip { max-width: 78%; padding: 9px 14px; border-radius: 18px; line-height: 1.38; overflow-wrap: anywhere; text-align: left; color: #f3efff;
   background: rgba(106,75,184,.16); box-shadow: inset 0 0 0 1.5px rgba(155,127,240,.7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   transform-origin: 100% 100%; transition: background-color .22s ease-out, box-shadow .22s ease-out, border-bottom-right-radius .22s ease-out; }
-.draft:active, .chip:active { background: rgba(106,75,184,.34); }
-.draft.on, .chip.on { background: var(--me); box-shadow: inset 0 0 0 1.5px rgba(155,127,240,0); border-bottom-right-radius: 5px; }
+.draft:active, .rchip:active { background: rgba(106,75,184,.34); }
+.draft.on, .rchip.on { background: var(--me); box-shadow: inset 0 0 0 1.5px rgba(155,127,240,0); border-bottom-right-radius: 5px; }
 /* A: in the conversation, on the right; 8 px apart (3 + 5), 12 px below the last message */
 .log > .draft { align-self: flex-end; margin-top: 5px; } .log > .draft.lead { margin-top: 9px; }
 .cont.two { display: grid; text-align: center; } .cont.two > * { grid-area: 1 / 1; } .cont.two > :last-child { visibility: hidden; }
 /* B: in the panel, right-aligned, 8 px apart, as wide as they will be in the chat */
 .foot.ans-b { align-items: flex-end; }
 .foot.ans-b .ask { align-self: stretch; }
-.chip.fly, .poll-fly { position: absolute; z-index: 8; margin: 0; pointer-events: none; box-sizing: border-box; }
+.rchip.fly, .poll-fly { position: absolute; z-index: 8; margin: 0; pointer-events: none; box-sizing: border-box; }
 .poll-fly { -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* C: a poll card — a round mark before each reply; the words wrap at the sent bubble's width */
 .poll { align-self: stretch; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: rgba(52,49,90,.62); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
 .poll .opt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; line-height: 1.38; transition: background-color .2s ease-out; }
 .poll .opt + .opt { box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
 .poll .opt span { flex: 0 1 auto; max-width: calc(var(--mw, 90%) - 28px); }
-.foot .chip { max-width: var(--mw, 78%); }
+.foot .rchip { max-width: var(--mw, 78%); }
 .poll .opt i { flex: none; position: relative; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(155,127,240,.75); transition: background-color .18s ease-out, box-shadow .18s; }
 .poll .opt i::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform .26s cubic-bezier(.3,1.5,.5,1); }
 .poll .opt:active { background: rgba(123,87,201,.16); }
@@ -284,7 +284,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .ui-seg { flex: none; display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(40,36,66,.55); }
 .ui-seg button { width: 44px; height: 36px; border-radius: 10px; color: var(--muted); font-weight: 700; font-size: 15px; transition: background-color .2s ease-out, color .2s ease-out; }
 .ui-seg button[aria-checked="true"] { background: var(--me); color: var(--text); }
-@media (prefers-reduced-motion: reduce) { .draft, .chip, .poll .opt, .poll .opt i, .poll .opt i::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .draft, .rchip, .poll .opt, .poll .opt i, .poll .opt i::after { transition: none; } }
 .turns { flex: 1 0 100%; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 2px; }
 .turns span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-right: 4px; }
 .turn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px 7px 10px; border-radius: 999px; border: 1.5px solid #9b7ff0; color: var(--text); font-weight: 700; font-size: 14px; }
@@ -3857,25 +3857,26 @@ function openStory(id, epIndex, opt) {
        edge and pushes the conversation up as it grows — just the part that does not fit (the room kept after a choice counts) */
     const over = log.scrollHeight - log.clientHeight - 8, m0 = over > 0 ? -Math.min(Math.max(0, h + gap - room - freeBelow(el.offsetTop - gap)), over) : 0;
     const st = el.style;
-    runGrow(el, x => { const s = Math.max(0, x);
+    runGrow(el, (x, t) => { const s = Math.max(0, t > .3 ? 1 + (x - 1) * Math.max(0, 1 - (t - .3) / .15) : x);   // (the last trace of the bounce is let go smoothly by 0.45 s: no sub-pixel snap at the end)
       st.transform = `scale(${s.toFixed(4)})`; st.opacity = Math.min(1, x / .35).toFixed(3);
       st.marginTop = (mt + m0 * (1 - Math.min(1, s))).toFixed(2) + "px"; },   // the room: exactly what the bubble covers, gap and all — but never more than its full size: the bubble's ~1 % past full size goes into the gap, it does not push the chat up and let it fall back
       () => { st.transform = ""; st.opacity = ""; st.marginTop = ""; }); };
   /* "typing…" turns into the message: the same box goes from the dots' size to the message's */
   const morph = (el, from) => { if (reduce()) return;
+    const media = el.children.length > 0;
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-    const media = el.children.length > 0 && !el.querySelector(":scope > .mt");
     if (media || r.height > 3 * from.height + 120) {                // a voice message, a video circle: they scale evenly instead
       return inflate(el, Math.min(r.height, from.height + GAP + (parseFloat(cs.marginTop) || 0))); }
     const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), w1 = r.width, h1 = r.height, w0 = Math.min(w1, from.width), h0 = Math.min(h1, from.height);
     /* the words at their final width from the first frame: they never re-wrap while the box grows */
-    let words = el.querySelector(":scope > .mt");
-    if (!words) { words = document.createElement("span"); words.className = "mt"; words.textContent = el.textContent; el.textContent = ""; el.appendChild(words); }
+    /* the words in a box of their own while it grows; at the end they are plain words again, exactly as measured (left in
+       their box, the bubble came out a little narrower or wider than it grew: a snap) */
+    const text = el.textContent, words = document.createElement("span"); words.className = "mt"; words.textContent = text; el.textContent = ""; el.appendChild(words);
     Object.assign(words.style, { display: "block", width: (w1 - padX) + "px" });
     const st = el.style; Object.assign(st, { boxSizing: "border-box", overflow: "hidden" });
     runGrow(el, (x, t) => { x = Math.min(1, x); st.width = (w0 + (w1 - w0) * x).toFixed(2) + "px"; st.height = (h0 + (h1 - h0) * x).toFixed(2) + "px";   /* (the box never goes past its size: past and back, the bubble's width ended with a sub-pixel snap) */
       words.style.opacity = Math.max(0, Math.min(1, (t - .03) / .17)).toFixed(3); },   // (from 0.03 s to 0.2 s: the dots' bubble never stands empty)
-      () => { Object.assign(st, { boxSizing: "", overflow: "", width: "", height: "" }); Object.assign(words.style, { display: "", width: "", opacity: "" }); }); };
+      () => { Object.assign(st, { boxSizing: "", overflow: "", width: "", height: "" }); if (words.parentNode === el) el.textContent = text; }); };
   /* TEST-VARIANTS (answers, 2026-12-19): the helpers of the three looks */
   const springAt = (t, d, z) => { const w = 2 * Math.PI / d; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
     const a = z * w, wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-a * t) * (Math.cos(wd * t) + a / wd * Math.sin(wd * t)); };
@@ -3905,7 +3906,7 @@ function openStory(id, epIndex, opt) {
     requestAnimationFrame(tick); };
   /* B, C: what was in the panel stays where it stood, as a picture, and fades (0.2 s) while the panel closes under it */
   const ghostFoot = k => { const o = scr.getBoundingClientRect(), r = foot.getBoundingClientRect(), g = foot.cloneNode(true);
-    const ch = g.querySelector(`.opt[data-k="${k}"]`); if (ch && ch.classList.contains("chip")) ch.style.visibility = "hidden";   // B: the chosen one is the flyer
+    const ch = g.querySelector(`.opt[data-k="${k}"]`); if (ch && ch.classList.contains("rchip")) ch.style.visibility = "hidden";   // B: the chosen one is the flyer
     g.removeAttribute("id"); g.classList.add("foot-ghost"); g.querySelectorAll(".opt").forEach(x => { x.classList.remove("opt"); x.classList.add("opt-gh"); });
     Object.assign(g.style, { position: "absolute", left: r.left - o.left + "px", top: r.top - o.top + "px", width: r.width + "px", height: r.height + "px", margin: 0, zIndex: 6, pointerEvents: "none", boxSizing: "border-box" });
     scr.appendChild(g); const a = g.animate?.([{ opacity: 1 }, { opacity: 0, transform: "translateY(6px)" }], { duration: 200, easing: "ease-in", fill: "forwards" });
@@ -4093,7 +4094,7 @@ function openStory(id, epIndex, opt) {
         foot.classList.add("pick", "ans-" + V.toLowerCase());
         foot.style.setProperty("--mw", (logW * .78).toFixed(2) + "px");   // a reply is as wide and wraps exactly as it will in the sent bubble (78 % of the chat's width, as .msg)
         foot.innerHTML = `<span class="ask">${tr("ask")}</span>` + (V === "B"
-          ? node.choices.map((c, k) => `<button class="opt chip" data-k="${k}">${esc(c.text)}</button>`).join("")
+          ? node.choices.map((c, k) => `<button class="opt rchip" data-k="${k}">${esc(c.text)}</button>`).join("")
           : `<div class="poll">${node.choices.map((c, k) => `<button class="opt" data-k="${k}"><i aria-hidden="true"></i><span>${esc(c.text)}</span></button>`).join("")}</div>`);
         opts = [...foot.querySelectorAll(".opt")];
         /* they come up one after another (60 ms apart) while the panel opens: 12 px, from 0.96, fading in (spring 0.42 s) */
@@ -4132,7 +4133,7 @@ function openStory(id, epIndex, opt) {
           if (V !== "A") { if (calm) ghostFoot(b.dataset.k);   // what stays in the panel melts away (0.2 s) while it closes   // (after the panel was measured: it keeps its height and closes from there — lifted out first, the chat fell by the answer's height)
             const o = scr.getBoundingClientRect(), src = V === "B" ? b : b.querySelector("span"), r = src.getBoundingClientRect();
             if (V === "B") fl = b;
-            else { fl = document.createElement("div"); fl.className = "opt chip on poll-fly"; fl.textContent = c.text; src.style.opacity = "0"; }
+            else { fl = document.createElement("div"); fl.className = "opt rchip on poll-fly"; fl.textContent = c.text; src.style.opacity = "0"; }
             fl.classList.add("fly");
             Object.assign(fl.style, { left: (V === "B" ? r.left : r.left - 14) - o.left + "px", top: (V === "B" ? r.top : r.top - 9) - o.top + "px", width: (V === "B" ? r.width : r.width + 28) + "px" });
             scr.appendChild(fl);
