@@ -3867,7 +3867,7 @@ function openStory(id, epIndex, opt) {
     const media = el.children.length > 0;
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
     if (media || r.height > 3 * from.height + 120) {                // a voice message, a video circle: they scale evenly instead
-      return inflate(el, Math.min(r.height, from.height + GAP + (parseFloat(cs.marginTop) || 0))); }
+      const gap = GAP + (parseFloat(cs.marginTop) || 0); return inflate(el, Math.min(r.height, from.height) + gap); }   // (the room counts the gap too: without it the chat sank 3 px when a deleted message came in, walk.js)
     const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), w1 = r.width, h1 = r.height, w0 = Math.min(w1, from.width), h0 = Math.min(h1, from.height);
     /* the words at their final width from the first frame: they never re-wrap while the box grows */
     /* the words in a box of their own while it grows; at the end they are plain words again, exactly as measured (left in
