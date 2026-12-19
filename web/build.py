@@ -17,15 +17,41 @@ CHECK = Path(_sys.argv[2]).resolve() if len(_sys.argv) > 2 and _sys.argv[1] == "
 # own — the app gets an empty text, so everything that measures a message keeps working.
 def _norm(msgs):
   return [dict(m, text=m.get("text", "")) if ("call" in m or "silence" in m or "deleted" in m) else m for m in msgs]
+# covers that must be replaced before release (checked 2026-11-09). Until 2026-12-19 the prototype showed them as a
+# red cross on the tile; the crosses are gone (App Store re-audit #11), the list stays as the to-do for covers and
+# puts these stories at the end of their group on Home. Remove an entry once replaced.
+COVER_FIX = {
+    "clinical-love": "a recognisable real person in a professional (magazine/film-style) photo, not free stock: likeness and copyright",
+    "perfect-match": "same photo as First Impressions",
+    "under-wrong-hands": "same photo as Unwanted Guest",
+    "odd-sock": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
+    "grounded": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
+    "letting-go": "temporary photo (same as The Doctor); needs its own cover",
+    "shelter-in-place": "temporary photo; needs its own cover",
+    "ten-after-six": "temporary photo (same as The Grave); needs its own cover",
+    "tonic": "temporary photo (same as Love Till Death); needs its own cover",
+    "something-borrowed": "temporary photo; needs its own cover",
+    "no-photography": "temporary photo (same as Reunion); needs its own cover",
+    "one-l": "temporary photo (same as Slice); needs its own cover",
+}
+# Home grid order (2026-12-19, App Store re-audit #3): the stories where the reader chooses come first, then the rest;
+# in each group, stories whose cover is still temporary (COVER_FIX below) go to the end; otherwise by file name. Nothing
+# is pinned first any more (Nobody's Home, 2018, used to be). Every language is put in the English order.
+def order_key(f):
+  d = json.loads((ROOT / "content" / "stories" / "en" / f.name).read_text()) if (ROOT / "content" / "stories" / "en" / f.name).exists() else json.loads(f.read_text())
+  return (not d.get("interactive"), f.stem in COVER_FIX, f.stem)
+def endings(d):   # how many endings an interactive story has (every part's ending nodes)
+  return sum(1 for p in d["parts"] for n in (p.get("nodes") or {}).values() if n.get("ending"))
 def load(lang):
   out = []
-  for _f in ([CHECK] if CHECK else sorted((ROOT / "content" / "stories" / lang).glob("*.json"), key=lambda f: (f.stem != "nobodys-home", f.stem))):
+  for _f in ([CHECK] if CHECK else sorted((ROOT / "content" / "stories" / lang).glob("*.json"), key=order_key)):
     d = json.loads(_f.read_text())
     for p in d["parts"]:
       p["messages"] = _norm(p["messages"])
       for nd in (p.get("nodes") or {}).values(): nd["messages"] = _norm(nd["messages"])
     out.append({"id": d["id"], "title": d["title"], "description": d["description"], "genre": d["genre"],
                     "author": d.get("author", ""), "fear": d["fear"], **{k: True for k in ("interactive", "featured") if d.get(k)},
+                    **({"endings": endings(d)} if d.get("interactive") else {}),
                     "episodes": [{"left": p["left"], "right": p["right"], "prologue": p["prologue"], "messages": p["messages"],
                                   "wallpaper": p["wallpaper"], **({"nodes": p["nodes"], "start": p["start"]} if p.get("nodes") else {}),
                                   **({"wallpaperEndings": p["wallpaperEndings"]} if p.get("wallpaperEndings") else {})}
@@ -61,23 +87,9 @@ import hashlib
 for st in stories:
     body = json.dumps([[e["messages"], e.get("nodes")] for e in st["episodes"]], ensure_ascii=False, sort_keys=True)
     st["v"] = hashlib.sha1(body.encode()).hexdigest()[:10]
-# covers that must be replaced before release (checked 2026-11-09): shown in the prototype as a red cross
-# on the story's tile, so the owner sees what to make new pictures for. Remove an entry once replaced.
-COVER_FIX = {
-    "clinical-love": "a recognisable real person in a professional (magazine/film-style) photo, not free stock: likeness and copyright",
-    "perfect-match": "same photo as First Impressions",
-    "under-wrong-hands": "same photo as Unwanted Guest",
-    "odd-sock": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
-    "grounded": "temporary photo; all covers get one new style later (owner, 2026-12-17)",
-    "letting-go": "temporary photo (same as The Doctor); needs its own cover",
-    "shelter-in-place": "temporary photo; needs its own cover",
-    "ten-after-six": "temporary photo (same as The Grave); needs its own cover",
-    "tonic": "temporary photo (same as Love Till Death); needs its own cover",
-    "something-borrowed": "temporary photo; needs its own cover",
-    "no-photography": "temporary photo (same as Reunion); needs its own cover",
-    "one-l": "temporary photo (same as Slice); needs its own cover",
-}
-# stories added by the writers' room without the owner: a temporary NEW badge on the tile until he reads them
+# TEMPORARY — NEW BADGE (the one switch): stories added by the writers' room without the owner get a red "NEW" on their
+# tile until he has read them. To take every NEW badge away at once, make this line  NEW = set()  (or empty the list in
+# content/new-stories.json); nothing else needs to change. (template.html: search "TEMPORARY — NEW BADGE".)
 NEW = set(json.loads((ROOT / "content" / "new-stories.json").read_text()))
 # each cover's own colour (polish 2026-12-17, P3): the average of the picture (8 x 8), kept to at most 25 % lightness.
 # The card shows it while its photo loads, and the photo fades in over it — no empty dark boxes, no pop.
@@ -99,8 +111,6 @@ for st in stories:
         st["cover"] = "covers/%s.jpg" % COVERS[st["id"]]
         t = tint(COVERS[st["id"]])
         if t: st["tint"] = t
-    if st["id"] in COVER_FIX:
-        st["coverFix"] = COVER_FIX[st["id"]]
     if st["id"] in NEW:
         st["isNew"] = True
 # the other languages: same stories one for one (content/check_translations.py checks that); progress belongs
@@ -113,7 +123,7 @@ for lang in ([] if CHECK else LANGS[1:]):
     bad = [l for l in r.stdout.splitlines() if r.returncode and not l.endswith(": missing")]   # not translated yet: English is shown
     if bad: raise SystemExit("Translation %s does not match the English stories:\n%s" % (lang, "\n".join(bad)))
     en_by = {s["id"]: s for s in stories}
-    ALL[lang] = [dict(s, **{k: en_by[s["id"]][k] for k in ("v", "cover", "tint", "coverFix", "isNew") if k in en_by[s["id"]]}) for s in load(lang)]
+    ALL[lang] = [dict(s, **{k: en_by[s["id"]][k] for k in ("v", "cover", "tint", "isNew") if k in en_by[s["id"]]}) for s in load(lang)]
 # Guard: no story may reach the app with broken chat text (table pipes, Markdown escapes, a speaker's
 # name glued to the message, unknown speakers, empty lines). The build stops and says where.
 import re
