@@ -617,8 +617,8 @@ img.cover.photo.ld { opacity: 0; }
    white at 80 %, and the doodles under it are paled by a soft veil of the chat's own colour that melts away at its edges
    (no box, no line). The veil is the prologue's own (isolation): it fades in and out with it. */
 .intro { position: relative; isolation: isolate; }
-.intro::before { content: ""; position: absolute; inset: 6px 10px; z-index: -1; pointer-events: none; border-radius: 40%;
-  background: rgba(38,36,63,.7); box-shadow: 0 0 28px 20px rgba(38,36,63,.7); }   /* a shadow's soft edge, so the veil never widens the chat (a box past its edge did, at 320 px) */
+.intro::before { content: ""; position: absolute; inset: -12px 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(farthest-side, rgba(38,36,63,.72) 62%, rgba(38,36,63,0)); }   /* within the prologue's own width: never widens the chat (a veil past its edge did, at 320 px); a plain gradient: a blurred shadow made the chat's first frame 17 ms longer (CPU 4x) */
 /* a new message (or the typing / recording bubble) grows out of its own bottom corner, like WhatsApp */
 .msg { max-width: 78%; padding: 9px 14px; border-radius: 18px; line-height: 1.38; overflow-wrap: anywhere; transform-origin: 0 100%; }
 .msg.me { transform-origin: 100% 100%; }
