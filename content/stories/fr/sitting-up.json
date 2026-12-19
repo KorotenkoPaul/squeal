@@ -1,0 +1,672 @@
+{
+  "id": "sitting-up",
+  "title": "La Veillée",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 3,
+  "description": "Là-haut, à Gilley Hollow, un oiseau dans la maison, ça veut dire que quelqu'un va mourir. La nuit dernière, un petit-duc a surgi dans la cuisine d'Ancel, deux nuits après trois coups frappés contre le mur de sa chambre. Ce soir, sa petite-fille a trouvé une couronne de plumes dans son oreiller, et la voisine qui veille les mourants vient de mettre la bouilloire à chauffer.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Dans les Ozarks de l'Arkansas, les anciens croient encore aux présages : des signes qui annoncent une mort, presque toujours par trois. Darlene vit là-haut à Gilley Hollow chez son grand-père Ancel depuis qu'il s'est cassé la hanche en juin. L'homme du magasin d'aliments pour bétail dit que le refuge pour rapaces de Puckett Knob, à une heure de route, vient chercher n'importe quelle chouette, sans poser de questions.",
+      "left": "Darlene",
+      "right": "Marlys",
+      "wallpaper": [
+        "house",
+        "cup",
+        "moon",
+        "door"
+      ],
+      "wallpaperEndings": {
+        "sunup": [
+          "tree",
+          "key"
+        ],
+        "crown": [
+          "nostar",
+          "question"
+        ],
+        "mirror": [
+          "window",
+          "keyhole"
+        ],
+        "fourth": [
+          "chair",
+          "cross"
+        ]
+      },
+      "messages": [
+        {
+          "from": "Darlene",
+          "text": "c'est bien le refuge pour les chouettes ? le magasin d'aliments m'a donné votre numéro. c'est darlene, là-haut à gilley hollow. désolée, il est tard. un petit-duc est entré chez mon grand-père hier soir et tout le monde dans le vallon dit que ça veut dire qu'il va mourir"
+        },
+        {
+          "from": "Marlys",
+          "text": "Ici Marlys, refuge pour rapaces de Puckett Knob. Je suis debout de toute façon, j'ai une buse à queue rousse sous perfusion toutes les deux heures et personne d'autre ici cette nuit. La chouette est blessée ? Envoie-moi une photo, et garde tes doigts loin de ses serres."
+        },
+        {
+          "from": "Darlene",
+          "text": "envoyé. elle est dans une boîte à chaussures sur la table de la cuisine. elle reste là et elle me cligne des yeux"
+        },
+        {
+          "from": "Marlys",
+          "text": "Petit-duc maculé, phase grise. Déplie-moi une aile sous la lampe. Doucement."
+        },
+        {
+          "from": "Darlene",
+          "text": "elle m'a laissée faire. elle a même pas griffé"
+        },
+        {
+          "from": "Marlys",
+          "text": "Tu vois les longues plumes au bout de l'aile ? Elles sont coupées bien droit. Aux ciseaux. C'est un oiseau éjointé, Darlene. Elle est pas descendue par la cheminée. Quelqu'un la gardait."
+        },
+        {
+          "from": "Darlene",
+          "text": "quelqu'un l'a mise dans la maison ? attends. je peux pas t'appeler, opal est juste derrière le mur. c'est trois pièces et des cloisons en planches, on entend craquer une allumette"
+        },
+        {
+          "from": "Marlys",
+          "text": "C'est qui, Opal ?"
+        },
+        {
+          "from": "Darlene",
+          "text": "la voisine. elle veille les vieux quand leur heure arrive, tout le monde sur la route l'appelle. elle reste toute la nuit dans sa chambre, la porte fermée au crochet pour garder la chaleur. ce soir, la première chose qu'elle a faite, c'est tourner le miroir du couloir contre le mur. elle a dit que c'était juste pour être prêts"
+        },
+        {
+          "from": "Marlys",
+          "text": "Prêts à quoi ?"
+        },
+        {
+          "from": "Darlene",
+          "text": "les présages. trois coups contre le mur de sa chambre il y a trois nuits à 3 h du matin, et le chien a pas aboyé une seule fois. puis hier soir la chouette. opal dit qu'ils viennent par trois, et la nuit où le troisième arrive, tu pars"
+        },
+        {
+          "from": "Marlys",
+          "text": "Comment il va ? Vraiment."
+        },
+        {
+          "from": "Darlene",
+          "text": "81 ans, le cœur malade, la hanche cassée en juin. il a bien mangé son souper. mais il a peur. opal lui apporte une tisane de sassafras tous les soirs pour son cœur. il dit que si c'est son heure, il la veut près de lui"
+        },
+        {
+          "from": "Darlene",
+          "text": "marlys. je viens de changer sa taie d'oreiller. y a quelque chose de dur dans son oreiller"
+        },
+        {
+          "from": "Darlene",
+          "text": "des plumes. tressées serré en un anneau gros comme mon poing, avec un trou au milieu là où c'est pas encore fermé. une couronne de mort. ça fait trois. et opal vient de mettre la bouilloire à chauffer"
+        },
+        {
+          "from": "Marlys",
+          "text": "Vide ce qu'elle lui apporte ce soir. Ne le laisse pas en boire une goutte."
+        },
+        {
+          "from": "Darlene",
+          "text": "fait. elle est sortie au tas de bois, j'ai tout vidé dans l'évier et j'ai rempli sa tasse au robinet. il a rien remarqué"
+        },
+        {
+          "from": "Darlene",
+          "text": "ses cachets pour le cœur sont sur la commode. je les ai pris samedi, trente dans le flacon. il en reste onze. c'est opal qui les lui compte le matin"
+        },
+        {
+          "from": "Marlys",
+          "text": "Il y a deux ans, en octobre, j'ai récupéré un petit-duc dans une maison au bord d'une route de vallon, de ton côté. Son aile était coupée exactement comme celle-là. J'ai cru que quelqu'un l'avait gardé comme animal de compagnie. Le vieux de cette maison est mort dans son sommeil cette nuit-là, et la femme qui le veillait m'a tendu l'oiseau en disant que c'était son présage."
+        },
+        {
+          "from": "Darlene",
+          "text": "mr tuel. en bas sur gilley road. c'est opal qui l'a veillé"
+        },
+        {
+          "from": "Darlene",
+          "text": "elle vient de revenir. elle a regardé sa tasse et elle m'a souri. là elle écrit dans son petit carnet. son pouls. elle en tient un sur chacun d'eux"
+        },
+        {
+          "from": "Marlys",
+          "text": "Je viens d'appeler le bureau du shérif. Ils ont demandé s'il y avait un blessé. J'ai dit pas encore. Quand j'ai dit Opal Varner, la standardiste a dit oh, Opal a veillé ma mémé. Un adjoint passera à sept heures."
+        },
+        {
+          "from": "Darlene",
+          "silence": 6
+        },
+        {
+          "from": "Darlene",
+          "text": "pardon. je me suis assoupie. j'ai pas bien dormi depuis les coups. il fait si chaud ici, et sa chaise à bascule fait crac crac crac"
+        },
+        {
+          "from": "Marlys",
+          "text": "De l'eau froide sur le visage. Puis tiens-toi debout à la tête de son lit. Ne t'assieds pas, et ne ferme pas les yeux."
+        },
+        {
+          "from": "Darlene",
+          "text": "eau froide. je suis réveillée. je suis debout à la tête de son lit"
+        },
+        {
+          "from": "Darlene",
+          "text": "opal est dans la chaise à bascule au pied du lit, son sac sur les genoux. elle dit que ceux qui veillent dorment pas"
+        },
+        {
+          "from": "Darlene",
+          "text": "elle arrête pas de me dire va te coucher, petite. le bon Dieu a que faire d'une veilleuse qui dort debout"
+        },
+        {
+          "from": "Marlys",
+          "text": "Combien de temps avant le jour ?"
+        },
+        {
+          "from": "Darlene",
+          "text": "quatre heures. pépé ronfle. elle l'a pas quitté des yeux une seule fois"
+        },
+        {
+          "from": "Darlene",
+          "text": "elle vient de me demander si ça va pas. elle dit que je la regarde comme si c'était un serpent"
+        },
+        {
+          "from": "Marlys",
+          "text": "Ne dis rien. Souris-lui. Reste debout, les yeux ouverts, jusqu'au lever du soleil."
+        },
+        {
+          "from": "Darlene",
+          "text": "ça devient gris derrière la fenêtre"
+        },
+        {
+          "from": "Darlene",
+          "text": "elle est partie. je l'ai regardée jusqu'au bout de la route"
+        },
+        {
+          "from": "Darlene",
+          "text": "pépé est réveillé. il veut des œufs. il est fâché que j'aie laissé le feu baisser"
+        },
+        {
+          "from": "Marlys",
+          "text": "Ma bénévole vient d'arriver. Je pars maintenant avec une caisse de transport, et l'adjoint me rejoint chez toi à sept heures. Garde ce flacon de cachets sous les yeux."
+        },
+        {
+          "from": "Darlene",
+          "text": "il vient de me demander un truc. pourquoi opal l'a renvoyé dormir chez lui la nuit où mémé mourait, en 98. il dit qu'elle lui a dit va te reposer, elle veillerait"
+        },
+        {
+          "from": "Marlys",
+          "text": "Ta grand-mère avait eu des présages, elle aussi ?"
+        },
+        {
+          "from": "Darlene",
+          "text": "les trois. elle est partie la nuit où la couronne est apparue"
+        },
+        {
+          "from": "Darlene",
+          "text": "c'est opal qui la veillait"
+        }
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Darlene",
+              "text": "c'est bien le refuge pour les chouettes ? le magasin d'aliments m'a donné votre numéro. c'est darlene, là-haut à gilley hollow. désolée, il est tard. un petit-duc est entré chez mon grand-père hier soir et tout le monde dans le vallon dit que ça veut dire qu'il va mourir"
+            },
+            {
+              "from": "Marlys",
+              "text": "Ici Marlys, refuge pour rapaces de Puckett Knob. Je suis debout de toute façon, j'ai une buse à queue rousse sous perfusion toutes les deux heures et personne d'autre ici cette nuit. La chouette est blessée ? Envoie-moi une photo, et garde tes doigts loin de ses serres."
+            },
+            {
+              "from": "Darlene",
+              "text": "envoyé. elle est dans une boîte à chaussures sur la table de la cuisine. elle reste là et elle me cligne des yeux"
+            },
+            {
+              "from": "Marlys",
+              "text": "Petit-duc maculé, phase grise. Déplie-moi une aile sous la lampe. Doucement."
+            },
+            {
+              "from": "Darlene",
+              "text": "elle m'a laissée faire. elle a même pas griffé"
+            },
+            {
+              "from": "Marlys",
+              "text": "Tu vois les longues plumes au bout de l'aile ? Elles sont coupées bien droit. Aux ciseaux. C'est un oiseau éjointé, Darlene. Elle est pas descendue par la cheminée. Quelqu'un la gardait."
+            },
+            {
+              "from": "Darlene",
+              "text": "quelqu'un l'a mise dans la maison ? attends. je peux pas t'appeler, opal est juste derrière le mur. c'est trois pièces et des cloisons en planches, on entend craquer une allumette"
+            },
+            {
+              "from": "Marlys",
+              "text": "C'est qui, Opal ?"
+            },
+            {
+              "from": "Darlene",
+              "text": "la voisine. elle veille les vieux quand leur heure arrive, tout le monde sur la route l'appelle. elle reste toute la nuit dans sa chambre, la porte fermée au crochet pour garder la chaleur. ce soir, la première chose qu'elle a faite, c'est tourner le miroir du couloir contre le mur. elle a dit que c'était juste pour être prêts"
+            },
+            {
+              "from": "Marlys",
+              "text": "Prêts à quoi ?"
+            },
+            {
+              "from": "Darlene",
+              "text": "les présages. trois coups contre le mur de sa chambre il y a trois nuits à 3 h du matin, et le chien a pas aboyé une seule fois. puis hier soir la chouette. opal dit qu'ils viennent par trois, et la nuit où le troisième arrive, tu pars"
+            },
+            {
+              "from": "Marlys",
+              "text": "Comment il va ? Vraiment."
+            },
+            {
+              "from": "Darlene",
+              "text": "81 ans, le cœur malade, la hanche cassée en juin. il a bien mangé son souper. mais il a peur. opal lui apporte une tisane de sassafras tous les soirs pour son cœur. il dit que si c'est son heure, il la veut près de lui"
+            },
+            {
+              "from": "Darlene",
+              "text": "marlys. je viens de changer sa taie d'oreiller. y a quelque chose de dur dans son oreiller"
+            },
+            {
+              "from": "Darlene",
+              "text": "des plumes. tressées serré en un anneau gros comme mon poing, avec un trou au milieu là où c'est pas encore fermé. une couronne de mort. ça fait trois. et opal vient de mettre la bouilloire à chauffer"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Vide ce qu'elle lui apporte ce soir. Ne le laisse pas en boire une goutte.",
+              "next": "tea"
+            },
+            {
+              "text": "Renvoie-la chez elle. Dis-lui que tu le veilles toi-même.",
+              "next": "home"
+            }
+          ]
+        },
+        "tea": {
+          "messages": [
+            {
+              "from": "Darlene",
+              "text": "fait. elle est sortie au tas de bois, j'ai tout vidé dans l'évier et j'ai rempli sa tasse au robinet. il a rien remarqué"
+            },
+            {
+              "from": "Darlene",
+              "text": "ses cachets pour le cœur sont sur la commode. je les ai pris samedi, trente dans le flacon. il en reste onze. c'est opal qui les lui compte le matin"
+            },
+            {
+              "from": "Marlys",
+              "text": "Il y a deux ans, en octobre, j'ai récupéré un petit-duc dans une maison au bord d'une route de vallon, de ton côté. Son aile était coupée exactement comme celle-là. J'ai cru que quelqu'un l'avait gardé comme animal de compagnie. Le vieux de cette maison est mort dans son sommeil cette nuit-là, et la femme qui le veillait m'a tendu l'oiseau en disant que c'était son présage."
+            },
+            {
+              "from": "Darlene",
+              "text": "mr tuel. en bas sur gilley road. c'est opal qui l'a veillé"
+            },
+            {
+              "from": "Darlene",
+              "text": "elle vient de revenir. elle a regardé sa tasse et elle m'a souri. là elle écrit dans son petit carnet. son pouls. elle en tient un sur chacun d'eux"
+            },
+            {
+              "from": "Marlys",
+              "text": "Je viens d'appeler le bureau du shérif. Ils ont demandé s'il y avait un blessé. J'ai dit pas encore. Quand j'ai dit Opal Varner, la standardiste a dit oh, Opal a veillé ma mémé. Un adjoint passera à sept heures."
+            },
+            {
+              "from": "Darlene",
+              "silence": 6
+            },
+            {
+              "from": "Darlene",
+              "text": "pardon. je me suis assoupie. j'ai pas bien dormi depuis les coups. il fait si chaud ici, et sa chaise à bascule fait crac crac crac"
+            }
+          ],
+          "choices": [
+            {
+              "text": "De l'eau froide sur le visage. Puis tiens-toi debout à la tête de son lit. Ne t'assieds pas, et ne ferme pas les yeux.",
+              "next": "awake"
+            },
+            {
+              "text": "Réveille-le et sors-le de cette maison. Maintenant, tant que tu es assez réveillée pour le faire marcher.",
+              "next": "out"
+            }
+          ]
+        },
+        "awake": {
+          "messages": [
+            {
+              "from": "Darlene",
+              "text": "eau froide. je suis réveillée. je suis debout à la tête de son lit"
+            },
+            {
+              "from": "Darlene",
+              "text": "opal est dans la chaise à bascule au pied du lit, son sac sur les genoux. elle dit que ceux qui veillent dorment pas"
+            },
+            {
+              "from": "Darlene",
+              "text": "elle arrête pas de me dire va te coucher, petite. le bon Dieu a que faire d'une veilleuse qui dort debout"
+            },
+            {
+              "from": "Marlys",
+              "text": "Combien de temps avant le jour ?"
+            },
+            {
+              "from": "Darlene",
+              "text": "quatre heures. pépé ronfle. elle l'a pas quitté des yeux une seule fois"
+            },
+            {
+              "from": "Darlene",
+              "text": "elle vient de me demander si ça va pas. elle dit que je la regarde comme si c'était un serpent"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Ne dis rien. Souris-lui. Reste debout, les yeux ouverts, jusqu'au lever du soleil.",
+              "next": "sunup"
+            },
+            {
+              "text": "Dis-lui. Mr. Tuel, l'aile, les cachets. Dis-lui que tu sais, et fais-la partir.",
+              "next": "crown"
+            }
+          ]
+        },
+        "out": {
+          "messages": [
+            {
+              "from": "Darlene",
+              "text": "il veut pas. il dit qu'un homme meurt dans son lit, il va pas sortir dans la cour en caleçon pour esquiver un présage"
+            },
+            {
+              "from": "Darlene",
+              "text": "il croit que c'est moi qui suis devenue folle. opal est dans l'embrasure de sa porte, la main sur le crochet, à dire laisse cet homme tranquille, darlene. elle le dit comme si elle le lisait sur une liste"
+            },
+            {
+              "from": "Marlys",
+              "text": "Alors tu restes dans cette chambre avec lui jusqu'à ce que l'adjoint arrive."
+            },
+            {
+              "from": "Darlene",
+              "text": "je suis tellement fatiguée. je lis tes messages deux fois"
+            },
+            {
+              "from": "Marlys",
+              "text": "Darlene, reste avec moi."
+            },
+            {
+              "from": "Darlene",
+              "text": "il a cru aux présages toute sa vie. il croira cet oiseau avant de me croire"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Alors assieds-toi sur son lit et tiens bon jusqu'à sept heures. Garde ta main sur lui. Tu peux le faire.",
+              "next": "fourth"
+            },
+            {
+              "text": "Alors montre-lui. Va chercher la chouette et déplie son aile juste devant lui.",
+              "next": "mirror"
+            }
+          ]
+        },
+        "home": {
+          "messages": [
+            {
+              "from": "Darlene",
+              "text": "je lui ai dit. elle a pas discuté un seul mot. elle a dit que les présages se fichent de qui veille, elle a écrit un truc dans son petit carnet et elle est partie en voiture"
+            },
+            {
+              "from": "Darlene",
+              "text": "elle a laissé sa tisane sur la table de nuit. je l'ai vidée et je lui ai donné de l'eau. il a ronchonné. il dit que y a que sa tisane qui calme son cœur"
+            },
+            {
+              "from": "Darlene",
+              "text": "ses cachets pour le cœur sont sur la commode. trente dans le flacon samedi. il en reste onze. c'est opal qui les lui compte le matin"
+            },
+            {
+              "from": "Marlys",
+              "text": "Il y a deux ans, en octobre, j'ai récupéré un petit-duc dans une maison au bord d'une route de vallon, de ton côté. Son aile était coupée exactement comme celle-là. J'ai cru que quelqu'un l'avait gardé comme animal de compagnie. Le vieux de cette maison est mort dans son sommeil cette nuit-là, et la femme qui le veillait m'a tendu l'oiseau en disant que c'était son présage."
+            },
+            {
+              "from": "Darlene",
+              "text": "mr tuel. en bas sur gilley road. c'est opal qui l'a veillé"
+            },
+            {
+              "from": "Marlys",
+              "text": "Je viens d'appeler le bureau du shérif. Ils ont demandé s'il y avait un blessé. J'ai dit pas encore. Quand j'ai dit Opal Varner, la standardiste a dit oh, Opal a veillé ma mémé. Un adjoint passera à sept heures."
+            },
+            {
+              "from": "Darlene",
+              "text": "3 h 10. quelque chose vient de frapper au mur de sa chambre. de dehors. trois fois",
+              "knock": 3
+            },
+            {
+              "from": "Darlene",
+              "text": "pépé est réveillé, les deux mains sur la poitrine. il dit que maintenant ça frappe pour lui. le chien a pas aboyé. le chien aboie jamais après opal"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Sors avec une lampe torche et prends-la sur le fait. Qu'elle voie qu'on l'a vue.",
+              "next": "yard"
+            },
+            {
+              "text": "Ferme toutes les portes à clé et reste tout près de lui. Garde-le calme jusqu'au jour.",
+              "next": "side"
+            }
+          ]
+        },
+        "yard": {
+          "messages": [
+            {
+              "from": "Darlene",
+              "text": "derrière la maison avec la grosse lampe de pépé. le chien remue la queue au coin de la maison"
+            },
+            {
+              "from": "Darlene",
+              "text": "personne. y a une bûche de bois de poêle appuyée contre le mur sous sa fenêtre. elle y était pas au souper"
+            },
+            {
+              "from": "Darlene",
+              "text": "des traces de pas dans le givre qui font le tour de la maison"
+            },
+            {
+              "from": "Marlys",
+              "text": "Elle est où, là ?"
+            },
+            {
+              "from": "Darlene",
+              "text": "je sais pas. d'ici je vois pas l'autre côté. je suis sortie par la porte de la cuisine et je l'ai laissée grande ouverte"
+            },
+            {
+              "from": "Darlene",
+              "text": "la lampe de pépé vient de s'éteindre"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Rentre. Cours, maintenant.",
+              "next": "mirror"
+            },
+            {
+              "text": "Reste là et braque la lumière dans sa fenêtre. Qu'elle sache qu'on la voit.",
+              "next": "crown"
+            }
+          ]
+        },
+        "side": {
+          "messages": [
+            {
+              "from": "Darlene",
+              "text": "les deux portes fermées à clé. j'ai tiré ma chaise tout contre son lit"
+            },
+            {
+              "from": "Darlene",
+              "text": "il respire vite et il transpire. il répète que la couronne est presque fermée, va chercher opal, elle sait quoi faire"
+            },
+            {
+              "from": "Marlys",
+              "text": "Il a mal à la poitrine ?"
+            },
+            {
+              "from": "Darlene",
+              "text": "il dit que c'est la peur. par ici les vieux cœurs lâchent de peur, tout le monde connaît quelqu'un. mémé disait qu'il faut brûler une couronne avant qu'elle se ferme et le présage est rompu. il me laisse pas y toucher"
+            },
+            {
+              "from": "Darlene",
+              "text": "y a une lanterne là-bas près du portail. c'est elle. elle est juste plantée là où il peut la voir de sa fenêtre. elle frappe pas. elle appelle pas. elle reste là"
+            },
+            {
+              "from": "Darlene",
+              "text": "il l'a vue. il pleure. il dit qu'elle l'attend dehors. il est devenu tout gris autour de la bouche"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Brûle cette couronne dans le poêle, là où il peut la voir partir. Puis tiens-lui la main et calme-le jusqu'au jour.",
+              "next": "sunup"
+            },
+            {
+              "text": "Va la faire entrer. Son cœur supportera pas qu'elle reste plantée dehors. Mais ne le quitte plus d'une semelle une fois qu'elle est dedans.",
+              "next": "fourth"
+            }
+          ]
+        },
+        "sunup": {
+          "messages": [
+            {
+              "from": "Darlene",
+              "text": "ça devient gris derrière la fenêtre"
+            },
+            {
+              "from": "Darlene",
+              "text": "elle est partie. je l'ai regardée jusqu'au bout de la route"
+            },
+            {
+              "from": "Darlene",
+              "text": "pépé est réveillé. il veut des œufs. il est fâché que j'aie laissé le feu baisser"
+            },
+            {
+              "from": "Marlys",
+              "text": "Ma bénévole vient d'arriver. Je pars maintenant avec une caisse de transport, et l'adjoint me rejoint chez toi à sept heures. Garde ce flacon de cachets sous les yeux."
+            },
+            {
+              "from": "Darlene",
+              "text": "il vient de me demander un truc. pourquoi opal l'a renvoyé dormir chez lui la nuit où mémé mourait, en 98. il dit qu'elle lui a dit va te reposer, elle veillerait"
+            },
+            {
+              "from": "Marlys",
+              "text": "Ta grand-mère avait eu des présages, elle aussi ?"
+            },
+            {
+              "from": "Darlene",
+              "text": "les trois. elle est partie la nuit où la couronne est apparue"
+            },
+            {
+              "from": "Darlene",
+              "text": "c'est opal qui la veillait"
+            }
+          ],
+          "ending": "Jusqu'au jour"
+        },
+        "crown": {
+          "messages": [
+            {
+              "from": "Darlene",
+              "text": "elle s'est arrêtée. elle m'a regardée droit dans les yeux, longtemps"
+            },
+            {
+              "from": "Darlene",
+              "text": "puis elle a fermé son petit carnet, elle a pris son sac et elle est sortie par devant sans un mot"
+            },
+            {
+              "from": "Marlys",
+              "text": "Il respire ?"
+            },
+            {
+              "from": "Darlene",
+              "text": "il dort, là. il va bien"
+            },
+            {
+              "from": "Darlene",
+              "text": "c'est le matin. toi et l'adjoint, vous venez à sept heures. je vais m'allonger une heure"
+            },
+            {
+              "from": "Darlene",
+              "text": "première fois que je dors dans mon lit depuis les coups. y a quelque chose de dur dans mon oreiller"
+            },
+            {
+              "from": "Darlene",
+              "text": "des plumes. un anneau. à peine commencé"
+            },
+            {
+              "from": "Darlene",
+              "text": "un seul rang, le trou au milieu grand ouvert. comme si elle avait tout son temps"
+            }
+          ],
+          "ending": "Grand ouvert"
+        },
+        "mirror": {
+          "messages": [
+            {
+              "from": "Darlene",
+              "text": "sa porte est fermée. au crochet, de l'intérieur"
+            },
+            {
+              "from": "Darlene",
+              "text": "je l'entends fredonner là-dedans. celle qu'on chante au cimetière"
+            },
+            {
+              "from": "Marlys",
+              "text": "Enfonce-la."
+            },
+            {
+              "from": "Darlene",
+              "text": "je donne des coups de pied. le crochet tient. ces vieilles portes, c'est du chêne massif"
+            },
+            {
+              "from": "Darlene",
+              "text": "je vois par la fente du côté des gonds"
+            },
+            {
+              "from": "Darlene",
+              "text": "elle accroche un torchon sur le miroir de sa commode"
+            },
+            {
+              "from": "Darlene",
+              "text": "pépé bouge plus du tout"
+            },
+            {
+              "from": "Darlene",
+              "text": "elle me dit à travers la porte va donc te coucher, ma belle. elle va le veiller jusqu'au jour"
+            }
+          ],
+          "ending": "Tourné vers le mur"
+        },
+        "fourth": {
+          "messages": [
+            {
+              "from": "Darlene",
+              "text": "si fatiguée. il fait si chaud ici. elle se balance et elle fredonne tout bas"
+            },
+            {
+              "from": "Marlys",
+              "text": "Darlene, continue de m'écrire. Dis-moi de quelle couleur est sa courtepointe."
+            },
+            {
+              "from": "Darlene",
+              "text": "bleue. mémé l'a faite. elle a"
+            },
+            {
+              "from": "Darlene",
+              "silence": 8
+            },
+            {
+              "from": "Marlys",
+              "text": "Darlene ? Réponds-moi. Je les rappelle."
+            },
+            {
+              "from": "Darlene",
+              "text": "il fait jour. je me suis endormie assise. j'ai dormi toute la nuit"
+            },
+            {
+              "from": "Darlene",
+              "text": "pépé est parti. l'adjoint est venu à sept heures, comme ils avaient dit, et c'est opal qui lui a ouvert. elle lui a parlé des présages et il a retiré son chapeau. il dit qu'à 81 ans avec ce cœur-là, ça l'étonne pas"
+            },
+            {
+              "from": "Darlene",
+              "text": "je lui ai montré le flacon. y en a trente dedans. maintenant elle demande si elle peut avoir la courtepointe bleue de mémé. elle dit que la famille lui donne toujours quelque chose"
+            }
+          ],
+          "ending": "La quatrième nuit"
+        }
+      }
+    }
+  ]
+}

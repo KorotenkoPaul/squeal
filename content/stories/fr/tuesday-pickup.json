@@ -1,0 +1,983 @@
+{
+  "id": "tuesday-pickup",
+  "title": "Collecte du mardi",
+  "author": "Dex Harlan",
+  "genre": "thriller",
+  "fear": 4,
+  "description": "Un mardi, à cinq heures moins dix, Noemi sort les poubelles de la boulangerie et la porte de derrière se referme à clé derrière elle. Deux portes plus loin, derrière le local vide, un homme sort d'un monospace un tapis roulé. Une chaussure dépasse à un bout. Le camion-poubelle passe à 5 h 40.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Larkspur Plaza, ce sont six boutiques au bord de Wexley, dans l'Ohio : une onglerie, un cabinet comptable, une boutique de vapotage fermée depuis mai et, tout au bout, la boulangerie de Noemi. Elle allume les fours seule à quatre heures. Son propriétaire, Mercer, a installé des caméras à l'arrière après que quelqu'un y a abandonné des matelas à répétition.",
+      "left": "Noemi",
+      "right": "Mercer",
+      "wallpaper": [
+        "camera",
+        "key",
+        "clock",
+        "door"
+      ],
+      "wallpaperEndings": {
+        "silent": [
+          "phone"
+        ],
+        "alarm": [
+          "bulb"
+        ],
+        "sixfeet": [
+          "bandage"
+        ],
+        "sign": [
+          "lamp"
+        ]
+      },
+      "messages": [
+        {
+          "from": "Noemi",
+          "text": "mercer c'est noemi. de la boulangerie. ouvre tes caméras de derrière. tout de suite"
+        },
+        {
+          "from": "Mercer",
+          "text": "Il est cinq heures moins dix. Je suis debout avec le bébé. Qu'est-ce qui se passe ?"
+        },
+        {
+          "from": "Noemi",
+          "text": "j'ai sorti les poubelles et la porte de derrière s'est fermée derrière moi. les clés sont sur le comptoir. y a un homme ici derrière"
+        },
+        {
+          "from": "Noemi",
+          "text": "il a reculé un monospace jusqu'au conteneur de l'ancienne boutique de vapotage, phares éteints. il en sort un tapis roulé"
+        },
+        {
+          "from": "Noemi",
+          "text": "y a une chaussure qui dépasse au bout"
+        },
+        {
+          "from": "Mercer",
+          "text": "J'ouvre l'appli. Les caméras et ton alarme sont sur la même."
+        },
+        {
+          "from": "Mercer",
+          "text": "Caméra 3. Je vois le monospace. Il a sa capuche, je vois pas de visage. Toi, je te vois pas."
+        },
+        {
+          "from": "Noemi",
+          "text": "derrière notre fût à graisse. mon écran m'a éclairé le visage. il s'est arrêté et il a regardé par ici"
+        },
+        {
+          "from": "Noemi",
+          "text": "j'ai écrit au 911 et ça m'est revenu. les sms au 911 marchent pas dans ce comté. je peux pas appeler. c'est un silence de mort ici, il entendrait chaque mot"
+        },
+        {
+          "from": "Mercer",
+          "text": "Je les appelle. Je suis chez ma fille, à l'autre bout du comté. Quarante-cinq minutes. Je sors au pick-up."
+        },
+        {
+          "from": "Mercer",
+          "text": "Le 911 est au courant. Tous les adjoints du shérif sont sur un carambolage sur l'autoroute. Ils en détachent un."
+        },
+        {
+          "from": "Mercer",
+          "text": "Il a posé le tapis. Il remonte la rangée vers toi. Lentement. Il regarde entre les conteneurs."
+        },
+        {
+          "from": "Noemi",
+          "text": "je vais où"
+        },
+        {
+          "from": "Mercer",
+          "text": "La clôture au bout, près du fossé, fait six pieds. Ou ton conteneur juste à côté de toi. Il est à moitié vide."
+        },
+        {
+          "from": "Mercer",
+          "text": "Mais j'ai mis des barres de verrouillage sur tous les couvercles au printemps dernier. S'il rabat la barre sur toi, personne n'ouvre ce couvercle de l'intérieur."
+        },
+        {
+          "from": "Noemi",
+          "text": "il est à trois conteneurs. il tape sur chaque couvercle en passant. il écoute",
+          "knock": 1
+        },
+        {
+          "from": "Mercer",
+          "text": "Cours à la clôture. Maintenant, tant qu'il y a des conteneurs entre toi et lui."
+        },
+        {
+          "from": "Noemi",
+          "text": "je cours"
+        },
+        {
+          "from": "Mercer",
+          "text": "Il te voit. Il court."
+        },
+        {
+          "from": "Noemi",
+          "text": "clôture. ma manche est accrochée en haut"
+        },
+        {
+          "from": "Mercer",
+          "text": "Il est à deux conteneurs derrière toi."
+        },
+        {
+          "from": "Mercer",
+          "text": "Laisse la clôture. Reviens par l'autre côté des conteneurs et fais le tour du bout du bâtiment. Le parking de devant. La route."
+        },
+        {
+          "from": "Noemi",
+          "text": "j'y vais"
+        },
+        {
+          "from": "Mercer",
+          "text": "Caméra 1. Je t'ai. Parking de devant. Fonce vers la route."
+        },
+        {
+          "from": "Mercer",
+          "text": "Le monospace. Il contourne le bout du bâtiment. Sans phares."
+        },
+        {
+          "from": "Noemi",
+          "text": "il m'a coupé la route sous l'enseigne de l'onglerie"
+        },
+        {
+          "from": "Mercer",
+          "text": "Il te tient par le bras. Sa capuche est tombée. Je vois tout son visage, Noemi. Je l'ai enregistré."
+        },
+        {
+          "from": "Mercer",
+          "text": "Il te met dans le monospace. Il repart vers l'arrière."
+        },
+        {
+          "from": "Noemi",
+          "text": "il m'a jetée dans notre conteneur. il a trouvé mon téléphone dans mon tablier, il a regardé l'écran et il l'a jeté après moi. comme si ça comptait pas"
+        },
+        {
+          "from": "Noemi",
+          "text": "la barre. clang"
+        },
+        {
+          "from": "Mercer",
+          "text": "Il traîne le tapis jusqu'à ton conteneur."
+        },
+        {
+          "from": "Noemi",
+          "text": "barre levée. couvercle ouvert. il l'a lâché sur moi. je peux plus bouger dessous. encore clang"
+        },
+        {
+          "from": "Noemi",
+          "text": "mercer le tapis vient de bouger"
+        }
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "mercer c'est noemi. de la boulangerie. ouvre tes caméras de derrière. tout de suite"
+            },
+            {
+              "from": "Mercer",
+              "text": "Il est cinq heures moins dix. Je suis debout avec le bébé. Qu'est-ce qui se passe ?"
+            },
+            {
+              "from": "Noemi",
+              "text": "j'ai sorti les poubelles et la porte de derrière s'est fermée derrière moi. les clés sont sur le comptoir. y a un homme ici derrière"
+            },
+            {
+              "from": "Noemi",
+              "text": "il a reculé un monospace jusqu'au conteneur de l'ancienne boutique de vapotage, phares éteints. il en sort un tapis roulé"
+            },
+            {
+              "from": "Noemi",
+              "text": "y a une chaussure qui dépasse au bout"
+            },
+            {
+              "from": "Mercer",
+              "text": "J'ouvre l'appli. Les caméras et ton alarme sont sur la même."
+            },
+            {
+              "from": "Mercer",
+              "text": "Caméra 3. Je vois le monospace. Il a sa capuche, je vois pas de visage. Toi, je te vois pas."
+            },
+            {
+              "from": "Noemi",
+              "text": "derrière notre fût à graisse. mon écran m'a éclairé le visage. il s'est arrêté et il a regardé par ici"
+            },
+            {
+              "from": "Noemi",
+              "text": "j'ai écrit au 911 et ça m'est revenu. les sms au 911 marchent pas dans ce comté. je peux pas appeler. c'est un silence de mort ici, il entendrait chaque mot"
+            },
+            {
+              "from": "Mercer",
+              "text": "Je les appelle. Je suis chez ma fille, à l'autre bout du comté. Quarante-cinq minutes. Je sors au pick-up."
+            },
+            {
+              "from": "Mercer",
+              "text": "Le 911 est au courant. Tous les adjoints du shérif sont sur un carambolage sur l'autoroute. Ils en détachent un."
+            },
+            {
+              "from": "Mercer",
+              "text": "Il a posé le tapis. Il remonte la rangée vers toi. Lentement. Il regarde entre les conteneurs."
+            },
+            {
+              "from": "Noemi",
+              "text": "je vais où"
+            },
+            {
+              "from": "Mercer",
+              "text": "La clôture au bout, près du fossé, fait six pieds. Ou ton conteneur juste à côté de toi. Il est à moitié vide."
+            },
+            {
+              "from": "Mercer",
+              "text": "Mais j'ai mis des barres de verrouillage sur tous les couvercles au printemps dernier. S'il rabat la barre sur toi, personne n'ouvre ce couvercle de l'intérieur."
+            },
+            {
+              "from": "Noemi",
+              "text": "il est à trois conteneurs. il tape sur chaque couvercle en passant. il écoute",
+              "knock": 1
+            }
+          ],
+          "choices": [
+            {
+              "text": "Entre dans ton conteneur. Sous les sacs de farine. Pas un bruit.",
+              "next": "hide"
+            },
+            {
+              "text": "Cours à la clôture. Maintenant, tant qu'il y a des conteneurs entre toi et lui.",
+              "next": "fence"
+            }
+          ]
+        },
+        "hide": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "dedans. sous les sacs. couvercle fermé"
+            },
+            {
+              "from": "Mercer",
+              "text": "Il est à ton fût à graisse. Il regarde par terre."
+            },
+            {
+              "from": "Mercer",
+              "text": "Là, il est juste à côté de ton conteneur."
+            },
+            {
+              "from": "Noemi",
+              "text": "il soulève le bord du couvercle. je vois ses doigts. je fais quoi"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Téléphone écran vers le bas. Ne me réponds pas. Ne respire même pas.",
+              "next": "silent"
+            },
+            {
+              "text": "Tiens bon. Je déclenche ton alarme depuis l'appli. Il va croire que quelqu'un arrive.",
+              "next": "alarm"
+            }
+          ]
+        },
+        "fence": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "je cours"
+            },
+            {
+              "from": "Mercer",
+              "text": "Il te voit. Il court."
+            },
+            {
+              "from": "Noemi",
+              "text": "clôture. ma manche est accrochée en haut"
+            },
+            {
+              "from": "Mercer",
+              "text": "Il est à deux conteneurs derrière toi."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Déchire-la. Passe par-dessus et descends dans le fossé. Allonge-toi à plat.",
+              "next": "sixfeet"
+            },
+            {
+              "text": "Laisse la clôture. Reviens par l'autre côté des conteneurs et fais le tour du bout du bâtiment. Le parking de devant. La route.",
+              "next": "sign"
+            }
+          ]
+        },
+        "silent": {
+          "messages": [
+            {
+              "from": "Mercer",
+              "text": "Il a rabaissé le couvercle. Il s'en va."
+            },
+            {
+              "from": "Noemi",
+              "text": "mon téléphone vient de vibrer. encore le message d'échec du 911, avec dix minutes de retard. sms au 911 indisponible dans votre zone"
+            },
+            {
+              "from": "Noemi",
+              "text": "il l'a entendu. il revient"
+            },
+            {
+              "from": "Noemi",
+              "text": "il vient de frapper sur le couvercle. deux fois. poliment",
+              "knock": 2
+            },
+            {
+              "from": "Noemi",
+              "text": "il dit je sais que t'as un téléphone là-dedans. garde-le. il va là où tu vas"
+            },
+            {
+              "from": "Noemi",
+              "text": "la barre vient de retomber. clang"
+            },
+            {
+              "from": "Mercer",
+              "text": "Il retourne au monospace. Il traîne le tapis jusqu'à ton conteneur."
+            },
+            {
+              "from": "Noemi",
+              "text": "barre levée. couvercle ouvert. il l'a lâché droit sur moi. je peux plus bouger dessous. couvercle fermé. encore clang. le téléphone est en silencieux maintenant"
+            },
+            {
+              "from": "Noemi",
+              "text": "mercer le tapis vient de bouger"
+            }
+          ],
+          "ending": "Pas en silencieux"
+        },
+        "alarm": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "elle sonne. tout le bâtiment hurle"
+            },
+            {
+              "from": "Mercer",
+              "text": "Il a lâché le couvercle. Il fixe le coin du bâtiment."
+            },
+            {
+              "from": "Mercer",
+              "text": "Il reste planté là, il écoute. Personne ne vient. Il a compris."
+            },
+            {
+              "from": "Noemi",
+              "text": "couvercle levé. en grand. il me regarde droit dans les yeux"
+            },
+            {
+              "from": "Noemi",
+              "text": "il a tendu la main pour mon téléphone. je l'ai enfoncé sous les sacs. il s'est pas embêté à fouiller. il regardait toujours le coin"
+            },
+            {
+              "from": "Noemi",
+              "text": "la barre. clang"
+            },
+            {
+              "from": "Mercer",
+              "text": "Il a couru chercher le tapis. Il le traîne jusqu'ici. Vite."
+            },
+            {
+              "from": "Noemi",
+              "text": "barre levée. couvercle ouvert. il l'a jeté sur moi. c'est tellement lourd que je peux plus bouger. encore clang"
+            },
+            {
+              "from": "Noemi",
+              "text": "la sirène vient de couper. c'est tellement calme"
+            },
+            {
+              "from": "Noemi",
+              "text": "mercer le tapis vient de bouger"
+            }
+          ],
+          "ending": "Fausse alerte"
+        },
+        "sixfeet": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "déchirée. je suis en haut"
+            },
+            {
+              "from": "Noemi",
+              "text": "il m'a attrapée par la cheville"
+            },
+            {
+              "from": "Noemi",
+              "silence": 6
+            },
+            {
+              "from": "Mercer",
+              "text": "Noemi !"
+            },
+            {
+              "from": "Noemi",
+              "text": "il m'a arrachée de la clôture. ma tête a cogné le poteau. tout bourdonne"
+            },
+            {
+              "from": "Noemi",
+              "text": "je suis dans notre conteneur. il m'a jamais fouillée. le téléphone est dans la poche de mon tablier"
+            },
+            {
+              "from": "Noemi",
+              "text": "la barre vient de retomber. clang"
+            },
+            {
+              "from": "Mercer",
+              "text": "Il traîne le tapis jusqu'à ton conteneur."
+            },
+            {
+              "from": "Noemi",
+              "text": "barre levée. couvercle ouvert. il l'a lâché sur moi. je peux plus bouger dessous. encore clang"
+            },
+            {
+              "from": "Noemi",
+              "text": "mercer le tapis vient de bouger"
+            }
+          ],
+          "ending": "Six pieds"
+        },
+        "sign": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "j'y vais"
+            },
+            {
+              "from": "Mercer",
+              "text": "Caméra 1. Je t'ai. Parking de devant. Fonce vers la route."
+            },
+            {
+              "from": "Mercer",
+              "text": "Le monospace. Il contourne le bout du bâtiment. Sans phares."
+            },
+            {
+              "from": "Noemi",
+              "text": "il m'a coupé la route sous l'enseigne de l'onglerie"
+            },
+            {
+              "from": "Mercer",
+              "text": "Il te tient par le bras. Sa capuche est tombée. Je vois tout son visage, Noemi. Je l'ai enregistré."
+            },
+            {
+              "from": "Mercer",
+              "text": "Il te met dans le monospace. Il repart vers l'arrière."
+            },
+            {
+              "from": "Noemi",
+              "text": "il m'a jetée dans notre conteneur. il a trouvé mon téléphone dans mon tablier, il a regardé l'écran et il l'a jeté après moi. comme si ça comptait pas"
+            },
+            {
+              "from": "Noemi",
+              "text": "la barre. clang"
+            },
+            {
+              "from": "Mercer",
+              "text": "Il traîne le tapis jusqu'à ton conteneur."
+            },
+            {
+              "from": "Noemi",
+              "text": "barre levée. couvercle ouvert. il l'a lâché sur moi. je peux plus bouger dessous. encore clang"
+            },
+            {
+              "from": "Noemi",
+              "text": "mercer le tapis vient de bouger"
+            }
+          ],
+          "ending": "L'enseigne allumée"
+        }
+      }
+    },
+    {
+      "prologue": "Le camion à chargement frontal d'Ottoway Hauling passe derrière Larkspur Plaza tous les mardis avant six heures. Il glisse deux fourches dans chaque conteneur, le soulève au-dessus de la cabine et le vide dans la trémie, puis une paroi d'acier tasse le chargement. Les couvercles des conteneurs de Mercer ont des verrous à gravité : des barres d'acier qui ne s'ouvrent d'elles-mêmes que quand le conteneur est à l'envers.",
+      "left": "Noemi",
+      "right": "Mercer",
+      "wallpaper": [
+        "lock",
+        "clock",
+        "car",
+        "camera"
+      ],
+      "wallpaperEndings": {
+        "camera": [
+          "phone",
+          "star"
+        ],
+        "held": [
+          "heart"
+        ],
+        "quiet": [
+          "mask",
+          "question"
+        ],
+        "talk": [
+          "people",
+          "nostar"
+        ]
+      },
+      "messages": [
+        {
+          "from": "Noemi",
+          "text": "c'est une femme. elle est vivante. du scotch sur la bouche et les poignets"
+        },
+        {
+          "from": "Noemi",
+          "text": "elle a les yeux ouverts. elle me regarde à la lumière du téléphone"
+        },
+        {
+          "from": "Mercer",
+          "text": "5 h 06. Un adjoint vient d'entrer sur le parking de devant. Caméra 1. Il a braqué son projecteur sur tes vitrines une demi-minute, puis ses gyrophares se sont allumés et il est reparti."
+        },
+        {
+          "from": "Mercer",
+          "text": "Le 911 dit qu'un policier de la route a demandé des renforts au carambolage et que toutes les voitures y sont allées. La prochaine qui se libère. Je leur ai dit l'arrière. Deux fois."
+        },
+        {
+          "from": "Noemi",
+          "text": "il passe quand le camion-poubelle"
+        },
+        {
+          "from": "Mercer",
+          "text": "5 h 40. Tous les mardis. Je me suis tenu là derrière avec ce chauffeur une dizaine de fois à 5 h 40, à m'engueuler pour le bruit. Je conduis, dictée vocale, les caméras sur mon tableau de bord."
+        },
+        {
+          "from": "Noemi",
+          "text": "il est 5 h 16"
+        },
+        {
+          "from": "Mercer",
+          "text": "Écoute-moi. Cette barre, c'est un verrou à gravité. Elle s'ouvre toute seule quand les fourches retournent le conteneur au-dessus de la cabine. Sinon, il n'y a qu'un levier de déverrouillage à l'extérieur, tout en bas, et tu l'atteins pas de là-dedans."
+        },
+        {
+          "from": "Noemi",
+          "text": "donc la seule sortie, c'est dans le camion"
+        },
+        {
+          "from": "Mercer",
+          "text": "Après chaque vidage, il regarde la trémie sur un écran, puis il lance le compacteur. S'il voit quelque chose de vivant dedans, il le lance pas. Je l'ai vu faire."
+        },
+        {
+          "from": "Noemi",
+          "text": "dans le noir ? il va voir des sacs et un tapis"
+        },
+        {
+          "from": "Noemi",
+          "text": "si je sors pas, dis à ma mère que c'est pas sa faute si j'ouvre seule",
+          "deleted": 3
+        },
+        {
+          "from": "Mercer",
+          "text": "Tu vas sortir. Toutes les deux."
+        },
+        {
+          "from": "Mercer",
+          "text": "Caméra 3. Le monospace est dans la rangée, moteur allumé. Il a dû voir les gyrophares arriver et repartir, comme moi. Maintenant il attend pour regarder le camion faire le travail."
+        },
+        {
+          "from": "Noemi",
+          "text": "elle tire sur son scotch. y a des appartements juste derrière la clôture. si je crie quelqu'un va peut-être se réveiller. lui aussi"
+        },
+        {
+          "from": "Mercer",
+          "text": "Ces conteneurs sont en acier, et t'es sous un tapis. D'ici, des cris, c'est juste du bruit sourd."
+        },
+        {
+          "from": "Mercer",
+          "text": "Libère-la d'abord. En silence. À deux, vous avez plus de chances pour tout que seule."
+        },
+        {
+          "from": "Noemi",
+          "text": "je m'attaque à ses poignets. les ongles et les dents. y a tellement de scotch"
+        },
+        {
+          "from": "Noemi",
+          "text": "une main libre. elle s'est enlevé le scotch de la bouche toute seule. elle a chuchoté qu'elle s'appelle yolanda"
+        },
+        {
+          "from": "Noemi",
+          "text": "elle le connaît pas. il l'a attrapée dans un parking couvert après son service"
+        },
+        {
+          "from": "Noemi",
+          "text": "on a poussé le couvercle ensemble. il s'est levé d'un pouce et la barre a claqué"
+        },
+        {
+          "from": "Mercer",
+          "text": "Il a entendu. Il sort du monospace."
+        },
+        {
+          "from": "Noemi",
+          "text": "il empile un truc sur le couvercle. lourd. des palettes. plus de fente. plus d'air d'en haut"
+        },
+        {
+          "from": "Mercer",
+          "text": "Le camion est en avance. Des phares au bout de la rangée sur la caméra 1. Il est 5 h 33. Je suis à cinq minutes. Il enlève les palettes de ton couvercle et les rempile près de la clôture, comme si de rien n'était."
+        },
+        {
+          "from": "Noemi",
+          "text": "on est à genoux dans le noir. dis-moi quoi faire"
+        },
+        {
+          "from": "Mercer",
+          "text": "Quand il bascule, agrippez le rebord et tenez bon. Ne lâchez pas, et ne tombez pas dedans."
+        },
+        {
+          "from": "Noemi",
+          "text": "ça se soulève. on monte"
+        },
+        {
+          "from": "Noemi",
+          "text": "à l'envers. je tiens le rebord. je tiens le poignet de yolanda"
+        },
+        {
+          "from": "Noemi",
+          "text": "il secoue. il secoue le conteneur"
+        },
+        {
+          "from": "Noemi",
+          "text": "je l'ai perdue. les sacs et le tapis lui sont tombés dessus"
+        },
+        {
+          "from": "Noemi",
+          "text": "il est redescendu et j'ai lâché. tombée sur le côté. j'ai heurté le marchepied. je suis par terre"
+        },
+        {
+          "from": "Noemi",
+          "text": "je tape sur le flanc du camion. il m'entend pas. le compacteur avance"
+        },
+        {
+          "from": "Mercer",
+          "text": "Je suis là. Je descends de mon pick-up. T'es où ?"
+        },
+        {
+          "from": "Noemi",
+          "text": "il m'a vue dans son rétro. il s'est arrêté. il monte pour regarder dedans. il dit rien"
+        }
+      ],
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "c'est une femme. elle est vivante. du scotch sur la bouche et les poignets"
+            },
+            {
+              "from": "Noemi",
+              "text": "elle a les yeux ouverts. elle me regarde à la lumière du téléphone"
+            },
+            {
+              "from": "Mercer",
+              "text": "5 h 06. Un adjoint vient d'entrer sur le parking de devant. Caméra 1. Il a braqué son projecteur sur tes vitrines une demi-minute, puis ses gyrophares se sont allumés et il est reparti."
+            },
+            {
+              "from": "Mercer",
+              "text": "Le 911 dit qu'un policier de la route a demandé des renforts au carambolage et que toutes les voitures y sont allées. La prochaine qui se libère. Je leur ai dit l'arrière. Deux fois."
+            },
+            {
+              "from": "Noemi",
+              "text": "il passe quand le camion-poubelle"
+            },
+            {
+              "from": "Mercer",
+              "text": "5 h 40. Tous les mardis. Je me suis tenu là derrière avec ce chauffeur une dizaine de fois à 5 h 40, à m'engueuler pour le bruit. Je conduis, dictée vocale, les caméras sur mon tableau de bord."
+            },
+            {
+              "from": "Noemi",
+              "text": "il est 5 h 16"
+            },
+            {
+              "from": "Mercer",
+              "text": "Écoute-moi. Cette barre, c'est un verrou à gravité. Elle s'ouvre toute seule quand les fourches retournent le conteneur au-dessus de la cabine. Sinon, il n'y a qu'un levier de déverrouillage à l'extérieur, tout en bas, et tu l'atteins pas de là-dedans."
+            },
+            {
+              "from": "Noemi",
+              "text": "donc la seule sortie, c'est dans le camion"
+            },
+            {
+              "from": "Mercer",
+              "text": "Après chaque vidage, il regarde la trémie sur un écran, puis il lance le compacteur. S'il voit quelque chose de vivant dedans, il le lance pas. Je l'ai vu faire."
+            },
+            {
+              "from": "Noemi",
+              "text": "dans le noir ? il va voir des sacs et un tapis"
+            },
+            {
+              "from": "Noemi",
+              "text": "si je sors pas, dis à ma mère que c'est pas sa faute si j'ouvre seule",
+              "deleted": 3
+            },
+            {
+              "from": "Mercer",
+              "text": "Tu vas sortir. Toutes les deux."
+            },
+            {
+              "from": "Mercer",
+              "text": "Caméra 3. Le monospace est dans la rangée, moteur allumé. Il a dû voir les gyrophares arriver et repartir, comme moi. Maintenant il attend pour regarder le camion faire le travail."
+            },
+            {
+              "from": "Noemi",
+              "text": "elle tire sur son scotch. y a des appartements juste derrière la clôture. si je crie quelqu'un va peut-être se réveiller. lui aussi"
+            },
+            {
+              "from": "Mercer",
+              "text": "Ces conteneurs sont en acier, et t'es sous un tapis. D'ici, des cris, c'est juste du bruit sourd."
+            }
+          ],
+          "choices": [
+            {
+              "text": "Libère-la d'abord. En silence. À deux, vous avez plus de chances pour tout que seule.",
+              "next": "free"
+            },
+            {
+              "text": "Crie quand même. Tape sur les parois. Réveille ces appartements.",
+              "next": "noise"
+            }
+          ]
+        },
+        "free": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "je m'attaque à ses poignets. les ongles et les dents. y a tellement de scotch"
+            },
+            {
+              "from": "Noemi",
+              "text": "une main libre. elle s'est enlevé le scotch de la bouche toute seule. elle a chuchoté qu'elle s'appelle yolanda"
+            },
+            {
+              "from": "Noemi",
+              "text": "elle le connaît pas. il l'a attrapée dans un parking couvert après son service"
+            },
+            {
+              "from": "Noemi",
+              "text": "on a poussé le couvercle ensemble. il s'est levé d'un pouce et la barre a claqué"
+            },
+            {
+              "from": "Mercer",
+              "text": "Il a entendu. Il sort du monospace."
+            },
+            {
+              "from": "Noemi",
+              "text": "il empile un truc sur le couvercle. lourd. des palettes. plus de fente. plus d'air d'en haut"
+            },
+            {
+              "from": "Mercer",
+              "text": "Le camion est en avance. Des phares au bout de la rangée sur la caméra 1. Il est 5 h 33. Je suis à cinq minutes. Il enlève les palettes de ton couvercle et les rempile près de la clôture, comme si de rien n'était."
+            },
+            {
+              "from": "Noemi",
+              "text": "on est à genoux dans le noir. dis-moi quoi faire"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Quand il bascule, agrippez le rebord et tenez bon. Ne lâchez pas, et ne tombez pas dedans.",
+              "next": "held"
+            },
+            {
+              "text": "Allongez-vous à plat, toutes les deux. La lumière du téléphone vers le haut, et faites des signes, toutes les deux. Montrez à cet écran quelque chose de vivant.",
+              "next": "camera"
+            }
+          ]
+        },
+        "noise": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "on tape. des deux poings. on crie dans le tapis. tout sort juste comme du bruit"
+            },
+            {
+              "from": "Mercer",
+              "text": "Une lumière vient de s'allumer dans les appartements."
+            },
+            {
+              "from": "Noemi",
+              "text": "un homme sur un balcon a gueulé ta gueule"
+            },
+            {
+              "from": "Noemi",
+              "text": "et le type du monospace lui a répondu. des ratons laveurs dans la poubelle, désolé, je vais faire venir quelqu'un"
+            },
+            {
+              "from": "Mercer",
+              "text": "Le type du balcon est toujours là-haut, lumière allumée. Accoudé à la rambarde. Il regarde ton conteneur."
+            },
+            {
+              "from": "Mercer",
+              "text": "Le type du monospace est juste à côté de ton conteneur maintenant. Il reste planté là."
+            },
+            {
+              "from": "Mercer",
+              "text": "Le camion est en avance. Des phares au bout de la rangée. Il est 5 h 33. Je suis à cinq minutes."
+            },
+            {
+              "from": "Noemi",
+              "text": "il va rester là à regarder. mercer on fait quoi"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Arrêtez. Taisez-vous, toutes les deux. Qu'il croie que vous êtes évanouies, et gardez votre air pour quand ça bascule.",
+              "next": "quiet"
+            },
+            {
+              "text": "Continuez à taper. Plus fort. Ce chauffeur doit vous entendre.",
+              "next": "talk"
+            }
+          ]
+        },
+        "camera": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "ça se soulève. on monte"
+            },
+            {
+              "from": "Noemi",
+              "text": "à l'envers. on tombe. des sacs partout"
+            },
+            {
+              "from": "Noemi",
+              "text": "on est dans la trémie. le téléphone au-dessus de ma tête. yolanda agite les deux bras"
+            },
+            {
+              "from": "Noemi",
+              "text": "le camion s'est arrêté. silence de mort"
+            },
+            {
+              "from": "Noemi",
+              "text": "le chauffeur est monté sur le côté et nous regarde d'en haut avec une lampe torche. il arrête pas de dire oh mon dieu oh mon dieu"
+            },
+            {
+              "from": "Mercer",
+              "text": "J'arrive. Le monospace est parti. Il y a une voiture de police devant."
+            },
+            {
+              "from": "Noemi",
+              "text": "il nous a sorties. yolanda est dans l'ambulance. je suis assise sur son pare-chocs"
+            },
+            {
+              "from": "Noemi",
+              "text": "le chauffeur répète toujours la même chose. le mois dernier, y avait un tapis dans sa trémie, derrière la galerie marchande sur haskin road. il l'a compacté. il croyait que c'était juste un tapis"
+            }
+          ],
+          "ending": "Quelque chose de vivant"
+        },
+        "held": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "ça se soulève. on monte"
+            },
+            {
+              "from": "Noemi",
+              "text": "à l'envers. je tiens le rebord. je tiens le poignet de yolanda"
+            },
+            {
+              "from": "Noemi",
+              "text": "il secoue. il secoue le conteneur"
+            },
+            {
+              "from": "Noemi",
+              "text": "je l'ai perdue. les sacs et le tapis lui sont tombés dessus"
+            },
+            {
+              "from": "Noemi",
+              "text": "il est redescendu et j'ai lâché. tombée sur le côté. j'ai heurté le marchepied. je suis par terre"
+            },
+            {
+              "from": "Noemi",
+              "text": "je tape sur le flanc du camion. il m'entend pas. le compacteur avance"
+            },
+            {
+              "from": "Mercer",
+              "text": "Je suis là. Je descends de mon pick-up. T'es où ?"
+            },
+            {
+              "from": "Noemi",
+              "text": "il m'a vue dans son rétro. il s'est arrêté. il monte pour regarder dedans. il dit rien"
+            }
+          ],
+          "ending": "Tenir bon"
+        },
+        "quiet": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "silence. on retient notre souffle. elle me serre la main"
+            },
+            {
+              "from": "Noemi",
+              "text": "il a frappé sur le côté. une fois. on a pas répondu"
+            },
+            {
+              "from": "Noemi",
+              "text": "quelque chose racle dehors contre le conteneur. tout en bas, près de ma tête"
+            },
+            {
+              "from": "Mercer",
+              "text": "C'est le levier de déverrouillage. Noemi, il l'ouvre lui-même."
+            },
+            {
+              "from": "Noemi",
+              "text": "la barre est levée. le couvercle se soulève"
+            },
+            {
+              "from": "Noemi",
+              "text": "il chuchote. votre ami là-haut regarde toujours, mesdames. on va prendre le monospace"
+            },
+            {
+              "from": "Noemi",
+              "text": "il tient yolanda par le bras. il tend la main pour prendre mon téléphone"
+            },
+            {
+              "from": "Mercer",
+              "text": "J'entre sur le parking. Je vois le camion-poubelle. Je vois pas de monospace."
+            }
+          ],
+          "ending": "Silence, maintenant"
+        },
+        "talk": {
+          "messages": [
+            {
+              "from": "Noemi",
+              "text": "on tape. toutes les deux. on crie"
+            },
+            {
+              "from": "Noemi",
+              "text": "le camion est là. l'hydraulique fait tellement de bruit, personne peut rien entendre par-dessus"
+            },
+            {
+              "from": "Noemi",
+              "text": "par la fente sous le couvercle je vois le type du monospace aller jusqu'à la cabine. il parle au chauffeur à la vitre"
+            },
+            {
+              "from": "Noemi",
+              "text": "ça se soulève"
+            },
+            {
+              "from": "Noemi",
+              "text": "on est dedans. lumière allumée. on crie toutes les deux vers la caméra"
+            },
+            {
+              "from": "Noemi",
+              "text": "le chauffeur est toujours tourné vers la vitre. il rit de quelque chose"
+            },
+            {
+              "from": "Noemi",
+              "silence": 8
+            },
+            {
+              "from": "Mercer",
+              "text": "Noemi ?"
+            }
+          ],
+          "ending": "Papotage"
+        }
+      }
+    }
+  ]
+}
