@@ -1,6 +1,6 @@
 # One L: заметки автора (Dex Harlan, черновик 1, 2026-12-19)
 
-**Сеттинг.** Вторник, утро, 7:50–8:15. Cottonwood Surgery Center (вымышленный) в Ридли, Невада (вымышленный город). Амбулаторная хирургия, предоперационные боксы за шторками. Названия выдуманы, брендов нет.
+**Сеттинг.** Вторник, утро, 7:50–8:15. Sagebrook Surgery Center (вымышленный; было Cottonwood — реальное название, заменено в раунде 2) в Ридли, Невада (вымышленный город). Амбулаторная хирургия, предоперационные боксы за шторками. Названия выдуманы, брендов нет.
 **Героиня (left).** Эллисон Рейес, 34 года. Разрыв мениска правого колена, плановая артроскопия.
 **Читатель (right).** Дом, её бывший муж: развелись два года назад, по-доброму, собака общая. Он везёт её домой, потому что сестра отменила поездку. Ждёт в закусочной через парковку. Роль новая: бывший супруг. Романтики нет, тон дружеский и усталый.
 **Страх: 3.** Это триллер без злодея. Угроза в системе, которая работает по своим правилам, и в лекарстве, которое тормозит героиню. Крови почти нет (капля на простыне), операции на экране нет, детей нет.
@@ -49,8 +49,20 @@ start C1: Дом несёт права / Эллисон сама требует 
 - Место под голосовое (только после «да» владельца): 4 секунды, заплетающееся «it's one L, Dom».
 
 ## Проверки
-- Имена Allison/Alison Reyes, Dom, Terri, Dr. Haskins, Dr. Voss, Cottonwood, Ridley поиском по content/stories/en и content/drafts не найдены (Kessler был занят, заменён).
+- Имена Allison/Alison Reyes, Dom, Terri, Dr. Haskins, Dr. Voss, Sagebrook, Ridley поиском по content/stories/en и content/drafts не найдены (Kessler был занят, заменён).
 - Без брендов (препарат цефазолин — общее название лекарства, не марка). Ничего откровенного, нет вреда детям, нет романтики с читателем.
 - Не повторяет мои прошлые: нет погони, осады двери, ограбления, природы, ребёнка, толпы, ложной власти. Медицинская обстановка есть в Call Light (Wren, ночь, призрак). Здесь день, пациентка, реализм. Ставить не рядом с Call Light.
 - Обои: общие pill, clock, glasses. Концовки: no_harm document, star; other_knee bandage, chair; red_band heart, drop; ama clipboard, door. Всё из DOODLE.
 - Скрипт: 8 путей по 39–40 сообщений, по 3 выбора, первый тап 15-й, все узлы достижимы, у всех концовок есть wallpaperEndings, говорят только Allison и Dom.
+
+## Round 2 changes (2026-12-19, по ревью раунда 1)
+1. **Cottonwood → Sagebrook Surgery Center** в прологе, описании и заметках (у Cottonwood есть реальные центры; по Sagebrook поиск точных совпадений не дал).
+2. **Вторая A. Reyes одного возраста с Эллисон:** 03/14/1988, «about my age, on crutches. its her left knee». В No Harm хирург говорит «1988» Терри так, будто это ругательство. The Other Knee: «my left knee is wrapped. the good one», то есть артроскопия здорового колена (вместо повязки от бедра до лодыжки).
+3. **Разметка:** «a PA came by with the purple marker. "left knee, right?" I said yes. Im saying yes to everything». Нарушение протокола человеческое и держится на седации (правило 3) ещё до C1.
+4. **`idrun`, этикетка:** «she was gone before I got the label zoomed in. CEFAZOLIN 2 g. REYES, ALISON». Сказать Терри она не успела.
+5. **Вместо «time-out»:** «last check before they roll me. Terri says he gives everybody 10 seconds». В `desk`/`doors`/`calm` хирург спрашивает «name and birthday for me?», и за Эллисон отвечает Терри: «she's (a little) loopy, it's on her band».
+6. **Уйти теперь реально:** в `pull` «pins and needles in my left foot. its coming back a little», в `doors` «I can feel my left toes again. a little», в AMA «its coming back… Im standing / two steps / floor». Шанс был, но нога подвела.
+7. **AMA без лжи:** «the band's in the sharps bin. Terri says they always cut it off when you leave AMA» / «the new chart says no band issue». Злодея нет, есть процедура.
+8. **No Harm:** вместо incident report бланк раскрытия информации: «"I was informed of a patient identification issue. No harm occurred." my signature's on it. I dont remember signing it».
+9. **Мелочи:** «Terri's at the next bay» вместо «setting up OR 2». В The Other Knee: «"good catch hon, I'll add it to your chart"» / «her chart».
+- Скрипт: 8 путей, 39–42 сообщения с тапами, по 3 выбора, первый тап 15-й, `messages` = самый длинный путь (surgeon→pull→ama, 42), все узлы достижимы, wallpaperEndings по id концовок, иконки из DOODLE.

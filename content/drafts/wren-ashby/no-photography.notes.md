@@ -56,3 +56,17 @@ start ─┬─ "I'll look for you."  ─► look ─┬─ "Paint him a man."  
 - Не путать с Call Light («одна на смене в учреждении ночью»): здесь вечер, реставратор, угроза — изображение, а не призрак-пациент. При выпуске ставить не рядом с Call Light и Table Nine.
 - Обои: общие camera, tree, chair. Концовки: ridge star, door; rice rock, compass; rounds lamp, clock; empty hourglass, window. Всё из DOODLE.
 - Скрипт: 8 путей, 38–40 сообщений, по 3 выбора, первый тап 14-й, все узлы достижимы, у всех концовок есть wallpaperEndings, говорят только Ines и Constance.
+
+## Round 2 changes (2026-12-19, по ревью раунда 1)
+1. **Афоризм убран** («Every eye on him is a step»). Вместо него в `start` второй reply-all от Рэя: «funny. at seven he was by the elk. now he's at the bench?» Рэй открыл фото дважды, и между двумя его взглядами фигура сдвинулась. Правило читатель выводит сам.
+2. **Записки Ласка больше нет** («Keep a man on the ridge…»). Вместо неё на обороте отпечатка 1934 года журнал работ, карандашом и не рукой Ласка: «Oct 2: far ridge left bare for varnish. Oct 3: Lusk did not come in. Oct 4: figure on ridge, not in my hand.» В `look` (Констанс: «Not in his hand. Then whose?») и в `walk` (Инес носит папку с собой). Вывод «пустой хребет забирает человека, и этим человеком был Ласк» читатель делает сам. В прологе «подпись» теперь со слов экскурсоводов: «The docents say he signed it…».
+3. **Таймлайн `walk`:** Гордон выложил пост «ten minutes ago», просмотры идут 300 → 340, в `seal` «412 views», репостов 40. Это объясняет, почему он вышел так быстро, и даёт ветке счётчик.
+4. **`paint` 2:** перед «he's gone off the wall» Констанс пишет: «Ray just replied-all again. "where'd he go?"» Это новый взгляд, поэтому он и шагнул.
+5. **`run` C3:** у «не пускать Хэнка» теперь есть цена. Хэнк: «either I walk it or I call it in. cops'll want pictures of the hall», камера 7 уже открыта у него на телефоне. Новый вариант: «Keep Hank out. Say the mess is yours. Get 7 off his phone.» Инес берёт вину на себя, и в Empty Ridge Хэнк пишет на неё докладную.
+6. **`seal`, кто где:** на камере 7 Инес видит только красные следы, которые по одному появляются в сторону камеры. Хэнк видит «a guy in red», Инес стоит у него за спиной и видит одни следы. То есть он в зале, а следы его. Между сообщениями добавлена реплика Констанс «What does Hank see?».
+7. **`start` разгружен:** до первого тапа 14 сообщений (тап 15-й), но улики разбиты репликами Констанс («Then Ray's eyes are worse…», «Then where?», «In yours, which way is he walking?»). Подряд больше двух сообщений Инес с уликами нет.
+8. **Умбра:** «umber. not red. never red» в `paint` и в `paint2`. Цвет выбран нарочно: это человек, но не он.
+9. Порядок выпуска прежний: не рядом с Call Light и Table Nine. «The Mezzotint» нигде не называется.
+10. **Empty Ridge 1:** «done. Hank's downstairs, furious. he's writing me up. camera 7's black». Объяснения правила больше нет.
+- Нигде не сформулировано правило: есть только факты (два reply-all, отпечаток, журнал, следы, просмотры). Памятка 1971 года «No photography in Elk Hall» — это музейный запрет с ложной причиной («pigments»), он не объясняет механику.
+- Скрипт: 8 путей, 41–42 сообщения с тапами, по 3 выбора, первый тап 15-й, `messages` = самый длинный путь (42), все узлы достижимы, wallpaperEndings по id концовок, иконки из DOODLE.
