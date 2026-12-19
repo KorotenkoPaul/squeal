@@ -36,6 +36,10 @@ button, input { font: inherit; color: inherit; background: none; border: 0; }
 button { cursor: pointer; }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .app { max-width: 480px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; position: relative; }
+/* #207: the tabs share one place above the tab bar — the open one and the kept ones (see-through, untouchable) lie in the
+   same grid cell, so showing a kept tab again changes neither its place nor its size, and nothing in it is laid out anew */
+.app { display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
+.app > main.view { grid-area: 1 / 1; min-height: 0; will-change: opacity; z-index: 2; } .app > nav.tabs { grid-area: 2 / 1; }
 /* the first launch shows the app once its fonts are in (at most 1.5 s), fading in, so nothing jumps when they arrive (2026-11-11) */
 .app.boot { opacity: 0; pointer-events: none; } .app.shown { transition: opacity .25s ease-out; }
 .view { flex: 1; overflow-y: auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); padding-block: 18px 24px; display: flex; flex-direction: column; gap: 14px; overscroll-behavior-y: contain; }
@@ -504,6 +508,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .sheet .pv-cover { background-color: var(--tint, transparent); }
 img.cover.photo { transition: opacity .18s ease-out; }
 img.cover.photo.ld { opacity: 0; }
+img.broke { display: none; }
 @media (prefers-reduced-motion: reduce) { img.cover.photo { transition: none; } }
 /* Overlay layers: the story sheet grows out of its card; the chat slides in over it. */
 #layer { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
@@ -638,7 +643,13 @@ img.cover.photo.ld { opacity: 0; }
 .view.rubber { overscroll-behavior-y: contain; scrollbar-width: none; } .view.rubber::-webkit-scrollbar { display: none; width: 0; }   /* Favourites as Search: a fling into the top or the end bounces with the phone's own spring; a finger pull springs by our own (2026-11-11) */
 .log { isolation: isolate; flex: 1; overflow-y: auto; overflow-x: hidden;   /* one stacking context: messages are not layered one by one over the doodles (iPhone memory, 2026-11-12) */   /* never scrolls sideways: messages sliding in from off the edge must not make it pannable (2026-11-10: a swipe back during a part switch scrolled the chat sideways instead) */
    padding: 16px max(18px, env(safe-area-inset-right, 0px)) 8px max(18px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 3px; }
-.intro { align-self: center; color: var(--muted); font-size: 13px; text-align: center; max-width: 34ch; line-height: 1.5; margin-bottom: 4px; text-wrap: pretty; }   /* 4 + the first message's 12 = 16 px, as before */
+.intro { align-self: center; color: rgba(255,255,255,.8); font-size: 15px; text-align: center; max-width: 34ch; line-height: 1.5; margin-bottom: 4px; text-wrap: pretty; }   /* 4 + the first message's 12 = 16 px, as before */
+/* #205 (2026-12-19, chosen by Claude, Pavel may change): the prologue is the story's first text, not a caption — 15 px,
+   white at 80 %, and the doodles under it are paled by a soft veil of the chat's own colour that melts away at its edges
+   (no box, no line). The veil is the prologue's own (isolation): it fades in and out with it. */
+.intro { position: relative; isolation: isolate; }
+.intro::before { content: ""; position: absolute; inset: -12px 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(farthest-side, rgba(38,36,63,.72) 62%, rgba(38,36,63,0)); }   /* within the prologue's own width: never widens the chat (a veil past its edge did, at 320 px); a plain gradient: a blurred shadow made the chat's first frame 17 ms longer (CPU 4x) */
 /* a new message (or the typing / recording bubble) grows out of its own bottom corner, like WhatsApp */
 .msg { max-width: 78%; padding: 9px 14px; border-radius: 18px; line-height: 1.38; overflow-wrap: anywhere; transform-origin: 0 100%; }
 .msg.me { transform-origin: 100% 100%; }
@@ -849,7 +860,17 @@ function coverShown(im) {
   if (im.decode) im.decode().then(go, go); else go();
 }
 document.addEventListener("load", e => { if (e.target?.classList?.contains("ld")) coverShown(e.target); }, true);
-document.addEventListener("error", e => { if (e.target?.classList?.contains("ld")) e.target.classList.remove("ld"); }, true);
+/* A picture that did not come (bad network, error) is taken away, so the card keeps its own dark colour and never shows
+   the browser's broken-picture icon and grey frame (BUGS 240). When the network comes back, each missing picture is
+   asked for once more, off screen; only if it then arrives is it put back. */
+document.addEventListener("error", e => { const im = e.target; if (im?.tagName !== "IMG") return;
+  im.classList.remove("ld"); im.classList.add("broke"); }, true);
+const RETRIED = new Set();
+addEventListener("online", () => { for (const im of document.querySelectorAll("img.broke")) {
+  const src = im.getAttribute("src"); if (!src || RETRIED.has(src)) continue; RETRIED.add(src);
+  const pre = new Image(); pre.onload = () => { for (const m of document.querySelectorAll("img.broke")) if (m.getAttribute("src") === src) {
+      m.classList.add("ld"); m.classList.remove("broke"); m.setAttribute("src", src); } };
+  pre.src = src; } });
 /* a photo the browser already holds is shown in the very frame it is put on the page, without a fade */
 new MutationObserver(recs => { for (const r of recs) for (const n of r.addedNodes) {
   if (n.nodeType !== 1) continue;
@@ -1021,17 +1042,19 @@ const haptic = (() => {
       lab.style.cssText = "position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
       lab.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(lab); }
     lab.click(); } catch (e) {} };
-  const tick = ms => { if (navigator.vibrate) navigator.vibrate(ms); else iosTick(); };
+  /* not before the reader has touched the page at all: the browser blocks it then and logs an error (#208) */
+  const may = () => navigator.userActivation ? navigator.userActivation.hasBeenActive : true;
+  const tick = ms => { if (!may()) return; if (navigator.vibrate) navigator.vibrate(ms); else iosTick(); };
   let rampT = [];
   return {
     tap: () => tick(10),                                   // one light, very short tap
     /* growing: taps closer together and (where the phone can) longer, from faint to strong, over ms */
     ramp: ms => { haptic.stop(); const n = 6;
       for (let k = 0; k < n; k++) { const at = ms * (1 - Math.pow(1 - k / n, 1.6)); rampT.push(setTimeout(() => tick(4 + k * 4), at)); } },
-    stop: () => { rampT.forEach(clearTimeout); rampT = []; if (navigator.vibrate) navigator.vibrate(0); },
+    stop: () => { rampT.forEach(clearTimeout); rampT = []; if (navigator.vibrate && may()) navigator.vibrate(0); },
     /* a pattern (phone tricks, 2026-12-19): [buzz, pause, buzz, …] in ms — a knock, a ringing phone. Android: as given;
        iPhone (web): one light tick at the start of each buzz, where the trick works at all */
-    pattern: p => { haptic.last = p; if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} return; }
+    pattern: p => { haptic.last = p; if (!may()) return; if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} return; }
       let at = 0; p.forEach((ms, k) => { if (k % 2 === 0) setTimeout(iosTick, at); at += ms; }); },
   };
 })();
@@ -1054,16 +1077,64 @@ function longPress(el, fn) {
    scroll too) on top of the new one and fades out over it; nothing moves, nothing replays. The tab icon you pressed
    springs back from 0.88 (P2). Reduce motion: a plain cut, as before. */
 let TAB_FADE = false;
+/* #207 (2026-12-19): tabs are kept alive. A tab left is not thrown away: it stays where it was, out of the flow, see-through
+   and untouchable (inert), with its layout and its painted picture kept; tapping its tab again shows it as it was left, and
+   only what changed meanwhile is brought up to date (progress lines). With the CPU 4x slower, building a tab anew cost
+   25-75 ms of script and 15-60 ms of drawing in the tap's frame (75-128 ms frames in the middle of the fade). A tab whose
+   content depends on something that changed meanwhile (language, favourites, subscription, the genre) is built anew, as
+   before; so is a tab left half-way through something (a pull, a row's "Remove" open, the Menu's language list). Looks exactly as before: the tab you leave fades
+   out over the new one in 120 ms, and the one you come to opens at its top. */
+const PANES = {};
+const KEEP = new Set(["home", "fav", "search", "menu"]);
+let NO_KEEP = false;   // this one switch only: the tab being left is not kept (see menu: the Russian letters)
+const paneStamp = t => JSON.stringify([t, LANG, favs(), premium(), t === "home" ? genre : ""]);
+/* the pane's own pieces that live in the app beside it (the owl's eyes, the random reel) carry its name */
+const dropPane = t => { const k = PANES[t]; delete PANES[t]; if (!k) return; k.el.remove(); app.querySelectorAll(`:scope > [data-pane="${t}"]`).forEach(e => e.remove()); };
+/* a tab tap: the kept pane, if it is still true to what it shows; it is then on screen, in the flow, with the id "view" */
+function showKept(t) {
+  const k = PANES[t]; if (!k) return null;
+  if (!TAB_FADE || !k.el.isConnected || k.stamp !== paneStamp(t) || k.ok?.() === false) { dropPane(t); return null; }
+  const v = k.el; v.getAnimations().forEach(a => a.cancel());
+  shell(v); delete PANES[t];                                   // (its pieces beside it stay: they are its own)
+  Object.assign(v.style, { zIndex: k.z, opacity: "", contentVisibility: "" });
+  v.id = "view"; v.removeAttribute("aria-hidden");
+  syncBars(v);
+  return v;
+}
 function shell(content) {
-  const html = `<main class="view ${tab === "menu" ? "menu" : ""}" id="view">${content}</main>
-    <nav class="tabs" aria-label="Sections">${[["home", "Stories"], ["fav", "Favourites"], ["search", "Search"], ["menu", "Menu"]].map(([k, n]) =>
-      `<button id="tab-${k}" data-tab="${k}" aria-label="${n}" ${tab === k ? 'aria-current="page"' : ""}>${ICON[k === "fav" ? "heart" : k]}</button>`).join("")}</nav>`;
-  const old = TAB_FADE && !reduce() && app.querySelector(":scope > main.view#view"); TAB_FADE = false;
+  const fade = TAB_FADE && !reduce(); TAB_FADE = false;
+  const prev = app.querySelector(":scope > main.view#view"), prevTab = prev?.dataset.pane;
   document.querySelectorAll(".tab-ghost").forEach(g => g.remove());
-  if (old?.animate) {
+  const reuse = content instanceof Element ? content : null;
+  let view = reuse;
+  if (!view) { const t = document.createElement("template");
+    t.innerHTML = `<main class="view ${tab === "menu" ? "menu" : ""}" id="view" data-pane="${tab}">${content}</main>`; view = t.content.firstElementChild; }
+  /* the tab bar is made once; only which tab is current changes */
+  let nav = app.querySelector(":scope > nav.tabs");
+  if (!nav) { app.insertAdjacentHTML("beforeend", `<nav class="tabs" aria-label="Sections">${[["home", "Stories"], ["fav", "Favourites"], ["search", "Search"], ["menu", "Menu"]].map(([k, n]) =>
+      `<button id="tab-${k}" data-tab="${k}" aria-label="${n}">${ICON[k === "fav" ? "heart" : k]}</button>`).join("")}</nav>`); nav = app.lastElementChild; }
+  nav.querySelectorAll("[data-tab]").forEach(b => { if (b.dataset.tab === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  const keep = prev && prev !== view && prevTab !== tab && KEEP.has(prevTab) && !NO_KEEP; NO_KEEP = false;
+  let fadeIn = null;
+  if (prev && prev !== view && keep) {
+    /* the tab left is kept where it is (#207), under the new one, which fades in over it in 120 ms (the same picture as the
+       old one fading out on top; but every touch goes to the new one at once); then it goes see-through. Only its z-index and
+       opacity change: nothing in it is restyled or laid out ("inert" or "pointer-events" would restyle every element in it,
+       10-25 ms with the CPU 4x slower; under the open tab it cannot be touched anyway, and VoiceOver skips it) */
+    PANES[prevTab] = { el: prev, stamp: paneStamp(prevTab), z: prev.style.zIndex, ok: prev._canKeep };
+    prev.removeAttribute("id"); prev.setAttribute("aria-hidden", "true"); prev.style.zIndex = 1;
+    const gone = () => { if (prev.id) return; prev.style.opacity = 0;
+      /* it opens at its top next time, as a tab built anew did (scrolled now, while nobody sees it) */
+      [prev, ...prev.querySelectorAll("#results")].forEach(e => { if (e.scrollTop) e.scrollTop = 0; });
+      /* and its rendering is put to sleep: a size change (or a font arriving) lays out only what is on screen, not the kept
+         tabs; shown again, it wakes as it was */
+      prev.style.contentVisibility = "hidden"; };
+    fadeIn = fade && view.animate ? gone : null;
+    if (!fadeIn) gone();
+  } else if (prev && prev !== view && fade && prev.animate) {
     /* the old tab leaves the app's own tree (nothing in the new tab may find or wire it), standing exactly where it
        was, scrolled as it was */
-    const r = old.getBoundingClientRect(), scrolled = [old, ...old.querySelectorAll(".slider, #results, .chips, .lv")].map(e => [e, e.scrollTop, e.scrollLeft]);
+    const old = prev, r = old.getBoundingClientRect(), scrolled = [old, ...old.querySelectorAll(".slider, #results, .chips, .lv")].map(e => [e, e.scrollTop, e.scrollLeft]);
     /* #212: the snapshot is seen for 120 ms and cannot be scrolled — only what is on screen is kept. Moved as it was (a whole
        list of 43 rows, most of them far below the screen), the phone styled and laid out every row of it again in the tap's
        frame. What starts below the bottom of the screen is dropped; what is above it stays, so nothing in sight moves.
@@ -1074,18 +1145,28 @@ function shell(content) {
       else if (c.childElementCount) { const cut = c.scrollHeight > c.clientHeight + 4 && getComputedStyle(c).overflowY !== "visible";   // a list scrolling inside the page: what is below its own edge is not seen either
         if (cut || b.bottom > end + 4) prune(c, cut ? Math.min(end, b.bottom) : end); } } };
     prune(old, Math.min(innerHeight, r.bottom));
-    app.innerHTML = html;
+    clearApp(nav, view);
     drop.forEach(c => c.remove());
     old.removeAttribute("id"); old.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
     old.classList.add("tab-ghost"); old.inert = true; old.setAttribute("aria-hidden", "true");
     Object.assign(old.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
     document.body.appendChild(old);
     scrolled.forEach(([e, t, l]) => { if (t) e.scrollTop = t; if (l) e.scrollLeft = l; });
-    const a = old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "linear", fill: "forwards" });
-    const bye = () => old.remove(); a.onfinish = bye; setTimeout(bye, 400);
-  } else app.innerHTML = html;
+    const an = old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "linear", fill: "forwards" });
+    const bye = () => old.remove(); an.onfinish = bye; setTimeout(bye, 400);
+  }
+  clearApp(nav, view);
+  if (!reuse) app.insertBefore(view, nav);
+  if (fadeIn) view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "linear" }).onfinish = fadeIn;   // (once in the page: an element still in its template has no clock)
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; store.set("tab", tab); TAB_FADE = true; render(); TAB_FADE = false;
     if (!reduce()) document.querySelector(`#tab-${tab} svg`)?.animate?.([{ scale: .88 }, { scale: 1 }], { duration: 220, easing: "cubic-bezier(.3,1.4,.5,1)" }); });
+}
+/* everything of the page that was is taken out of the app, but the tab bar, the view about to show, and the kept tabs
+   (with their own pieces beside them) */
+function clearApp(nav, view) {
+  for (const c of [...app.children]) { if (c === nav || c === view) continue;
+    const p = c.dataset.pane; if (p && PANES[p] && (c === PANES[p].el || c.tagName !== "MAIN")) continue;
+    c.remove(); }
 }
 
 /* Progress on a cover: a thin line along the bottom that fills as you read the story (all parts together) */
@@ -1316,6 +1397,8 @@ function home() {
      the tap's frame; the rest (below the bottom of the screen, unseen) are added in the next frames, a few at a time,
      in the same order. With 43 stories the tap's frame took 67 ms with the CPU 4x slower — every card was made, styled
      and laid out at once. (A page rebuilt where it stood — a language change, a refresh — is still made whole.) */
+  const kept = showKept("home");
+  if (kept) { kept._onShow?.forEach(f => f()); startSlider(); return; }      // (its slider's clock carries on from where it was, as always)
   const first = TAB_FADE && !reduce() ? firstTiles() : Infinity;
   shell(homeContent(first));
   wireHome();
@@ -1535,7 +1618,7 @@ function pullForRandom() {
      everywhere on the phone; a finger pull at an edge is ours (the owl at the top, the reel at the bottom). The two
      never run at once: while the phone is still bouncing (scrolled past an edge) a new touch is left to it, and once a
      pull is ours the phone's scrolling is held off from its very first move — so the page never goes up in jumps. */
-  const rnd = document.createElement("div"); rnd.className = "rnd"; rnd.setAttribute("aria-hidden", "true");
+  const rnd = document.createElement("div"); rnd.className = "rnd"; rnd.setAttribute("aria-hidden", "true"); rnd.dataset.pane = "home";
   rnd.innerHTML = `<div class="slot"><span class="say"></span><div class="reel"><div class="strip"></div></div></div>`;
   app.appendChild(rnd);
   const slot = rnd.querySelector(".slot"), say = rnd.querySelector(".say"), reel = rnd.querySelector(".reel"), strip = rnd.querySelector(".strip");
@@ -1588,6 +1671,7 @@ function pullForRandom() {
   const finish = () => { strip.insertAdjacentHTML("beforeend", rowsHTML(part.rows.slice(part.n))); dealt = part.key; part = null; settled(); void rnd.offsetHeight; };
   const ready = () => { const k = dealKey(); if (part && part.key === k) return finish(); if (k !== dealt) { deal(); dealt = k; } };
   const piece = () => { if (!part || !view.isConnected) return; if (y0 != null) return idle(piece);   // (a finger on the page: later)
+    if (view.id !== "view") return;                                  // (kept unseen while another tab is open: on its return, #207)
     const n = Math.min(part.rows.length, part.n + 15); strip.insertAdjacentHTML("beforeend", rowsHTML(part.rows.slice(part.n, n))); part.n = n;
     if (n < part.rows.length) return idle(piece);
     dealt = part.key; part = null; settled(); };
@@ -1596,7 +1680,9 @@ function pullForRandom() {
   const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 600 }) : setTimeout(f, 200);
   let preGenre = null;
   const ahead = () => { if (genre !== preGenre) pre = false;        // another genre picked: another shelf
-    if (pre || y0 != null || !view.isConnected) return; pre = true; preGenre = genre; idle(() => { if (view.isConnected && y0 == null && !d) readyLater(); }); };
+    if (pre || y0 != null || !view.isConnected || view.id !== "view") return; pre = true; preGenre = genre; idle(() => { if (view.isConnected && view.id === "view" && y0 == null && !d) readyLater(); else pre = false; }); };
+  /* the home page kept while another tab was open (#207) and shown again: the rows still to be made are made now, in idle time */
+  (view._onShow ||= []).push(() => { if (part) idle(piece); else ahead(); });
   const stale = () => { dealt = null; pre = false; setTimeout(ahead, 400); };
   view.addEventListener("scroll", ahead, { passive: true }); setTimeout(ahead, 600);
   const setStrip = o => { const span = list.length * ROW; strip.style.transform = `translateY(${-(((o % span) + span) % span) - span}px)`; };   // rows move up
@@ -1700,7 +1786,7 @@ function pullForRandom() {
     reel.classList.add("chosen");                                  // the chosen one pops forward a little
     await wait(380);
     /* another tab opened while the reel settled: no story page pops up over it (2026-11-11) */
-    if (!view.isConnected) { busy = false; ov = 0; return; }
+    if (!view.isConnected || view.id !== "view") { busy = false; ov = 0; return; }   // (another tab meanwhile: the home page may be kept, unseen, #207)
     /* the page grows out of the chosen row (not out of whatever card the finger started on) */
     const row = [...strip.children].find(r => { const b = r.getBoundingClientRect(), w = reel.getBoundingClientRect(); return b.top >= w.top - 2 && b.bottom <= w.bottom + 2; });
     lastCard = row || null;
@@ -1739,7 +1825,7 @@ window.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") FIN
 function pullToRefresh() {
   const view = document.getElementById("view"), LINE = 64, REST = 76;
   app.style.position = "relative";
-  const eyes = owlEyes(); app.prepend(eyes.el);
+  const eyes = owlEyes(); eyes.el.dataset.pane = "home"; app.prepend(eyes.el);
   /* centre the eyes between the top of the screen and the first line of the page ("Top rated")
      as it stands when pulled down: eyes span 13-326 of the art's 480 height, drawn 74 px wide */
   const centreEyes = () => {
@@ -1751,8 +1837,10 @@ function pullToRefresh() {
     const artH = svg.getBoundingClientRect().width * 187 / 360, eyeMid = artH * (13 + 326) / 2 / 480;
     svg.style.top = ((REST + textTop) / 2 - eyeMid) + "px";
   };
-  view.style.position = "relative"; view.style.zIndex = 1; view.style.background = "var(--bg)";
+  view.style.position = "relative"; view.style.background = "var(--bg)";   // (above the eyes: every open tab is at z-index 2, #207)
   let y0 = null, x0 = 0, d = 0, busy = false, locked = false;
+  /* while it refreshes: the eyes' room on the page, the page's last move, a pull caught on top of the refresh (re) */
+  let room = null, lastMove = 0, re = false, base = 0;
   const show = (d, live) => {
     view.style.transform = d ? `translateY(${d}px)` : "";
     const k = Math.min(1, d / LINE);
@@ -1763,10 +1851,31 @@ function pullToRefresh() {
     if (live) eyes.setLids(1 - k * k);                            // the eyes open as you pull
   };
   /* Works from anywhere, the slider too: a mostly-sideways move is left to the slider, a mostly-down one pulls. */
-  const start = (x, y) => { if (busy || Math.abs(view.scrollTop) > .5) return; y0 = y; x0 = x; d = 0; locked = false; };   // a touch alone changes nothing
+  const start = (x, y) => {
+    /* pulled again while it refreshes, the eyes' room in sight at the top (2026-12-19, the owner: the eyes stayed put up
+       there): as on iPhone, the page and the eyes in it come down together under the finger and spring back; no second refresh */
+    if (busy) { if (room?.isConnected && view.scrollTop <= .5) { y0 = y; x0 = x; locked = false; re = true; } return; }
+    if (Math.abs(view.scrollTop) > .5) return; y0 = y; x0 = x; d = 0; locked = false; re = false; };   // a touch alone changes nothing
+  const repull = (x, raw, e) => {
+    if (!locked) {
+      if (raw >= 2 && raw > 1.5 * Math.abs(x - x0) && GESTURE !== "genre" && e.cancelable) e.preventDefault();
+      if (Math.abs(x - x0) < 6 && Math.abs(raw) < 6) return;
+      if (Math.abs(x - x0) > Math.abs(raw) || raw < 0 || GESTURE === "genre" || view.scrollTop > .5) { y0 = null; re = false; return; }
+      locked = true; GESTURE = "refresh";
+      /* caught wherever their glide has got to (the page and the eyes' opposite shift, see below): nothing jumps */
+      const v = new DOMMatrix(getComputedStyle(view).transform).m42, k = new DOMMatrix(getComputedStyle(eyes.el).transform).m42;
+      view.classList.remove("settle"); eyes.el.classList.remove("settle");
+      base = v; eyes.el.style.transform = k ? `translateY(${k}px)` : "none";
+    }
+    if (e.cancelable) e.preventDefault();
+    lastMove = performance.now();
+    const p = base + 150 * (1 - Math.exp(-Math.max(0, raw) / 170));
+    view.style.transform = p > .05 ? `translateY(${p}px)` : "";
+  };
   const move = (x, y, e) => {
     if (y0 == null) return;
     const raw = y - y0;
+    if (re) return repull(x, raw, e);
     if (!locked) {
       if (raw >= 2 && raw > 1.5 * Math.abs(x - x0) && GESTURE !== "genre" && e.cancelable) e.preventDefault();   // clearly down: the phone's bounce never starts under ours
       if (Math.abs(x - x0) < 6 && Math.abs(raw) < 6) return;
@@ -1781,9 +1890,12 @@ function pullToRefresh() {
   };
   const end = async cancel => {
     if (y0 == null) return; y0 = null;
-    if (!locked) return;
+    if (!locked) { re = false; return; }
     const eat = e => { e.stopPropagation(); e.preventDefault(); };   // the pull is not a tap
     window.addEventListener("click", eat, { capture: true, once: true }); setTimeout(() => window.removeEventListener("click", eat, true), 60);
+    if (re) {                                                      // the pull on top of a refresh: page and eyes spring back up together
+      re = false; view.classList.add("settle"); eyes.el.classList.add("settle"); view.style.transform = ""; eyes.el.style.transform = "none";
+      lastMove = performance.now() + 380; return; }                // (the way back up waits for the spring)
     view.classList.add("settle");
     if (d < LINE || cancel === true) {                             // not far enough (or the phone took the touch, 2026-11-12): eyes shut, page glides back
       const from = 1 - Math.min(1, d / LINE) ** 2;
@@ -1797,27 +1909,30 @@ function pullToRefresh() {
        cut off at its lowered top edge). As on iPhone, the eyes' room becomes the first thing ON the page: swipe up and
        the phone scrolls the page as always, the eyes go up and away with it, nothing is squeezed. */
     const cs = getComputedStyle(view), pad = parseFloat(cs.paddingTop) || 0, gap = parseFloat(cs.rowGap) || 0;
-    const room = document.createElement("div"); room.className = "ptr-room"; room.setAttribute("aria-hidden", "true");
+    room = document.createElement("div"); room.className = "ptr-room"; room.setAttribute("aria-hidden", "true");
     room.style.cssText = `height:${REST}px;margin:${-pad}px 0 ${pad - gap}px`;
-    let hosted = false;
     /* where the page is, every frame, for as long as it refreshes (see "still" below) */
-    let lastMove = performance.now(), lastTop = view.scrollTop, watching = true;
-    const moving = () => { lastMove = performance.now(); }; view.addEventListener("scroll", moving, { passive: true });
-    const watch = () => { if (!watching || !view.isConnected) return; const st = view.scrollTop; if (st !== lastTop) { lastTop = st; moving(); } requestAnimationFrame(watch); }; requestAnimationFrame(watch);
-    /* the eyes move into their room without moving on screen */
-    const host = () => { if (hosted || !room.isConnected) return; hosted = true; view.removeEventListener("scroll", follow);
-      const a = eyes.el.getBoundingClientRect().top; eyes.el.classList.remove("settle"); room.append(eyes.el);
-      Object.assign(eyes.el.style, { transform: "none", top: "0px", zIndex: "" });
-      eyes.el.style.top = (a - eyes.el.getBoundingClientRect().top) + "px"; };
-    const follow = () => { if (!hosted) eyes.el.style.transform = `translateY(${-view.scrollTop}px)`; };
+    lastMove = performance.now(); let lastTop = view.scrollTop, watching = true, ended = false, shut = false, gliding = false;
+    const moving = () => { lastMove = Math.max(lastMove, performance.now()); }; view.addEventListener("scroll", moving, { passive: true });
+    /* the refresh is over but the page is in the reader's hands (a finger on it, or still gliding from a flick): the eyes
+       shut there and then, as iPhone's spinner goes when its refresh ends — they never stare from the top of a page being
+       handled (2026-12-19, the owner). The empty room goes up as soon as the page is let be. */
+    const watch = () => { if (!watching || !view.isConnected) return; const st = view.scrollTop; if (st !== lastTop) { lastTop = st; if (!gliding) moving(); }
+      if (ended && !shut && !gliding && (FINGERS || performance.now() - lastMove < 140)) { shut = true; tween(200, easeOut, t => eyes.setLids(t)); }
+      requestAnimationFrame(watch); }; requestAnimationFrame(watch);
     view.classList.remove("settle"); eyes.el.classList.remove("settle");
     view.prepend(room); view.style.transform = `translateY(${d - REST}px)`;   // exactly where the finger left it
-    if (d <= REST) host();                                         // the eyes ride up to their place with the page
-    else {                                                         // pulled lower than the eyes go: they wait in their place while the page glides up to them
-      eyes.el.style.transform = "translateY(0px)"; eyes.el.style.zIndex = 2;
-      view.addEventListener("scroll", follow, { passive: true });  // (a swipe up within this 0.38 s: they go with the page)
-      setTimeout(host, 400); }
-    void view.offsetWidth; view.classList.add("settle"); view.style.transform = ""; d = REST;
+    /* The eyes go into their room on the page at once, without moving on screen, so every scroll, flick or pull carries
+       them with the stories (2026-12-19, the owner: a quick swipe up and back down left the eyes stuck at the top — up to
+       now, pulled lower than the eyes go, they waited 0.4 s outside the page, following its scroll by script, a step late).
+       Pulled lower than the eyes go, they are held where they blink by an equal and opposite shift that glides away on the
+       page's own curve, in the same frame: on screen they wait while the page comes up to them, as before. */
+    const a = eyes.el.getBoundingClientRect().top; room.append(eyes.el);
+    Object.assign(eyes.el.style, { transform: "none", top: "0px", zIndex: "" });
+    const over = Math.max(0, d - REST);
+    eyes.el.style.top = (a - eyes.el.getBoundingClientRect().top + over) + "px";
+    eyes.el.style.transform = over ? `translateY(${-over}px)` : "none";
+    void view.offsetWidth; view.classList.add("settle"); eyes.el.classList.add("settle"); view.style.transform = ""; eyes.el.style.transform = "none"; d = REST;
     /* reload now, in the background of the animation */
     const loaded = reloadStories();
     let from = lidNow;
@@ -1825,7 +1940,7 @@ function pullToRefresh() {
     await eyes.open(from);
     await wait(380);
     /* another tab opened meanwhile: the old page is gone, nothing is redrawn or wired into the new one (2026-11-11) */
-    await eyes.blink(loaded, () => { if (view.isConnected) refreshHome(view); });
+    await eyes.blink(loaded, () => { if (view.isConnected) refreshHome(view); }); ended = true;
     await wait(500);
     /* (the slider was started anew by the redraw itself; started a second time here it jumped back under a finger
        already turning it, 2026-11-11) */
@@ -1846,12 +1961,14 @@ function pullToRefresh() {
       return 3 * u * (1 - u) * (1 - u) * .72 + 3 * u * u * (1 - u) + u * u * u; };   // cubic-bezier(.32,.72,0,1)
     let seen = 0;
     for (;;) {
-      await still(); host();
+      await still();
       if (!view.isConnected) break;
       const sT = view.scrollTop; if (sT >= REST - .5) break;
       if (view.scrollHeight - view.clientHeight < REST) { seen = REST - Math.max(0, sT); break; }   // a page too short to scroll that far (a genre with two stories): see below
+      gliding = true;
       const t0 = performance.now(), done = await new Promise(r => { const f = now => { if (FINGERS || !view.isConnected) return r(false);
         const q = Math.min(1, (now - t0) / 380); view.scrollTop = sT + (REST - sT) * curve(q); q < 1 ? requestAnimationFrame(f) : r(true); }; requestAnimationFrame(f); });
+      gliding = false; lastTop = view.scrollTop;
       if (done) break;
     }
     watching = false; view.removeEventListener("scroll", moving);
@@ -1872,7 +1989,10 @@ function pullToRefresh() {
   view.addEventListener("touchend", e => { if (!e.touches.length) end(); }); view.addEventListener("touchcancel", () => end(true));
   LIFTS.refresh = cancel => end(cancel === true ? true : undefined);   // the last finger lifted somewhere else (the tab bar): the pull ends all the same (#175)
   view.addEventListener("mousedown", e => start(e.clientX, e.clientY));
-  window.onmousemove = e => move(e.clientX, e.clientY, e); window.onmouseup = end;
+  const mouse = () => { window.onmousemove = e => move(e.clientX, e.clientY, e); window.onmouseup = end; }; mouse();
+  /* kept while another tab is open (#207): shown again, it takes the mouse back; a pull still going on (or its room still
+     on the page) makes it be built anew instead */
+  (view._onShow ||= []).push(mouse); view._canKeep = () => !PULLING && !busy && !view.querySelector(".ptr-room");
 }
 
 /* Featured slider: swipe by hand or let it turn every 4 s; touching it does not stop it. */
@@ -2109,6 +2229,7 @@ function startSlider() {
 }
 
 function favourites() {
+  if (showKept("fav")) return;
   const f = favs(), list = STORIES.filter(s => f.includes(s.id));
   if (!list.length) return shell(`<div class="empty"><svg viewBox="-22 -2 132 112" aria-hidden="true"><defs><filter id="lift" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".35"/></filter></defs><rect x="0" y="20" width="40" height="40" rx="8" fill="#5f5b7d"/><rect x="0" y="68" width="40" height="40" rx="8" fill="#5f5b7d"/><rect x="48" y="68" width="40" height="40" rx="8" fill="#5f5b7d"/><g class="held"><g filter="url(#lift)"><rect class="sq" x="48" y="4.00" width="56.00" height="56.00" rx="10.3"/></g><g class="hb"><circle cx="91.17" cy="16.83" r="9.74" fill="#7b57c9"/><g transform="translate(85.92 11.37) scale(0.437)"><path class="hf" fill="#fff" d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/><path class="hs" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></g></g></g></svg><b>${tr("emptyT")}</b><span>${tr("emptyS")}</span></div>`);
   const groups = Object.keys(GENRES).filter(g => g !== "all" && list.some(s => s.genre === g));
@@ -2201,6 +2322,7 @@ function favourites() {
     openTapAt(e); preview(b.dataset.open); });
   app.querySelectorAll("[data-remove]").forEach(b => b.onclick = () => removeRow(b.closest(".row-card")));
   rubberBand(app.querySelector("#view"));
+  app.querySelector("#view")._canKeep = () => !cards.some(c => c._x || c._removing);   // (a row left open or on its way out: built anew, #207)
 }
 /* The Search list's rubber band for a whole page (Favourites, 2026-11-09): however few stories, the page (headings
    too) can be pulled down at its top or up at its end, stiffer the further you pull; let go and a critically damped
@@ -2307,6 +2429,7 @@ function searchStories(q) {
 }
 
 function search() {
+  if (showKept("search")) return;
   const row = s => `<button class="item" id="i-${s.id}" data-id="${s.id}"><span class="thumb">${cover(s)}${tileProgress(s)}</span><div><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${padMark(s)}</small></div></button>`;
   shell(`<div class="sbar${query ? " active" : ""}"><label class="search">${ICON.search}<input id="q" type="search" placeholder="${tr("search")}" value="${esc(query)}" autocomplete="off"></label><button class="s-cancel" id="s-cancel" tabindex="-1">${tr("cancel")}</button></div>
     <section class="fear${query ? " gone out" : ""}" id="fear" aria-label="How scary">
@@ -2321,10 +2444,14 @@ function search() {
      a short list by itself, the same rubber band is done here; no scroll bar ever shows. */
   const sv = document.getElementById("view");
   sv.classList.add("s-tab");
+  /* the size is written only when it really changes, and a change of the list's own size is answered in the next frame:
+     written inside the size watcher it made Safari log "ResizeObserver loop completed with undelivered notifications" (#211) */
   const fit = () => { const inner = results.firstElementChild; if (!inner) return;
-    inner.style.minHeight = results.querySelector("[data-id]") ? (results.clientHeight - parseFloat(getComputedStyle(results).paddingBottom) + 1) + "px" : ""; };
+    const h = results.querySelector("[data-id]") ? (results.clientHeight - parseFloat(getComputedStyle(results).paddingBottom) + 1) + "px" : "";
+    if (inner.style.minHeight !== h) inner.style.minHeight = h; };
   new MutationObserver(fit).observe(results, { childList: true });
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(results);
+  let fitF = 0;
+  if (window.ResizeObserver) new ResizeObserver(() => { cancelAnimationFrame(fitF); fitF = requestAnimationFrame(fit); }).observe(results);
   /* the rubber band: the further you pull, the stiffer it gets; let go and a critically damped spring brings
      the list home from the finger's own speed, frame by frame (no CSS transition to skip or snap). Grab it
      again on the way back and it carries on from where it is. */
@@ -2450,10 +2577,15 @@ function search() {
 }
 
 function menu() {
+  if (showKept("menu")) return;
   /* the Russian letters of the app's fonts come only when first needed: get them now, before a language is picked,
      so the menu and the slider titles do not jump when they arrive (2026-11-11) */
   if (!menu._ru) { menu._ru = true;                                                                // (asked for once, not at every opening of the menu)
-    document.fonts?.forEach(f => { if (f.status === "unloaded" && /U\+400-45F/i.test(f.unicodeRange)) f.load().catch(() => {}); }); }
+    const ru = []; document.fonts?.forEach(f => { if (f.status === "unloaded" && /U\+400-45F/i.test(f.unicodeRange)) ru.push(f); });
+    /* each face that arrives lays the whole document out again: the tabs kept alive are let go this once, so only the
+       Menu is laid out (with Home kept, 4-5 frames of 50 ms at the first visit; #207) */
+    if (ru.length) { for (const t in PANES) dropPane(t); NO_KEEP = true; }
+    ru.forEach(f => f.load().catch(() => {})); }
   /* five tiles (2026-11-23): Subscription across the top, then 2 × 2; Language turns the same five places into the five
      languages (English across the top): the words evaporate and the languages appear where they stood; the current one
      carries a purple outline and a tick; the back arrow beside the title brings the menu back the same way. A tap on a
@@ -2509,6 +2641,7 @@ function menu() {
       least = Math.min(least, f); });
     rows.forEach(b => { b.querySelector(".m-t").style.fontSize = least < 16 ? least + "px" : ""; }); };
   fill();
+  app.querySelector("#view")._canKeep = () => mode === "menu" && !busy;   // (left in the language list: built anew, at the menu, as before, #207)
   /* menu ⇄ languages (2026-11-09): the words fade out where they stand (0.3 s) and the others fade in in the very
      same places (0.3 s); nothing moves. Back: the arrow, or a swipe from left to right anywhere on the page —
      the words do not follow the finger, the swipe just starts the same change */
@@ -3166,7 +3299,8 @@ function wire(sheet, s) {
     /* the parts may still be settling into their row when the page opens (and on resize): keep the frame on
        the selected part whenever the row changes size */
     const home = () => { if (p0 == null && box.isConnected) put(cells()[Math.max(0, parts.findIndex(b => +b.dataset.ep === sel))].c); };
-    if (window.ResizeObserver) new ResizeObserver(home).observe(box); else addEventListener("resize", home);
+    let homeF = 0;   // (answered in the next frame, not inside the size watcher itself: #211)
+    if (window.ResizeObserver) new ResizeObserver(() => { cancelAnimationFrame(homeF); homeF = requestAnimationFrame(home); }).observe(box); else addEventListener("resize", home);
     requestAnimationFrame(() => requestAnimationFrame(home));
   }
   /* Two swipes close the page (besides the cross): left to right (anywhere, mostly sideways), and down
@@ -3231,7 +3365,10 @@ function refresh() {
   if (v2) v2.scrollTop = y; if (s2) s2.scrollLeft = x; if (r2) r2.scrollTop = ry;
 }
 
-function render() { cancelAnimationFrame(slideTimer); ({ menu, home, fav: favourites, search }[tab] || home)(); }
+function render() { cancelAnimationFrame(slideTimer);
+  /* a kept tab of the same name is dropped when this tab is built anew (a language change, a refresh underneath) */
+  if (!TAB_FADE && PANES[tab]) dropPane(tab);
+  ({ menu, home, fav: favourites, search }[tab] || home)(); }
 
 /* ---------- Chat: slides in from the right over the sheet, slides back out. ---------- */
 /* Free readers get a number of taps (one per message); subscribers read without limit. In the web preview
@@ -3749,6 +3886,25 @@ function openStory(id, epIndex, opt) {
   let fadeK = -1; const topFade = () => { const k = Math.round(Math.min(1, Math.max(0, log.scrollTop / 24)) * 20) / 20; if (k === fadeK) return; fadeK = k;
     log.classList.toggle("fade", k > 0); log.style.setProperty("--fade", k); };
   log.addEventListener("scroll", topFade, { passive: true });
+  /* the phone turned (or the window changed width): Safari has no scroll anchoring, so the conversation stayed at the
+     scroll it had in landscape — 400 px above its end, and the next messages came in out of sight (BUGS 241). Now the
+     chat remembers, as it scrolls and as messages come, whether it stood at its end and how much of the room kept after
+     a choice (the strut, #173) was still empty; when its size changes, the room is set to that same empty space under
+     the (now re-wrapped) messages and a chat that stood at its end is put back at its end. The same in every browser. */
+  const contentEnd = () => { let e = log.lastElementChild; while (e && e.classList.contains("strut")) e = e.previousElementSibling; return e ? e.offsetTop + e.offsetHeight : 0; };
+  const padB = () => parseFloat(getComputedStyle(log).paddingBottom) || 0;
+  let pinMemo = { at: true, free: 0 }, w0 = -1, ih0 = innerHeight;
+  /* (a scroll that comes between the size change and its check — the browser trimming the scroll, or a scroll set just
+     before the turn — tells nothing of where the reader stood: it is not remembered) */
+  const remember = how => { if (w0 >= 0 && (log.clientWidth !== w0 || innerHeight !== ih0)) return;
+    const sn = log.querySelector(":scope > .strut");                  // remember(false): a message came, the scroll follows it on its own
+    pinMemo = { at: how === false ? pinMemo.at : natural() - log.scrollTop < 8 || gliding, free: sn ? Math.max(0, sn.offsetHeight - padB() - contentEnd()) : 0 }; };
+  log.addEventListener("scroll", remember, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(() => { const w = log.clientWidth, ih = innerHeight;
+    if (w0 < 0 || (w === w0 && ih === ih0)) { w0 = w; ih0 = ih; return; } w0 = w; ih0 = ih;
+    const sn = log.querySelector(":scope > .strut"); if (sn) sn.style.height = contentEnd() + padB() + pinMemo.free + "px";
+    if (pinMemo.at) { cancelAnimationFrame(glideRaf); gliding = false; log.scrollTop = natural(); }
+    remember(); }).observe(log);
   /* the wallpaper: interactive parts show the whole story's doodles plus those of the endings still in reach */
   const wallCfg = base.wallpaperEndings ? { common: base.wallpaper, endings: base.wallpaperEndings } : ep.wallpaper;
   const inReach = () => path && base.wallpaperEndings ? new Set(["*", ...endingsFrom(base.nodes, path.at(-1))]) : null;
@@ -3953,7 +4109,7 @@ function openStory(id, epIndex, opt) {
       const gone = () => { d.classList.add("was"); d.querySelector(".t").setAttribute("aria-hidden", "true"); };
       if (fresh) setTimeout(gone, (m.deleted === true ? 2.5 : m.deleted) * 1000); else gone(); }
     else d.textContent = m.text;
-    place(d, m); log.appendChild(d); if (fresh) { if (fromTyping) morph(d, fromTyping); else inflate(d, room); } room = 0; fromTyping = null;
+    place(d, m); log.appendChild(d); if (fresh) { if (fromTyping) morph(d, fromTyping); else inflate(d, room); remember(false); } room = 0; fromTyping = null;
   };
   for (let k = 0; k < st.i; k++) add(ep.messages[k]);              // messages already read are simply there
   /* #214: of a long conversation read before, only its end can be on the screen when the chat opens (it opens at the last
@@ -4297,7 +4453,7 @@ function openStory(id, epIndex, opt) {
         if (sec >= (m.dur || 3) && !t.classList.contains("sending")) { t.classList.add("sending"); status.textContent = tr("sending"); }   // recorded: about a second to send
       }, 250);
     }
-    place(t, m); log.appendChild(t); inflate(t); glideDown();
+    place(t, m); log.appendChild(t); inflate(t); glideDown(); remember(false);
     /* a silence (phone tricks): "typing…" for 1.4 s — then the dots go (0.2 s) and nothing comes, for as many seconds as
        the story says; taps do not hurry it. Nothing moves when the dots go: the room they took is kept (the same strut as
        after an answer, #173), and the next message comes into it. */
