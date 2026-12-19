@@ -350,6 +350,10 @@
      "text": "I think so."
     },
     {
+     "from": "Aaron",
+     "text": "The grass is dead in a square. Like somebody filled it back in."
+    },
+    {
      "from": "Jenna",
      "text": "Dig it up."
     },
@@ -828,6 +832,10 @@
        "text": "I think so."
       },
       {
+       "from": "Aaron",
+       "text": "The grass is dead in a square. Like somebody filled it back in."
+      },
+      {
        "from": "Jenna",
        "text": "Dig it up."
       },
@@ -976,6 +984,10 @@
        "text": "Still here. He got really quiet."
       },
       {
+       "from": "Jenna",
+       "text": "He’s on the left. Right next to me."
+      },
+      {
        "from": "Aaron",
        "text": "That car in the lot. That's his, isn't it."
       },
@@ -994,8 +1006,8 @@
        "next": "take_me"
       },
       {
-       "text": "If Nate's under here, I'm digging him out.",
-       "next": "loose_soil"
+       "text": "I’m not opening anything. I’m calling Nate’s mom from the car.",
+       "next": "wrong_number"
       }
      ]
     },
@@ -1043,7 +1055,7 @@
       },
       {
        "from": "Aaron",
-       "text": "\"Survived by her parents and her boyfriend, Nate Ortiz.\""
+       "text": "\"Survived by her parents and her boyfriend, Nate Calloway.\""
       },
       {
        "from": "Aaron",
@@ -1117,12 +1129,12 @@
       },
       {
        "from": "Jenna",
-       "text": "Hurry. Before it gets light."
+       "text": "Hurry. When it gets light, they’ll make you leave."
       }
      ],
      "choices": [
       {
-       "text": "Okay. I'm digging. Just till I find him.",
+       "text": "I’m not sending his mom a picture of a shoe. I dig till I’m sure it’s him.",
        "next": "loose_soil"
       },
       {
@@ -1151,7 +1163,7 @@
       },
       {
        "from": "Aaron",
-       "text": "Tell me where Nate is. His mom needs to know."
+       "text": "Is Nate really out there? His mom needs to know."
       },
       {
        "from": "Jenna",
@@ -1159,7 +1171,7 @@
       },
       {
        "from": "Jenna",
-       "text": "Then I'll tell you where Nate is."
+       "text": "Then you can tell her yourself."
       },
       {
        "from": "Aaron",
@@ -1256,6 +1268,10 @@
     },
     "take_me": {
      "messages": [
+      {
+       "from": "Aaron",
+       "text": "Took me till almost four. The sides held."
+      },
       {
        "from": "Aaron",
        "text": "It's open."
@@ -1364,6 +1380,10 @@
       },
       {
        "from": "Aaron",
+       "text": "The guy read me the stone. Two years, Jenna. You were 19."
+      },
+      {
+       "from": "Aaron",
        "text": "They found him this morning. Right next to you, under the loose part."
       },
       {
@@ -1396,7 +1416,7 @@
       },
       {
        "from": "Aaron",
-       "text": "Three nights now. Nothing. I think it's over."
+       "text": "Nate’s funeral was Saturday. They put him right next to you."
       },
       {
        "from": "Jenna",

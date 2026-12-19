@@ -350,6 +350,10 @@
      "text": "Je crois."
     },
     {
+     "from": "Aaron",
+     "text": "L'herbe est morte sur un carré. Comme si quelqu'un l'avait rebouché."
+    },
+    {
      "from": "Jenna",
      "text": "Creuse."
     },
@@ -828,6 +832,10 @@
        "text": "Je crois."
       },
       {
+       "from": "Aaron",
+       "text": "L'herbe est morte sur un carré. Comme si quelqu'un l'avait rebouché."
+      },
+      {
        "from": "Jenna",
        "text": "Creuse."
       },
@@ -976,6 +984,10 @@
        "text": "Toujours là. Il est devenu tout silencieux."
       },
       {
+       "from": "Jenna",
+       "text": "Il est à gauche. Juste à côté de moi."
+      },
+      {
        "from": "Aaron",
        "text": "La voiture sur le parking. C'est la sienne, hein."
       },
@@ -994,8 +1006,8 @@
        "next": "take_me"
       },
       {
-       "text": "Si Nate est là-dessous, je le sors de là.",
-       "next": "loose_soil"
+       "text": "Je n'ouvre rien du tout. J'appelle la mère de Nate depuis la voiture.",
+       "next": "wrong_number"
       }
      ]
     },
@@ -1043,7 +1055,7 @@
       },
       {
        "from": "Aaron",
-       "text": "« Elle laisse ses parents et son petit ami, Nate Ortiz. »"
+       "text": "« Elle laisse ses parents et son petit ami, Nate Calloway. »"
       },
       {
        "from": "Aaron",
@@ -1117,12 +1129,12 @@
       },
       {
        "from": "Jenna",
-       "text": "Dépêche-toi. Avant qu'il fasse jour."
+       "text": "Dépêche-toi. Quand il fera jour, ils te feront partir."
       }
      ],
      "choices": [
       {
-       "text": "D'accord. Je creuse. Juste jusqu'à ce que je le trouve.",
+       "text": "Je ne vais pas envoyer à sa mère la photo d'une chaussure. Je creuse jusqu'à être sûr que c'est lui.",
        "next": "loose_soil"
       },
       {
@@ -1151,7 +1163,7 @@
       },
       {
        "from": "Aaron",
-       "text": "Dis-moi où est Nate. Sa mère a besoin de savoir."
+       "text": "Nate est vraiment là-bas ? Sa mère a besoin de savoir."
       },
       {
        "from": "Jenna",
@@ -1159,7 +1171,7 @@
       },
       {
        "from": "Jenna",
-       "text": "Et je te dirai où est Nate."
+       "text": "Et tu pourras le lui dire toi-même."
       },
       {
        "from": "Aaron",
@@ -1256,6 +1268,10 @@
     },
     "take_me": {
      "messages": [
+      {
+       "from": "Aaron",
+       "text": "Ça m'a pris jusqu'à presque quatre heures. Les parois ont tenu."
+      },
       {
        "from": "Aaron",
        "text": "C'est ouvert."
@@ -1364,6 +1380,10 @@
       },
       {
        "from": "Aaron",
+       "text": "Le type m'a lu la pierre tombale. Deux ans, Jenna. Tu avais 19 ans."
+      },
+      {
+       "from": "Aaron",
        "text": "Ils l'ont trouvé ce matin. Juste à côté de toi, sous la terre meuble."
       },
       {
@@ -1396,7 +1416,7 @@
       },
       {
        "from": "Aaron",
-       "text": "Trois nuits maintenant. Rien. Je crois que c'est fini."
+       "text": "L'enterrement de Nate, c'était samedi. Ils l'ont mis juste à côté de toi."
       },
       {
        "from": "Jenna",

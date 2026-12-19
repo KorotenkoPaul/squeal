@@ -350,6 +350,10 @@
      "text": "Ich glaube schon."
     },
     {
+     "from": "Aaron",
+     "text": "Das Gras ist in einem Viereck tot. Als hätte jemand es wieder zugeschüttet."
+    },
+    {
      "from": "Jenna",
      "text": "Grab es auf."
     },
@@ -828,6 +832,10 @@
        "text": "Ich glaube schon."
       },
       {
+       "from": "Aaron",
+       "text": "Das Gras ist in einem Viereck tot. Als hätte jemand es wieder zugeschüttet."
+      },
+      {
        "from": "Jenna",
        "text": "Grab es auf."
       },
@@ -976,6 +984,10 @@
        "text": "Immer noch hier. Er ist ganz still geworden."
       },
       {
+       "from": "Jenna",
+       "text": "Er ist links. Direkt neben mir."
+      },
+      {
        "from": "Aaron",
        "text": "Das Auto auf dem Parkplatz. Das ist seins, oder."
       },
@@ -994,8 +1006,8 @@
        "next": "take_me"
       },
       {
-       "text": "Wenn Nate hier unten ist, grabe ich ihn aus.",
-       "next": "loose_soil"
+       "text": "Ich mache gar nichts auf. Ich rufe Nates Mutter vom Auto aus an.",
+       "next": "wrong_number"
       }
      ]
     },
@@ -1043,7 +1055,7 @@
       },
       {
        "from": "Aaron",
-       "text": "„Sie hinterlässt ihre Eltern und ihren Freund Nate Ortiz.“"
+       "text": "„Sie hinterlässt ihre Eltern und ihren Freund Nate Calloway.“"
       },
       {
        "from": "Aaron",
@@ -1117,12 +1129,12 @@
       },
       {
        "from": "Jenna",
-       "text": "Beeil dich. Bevor es hell wird."
+       "text": "Beeil dich. Wenn es hell wird, schicken sie dich weg."
       }
      ],
      "choices": [
       {
-       "text": "Okay. Ich grabe. Nur bis ich ihn finde.",
+       "text": "Ich schicke seiner Mutter doch kein Foto von einem Schuh. Ich grabe, bis ich sicher bin, dass er es ist.",
        "next": "loose_soil"
       },
       {
@@ -1151,7 +1163,7 @@
       },
       {
        "from": "Aaron",
-       "text": "Sag mir, wo Nate ist. Seine Mutter muss es wissen."
+       "text": "Ist Nate wirklich da draußen? Seine Mutter muss es wissen."
       },
       {
        "from": "Jenna",
@@ -1159,7 +1171,7 @@
       },
       {
        "from": "Jenna",
-       "text": "Dann sag ich dir, wo Nate ist."
+       "text": "Dann kannst du es ihr selbst sagen."
       },
       {
        "from": "Aaron",
@@ -1256,6 +1268,10 @@
     },
     "take_me": {
      "messages": [
+      {
+       "from": "Aaron",
+       "text": "Hat bis fast vier gedauert. Die Wände haben gehalten."
+      },
       {
        "from": "Aaron",
        "text": "Er ist offen."
@@ -1364,6 +1380,10 @@
       },
       {
        "from": "Aaron",
+       "text": "Der Mann hat mir den Grabstein vorgelesen. Zwei Jahre, Jenna. Du warst 19."
+      },
+      {
+       "from": "Aaron",
        "text": "Sie haben ihn heute Morgen gefunden. Direkt neben dir, unter der lockeren Erde."
       },
       {
@@ -1396,7 +1416,7 @@
       },
       {
        "from": "Aaron",
-       "text": "Drei Nächte jetzt. Nichts. Ich glaube, es ist vorbei."
+       "text": "Nates Beerdigung war am Samstag. Sie haben ihn direkt neben dich gelegt."
       },
       {
        "from": "Jenna",

@@ -1,12 +1,12 @@
 # Slice — remake as interactive (Rich Samuels, original text kept as the spine)
 
 Genre thriller, fear 4. Reader = **Colin** (right, late-night supermarket). Left = **Unknown**. Description and prologue unchanged.
-Original 77 messages are all kept; the original path is `start → checkout → lot → off_bone`. Paths: 78–87 messages.
+Original 77 messages are all kept; the original path is `start → checkout → lot → off_bone`. Paths: 79–87 messages.
 
 ## Threat rules (stated before the choices)
 - He only strikes when Colin is alone and nobody can see: not in the store, not at the crowded gas station, "it's a dark parking lot", "somebody will see" (original lines).
 - He has watched Colin for weeks: knows Tom and Alan (original), and in `start` adds "On Thursdays, Tom shoots pool and Alan works till close" — so home is empty tonight.
-- The lot lights are off (original). In `wait_inside`: the cart guy runs the light switch and has been outside all night, and the lights are still off. Red herring balancing it: the cashier knows Colin's name from his card (original card line). Unknown asks "Which one, though?"
+- The lot lights are off (original). In `wait_inside`: the cart guy runs the light switch and is in and out with carts all night, and the lights are still off. Red herring balancing it: the cashier knows Colin's name from his card (original card line). Unknown asks "Which one, though?"
 - Why texting: Colin is texting the stranger himself; Tom and Alan don't pick up (Thursday).
 
 ## Choices map
@@ -33,3 +33,10 @@ Original 77 messages are all kept; the original path is `start → checkout → 
 No added gore (the "off the bone" lines are original). No police clock, nobody official trusts him.
 Wallpaper: shared cart, moon, phone, clock; endings — off_bone: car, apple; nobody_home: house, key; walk_out: bulb, question; see: people, lamp.
 Place for a "phone trick" later: the buzz in the cart guy's pocket (`walk_out`) could be a vibration effect.
+
+## Round 2 (2026-12-19, after critic review 7.5)
+- `call_tom`: added "You already paid, by the way. Card again. Bad habit." (grounds "The cashier knows your name" on this route); lights line → "Have you looked outside? Nobody turned on the lot lights."; added "What about the cops? You said you were calling them." / "And tell them what? Some guy hates the produce?"
+- `wait_inside`: cart guy → "In and out with carts all night." (he could see aisle 4 and the lot, so the clue holds).
+- `drive_home`: added "Walking out right behind a lady with two kids. Sticking next to them." (why he survives the dark lot; "Not bad." reads as respect).
+- `see`: opens with Colin "I’m not alone. There are people all around me." (works from both the cashier and pool hall routes).
+- New/changed English lines use ’. All 5 languages updated; longest path unchanged (87).
