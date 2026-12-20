@@ -748,9 +748,22 @@ img.broke { display: none; }
 
 <div class="app boot" id="app"></div>
 
+<!--STORIES-->
 <script>
-const STORIES_ALL = /*STORIES*/{};
+/* #258: the stories of each language lie in the page as text (build.py: <script type="application/json" id="st-xx">),
+   and only the language the app speaks is read into memory (setLang). Before, all 75 stories in all 5 languages were
+   live objects, and the browser's full clean-up of memory took one frame of 100-130 ms (#252). STORIES_ALL.de reads a
+   language anew on every use and keeps nothing — it is for setLang, the start-up below and the tests; never hold it. */
+const STORIES_ALL = {};
+for (const el of document.querySelectorAll('script[type="application/json"][id^="st-"]'))
+  Object.defineProperty(STORIES_ALL, el.id.slice(3), { enumerable: true, get() { try { return JSON.parse(el.textContent); } catch { return null; } } });
 const STORIES = [];
+/* what the app needs from the English originals whatever language it speaks: the order of the stories, each one's
+   English title (the search finds by it too) and its cover's colour. Read once at the start; the English stories
+   themselves stay in memory only while the app speaks English. */
+const EN = { ids: [], title: {}, tint: {} };
+let EN_FIRST = STORIES_ALL.en || [];                  // the start-up's own reading of English: setLang uses it once, then lets it go
+for (const s of EN_FIRST) { EN.ids.push(s.id); EN.title[s.id] = s.title; if (s.tint) EN.tint[s.id] = s.tint; }
 const GENRES = { all: "All", horror: "Horror", thriller: "Thriller", romance: "Romance" };
 const store = {
   /* a saved value of the wrong kind (a list where a number was expected, and so on: an old version, a broken save)
@@ -831,8 +844,12 @@ const tr = (k, v = {}) => String((UI[LANG] && UI[LANG][k]) ?? UI.en[k]).replace(
    STORIES sees the change); a story not yet translated falls back to English */
 function setLang(l) {
   LANG = UI[l] ? l : "en";
-  const pick = STORIES_ALL[LANG] || STORIES_ALL.en, byId = Object.fromEntries((pick || []).map(s => [s.id, s]));
-  STORIES.splice(0, STORIES.length, ...STORIES_ALL.en.map(s => byId[s.id] || s));
+  /* #258: only this language is read into memory; the one before is let go with the splice below. English is read
+     too only when this language lacks a story (and only those stories are kept from it) */
+  const first = EN_FIRST; EN_FIRST = null;
+  const pick = (LANG === "en" ? first : null) || STORIES_ALL[LANG] || first || STORIES_ALL.en || [], byId = Object.fromEntries(pick.map(s => [s.id, s]));
+  if (EN.ids.some(id => !byId[id])) for (const s of first || STORIES_ALL.en || []) byId[s.id] ||= s;
+  STORIES.splice(0, STORIES.length, ...EN.ids.map(id => byId[id]).filter(Boolean));
   Object.assign(GENRES, { all: tr("all"), horror: tr("horror"), thriller: tr("thriller"), romance: tr("romance") });
   FEAR.splice(0, FEAR.length, ...trA("fear"));
   document.documentElement.lang = LANG;
@@ -857,7 +874,7 @@ const DECODED = new Set();                            // cover pictures already 
    build.py: the picture's average, at most 25 % light), and a photo not yet decoded starts invisible and fades in over
    180 ms once it is. A photo already decoded (seen before, or prepared ahead, P15) is simply there. The story page
    never waits for its photo: the colour fills its top meanwhile. */
-document.head.insertAdjacentHTML("beforeend", `<style>${(STORIES_ALL.en || []).filter(s => s.tint).map(s => `[data-id="${s.id}"],[data-tint="${s.id}"]{--tint:${s.tint}}`).join("")}</style>`);
+document.head.insertAdjacentHTML("beforeend", `<style>${Object.entries(EN.tint).map(([id, t]) => `[data-id="${id}"],[data-tint="${id}"]{--tint:${t}}`).join("")}</style>`);
 function coverShown(im) {
   const src = im.getAttribute("src"), go = () => { DECODED.add(src); im.classList.remove("ld"); };
   if (im.decode) im.decode().then(go, go); else go();
@@ -971,7 +988,7 @@ function cover(story) {
    lettering, in this order (the featured one always first); no counts, no rating. In the app the same list can come
    from the server. Change the five here. */
 const SLIDES = ["two-knocks", "pull-to-the-right", "sublet", "unwanted-guest", "blue-sky"];
-const enTitle = s => (STORIES_ALL.en || []).find(x => x.id === s.id)?.title || s.title;
+const enTitle = s => EN.title[s.id] || s.title;
 function topOfWeek() {      // (the old name is kept: the slider's five stories)
   const at = s => { const k = SLIDES.indexOf(s.id); return k < 0 ? SLIDES.length : k; };
   const pool = STORIES.filter(s => s.interactive && LETTERING[s.id]);     // a slide without its lettering would be a plain label
@@ -2456,7 +2473,7 @@ function matchScore(title, q) {
 }
 function searchStories(q) {
   /* the title in the reader's language, and the original English one too */
-  const en = Object.fromEntries((STORIES_ALL.en || []).map(s => [s.id, s.title]));
+  const en = EN.title;
   return STORIES.map(s => [s, Math.max(matchScore(s.title, q), en[s.id] && en[s.id] !== s.title ? matchScore(en[s.id], q) : 0)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
 }
 

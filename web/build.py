@@ -417,6 +417,11 @@ for lang, lst in ALL.items():
 
 if CHECK:
     print(json.dumps(ALL["en"][0], ensure_ascii=False)); raise SystemExit(0)
-html = (ROOT / "web" / "template.html").read_text().replace("/*STORIES*/{}", json.dumps(ALL, ensure_ascii=False))
+# #258: each language goes into the page as its own block of text (<script type="application/json" id="st-xx">), not as
+# one JavaScript object: the app reads (JSON.parse) only the language it speaks and lets the old one go when the language
+# changes. "<" is written as \u003c so that no story text can end the block early.
+_tpl = (ROOT / "web" / "template.html").read_text()
+if _tpl.count("<!--STORIES-->") != 1: _sys.exit("build.py: template.html must have exactly one <!--STORIES--> mark")
+html = _tpl.replace("<!--STORIES-->", "\n".join('<script type="application/json" id="st-%s">%s</script>' % (l, json.dumps(v, ensure_ascii=False).replace("<", "\\u003c")) for l, v in ALL.items()))
 (ROOT / "web" / "squeal-preview.html").write_text(html)
 print(len(stories), "stories in", len(ALL), "languages (" + ", ".join(ALL) + "),", len(html) // 1024, "KB")

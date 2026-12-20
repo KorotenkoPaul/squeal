@@ -519,6 +519,42 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
     notes.push(`${name}: Stories after the first Menu — the tap's frame ${first.toFixed(0)} ms, longest after it ${later.toFixed(0)} ms (CPU 4x slower)`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return first > 50 || later > 50 ? `a frame of ${Math.max(first, later).toFixed(0)} ms (was 75-84)` : null; }));
 
+  /* #258 (#252): only the language the app speaks is held in memory. All 75 stories in all 5 languages used to be live
+     objects (8 MB after a full clean-up; now under 4), and the browser's own full clean-up of memory — it comes a few
+     seconds after the start, in the middle of whatever the reader is doing — took a frame of 100-130 ms with the CPU 4x
+     slower. Changing the language must still work everywhere: the stories, the favourites, what was read, the search by
+     the English title — and the language left behind is let go. (The limit is for today's 75 stories: about 1.2 MB of
+     text a language. Many more stories — raise it.) */
+  test('one language in memory: the others are read only when picked, and let go after', async () => { const name = 'one language in memory';
+    const t = await open(PHONES.iphone16, { ls: { favs: ['two-knocks'], 'p:nobodys-home': { ep: 0, pos: [20, 0, 0] } } }), { p, cdp } = t;
+    await cdp.send('HeapProfiler.enable'); await cdp.send('Performance.enable');
+    const heap = async () => { await cdp.send('HeapProfiler.collectGarbage'); return (await cdp.send('Performance.getMetrics')).metrics.find(x => x.name === 'JSHeapUsedSize').value / 1048576; };
+    const state = () => p.evaluate(() => ({ lang: LANG, n: STORIES.length, ids: STORIES.map(s => s.id).join(), title: STORIES.find(s => s.id === 'nobodys-home').description,
+      pos: prog(STORIES.find(s => s.id === 'nobodys-home')).pos[0], fav: favs().join(), found: searchStories('Two Knocks').map(s => s.id)[0], langs: Object.keys(STORIES_ALL).join() }));
+    const pick = async L => { await t.tapSel('[data-m="lang"]'); await sleep(760); await t.tapSel(`[data-m="l:${L}"]`); await sleep(760); await t.tapSel('#m-back'); await sleep(700); };
+    const en = await state(), h0 = await heap();
+    if (h0 > 5.5) bad(name, `${h0.toFixed(1)} MB of live objects after a full clean-up (one language is under 4; all five were 8)`);
+    if (en.langs !== 'en,de,fr,es,ru') bad(name, `the languages in the page: ${en.langs}`);
+    await t.tapSel('#tab-menu'); await sleep(700);
+    for (const L of ['de', 'ru']) { await pick(L); const s = await state();
+      if (s.lang !== L) { bad(name, `${L}: the language is ${s.lang}`); continue; }
+      if (s.n !== en.n || s.ids !== en.ids) bad(name, `${L}: ${s.n} stories, or not in the English order (English: ${en.n})`);
+      if (s.title === en.title) bad(name, `${L}: the story's description is still the English one`);
+      if (s.pos !== 20) bad(name, `${L}: the place in the story is lost (${s.pos}, was 20)`);
+      if (s.fav !== 'two-knocks') bad(name, `${L}: favourites are ${s.fav}`);
+      if (s.found !== 'two-knocks') bad(name, `${L}: the search by the English title found ${s.found}`);
+      await t.tapSel('#tab-fav'); await sleep(600);
+      const shown = await p.evaluate(() => { const el = document.querySelector('#view [data-id="two-knocks"]'); return el ? el.textContent.includes(STORIES.find(s => s.id === 'two-knocks').title) : null; });
+      if (!shown) bad(name, `${L}: Favourites ${shown === null ? 'does not show the story' : 'shows it under another language\'s title'}`);
+      await t.tapSel('#tab-home'); await sleep(600);
+      const tiles = await p.evaluate(() => { const el = document.querySelector('#grid .tile'), s = STORIES.find(x => x.id === el.dataset.id); return el.textContent.includes(s.title); });
+      if (!tiles) bad(name, `${L}: the first card on Stories has another language's title`);
+      await t.tapSel('#tab-menu'); await sleep(700); }
+    await pick('en'); await t.tapSel('#tab-home'); await sleep(600); const back = await state(), h1 = await heap();
+    if (back.title !== en.title || back.ids !== en.ids || back.pos !== 20) bad(name, 'back in English: the stories are not the ones it started with');
+    if (h1 > h0 + 1.2) bad(name, `after German, Russian and English again ${h1.toFixed(1)} MB are held (${h0.toFixed(1)} at the start): a language left behind is not let go`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
+
   /* #257: the browser itself is warmed first. The first page of a browser just started is slower whatever it shows (its
      drawing and picture-decoding helpers are started with it): run alone, a frame test got exactly that page, and its
      frames were 50–67 ms where the same test in the middle of the whole file had 33. One page is opened, a story page
