@@ -14,7 +14,7 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
     const url_ = fast ? urlFast : url;
     await p.goto(url_); await p.evaluate(({ ls, lang, premium }) => { localStorage.clear(); localStorage.setItem('squeal:premium', String(premium)); localStorage.setItem('squeal:lang', JSON.stringify(lang));
       for (const [k, v] of Object.entries(ls)) localStorage.setItem('squeal:' + k, JSON.stringify(v)); }, { ls, lang, premium });
-    await p.goto(url_); await sleep(1500); if (throttle > 1) await settled(p);   // (#255: frames are timed on a page at rest, not in the middle of its start-up)
+    await p.goto(url_); await sleep(1500); if (throttle > 1) await settled(p);   // (#257: frames are timed on a page at rest, not in the middle of its start-up)
     const cdp = await ctx.newCDPSession(p); if (throttle > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
     const T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
     const tap = async (x, y, hold = 40) => { await T('touchStart', [{ x, y }]); await sleep(hold); await T('touchEnd', []); };
@@ -519,7 +519,7 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
     notes.push(`${name}: Stories after the first Menu — the tap's frame ${first.toFixed(0)} ms, longest after it ${later.toFixed(0)} ms (CPU 4x slower)`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return first > 50 || later > 50 ? `a frame of ${Math.max(first, later).toFixed(0)} ms (was 75-84)` : null; }));
 
-  /* #255: the browser itself is warmed first. The first page of a browser just started is slower whatever it shows (its
+  /* #257: the browser itself is warmed first. The first page of a browser just started is slower whatever it shows (its
      drawing and picture-decoding helpers are started with it): run alone, a frame test got exactly that page, and its
      frames were 50–67 ms where the same test in the middle of the whole file had 33. One page is opened, a story page
      and a chat are shown on it, and it is closed — then the tests begin. */

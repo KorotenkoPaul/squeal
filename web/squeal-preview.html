@@ -759,7 +759,7 @@ const store = {
     if (d != null && (Array.isArray(d) !== Array.isArray(x) || typeof d !== typeof x)) return d; return x; } catch { return d; } },
   set(k, v) { if (k.startsWith("p:")) PROG_V++; try { localStorage.setItem("squeal:" + k, JSON.stringify(v)); } catch {} },
 };
-/* #254: every saved change of reading progress is counted, and every sync of the progress lines remembers the count it
+/* #256: every saved change of reading progress is counted, and every sync of the progress lines remembers the count it
    was made at — so a kept tab whose lines are already true is not gone through again when it is shown */
 let PROG_V = 1, BARS_V = 0;
 /* ---------- Languages (2026-11-09). The app speaks English, German, French, Spanish and Russian: every word
@@ -911,7 +911,7 @@ function measureCover(img) {
   const y = h < bh && reg.pin ? Math.max(0, rb - h) : place(bh, h, (rt + rb) / 2, cy);   // the page: the photo stands right on the title, the blur fills above
   const shrunk = w < bw - .5 || h < bh - .5;
   return () => {
-    /* #252: placed as it already stands — nothing is written (the size watcher's first call repeated every placing just made:
+    /* #254: placed as it already stands — nothing is written (the size watcher's first call repeated every placing just made:
        each rewrite had the phone style the picture again, on the story page inside the tap's frame) */
     const put = [fl + x, ft + y, w, h, x > .5, y > .5 || y + h < bh - .5, shrunk, fl, ft, bw, bh].join();
     if (img._put === put && img.style.objectFit === "fill") return; img._put = put;
@@ -932,13 +932,13 @@ function watchCover(img, now) {
   if (img.complete && img.naturalWidth) now ? now.push(img) : fitCover(img); else img.addEventListener("load", () => fitCover(img), { once: true });
   COVER_RO?.observe(img.parentElement);
 }
-/* #252: a cover whose place is wanted at once, with the rest of what is read from the page's first layout (the story
+/* #254: a cover whose place is wanted at once, with the rest of what is read from the page's first layout (the story
    page): measured now, placed by the returned function when the caller writes. The watcher below then leaves it alone. */
 function coverNow(img) { if (!img || img._fit || !img.dataset.safe) return null; const now = []; watchCover(img, now); return now.length ? measureCover(img) : null; }
 new MutationObserver(recs => { const now = []; for (const r of recs) for (const n of r.addedNodes) {
   if (n.nodeType !== 1) continue;
   for (const im of n.matches("img.cover[data-safe]") ? [n] : n.querySelectorAll("img.cover[data-safe]")) watchCover(im, now); }
-  if (!now.length) return;                                         // (#252: nothing to place — and asking the window's height lays the page out)
+  if (!now.length) return;                                         // (#254: nothing to place — and asking the window's height lays the page out)
   /* (the covers far below the screen — most of a long list — are placed a moment later, when the phone is free) */
   const H = innerHeight + 200, later = [], soon = now.filter(im => { const t = im.parentElement.getBoundingClientRect().top; return t < H || !later.push(im); });
   fitCovers(soon);
@@ -1120,7 +1120,7 @@ function showKept(t) {
   shell(v); delete PANES[t];                                   // (its pieces beside it stay: they are its own)
   Object.assign(v.style, { zIndex: k.z, opacity: "", contentVisibility: "" });
   v.id = "view"; v.removeAttribute("aria-hidden");
-  /* #254: only if some progress was saved since its lines were last brought up to date. Going through every card (75 of
+  /* #256: only if some progress was saved since its lines were last brought up to date. Going through every card (75 of
      them: its story, its saved progress, its line) and fitting the slider's five titles again — both for nothing, on a
      page shown as it was left — took 12 of the tap's 24 ms of script with the CPU 4x slower. */
   if (Math.max(BARS_V, v._barsV || 0) !== PROG_V) { syncBars(v); v._barsV = PROG_V; }
@@ -1133,7 +1133,7 @@ function shell(content) {
   const reuse = content instanceof Element ? content : null;
   let view = reuse;
   if (!view) { const t = document.createElement("template");
-    t.innerHTML = `<main class="view ${tab === "menu" ? "menu" : ""}" id="view" data-pane="${tab}">${content}</main>`; view = t.content.firstElementChild; view._barsV = PROG_V; }   // (made now: its progress lines are true as of now, #254)
+    t.innerHTML = `<main class="view ${tab === "menu" ? "menu" : ""}" id="view" data-pane="${tab}">${content}</main>`; view = t.content.firstElementChild; view._barsV = PROG_V; }   // (made now: its progress lines are true as of now, #256)
   /* the tab bar is made once; only which tab is current changes */
   let nav = app.querySelector(":scope > nav.tabs");
   if (!nav) { app.insertAdjacentHTML("beforeend", `<nav class="tabs" aria-label="Sections">${[["home", "Stories"], ["fav", "Favourites"], ["search", "Search"], ["menu", "Menu"]].map(([k, n]) =>
@@ -1240,7 +1240,7 @@ const TITLE_FIT = new Map(); let TITLE_RULER = null;
 const whenFonts = fn => { if (document.fonts && document.fonts.status === "loading") document.fonts.ready.then(fn); };
 const fontsIn = () => { let n = 0; document.fonts?.forEach(f => { if (f.status === "loaded") n++; }); return n; };
 document.fonts?.addEventListener?.("loadingdone", () => { if (document.querySelector("#view .tile")) fitTileTitles(document.getElementById("view")); });
-document.fonts?.addEventListener?.("loadingdone", () => { if (tab === "home") prepHome(); });   // #252: the page laid out ahead is laid out in the letters that have just come
+document.fonts?.addEventListener?.("loadingdone", () => { if (tab === "home") prepHome(); });   // #254: the page laid out ahead is laid out in the letters that have just come
 const tileInner = t => { const cs = getComputedStyle(t); return parseFloat(cs.width) - (cs.boxSizing === "border-box" ? parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) : 0); };
 function fitTileTitles(root, known) {
   const tiles = [...root.querySelectorAll(".tile")]; if (!tiles.length) return;
@@ -2160,7 +2160,7 @@ function fitLettering(hero) {
   }
   const e = extent(); return e.l >= box.left + M - 1 && e.r <= box.right - M + 1 && e.t >= box.top + M - 1 && e.b <= box.bottom - M + 1;
 }
-/* #254: what the titles were fitted to — the window's size, the fonts in, the language — is remembered on the slider (only
+/* #256: what the titles were fitted to — the window's size, the fonts in, the language — is remembered on the slider (only
    when it was fitted in the tab on screen: a kept tab is asleep and cannot be measured) */
 const fitKey = () => innerWidth + "x" + innerHeight + ":" + fontsIn() + ":" + LANG;
 const fitAll = () => { document.querySelectorAll("#slider .hero").forEach(fitLettering);
@@ -2168,7 +2168,7 @@ const fitAll = () => { document.querySelectorAll("#slider .hero").forEach(fitLet
 addEventListener("resize", () => fitAll());
 function startSlider() {
   cancelAnimationFrame(slideTimer);
-  if (document.getElementById("slider")?._fit !== fitKey()) fitAll();   // (#254: a kept home page whose titles are fitted to this very window and these fonts: not again)
+  if (document.getElementById("slider")?._fit !== fitKey()) fitAll();   // (#256: a kept home page whose titles are fitted to this very window and these fonts: not again)
   whenFonts(fitAll);
   const el = document.getElementById("slider"), box = document.getElementById("dots");
   if (!el || !box) return;
@@ -2725,7 +2725,7 @@ function menu() {
 
 /* ---------- Story sheet: the tapped card itself grows into the full screen and shrinks back. ---------- */
 const layer = document.createElement("div"); layer.id = "layer"; document.body.appendChild(layer);
-const REDUCE_MQ = matchMedia("(prefers-reduced-motion: reduce)");      // (#253: asked for once — the answer stays live; asked anew at every use it cost 2 ms of a chat's opening frame with the CPU 4x slower)
+const REDUCE_MQ = matchMedia("(prefers-reduced-motion: reduce)");      // (#255: asked for once — the answer stays live; asked anew at every use it cost 2 ms of a chat's opening frame with the CPU 4x slower)
 const reduce = () => REDUCE_MQ.matches;
 /* TEST-VARIANTS (2026-12-19): Pavel compares looks — Menu → "Design test", saved in squeal:ui; the defaults are Claude's pick.
    Remove with everything marked TEST-VARIANTS once he has chosen. */
@@ -2976,7 +2976,7 @@ function prepHome() {
        later ones 6–7): the phone met the page's type — the big title, the small capitals, the description — for the first
        time in the tap's own frame. Now one page is laid out ahead, unseen, and taken away again before anything is drawn
        (once per language: other letters, other font files). */
-    /* #252: that was not the whole of it — the first page of a launch still took 67–100 ms against 33 for every later one.
+    /* #254: that was not the whole of it — the first page of a launch still took 67–100 ms against 33 for every later one.
        (1) The page laid out ahead was laid out before the fonts had come (they arrive about a second in), in the phone's
        stand-in letters, so the tap's frame still met the real ones first: now it is done again once more fonts are in.
        (2) The page's own code — its buttons, its swipes, its growing — was read by the phone for the first time in the
@@ -2991,7 +2991,7 @@ function prepHome() {
    (another story too) in 4–6: the chat's type, bubbles and panel were met for the first time in the tap's frame. One chat
    is laid out ahead, unseen (a story's first messages, its head and panel), and taken away before anything is drawn. */
 function warmChat() {
-  const key = LANG + ":" + fontsIn();                              // (#252: again once more fonts are in — laid out in the stand-in letters, it prepared little)
+  const key = LANG + ":" + fontsIn();                              // (#254: again once more fonts are in — laid out in the stand-in letters, it prepared little)
   if (PREP.chat === key || layer.childElementCount || tab !== "home" || FINGERS || PULLING) return;
   const s = STORIES.find(x => x.episodes.length > 1) || STORIES[0]; if (!s) return; PREP.chat = key;
   const ep = s.episodes[0], ms = (ep.messages || []).filter(m => m.text && !m.call && !m.voice && !m.video).slice(0, 10);
@@ -3023,12 +3023,12 @@ function preview(id, dry) {
   const card = !dry && lastCard && document.body.contains(lastCard) && !layer.contains(lastCard) ? lastCard : null; if (!dry) lastCard = null;
   const sheet = document.createElement("section");
   sheet.className = CARD_MORPH ? "sheet" : "sheet still"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", s.title);   // ("still" from the start: given after the first layout, the whole page was styled and laid out twice, #213)
-  /* #252 (dry): the page made ahead in an idle moment, unseen, by this very code — so the phone has read all of it, and
+  /* #254 (dry): the page made ahead in an idle moment, unseen, by this very code — so the phone has read all of it, and
      shaped the page's type, before the first tap. Never "the page on screen" (liveSheet skips it); taken away at once. */
   if (dry) { sheet.style.visibility = "hidden"; sheet.inert = true; sheet._closing = true; }
   sheet.innerHTML = sheetHTML(s);
   const pic = sheet.querySelector("img.cover"); pic?.removeAttribute("loading");
-  /* #252: one layout in the tap's frame, not four. The page gets its size and the tapped card is measured before the page
+  /* #254: one layout in the tap's frame, not four. The page gets its size and the tapped card is measured before the page
      is put in (nothing is laid out for that); then everything is read from that one layout — does the page fit, where
      the card is, where the photo goes, where the parts stand — and only then written. Put in without a size, the page
      was laid out as narrow as its words allow and then again at full size, and each later reading (the parts' outline,
@@ -3075,7 +3075,7 @@ const SHEET_REST = { transform: "translate(0px, 0px) scale(1)", clipPath: "inset
 function sheetMove(sheet, opening, done, shape) {
   if (!sheet.animate || reduce()) { done?.(); return null; }
   sheet.style.transformOrigin = "0 0";
-  const away = shape || sheetShape(sheet);                          // (#252: on opening it is read before anything is written)
+  const away = shape || sheetShape(sheet);                          // (#254: on opening it is read before anything is written)
   let from = opening ? away : SHEET_REST;
   if (!opening && sheet._anim) {                                   // still opening: it turns back from where it stands
     const cs = getComputedStyle(sheet); from = { transform: cs.transform, clipPath: cs.clipPath, opacity: cs.opacity }; }
@@ -3163,7 +3163,7 @@ function fitStill(sheet) {
 function wire(sheet, s, fitted) {
   /* a reset redraws the page and wires it again: the swipe listeners on the page itself are replaced, never added on top (2026-11-11) */
   sheet._wired?.abort(); const sig = (sheet._wired = new AbortController()).signal;
-  if (!fitted) requestAnimationFrame(() => fitStill(sheet));        // (#252: a page just opened is fitted already, in its one layout)
+  if (!fitted) requestAnimationFrame(() => fitStill(sheet));        // (#254: a page just opened is fitted already, in its one layout)
   const id = s.id, scroller = sheet.querySelector(".scroll");
   { const more = sheet.querySelector("#pv-more"), desc = sheet.querySelector(".desc");                // #183: "more" (or the cut text itself) opens the description whole
     const open = e => { if (!more || more.hidden) return; e.stopPropagation(); desc.classList.add("open"); more.hidden = true; fitStill(sheet); };
@@ -3895,7 +3895,7 @@ function openStory(id, epIndex, opt) {
   prev?.remove();
   const scr = document.createElement("section"); scr._story = id; scr._ep = st.ep; LIVE_CHAT = scr; scr._wall = ep.wallpaper; scr._born = performance.now();
   const scrBox = appRect();                                        // (measured before the new chat is in the page: nothing has to be laid out for it)
-  const IH0 = innerHeight;                                         // (#253: so is the window's height — asked further down, it laid out the chat's empty frame, once for nothing)
+  const IH0 = innerHeight;                                         // (#255: so is the window's height — asked further down, it laid out the chat's empty frame, once for nothing)
   scr.className = "screen"; Object.assign(scr.style, { left: scrBox.left + "px", width: scrBox.width + "px" });
   scr.innerHTML = `<section class="chat">
       <div class="head"><button class="back" id="back" aria-label="Back"><svg viewBox="0 0 16 16" aria-hidden="true" style="width:16px;height:16px"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="avatar">${esc(ep.left[0])}</div>
@@ -4560,7 +4560,7 @@ function openStory(id, epIndex, opt) {
        of a whole-pixel scroll is never carried from one step to the next) */
     const all = log.querySelectorAll(":scope > .later"), anchor = all[all.length - 1].nextElementSibling;
     const at = () => anchor.getBoundingClientRect().top - log.getBoundingClientRect().top;
-    /* #253: "scrolled meanwhile?" is heard from the conversation's own scroll news (it comes at the start of a frame, when
+    /* #255: "scrolled meanwhile?" is heard from the conversation's own scroll news (it comes at the start of a frame, when
        nothing is waiting to be laid out). Asked in the step itself, after the doodles of the same frame had been put in,
        the question laid the page out once before the messages were added and once after: three layouts a frame, 50 ms
        frames with the CPU 4x slower while the chat was still coming in. */
@@ -4569,7 +4569,7 @@ function openStory(id, epIndex, opt) {
     const more = () => { if (!scr.isConnected || !anchor?.isConnected) return log.removeEventListener("scroll", heard);
       const hid = log.querySelectorAll(":scope > .later"); if (!hid.length) return log.removeEventListener("scroll", heard);
       if (Y0 == null || moved) { Y0 = at(); moved = false; }                  // (scrolled meanwhile — by the reader, or by the chat for a new message: from where it is now)
-      /* #253: a dozen a frame only once the chat's own messages have slid in — while they slide (0.4–0.8 s: the doodles land
+      /* #255: a dozen a frame only once the chat's own messages have slid in — while they slide (0.4–0.8 s: the doodles land
          then too) four a frame: a dozen laid out on top of that movement made frames of 50 ms with the CPU 4x slower */
       [...hid].slice(SLIDE.items.size ? -4 : -12).forEach(el => el.classList.remove("later"));
       const dy = at() - Y0; if (Math.abs(dy) > .25) log.scrollTop += dy;   // (where the phone does not keep it in place by itself)
