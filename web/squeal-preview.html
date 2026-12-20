@@ -4097,7 +4097,7 @@ function openStory(id, epIndex, opt) {
   /* back: same as the swipe: the chat slides away right and you land where you opened the story */
   /* leaving the chat (back, swipe, another part): the message being typed or recorded is dropped */
   let rec = null;
-  scr._stop = () => { if (scr._paid) { scr._paid = false; store.set("taps", freeTaps() + 1); } clearTimeout(timer); clearInterval(rec); if (scr._leaving) clearTimeout(PART_T); if (nowPlaying) { nowPlaying(); nowPlaying = null; } };   // and a playing voice note stops
+  scr._stop = () => { if (scr._paid) { scr._paid = false; store.set("taps", freeTaps() + 1); } clearTimeout(timer); clearInterval(rec); if (scr._leaving) clearTimeout(PART_T); if (scr._leaving) { clearTimeout(idleT); if (LIVE_CHAT === scr) LIVE_CHAT = null; }   /* (#263: a chat that has closed is let go — its 10 s "idle" timer and the app's note of "the chat on screen" kept the last one in memory) */ if (nowPlaying) { nowPlaying(); nowPlaying = null; } };   // and a playing voice note stops
   scr.querySelector("#back").onclick = e => { closeTapAt(e);
     scr._leaving = true; scr._stop(); scr.style.pointerEvents = "none";   // on its way out it takes no touches: a card tapped meanwhile opens (2026-11-10)
     /* the story page under this chat — taken now: a page opened meanwhile (a card tapped while the chat slides away)
