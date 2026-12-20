@@ -439,11 +439,15 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
      above added in the frames after it without anything on the screen moving */
   test('long chat opens: its end first, the rest added above without a move (CPU 4x slower)', () => twice('long chat', async () => { const name = 'long chat';
     const t = await open(PHONES.iphone16, { throttle: 4, ls: { 'p:under-wrong-hands': { ep: 0, pos: [150] } } }), { p } = t;
-    const r = await timed(() => p.evaluate(() => new Promise(done => { const f = [], ys = []; let last = 0, t0 = 0, log, el;
+    const r = await timed(() => p.evaluate(() => new Promise(done => { const f = [], ys = []; let last = 0, t0 = 0, log, el, made = 0;
       const tick = t => { f.push(t - last); last = t; ys.push(el.getBoundingClientRect().top); if (t - t0 < 1500) requestAnimationFrame(tick);
-        else done({ f, ys, later: log.querySelectorAll('.later').length, n: log.querySelectorAll('.msg, .sys').length, bottom: log.scrollHeight - log.clientHeight - log.scrollTop }); };
-      requestAnimationFrame(t => { last = t0 = t; openStory('under-wrong-hands', 0); log = document.getElementById('log'); el = log.lastElementChild; requestAnimationFrame(tick); }); })));
+        else done({ f, ys, made, runs: [...log.querySelectorAll('.msg')].filter((x, k, a) => { const up = a[k - 1], same = !!up && up._run != null && up._run === x._run && up.nextElementSibling === x;
+            return same !== x.classList.contains('joined') || (same && !up.classList.contains('more')) || (!same && !x.classList.contains('lead') && up); }).length, later: log.querySelectorAll('.later').length, n: log.querySelectorAll('.msg, .sys').length, bottom: log.scrollHeight - log.clientHeight - log.scrollTop }); };
+      requestAnimationFrame(t => { last = t0 = t; openStory('under-wrong-hands', 0); log = document.getElementById('log'); el = log.lastElementChild; made = log.querySelectorAll('.msg, .sys').length; requestAnimationFrame(tick); }); })));
     const drift = Math.max(...r.ys) - Math.min(...r.ys), first = r.f[0], later = Math.max(...r.f.slice(1));
+    /* #260: the messages far above the screen are not even made in the frame the chat opens in (all 150 were) */
+    if (r.made > 45) bad(name, `${r.made} messages are made in the frame the chat opens in (two screens of them are enough)`);
+    if (r.runs) bad(name, `${r.runs} bubbles do not join the one above as they should (same sender in a row: one run)`);
     if (r.later || r.n < 150) bad(name, `not every message read is there after 1.5 s (${r.n}, ${r.later} still to come)`);
     if (drift > 1.01) bad(name, `the last message moved ${drift.toFixed(1)} px while the ones above it came in`);
     if (r.bottom > 2) bad(name, `the conversation is not at its end (${r.bottom.toFixed(0)} px short)`);

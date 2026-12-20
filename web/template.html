@@ -708,7 +708,6 @@ img.broke { display: none; }
 .log.fade { -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,calc(1 - var(--fade, 1))) 0, #000 24px); mask-image: linear-gradient(to bottom, rgba(0,0,0,calc(1 - var(--fade, 1))) 0, #000 24px); }
 .log > * { flex-shrink: 0; translate: var(--sx, 0px) var(--ry, 0px); }   /* --sx: sliding on a part switch; --ry: the rubber band */
 .log { position: relative; }
-.log > .later { display: none; }   /* (#214) a message read long before, not laid out yet: the frames after the chat opens show it */
 .log > .strut { position: absolute; left: 0; top: 0; width: 1px; visibility: hidden; pointer-events: none; translate: none; }   /* the room kept after a choice (#173) */
 .foot { padding: 10px max(18px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); display: flex; gap: 10px; }
 .foot.hint { justify-content: center; padding-top: 26px; padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)); cursor: pointer; }
@@ -4187,7 +4186,9 @@ function openStory(id, epIndex, opt) {
      bubble that will turn into it) just before it joins the conversation: it continues the run of the bubble above
      (same sender, both plain text) or leads a new one. The bubble above only loses its pointed corner — no room changes. */
   const GAP = 3;
-  const place = (el, m, above = log.lastElementChild) => { el._run = m.video || m.voice || m.call ? null : m.from;
+  let into = log, intoAbove = null;                                  // (#260: where add() puts a bubble — the conversation, or a batch of messages read long before, made aside)
+  const runOf = m => m.video || m.voice || m.call ? null : m.from;
+  const place = (el, m, above = into.lastElementChild || (into !== log ? intoAbove : null)) => { el._run = runOf(m);
     if (!above || above.classList.contains("strut")) return;
     if (el._run != null && above._run === el._run) { el.classList.add("joined"); above.classList.add("more"); } else el.classList.add("lead"); };
   const add = m => {
@@ -4210,15 +4211,29 @@ function openStory(id, epIndex, opt) {
       const gone = () => { d.classList.add("was"); d.querySelector(".t").setAttribute("aria-hidden", "true"); };
       if (fresh) setTimeout(gone, (m.deleted === true ? 2.5 : m.deleted) * 1000); else gone(); }
     else d.textContent = m.text;
-    place(d, m); log.appendChild(d); if (fresh) { if (fromTyping) morph(d, fromTyping); else inflate(d, room); remember(false); } room = 0; fromTyping = null;
+    place(d, m); into.appendChild(d); if (fresh) { if (fromTyping) morph(d, fromTyping); else inflate(d, room); remember(false); } room = 0; fromTyping = null;
   };
-  for (let k = 0; k < st.i; k++) add(ep.messages[k]);              // messages already read are simply there
   /* #214: of a long conversation read before, only its end can be on the screen when the chat opens (it opens at the last
-     message read). The messages far above it are made, in order, but laid out only from the next frames on, a dozen a
-     frame, from the bottom up — each time the conversation is put back exactly where it stood, so nothing on the screen
-     moves. Laid out all at once, 20 messages and more took the frame the chat opened in to 50 ms with the CPU 4x slower. */
-  const msgs = [...log.children].filter(el => !el.classList.contains("intro")), SHOW = 14;
-  msgs.slice(0, Math.max(0, msgs.length - SHOW)).forEach(el => el.classList.add("later"));
+     message read). The messages far above it come from the next frames on, a few a frame, from the bottom up — each time
+     the conversation is put back exactly where it stood, so nothing on the screen moves. Laid out all at once, 20 messages
+     and more took the frame the chat opened in to 50 ms with the CPU 4x slower.
+     #260: and they are not even made in the opening frame any more (150 of them were: made there, hidden, and laid out
+     later). older(n) makes the n messages just above the ones already there — in their own order, aside, exactly as add()
+     makes any message read before — and puts them in above. The bubble that will stand above them is not made yet: only
+     whose it is matters (does the first of them continue its run?), and that is read from the story. */
+  const SHOW = 14;
+  let pend = st.i, topEl = null;                                     // messages still to be made (the first `pend` of the part); the topmost bubble made so far
+  const older = n => { const from = Math.max(0, pend - n), next = topEl;
+    let pm = null; for (let k = from - 1; k >= 0 && !pm; k--) if (!ep.messages[k].silence) pm = ep.messages[k];
+    const keep = [fresh, room, fromTyping, adopt], box = document.createDocumentFragment();
+    fresh = false; adopt = null; into = box;
+    intoAbove = pm ? { _run: runOf(pm), classList: { add() {}, contains: () => false } } : next ? next.previousElementSibling : log.lastElementChild;
+    for (let k = from; k < pend; k++) add(ep.messages[k]);
+    into = log; intoAbove = null; [fresh, room, fromTyping, adopt] = keep; pend = from;
+    const last = box.lastElementChild; if (!last) return;
+    if (next && next.classList.contains("joined")) last.classList.add("more");   // (the bubble below continues its run: no pointed corner)
+    topEl = box.firstElementChild; log.insertBefore(box, next); };
+  older(SHOW);                                                      // messages already read are simply there: the last of them now
   fresh = true;
   /* (#182: the conversation is not measured here any more — the bottom panel is not in yet, and the phone laid the whole
      chat out twice in the frame it opened; it lands on the last message read right after the panel is in, see below) */
@@ -4598,13 +4613,13 @@ function openStory(id, epIndex, opt) {
   log.scrollTop = log.scrollHeight;                                // the panel is in: land on the last message read
   /* (#214) the messages shown must fill the screen and run on well above its top edge (so the description, at the very
      top, cannot be in sight and the top fade is full); if not, more of them are shown at once */
-  for (let hid = log.querySelectorAll(":scope > .later"); hid.length; hid = log.querySelectorAll(":scope > .later")) {
-    const top = hid[hid.length - 1].nextElementSibling; if (!top || top.getBoundingClientRect().top - log.getBoundingClientRect().top < -80) break;
-    [...hid].slice(-SHOW).forEach(el => el.classList.remove("later")); log.scrollTop = log.scrollHeight; }
-  if (log.querySelector(":scope > .later")) {
+  while (pend > 0) {
+    if (topEl && topEl.getBoundingClientRect().top - log.getBoundingClientRect().top < -80) break;
+    older(SHOW); log.scrollTop = log.scrollHeight; }
+  if (pend > 0) {
     /* (the place is kept against one message, the first one shown, measured from the conversation's own top edge: the error
        of a whole-pixel scroll is never carried from one step to the next) */
-    const all = log.querySelectorAll(":scope > .later"), anchor = all[all.length - 1].nextElementSibling;
+    const anchor = topEl;
     const at = () => anchor.getBoundingClientRect().top - log.getBoundingClientRect().top;
     /* #255: "scrolled meanwhile?" is heard from the conversation's own scroll news (it comes at the start of a frame, when
        nothing is waiting to be laid out). Asked in the step itself, after the doodles of the same frame had been put in,
@@ -4613,14 +4628,17 @@ function openStory(id, epIndex, opt) {
     let Y0 = null, was = -1, moved = false;
     const heard = () => { if (log.scrollTop !== was) moved = true; }; log.addEventListener("scroll", heard, { passive: true });
     const more = () => { if (!scr.isConnected || !anchor?.isConnected) return log.removeEventListener("scroll", heard);
-      const hid = log.querySelectorAll(":scope > .later"); if (!hid.length) return log.removeEventListener("scroll", heard);
+      if (pend <= 0) return log.removeEventListener("scroll", heard);
       if (Y0 == null || moved) { Y0 = at(); moved = false; }                  // (scrolled meanwhile — by the reader, or by the chat for a new message: from where it is now)
       /* #255: a dozen a frame only once the chat's own messages have slid in — while they slide (0.4–0.8 s: the doodles land
          then too) four a frame: a dozen laid out on top of that movement made frames of 50 ms with the CPU 4x slower */
-      [...hid].slice(SLIDE.items.size ? -4 : -12).forEach(el => el.classList.remove("later"));
+      older(SLIDE.items.size ? 4 : 12);
       const dy = at() - Y0; if (Math.abs(dy) > .25) log.scrollTop += dy;   // (where the phone does not keep it in place by itself)
-      was = log.scrollTop; requestAnimationFrame(more); };
-    requestAnimationFrame(() => requestAnimationFrame(more)); }
+      was = log.scrollTop; soon(); };
+    /* #260: where the phone tells its idle moments, the next batch waits for one (two frames at most) — it does not share a frame
+       with the messages sliding in and the doodles landing; elsewhere it comes with the next frame, as before */
+    const soon = () => window.requestIdleCallback ? requestIdleCallback(more, { timeout: 34 }) : requestAnimationFrame(more);
+    requestAnimationFrame(() => requestAnimationFrame(soon)); }
   slides();
   swipeBack(scr);
   /* opened just after the reader's own answer (left before the reply came): the other side answers

@@ -297,7 +297,12 @@ const fails = [], notes = [];
         localStorage.setItem('squeal:p:' + id, JSON.stringify(pr)); openStory(id, 0); return pr.pos[0]; }, id);
       await sleep(1500);
       const rows = await t.p.evaluate(RUNS), joined = runsOk(name, rows, `${id} ${lang} ${size.width} px`);
-      if (rows.filter(o => /msg/.test(o.cls)).length !== n) bad(name, `${id}: ${rows.filter(o => /msg/.test(o.cls)).length} messages shown, ${n} read`);
+      /* (a missed call is read like any message but stands in the chat as a line of the phone, not a bubble — Grounded has
+         one since 2026-12-19, and "39 messages shown, 40 read" was this test counting bubbles only; a silence leaves nothing) */
+      const quiet = await t.p.evaluate(() => { const scr = document.querySelector('.screen'), s = STORIES.find(x => x.id === scr._story), pr = prog(s), e = s.episodes[0];
+        const read = e.nodes ? pr.path.flatMap(k => e.nodes[k].messages) : e.messages.slice(0, pr.pos[0]); return read.filter(m => m.silence).length; });
+      const shown = rows.filter(o => /(^|\s)(msg|sys)(\s|$)/.test(o.cls) && !/\bend\b/.test(o.cls)).length;
+      if (shown !== n - quiet) bad(name, `${id}: ${shown} messages shown, ${n} read${quiet ? ` (${quiet} of them silences)` : ''}`);
       if (joined < 3) bad(name, `${id}: only ${joined} messages continue a run — nothing was tested`);
       notes.push(`${name}: ${id} (${lang}, ${size.width} px) — ${n} messages, ${joined} of them continue a run`);
       await done(t, name); } });
