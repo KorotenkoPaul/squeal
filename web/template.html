@@ -330,7 +330,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 @keyframes favOut { to { transform: scale(0); opacity: 0; } }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes toastOut { to { opacity: 0; transform: translate(-50%, 6px); } }
-.grid.swap .tile { animation: up .32s var(--m-in) both; }
+.grid.swap .tile { animation: up .32s var(--m-in) both; animation-delay: var(--d, 0s); }   /* Motion 3: row after row, 30 ms apart (--d is set by setGenre) */
 .hint { color: var(--muted); font-size: 13px; text-align: center; }
 /* search, nothing found (P14, 2026-12-18): the owl (72 px) peeks up 24 px over the line above the words, in 0.3 s, once */
 .none { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 24px 0; }
@@ -760,8 +760,11 @@ img.broke { display: none; }
 <!--STORIES-->
 <script>
 /* Motion 2: the same three curves for animations started from the script (see :root in the styles) */
+const POP_PTS = [0, 0.0369, 0.128, 0.249, 0.3813, 0.5121, 0.6329, 0.7386, 0.827, 0.8977, 0.9519, 0.9912, 1.018, 1.0346, 1.0432, 1.046, 1.0446, 1.0406, 1.0352, 1.0291, 1.0231, 1.0175, 1.0125, 1.0084, 1.005, 1.0025, 1];
 const M_MOVE = "cubic-bezier(.32,.72,0,1)", M_IN = "cubic-bezier(.2,.9,.3,1)",
-  M_POP = window.CSS?.supports?.("transition-timing-function", "linear(0, 1)") ? "linear(0, 0.0369, 0.128, 0.249, 0.3813, 0.5121, 0.6329, 0.7386, 0.827, 0.8977, 0.9519, 0.9912, 1.018, 1.0346, 1.0432, 1.046, 1.0446, 1.0406, 1.0352, 1.0291, 1.0231, 1.0175, 1.0125, 1.0084, 1.005, 1.0025, 1)" : "cubic-bezier(.3,1.4,.5,1)";
+  M_POP = window.CSS?.supports?.("transition-timing-function", "linear(0, 1)") ? "linear(" + POP_PTS.join(", ") + ")" : "cubic-bezier(.3,1.4,.5,1)";
+/* the same spring read by hand (Motion 3: a bubble's size is written frame by frame, together with its room): u = 0…1 of its time */
+const popAt = u => { if (u <= 0) return 0; if (u >= 1) return 1; const x = u * (POP_PTS.length - 1), i = Math.floor(x); return POP_PTS[i] + (POP_PTS[i + 1] - POP_PTS[i]) * (x - i); };
 /* #258: the stories of each language lie in the page as text (build.py: <script type="application/json" id="st-xx">),
    and only the language the app speaks is read into memory (setLang). Before, all 75 stories in all 5 languages were
    live objects, and the browser's full clean-up of memory took one frame of 100-130 ms (#252). STORIES_ALL.de reads a
@@ -1540,7 +1543,11 @@ function wireHome() {
     grid.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-in", fill: "forwards" }).onfinish = () => {
       grid.innerHTML = tilesHTML(STORIES.filter(s => genre === "all" || s.genre === genre), favs());
       grid.getAnimations().forEach(a => a.cancel());
+      /* Motion 3 (2026-12-20): the new tiles rise row after row, 30 ms apart (the 6th row and on: with the 6th, 150 ms) —
+         they used to rise all together, as one sheet. Each still takes 0.32 s and 18 px; the whole change 0.12 + 0.47 s. */
+      [...grid.children].forEach((c, i) => { const row = Math.min(5, i >> 1); if (row) c.style.setProperty("--d", row * 30 + "ms"); });
       grid.classList.remove("swap"); void grid.offsetWidth; grid.classList.add("swap");
+      const tok = grid._swap = {}; setTimeout(() => { if (grid._swap !== tok) return; grid.classList.remove("swap"); [...grid.children].forEach(c => c.style.removeProperty("--d")); }, 560);   // (done: nothing is left to start again when the page is shown anew)
       wireCards(grid);
     };
   };
@@ -2784,8 +2791,9 @@ function menu() {
     rows.forEach(b => { b.querySelector(".m-t").style.fontSize = least < 16 ? least + "px" : ""; }); };
   fill();
   app.querySelector("#view")._canKeep = () => mode === "menu" && !busy;   // (left in the language list: built anew, at the menu, as before, #207)
-  /* menu ⇄ languages (2026-11-09): the words fade out where they stand (0.3 s) and the others fade in in the very
-     same places (0.3 s); nothing moves. Back: the arrow, or a swipe from left to right anywhere on the page —
+  /* menu ⇄ languages (2026-11-09): the words fade out where they stand and the others fade in in the very same
+     places; nothing moves. Motion 3 (2026-12-20): 0.16 s out, 0.24 s in — 0.4 s in all; it was 0.3 + 0.3 s, slow for
+     a settings tap (what leaves goes faster than what comes). Back: the arrow, or a swipe from left to right anywhere on the page —
      the words do not follow the finger, the swipe just starts the same change */
   /* the rows that just came take no tap until they have (nearly) faded in: counted from when their fade-in really began,
      not from the tap — a calm tap right after the change always works (BUGS 242: with taps 0.76 s apart, 4 of 8 language
@@ -2796,10 +2804,10 @@ function menu() {
     if (busy || mode === to) return; busy = true; tapsFrom = 1e12;
     back.classList.toggle("on", to === "lang");
     if (reduce() || !rows[0].animate) { mode = to; fill(); busy = false; tapsFrom = performance.now() + 450; return; }
-    [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-in", fill: "forwards" }); });
-    setTimeout(() => { mode = to; fill(); tapsFrom = performance.now() + 240;     // (the rows are 80 % there by then)
-      [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out", fill: "backwards" }); });
-      busy = false; }, 300);
+    [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-in", fill: "forwards" }); });
+    setTimeout(() => { mode = to; fill(); tapsFrom = performance.now() + 380;     // (0.54 s after the tap that began the change, exactly as before: the second tap of a double tap, up to 0.45 s, picks nothing; the rows have been whole for 0.14 s by then)
+      [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease-out", fill: "backwards" }); });
+      busy = false; }, 160);
   };
   back.onclick = () => swap("menu");
   const view = app.querySelector("#view");
@@ -4187,16 +4195,32 @@ function openStory(id, epIndex, opt) {
       frame(spring(t), t); pin(); raf = requestAnimationFrame(tick); };
     frame(0, 0); raf = requestAnimationFrame(tick); };
   /* `room`: space already standing for it: it grows from there, never shrinks the chat */
+  /* Motion 3 (2026-12-20): a bubble ARRIVES — it is first seen at 60 % of its size and springs to full size with the
+     app's one pop spring (--m-pop: 4.6 % of the way past and back, so 1.8 % of the bubble; 0.3 s), fading in over its
+     first 0.08 s. Before, it was blown up from a point (seen from ~10 % of its size): "inflates", not "arrives".
+     Evenly, from its tail corner, as before. In a chat that is full the room for it still opens by the same spring as
+     before (0.36 s, the chat's climb is unchanged) and leads: the bubble is first shown in the frame its 60 % and the
+     gap above it fit in the room opened so far (≈ 0.1 s in), and in every frame it is held to that room — it can never
+     touch the message above. Where the room already stands (a short chat, the drafts of the answers) it starts at once.
+     Swift: the cell's room with `.spring(duration: 0.36, bounce: 0.18)`; the bubble `.scaleEffect(0.6 → 1, anchor: tail
+     corner)` with `.spring(duration: 0.25, bounce: 0.3)` and `.opacity` 0 → 1 in 0.08 s, both started when the room
+     holds 60 % of the bubble (≈ 0.1 s), at once when no room has to be opened. */
+  const POP_FROM = .6, POP_S = .3, POP_FADE = .08;
   const inflate = (el, room = 0) => { if (reduce()) return;
     const h = el.getBoundingClientRect().height, mt = parseFloat(getComputedStyle(el).marginTop) || 0, gap = GAP + mt;   // the room it takes above itself: 3 px in a run, 12 px after another sender
     /* a chat shorter than the screen: the bubble just grows in its own place; a full chat: it grows at the bottom
        edge and pushes the conversation up as it grows — just the part that does not fit (the room kept after a choice counts) */
     const over = log.scrollHeight - log.clientHeight - 8, m0 = over > 0 ? -Math.min(Math.max(0, h + gap - room - freeBelow(el.offsetTop - gap)), over) : 0;
-    const st = el.style;
-    runGrow(el, (x, t) => { const s = Math.max(0, t > .3 ? 1 + (x - 1) * Math.max(0, 1 - (t - .3) / .15) : x);   // (the last trace of the bounce is let go smoothly by 0.45 s: no sub-pixel snap at the end)
-      st.transform = `scale(${s.toFixed(4)})`; st.opacity = Math.min(1, x / .35).toFixed(3);
-      st.marginTop = (mt + m0 * (1 - Math.min(1, s / .97))).toFixed(2) + "px"; },   // (all the room given by 97 %: the last pixel of the climb never comes as a lone tick later, #178)
-        // the room: exactly what the bubble covers, gap and all — but never more than its full size: the bubble's ~1 % past full size goes into the gap, it does not push the chat up and let it fall back
+    const st = el.style; let t1 = m0 ? -1 : 0;                          // when the bubble itself sets off (-1: its room is not there yet)
+    /* a big bubble goes less far past its size: never more than 2.5 px on its longer side (1.8 % of a message as wide as the chat was 5 px: a wobble) */
+    const far = Math.min(1, 2.5 / (Math.max(el.offsetWidth, h, 1) * (1 - POP_FROM) * .046)), pop = u => { const v = popAt(u); return v > 1 ? 1 + (v - 1) * far : v; };
+    runGrow(el, (x, t) => { const R = Math.min(1, Math.max(0, x) / .97);   // the room: all of it given by 97 % of the spring — the last pixel of the climb never comes as a lone tick later (#178), and it never goes past and back
+      const free = h + gap + m0 * (1 - R);                              // from the bubble's bottom edge up to the message above, now
+      if (t1 < 0 && (free >= POP_FROM * h + gap || t >= .16)) t1 = t;
+      let k = POP_FROM, o = 0;
+      if (t1 >= 0) { k = Math.min(POP_FROM + (1 - POP_FROM) * pop((t - t1) / POP_S), Math.max(.05, (free - Math.min(gap, 2)) / h)); o = Math.min(1, (t - t1 + .0167) / POP_FADE); }   // (the first frame it is shown in already shows a step of the fade)
+      st.transform = `scale(${k.toFixed(4)})`; st.opacity = o.toFixed(3);
+      st.marginTop = (mt + m0 * (1 - R)).toFixed(2) + "px"; },
       () => { st.transform = ""; st.opacity = ""; st.marginTop = ""; }); };
   /* "typing…" turns into the message: the same box goes from the dots' size to the message's */
   const morph = (el, from) => { if (reduce()) return;
@@ -4406,7 +4430,9 @@ function openStory(id, epIndex, opt) {
     footAnim?.cancel();
     /* growing while a new message is still gliding into view: the message settles first, then the panel opens
        (not at the end: there everything moves up together, while "Tap to continue" fades) */
-    const now = performance.now(), d = h1 > h0 && gliding && !ending ? Math.max(0, glideEnd - now) : 0, ms = 400; footEnd = now + d + ms; payShow(d + 110);                 // (#264: the paywall's words come in once the panel is two thirds open)
+    /* (Motion 3: nor at the paywall — the panel waited up to 0.26 s for the last message, then opened 0.4 s: the reader
+       looked at an empty panel for 0.4 s. It now opens with the message, the words come 0.11 s in, as at an ending.) */
+    const now = performance.now(), d = h1 > h0 && gliding && !ending && !paying ? Math.max(0, glideEnd - now) : 0, ms = 400; footEnd = now + d + ms; payShow(d + 110);                 // (#264: the paywall's words come in once the panel is two thirds open)
     /* the panel's height is set by hand, frame by frame, from this very moment (2026-11-09): a browser animation may
        start a frame late on iPhone, and for that frame the panel would jump to its new height and the chat with it */
     footAnim = (() => { let raf = 0, done = false; const t0 = performance.now(), api = { onfinish: null, oncancel: null };

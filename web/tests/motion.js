@@ -5,6 +5,11 @@
 //   favourites   the removed row closes like a gap: never gone in one frame, never under the row that comes up
 //   read again   the read chat leaves as a part does, the bottom panel closes without a jump (116 → 71 px)
 //   curves       one family: --m-move / --m-in / --m-pop, the same three in the script
+//   bubble       (Motion 3) a new bubble arrives: first seen at about 60 % of its size, grows evenly from its tail corner, a
+//                little past its size and back (never more than 3 px), never touches the message above; the chat only climbs
+//   genre        (Motion 3) a genre change: the new tiles rise row after row, 30 ms apart; nothing jumps or blinks
+//   menu         (Motion 3) Menu ⇄ languages: the words dissolve and the others come in the same places, 0.4 s in all
+//   paywall gap  (Motion 3) the panel starts to open with the last message, not after it
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -117,6 +122,101 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     const end = await t.p.evaluate(() => ({ msgs: document.querySelectorAll('#log .msg').length, ghost: !!document.querySelector('.log-ghost'), foot: document.getElementById('foot').className }));
     if (end.msgs || end.ghost || !/hint/.test(end.foot)) bad(name, `after it: ${end.msgs} messages, ghost ${end.ghost}, panel "${end.foot}"`);
     notes.push(`${name}: panel ${h0} → ${h1} px, at most ${jump.toFixed(1)} px a frame`);
+    await done(t, name); };
+
+  /* every frame: each bubble of the conversation — its drawn box, opacity, scale on each axis */
+  const LOGWATCH = () => { const ids = new WeakMap(); let uid = 0;
+    __watch(() => { const L = document.querySelector('.screen .log:not(.log-ghost)'); if (!L) return [];
+      return [...L.children].filter(e => !e.classList.contains('strut') && !e.classList.contains('later')).map(e => { if (!ids.has(e)) ids.set(e, ++uid); const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+        const mm = cs.transform.match(/matrix\(([^)]+)\)/), v = mm ? mm[1].split(',').map(Number) : [1, 0, 0, 1];
+        return { id: ids.get(e), top: r.top, bottom: r.bottom, l: r.left, r: r.right, w: r.width, h: r.height, op: cs.visibility === 'hidden' ? 0 : +cs.opacity, sx: Math.hypot(v[0], v[1]), sy: Math.hypot(v[2], v[3]), cls: e.className, txt: e.textContent.slice(0, 20) }; }); }); };
+  tests['bubble: arrives at 60 % of its size, grows evenly, never touches the message above, the chat only climbs'] = async () => { const name = 'bubble';
+    for (const size of [PHONES.iphone16, { width: 320, height: 568 }]) { const t = await open({ size });
+      await t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'nobodys-home'); localStorage.setItem('squeal:p:nobodys-home', JSON.stringify({ ep: 0, pos: [14, 0, 0], v: s.v })); openStory('nobodys-home', 0); });
+      await sleep(2400); await t.p.evaluate(LOGWATCH);
+      for (let i = 0; i < 9; i++) { await t.tap(size.width / 2, size.height * .45); await sleep(i % 3 ? 700 : 1500); }
+      await sleep(800); const fr = await t.p.evaluate(() => __stop());
+      const first = new Set(fr[0].map(m => m.id)), S = new Map();
+      fr.forEach((f, i) => f.forEach((m, k) => { if (!S.has(m.id)) S.set(m.id, []); S.get(m.id).push({ i, m, above: f[k - 1] }); }));
+      let grown = 0, from = [], skew = 0, over = 0, touch = 0, tw = '', fall = 0, jump = 0, blink = 0, lateMin = 1;
+      for (const [id, ser] of S) {
+        if (first.has(id)) {                                       // written before: it may only climb, smoothly
+          for (let k = 1; k < ser.length; k++) { const d = ser[k].m.top - ser[k - 1].m.top; if (ser[k].i !== ser[k - 1].i + 1) continue; fall = Math.max(fall, d); jump = Math.max(jump, -d); }
+          continue; }
+        const fin = ser.at(-1).m; if (ser.length < 6 || /draft|typing/.test(fin.cls) && ser.length < 6) continue;
+        const scaled = ser.filter(x => Math.abs(x.m.sx - 1) > .01); if (!scaled.length) continue;   // "typing…" turning into the message: its box grows, it is not scaled
+        grown++;
+        const seen = ser.find(x => x.m.op > .05); if (seen) from.push(seen.m.sx);
+        ser.forEach((x, k) => { skew = Math.max(skew, Math.abs(x.m.sx - x.m.sy)); over = Math.max(over, x.m.w - fin.w, x.m.h - fin.h);
+          if (k && x.m.op < ser[k - 1].m.op - .02) blink++;
+          const a = x.above; if (a && a.op > .05 && x.m.op > .05 && Math.min(a.r, x.m.r) - Math.max(a.l, x.m.l) > 4 && a.bottom - x.m.top > touch) { touch = a.bottom - x.m.top; tw = `"${x.m.txt}" over "${a.txt}"`; } });
+      }
+      if (grown < 4) bad(name, `${size.width}: only ${grown} bubbles seen arriving`);
+      else { const lo = Math.min(...from), hi = Math.max(...from);
+        if (lo < .5) bad(name, `${size.width}: a bubble is first seen at ${(lo * 100).toFixed(0)} % of its size (blown up from a point; about 60 % expected)`);
+        if (hi > .8) bad(name, `${size.width}: a bubble is first seen at ${(hi * 100).toFixed(0)} % of its size (it pops in almost whole; about 60 % expected)`);
+        notes.push(`${name} ${size.width}: ${grown} bubbles, first seen at ${(lo * 100).toFixed(0)}–${(hi * 100).toFixed(0)} % of their size, at most ${over.toFixed(1)} px past it`); }
+      if (skew > .02) bad(name, `${size.width}: a bubble is stretched unevenly by ${(skew * 100).toFixed(0)} % (width against height)`);
+      if (over > 3) bad(name, `${size.width}: a bubble gets ${over.toFixed(1)} px bigger than its final size`);
+      if (touch > .5) bad(name, `${size.width}: ${tw} by ${touch.toFixed(1)} px`);
+      if (blink) bad(name, `${size.width}: an arriving bubble fades back in ${blink} frames (a blink)`);
+      if (fall > 1) bad(name, `${size.width}: a message written before moves down ${fall.toFixed(1)} px in a frame while a bubble arrives`);
+      if (jump > 30) bad(name, `${size.width}: a message written before jumps up ${jump.toFixed(0)} px in one frame`);
+      await done(t, name); } };
+
+  tests['genre: the new tiles rise row after row, 30 ms apart, nothing jumps or blinks'] = async () => { const name = 'genre';
+    for (const size of [PHONES.iphone16, { width: 320, height: 568 }]) { const t = await open({ size });
+      await t.p.evaluate(() => document.getElementById('view').scrollTo(0, document.querySelector('.chips').offsetTop - 60)); await sleep(400);
+      await t.p.evaluate(() => { window.__delays = null;
+        __watch(() => { const g = document.getElementById('grid'), ts = [...g.children].slice(0, 14);
+          if (!window.__delays && g.classList.contains('swap')) window.__delays = ts.map(e => { const a = e.getAnimations().find(a => a.animationName === 'up'); return a ? Math.round(a.effect.getTiming().delay) : -1; });
+          return { t: performance.now(), go: +getComputedStyle(g).opacity, id: ts[0]?.dataset.id, m: ts.filter((e, i) => i % 2 === 0).map(e => { const r = e.getBoundingClientRect(); return { top: r.top, op: +getComputedStyle(e).opacity }; }) }; }); });
+      await t.tapEl('#g-horror'); await sleep(1100);
+      const f = await t.p.evaluate(() => __stop()), delays = await t.p.evaluate(() => window.__delays);
+      const want = delays ? delays.map((_, i) => Math.min(5, i >> 1) * 30) : [];
+      if (!delays) bad(name, `${size.width}: the tiles did not rise in`);
+      else if (delays.join() !== want.join()) bad(name, `${size.width}: the tiles start at ${delays.join(', ')} ms (row after row expected: ${want.join(', ')})`);
+      const k0 = f.findIndex(x => x.id !== f[0].id); if (k0 < 0) bad(name, `${size.width}: the grid did not change`);
+      else { const g = f.slice(k0); let jump = 0, blink = 0; const seen = [];
+        g[0].m.forEach((_, r) => { const ser = g.map(x => x.m[r]).filter(Boolean); seen[r] = g.find(x => x.m[r] && x.m[r].op * x.go > .03)?.t;
+          for (let k = 1; k < ser.length; k++) { jump = Math.max(jump, Math.abs(ser[k].top - ser[k - 1].top)); if (ser[k].op < ser[k - 1].op - .02) blink++; } });
+        if (jump > 12) bad(name, `${size.width}: a tile moves ${jump.toFixed(0)} px in one frame`);
+        if (blink) bad(name, `${size.width}: a tile fades back in ${blink} frames`);
+        if (!(seen[2] - seen[0] >= 30 && seen[2] - seen[0] <= 120)) bad(name, `${size.width}: the 3rd row is first seen ${(seen[2] - seen[0]).toFixed(0)} ms after the 1st (about 60 expected)`);
+        const end = g.at(-1); if (end.go < .99 || end.m.some(m => m.op < .99)) bad(name, `${size.width}: the tiles are not whole after 1.1 s`);
+        notes.push(`${name} ${size.width}: rows first seen ${seen.slice(0, 4).map(x => (x - seen[0]).toFixed(0)).join(' / ')} ms, at most ${jump.toFixed(1)} px a frame`); }
+      const left = await t.p.evaluate(() => ({ swap: document.getElementById('grid').classList.contains('swap'), d: [...document.querySelectorAll('#grid .tile')].filter(e => e.style.getPropertyValue('--d')).length }));
+      if (left.swap || left.d) bad(name, `${size.width}: left behind after it: swap ${left.swap}, ${left.d} tiles with a delay`);
+      await done(t, name); } };
+
+  tests['menu: Menu ⇄ languages dissolve in the same places, 0.4 s in all'] = async () => { const name = 'menu';
+    const t = await open(); await t.tapEl('#tab-menu'); await sleep(800);
+    const watch = () => t.p.evaluate(() => __watch(() => { const r = [...document.querySelectorAll('#view [data-m]')].slice(0, 5); return { t: performance.now(), m: r.map(e => e.dataset.m).join(), o: r.map(e => +getComputedStyle(e).opacity), y: r.map(e => e.getBoundingClientRect().top) }; }));
+    for (const [what, sel] of [['to the languages', '[data-m="lang"]'], ['back to the menu', '#m-back']]) {
+      await watch(); await sleep(80); const t0 = await t.p.evaluate(() => performance.now()); await t.tapEl(sel); await sleep(900);
+      const f = await t.p.evaluate(() => __stop()), k = f.findIndex(x => x.m !== f[0].m);
+      if (k < 0) { bad(name, `${what}: the rows did not change`); continue; }
+      const low = Math.min(...f.map(x => Math.min(...x.o))), whole = f.slice(k).find(x => x.o.every(o => o > .99)), ms = whole ? whole.t - t0 : 1e9;
+      let blink = 0, cut = 0; for (let q = 1; q < f.length; q++) { if (q < k && f[q].o[0] > f[q - 1].o[0] + .02) blink++; if (q > k && f[q].o[0] < f[q - 1].o[0] - .02) blink++; cut = Math.max(cut, Math.abs(f[q].o[0] - f[q - 1].o[0])); }
+      if (low > .08) bad(name, `${what}: the old words are swapped while still seen (opacity ${low.toFixed(2)})`);
+      if (cut > .5) bad(name, `${what}: the words change by ${(cut * 100).toFixed(0)} % in one frame (a cut)`);
+      if (blink) bad(name, `${what}: the words flicker (${blink} frames)`);
+      if (ms > 500) bad(name, `${what}: takes ${ms.toFixed(0)} ms (0.4 s expected; it was 0.6)`); else if (ms < 300) bad(name, `${what}: takes only ${ms.toFixed(0)} ms`);
+      notes.push(`${name} ${what}: ${ms.toFixed(0)} ms from the tap`); }
+    await done(t, name); };
+
+  tests['paywall gap: the panel starts to open with the last message'] = async () => { const name = 'paywall gap';
+    const t = await open();
+    await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '2'); openStory('grave', 0); }); await sleep(1500);
+    await t.p.evaluate(() => __watch(() => { const f = document.getElementById('foot'), b = document.querySelector('#pay'); let o = 0; if (b) { o = 1; for (let a = b; a && a !== document.body; a = a.parentElement) o *= +getComputedStyle(a).opacity; }
+      return { t: performance.now(), h: f.getBoundingClientRect().height, pay: !!b, o }; }));
+    for (let k = 0; k < 3; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(700); } await sleep(600);
+    const f = await t.p.evaluate(() => __stop()), k = f.findIndex(x => x.pay);
+    if (k < 0) bad(name, 'no paywall after the free taps');
+    else { const t0 = f[k].t, h0 = f[k].h, open = f.slice(k).find(x => x.h > h0 + .5), whole = f.slice(k).find(x => x.o > .99);
+      if (!open) notes.push(`${name}: the panel did not grow here`); else if (open.t - t0 > 120) bad(name, `the panel starts to open ${(open.t - t0).toFixed(0)} ms after the paywall is due (it waited for the last message)`);
+      if (!whole || whole.t - t0 > 560) bad(name, `the paywall is whole ${whole ? (whole.t - t0).toFixed(0) : '—'} ms after it is due (about 0.4 s expected; it was up to 0.65)`);
+      notes.push(`${name}: opens ${open ? (open.t - t0).toFixed(0) : '—'} ms in, whole at ${whole ? (whole.t - t0).toFixed(0) : '—'} ms`); }
     await done(t, name); };
 
   tests['curves: one family of three, in the styles and in the script'] = async () => { const name = 'curves';
