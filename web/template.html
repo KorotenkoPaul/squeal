@@ -194,7 +194,6 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .parts.ind .part.here::after { display: none; }
 .part-ind { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; border-radius: 12px; box-shadow: inset 0 0 0 1.5px #9b7ff0; pointer-events: none; will-change: transform; }
 .part { transition: box-shadow .2s, transform .15s; }
-.part:active { transform: scale(.97); }
 .part .ok { font-style: normal; color: #b9a3ff; font-size: 12px; }
 .demo { color: #6f6b8c; font-size: 11px; text-align: center; }
 .hero { position: relative; border-radius: 14px; overflow: hidden; min-height: 190px; background: var(--deep); text-align: left; display: flex; align-items: flex-end; padding: 18px; }
@@ -426,7 +425,6 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .m-about { margin: auto 8px 0; padding-top: 20px; font-size: 12.5px; line-height: 1.4; color: var(--muted); opacity: .75; text-align: center; text-wrap: balance; }
 .m-row { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-width: 0; height: 124px; padding: 14px;
   border-radius: 14px; text-align: left; color: var(--text); background: var(--field); transition: transform .3s var(--m-move), box-shadow .25s; }
-.m-row:active { transform: scale(.97); transition: transform .12s; }
 .m-row.wide { grid-column: 1 / -1; height: 96px; }
 .m-row.sub { background: linear-gradient(135deg, var(--me), #3a2a80); }
 .m-art { position: absolute; right: -14px; bottom: -12px; width: 128px; height: auto; color: rgba(255,255,255,.075); pointer-events: none; transition: color .4s; }
@@ -497,6 +495,8 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .view.tab-ghost { position: fixed; box-sizing: border-box; z-index: 5; margin: 0; background: var(--bg); pointer-events: none; }   /* the tab being left, fading out on top (P16) */
 .tabs button.press svg { scale: .88; transition: scale .08s ease-out; }
 .press-now { transition: none !important; }
+/* Motion 4: the scroll edge (see "the top edge of Home…" in the script) — the chat's own top fade (P5), on the tabs too */
+.edge-top { position: fixed; height: 24px; z-index: 4; pointer-events: none; opacity: 0; background: linear-gradient(var(--bg), rgba(38,36,63,0)); }
 @media (prefers-reduced-motion: reduce) { .tile.press, .hero.press, .read.press, .row-card .face.press, .item.press, .tile.press.deep, .tabs button.press svg { scale: none; } }
 .tile .fav { z-index: 2; }
 /* progress, the same everywhere (tiles, favourites, search, the random reel): a thin line inside the cover,
@@ -753,6 +753,14 @@ img.broke { display: none; }
 @media (prefers-reduced-motion: reduce) { .pv-body > * { animation: none } .dots i.on::after { animation: none; transform: scaleX(1) } .msg, .typing { animation: none } .msg { transition: none } .typing i { animation-name: dotGlow } .row-card .face { transition: none }
   /* nothing else slides, rises or pulses either (2026-11-13) */
   .grid.swap .tile, .toast, .chrome .note, .typing.rec svg, .foot.idle .cont { animation: none !important; } }
+/* Motion 4 (2026-12-20): what still moved under reduced motion — the page's ↺ and ♡ giving under the finger, Search's
+   Cancel sliding in and the fear dial coming back down 8 px, the part switch's ring and the Menu's tick travelling.
+   Now they only fade (or change at once); nothing travels. */
+@media (prefers-reduced-motion: reduce) {
+  .chrome .reset.pressed, .chrome .like.pressed { transform: none; }
+  .s-cancel { transition-property: opacity; transition-duration: .2s; }
+  .fear.gone { transform: none; } .fear { transition: opacity .25s; }
+  .ep-ind { transition: none; } .m-tick, .m-row.cur .m-tick { transition: opacity .2s; transform: none; } }
 </style>
 
 <div class="app boot" id="app"></div>
@@ -963,7 +971,14 @@ function measureCover(img) {
    placed). Before, the list of new covers was also placed at once where it was made: the page was laid out right there,
    in the middle of the tap's work, and then the watcher measured and placed every one of them a second time (first
    Search: 13 + 5 ms of the tap's frame with the CPU 4x slower). The covers far below the screen still wait for an idle moment. */
-const coversLater = later => { if (!later.length) return; const go = () => fitCovers(later.filter(im => im.isConnected)); window.requestIdleCallback ? requestIdleCallback(go, { timeout: 400 }) : setTimeout(go, 200); };
+/* Motion 4 (BUGS 270): the covers far below are placed a few at a time, while the phone is free — all of them in one go
+   was one task of 125–283 ms with the CPU 4x slower after a genre change (each far tile is laid out to be measured, ≈ 4 ms
+   apiece), and the tiles rising in stood still for it. Four are measured, then the four placed (one layout per group). */
+const coversLater = later => { if (!later.length) return; const left = later.slice();
+  const go = dl => { do { const g = left.splice(0, 4).filter(im => im.isConnected); fitCovers(g); } while (left.length && dl && !dl.didTimeout && dl.timeRemaining() > 8);
+    if (left.length) idle(go); };
+  const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1000 }) : setTimeout(f, 200);
+  window.requestIdleCallback ? requestIdleCallback(go, { timeout: 400 }) : setTimeout(go, 200); };
 const COVER_RO = typeof ResizeObserver === "function" ? new ResizeObserver(es => { const H = innerHeight + 200, soon = [], later = [];
   for (const e of es) { const ims = e.target.querySelectorAll(":scope > img.cover[data-safe]"); if (!ims.length) continue;
     const far = !e.target._seen && e.target.getBoundingClientRect().top >= H; e.target._seen = true;      // (only a box new to the page can wait: a box that changed size is placed now)
@@ -1248,8 +1263,27 @@ function shell(content) {
   clearApp(nav, view);
   if (!reuse) app.insertBefore(view, nav);
   if (fadeIn) view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "linear" }).onfinish = fadeIn;   // (once in the page: an element still in its template has no clock)
-  app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; store.set("tab", tab); TAB_FADE = true; render(); TAB_FADE = false;
+  app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { if (b.dataset.tab === tab && toTop()) return; edgeOff(); tab = b.dataset.tab; store.set("tab", tab); TAB_FADE = true; render(); TAB_FADE = false;
     if (!reduce()) document.querySelector(`#tab-${tab} svg`)?.animate?.([{ scale: .88 }, { scale: 1 }], { duration: 220, easing: M_POP }); });
+}
+/* Motion 4 (2026-12-20): the tab that is already open, tapped again, glides its list back to the top (as every iPhone app
+   does) — it used to be built anew and stand at the top in one frame, behind a fade. 0.32–0.5 s by distance, the "move"
+   curve; from further than two screens down it first jumps to two screens from the top (the eye only sees the last
+   stretch). A finger on the screen stops the glide where it is. Already at the top: nothing. The icon still dips.
+   Reduce motion: straight to the top. Returns false where there is nothing to glide (the tab is then shown as before). */
+function toTop() {
+  const v = document.getElementById("view"); if (!v || document.querySelector("#layer > *")) return false;
+  const sc = tab === "search" ? document.getElementById("results") : v; if (!sc) return false;
+  if (!reduce()) document.querySelector(`#tab-${tab} svg`)?.animate?.([{ scale: .88 }, { scale: 1 }], { duration: 220, easing: M_POP });
+  if (sc.scrollTop < 1) return true;
+  cancelAnimationFrame(sc._topF);
+  if (reduce()) { sc.scrollTop = 0; return true; }
+  const far = 2 * sc.clientHeight; if (sc.scrollTop > far) sc.scrollTop = far;
+  const from = sc.scrollTop, ms = Math.min(500, 320 + from * .12), t0 = performance.now(), ease = t => 1 - Math.pow(1 - t, 4);
+  let stop = false; const halt = () => { stop = true; }; sc.addEventListener("touchstart", halt, { once: true, passive: true }); sc.addEventListener("wheel", halt, { once: true, passive: true });
+  const step = now => { if (stop || !sc.isConnected) return; const t = Math.min(1, (now - t0) / ms); sc.scrollTop = from * (1 - ease(t));
+    if (t < 1) sc._topF = requestAnimationFrame(step); else { sc.removeEventListener("touchstart", halt); sc.removeEventListener("wheel", halt); } };
+  sc._topF = requestAnimationFrame(step); return true;
 }
 /* everything of the page that was is taken out of the app, but the tab bar, the view about to show, and the kept tabs
    (with their own pieces beside them) */
@@ -1541,7 +1575,13 @@ function wireHome() {
     app.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.g === genre));
     const grid = document.getElementById("grid"); grid._later = null;      // (cards still to be added for the old genre: not any more, #212)
     grid.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-in", fill: "forwards" }).onfinish = () => {
-      grid.innerHTML = tilesHTML(STORIES.filter(s => genre === "all" || s.genre === genre), favs());
+      /* Motion 4 (BUGS 270): only the cards that can be on the screen are made in this frame (from the grid's top edge as it
+         stands to the screen's bottom, plus a row); the rest follow, ten a frame, as on the first home page (#212). All 75
+         at once was a frame of 150–380 ms with the CPU 4x slower — the tiles' rise stood still for a quarter of a second. */
+      const list = STORIES.filter(s => genre === "all" || s.genre === genre), gt = grid.getBoundingClientRect().top;
+      const tileH = (grid.clientWidth - 12) / 2 * 1.15 + 12, nOn = reduce() ? Infinity : 2 * (Math.ceil(Math.max(0, innerHeight - gt) / Math.max(80, tileH)) + 1);
+      grid.innerHTML = tilesHTML(list.slice(0, nOn), favs());
+      if (nOn < list.length) tilesLater(list.slice(nOn));
       grid.getAnimations().forEach(a => a.cancel());
       /* Motion 3 (2026-12-20): the new tiles rise row after row, 30 ms apart (the 6th row and on: with the 6th, 150 ms) —
          they used to rise all together, as one sheet. Each still takes 0.32 s and 18 px; the whole change 0.12 + 0.47 s. */
@@ -2382,7 +2422,7 @@ function favourites() {
       label?.remove();
       const tops = all.map(el => el.getBoundingClientRect().top);
       all.forEach((el, k) => { const dy = before[k] - tops[k];
-        if (Math.abs(dy) > .5) el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 340, easing: M_MOVE }); });
+        if (Math.abs(dy) > .5 && calm) el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 340, easing: M_MOVE }); });   // (reduce motion: they stand in their new places at once — Motion 4)
       if (calm) { const now = card.getBoundingClientRect(), hold = `translate(${cr.left - now.left}px, ${cr.top - now.top}px)`;
         const nx = all.findIndex((el, k) => before[k] >= cr.bottom - 1), up = nx < 0 ? 0 : Math.max(0, before[nx] - tops[nx]);   // what stands below comes up by this much (more than the row's height when its genre heading goes too: closed sooner, still under nothing)
         let pv = -1; all.forEach((el, k) => { if (before[k] < cr.top) pv = k; }); const down = pv < 0 ? 0 : Math.max(0, tops[pv] - before[pv]);   // (the list was at its end: the rows above come down)
@@ -2804,9 +2844,9 @@ function menu() {
     if (busy || mode === to) return; busy = true; tapsFrom = 1e12;
     back.classList.toggle("on", to === "lang");
     if (reduce() || !rows[0].animate) { mode = to; fill(); busy = false; tapsFrom = performance.now() + 450; return; }
-    [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-in", fill: "forwards" }); });
+    [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.id !== "press" && a.cancel()); b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-in", fill: "forwards" }); });
     setTimeout(() => { mode = to; fill(); tapsFrom = performance.now() + 380;     // (0.54 s after the tap that began the change, exactly as before: the second tap of a double tap, up to 0.45 s, picks nothing; the rows have been whole for 0.14 s by then)
-      [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease-out", fill: "backwards" }); });
+      [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.id !== "press" && a.cancel()); b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease-out", fill: "backwards" }); });
       busy = false; }, 160);
   };
   back.onclick = () => swap("menu");
@@ -3073,6 +3113,45 @@ window.addEventListener("pointerdown", e => {
 window.addEventListener("pointermove", e => { const P = PRESSED; if (P && e.pointerId === P.id && Math.hypot(e.clientX - P.x, e.clientY - P.y) > 8) pressEnd(true); }, { capture: true, passive: true });
 window.addEventListener("pointerup", e => { if (PRESSED && e.pointerId === PRESSED.id) pressEnd(false); }, true);
 window.addEventListener("pointercancel", e => { if (PRESSED && e.pointerId === PRESSED.id) pressEnd(true); }, true);
+/* Motion 4 (2026-12-20): every other button answers the finger the same way — the end of a part (Next part, Read again,
+   Back to a choice), the paywall's button, the page's ✕ and the chat's ←, the parts on the story page, the Menu's tiles
+   and languages, Search's Cancel. They had nothing, or an instant :active jump that snapped back. Now: on touch they give
+   (wide buttons 0.97, the choice pills 0.95, the round ✕ and ← 0.88 — as their neighbours ↺ and ♡ already did) and
+   darken 10 % in 0.08 s; let go and they spring back with the app's spring (--m-pop, 0.22 s); a quick tap still shows
+   at least 0.09 s of the dip. Cancel (words only) dims to 50 % instead, as iOS text buttons do. A finger that moves
+   8 px is a scroll or a slide: the press lets go. Reduce motion: only the darkening. Visual only — never a tap. */
+const PRESS2 = [[".tap, .paywall button, .m-row, .part", .97], [".turn", .95], ["#pv-back, .head .back", .88], [".s-cancel", 0]];
+let P2 = null;
+function press2End(cancel) {
+  const P = P2; if (!P) return; P2 = null;
+  const go = () => { const { el, kf, a } = P; if (!el.isConnected) return a.cancel();
+    const b = el.animate([kf, {}], { duration: kf.opacity != null ? 160 : 220, easing: kf.opacity != null ? "ease-out" : M_POP }); b.id = "press"; a.cancel(); };
+  const wait = cancel ? 0 : 90 - (performance.now() - P.t0); if (wait > 0) setTimeout(go, wait); else go();
+}
+window.addEventListener("pointerdown", e => {
+  press2End(true);
+  if (!e.isPrimary || e.button > 0 || !e.target.closest) return;
+  let el = null, k = 1; for (const [sel, v] of PRESS2) { el = e.target.closest(sel); if (el) { k = v; break; } }
+  if (!el || el.disabled || !el.animate || el.closest(".tab-ghost")) return;
+  const kf = k ? (reduce() ? { filter: "brightness(.9)" } : { scale: k, filter: "brightness(.9)" }) : { opacity: .5 };
+  P2 = { el, kf, x: e.clientX, y: e.clientY, id: e.pointerId, t0: performance.now(), a: el.animate([{}, kf], { duration: 80, easing: "ease-out", fill: "forwards" }) }; P2.a.id = "press";
+}, true);
+window.addEventListener("pointermove", e => { if (P2 && e.pointerId === P2.id && Math.hypot(e.clientX - P2.x, e.clientY - P2.y) > 8) press2End(true); }, { capture: true, passive: true });
+window.addEventListener("pointerup", e => { if (P2 && e.pointerId === P2.id) press2End(false); }, true);
+window.addEventListener("pointercancel", e => { if (P2 && e.pointerId === P2.id) press2End(true); }, true);
+/* Motion 4 (2026-12-20): the top edge of Home, Favourites and Search's list — what scrolls up under the screen's top (or,
+   in Search, under the fear dial) dissolves over 24 px instead of being cut by a hard line, as the chat's top already
+   does (P5). None at the very top; it grows with the first 24 px of scroll (steps of 5 %). Not a mask on the list (that
+   repainted the whole page at each step: frames of 50–83 ms at the start of a scroll with the CPU 4x slower) but one
+   strip in the background's colour fading to clear, laid over the list's top edge; only its opacity changes. */
+var EDGE = document.createElement("i"), EDGE_SC = null; EDGE.className = "edge-top"; EDGE.setAttribute("aria-hidden", "true");
+function edgeOff() { EDGE_SC = null; if (EDGE && EDGE.style.opacity !== "0") EDGE.style.opacity = 0; }   // (a tab change, a page built anew: the strip goes at once)
+addEventListener("resize", edgeOff);
+document.addEventListener("scroll", e => { const sc = e.target; if (!sc || (sc.id !== "view" && sc.id !== "results") || !sc.isConnected) return;
+  const k = Math.round(Math.min(1, Math.max(0, sc.scrollTop / 24)) * 20) / 20;
+  if (EDGE_SC !== sc) { if (!k) return; EDGE_SC = sc; sc._edgeK = -1; const r = sc.getBoundingClientRect();
+    Object.assign(EDGE.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px" }); if (!EDGE.isConnected) document.body.appendChild(EDGE); }
+  if (k === sc._edgeK) return; sc._edgeK = k; EDGE.style.opacity = k; }, { capture: true, passive: true });
 /* Prepared ahead (polish 2026-12-17, P15) — nothing of it shows, and nothing starts moving:
    - Home, once it is on screen and the phone is idle: the covers of the slider and of the first 6 tiles are decoded,
      and the story page's code is run once off screen (its first opening was the slowest);
@@ -3543,7 +3622,7 @@ function refresh() {
   if (v2) v2.scrollTop = y; if (s2) s2.scrollLeft = x; if (r2) r2.scrollTop = ry;
 }
 
-function render() { cancelAnimationFrame(slideTimer);
+function render() { cancelAnimationFrame(slideTimer); edgeOff();
   /* a kept tab of the same name is dropped when this tab is built anew (a language change, a refresh underneath) */
   if (!TAB_FADE && PANES[tab]) dropPane(tab);
   ({ menu, home, fav: favourites, search }[tab] || home)(); }

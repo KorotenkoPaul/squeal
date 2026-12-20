@@ -13,6 +13,11 @@
 //   back         (Motion 3) "Back to a choice" rewinds: what came after the choice leaves to its sides, what was written
 //                before it comes down to its place from exactly where it stood (or fades in coming down, when the choice
 //                was far above), then the answers grow in; never a cut, a jump or an overlap
+//   press        (Motion 4) every other button gives under the finger and springs back (Menu tile, page ✕, part, end
+//                buttons): never a one-frame jump; a finger that slides lets go
+//   edge         (Motion 4) Home, Favourites and Search's list: what scrolls under the top dissolves over 24 px (none at the top)
+//   retap        (Motion 4) the open tab tapped again glides its list to the top, frame by frame; the page is not built anew
+//   genre build  (Motion 4, BUGS 270) a genre change makes only the cards that can be seen in its frame, the rest follow
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -295,6 +300,76 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     if (Math.min(...sc) > .975) notes.push(`${name}: the tile was not pressed in this run`); else if (top < 1.0005 || top > 1.01) bad(name, `a pressed tile let go peaks at ${top.toFixed(4)} (a spring: a little over 1)`);
     await done(t, name); };
 
+  tests['press: every other button gives under the finger and springs back'] = async () => { const name = 'press';
+    const t = await open(); const cdp = await t.ctx.newCDPSession(t.p), T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+    const probe = async (sel, want, label, goes) => { const c = await t.xy(sel); if (!c) return bad(name, `no ${sel}`);
+      await t.p.evaluate(s => __watch(() => { const e = document.querySelector(s); return e ? +getComputedStyle(e).scale || 1 : null; }), sel);
+      await T('touchStart', [{ x: c[0], y: c[1] }]); await sleep(160); await T('touchEnd', []); await sleep(450);
+      const sc = (await t.p.evaluate(() => __stop())).filter(v => v != null), lo = Math.min(...sc), hi = Math.max(...sc);
+      let jump = 0; for (let i = 1; i < sc.length; i++) jump = Math.max(jump, Math.abs(sc[i] - sc[i - 1]));
+      if (lo > want + .005) bad(name, `${label}: gives only to ${lo.toFixed(3)} (want ${want})`);
+      if (goes) { notes.push(`${name}: ${label} gives to ${lo.toFixed(3)} (the page closes under it)`); return; }
+      if (hi < 1.0003) bad(name, `${label}: no spring on the way back (peak ${hi.toFixed(4)})`);
+      if (Math.abs(sc[sc.length - 1] - 1) > .002) bad(name, `${label}: does not come back (${sc[sc.length - 1]})`);
+      if (jump > (1 - want) * .8) bad(name, `${label}: jumps ${jump.toFixed(3)} in one frame`);
+      notes.push(`${name}: ${label} ${lo.toFixed(3)} → peak ${hi.toFixed(4)} → 1`); };
+    await t.tapEl('#tab-menu'); await sleep(700);
+    /* a finger that slides lets go at once */
+    const c = await t.xy('.m-row[data-m="lang"]'); await T('touchStart', [{ x: c[0], y: c[1] }]); await sleep(120); await T('touchMove', [{ x: c[0], y: c[1] + 30 }]); await sleep(150);
+    const held = await t.p.evaluate(() => +getComputedStyle(document.querySelector('.m-row[data-m="lang"]')).scale || 1); await T('touchEnd', []); await sleep(300);
+    if (held < .995) bad(name, `a sliding finger still holds the tile in (${held})`);
+    await probe('.m-row[data-m="lang"]', .97, 'Menu tile');
+    await t.tapEl('#tab-home'); await sleep(700); await t.p.evaluate(() => preview('nobodys-home')); await sleep(1100);
+    if (!(await t.xy('.part[data-ep="1"]'))) { await t.tapEl('.tile'); await sleep(1100); }
+    await probe('.part[data-ep="1"]', .97, 'part');
+    await probe('#pv-back', .88, 'page ✕', true);
+    await done(t, name); };
+
+  tests['edge: what scrolls under the top dissolves over 24 px'] = async () => { const name = 'edge';
+    const t = await open({ ls: { favs: ['grave', 'clown', 'two-knocks', 'nobodys-home', 'birdie', 'sublet', 'sublet', 'blue-sky', 'call-light', 'pink-boots'] } });
+    const at = (id, y) => t.p.evaluate(([id, y]) => new Promise(r => { const e = document.getElementById(id); e.scrollTop = y; const got = e.scrollTop;
+      requestAnimationFrame(() => requestAnimationFrame(() => { const g = document.querySelector('.edge-top'), er = e.getBoundingClientRect(), gr = g?.getBoundingClientRect();
+        r({ got, o: g && g.isConnected ? +getComputedStyle(g).opacity : 0, top: gr ? Math.abs(gr.top - er.top) < 1 && Math.abs(gr.width - er.width) < 1 : null }); })); }), [id, y]);
+    for (const [tab, id] of [['home', 'view'], ['fav', 'view'], ['search', 'results']]) {
+      await t.tapEl('#tab-' + tab); await sleep(600);
+      const a = await at(id, 0), b2 = await at(id, 12), c = await at(id, 200);
+      if (a.o > 0) bad(name, `${tab}: the edge shows at the very top (${a.o})`);
+      if (c.got < 24) { notes.push(`${name}: ${tab} too short to scroll here`); continue; }
+      if (c.o < .99 || !c.top) bad(name, `${tab}: no dissolve over the list's top when scrolled (${JSON.stringify(c)})`);
+      if (b2.o < .4 || b2.o > .6) bad(name, `${tab}: 12 px of scroll gives ${b2.o} (want 0.5)`);
+      await at(id, 200); }
+    /* a tab change takes it away at once */
+    await t.tapEl('#tab-menu'); await sleep(300);
+    if (await t.p.evaluate(() => +getComputedStyle(document.querySelector('.edge-top')).opacity) > 0) bad(name, 'the edge stays on the next tab');
+    await done(t, name); };
+
+  tests['retap: the open tab tapped again glides to the top'] = async () => { const name = 'retap';
+    const t = await open();
+    for (const [tab, id] of [['home', 'view'], ['search', 'results']]) {
+      await t.tapEl('#tab-' + tab); await sleep(700);
+      await t.p.evaluate(id => { const e = document.getElementById(id); e.scrollTop = 900; e.dataset.same = '1'; }, id); await sleep(200);
+      await t.p.evaluate(id => __watch(() => document.getElementById(id)?.scrollTop ?? -1), id);
+      await t.tapEl('#tab-' + tab); await sleep(800);
+      const ys = await t.p.evaluate(() => __stop()); const same = await t.p.evaluate(id => document.getElementById(id)?.dataset.same === '1', id);
+      const mid = ys.filter(y => y > 1 && y < 880).length; let up = true; for (let i = 1; i < ys.length; i++) if (ys[i] > ys[i - 1] + .5) up = false;
+      if (!same) bad(name, `${tab}: the page was built anew`);
+      if (ys[ys.length - 1] > .5) bad(name, `${tab}: ends at ${ys[ys.length - 1]}, not the top`);
+      if (mid < 8) bad(name, `${tab}: only ${mid} frames on the way (a jump, not a glide)`);
+      if (!up) bad(name, `${tab}: the glide goes back down somewhere`);
+      notes.push(`${name}: ${tab} ${mid} frames from 900 to 0`); }
+    await done(t, name); };
+
+  tests['genre build: a genre change makes only the cards in sight in its frame'] = async () => { const name = 'genre build';
+    const t = await open();
+    await t.tapEl('#g-horror'); await sleep(900);
+    await t.p.evaluate(() => __watch(() => document.querySelectorAll('#grid .tile').length));
+    await t.tapEl('#g-all'); await sleep(1600);
+    const ns = (await t.p.evaluate(() => __stop())), n0 = await t.p.evaluate(() => STORIES.length), first = ns.find(n => n !== ns[0]);
+    if (first > 16) bad(name, `${first} cards made in the change's frame (want only those in sight)`);
+    if (ns[ns.length - 1] !== n0) bad(name, `${ns[ns.length - 1]} of ${n0} cards in the end`);
+    notes.push(`${name}: ${first} cards in the frame, ${n0} after ${ns.findIndex(n => n === n0)} frames`);
+    await done(t, name); };
+
   tests['reduce: with reduced motion each of these happens at once'] = async () => { const name = 'reduce';
     let t = await open({ reduce: true, ls: { favs: ['grave', 'clown', 'two-knocks'] } });
     await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '1'); openStory('grave', 0); }); await sleep(900);
@@ -309,6 +384,9 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     await t.tapEl('#tab-search'); await sleep(500); await t.tapEl('#q'); await sleep(40);
     const s = await t.p.evaluate(() => ({ n: document.getElementById('results').children.length, out: document.getElementById('fear').classList.contains('out') }));
     if (s.n || !s.out) bad(name, `the search is not cleared at once (${s.n} rows, dial out ${s.out})`);
+    /* Motion 4: Cancel and the dial only fade (nothing slides) */
+    const tp = await t.p.evaluate(() => [getComputedStyle(document.getElementById('s-cancel')).transitionProperty, getComputedStyle(document.getElementById('fear')).transform]);
+    if (tp[0] !== 'opacity' || tp[1] !== 'none') bad(name, `Search still slides under reduced motion (${tp.join(' / ')})`);
     await done(t, name); };
 
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
