@@ -887,12 +887,17 @@ function coverRegion(img) {
   const bottom = text && text.offsetTop > 0 ? Math.min(h, text.offsetTop - 6) : h;
   return { top: 0, bottom: Math.max(bottom, h * .45), pin: box.matches(".pv-cover") };
 }
-function fitCover(img) {
+/* (BUGS 243) measuring and placing are two steps: a list of covers put on the page at once (Search: 75 rows) is first all
+   measured, then all placed — measured and placed one by one, each placing made the next measure lay the page out again:
+   42 ms of the first Search tap with the CPU 4x slower */
+function fitCover(img) { const w = measureCover(img); if (w) w(); }
+function fitCovers(list) { const ws = list.map(measureCover); ws.forEach(w => w && w()); }
+function measureCover(img) {
   const z = img.dataset.safe?.split(",").map(Number), box = img.parentElement;
-  if (!z || z.length !== 4 || !box || !img.naturalWidth || img.closest(".morph")) return;
-  if (!img._frame) { const bw0 = box.clientWidth, bh0 = box.clientHeight; if (!bw0 || !bh0) return;
+  if (!z || z.length !== 4 || !box || !img.naturalWidth || img.closest(".morph")) return null;
+  if (!img._frame) { const bw0 = box.clientWidth, bh0 = box.clientHeight; if (!bw0 || !bh0) return null;
     img._frame = { l: img.offsetLeft / bw0, t: img.offsetTop / bh0, w: img.offsetWidth / bw0, h: img.offsetHeight / bh0 }; }
-  const fr = img._frame, BW = box.clientWidth, BH = box.clientHeight; if (!BW || !BH) return;
+  const fr = img._frame, BW = box.clientWidth, BH = box.clientHeight; if (!BW || !BH) return null;
   const fl = fr.l * BW, ft = fr.t * BH, bw = fr.w * BW, bh = fr.h * BH;
   const nw = img.naturalWidth, nh = img.naturalHeight, reg = coverRegion(img);
   const rt = Math.max(0, reg.top - ft), rb = Math.min(bh, reg.bottom - ft), rh = Math.max(1, rb - rt);
@@ -902,25 +907,31 @@ function fitCover(img) {
   const x = place(bw, w, bw / 2, cx);
   const y = h < bh && reg.pin ? Math.max(0, rb - h) : place(bh, h, (rt + rb) / 2, cy);   // the page: the photo stands right on the title, the blur fills above
   const shrunk = w < bw - .5 || h < bh - .5;
-  Object.assign(img.style, { inset: "auto", left: fl + x + "px", top: ft + y + "px", width: w + "px", height: h + "px", objectFit: "fill" });
-  const m = [x > .5 ? "linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent)" : "",
-             (y > .5 || y + h < bh - .5) ? "linear-gradient(0deg, transparent, #000 14px, #000 calc(100% - 14px), transparent)" : ""].filter(Boolean);
-  img.style.webkitMaskImage = img.style.maskImage = m.join(", ");
-  img.style.webkitMaskComposite = m.length > 1 ? "source-in" : ""; img.style.maskComposite = m.length > 1 ? "intersect" : "";
-  let bg = img.previousElementSibling?.classList.contains("cover-bg") ? img.previousElementSibling : null;
-  if (shrunk && !bg) { bg = document.createElement("img"); bg.className = "cover-bg"; bg.alt = ""; bg.setAttribute("aria-hidden", "true");
-    bg.src = img.getAttribute("src").replace("covers/", "covers/bg/"); box.insertBefore(bg, img); }
-  if (bg) { bg.hidden = !shrunk; Object.assign(bg.style, { left: fl + "px", top: ft + "px", width: bw + "px", height: bh + "px" }); }
+  return () => {
+    Object.assign(img.style, { inset: "auto", left: fl + x + "px", top: ft + y + "px", width: w + "px", height: h + "px", objectFit: "fill" });
+    const m = [x > .5 ? "linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent)" : "",
+               (y > .5 || y + h < bh - .5) ? "linear-gradient(0deg, transparent, #000 14px, #000 calc(100% - 14px), transparent)" : ""].filter(Boolean);
+    img.style.webkitMaskImage = img.style.maskImage = m.join(", ");
+    img.style.webkitMaskComposite = m.length > 1 ? "source-in" : ""; img.style.maskComposite = m.length > 1 ? "intersect" : "";
+    let bg = img.previousElementSibling?.classList.contains("cover-bg") ? img.previousElementSibling : null;
+    if (shrunk && !bg) { bg = document.createElement("img"); bg.className = "cover-bg"; bg.alt = ""; bg.setAttribute("aria-hidden", "true");
+      bg.src = img.getAttribute("src").replace("covers/", "covers/bg/"); box.insertBefore(bg, img); }
+    if (bg) { bg.hidden = !shrunk; Object.assign(bg.style, { left: fl + "px", top: ft + "px", width: bw + "px", height: bh + "px" }); }
+  };
 }
-const COVER_RO = typeof ResizeObserver === "function" ? new ResizeObserver(es => { for (const e of es) e.target.querySelectorAll(":scope > img.cover[data-safe]").forEach(fitCover); }) : null;
-function watchCover(img) {
+const COVER_RO = typeof ResizeObserver === "function" ? new ResizeObserver(es => fitCovers(es.flatMap(e => [...e.target.querySelectorAll(":scope > img.cover[data-safe]")]))) : null;
+function watchCover(img, now) {
   if (img._fit) return; img._fit = true;
-  if (img.complete && img.naturalWidth) fitCover(img); else img.addEventListener("load", () => fitCover(img), { once: true });
+  if (img.complete && img.naturalWidth) now ? now.push(img) : fitCover(img); else img.addEventListener("load", () => fitCover(img), { once: true });
   COVER_RO?.observe(img.parentElement);
 }
-new MutationObserver(recs => { for (const r of recs) for (const n of r.addedNodes) {
+new MutationObserver(recs => { const now = []; for (const r of recs) for (const n of r.addedNodes) {
   if (n.nodeType !== 1) continue;
-  for (const im of n.matches("img.cover[data-safe]") ? [n] : n.querySelectorAll("img.cover[data-safe]")) watchCover(im); } })
+  for (const im of n.matches("img.cover[data-safe]") ? [n] : n.querySelectorAll("img.cover[data-safe]")) watchCover(im, now); }
+  /* (the covers far below the screen — most of a long list — are placed a moment later, when the phone is free) */
+  const H = innerHeight + 200, later = [], soon = now.filter(im => { const t = im.parentElement.getBoundingClientRect().top; return t < H || !later.push(im); });
+  fitCovers(soon);
+  if (later.length) { const go = () => fitCovers(later.filter(im => im.isConnected)); window.requestIdleCallback ? requestIdleCallback(go, { timeout: 400 }) : setTimeout(go, 200); } })
   .observe(document.documentElement, { childList: true, subtree: true });
 function cover(story) {
   if (story.cover) return `<img class="cover photo${DECODED.has(story.cover) ? "" : " ld"}" src="${story.cover}"${story.safe ? ` data-safe="${story.safe.join(",")}"` : ""} alt="" loading="lazy" decoding="async">`;
@@ -2581,7 +2592,7 @@ function menu() {
   /* the Russian letters of the app's fonts come only when first needed: get them now, before a language is picked,
      so the menu and the slider titles do not jump when they arrive (2026-11-11) */
   if (!menu._ru) { menu._ru = true;                                                                // (asked for once, not at every opening of the menu)
-    const ru = []; document.fonts?.forEach(f => { if (f.status === "unloaded" && /U\+400-45F/i.test(f.unicodeRange)) ru.push(f); });
+    const ru = cyrFaces();
     /* each face that arrives lays the whole document out again: the tabs kept alive are let go this once, so only the
        Menu is laid out (with Home kept, 4-5 frames of 50 ms at the first visit; #207) */
     if (ru.length) { for (const t in PANES) dropPane(t); NO_KEEP = true; }
@@ -2645,13 +2656,17 @@ function menu() {
   /* menu ⇄ languages (2026-11-09): the words fade out where they stand (0.3 s) and the others fade in in the very
      same places (0.3 s); nothing moves. Back: the arrow, or a swipe from left to right anywhere on the page —
      the words do not follow the finger, the swipe just starts the same change */
-  let swapAt = -1e9;
+  /* the rows that just came take no tap until they have (nearly) faded in: counted from when their fade-in really began,
+     not from the tap — a calm tap right after the change always works (BUGS 242: with taps 0.76 s apart, 4 of 8 language
+     picks were lost, the guard of 0.75 s from the start ran on past the fade's end), and the second tap of a double tap
+     (≤ 0.5 s) still never picks a language or the subscription */
+  let tapsFrom = -1e9;
   const swap = to => {
-    if (busy || mode === to) return; busy = true; swapAt = performance.now();
+    if (busy || mode === to) return; busy = true; tapsFrom = 1e12;
     back.classList.toggle("on", to === "lang");
-    if (reduce() || !rows[0].animate) { mode = to; fill(); busy = false; return; }
+    if (reduce() || !rows[0].animate) { mode = to; fill(); busy = false; tapsFrom = performance.now() + 450; return; }
     [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-in", fill: "forwards" }); });
-    setTimeout(() => { mode = to; fill();
+    setTimeout(() => { mode = to; fill(); tapsFrom = performance.now() + 240;     // (the rows are 80 % there by then)
       [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out", fill: "backwards" }); });
       busy = false; }, 300);
   };
@@ -2669,7 +2684,7 @@ function menu() {
   view.addEventListener("touchend", let_go); view.addEventListener("touchcancel", () => { sx = null; });   // the phone took the touch: nothing (2026-11-12)
   rows.forEach(b => b.onclick = () => {
     const m = b.dataset.m;
-    if (busy || performance.now() - swapAt < 750) return;          // the rows that just faded in take no tap yet: a double tap never picks a language or the subscription (2026-11-13)
+    if (busy || performance.now() < tapsFrom) return;              // the rows that just faded in take no tap yet: a double tap never picks a language or the subscription (2026-11-13; BUGS 242)
     if (m.startsWith("l:")) {                                      // a language: the app speaks it from now on
       const code = m.slice(2); if (code === LANG) return;
       store.set("lang", code); setLang(code); app.querySelector("#m-about").textContent = tr("ai");
@@ -4566,6 +4581,15 @@ function swipeBack(scr) {
 }
 
 render();
+/* (BUGS 243) the Russian letters are asked for early too, in the first quiet moment after the home page is up (about
+   1 s in), while only the home page is built: arriving then, they lay out just that page, once. The first visit to the
+   Menu then finds them there and lets go of no kept tab (it used to: the next Stories tap rebuilt the home page — an
+   84 ms frame with the CPU 4x slower — and the first Search after it 67 ms) */
+function cyrFaces() { const ru = []; document.fonts?.forEach(f => { if (f.status === "unloaded" && /U\+400-45F/i.test(f.unicodeRange)) ru.push(f); }); return ru; }
+setTimeout(() => { const go = () => { if (menu._ru) return;
+    if (PULLING || Object.keys(PANES).length || document.querySelector("#layer .screen, #layer .sheet")) return setTimeout(() => (window.requestIdleCallback || setTimeout)(go), 1500);   // busy, or a tab kept: later
+    menu._ru = true; cyrFaces().forEach(f => f.load().catch(() => {})); };
+  (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1500 }) : go()); }, 1000);
 /* the slider titles, the genre chips and the text are measured in their own fonts: with the phone's stand-in fonts they
    jumped when the real ones arrived (2026-11-11) */
 Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 1500))]).then(() =>
