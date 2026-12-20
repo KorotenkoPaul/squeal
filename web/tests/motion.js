@@ -1,6 +1,6 @@
 // Motion 2 (2026-12-20): frame-by-frame checks of what the motion pass changed — nothing blinks, jumps or overlaps.
 //   paywall      the button is never cut off by the screen's edge, comes in by fading (BUGS #264)
-//   like         the heart button on the story page is there in every frame of a like (BUGS #263)
+//   like         the heart button on the story page is there in every frame of a like (BUGS #265)
 //   search       tapping the field: the list and the dial dissolve (no one-frame cut), nothing moves; Cancel: the list dissolves in
 //   favourites   the removed row closes like a gap: never gone in one frame, never under the row that comes up
 //   read again   the read chat leaves as a part does, the bottom panel closes without a jump (116 → 71 px)

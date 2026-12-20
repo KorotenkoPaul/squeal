@@ -3384,7 +3384,7 @@ function wire(sheet, s, fitted) {
       if (reduce() || !btn.animate) { btn.innerHTML = ICON.heartDrawn; return; }
       /* one to one the card's like (2026-11-10): the purple badge pops up from nothing, a pen draws the white heart's
          outline, then it fills — the very same drawHeart, same 0.39 s */
-      /* #263: the button itself was what popped "from nothing" — so for a frame there was no button at all (a blink).
+      /* #265: the button itself was what popped "from nothing" — so for a frame there was no button at all (a blink).
          The plain dark circle with its grey heart now stays where it is, under the purple badge that pops up over it,
          and goes once the badge has covered it (0.12 s: the badge is at full size by then) */
       { const under = btn.cloneNode(true); under.removeAttribute("id"); under.setAttribute("aria-pressed", "false"); under.setAttribute("aria-hidden", "true"); under.tabIndex = -1;
