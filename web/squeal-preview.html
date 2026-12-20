@@ -947,10 +947,20 @@ function measureCover(img) {
     if (bg) { bg.hidden = !shrunk; Object.assign(bg.style, { left: fl + "px", top: ft + "px", width: bw + "px", height: bh + "px" }); }
   };
 }
-const COVER_RO = typeof ResizeObserver === "function" ? new ResizeObserver(es => fitCovers(es.flatMap(e => [...e.target.querySelectorAll(":scope > img.cover[data-safe]")]))) : null;
+/* #259: a cover put on the page is placed once. The size watcher answers every new box in the same frame, after the page's
+   own layout and before anything is drawn — so that is where a new cover is measured and placed (all measured, then all
+   placed). Before, the list of new covers was also placed at once where it was made: the page was laid out right there,
+   in the middle of the tap's work, and then the watcher measured and placed every one of them a second time (first
+   Search: 13 + 5 ms of the tap's frame with the CPU 4x slower). The covers far below the screen still wait for an idle moment. */
+const coversLater = later => { if (!later.length) return; const go = () => fitCovers(later.filter(im => im.isConnected)); window.requestIdleCallback ? requestIdleCallback(go, { timeout: 400 }) : setTimeout(go, 200); };
+const COVER_RO = typeof ResizeObserver === "function" ? new ResizeObserver(es => { const H = innerHeight + 200, soon = [], later = [];
+  for (const e of es) { const ims = e.target.querySelectorAll(":scope > img.cover[data-safe]"); if (!ims.length) continue;
+    const far = !e.target._seen && e.target.getBoundingClientRect().top >= H; e.target._seen = true;      // (only a box new to the page can wait: a box that changed size is placed now)
+    for (const im of ims) (far ? later : soon).push(im); }
+  fitCovers(soon); coversLater(later); }) : null;
 function watchCover(img, now) {
   if (img._fit) return; img._fit = true;
-  if (img.complete && img.naturalWidth) now ? now.push(img) : fitCover(img); else img.addEventListener("load", () => fitCover(img), { once: true });
+  if (img.complete && img.naturalWidth) { if (now) now.push(img); else if (!COVER_RO) fitCover(img); } else img.addEventListener("load", () => fitCover(img), { once: true });
   COVER_RO?.observe(img.parentElement);
 }
 /* #254: a cover whose place is wanted at once, with the rest of what is read from the page's first layout (the story
@@ -959,11 +969,10 @@ function coverNow(img) { if (!img || img._fit || !img.dataset.safe) return null;
 new MutationObserver(recs => { const now = []; for (const r of recs) for (const n of r.addedNodes) {
   if (n.nodeType !== 1) continue;
   for (const im of n.matches("img.cover[data-safe]") ? [n] : n.querySelectorAll("img.cover[data-safe]")) watchCover(im, now); }
-  if (!now.length) return;                                         // (#254: nothing to place — and asking the window's height lays the page out)
+  if (!now.length || COVER_RO) return;                             // (#254: nothing to place — and asking the window's height lays the page out; #259: the size watcher places them, once)
   /* (the covers far below the screen — most of a long list — are placed a moment later, when the phone is free) */
   const H = innerHeight + 200, later = [], soon = now.filter(im => { const t = im.parentElement.getBoundingClientRect().top; return t < H || !later.push(im); });
-  fitCovers(soon);
-  if (later.length) { const go = () => fitCovers(later.filter(im => im.isConnected)); window.requestIdleCallback ? requestIdleCallback(go, { timeout: 400 }) : setTimeout(go, 200); } })
+  fitCovers(soon); coversLater(later); })
   .observe(document.documentElement, { childList: true, subtree: true });
 function cover(story) {
   if (story.cover) return `<img class="cover photo${DECODED.has(story.cover) ? "" : " ld"}" src="${story.cover}"${story.safe ? ` data-safe="${story.safe.join(",")}"` : ""} alt="" loading="lazy" decoding="async">`;
@@ -2483,6 +2492,12 @@ function searchStories(q) {
 
 function search() {
   if (showKept("search")) return;
+  /* #259: as on Stories (#212) — in the tap's frame only the rows that can be on the screen are made; the rest of the list
+     (below the screen, unseen) is added in the next frames, ten at a time, in the same order. With a third of the 75
+     stories in one fear level, the first visit's frame took 67–100 ms on a large iPhone with the CPU 4x slower.
+     (Tried and dropped: all rows made at once and the ones off screen left unrendered, content-visibility — the phone
+     then renders twice as many rows as are in sight, in a second pass of the same frame.) */
+  const FIRST = Math.ceil(Math.max(320, innerHeight - 200) / 76) + 1;      // (a row is 64 px and 12 px apart; read before the page is touched)
   const row = s => `<button class="item" id="i-${s.id}" data-id="${s.id}"><span class="thumb">${cover(s)}${tileProgress(s)}</span><div><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${padMark(s)}</small></div></button>`;
   shell(`<div class="sbar${query ? " active" : ""}"><label class="search">${ICON.search}<input id="q" type="search" placeholder="${tr("search")}" value="${esc(query)}" autocomplete="off"></label><button class="s-cancel" id="s-cancel" tabindex="-1">${tr("cancel")}</button></div>
     <section class="fear${query ? " gone out" : ""}" id="fear" aria-label="How scary">
@@ -2499,12 +2514,17 @@ function search() {
   sv.classList.add("s-tab");
   /* the size is written only when it really changes, and a change of the list's own size is answered in the next frame:
      written inside the size watcher it made Safari log "ResizeObserver loop completed with undelivered notifications" (#211) */
+  /* #259: where the phone tells sizes itself (the size watcher), the area's height is taken from what it told — a new list
+     is then given its height without asking the page anything (asked in the tap's own work, immediately after the list
+     was put in, the question laid the whole page out once more: 9 ms of the first visit with the CPU 4x slower) */
+  let areaH = null;
   const fit = () => { const inner = results.firstElementChild; if (!inner) return;
-    const h = results.querySelector("[data-id]") ? (results.clientHeight - parseFloat(getComputedStyle(results).paddingBottom) + 1) + "px" : "";
+    const h = results.querySelector("[data-id]") ? ((areaH ?? results.clientHeight - parseFloat(getComputedStyle(results).paddingBottom)) + 1) + "px" : "";
     if (inner.style.minHeight !== h) inner.style.minHeight = h; };
-  new MutationObserver(fit).observe(results, { childList: true });
   let fitF = 0;
-  if (window.ResizeObserver) new ResizeObserver(() => { cancelAnimationFrame(fitF); fitF = requestAnimationFrame(fit); }).observe(results);
+  const RO = !!window.ResizeObserver;
+  new MutationObserver(() => { if (!RO || areaH != null) fit(); }).observe(results, { childList: true });   // (before the watcher's first word the list waits for it: the same frame)
+  if (RO) new ResizeObserver(es => { areaH = es[es.length - 1].contentRect.height; cancelAnimationFrame(fitF); fitF = requestAnimationFrame(fit); }).observe(results);
   /* the rubber band: the further you pull, the stiffer it gets; let go and a critically damped spring brings
      the list home from the finger's own speed, frame by frame (no CSS transition to skip or snap). Grab it
      again on the way back and it carries on from where it is. */
@@ -2550,12 +2570,20 @@ function search() {
     rsettle((e?.timeStamp ?? performance.now()) - rlastT > 100 ? 0 : rv);
   };
   results.addEventListener("touchend", rlet); results.addEventListener("touchcancel", rlet);
-  const wire = () => results.querySelectorAll("[data-id]").forEach(b => b.onclick = e => { openTapAt(e); preview(b.dataset.id); });
+  const wire = (from = results) => from.querySelectorAll("[data-id]").forEach(b => b.onclick = e => { openTapAt(e); preview(b.dataset.id); });
+  /* the list: its first rows now, the rest in the next frames (whole at once when a place far down it is about to be
+     scrolled back to). A new list, or the list emptied, meanwhile: the old rest is dropped */
+  const putList = (list, whole) => { const n = whole ? list.length : FIRST, rest = list.slice(n);
+    results.innerHTML = `<div class="list">${list.slice(0, n).map(row).join("")}</div>`; wire();
+    const inner = results.firstElementChild; if (!rest.length) return;
+    const step = () => { if (!inner.isConnected || !rest.length) return;
+      const tmp = document.createElement("div"); tmp.innerHTML = rest.splice(0, 10).map(row).join(""); wire(tmp); inner.append(...tmp.children);
+      if (rest.length) requestAnimationFrame(step); };
+    requestAnimationFrame(() => requestAnimationFrame(step)); };
   const showLevel = () => {
     const list = STORIES.filter(s => fearOf(s) === fearLevel);
-    results.innerHTML = list.length ? `<div class="list">${list.map(row).join("")}</div>` : `<p class="hint">${tr("noScary")}</p>`;   // only this level
+    if (list.length) putList(list, backY !== null); else results.innerHTML = `<p class="hint">${tr("noScary")}</p>`;   // only this level
     lv.setAttribute("aria-valuenow", fearLevel); lv.setAttribute("aria-valuetext", FEAR[fearLevel - 1]);
-    wire();
   };
   const showSearch = () => {
     const found = searchStories(query);
@@ -2564,7 +2592,7 @@ function search() {
     if (!found.length) { const t = tr("nothing", { q: esc(query.trim()) }), was = results.querySelector(".none .hint");
       if (was) { was.innerHTML = t; return; }
       results.innerHTML = `<div class="none"><span class="peek" aria-hidden="true">${OWL}</span><p class="hint">${t}</p></div>`; return; }
-    results.innerHTML = `<div class="list">${found.map(row).join("")}</div>`; wire();
+    putList(found);
   };
   /* the row of names: each grows and brightens as it nears the middle; the one in the middle wears its colour.
      When the row comes to rest, that level becomes the filter. */
@@ -2572,8 +2600,9 @@ function search() {
   const paint = () => {
     const mid = lv.scrollLeft + lv.clientWidth / 2;
     let best = 0, bestD = Infinity;
-    names.forEach((n, i) => {
-      const d = Math.abs(n.offsetLeft + n.offsetWidth / 2 - mid) / n.offsetWidth, k = Math.min(d, 1);
+    const at = names.map(n => [n.offsetLeft, n.offsetWidth]);           // (#259: all read, then all written — read and written name by name, each name had the phone style the row again)
+    names.forEach((n, i) => { const [l, w] = at[i];
+      const d = Math.abs(l + w / 2 - mid) / w, k = Math.min(d, 1);
       n.style.setProperty("--s", (1 - .34 * k).toFixed(3)); n.style.setProperty("--o", (1 - .45 * k).toFixed(3));
       if (d < bestD) { bestD = d; best = i; }
     });
@@ -2625,7 +2654,7 @@ function search() {
     q.blur();
   });
   view.addEventListener("click", e => { if (eatClick) { eatClick = false; e.preventDefault(); e.stopPropagation(); } }, true);
-  if (!query) { centreTo(fearLevel, false); showLevel(); }
+  if (!query) { showLevel(); centreTo(fearLevel, false); }          // (#259: the list first, then the dial is centred — one layout for both, not one each)
   if (query) showSearch();
 }
 

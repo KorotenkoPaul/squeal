@@ -519,6 +519,41 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
     notes.push(`${name}: Stories after the first Menu — the tap's frame ${first.toFixed(0)} ms, longest after it ${later.toFixed(0)} ms (CPU 4x slower)`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return first > 50 || later > 50 ? `a frame of ${Math.max(first, later).toFixed(0)} ms (was 75-84)` : null; }));
 
+  /* #259: the first visit to Search on a large iPhone (430 px), CPU 4x slower — 67–100 ms frames. In the tap's frame only
+     the rows that can be on the screen are made (the rest in the next frames, in order, nothing moving), every cover is
+     measured once (was twice). The frame itself is timed too, but this machine's own noise is ±30 ms there, so its limit
+     is loose (100 ms twice in a row fails); the layouts and restylings of the first two frames are only noted. */
+  test('first Search: only the rows on screen in the tap\'s frame, covers measured once (430 px, CPU 4x slower)', () => twice('first search', async () => { const name = 'first search';
+    const t = await open({ width: 430, height: 932 }, { throttle: 4 }), { p, cdp } = t; await cdp.send('Performance.enable');
+    await p.evaluate(() => { window.__m = new Map(); const was = window.measureCover; window.measureCover = im => { if (im.closest('#results')) __m.set(im, (__m.get(im) || 0) + 1); return was(im); };
+      window.__cls = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift' }); });
+    const counts = async () => { const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value])); return [m.LayoutCount, m.RecalcStyleCount]; };
+    const c0 = await counts();
+    /* the tap, and what stands on the page when its frame is drawn */
+    const at = await p.evaluate(() => new Promise(done => requestAnimationFrame(() => { document.getElementById('tab-search').click();
+      const rows = () => [...document.querySelectorAll('#results .item')], n0 = rows().length;
+      requestAnimationFrame(() => { const r = rows(); done({ n0, n1: r.length, shown: r.filter(x => x.getBoundingClientRect().top < innerHeight).length, top: r[0]?.getBoundingClientRect().top, bottom: document.getElementById('results').getBoundingClientRect().bottom }); }); })));
+    const c1 = await counts(); await sleep(900);
+    const end = await p.evaluate(() => { const r = [...document.querySelectorAll('#results .item')]; return { ids: r.map(x => x.dataset.id).join(), want: STORIES.filter(s => fearOf(s) === fearLevel).map(s => s.id).join(),
+      top: r[0]?.getBoundingClientRect().top, cls: window.__cls, twice: [...__m.values()].filter(n => n > 1).length, never: r.filter(x => { const im = x.querySelector('img.cover[data-safe]'); return im && im.complete && im.naturalWidth && !im._put; }).length,
+      minH: document.querySelector('#results .list').style.minHeight, area: document.getElementById('results').clientHeight - 24 + 1 }; });
+    const all = end.want.split(',').length;
+    if (at.n0 >= all) bad(name, `all ${all} rows of the list are made in the tap's frame (${at.shown} can be seen)`);
+    else if (at.n0 < at.shown || at.n0 > at.shown + 4) bad(name, `${at.n0} rows made in the tap's frame, ${at.shown} are on the screen`);
+    if (end.ids !== end.want) bad(name, `0.9 s later the list is not whole and in order (${end.ids.split(',').length} of ${all} rows)`);
+    if (Math.abs(end.top - at.top) > .5 || end.cls > .001) bad(name, `the list moved while its rows were added (first row ${at.top} → ${end.top}, layout shift ${end.cls.toFixed(3)})`);
+    if (end.twice) bad(name, `${end.twice} covers were measured more than once`);
+    if (end.never) bad(name, `${end.never} covers were never placed`);
+    if (end.minHeight !== undefined || end.minH !== end.area + 'px') bad(name, `the list's springy height is ${end.minH || 'not set'}, the area is ${end.area}px`);
+    const lay = c1[0] - c0[0], sty = c1[1] - c0[1];
+    await t.ctx.close();
+    /* the frame itself, on a fresh page */
+    const u = await open({ width: 430, height: 932 }, { throttle: 4 });
+    const f = await timed(() => u.p.evaluate(FRAMES, ["document.getElementById('tab-search').click()", 900]));
+    notes.push(`${name}: the tap's frame ${f[0].toFixed(0)} ms, longest after it ${Math.max(...f.slice(1)).toFixed(0)} ms; ${at.n0} of ${all} rows in it; ${lay} layouts, ${sty} restylings in the first two frames (CPU 4x slower)`);
+    u.errs.forEach(e => bad(name, e)); t.errs.forEach(e => bad(name, e)); await u.ctx.close();
+    return f[0] > 92 ? `the tap's frame ${f[0].toFixed(0)} ms` : Math.max(...f.slice(1)) > 58 ? `a frame of ${Math.max(...f.slice(1)).toFixed(0)} ms after the tap` : null; }));
+
   /* #258 (#252): only the language the app speaks is held in memory. All 75 stories in all 5 languages used to be live
      objects (8 MB after a full clean-up; now under 4), and the browser's own full clean-up of memory — it comes a few
      seconds after the start, in the middle of whatever the reader is doing — took a frame of 100-130 ms with the CPU 4x
