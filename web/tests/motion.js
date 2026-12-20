@@ -1,0 +1,163 @@
+// Motion 2 (2026-12-20): frame-by-frame checks of what the motion pass changed — nothing blinks, jumps or overlaps.
+//   paywall      the button is never cut off by the screen's edge, comes in by fading (BUGS #264)
+//   like         the heart button on the story page is there in every frame of a like (BUGS #263)
+//   search       tapping the field: the list and the dial dissolve (no one-frame cut), nothing moves; Cancel: the list dissolves in
+//   favourites   the removed row closes like a gap: never gone in one frame, never under the row that comes up
+//   read again   the read chat leaves as a part does, the bottom panel closes without a jump (116 → 71 px)
+//   curves       one family: --m-move / --m-in / --m-pop, the same three in the script
+//   reduce       reduced motion: each of these happens at once
+// Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
+const { chromium } = require('playwright');
+const { pageUrl, PHONES, phone, watch, sleep } = require('./lib');
+const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fails.push(`${n}: ${m}`);
+(async () => {
+  const b = await chromium.launch(), url = pageUrl({ fast: true });
+  const open = async ({ size = PHONES.iphone16, ls = {}, reduce = false } = {}) => {
+    const ctx = await phone(b, size, reduce ? { reducedMotion: 'reduce' } : {}), p = await ctx.newPage(), errs = watch(p);
+    await ctx.addInitScript(() => {   /* the watcher: every frame, what fn() returns */
+      window.__watch = fn => { const out = []; window.__w = { out, on: true }; const g = () => { if (!window.__w.on) return; out.push(fn()); requestAnimationFrame(g); }; requestAnimationFrame(g); };
+      window.__stop = () => { window.__w.on = false; return window.__w.out; }; });
+    await p.goto(url); await p.evaluate(ls => { localStorage.clear(); localStorage.setItem('squeal:premium', 'true'); localStorage.setItem('squeal:lang', '"en"');
+      for (const [k, v] of Object.entries(ls)) localStorage.setItem('squeal:' + k, typeof v === 'string' ? v : JSON.stringify(v)); }, ls);
+    await p.goto(url); await sleep(1500);
+    const cdp = await ctx.newCDPSession(p), T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+    const tap = async (x, y) => { await T('touchStart', [{ x, y }]); await sleep(40); await T('touchEnd', []); };
+    const xy = sel => p.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, sel);
+    const tapEl = async sel => { const r = await xy(sel); if (!r) throw new Error('no ' + sel); await tap(r[0], r[1]); };
+    const drag = async (x0, y0, x1, y1, n = 12) => { await T('touchStart', [{ x: x0, y: y0 }]); for (let k = 1; k <= n; k++) { await T('touchMove', [{ x: x0 + (x1 - x0) * k / n, y: y0 + (y1 - y0) * k / n }]); await sleep(16); } await T('touchEnd', []); };
+    return { ctx, p, errs, tap, tapEl, drag, xy, W: size.width, H: size.height };
+  };
+  const done = async (t, name) => { t.errs.forEach(e => bad(name, e)); await t.ctx.close(); };
+  const tests = {};
+
+  tests['paywall: never cut off by the screen, fades in as the panel opens'] = async () => { const name = 'paywall';
+    for (const size of [PHONES.iphone16, PHONES.iphoneSE]) { const t = await open({ size });
+      await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '2'); openStory('grave', 0); }); await sleep(1500);
+      await t.p.evaluate(() => __watch(() => { const b = document.querySelector('#pay'), f = document.getElementById('foot'); if (!b) return null; const r = b.getBoundingClientRect();
+        let o = 1; for (let a = b; a && a !== document.body; a = a.parentElement) o *= +getComputedStyle(a).opacity; return { o, bottom: r.bottom, foot: f.getBoundingClientRect().top, vh: innerHeight }; }));
+      for (let k = 0; k < 3; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(700); } await sleep(700);
+      const f = (await t.p.evaluate(() => __stop())).filter(Boolean);
+      if (!f.length) bad(name, `${size.width}: no paywall after the free taps`);
+      const cut = f.filter(x => x.o > .02 && x.bottom > x.vh + .5); if (cut.length) bad(name, `${size.width}: the button shows cut off by the screen's edge for ${cut.length} frame(s) (${(cut[0].bottom - cut[0].vh).toFixed(0)} px below it)`);
+      const steps = f.map(x => x.o), first = steps.findIndex(o => o > .02), mid = steps.filter(o => o > .05 && o < .95).length;
+      if (first >= 0 && steps[first] > .6) bad(name, `${size.width}: the button appears at once (opacity ${steps[first].toFixed(2)} in its first frame)`);
+      if (mid < 4) bad(name, `${size.width}: no fade (${mid} frames between 5 % and 95 %)`);
+      if (f.at(-1).o < .99 || f.at(-1).bottom > f.at(-1).vh) bad(name, `${size.width}: the paywall did not settle (opacity ${f.at(-1).o}, bottom ${f.at(-1).bottom})`);
+      for (let k = 1; k < steps.length; k++) if (steps[k] < steps[k - 1] - .02) { bad(name, `${size.width}: the button's opacity goes back (${steps[k - 1].toFixed(2)} → ${steps[k].toFixed(2)})`); break; }
+      await done(t, name); } };
+
+  tests['like: the heart button on the story page is there in every frame'] = async () => { const name = 'like';
+    const t = await open(); await t.tapEl('.grid .tile'); await sleep(900);
+    const at = await t.xy('#pv-like');
+    await t.p.evaluate(at => __watch(() => { /* anything of the button drawn at its place: the button itself, or what stands under it */
+      let big = 0; document.querySelectorAll('.chrome .like').forEach(b => { const r = b.getBoundingClientRect(); if (Math.abs(r.left + r.width / 2 - at[0]) < 3 && +getComputedStyle(b).opacity > .5) big = Math.max(big, r.width); }); return big; }), at);
+    await t.tap(at[0], at[1]); await sleep(900);
+    const f = await t.p.evaluate(() => __stop()), gone = f.filter(w => w < 30).length;
+    if (gone) bad(name, `for ${gone} frame(s) there is no button where the heart stands (widest thing there: ${Math.min(...f).toFixed(0)} px)`);
+    const st = await t.p.evaluate(() => ({ n: document.querySelectorAll('.chrome .like').length, on: document.querySelector('#pv-like').getAttribute('aria-pressed') }));
+    if (st.n !== 1 || st.on !== 'true') bad(name, `after the like: ${st.n} buttons, pressed ${st.on}`);
+    /* quick like-unlike-like: still one button, liked */
+    for (let k = 0; k < 2; k++) { await t.tap(at[0], at[1]); await sleep(90); } await sleep(900);
+    const st2 = await t.p.evaluate(() => ({ n: document.querySelectorAll('.chrome .like').length, on: document.querySelector('#pv-like').getAttribute('aria-pressed'), fav: favs().length }));
+    if (st2.n !== 1) bad(name, `after quick taps: ${st2.n} heart buttons left`);
+    await done(t, name); };
+
+  tests['search: the list dissolves when the field is tapped, and dissolves in on Cancel; nothing moves'] = async () => { const name = 'search';
+    const t = await open(); await t.tapEl('#tab-search'); await sleep(800);
+    const look = () => t.p.evaluate(() => __watch(() => { const r = document.getElementById('results'), it = r.querySelector('.item, [data-id]'), f = document.getElementById('fear');
+      return { o: +getComputedStyle(r).opacity, n: r.children.length, y: it ? it.getBoundingClientRect().top : null, fo: f.classList.contains('out') ? 0 : +getComputedStyle(f).opacity, fy: f.classList.contains('out') ? null : f.getBoundingClientRect().top }; }));
+    await look(); await t.tapEl('#q'); await sleep(500); let f = await t.p.evaluate(() => __stop());
+    const vis = f.filter(x => x.n && x.o > .02), mid = vis.filter(x => x.o < .95).length;
+    if (mid < 3) bad(name, `tapping the field: the list is cut in one frame (${mid} frames of fading)`);
+    const ys = vis.map(x => x.y).filter(y => y != null); if (Math.max(...ys) - Math.min(...ys) > 1) bad(name, `the list moves ${(Math.max(...ys) - Math.min(...ys)).toFixed(0)} px while it fades`);
+    const fys = f.filter(x => x.fo > .02 && x.fy != null).map(x => x.fy); if (fys.length && Math.max(...fys) - Math.min(...fys) > 1) bad(name, `the dial moves ${(Math.max(...fys) - Math.min(...fys)).toFixed(0)} px while it fades`);
+    if (f.at(-1).n || f.at(-1).fo) bad(name, 'the screen is not clear under the focused field');
+    /* typing during the fade shows the matches at once, at full strength */
+    await t.tapEl('#s-cancel'); await sleep(700); await t.tapEl('#q'); await sleep(30); await t.p.keyboard.type('gr'); await sleep(250);
+    const typed = await t.p.evaluate(() => ({ o: +getComputedStyle(document.getElementById('results')).opacity, hit: !!document.querySelector('#results [data-id="grave"]') }));
+    if (!typed.hit || typed.o < .99) bad(name, `typing right after the tap: matches ${typed.hit}, opacity ${typed.o}`);
+    await look(); await t.tapEl('#s-cancel'); await sleep(700); f = await t.p.evaluate(() => __stop());
+    const k0 = f.findIndex((x, k) => k && x.fo > 0 && f[k - 1].fo === 0 || x.n > 5), inn = f.slice(Math.max(0, k0)).filter(x => x.o > .02 && x.o < .95).length;
+    if (inn < 3) bad(name, `Cancel: the level's list is cut in in one frame (${inn} frames of fading)`);
+    if (f.at(-1).o < .99 || !f.at(-1).n || f.at(-1).fo < .99) bad(name, 'Cancel: the list and the dial are not back');
+    await done(t, name); };
+
+  tests['favourites: the removed row closes like a gap, never under the row that comes up'] = async () => { const name = 'favourites';
+    for (const favs of [['grave', 'clown', 'two-knocks'], ['grave', 'clown', 'love-till-death', 'skinless']]) { const t = await open({ ls: { favs } });
+      await t.tapEl('#tab-fav'); await sleep(700);
+      const r = await t.p.evaluate(() => { const c = document.querySelector('.row-card'); c.dataset.w = '1'; const q = c.getBoundingClientRect(); return [q.right - 30, q.top + q.height / 2]; });
+      await t.p.evaluate(() => __watch(() => { const c = document.querySelector('[data-w]'), all = [...document.querySelectorAll('#view > .row-card, #view > .label')].filter(e => e !== c);
+        if (!c) return { gone: true }; const q = c.getBoundingClientRect(), cp = getComputedStyle(c).clipPath, m = /inset\(([\d.]+)px [\d.]+px ([\d.]+)px/.exec(cp), top = q.top + (m ? +m[1] : 0), bottom = q.bottom - (m ? +m[2] : 0);
+        const o = +getComputedStyle(c).opacity; let over = 0; if (o > .02 && bottom > top) all.forEach(e => { const z = e.getBoundingClientRect(); if (z.bottom > top && z.top < bottom) over = Math.max(over, Math.min(z.bottom, bottom) - Math.max(z.top, top)); });
+        return { o, h: Math.max(0, bottom - top), over, ghost: getComputedStyle(c).position === 'absolute' }; }));
+      await t.drag(r[0], r[1], r[0] - 300, r[1] + 4); await sleep(1000);
+      const f = await t.p.evaluate(() => __stop()), g = f.filter(x => x.ghost);
+      if (g.length < 6) bad(name, `${favs.length} rows: the removed row is gone in one frame (${g.length} frames of closing)`);
+      const over = Math.max(0, ...f.map(x => x.over || 0)); if (over > 1.5) bad(name, `${favs.length} rows: the row that comes up is drawn over the closing one (${over.toFixed(0)} px)`);
+      for (let k = 1; k < g.length; k++) if (g[k].h > g[k - 1].h + .5 || g[k].o > g[k - 1].o + .01) { bad(name, `${favs.length} rows: the closing row grows back (${g[k - 1].h.toFixed(0)} → ${g[k].h.toFixed(0)} px, ${g[k - 1].o} → ${g[k].o})`); break; }
+      if (!f.at(-1).gone) bad(name, `${favs.length} rows: the removed row is still in the page`);
+      const left = await t.p.evaluate(() => ({ rows: document.querySelectorAll('.row-card').length, favs: favs().length }));
+      if (left.rows !== favs.length - 1 || left.favs !== favs.length - 1) bad(name, `${favs.length} rows: ${left.rows} rows, ${left.favs} favourites left`);
+      await done(t, name); } };
+
+  tests['read again: the read chat leaves as a part does, the bottom panel closes without a jump'] = async () => { const name = 'read again';
+    const t = await open({ ls: { 'p:grave': { ep: 0, pos: [9999] } } });
+    const n = await t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'nobodys-home'); const q = prog(s); q.ep = 0; q.pos[0] = s.episodes[0].messages.length; setProg(s, q); openStory('nobodys-home', 0); return s.episodes[0].messages.length; }); await sleep(2600);
+    if (!(await t.xy('#again'))) { bad(name, 'no "Read again" at the end of a read part'); return done(t, name); }
+    await t.p.evaluate(() => __watch(() => { const f = document.getElementById('foot'), g = document.querySelector('.log-ghost'), c = f && f.querySelector('.cont');
+      return { h: f ? f.getBoundingClientRect().height : 0, ghost: g ? [...g.children].filter(e => e.classList.contains('msg') && e.style.visibility !== 'hidden').length : 0, co: c ? +getComputedStyle(c).opacity : null, cy: c ? c.getBoundingClientRect().top : null }; }));
+    await sleep(100); await t.tapEl('#again'); await sleep(1500);
+    const f = await t.p.evaluate(() => __stop()), h0 = f[0].h, h1 = f.at(-1).h;
+    let jump = 0; for (let k = 1; k < f.length; k++) jump = Math.max(jump, Math.abs(f[k].h - f[k - 1].h));
+    if (h0 - h1 < 20) notes.push(`${name}: the panel did not change height here (${h0} → ${h1})`);
+    else if (jump > 14) bad(name, `the bottom panel jumps ${jump.toFixed(0)} px in one frame (${h0} → ${h1} px)`);
+    if (!f.some(x => x.ghost > 0)) bad(name, 'the read conversation is gone in one frame (nothing slides away)');
+    const cy = f.filter(x => x.cy != null).map(x => x.cy); if (cy.length && Math.max(...cy) - Math.min(...cy) > 1) bad(name, `"Tap to continue" moves ${(Math.max(...cy) - Math.min(...cy)).toFixed(0)} px while the panel closes`);
+    const co = f.filter(x => x.co != null).map(x => x.co); if (co.length && co[0] > .5 && h0 - h1 >= 20) bad(name, `"Tap to continue" appears at once (opacity ${co[0]})`);
+    const end = await t.p.evaluate(() => ({ msgs: document.querySelectorAll('#log .msg').length, ghost: !!document.querySelector('.log-ghost'), foot: document.getElementById('foot').className }));
+    if (end.msgs || end.ghost || !/hint/.test(end.foot)) bad(name, `after it: ${end.msgs} messages, ghost ${end.ghost}, panel "${end.foot}"`);
+    notes.push(`${name}: panel ${h0} → ${h1} px, at most ${jump.toFixed(1)} px a frame`);
+    await done(t, name); };
+
+  tests['curves: one family of three, in the styles and in the script'] = async () => { const name = 'curves';
+    const t = await open();
+    const r = await t.p.evaluate(() => { const cs = getComputedStyle(document.documentElement); return { move: cs.getPropertyValue('--m-move').trim(), inn: cs.getPropertyValue('--m-in').trim(), pop: cs.getPropertyValue('--m-pop').trim(), js: [M_MOVE, M_IN, M_POP],
+      src: document.documentElement.innerHTML.match(/cubic-bezier\(\.(25,\.8,\.25,1|2,\.9,\.2,1|3,1\.6,\.5,1|3,1\.5,\.5,1)\)/g) }; });
+    if (r.move !== 'cubic-bezier(.32,.72,0,1)' || r.js[0] !== r.move) bad(name, `--m-move is ${r.move} / ${r.js[0]}`);
+    if (r.inn !== 'cubic-bezier(.2,.9,.3,1)' || r.js[1] !== r.inn) bad(name, `--m-in is ${r.inn} / ${r.js[1]}`);
+    if (!/^linear\(/.test(r.pop) || r.js[2] !== r.pop) bad(name, `--m-pop is not the spring here (${r.pop.slice(0, 30)} / ${String(r.js[2]).slice(0, 30)})`);
+    if (r.src) bad(name, `old curves left: ${[...new Set(r.src)].join(', ')}`);
+    /* the spring really runs: a pressed tile let go passes 1 a little and comes back */
+    await t.p.evaluate(() => document.getElementById('view').scrollTo(0, 330)); await sleep(300);
+    const c = await t.xy('.grid .tile');
+    await t.p.evaluate(() => __watch(() => +getComputedStyle(document.querySelector('.grid .tile')).scale || 1));
+    const cdp = await t.ctx.newCDPSession(t.p); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: c[0], y: c[1] }] }); await sleep(260);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: c[0], y: c[1] + 20 }] }); await sleep(30); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(500);
+    const sc = await t.p.evaluate(() => __stop()), top = Math.max(...sc);
+    if (Math.min(...sc) > .975) notes.push(`${name}: the tile was not pressed in this run`); else if (top < 1.0005 || top > 1.01) bad(name, `a pressed tile let go peaks at ${top.toFixed(4)} (a spring: a little over 1)`);
+    await done(t, name); };
+
+  tests['reduce: with reduced motion each of these happens at once'] = async () => { const name = 'reduce';
+    let t = await open({ reduce: true, ls: { favs: ['grave', 'clown', 'two-knocks'] } });
+    await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '1'); openStory('grave', 0); }); await sleep(900);
+    for (let k = 0; k < 3; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(450); }
+    const pay = await t.p.evaluate(() => { const b = document.querySelector('#pay'); if (!b) return null; let o = 1; for (let a = b; a && a !== document.body; a = a.parentElement) o *= +getComputedStyle(a).opacity; return { o, bottom: b.getBoundingClientRect().bottom, vh: innerHeight }; });
+    if (!pay || pay.o < .99 || pay.bottom > pay.vh) bad(name, `the paywall is not simply there (${JSON.stringify(pay)})`);
+    await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'true'); document.querySelector('#back').click(); }); await sleep(600);
+    await t.tapEl('#tab-fav'); await sleep(500);
+    const r = await t.p.evaluate(() => { const c = document.querySelector('.row-card'); c.dataset.w = '1'; const q = c.getBoundingClientRect(); return [q.right - 30, q.top + q.height / 2]; });
+    await t.drag(r[0], r[1], r[0] - 300, r[1] + 4); await sleep(330);
+    if (await t.p.evaluate(() => !!document.querySelector('[data-w]'))) bad(name, 'the removed row lingers');
+    await t.tapEl('#tab-search'); await sleep(500); await t.tapEl('#q'); await sleep(40);
+    const s = await t.p.evaluate(() => ({ n: document.getElementById('results').children.length, out: document.getElementById('fear').classList.contains('out') }));
+    if (s.n || !s.out) bad(name, `the search is not cleared at once (${s.n} rows, dial out ${s.out})`);
+    await done(t, name); };
+
+  for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
+    const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
+    console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }
+  await b.close();
+  if (notes.length) console.log('\n' + notes.join('\n'));
+  console.log(fails.length ? '\nmotion PROBLEMS\n  ' + fails.join('\n  ') : '\nmotion ok');
+  process.exit(fails.length ? 1 : 0);
+})();

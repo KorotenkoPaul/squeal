@@ -8,6 +8,14 @@
 <style>
 /* Layout: the original 2018 Squeal design — indigo night, four tabs (menu, home, favourites, search) and a full-screen chat reader. */
 :root {
+  /* Motion 2 (2026-12-20): one family of curves for the whole app (IDEAS.md → «Движение: одна семья кривых»).
+     --m-move: something moves or changes size (pages, panels, the oval, rows) — fast start, long soft landing, no bounce;
+     --m-in:   something comes in (text rising, tiles, a toast) — the same character, a little softer at the start;
+     --m-pop:  something answers a touch or pops (a press let go, a tick, a heart) — a real spring, 4.6 % over and back
+               (damping 0.7; where the browser has no linear() curves, the old near-equal curve). */
+  --m-move: cubic-bezier(.32,.72,0,1);
+  --m-in: cubic-bezier(.2,.9,.3,1);
+  --m-pop: cubic-bezier(.3,1.4,.5,1);
   --bg: #26243f;          /* indigo night, from the original mockups */
   --deep: #17122c;        /* card shade behind covers */
   --tabbar: #1f1d36;
@@ -22,6 +30,7 @@
   --font: "Avenir Next", Avenir, "Nunito Sans", -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
 }
+@supports (transition-timing-function: linear(0, 1)) { :root { --m-pop: linear(0, 0.0369, 0.128, 0.249, 0.3813, 0.5121, 0.6329, 0.7386, 0.827, 0.8977, 0.9519, 0.9912, 1.018, 1.0346, 1.0432, 1.046, 1.0446, 1.0406, 1.0352, 1.0291, 1.0231, 1.0175, 1.0125, 1.0084, 1.005, 1.0025, 1); } }
 html, body { height: 100%; touch-action: manipulation; }   /* no double-tap zoom: quick taps in a chat each read on at once, never wait to see if a second tap comes (2026-11-10) */
 /* the page itself never scrolls or bounces, has no margin, and a tap never flashes the phone's grey highlight: only the
    app's own lists scroll (2026-11-10: the page could be dragged 8 px and rubber-band as a whole) */
@@ -111,7 +120,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 /* start over: tap clears the part being read; hold (a ring fills round the button) clears every part */
 .chrome .reset { position: absolute; top: 10px; right: calc(max(12px, env(safe-area-inset-right, 0px)) + 52px); width: 40px; height: 40px;
   border-radius: 50%; background: rgba(23,18,44,.6); color: var(--muted); display: grid; place-items: center; touch-action: none; -webkit-user-select: none; user-select: none; }
-.chrome .reset svg { width: 25px; height: 25px; transition: transform .45s cubic-bezier(.32,.72,0,1); }
+.chrome .reset svg { width: 25px; height: 25px; transition: transform .45s var(--m-move); }
 .chrome .reset .hold { position: absolute; inset: 0; width: 40px; height: 40px; transform: rotate(-90deg); fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round;
   stroke-dasharray: 110; stroke-dashoffset: 110; opacity: 0;
   transition: stroke-dashoffset .3s cubic-bezier(.4,0,.2,1), opacity .12s linear .26s; }   /* let go early: the ring winds back the way it came, then fades */
@@ -128,7 +137,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .chrome .note { position: absolute; top: 10px; right: calc(max(12px, env(safe-area-inset-right, 0px)) + 104px); height: 40px; box-sizing: border-box;
   display: flex; align-items: center; padding: 0 16px; border-radius: 20px;
   background: rgba(23,18,44,.6); color: var(--muted); font-size: 15px; font-weight: 400; line-height: 1.45;   /* the arrow's and the plain heart's colour (2026-11-09) */
-  white-space: nowrap; transform-origin: right center; animation: noteIn .3s cubic-bezier(.32,.72,0,1) both;
+  white-space: nowrap; transform-origin: right center; animation: noteIn .3s var(--m-move) both;
   /* never over the ✕ (long notes in de/es/fr/ru ran over it and took its taps): it keeps clear of it, wraps to two
      lines when it must, and takes no touches (2026-11-12) */
   max-width: calc(100% - 2 * max(12px, env(safe-area-inset-right, 0px)) - 104px - 48px); pointer-events: none; }
@@ -139,7 +148,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .pv-cover div { position: relative; display: flex; flex-direction: column; gap: 4px; }
 .pv-cover small { color: var(--muted); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; }
 .pv-cover h1 { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.1; text-wrap: balance; letter-spacing: -.01em; }
-.pv-body > * { animation: up .5s cubic-bezier(.2,.9,.2,1) both; }
+.pv-body > * { animation: up .5s var(--m-in) both; }
 .pv-body > *:nth-child(2) { animation-delay: .06s } .pv-body > *:nth-child(3) { animation-delay: .12s } .pv-body > *:nth-child(n+4) { animation-delay: .18s }
 @keyframes up { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
 .pv-body { padding: 4px max(18px, env(safe-area-inset-right, 0px)) 24px max(18px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 18px; }
@@ -163,7 +172,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
    faint light on the crest, then the surface settles flat and still. (Blood and fog: see git.) */
 .part .water, .tfill .water { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
 .part .water i, .tfill .water i { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--f, 0) * 100%); background: #554a8a;
-  animation: rise 1s cubic-bezier(.25,.8,.25,1) both; }
+  animation: rise 1s var(--m-in) both; }
 .part .water svg, .tfill .water svg { position: absolute; left: 0; bottom: calc(100% - 1px); width: 200%; height: 8px; transform-origin: 50% 100%; overflow: visible; }
 .part .water .w1, .tfill .water .w1 { z-index: 1; animation: roll 2.2s linear 2, settle 2.4s cubic-bezier(.4,0,.2,1) 1.9s forwards; }
 .part .water .w1 { animation: roll 2.2s linear 2, settle 2.4s cubic-bezier(.4,0,.2,1) .9s forwards; }   /* the preview's parts: 1 s shorter (2026-11-09) */
@@ -235,7 +244,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .chrome .like .hs { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .chrome .like .hf { transform-box: fill-box; transform-origin: 50% 60%; }
 .tile .new { position: absolute; top: 15px; left: 10px; z-index: 2; padding: 3px 7px; border-radius: 6px; background: #e0233b; color: #fff; font: 800 11px/1.2 -apple-system, system-ui, sans-serif; letter-spacing: .06em; pointer-events: none; }   /* TEMPORARY — NEW BADGE (switched off in build.py, NEW = set()): stories added without the owner (content/new-stories.json) */
-.tile .fav.pop { animation: favPop .34s cubic-bezier(.3,1.6,.5,1) both; }
+.tile .fav.pop { animation: favPop .34s var(--m-pop) both; }
 .tile .fav.out { animation: favOut .2s ease-in both; }
 .tile .fav { cursor: pointer; }
 /* "Interactive · 4 endings" (2026-12-19): the same pill as genre and time, in the app's purple so it is seen first;
@@ -278,7 +287,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .poll :is(.opt, .opt-gh) span { flex: 0 1 auto; max-width: calc(var(--mw, 90%) - 28px); }
 .foot .rchip { max-width: var(--mw, 78%); }
 .poll :is(.opt, .opt-gh) i { flex: none; position: relative; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(155,127,240,.75); transition: background-color .18s ease-out, box-shadow .18s; }
-.poll :is(.opt, .opt-gh) i::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform .26s cubic-bezier(.3,1.5,.5,1); }
+.poll :is(.opt, .opt-gh) i::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform .26s var(--m-pop); }
 .poll .opt:active { background: rgba(123,87,201,.16); }
 .poll :is(.opt, .opt-gh).on i { background: var(--me); box-shadow: inset 0 0 0 2px var(--me); } .poll :is(.opt, .opt-gh).on i::after { transform: scale(1); }
 /* TEST-VARIANTS: the switch in Menu, under the tiles */
@@ -321,12 +330,12 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 @keyframes favOut { to { transform: scale(0); opacity: 0; } }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes toastOut { to { opacity: 0; transform: translate(-50%, 6px); } }
-.grid.swap .tile { animation: up .32s cubic-bezier(.25,.8,.25,1) both; }
+.grid.swap .tile { animation: up .32s var(--m-in) both; }
 .hint { color: var(--muted); font-size: 13px; text-align: center; }
 /* search, nothing found (P14, 2026-12-18): the owl (72 px) peeks up 24 px over the line above the words, in 0.3 s, once */
 .none { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 24px 0; }
 .none .peek { display: block; width: 72px; height: 60px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent); }   /* head, eyes and beak whole; the body melts into the dark over the last 15 px (no hard cut) */
-.none .peek svg { display: block; width: 72px; height: auto; animation: peek .3s cubic-bezier(.25,.8,.25,1) .05s both; }
+.none .peek svg { display: block; width: 72px; height: auto; animation: peek .3s var(--m-in) .05s both; }
 @keyframes peek { from { transform: translateY(24px); } }
 .none .hint { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .none .peek svg { animation: none; } }
@@ -335,7 +344,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .row-card { position: relative; border-radius: 14px; overflow: visible; touch-action: pan-y; }   /* the whole card slides, not its picture inside a frame */
 .row-card .remove { position: absolute; inset: 0 0 0 auto; width: 0; padding: 0; visibility: hidden; background: var(--danger); color: var(--text); font-weight: 600; border-radius: 14px; overflow: hidden; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
 .row-card .remove span { display: block; flex: none; }
-.row-card.snap .face, .row-card.snap .remove, .row-card.snap .remove span { transition: transform .34s cubic-bezier(.32,.72,0,1), width .34s cubic-bezier(.32,.72,0,1), opacity .2s; }
+.row-card.snap .face, .row-card.snap .remove, .row-card.snap .remove span { transition: transform .34s var(--m-move), width .34s var(--m-move), opacity .2s; }
 .row-card.gone { transition: height .26s ease, margin .26s ease, opacity .2s; overflow: hidden; }
 .row-card .face { position: relative; display: flex; align-items: center; min-height: 110px; padding: 20px; background: var(--deep); border-radius: 14px; width: 100%; text-align: left; overflow: hidden; will-change: transform; }
 .row-card .face svg.cover { left: 40%; width: 60%; }
@@ -358,12 +367,12 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 /* Cancel: slides in beside the field while searching; one tap clears the text, drops the keyboard,
    and brings the fear dial back */
 .s-cancel { flex: none; max-width: 0; overflow: hidden; opacity: 0; white-space: nowrap; color: #b9a3ff; font-size: 16px; font-weight: 600;
-  transition: max-width .28s cubic-bezier(.32,.72,0,1), opacity .2s, margin .28s cubic-bezier(.32,.72,0,1); }
+  transition: max-width .28s var(--m-move), opacity .2s, margin .28s var(--m-move); }
 .sbar.active .s-cancel { max-width: 90px; opacity: 1; margin-left: 12px; }
 /* spacing on one grid (polish 2026-12-17, P11): the field and the stories on the same 18 px edges (the hidden Cancel
    kept a button's 12 px of padding, and each row its 6 px); field → fear row 20, fear row → stories 16. Searching,
    the field still narrows smoothly for Cancel as before. */
-.s-cancel { padding-inline: 0; transition-property: max-width, opacity, margin, padding; transition-duration: .28s, .2s, .28s, .28s; transition-timing-function: cubic-bezier(.32,.72,0,1), ease, cubic-bezier(.32,.72,0,1), cubic-bezier(.32,.72,0,1); }
+.s-cancel { padding-inline: 0; transition-property: max-width, opacity, margin, padding; transition-duration: .28s, .2s, .28s, .28s; transition-timing-function: var(--m-move), ease, var(--m-move), var(--m-move); }
 .sbar.active .s-cancel { padding-inline: 6px; }
 .item { padding-inline: 0; }
 .sbar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; background: linear-gradient(var(--bg), rgba(38,36,63,0)); pointer-events: none; }
@@ -380,6 +389,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .fear { flex: none; margin-top: 0; margin-bottom: 2px; transition: opacity .25s, transform .25s; }   /* field → row 20 px, row → first story 16 px (P11, 2026-12-17; was 14 / 14) */
 .fear.gone { opacity: 0; transform: translateY(-8px); pointer-events: none; }
 .fear.out { display: none; }
+.fear.gone.quick { transform: none; transition: opacity .12s linear; }   /* the field is tapped: it dissolves where it stands (Motion 2) */
 .fear .lv { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
   margin-inline: calc(-1 * max(18px, env(safe-area-inset-left, 0px)));
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
@@ -415,7 +425,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
    captions' lavender at 75 %, centred; it never moves the tiles (margin-top: auto keeps it at the bottom) */
 .m-about { margin: auto 8px 0; padding-top: 20px; font-size: 12.5px; line-height: 1.4; color: var(--muted); opacity: .75; text-align: center; text-wrap: balance; }
 .m-row { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-width: 0; height: 124px; padding: 14px;
-  border-radius: 14px; text-align: left; color: var(--text); background: var(--field); transition: transform .3s cubic-bezier(.32,.72,0,1), box-shadow .25s; }
+  border-radius: 14px; text-align: left; color: var(--text); background: var(--field); transition: transform .3s var(--m-move), box-shadow .25s; }
 .m-row:active { transform: scale(.97); transition: transform .12s; }
 .m-row.wide { grid-column: 1 / -1; height: 96px; }
 .m-row.sub { background: linear-gradient(135deg, var(--me), #3a2a80); }
@@ -426,7 +436,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .m-t { position: relative; max-width: 100%; font-size: 16px; font-weight: 600; line-height: 21px; }   /* a word wider than the tile makes the words smaller (to 12 px), never breaks */
 .m-t .w { white-space: nowrap; }   /* each word whole, also at its own hyphens ("E-Mail-Support" broke after "E-Mail-" at 320 px; BUGS 171) */
 .m-v { position: relative; font-size: 13px; line-height: 17px; color: var(--muted); margin-top: 2px; min-height: 17px; }
-.m-tick { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; color: #9b7ff0; opacity: 0; transform: scale(.6); transition: opacity .2s, transform .3s cubic-bezier(.32,.72,0,1); }
+.m-tick { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; color: #9b7ff0; opacity: 0; transform: scale(.6); transition: opacity .2s, transform .3s var(--m-move); }
 .m-row.cur { box-shadow: inset 0 0 0 1.5px #9b7ff0; }
 .m-row.cur .m-tick { opacity: 1; transform: none; }
 /* the owl on the Subscription tile: 54 px, on the left, feet over the edge; every 7 s it swings its shins forward and
@@ -445,11 +455,11 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .empty svg { width: 265px; height: 225px; }   /* 1.5x the old picture; the viewBox is centred on the 2x2 squares at rest, so they sit exactly in the middle */
 .empty b { font-size: 20px; margin-top: 10px; }   /* a little more air: squares → title 24 px, title → line 16 px (2026-11-09) */
 .empty span { color: var(--muted); margin-top: 6px; }
-.empty > * { animation: emptyIn .6s cubic-bezier(.25,.8,.25,1) both; }
+.empty > * { animation: emptyIn .6s var(--m-in) both; }
 .empty > :nth-child(2) { animation-delay: .1s; }
 /* the picture acts out adding a favourite: all four squares the same; one is held, it grows a little,
    sinks under the finger, settles, and the heart appears in its corner (the app's own favourite move) */
-.empty .held { transform-box: view-box; transform-origin: 48px 60px; animation: holdSq 1.8s cubic-bezier(.25,.8,.25,1) .35s both; }
+.empty .held { transform-box: view-box; transform-origin: 48px 60px; animation: holdSq 1.8s var(--m-in) .35s both; }
 .empty .held .sq { fill: #5f5b7d; animation: holdCol 1.8s ease .35s both; }
 .empty .held .hb { transform-box: fill-box; transform-origin: center; animation: holdHeart 1.8s ease-out .35s both; }
 /* played once each time the empty page appears: one square rises, the heart appears on it, and it
@@ -466,7 +476,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 @keyframes emptyIn { from { opacity: 0; transform: translateY(10px) scale(.98); } }
 /* adding a favourite, minimal: the card sinks under the finger while held, settles back when it
    takes, and the heart fades in */
-.tile, .hero { transition: transform .3s cubic-bezier(.25,.8,.25,1); }
+.tile, .hero { transition: transform .3s var(--m-in); }
 /* Press feedback (polish 2026-12-17, P2): every card and button answers the finger. In a list that scrolls (tiles, the
    slider, Favourites, Search) the press shows 60 ms after the touch, if the finger has not moved, and goes at once on a
    move over 8 px — as an iPhone button in a list does; the Read button and the tab icons press at once. In: 80 ms,
@@ -474,16 +484,16 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
    220 ms. A tile held on sinks on to 0.96, as before (the like). Genre chips: none (the oval is their answer). Uses the
    separate `scale` property, so it never fights a card's own transform (a row's swipe, the like beat). Reduce motion:
    only the darkening. */
-.tile, .hero, .read, .row-card .face, .item { --pd: 0; transition-property: transform, scale; transition-duration: .3s, .22s; transition-timing-function: cubic-bezier(.25,.8,.25,1), cubic-bezier(.3,1.4,.5,1); }
+.tile, .hero, .read, .row-card .face, .item { --pd: 0; transition-property: transform, scale; transition-duration: .3s, .22s; transition-timing-function: var(--m-in), var(--m-pop); }
 .row-card .face { transition-duration: 0s, .22s; }
-.tile.press, .row-card .face.press, .item.press { scale: .97; transition-duration: .3s, .08s; transition-timing-function: cubic-bezier(.25,.8,.25,1), ease-out; }
+.tile.press, .row-card .face.press, .item.press { scale: .97; transition-duration: .3s, .08s; transition-timing-function: var(--m-in), ease-out; }
 .row-card .face.press { transition-duration: 0s, .08s; }
-.hero.press, .read.press { scale: .985; transition-duration: .3s, .08s; transition-timing-function: cubic-bezier(.25,.8,.25,1), ease-out; }
-.tile.press.deep { scale: .96; transition-duration: .3s, .5s; transition-timing-function: cubic-bezier(.25,.8,.25,1); }
-.row-card.snap .face { transition: transform .34s cubic-bezier(.32,.72,0,1), scale .22s cubic-bezier(.3,1.4,.5,1); }
+.hero.press, .read.press { scale: .985; transition-duration: .3s, .08s; transition-timing-function: var(--m-in), ease-out; }
+.tile.press.deep { scale: .96; transition-duration: .3s, .5s; transition-timing-function: var(--m-in); }
+.row-card.snap .face { transition: transform .34s var(--m-move), scale .22s var(--m-pop); }
 /* the 8 % darkening: a filter only while pressed (no extra layer on every card) */
 .tile.press, .hero.press, .read.press, .row-card .face.press, .item.press .thumb { filter: brightness(.92); }
-.tabs button svg { transition: scale .22s cubic-bezier(.3,1.4,.5,1); }
+.tabs button svg { transition: scale .22s var(--m-pop); }
 .view.tab-ghost { position: fixed; box-sizing: border-box; z-index: 5; margin: 0; background: var(--bg); pointer-events: none; }   /* the tab being left, fading out on top (P16) */
 .tabs button.press svg { scale: .88; transition: scale .08s ease-out; }
 .press-now { transition: none !important; }
@@ -494,7 +504,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
    on the 64 px thumbnails 6 px in from the sides. It always shows the same saved progress, so every screen agrees. */
 .bar { position: absolute; left: 12px; right: 12px; bottom: 6px; height: 3px; border-radius: 1.5px; z-index: 2; background: rgba(255,255,255,.14); pointer-events: none; overflow: hidden; }
 .thumb .bar, .reel .th .bar { left: 6px; right: 6px; }
-.bar i { position: absolute; inset: 0; background: #7b57c9; transform-origin: left; transform: scaleX(var(--f)); animation: barIn .9s cubic-bezier(.25,.8,.25,1) .15s both; }
+.bar i { position: absolute; inset: 0; background: #7b57c9; transform-origin: left; transform: scaleX(var(--f)); animation: barIn .9s var(--m-in) .15s both; }
 @keyframes barIn { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .bar i { animation: none; } }
 .bar.still i { animation: none; }
@@ -573,7 +583,7 @@ img.broke { display: none; }
 .slot .say { display: none; }   /* the words are the hint line under the cards (2026-11-09) */
 /* the window is exactly one story tall and as wide as the page; rows look like search results */
 .reel { position: relative; flex: none; width: calc(100% - 2 * max(18px, env(safe-area-inset-left, 0px))); height: 84px; overflow: hidden;
-  border-radius: 16px; background: var(--field); transition: transform .35s cubic-bezier(.25,.8,.25,1); }
+  border-radius: 16px; background: var(--field); transition: transform .35s var(--m-in); }
 .reel .strip { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
 .reel .row { height: 84px; display: flex; align-items: center; gap: 14px; padding: 0 10px; }
 .reel .row .th { position: relative; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; flex: none; background: var(--deep); }
@@ -586,13 +596,13 @@ img.broke { display: none; }
 .reel.chosen { transform: scale(1.04); }
 .reel.chosen::after { opacity: 1; }
 .view.lift { transition: none; }
-.view.drop { transition: transform .35s cubic-bezier(.32,.72,0,1); }
+.view.drop { transition: transform .35s var(--m-move); }
 
 /* Pull to refresh: just the owl's eyes, small, in the gap above the page */
 .ptr { position: absolute; left: 0; right: 0; top: 0; height: 76px; pointer-events: none; z-index: 0; transform: translateY(-76px); will-change: transform; }
-.ptr.settle { transition: transform .38s cubic-bezier(.32,.72,0,1); }
+.ptr.settle { transition: transform .38s var(--m-move); }
 .ptr svg { position: absolute; left: 50%; top: 29px; width: 74px; height: auto; margin-left: -37px; display: block; overflow: visible; }
-.view.settle { transition: transform .38s cubic-bezier(.32,.72,0,1); }
+.view.settle { transition: transform .38s var(--m-move); }
 /* fresh content fades in right where it is: nothing rides up at the end (2026-11-10). #182: the page itself is not faded
    any more (that made the phone redraw the slider and the whole grid as pictures of their own: a 50–83 ms frame on a weak
    phone) — two plain veils of the background's colour lie over it, above and below the genre row, and fade away: the
@@ -619,7 +629,7 @@ img.broke { display: none; }
 .ep-seg button[aria-selected="true"] { color: #fff; }
 .ep-seg button:focus-visible { outline: 2px solid #b9a3ff; outline-offset: 1px; }
 .ep-ind { position: absolute; top: 3px; left: 3px; width: 40px; height: 40px; border-radius: 50%;
-  background: var(--accent); transition: transform .32s cubic-bezier(.32,.72,0,1); }
+  background: var(--accent); transition: transform .32s var(--m-move); }
 .ep-seg { touch-action: none; }
 .ep-seg.drag .ep-ind { transition: none; }
 /* chat wallpaper: a part's doodles, very faint, behind the messages; it stays put while they scroll */
@@ -737,7 +747,7 @@ img.broke { display: none; }
 .end { align-self: center; text-align: center; padding: 16px 8px 4px; display: flex; flex-direction: column; gap: 4px; }
 .end strong { font-size: 26px; font-weight: 700; }
 .end span { color: var(--muted); font-size: 13px; }
-.toast { position: absolute; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; animation: toastIn .28s cubic-bezier(.25,.8,.25,1) both; background: var(--field); color: var(--text); padding: 10px 16px; border-radius: 12px; font-size: 14px; white-space: nowrap; max-width: calc(100% - 32px); box-sizing: border-box; width: max-content; white-space: normal; text-align: center; }   /* long toasts (ru) wrap instead of running off both edges (2026-11-12) */
+.toast { position: absolute; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; animation: toastIn .28s var(--m-in) both; background: var(--field); color: var(--text); padding: 10px 16px; border-radius: 12px; font-size: 14px; white-space: nowrap; max-width: calc(100% - 32px); box-sizing: border-box; width: max-content; white-space: normal; text-align: center; }   /* long toasts (ru) wrap instead of running off both edges (2026-11-12) */
 @keyframes msgIn { from { opacity: 0; transform: translateY(8px) scale(.9) } to { opacity: 1; transform: none } }   /* was "rise", which clashed with the water's "rise" */
 @keyframes blink { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { .pv-body > * { animation: none } .dots i.on::after { animation: none; transform: scaleX(1) } .msg, .typing { animation: none } .msg { transition: none } .typing i { animation-name: dotGlow } .row-card .face { transition: none }
@@ -749,6 +759,9 @@ img.broke { display: none; }
 
 <!--STORIES-->
 <script>
+/* Motion 2: the same three curves for animations started from the script (see :root in the styles) */
+const M_MOVE = "cubic-bezier(.32,.72,0,1)", M_IN = "cubic-bezier(.2,.9,.3,1)",
+  M_POP = window.CSS?.supports?.("transition-timing-function", "linear(0, 1)") ? "linear(0, 0.0369, 0.128, 0.249, 0.3813, 0.5121, 0.6329, 0.7386, 0.827, 0.8977, 0.9519, 0.9912, 1.018, 1.0346, 1.0432, 1.046, 1.0446, 1.0406, 1.0352, 1.0291, 1.0231, 1.0175, 1.0125, 1.0084, 1.005, 1.0025, 1)" : "cubic-bezier(.3,1.4,.5,1)";
 /* #258: the stories of each language lie in the page as text (build.py: <script type="application/json" id="st-xx">),
    and only the language the app speaks is read into memory (setLang). Before, all 75 stories in all 5 languages were
    live objects, and the browser's full clean-up of memory took one frame of 100-130 ms (#252). STORIES_ALL.de reads a
@@ -1233,7 +1246,7 @@ function shell(content) {
   if (!reuse) app.insertBefore(view, nav);
   if (fadeIn) view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "linear" }).onfinish = fadeIn;   // (once in the page: an element still in its template has no clock)
   app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; store.set("tab", tab); TAB_FADE = true; render(); TAB_FADE = false;
-    if (!reduce()) document.querySelector(`#tab-${tab} svg`)?.animate?.([{ scale: .88 }, { scale: 1 }], { duration: 220, easing: "cubic-bezier(.3,1.4,.5,1)" }); });
+    if (!reduce()) document.querySelector(`#tab-${tab} svg`)?.animate?.([{ scale: .88 }, { scale: 1 }], { duration: 220, easing: M_POP }); });
 }
 /* everything of the page that was is taken out of the app, but the tab bar, the view about to show, and the kept tabs
    (with their own pieces beside them) */
@@ -1262,7 +1275,7 @@ function syncBars(root = document) {
     const s = STORIES.find(x => x.id === el.dataset.id); if (!s) return;
     const old = host.querySelector(":scope > .bar"), html = tileProgress(s);
     if (old && html && old.outerHTML.includes(html.match(/--f:[\d.]+/)[0])) return;
-    if (old && html) { old.style.setProperty("--f", html.match(/--f:([\d.]+)/)[1]); old.classList.add("still"); old.querySelector("i").style.transition = "transform .6s cubic-bezier(.25,.8,.25,1)"; return; }
+    if (old && html) { old.style.setProperty("--f", html.match(/--f:([\d.]+)/)[1]); old.classList.add("still"); old.querySelector("i").style.transition = "transform .6s var(--m-in)"; return; }
     old?.remove();
     if (html) host.insertAdjacentHTML("beforeend", html);
   });
@@ -1386,7 +1399,7 @@ function cracked(B, S, svg) {
   const pts = CRACK_PTS.map(at), tip = at([12, 20.5]);
   return `<span class="half l" style="transform-origin:${tip};clip-path:polygon(0 0, 50% 0, ${pts.join(", ")}, 0 100%)">${svg}</span><span class="half r" style="transform-origin:${tip};clip-path:polygon(50% 0, 100% 0, 100% 100%, ${pts.slice().reverse().join(", ")})">${svg}</span>`;
 }
-const crackOpen = (l, r, ms) => { const o = { duration: ms * .45, easing: "cubic-bezier(.2,.9,.3,1)", fill: "forwards" };
+const crackOpen = (l, r, ms) => { const o = { duration: ms * .45, easing: M_IN, fill: "forwards" };
   l.animate([{ transform: "none" }, { transform: "rotate(-7deg)" }], o); r.animate([{ transform: "none" }, { transform: "rotate(7deg)" }], o); };
 function heartOut(h, big) {
   if (h._going) return; h._going = true;
@@ -2034,7 +2047,7 @@ function pullToRefresh() {
        0.38 s, the same curve as before; a finger put down meanwhile takes the page, and we wait again. Scrolled past
        it already: nothing on screen changes. Then the room is taken out, unseen. */
     const curve = t => { let u = t; for (let k = 0; k < 6; k++) { const x = 3 * u * (1 - u) * (1 - u) * .32 + u * u * u - t, dx = 3 * (1 - u) * (1 - u) * .32 - 6 * u * (1 - u) * .32 + 3 * u * u; u -= x / (dx || 1e-6); u = Math.max(0, Math.min(1, u)); }
-      return 3 * u * (1 - u) * (1 - u) * .72 + 3 * u * u * (1 - u) + u * u * u; };   // cubic-bezier(.32,.72,0,1)
+      return 3 * u * (1 - u) * (1 - u) * .72 + 3 * u * u * (1 - u) + u * u * u; };   // var(--m-move)
     let seen = 0;
     for (;;) {
       await still();
@@ -2351,11 +2364,23 @@ function favourites() {
       if (!favs().length) return refresh();                          // nothing left: the empty picture fades in
       /* every item glides from where it was to where it now is — those below up into the space, and, when the list
          was scrolled to its end, those above down (the page could not stay where it was): never a jump (2026-11-09) */
-      const all = [...card.parentElement.children].filter(el => el !== card && el !== label);
+      const all = [...card.parentElement.children].filter(el => el !== card && el !== label && !el._ghost);
       const before = all.map(el => el.getBoundingClientRect().top);
-      card.remove(); label?.remove();
-      all.forEach((el, k) => { const dy = before[k] - el.getBoundingClientRect().top;
-        if (Math.abs(dy) > .5) el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(.32,.72,0,1)" }); });
+      /* Motion 2 (2026-12-20): the red row no longer vanishes in one frame before the others move. It stays where it
+         was, out of the list's flow, and closes like a gap: its edge rides exactly with the row that moves into its
+         place (same 0.34 s, same curve) while it fades — nothing is ever drawn over it. Reduced motion: gone at once. */
+      const calm = !reduce() && !!card.animate, cr = calm && card.getBoundingClientRect(), k0 = [...card.parentElement.children].filter(el => el !== label && !el._ghost).indexOf(card);
+      if (calm) { card._ghost = true; card.removeAttribute("id"); Object.assign(card.style, { position: "absolute", width: cr.width + "px", height: cr.height + "px", margin: "0", pointerEvents: "none" }); }
+      else card.remove();
+      label?.remove();
+      const tops = all.map(el => el.getBoundingClientRect().top);
+      all.forEach((el, k) => { const dy = before[k] - tops[k];
+        if (Math.abs(dy) > .5) el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 340, easing: M_MOVE }); });
+      if (calm) { const now = card.getBoundingClientRect(), hold = `translate(${cr.left - now.left}px, ${cr.top - now.top}px)`;
+        const nx = all.findIndex((el, k) => before[k] >= cr.bottom - 1), up = nx < 0 ? 0 : Math.max(0, before[nx] - tops[nx]);   // what stands below comes up by this much (more than the row's height when its genre heading goes too: closed sooner, still under nothing)
+        let pv = -1; all.forEach((el, k) => { if (before[k] < cr.top) pv = k; }); const down = pv < 0 ? 0 : Math.max(0, tops[pv] - before[pv]);   // (the list was at its end: the rows above come down)
+        card.animate([{ transform: hold, clipPath: "inset(0 0 0 0 round 14px)", opacity: 1 }, { transform: hold, clipPath: `inset(${down}px 0 ${up}px 0 round 14px)`, opacity: 0 }],
+          { duration: 340, easing: M_MOVE, fill: "forwards" }).onfinish = () => card.remove(); }
     }, 220);
   };
   const cards = [...app.querySelectorAll(".row-card")];
@@ -2654,14 +2679,26 @@ function search() {
   let backY = null;
   const backToPlace = () => { if (backY === null) return; const y = backY; backY = null;
     results.scrollTop = y; requestAnimationFrame(() => { results.scrollTop = y; }); };
+  /* Motion 2 (2026-12-20): the dial and its list no longer vanish in one frame when the field is tapped — they dissolve
+     in 0.12 s, in place (nothing moves, the dial does not come back: it is taken out only once it is invisible); and
+     Cancel no longer swaps the lists in one frame — the level's list dissolves in over 0.16 s while the dial returns.
+     Typing is never animated. Reduced motion: at once, as before. */
+  let fadeA = null;
+  const clearNow = () => { fear.classList.add("gone", "out"); fear.classList.remove("quick"); if (!query) results.innerHTML = ""; results.scrollTop = 0; };
+  const endFade = () => { if (!fadeA) return; const a = fadeA; fadeA = null; a.onfinish = null; a.cancel(); clearNow(); };
+  const listIn = () => { if (reduce() || !results.animate) return; results.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" }); };
   q.onfocus = () => { if (backY === null) backY = results.scrollTop;
-    bar.classList.add("active"); clearTimeout(outT); clearTimeout(settleT); /* a dial still gliding never puts its list over the search (2026-11-11) */ fear.classList.add("gone", "out"); if (!query) results.innerHTML = ""; results.scrollTop = 0; };
-  q.onblur = () => { if (!query) { bar.classList.remove("active"); showDial(); showLevel(); backToPlace(); } };
+    bar.classList.add("active"); clearTimeout(outT); clearTimeout(settleT); /* a dial still gliding never puts its list over the search (2026-11-11) */
+    if (query || reduce() || !results.animate || fear.classList.contains("out")) { endFade(); clearNow(); return; }
+    if (fadeA) return;
+    fear.classList.add("gone", "quick");
+    fadeA = results.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "linear", fill: "forwards" }); fadeA.onfinish = endFade; };
+  q.onblur = () => { endFade(); if (!query) { bar.classList.remove("active"); showDial(); showLevel(); listIn(); backToPlace(); } };
   document.getElementById("s-cancel").onclick = e => { openTapAt(e);   // the field grows under the finger: a second tap there does not bring the keyboard back (2026-11-13)
-    query = ""; q.value = ""; bar.classList.remove("active");
-    if (document.activeElement === q) q.blur(); else { showDial(); showLevel(); backToPlace(); }
+    endFade(); query = ""; q.value = ""; bar.classList.remove("active");
+    if (document.activeElement === q) q.blur(); else { showDial(); showLevel(); listIn(); backToPlace(); }
   };
-  q.oninput = () => { query = q.value.trim(); query ? showSearch() : (results.innerHTML = ""); };   // spaces alone are no query (2026-11-12)
+  q.oninput = () => { endFade(); query = q.value.trim(); query ? showSearch() : (results.innerHTML = ""); };   // spaces alone are no query (2026-11-12)
   /* tap anywhere but the field: the keyboard goes away (and, with nothing typed, the dial comes back) */
   /* that tap only puts the keyboard away: the list comes back under the finger, and the same tap must not
      open the story that is now there */
@@ -2805,7 +2842,7 @@ const reduce = () => REDUCE_MQ.matches;
 const UI_DEFAULT = { choice: "A", open: "A" };
 const uiVar = () => { const v = store.get("ui", {}) || {}, ok = x => ["A", "B", "C"].includes(x);
   return { choice: ok(v.choice) ? v.choice : UI_DEFAULT.choice, open: ok(v.open) ? v.open : UI_DEFAULT.open }; };
-const EASE = "cubic-bezier(.25,.8,.25,1)", OPEN_MS = 400, CLOSE_MS = 340;
+const EASE = M_IN, OPEN_MS = 400, CLOSE_MS = 340;
 const px = r => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
 let lastCard = null;
 document.addEventListener("pointerdown", e => { lastCard = e.target.closest("[data-id],[data-open]"); }, true);
@@ -3154,7 +3191,7 @@ function sheetMove(sheet, opening, done, shape) {
     const cs = getComputedStyle(sheet); from = { transform: cs.transform, clipPath: cs.clipPath, opacity: cs.opacity }; }
   sheet._anim?.cancel();
   const a = sheet._anim = sheet.animate([from, { opacity: 1, offset: opening ? .3 : .55 }, opening ? SHEET_REST : away],
-    { duration: opening ? 380 : 300, easing: opening ? "cubic-bezier(.32,.72,0,1)" : "cubic-bezier(.4,0,.6,1)", fill: opening ? "none" : "forwards" });
+    { duration: opening ? 380 : 300, easing: opening ? M_MOVE : "cubic-bezier(.4,0,.6,1)", fill: opening ? "none" : "forwards" });
   sheetContent(sheet, opening);
   let over = false; const end = () => { if (over) return; over = true; if (sheet._anim === a) sheet._anim = null; done?.(); };
   a.onfinish = end; a.oncancel = () => { if (opening) end(); };
@@ -3170,7 +3207,7 @@ function sheetMove(sheet, opening, done, shape) {
    B "dissolve": all of it at once, in place, from 97 % size and transparent (from 0.18 s, 0.3 s long) — nothing travels.
    C "unfold": the title rises out of the cover's bottom edge and everything under the cover drops out from under it
      (cut by that edge, 18 px), 50 ms apart (from 0.17 s / 0.19 s, 0.38 s each). */
-const SHEET_EASE = "cubic-bezier(.2,.9,.3,1)";
+const SHEET_EASE = M_IN;
 function sheetContent(sheet, opening) {
   const cap = sheet.querySelector(".cap"), body = [...sheet.querySelectorAll(".pv-body > *")], chrome = sheet.querySelector(".chrome");
   if (!opening) { [cap, sheet.querySelector(".pv-body"), chrome].filter(Boolean).forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-in", fill: "forwards" })); return; }
@@ -3343,6 +3380,12 @@ function wire(sheet, s, fitted) {
       if (reduce() || !btn.animate) { btn.innerHTML = ICON.heartDrawn; return; }
       /* one to one the card's like (2026-11-10): the purple badge pops up from nothing, a pen draws the white heart's
          outline, then it fills — the very same drawHeart, same 0.39 s */
+      /* #263: the button itself was what popped "from nothing" — so for a frame there was no button at all (a blink).
+         The plain dark circle with its grey heart now stays where it is, under the purple badge that pops up over it,
+         and goes once the badge has covered it (0.12 s: the badge is at full size by then) */
+      { const under = btn.cloneNode(true); under.removeAttribute("id"); under.setAttribute("aria-pressed", "false"); under.setAttribute("aria-hidden", "true"); under.tabIndex = -1;
+        under.classList.remove("pressed"); under.style.pointerEvents = "none"; under.style.transition = "none"; btn.before(under);
+        btn._under?.remove(); btn._under = under; setTimeout(() => { under.remove(); if (btn._under === under) btn._under = null; }, 120); }
       btn.innerHTML = ICON.heartDrawn; btn.style.transition = "none";
       drawHeart(btn, 390);
       btn._t = setTimeout(() => { btn.style.transition = ""; }, 420); return; }
@@ -3464,7 +3507,7 @@ function wire(sheet, s, fitted) {
     if ((ev?.timeStamp ?? performance.now()) - lastT > 100) v = 0;                    // the finger stopped before it lifted: no flick (2026-11-12)
     if (cancel === true) { v = 0; dx = dy = 0; }                   // the phone took the touch: the page settles back
     const size = axis === "x" ? sheet.offsetWidth : sheet.offsetHeight, d = axis === "x" ? dx : dy, go = d > size * .33 || v > .5;
-    sheet.style.transition = "transform .3s cubic-bezier(.32,.72,0,1)";
+    sheet.style.transition = "transform .3s var(--m-move)";
     if (!go) { sheet.style.transform = ""; return; }
     sheet.style.transform = axis === "x" ? `translateX(${size}px)` : `translateY(${size}px)`; sheet._leaving = true;
     setTimeout(() => { sheet.style.transition = ""; closeSheet(sheet, true); }, 300);
@@ -3871,7 +3914,11 @@ function slideTick(now) {
      the messages carry on from where they were instead of jumping ahead — a jump read as "it suddenly vanished" */
   const dt = Math.max(0, Math.min(1 / 30, (now - SLIDE.t) / 1000)); SLIDE.t = now;
   const leaving = [...SLIDE.items].some(s => s.goal);
-  for (const s of SLIDE.items) { if (!s.el.isConnected) SLIDE.items.delete(s); else if (!s.fade) s.need = slideNeed(s); }   // all the measuring first
+  /* #266: how far each one has to go was measured anew every frame for every message (its place, its width, the screen's
+     width: with 15 bubbles in view, ~8 ms of each frame with the CPU 4x slower). It is known from the start (slidePrep) and
+     changes only when the window does — so it is measured again only then, all of them first, before any is moved. */
+  const again = SLIDE.re; SLIDE.re = false;
+  for (const s of SLIDE.items) { if (!s.el.isConnected) SLIDE.items.delete(s); else if (!s.fade && (again || s.need == null)) s.need = slideNeed(s); }
   for (const s of SLIDE.items) {
     if (s.launch) s.x = slideSide(s.el) * s.need;                  // not set off yet: it waits right at the edge, out of sight
     if (s.wait) { if (leaving) { if (!s.fade) s.el.style.setProperty("--sx", s.x.toFixed(2) + "px"); continue; } s.wait = false; s.at = s.lag ? now + s.lag : 0; }
@@ -3886,6 +3933,7 @@ function slideTick(now) {
   }
   SLIDE.raf = SLIDE.items.size ? requestAnimationFrame(slideTick) : 0;
 }
+addEventListener("resize", () => { SLIDE.re = true; });
 function slideRun(s) { SLIDE.items.add(s); if (!SLIDE.raf) { SLIDE.t = performance.now(); SLIDE.raf = requestAnimationFrame(slideTick); } }
 function slidePrep(el) { const s = el._sl || (el._sl = { el, x: 0, v: 0 }); s.need = slideNeed(s); return s; }
 /* off to its own side: from where it is, at the speed it has; one still off the screen stays off */
@@ -3952,13 +4000,17 @@ function openStory(id, epIndex, opt) {
      messages slide out to their own sides (the other side's to the left, the reader's to the right), then the
      new part's conversation — already laid out, the description's room kept — slides in the same way, at the
      speed of the answer choices; only what is on screen moves (2026-11-09) */
-  let oldLog = null, oldTop = 0, oldH = 0, oldRef = null, ghosts = [];
+  let oldLog = null, oldTop = 0, oldH = 0, oldRef = null, ghosts = [], footFrom = 0;   // footFrom: how tall the old chat's bottom panel was (Motion 2: the new one closes from there, it does not jump)
   /* a quick second switch (2026-11-09): the very same elements, with their animations still running, move to the new
      chat — nothing is copied or restarted, so nothing stalls for a frame: those sliding out keep going, those sliding
      in turn back the same way from where they are, those that had not started stay hidden */
-  if (prev && prevEp != null && prevEp !== st.ep && !reduce()) { const ol = prev.querySelector(".log:not(.log-ghost)");
+  /* Motion 2 (2026-12-20): "Read again" / "Start over" leave the same way as a part does (the read conversation used
+     to be swapped for its beginning in one frame) */
+  const againIn = !!again;
+  if (prev && prevEp != null && (prevEp !== st.ep || againIn) && !reduce()) { const ol = prev.querySelector(".log:not(.log-ghost)");
     ghosts = [...prev.querySelectorAll(".log-ghost")].map(g => ({ el: g, top: g.scrollTop }));
-    if (ol) { oldLog = ol; oldTop = ol.scrollTop; oldH = ol.clientHeight; oldRef = ol.lastElementChild ? ol.lastElementChild.getBoundingClientRect().top : null; prevIntro = null; } }
+    if (ol) { oldLog = ol; oldTop = ol.scrollTop; oldH = ol.clientHeight; oldRef = ol.lastElementChild ? ol.lastElementChild.getBoundingClientRect().top : null; prevIntro = null;
+      footFrom = prev.querySelector(".foot")?.getBoundingClientRect().height || 0; } }
   /* the part selector is the same one across a part switch (2026-11-09): taken out of the old chat before it goes and
      put into the new one — a finger pressed on it before the switch is still heard after it, and the disc carries
      on from where it is */
@@ -3983,7 +4035,7 @@ function openStory(id, epIndex, opt) {
   /* like WhatsApp: when something new appears at the bottom, the conversation glides up to make room
      (0.26 s, easing out) instead of jumping; a finger on the chat stops the glide */
   let glideRaf = 0;
-  let footAnim = null, footEnd = 0, footFirst = true, gliding = false, glideEnd = 0, endIn = null, wantGlide = false, wantMs = 260;
+  let footAnim = null, footEnd = 0, footFirst = true, gliding = false, glideEnd = 0, endIn = null, payIn = null, wantGlide = false, wantMs = 260;
   /* the bottom of the conversation keeps to the bottom panel's edge (2026-11-09, last): something new at the bottom
      glides it up (0.26 s, easing out); a growing panel pushes it up with its edge. After an answer is picked the panel
      shrinks while the answer arrives at the bottom: the two make one smooth movement, so the answer lands exactly
@@ -4049,7 +4101,7 @@ function openStory(id, epIndex, opt) {
     const sh = liveSheet(); if (sh) { sh.style.visibility = "hidden"; sh._leaving = true; }
     const finish = () => { scr.remove(); syncBars(); if (sh?.isConnected) { if (liveSheet()) sh.remove(); else { sh.style.visibility = ""; closeSheet(sh, true); } } };   // a new page already open: the old one just goes
     if (!scr.animate || reduce()) return finish();
-    scr.animate([{ transform: "none" }, { transform: "translateX(100%)" }], { duration: 300, easing: "cubic-bezier(.32,.72,0,1)", fill: "forwards" }).onfinish = finish;
+    scr.animate([{ transform: "none" }, { transform: "translateX(100%)" }], { duration: 300, easing: M_MOVE, fill: "forwards" }).onfinish = finish;
   };
   /* part switch: tap a number, or drag the disc along the numbers; it follows the finger and on letting
      go settles on the nearest part, which then opens */
@@ -4289,13 +4341,18 @@ function openStory(id, epIndex, opt) {
     ghosts.forEach(g => { log.parentNode.insertBefore(g.el, log.nextSibling); g.el.scrollTop = g.top; });   // still on their way out
     /* the old part's messages go off to their own sides: those moving keep their speed and turn, those at rest
        start softly (nearest the bottom first); the ones not on screen are simply hidden */
+    /* (read again with the description still in view, in the very place it will stand: the same words do not fade out
+       and in again — they simply stay) */
+    const stay = againIn && (() => { const a = oldLog.querySelector(".intro"), b = log.querySelector(".intro"); if (!a || !b || !seen(oldLog, a)) return false;
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return Math.abs(ra.top - rb.top) < 1 && Math.abs(ra.left - rb.left) < 1 && a.textContent === b.textContent; })();
     let k = 0;
     [...oldLog.children].reverse().forEach(el => {
+      if (stay && el.classList.contains("intro")) { el.style.visibility = "hidden"; return; }
       if (!slideSide(el)) return slideFadeOut(el, 150 + Math.min(Math.max(0, k - 1) * 25, 150));
       if (!seen(oldLog, el)) { if (el._sl) SLIDE.items.delete(el._sl); el.style.visibility = "hidden"; return; }
       slideOut(el, el._sl && SLIDE.items.has(el._sl) ? 0 : Math.min(k++ * 25, 150)); });
     slideGhostGone(oldLog);
-    arrive(0, true, true);                                          // the new ones: as soon as the old ones are off screen
+    arrive(0, true, !stay);                                         // the new ones: as soon as the old ones are off screen
   };
   let busy = false;
   const save = () => { const p = prog(s);
@@ -4312,16 +4369,29 @@ function openStory(id, epIndex, opt) {
 
   /* the bottom panel never jumps to a new height: it grows (or shrinks) over 0.4 s and the conversation
      glides with its edge, as if a new message had pushed it — nothing slips behind an invisible edge (2026-11-09) */
+  /* "Tap to continue" fades out where it stands (0.125 s) while the panel under it changes (an ending, the paywall) */
+  function contGhost() { const old = foot.querySelector(".cont"); if (!old) return;
+    const r = old.getBoundingClientRect(), g = old.cloneNode(true), o = scr.getBoundingClientRect();   // in the chat screen's own coordinates
+    Object.assign(g.style, { position: "fixed", left: (r.left - o.left) + "px", top: (r.top - o.top) + "px", margin: 0, zIndex: 5, pointerEvents: "none" });
+    scr.appendChild(g); g.animate([{ opacity: getComputedStyle(old).opacity }, { opacity: 0 }], { duration: 125, easing: "ease-out", fill: "forwards" }).onfinish = () => g.remove(); }
   function controls() {
     /* (the very first time — the chat is being opened — nothing is measured before the panel is filled: it is empty, #182) */
-    const h0 = footFirst ? 0 : foot._h0 ?? foot.getBoundingClientRect().height, atBottom = footFirst || log.scrollHeight - log.clientHeight - log.scrollTop < 8;
+    let h0 = footFirst ? 0 : foot._h0 ?? foot.getBoundingClientRect().height; const atBottom = footFirst || log.scrollHeight - log.clientHeight - log.scrollTop < 8;
     /* a change still under way (an answer picked while the panel is still opening) is stopped where it stands
        before measuring the new height, so the new change starts from there (2026-11-09) */
     footAnim?.cancel(); footAnim = null; foot._h0 = null;
     controlsNow();
     const h1 = foot._h1 = foot.getBoundingClientRect().height, glide = wantGlide, gl = wantMs; wantGlide = false; wantMs = 260;
-    if (footFirst) { footFirst = false; return; }
-    const ending = endIn; endIn = null;
+    /* Motion 2 (2026-12-20): a chat that replaces another in place (the next part, "Read again") with a lower panel — the
+       end's buttons were 116 px, "Tap to continue" is 71 — used to show the panel at its new height in one frame. It now
+       closes from the old height over the same 0.4 s, "Tap to continue" standing where it will stay and fading in. */
+    let from = 0;
+    if (footFirst) { footFirst = false; from = footFrom; footFrom = 0;
+      if (!(from - h1 >= 2) || reduce() || !foot.animate || !foot.classList.contains("hint")) return;
+      foot.classList.add("wait"); requestAnimationFrame(() => requestAnimationFrame(() => foot.classList.remove("wait"))); }
+    const ending = endIn; endIn = null; const paying = payIn; payIn = null;
+    if (from) h0 = from;
+    const payShow = ms => { if (paying) setTimeout(() => { if (scr.isConnected) foot.classList.remove("wait"); }, ms); };   // (#264)
     /* the end: the story's / ending's title comes up from below with the conversation, like a message; meanwhile
        "Tap to continue" fades out (0.25 s) and the panel makes room; then the buttons fade in (0.25 s) (2026-11-09) */
     /* nothing in the panel moves (2026-11-09): "Tap to continue" turns into "Start over" / "Read again" right where it
@@ -4332,11 +4402,11 @@ function openStory(id, epIndex, opt) {
     const showUpper = ms => setTimeout(() => upper.forEach(c => c.style.opacity = ""), ms);
     if (ending) setTimeout(() => { if (scr.isConnected) foot.classList.remove("wait"); }, scr._endLate ? 400 : 125);   // the title first, then the buttons (2026-11-12)
     if (reduce() || !foot.animate || Math.abs(h1 - h0) < 2) {
-      if (glide || gliding || reduce()) glideDown(gl); showUpper(125); return; }
+      if (glide || gliding || reduce()) glideDown(gl); showUpper(125); payShow(0); return; }
     footAnim?.cancel();
     /* growing while a new message is still gliding into view: the message settles first, then the panel opens
        (not at the end: there everything moves up together, while "Tap to continue" fades) */
-    const now = performance.now(), d = h1 > h0 && gliding && !ending ? Math.max(0, glideEnd - now) : 0, ms = 400; footEnd = now + d + ms;
+    const now = performance.now(), d = h1 > h0 && gliding && !ending ? Math.max(0, glideEnd - now) : 0, ms = 400; footEnd = now + d + ms; payShow(d + 110);                 // (#264: the paywall's words come in once the panel is two thirds open)
     /* the panel's height is set by hand, frame by frame, from this very moment (2026-11-09): a browser animation may
        start a frame late on iPhone, and for that frame the panel would jump to its new height and the chat with it */
     footAnim = (() => { let raf = 0, done = false; const t0 = performance.now(), api = { onfinish: null, oncancel: null };
@@ -4345,8 +4415,8 @@ function openStory(id, epIndex, opt) {
       const f = now => { const q = Math.max(0, Math.min(1, (now - t0 - d) / ms)), e = 1 - Math.pow(1 - q, 3);
         foot.style.height = (h0 + (h1 - h0) * e) + "px"; if (q < 1) raf = requestAnimationFrame(f); else end(); };
       raf = requestAnimationFrame(f); api.cancel = () => end(api.oncancel); return api; })();
-    if (foot.classList.contains("pick") || ending) foot.style.justifyContent = "flex-end";   // the panel opens upwards: what is at the bottom stays put
-    if (quiet && h1 < h0) foot.style.alignItems = "flex-end";          // closing after an answer: "Tap to continue" stands where it will stay
+    if (foot.classList.contains("pick") || ending || paying) foot.style.justifyContent = "flex-end";   // the panel opens upwards: what is at the bottom stays put
+    if ((quiet || from) && h1 < h0) foot.style.alignItems = "flex-end";          // closing after an answer: "Tap to continue" stands where it will stay
     showUpper(125);                                                   // as quick as "Read again" (2026-11-09)
     footAnim.onfinish = footAnim.oncancel = () => { foot.style.justifyContent = ""; foot.style.alignItems = ""; };
     if (atBottom || gliding || glide) glideDown(gl);                      // followed frame by frame until the panel settles
@@ -4415,7 +4485,7 @@ function openStory(id, epIndex, opt) {
         opts = [...foot.querySelectorAll(".opt")];
         /* they come up one after another (60 ms apart) while the panel opens: 12 px, from 0.96, fading in (spring 0.42 s) */
         if (show) [foot.querySelector(".ask"), ...(V === "B" ? opts : [foot.querySelector(".poll")])].forEach((el, k) =>
-          el.animate?.([{ opacity: 0, transform: "translateY(12px) scale(.96)" }, { opacity: 1, offset: .5 }, { opacity: 1, transform: "none" }], { duration: 420, delay: 60 + k * 60, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" }));
+          el.animate?.([{ opacity: 0, transform: "translateY(12px) scale(.96)" }, { opacity: 1, offset: .5 }, { opacity: 1, transform: "none" }], { duration: 420, delay: 60 + k * 60, easing: M_IN, fill: "backwards" }));
       }
       let picked = false;
       opts.forEach(b => b.onclick = e => {
@@ -4490,11 +4560,7 @@ function openStory(id, epIndex, opt) {
       const endings = path ? Object.values(base.nodes).filter(n => n.ending) : [];
       const which = path ? endings.indexOf(node) + 1 : 0;
       const calm = !footFirst && !reduce() && !!foot.animate;            // reached now, while reading (not opened already finished)
-      if (calm) { const old = foot.querySelector(".cont");               // "Tap to continue" fades out where it stands
-        if (old) { const r = old.getBoundingClientRect(), g = old.cloneNode(true);
-          const o = scr.getBoundingClientRect();                         // in the chat screen's own coordinates
-          Object.assign(g.style, { position: "fixed", left: (r.left - o.left) + "px", top: (r.top - o.top) + "px", margin: 0, zIndex: 5, pointerEvents: "none" });
-          scr.appendChild(g); g.animate([{ opacity: getComputedStyle(old).opacity }, { opacity: 0 }], { duration: 125, easing: "ease-out", fill: "forwards" }).onfinish = () => g.remove(); } }
+      if (calm) contGhost();                                            // "Tap to continue" fades out where it stands
       /* the title comes in once the message before it has grown (a video circle grows 210 px in 0.26 s; the title added in
          the same frame made the chat jump, BUGS #151, 2026-11-12), then rides up with the conversation */
       const endHTML = `<div class="end"><span>${esc(s.title)}${s.episodes.length > 1 ? " · " + tr("part", { n: st.ep + 1 }) : ""}</span>${path ? `<em>${tr("ending", { n: which, m: endings.length })} · ${esc(node.ending)}</em>` : ""}</div>`;
@@ -4557,6 +4623,12 @@ function openStory(id, epIndex, opt) {
     nudge();
   }
   function showPaywall() {
+    /* #264: reached while reading, the paywall used to stand in the old, lower panel for a quarter of a second — its
+       button cut off by the screen's edge — and only then the panel opened. Now, as at an ending: "Tap to continue"
+       fades out where it stands (0.125 s), the panel opens upwards, and the words and the button fade in (0.25 s) in
+       their final place once it has begun to open. Opened already at the paywall, or reduced motion: at once. */
+    const calm = !footFirst && !reduce() && !!foot.animate && !foot.querySelector(".paywall");
+    if (calm) { contGhost(); payIn = true; foot.classList.add("wait"); setTimeout(() => { if (payIn && scr.isConnected) { payIn = null; foot.classList.remove("wait"); } }, 500); }
     foot.classList.remove("hint", "pick"); foot.onclick = null;
     foot.innerHTML = `<div class="paywall"><span>${tr("payT")}</span><button id="pay">${tr("payB")}</button></div>`;
     const payAt = performance.now();
@@ -4708,7 +4780,7 @@ function swipeBack(scr) {
     if ((ev?.timeStamp ?? performance.now()) - lastT > 100 || cancel === true) vx = 0;   // stopped before lifting, or the phone took the touch: no flick (2026-11-12)
     if (cancel === true) dx = 0;
     const go = dx > W() * .35 || vx > .5;
-    scr.style.transition = "transform .3s cubic-bezier(.32,.72,0,1)";
+    scr.style.transition = "transform .3s var(--m-move)";
     if (!go) { setX(0); const sh = sheetOf(); setTimeout(() => { scr._dragged = false; }, 60);   // the next tap reads on
       setTimeout(() => { if (scr._leaving || (x0 != null && locked)) return; if (sh) sh.style.visibility = ""; scr.style.transition = ""; }, 300); return; }   // back or a new swipe meanwhile: the page under stays hidden (2026-11-11)
     scr._leaving = true; scr._stop?.(); scr.style.pointerEvents = "none"; setX(W());
