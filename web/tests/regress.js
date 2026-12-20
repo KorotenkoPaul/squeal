@@ -417,7 +417,13 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
     const t = await open(PHONES.iphone16, { throttle: 4 }), { p } = t; let slow = null;
     await p.evaluate(() => document.getElementById('tab-fav').click()); await sleep(1200);
     await p.evaluate(() => { window.__cls = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift' }); });
-    const f = await timed(() => p.evaluate(FRAMES, ["document.getElementById('tab-home').click()", 2600]));
+    /* #262: the cards below the screen sleep while the tab is away and are woken a few at a time after the fade (the phone
+       used to wake two screens of them in the frame after the tap); every card in sight is awake at once */
+    const f = await timed(() => p.evaluate(FRAMES, ["document.getElementById('tab-home').click(); window.__sl = [...document.querySelectorAll('#grid .tile')].map(t => [t.style.contentVisibility === 'hidden', t.getBoundingClientRect().top < innerHeight])", 2600]));
+    const sl = await p.evaluate(() => ({ asleep: __sl.filter(x => x[0]).length, seenAsleep: __sl.filter(x => x[0] && x[1]).length, below: __sl.filter(x => !x[1]).length, still: document.querySelectorAll('#grid .tile[style*="content-visibility"]').length }));
+    if (sl.seenAsleep) bad(name, `${sl.seenAsleep} cards in sight are still asleep in the tap's frame`);
+    if (sl.asleep < sl.below - 2) bad(name, `only ${sl.asleep} of the ${sl.below} cards below the screen sleep when the tab comes back (the phone wakes the nearest in the next frame)`);
+    if (sl.still) bad(name, `${sl.still} cards are still asleep 2.6 s after the tab came back`);
     const r = await p.evaluate(() => { const want = STORIES.filter(s => genre === 'all' || s.genre === genre).map(s => s.id);
       return { ids: [...document.querySelectorAll('#grid .tile')].map(t => t.dataset.id).join(), want: want.join(), n: want.length, cls: window.__cls,
         rows: document.querySelectorAll('.rnd .strip .row').length, hint: document.getElementById('pull-hint').getBoundingClientRect().top > innerHeight }; });
@@ -429,6 +435,34 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
     if (first > 58) slow = `the tap's frame ${first.toFixed(0)} ms`; else if (later > 40) slow = `a frame of ${later.toFixed(0)} ms after the tap`;
     notes.push(`${name}: the tap's frame ${first.toFixed(0)} ms, longest after it ${later.toFixed(0)} ms, ${r.n} cards (CPU 4x slower)`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return slow; }));
+  /* #262: a kept Stories tab touched or scrolled before its sleeping cards are woken: all of them wake at once */
+  test('tab home, scrolled at once: every card is awake', async () => { const name = 'tab home, scrolled at once';
+    const t = await open(PHONES.iphone16), { p } = t;
+    await p.evaluate(() => document.getElementById('tab-fav').click()); await sleep(1200);
+    await p.evaluate(() => document.getElementById('tab-home').click());
+    const n0 = await p.evaluate(() => document.querySelectorAll('#grid .tile[style*="content-visibility"]').length);
+    await t.drag(t.W / 2, t.H - 200, t.W / 2, 200, 6, 16); await sleep(60);
+    const r = await p.evaluate(() => { const v = document.getElementById('view'); return { asleep: document.querySelectorAll('#grid .tile[style*="content-visibility"]').length, y: v.scrollTop,
+      empty: [...document.querySelectorAll('#grid .tile')].filter(x => { const q = x.getBoundingClientRect(); return q.bottom > 0 && q.top < innerHeight && !x.querySelector('b')?.getBoundingClientRect().height; }).length }; });
+    if (!n0) bad(name, 'no card was asleep when the tab came back — nothing was tested');
+    if (r.asleep) bad(name, `${r.asleep} cards are still asleep after the page was scrolled`);
+    if (r.empty) bad(name, `${r.empty} cards in sight show nothing after the scroll`);
+    if (r.y < 100) bad(name, `the page did not scroll (${r.y} px)`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
+  /* #262: the home page left alone. The slider's time line was written 60 times a second in hundredths of a pixel, and
+     every frame the page was laid out and repainted for it (186 layouts in 3 s; with the CPU 4x slower the page at rest
+     kept the phone busy 60 % of the time). Written a screen pixel at a time: 50. */
+  test('home at rest: the page is not laid out every frame', async () => { const name = 'home at rest';
+    const t = await open(PHONES.iphone16, { throttle: 4 }), { p, cdp } = t; await cdp.send('Performance.enable'); await sleep(800);
+    const met = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value]));
+    const w0 = await p.evaluate(() => parseFloat(document.querySelector('.dots .worm b').style.width) || 0), m0 = await met(); await sleep(3000); const m1 = await met();
+    const w = await p.evaluate(() => ({ w: document.querySelector('.dots .worm b').style.width, dpr: devicePixelRatio }));
+    const lay = m1.LayoutCount - m0.LayoutCount, busy = (m1.TaskDuration - m0.TaskDuration) * 1000;
+    if (lay > 100) bad(name, `${lay} layouts in 3 s with nothing happening (the slider's line alone needs about 35)`);
+    if (Math.abs(parseFloat(w.w) * w.dpr - Math.round(parseFloat(w.w) * w.dpr)) > .01) bad(name, `the slider's line is ${w.w} wide — not whole screen pixels`);
+    if (parseFloat(w.w) === w0) bad(name, `the slider's line does not move (${w.w} for 3 s)`);
+    notes.push(`${name}: ${lay} layouts in 3 s, the phone busy ${busy.toFixed(0)} ms of 3000 (CPU 4x slower)`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
   /* #213: a story page comes up in one frame of at most 33 ms */
   test('page up: the story page grows in frames of 33 ms at most (CPU 4x slower)', () => twice('page up', async () => { const name = 'page up';
     const t = await open(PHONES.iphone16, { throttle: 4 }), { p } = t;

@@ -1137,6 +1137,29 @@ let NO_KEEP = false;   // this one switch only: the tab being left is not kept (
 const paneStamp = t => JSON.stringify([t, LANG, favs(), premium(), t === "home" ? genre : ""]);
 /* the pane's own pieces that live in the app beside it (the owl's eyes, the random reel) carry its name */
 const dropPane = t => { const k = PANES[t]; delete PANES[t]; if (!k) return; k.el.remove(); app.querySelectorAll(`:scope > [data-pane="${t}"]`).forEach(e => e.remove()); };
+/* #262: a kept Stories tab shown again drew the cards in sight in the tap's frame — and in the very next frame the phone
+   woke the two screens of cards below them as well (it keeps cards near the screen ready: 27 boxes laid out and 21 cards
+   painted, 20 ms of that frame with the CPU 4x slower, in the middle of the 120 ms fade). Now the cards that will be below
+   the screen when the tab opens (it opens at its top) are put to sleep one by one while the tab is away, and woken a few
+   at a time in idle moments once it is back and the fade is over — or all at once the moment the page is touched or
+   scrolled. A sleeping card keeps its box, so nothing moves. */
+function sleepTiles(pane) {
+  const g = pane.querySelector("#grid"); if (!g) return;
+  const top = pane.getBoundingClientRect().top - pane.scrollTop, H = pane.clientHeight;      // (the page's own top edge: the tab opens scrolled back up to it)
+  pane._asleep = [...g.children].filter(t => t.classList.contains("tile") && t.getBoundingClientRect().top - top >= H);
+  pane._asleep.forEach(t => { t.style.contentVisibility = "hidden"; });
+}
+function wakeTiles(pane) {
+  const list = pane._asleep; if (!list || !list.length) return; pane._asleep = null;
+  const wake = n => list.splice(0, n).forEach(t => { t.style.contentVisibility = ""; });
+  const all = () => { wake(Infinity); pane.removeEventListener("scroll", all); pane.removeEventListener("touchstart", all); pane.removeEventListener("wheel", all); };
+  ["scroll", "touchstart", "wheel"].forEach(e => pane.addEventListener(e, all, { passive: true }));
+  /* (the first three batches are the cards the phone keeps ready near the screen: four at a time; the rest are far below
+     it and cost nothing to wake) */
+  let k = 0; const step = () => { if (!list.length) return; if (!pane.isConnected || pane.id !== "view") return all();
+    if (k++ < 3) { wake(4); idleDo(step, 200); } else all(); };
+  setTimeout(() => idleDo(step, 200), 160);
+}
 /* a tab tap: the kept pane, if it is still true to what it shows; it is then on screen, in the flow, with the id "view" */
 function showKept(t) {
   const k = PANES[t]; if (!k) return null;
@@ -1174,6 +1197,7 @@ function shell(content) {
     PANES[prevTab] = { el: prev, stamp: paneStamp(prevTab), z: prev.style.zIndex, ok: prev._canKeep };
     prev.removeAttribute("id"); prev.setAttribute("aria-hidden", "true"); prev.style.zIndex = 1;
     const gone = () => { if (prev.id) return; prev.style.opacity = 0;
+      sleepTiles(prev);                                              // (#262; read before anything below is written)
       /* it opens at its top next time, as a tab built anew did (scrolled now, while nobody sees it) */
       [prev, ...prev.querySelectorAll("#results")].forEach(e => { if (e.scrollTop) e.scrollTop = 0; });
       /* and its rendering is put to sleep: a size change (or a font arriving) lays out only what is on screen, not the kept
@@ -1450,7 +1474,7 @@ function home() {
      in the same order. With 43 stories the tap's frame took 67 ms with the CPU 4x slower — every card was made, styled
      and laid out at once. (A page rebuilt where it stood — a language change, a refresh — is still made whole.) */
   const kept = showKept("home");
-  if (kept) { kept._onShow?.forEach(f => f()); startSlider(); return; }      // (its slider's clock carries on from where it was, as always)
+  if (kept) { kept._onShow?.forEach(f => f()); startSlider(); wakeTiles(kept); return; }      // (its slider's clock carries on from where it was, as always)
   const first = TAB_FADE && !reduce() ? firstTiles() : Infinity;
   shell(homeContent(first));
   wireHome();
@@ -2218,7 +2242,8 @@ function startSlider() {
      finger is still down; the clock must stand still until the finger is really lifted (2026-11-09) */
   ["touchend", "touchcancel", "blur"].forEach(e => window.addEventListener(e, ev => { if (!ev.touches || !ev.touches.length) held = false; }, { passive: true, signal: bye.signal }));
   window.addEventListener("pointerup", e => { if (e.pointerType !== "touch") held = false; }, { passive: true, signal: bye.signal });
-  let lastLeft = -1, stillSince = 0;
+  let lastLeft = -1, stillSince = 0, fillW = null;
+  const PX = Math.max(1, Math.min(4, Math.round(window.devicePixelRatio || 1)));
   const frame = now => {
     if (!document.body.contains(el)) return bye.abort();
     /* covered by a chat or a preview (and no finger on the home page): the slider cannot change, its clock stands
@@ -2275,10 +2300,13 @@ function startSlider() {
        towards a neighbour, by how near you are: gone at the neighbour, back to full length if you bring
        the slide back (2026-11-09) */
     const away = Math.min(1, Math.abs(p - at), at === 0 ? Math.abs(n - p) : 1);
-    fill.style.width = (W * t * (1 - away)).toFixed(2) + "px";
+    /* #262: in whole screen pixels. The line grows 22 px in 4 s — 0.09 px a frame; written every frame in hundredths of a
+       pixel, it had the phone lay out and repaint the page 60 times a second for a change nobody can see (with the CPU 4x
+       slower every frame of the home page at rest was 30 ms of work). A screen pixel at a time it is written 11–17 times
+       a second, and looks the same. */
+    const fw = (Math.round(W * t * (1 - away) * PX) / PX) + "px"; if (fw !== fillW) fill.style.width = fillW = fw;
     /* inside the pill itself (2026-11-09, last): it starts at the pill's left end and moves with the pill under the
        finger, shrinking within it — never left behind where the pill stood */
-    fill.style.transform = "";
     if (settled && !busy && t >= 1) { /* Reduce Motion: it turns at once instead of sliding — it never turned at all (2026-11-13) */ since = now; el.scrollTo({ left: (Math.round(raw) + 2) * step, behavior: still ? "auto" : "smooth" }); }   // always one step right
     slideTimer = requestAnimationFrame(frame);
   };
