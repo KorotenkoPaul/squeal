@@ -30,4 +30,19 @@ function phone(browser, size = PHONES.iphone16, extra = {}) {
 function watch(page) { const errs = []; page.on('pageerror', e => errs.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)|net::ERR/.test(m.text())) errs.push('console: ' + m.text()); }); return errs; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-module.exports = { pageUrl, PHONES, SMALL, phone, watch, sleep, WEB };
+/* #255: the page at rest. For about three seconds after it starts the page still does its own start-up work in idle
+   moments: the fonts arrive (about a second in), the Russian letters are asked for, the first story page and the first
+   chat are prepared ahead, unseen. A frame measured in the middle of that measures the start-up, not the tap — and where
+   in it a fixed "1.5 s after loading" falls changes from run to run. A test that times frames waits here first: the fonts
+   are in, both preparations were made with these fonts, and the page has had two idle moments in a row. (A build that
+   prepares nothing passes at once; nothing is waited for longer than 8 s.) */
+async function settled(page, ms = 8000) {
+  await page.waitForFunction(() => { if (document.fonts && document.fonts.status !== 'loaded') return false;
+    if (typeof PREP !== 'object' || typeof LANG !== 'string') return true;
+    let n = 0; document.fonts?.forEach(f => { if (f.status === 'loaded') n++; }); const key = LANG + ':' + n;
+    if (typeof cyrFaces === 'function' && typeof menu === 'function' && !menu._ru) return false;
+    return (PREP.warm === key || PREP.warm === LANG) && (PREP.chat === key || PREP.chat === LANG); }, null, { timeout: ms, polling: 100 }).catch(() => {});
+  await page.evaluate(() => new Promise(r => { const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1000 }) : setTimeout(f, 100); idle(() => idle(() => r())); }));
+  await sleep(250);
+}
+module.exports = { pageUrl, PHONES, SMALL, phone, watch, sleep, settled, WEB };

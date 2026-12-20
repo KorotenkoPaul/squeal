@@ -4,9 +4,9 @@
 //      node web/tests/regress.js refresh    (only the tests whose name has "refresh")
 //      SQUEAL_HTML=/path/to/old.html node web/tests/regress.js   (another build)
 const { chromium } = require('playwright');
-const { pageUrl, PHONES, SMALL, phone, watch, sleep } = require('./lib');
+const { pageUrl, PHONES, SMALL, phone, watch, sleep, settled } = require('./lib');
 const only = process.argv[2] || '';
-const fails = [], notes = [];
+const fails = [], notes = [], WARM = process.env.WARM !== '0';
 (async () => {
   const b = await chromium.launch(), url = pageUrl(), urlFast = pageUrl({ fast: true });
   const open = async (size = PHONES.iphone16, { ls = {}, throttle = 1, lang = 'en', premium = true, fast = false } = {}) => {
@@ -14,7 +14,7 @@ const fails = [], notes = [];
     const url_ = fast ? urlFast : url;
     await p.goto(url_); await p.evaluate(({ ls, lang, premium }) => { localStorage.clear(); localStorage.setItem('squeal:premium', String(premium)); localStorage.setItem('squeal:lang', JSON.stringify(lang));
       for (const [k, v] of Object.entries(ls)) localStorage.setItem('squeal:' + k, JSON.stringify(v)); }, { ls, lang, premium });
-    await p.goto(url_); await sleep(1500);
+    await p.goto(url_); await sleep(1500); if (throttle > 1) await settled(p);   // (#255: frames are timed on a page at rest, not in the middle of its start-up)
     const cdp = await ctx.newCDPSession(p); if (throttle > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
     const T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
     const tap = async (x, y, hold = 40) => { await T('touchStart', [{ x, y }]); await sleep(hold); await T('touchEnd', []); };
@@ -33,6 +33,7 @@ const fails = [], notes = [];
      changed, and everything else in the test (places, distances, jumps) is judged on every try. */
   const twice = async (name, run) => { const slow = await run(); if (!slow) return; notes.push(`${name}: ${slow} — tried again`);
     const slow2 = await run(); if (slow2) bad(name, `${slow2} (and ${slow} the first time)`); };
+  const timed = fn => fn();
 
   /* ---------- #176: a swipe up while the page is refreshing ---------- */
   /* every frame: where the page's top edge, the first card, the eyes and the finger are */
@@ -416,7 +417,7 @@ const fails = [], notes = [];
     const t = await open(PHONES.iphone16, { throttle: 4 }), { p } = t; let slow = null;
     await p.evaluate(() => document.getElementById('tab-fav').click()); await sleep(1200);
     await p.evaluate(() => { window.__cls = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift' }); });
-    const f = await p.evaluate(FRAMES, ["document.getElementById('tab-home').click()", 2600]);
+    const f = await timed(() => p.evaluate(FRAMES, ["document.getElementById('tab-home').click()", 2600]));
     const r = await p.evaluate(() => { const want = STORIES.filter(s => genre === 'all' || s.genre === genre).map(s => s.id);
       return { ids: [...document.querySelectorAll('#grid .tile')].map(t => t.dataset.id).join(), want: want.join(), n: want.length, cls: window.__cls,
         rows: document.querySelectorAll('.rnd .strip .row').length, hint: document.getElementById('pull-hint').getBoundingClientRect().top > innerHeight }; });
@@ -431,17 +432,17 @@ const fails = [], notes = [];
   /* #213: a story page comes up in one frame of at most 33 ms */
   test('page up: the story page grows in frames of 33 ms at most (CPU 4x slower)', () => twice('page up', async () => { const name = 'page up';
     const t = await open(PHONES.iphone16, { throttle: 4 }), { p } = t;
-    const f = await p.evaluate(FRAMES, ["preview('nobodys-home')", 1200]), max = Math.max(...f);
+    const f = await timed(() => p.evaluate(FRAMES, ["preview('nobodys-home')", 1200])), max = Math.max(...f);
     notes.push(`${name}: longest frame ${max.toFixed(0)} ms (CPU 4x slower)`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return max > 40 ? `a frame of ${max.toFixed(0)} ms (was 50)` : null; }));
   /* #214: a long conversation read before (Under the Wrong Hands, 150 of 156 read): the frame it opens in, and the messages far
      above added in the frames after it without anything on the screen moving */
   test('long chat opens: its end first, the rest added above without a move (CPU 4x slower)', () => twice('long chat', async () => { const name = 'long chat';
     const t = await open(PHONES.iphone16, { throttle: 4, ls: { 'p:under-wrong-hands': { ep: 0, pos: [150] } } }), { p } = t;
-    const r = await p.evaluate(() => new Promise(done => { const f = [], ys = []; let last = 0, t0 = 0, log, el;
+    const r = await timed(() => p.evaluate(() => new Promise(done => { const f = [], ys = []; let last = 0, t0 = 0, log, el;
       const tick = t => { f.push(t - last); last = t; ys.push(el.getBoundingClientRect().top); if (t - t0 < 1500) requestAnimationFrame(tick);
         else done({ f, ys, later: log.querySelectorAll('.later').length, n: log.querySelectorAll('.msg, .sys').length, bottom: log.scrollHeight - log.clientHeight - log.scrollTop }); };
-      requestAnimationFrame(t => { last = t0 = t; openStory('under-wrong-hands', 0); log = document.getElementById('log'); el = log.lastElementChild; requestAnimationFrame(tick); }); }));
+      requestAnimationFrame(t => { last = t0 = t; openStory('under-wrong-hands', 0); log = document.getElementById('log'); el = log.lastElementChild; requestAnimationFrame(tick); }); })));
     const drift = Math.max(...r.ys) - Math.min(...r.ys), first = r.f[0], later = Math.max(...r.f.slice(1));
     if (r.later || r.n < 150) bad(name, `not every message read is there after 1.5 s (${r.n}, ${r.later} still to come)`);
     if (drift > 1.01) bad(name, `the last message moved ${drift.toFixed(1)} px while the ones above it came in`);
@@ -511,13 +512,19 @@ const fails = [], notes = [];
     const ru = await p.evaluate(() => { const st = []; document.fonts.forEach(f => { if (/U\+400-45F/i.test(f.unicodeRange)) st.push(f.status); }); return st; });
     if (ru.length && ru.some(x => x === 'unloaded')) bad(name, `4 s after start the Russian letters are not asked for yet (${ru.join(',')})`);
     await p.evaluate(() => { document.getElementById('view')._mark = 1; document.getElementById('tab-menu').click(); }); await sleep(1500);
-    const f = await p.evaluate(FRAMES, ["document.getElementById('tab-home').click()", 900]);
+    const f = await timed(() => p.evaluate(FRAMES, ["document.getElementById('tab-home').click()", 900]));
     const same = await p.evaluate(() => document.getElementById('view')._mark === 1);
     if (!same) bad(name, 'the home page was built anew after the first Menu (not kept)');
     const first = f[0], later = Math.max(...f.slice(1));
     notes.push(`${name}: Stories after the first Menu — the tap's frame ${first.toFixed(0)} ms, longest after it ${later.toFixed(0)} ms (CPU 4x slower)`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return first > 50 || later > 50 ? `a frame of ${Math.max(first, later).toFixed(0)} ms (was 75-84)` : null; }));
 
+  /* #255: the browser itself is warmed first. The first page of a browser just started is slower whatever it shows (its
+     drawing and picture-decoding helpers are started with it): run alone, a frame test got exactly that page, and its
+     frames were 50–67 ms where the same test in the middle of the whole file had 33. One page is opened, a story page
+     and a chat are shown on it, and it is closed — then the tests begin. */
+  if (WARM) { const t = await open(PHONES.iphone16, { throttle: 4 }); await t.p.evaluate(() => preview(STORIES[0].id)); await sleep(900);
+    await t.p.evaluate(() => openStory(STORIES[0].id, 0)); await sleep(1800); await t.ctx.close(); }
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
     console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }
