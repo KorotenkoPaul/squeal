@@ -4262,8 +4262,19 @@ function openStory(id, epIndex, opt) {
         /* …once the message above has finished growing: a draft that came while it grew took the chat's glide, and the
            message's last pixels slid under the panel (walk.js: 2–10 px) */
         const settled = Math.max(0, ...[...growSet].map(e => e._growEnd - performance.now()));
-        if (show) opts.forEach((d, k) => setTimeout(() => { if (!scr.isConnected || scr._leaving || picked || st.i < ep.messages.length || path.at(-1) !== nodeId) return;
-          log.appendChild(d); glideDown(360); inflate(d); }, Math.max(120, settled) + k * 110));   // (the glide first: the growth then knows to follow the bottom to its end)
+        /* …and the chat makes room for all of them in ONE glide (0.36 s, its speed only falls), each draft then grows in
+           its own place, already standing (BUGS 250: every draft brought its room and a glide of its own — the first
+           grew behind the panel's edge for 0.1 s, the second pushed a chat already moving, 9 → 19 px a frame). The
+           first grows once the glide has brought its place above the panel (0.06–0.18 s), the next 0.11 s apart. */
+        const alive = () => scr.isConnected && !scr._leaving && !picked && st.i >= ep.messages.length && path.at(-1) === nodeId;
+        if (show) setTimeout(() => { if (!alive()) return;
+          const end0 = contentEnd();
+          opts.forEach(d => { d.style.visibility = "hidden"; log.appendChild(d); });
+          const all = contentEnd() - end0, under = all - (opts[0].offsetTop + opts[0].offsetHeight - end0), off = Math.min(all, Math.max(0, natural() - log.scrollTop));
+          glideDown(360);
+          const first = off > under ? Math.min(180, Math.max(60, 360 * (1 - Math.cbrt(under / off)))) : 60;
+          opts.forEach((d, k) => setTimeout(() => { if (!d.isConnected) return; d.style.visibility = ""; if (alive()) inflate(d, 1e5); }, first + k * 110));
+        }, Math.max(120, settled));
         else { opts.forEach(d => log.appendChild(d)); if (at) log.scrollTop = log.scrollHeight; }
         scr._nudge = () => { if (reduce()) return; opts.forEach((d, k) => d.isConnected && !d.classList.contains("on") && d.animate?.([{ transform: "none" }, { transform: "scale(1.035)", offset: .35 }, { transform: "none" }], { duration: 420, delay: k * 70, easing: "cubic-bezier(.3,.7,.4,1)" })); };
       } else {
