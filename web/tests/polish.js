@@ -4,6 +4,8 @@
 // Run: node web/tests/polish.js            (all)
 //      node web/tests/polish.js press      (only the checks whose name has "press")
 //      SQUEAL_HTML=/path/to/other.html node web/tests/polish.js
+// All of it takes over 30 min now ("fixes #191" taps every answer of every interactive story, 7 screens): longer than a
+// test may run here. Run it in two: SKIP="#191" node web/tests/polish.js   and   node web/tests/polish.js "#191"  (in the background).
 const { chromium } = require('playwright');
 const { pageUrl, PHONES, phone, watch, sleep } = require('./lib');
 const only = process.argv[2] || '';
@@ -502,7 +504,7 @@ const fails = [], notes = [];
       await done(t, name); }
     notes.push(`${name}: ${picks} answers picked, at most ${worst.toFixed(1)} px behind the panel`); });
 
-  for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
+  for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue; if (process.env.SKIP && name.includes(process.env.SKIP)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
     console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }
   await b.close();
