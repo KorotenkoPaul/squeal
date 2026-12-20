@@ -18,10 +18,14 @@
 //   edge         (Motion 4) Home, Favourites and Search's list: what scrolls under the top dissolves over 24 px (none at the top)
 //   retap        (Motion 4) the open tab tapped again glides its list to the top, frame by frame; the page is not built anew
 //   genre build  (Motion 4, BUGS 270) a genre change makes only the cards that can be seen in its frame, the rest follow
+//   rewind again (Motion 5, BUGS 271) "Back to a choice" tapped while the last rewind still moves: the chat is styled
+//                once, not once per message (that made Safari's 90–150 ms frame at 320 px)
+//   lang pick    (Motion 5, BUGS 274) picking a language: the kept tabs are let go first, the switch waits for an idle
+//                moment; the longest frame stays short (it was 117–267 ms with the CPU 4x slower); no tick ghost on the Menu
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
-const { pageUrl, PHONES, phone, watch, sleep } = require('./lib');
+const { pageUrl, PHONES, SMALL, phone, watch, sleep } = require('./lib');
 const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fails.push(`${n}: ${m}`);
 (async () => {
   const b = await chromium.launch(), url = pageUrl({ fast: true });
@@ -370,6 +374,37 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     notes.push(`${name}: ${first} cards in the frame, ${n0} after ${ns.findIndex(n => n === n0)} frames`);
     await done(t, name); };
 
+  tests['rewind again: "Back to a choice" while the last rewind still moves styles the chat once, not per message'] = async () => { const name = 'rewind again';
+    const t = await open({ size: SMALL }), cdp = await t.ctx.newCDPSession(t.p); await cdp.send('Performance.enable');
+    const m = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value]));
+    await t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'haunted'), e = s.episodes[0], path = [e.start]; let n = 0;
+      for (;;) { const nd = e.nodes[path.at(-1)]; n += nd.messages.length; if (!nd.choices) break; n++; path.push(nd.choices[0].next); }
+      const q = prog(s); q.ep = 0; q.pos[0] = n; q.path = path; setProg(s, q); openStory('haunted', 0); }); await sleep(1500);
+    const back = () => t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'haunted'), e = s.episodes[0], q = prog(s); q.path = q.path.slice(0, q.path.length - 1);
+      let n = 0; q.path.forEach((id, j) => { n += e.nodes[id].messages.length + (j ? 1 : 0); }); q.pos[0] = n; setProg(s, q); openStory('haunted', 0, { back: 1 }); });
+    await back(); await sleep(300);                                  // the first rewind is still moving (its messages leaving, the rest coming down)
+    const a = await m(); await back(); const z = await m(), n = z.RecalcStyleCount - a.RecalcStyleCount;
+    if (n > 40) bad(name, `the chat was styled ${n} times in the tap (once per message: Safari's 90–150 ms frame, BUGS 271)`);
+    notes.push(`${name}: styled ${n} times, laid out ${z.LayoutCount - a.LayoutCount} times`);
+    await sleep(1500); if (!(await t.p.evaluate(() => document.querySelectorAll('#layer .screen .opt').length))) bad(name, 'no answers after the rewind');
+    await done(t, name); };
+  tests['lang pick: picking a language never lays the kept tabs out again in the tap'] = async () => { const name = 'lang pick';
+    const t = await open(), cdp = await t.ctx.newCDPSession(t.p), worst = [];
+    for (const i of [1, 2, 0]) {
+      await t.tapEl('#tab-home'); await sleep(900); await t.tapEl('#tab-menu'); await sleep(900);   // Home kept alive behind the Menu
+      await t.tapEl('[data-m="lang"]'); await sleep(900);
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+      await t.p.evaluate(() => __watch(() => ({ t: performance.now(), tick: Math.max(0, ...[...document.querySelectorAll('#view .m-row:not(.l) .m-tick')].map(e => { let o = 1; for (let a = e; a && a !== document.body; a = a.parentElement) o *= +getComputedStyle(a).opacity; return o; })) })));
+      await t.tapEl(`.m-row[data-i="${i}"]`); await sleep(900);
+      const f = await t.p.evaluate(() => __stop()); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+      worst.push(Math.round(Math.max(...f.slice(1).map((x, k) => x.t - f[k].t)))); await sleep(400);
+      const ghost = Math.max(...f.map(x => x.tick)); if (ghost > .03) bad(name, `language ${i}: a tick shows on a Menu tile (opacity ${ghost.toFixed(2)}) while the Menu comes back`);
+      const lang = await t.p.evaluate(() => [document.documentElement.lang, document.querySelector('#view [data-m="lang"] .m-v')?.textContent]);
+      if (lang[0] !== ['en', 'de', 'fr', 'es', 'ru'][i]) bad(name, `language ${i}: the app speaks ${lang[0]}`); }
+    const med = [...worst].sort((x, y) => x - y)[1];
+    if (med > 95) bad(name, `longest frame after a pick ${worst.join(' / ')} ms with the CPU 4x slower (was 117–267: every kept tab laid out again, BUGS 274)`);
+    notes.push(`${name}: longest frame ${worst.join(' / ')} ms (CPU 4x)`);
+    await done(t, name); };
   tests['reduce: with reduced motion each of these happens at once'] = async () => { const name = 'reduce';
     let t = await open({ reduce: true, ls: { favs: ['grave', 'clown', 'two-knocks'] } });
     await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '1'); openStory('grave', 0); }); await sleep(900);
@@ -381,7 +416,12 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     const r = await t.p.evaluate(() => { const c = document.querySelector('.row-card'); c.dataset.w = '1'; const q = c.getBoundingClientRect(); return [q.right - 30, q.top + q.height / 2]; });
     await t.drag(r[0], r[1], r[0] - 300, r[1] + 4); await sleep(330);
     if (await t.p.evaluate(() => !!document.querySelector('[data-w]'))) bad(name, 'the removed row lingers');
-    await t.tapEl('#tab-search'); await sleep(500); await t.tapEl('#q'); await sleep(40);
+    /* (the Search tab is built in the tap's frame, and with the whole suite running at once it can take more than 0.5 s:
+       wait for its field, as a reader would, instead of a fixed pause — it crashed 1 run in 3 with "no #q") */
+    const qIn = () => t.p.waitForFunction(() => { const q = document.getElementById('q'); if (!q) return false; const r = q.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; }, null, { timeout: 1500 }).then(() => true, () => false);
+    let qOk = false; for (let k = 0; k < 3 && !qOk; k++) { await t.tapEl('#tab-search'); qOk = await qIn(); }   // (a tap that came while the removed row was still closing is tried again)
+    if (!qOk) throw new Error('no #q: the Search tab did not open after 3 taps'); await sleep(200);
+    await t.tapEl('#q'); await sleep(40);
     const s = await t.p.evaluate(() => ({ n: document.getElementById('results').children.length, out: document.getElementById('fear').classList.contains('out') }));
     if (s.n || !s.out) bad(name, `the search is not cleared at once (${s.n} rows, dial out ${s.out})`);
     /* Motion 4: Cancel and the dial only fade (nothing slides) */

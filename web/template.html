@@ -437,6 +437,10 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .m-tick { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; color: #9b7ff0; opacity: 0; transform: scale(.6); transition: opacity .2s, transform .3s var(--m-move); }
 .m-row.cur { box-shadow: inset 0 0 0 1.5px #9b7ff0; }
 .m-row.cur .m-tick { opacity: 1; transform: none; }
+/* Motion 5: Menu ⇄ languages — the rows change their role while unseen: the outline and the tick are put in their new
+   state at once, so they only fade with their row (the old language's tick used to fade out over 0.2 s while the menu
+   faded in: a ghost tick of up to 19 % on a menu tile for 0.15 s; and the tick grew from 0.6 while the languages came in) */
+.m-snap .m-row, .m-snap .m-tick { transition: none !important; }
 /* the owl on the Subscription tile: 54 px, on the left, feet over the edge; every 7 s it swings its shins forward and
    back, twice, the right leg 0.32 s after the left; a shin coming forward looks shorter from the front, so it is a small
    squash at the knee (to 72 %) with a slight turn (6°) — unobtrusive; none with reduced motion */
@@ -865,6 +869,9 @@ const trA = k => (UI[LANG] && UI[LANG][k]) || UI.en[k];      // a list (fear lev
 const tr = (k, v = {}) => String((UI[LANG] && UI[LANG][k]) ?? UI.en[k]).replace(/\{(\w)\}/g, (_, x) => v[x] ?? "");
 /* the stories of the current language (the same objects stay in the same array, so everything that holds
    STORIES sees the change); a story not yet translated falls back to English */
+/* Motion 5 (BUGS 274): a language picked in the Menu is switched in the next idle moment; anything that shows words before
+   that (the list folding back, another tab) switches it first */
+let LANG_PEND = null;
 function setLang(l) {
   LANG = UI[l] ? l : "en";
   /* #258: only this language is read into memory; the one before is let go with the splice below. English is read
@@ -975,7 +982,12 @@ function measureCover(img) {
    was one task of 125–283 ms with the CPU 4x slower after a genre change (each far tile is laid out to be measured, ≈ 4 ms
    apiece), and the tiles rising in stood still for it. Four are measured, then the four placed (one layout per group). */
 const coversLater = later => { if (!later.length) return; const left = later.slice();
-  const go = dl => { do { const g = left.splice(0, 4).filter(im => im.isConnected); fitCovers(g); } while (left.length && dl && !dl.didTimeout && dl.timeRemaining() > 8);
+  /* Motion 5: another group only if the idle moment left still holds one and a half of the last group (with the CPU 4x
+     slower a group took 15–40 ms after a genre change — the page was still growing — and "8 ms left" let one start that ran
+     the idle moment over by 30–70 ms: tasks of 40–82 ms while the new tiles rose) */
+  let cost = 8;
+  const go = dl => { do { const t0 = performance.now(), g = left.splice(0, 4).filter(im => im.isConnected); fitCovers(g); cost = performance.now() - t0; }
+    while (left.length && dl && !dl.didTimeout && dl.timeRemaining() > Math.max(8, cost * 1.5));
     if (left.length) idle(go); };
   const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1000 }) : setTimeout(f, 200);
   window.requestIdleCallback ? requestIdleCallback(go, { timeout: 400 }) : setTimeout(go, 200); };
@@ -2813,7 +2825,9 @@ function menu() {
   const rows = [...app.querySelectorAll(".m-row")], back = app.querySelector("#m-back"), title = app.querySelector("#m-title"), owl = app.querySelector(".m-owl");
   app.querySelector("#m-about").textContent = tr("ai");     // About (2026-12-19, re-audit #12): one quiet line at the very bottom
   let mode = "menu", busy = false;
-  const fill = () => { title.textContent = mode === "menu" ? "" : trA("menu")[LBL.lang]; title.classList.toggle("gone", mode === "menu"); owl.style.visibility = mode === "menu" ? "" : "hidden"; { const ut = app.querySelector("#ui-test"); if (ut) { ut.style.visibility = mode === "menu" ? "" : "hidden"; uiWords(); } }
+  const snap = rows[0].parentNode;
+  const fill = () => { snap.classList.add("m-snap"); requestAnimationFrame(() => requestAnimationFrame(() => snap.classList.remove("m-snap")));   // (two frames: the new state is styled once with no transition)
+    title.textContent = mode === "menu" ? "" : trA("menu")[LBL.lang]; title.classList.toggle("gone", mode === "menu"); owl.style.visibility = mode === "menu" ? "" : "hidden"; { const ut = app.querySelector("#ui-test"); if (ut) { ut.style.visibility = mode === "menu" ? "" : "hidden"; uiWords(); } }
     rows.forEach((b, i) => {
       const t = b.querySelector(".m-t"), v = b.querySelector(".m-v");
       if (mode === "menu") { const k = KEYS[i]; b.dataset.m = k; b.classList.toggle("sub", i === 0); b.classList.toggle("on", i === 0 && premium()); b.classList.remove("cur", "l"); t.innerHTML = words(trA("menu")[LBL[k]]); b.removeAttribute("lang");
@@ -2841,6 +2855,7 @@ function menu() {
      (≤ 0.5 s) still never picks a language or the subscription */
   let tapsFrom = -1e9;
   const swap = to => {
+    LANG_PEND?.();                                                  // (a language just picked is switched before the words change)
     if (busy || mode === to) return; busy = true; tapsFrom = 1e12;
     back.classList.toggle("on", to === "lang");
     if (reduce() || !rows[0].animate) { mode = to; fill(); busy = false; tapsFrom = performance.now() + 450; return; }
@@ -2866,11 +2881,21 @@ function menu() {
     if (busy || performance.now() < tapsFrom) return;              // the rows that just faded in take no tap yet: a double tap never picks a language or the subscription (2026-11-13; BUGS 242)
     if (m.startsWith("l:")) {                                      // a language: the app speaks it from now on
       const code = m.slice(2); if (code === LANG) return;
-      store.set("lang", code); setLang(code); app.querySelector("#m-about").textContent = tr("ai");
+      store.set("lang", code); tapsFrom = 1e12;                   // (one language per change: the next tap waits for the menu to be back)
       rows.forEach((x, i) => x.classList.toggle("cur", LANGS[i][0] === code));
-      setTimeout(() => swap("menu"), 150);                        // the tick moves, then the list folds back into the menu (in the new language)
+      /* Motion 5 (BUGS 274): the language used to be switched in the tap's own frame — its stories read in, and the page's
+         language changed, which made the phone lay out again every tab kept alive (Home with its cards and the random
+         reel: ≈ 2300 pieces) — one frame of 117–267 ms with the CPU 4x slower, right as the tick moved. Now the tabs kept
+         alive are let go first (they are made anew in the new language anyway), and the switch is made in the phone's
+         next idle moment while the tick moves (or, at the latest, when the list starts to fold): only the Menu is laid
+         out again, and the frame of the swap only writes the new words. Looks the same. */
+      LANG_PEND = () => { LANG_PEND = null; for (const t in PANES) dropPane(t);
+        setLang(code); app.querySelector("#m-about").textContent = tr("ai"); back.setAttribute("aria-label", tr("back")); };
+      const flush = () => LANG_PEND?.();
+      if (window.requestIdleCallback) requestIdleCallback(flush, { timeout: 120 }); else setTimeout(flush, 30);
+      setTimeout(() => { flush(); swap("menu"); }, 150);           // the tick moves, then the list folds back into the menu (in the new language)
       app.querySelectorAll("[data-tab]").forEach(x => { const lab = { home: "Stories", fav: "Favourites", search: "Search", menu: "Menu" }[x.dataset.tab]; if (lab) x.setAttribute("aria-label", lab); });
-      back.setAttribute("aria-label", tr("back")); haptic.tap?.();
+      haptic.tap?.();
       return;
     }
     if (m === "lang") return swap("lang");
@@ -3622,7 +3647,7 @@ function refresh() {
   if (v2) v2.scrollTop = y; if (s2) s2.scrollLeft = x; if (r2) r2.scrollTop = ry;
 }
 
-function render() { cancelAnimationFrame(slideTimer); edgeOff();
+function render() { LANG_PEND?.(); cancelAnimationFrame(slideTimer); edgeOff();
   /* a kept tab of the same name is dropped when this tab is built anew (a language change, a refresh underneath) */
   if (!TAB_FADE && PANES[tab]) dropPane(tab);
   ({ menu, home, fav: favourites, search }[tab] || home)(); }
@@ -4025,7 +4050,7 @@ addEventListener("resize", () => { SLIDE.re = true; });
 function slideRun(s) { SLIDE.items.add(s); if (!SLIDE.raf) { SLIDE.t = performance.now(); SLIDE.raf = requestAnimationFrame(slideTick); } }
 function slidePrep(el) { const s = el._sl || (el._sl = { el, x: 0, v: 0 }); s.need = slideNeed(s); return s; }
 /* off to its own side: from where it is, at the speed it has; one still off the screen stays off */
-function slideOut(el, lag) { const s = slidePrep(el); s.goal = slideSide(el) * s.need * 1.5; s.wait = s.launch = false;
+function slideOut(el, lag, measured) { const s = measured && el._sl ? el._sl : slidePrep(el); s.goal = slideSide(el) * s.need * 1.5; s.wait = s.launch = false;
   if (Math.abs(s.x) >= s.need) s.v = 0;
   s.at = lag ? performance.now() + lag : 0; slideRun(s); }
 /* in from its own side: it waits at the edge standing still and sets off softly only when its turn comes (2026-11-10:
@@ -4037,7 +4062,7 @@ function slideIn(el, lag, wait, measured) { const s = measured && el._sl ? el._s
 /* the description fades for exactly as long as the messages take: in, while the new ones come in (≈0.4 s + their
    25 ms steps); out, while the old ones go (≈0.15 s + their steps) (IDEAS, 2026-11-09/10; tied together 2026-11-11) */
 function slideFadeIn(el, lag, wait, ms = 340) { el.style.opacity = 0; el._fd = { el, fade: true, goal: 0, wait, lag, ms, at: lag ? performance.now() + lag : 0 }; slideRun(el._fd); }
-function slideFadeOut(el, ms = 200) { if (el._fd) SLIDE.items.delete(el._fd); const op = +getComputedStyle(el).opacity;
+function slideFadeOut(el, ms = 200, op = +getComputedStyle(el).opacity) { if (el._fd) SLIDE.items.delete(el._fd);   // (op: read beforehand by a caller that measures many first, #271)
   el.getAnimations().forEach(a => a.cancel()); el.style.opacity = 0; if (op > .02) el.animate([{ opacity: op }, { opacity: 0 }], { duration: ms * op }); }
 /* an old part's conversation goes once nothing in it moves any more */
 function slideGhostGone(g) { const t = setInterval(() => { if ([...g.children].some(c => (c._sl && SLIDE.items.has(c._sl)) || c.getAnimations().some(a => a.playState === "running"))) return; clearInterval(t); g.remove(); }, 50); }
@@ -4467,18 +4492,26 @@ function openStory(id, epIndex, opt) {
       const dy = near ? a.getBoundingClientRect().top - b.getBoundingClientRect().top : -REWIND_FAR, box = log.getBoundingClientRect(), reach = Math.abs(dy) + 40;
       if (near) { kept = new Set(); for (let e = a; e; e = e.previousElementSibling) kept.add(e); }
       const lag = near ? REWIND_LAG : REWIND_FAR_LAG;
-      if (Math.abs(dy) > .5) news.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < box.top - reach || r.top > box.bottom + reach) return;
-        el.animate?.([{ transform: `translateY(${dy.toFixed(2)}px)`, opacity: near ? 1 : 0 }, { transform: "none", opacity: 1 }], { duration: REWIND_MS, delay: lag, easing: M_MOVE, fill: "backwards" }); }); }
+      if (Math.abs(dy) > .5) news.filter(el => { const r = el.getBoundingClientRect(); return !(r.bottom < box.top - reach || r.top > box.bottom + reach); })   // (all measured first, then all set going: #271)
+        .forEach(el => el.animate?.([{ transform: `translateY(${dy.toFixed(2)}px)`, opacity: near ? 1 : 0 }, { transform: "none", opacity: 1 }], { duration: REWIND_MS, delay: lag, easing: M_MOVE, fill: "backwards" })); }
     /* (back to a choice: the answer taken back goes first, then what followed it — from the top down, 15 ms apart; what
        comes down from above finds its way clear) */
-    const downward = backN ? [...oldLog.children].filter(el => !(kept && kept.has(el)) && slideSide(el) && seen(oldLog, el)) : null;
+    /* #271: every message is looked at first (where it is, how far it has to go, how faded it is), and only then are they
+       all set going. Looked at one by one between the moves, the phone styled and laid out the old conversation again
+       for each of them — cheap at rest, but "Back to a choice" tapped again while the last rewind was still moving (its
+       animations running in that very conversation) made one frame of 90–150 ms in Safari at 320 px. */
+    const all = [...oldLog.children].reverse(), plan = all.map(el => {
+      if ((kept && kept.has(el)) || (stay && el.classList.contains("intro"))) return ["hide"];   // (kept: its twin in the new conversation stands in its very place and carries on from there)
+      if (!slideSide(el)) return ["fade", +getComputedStyle(el).opacity];
+      if (!seen(oldLog, el)) return ["gone"];
+      slidePrep(el); return ["out"]; });
+    const downward = backN ? all.filter((el, j) => plan[j][0] === "out").reverse() : null;
     let k = 0;
-    [...oldLog.children].reverse().forEach(el => {
-      if (kept && kept.has(el)) { el.style.visibility = "hidden"; return; }   // (its twin in the new conversation stands in its very place and carries on from there)
-      if (stay && el.classList.contains("intro")) { el.style.visibility = "hidden"; return; }
-      if (!slideSide(el)) return slideFadeOut(el, 150 + Math.min(Math.max(0, k - 1) * 25, 150));
-      if (!seen(oldLog, el)) { if (el._sl) SLIDE.items.delete(el._sl); el.style.visibility = "hidden"; return; }
-      slideOut(el, el._sl && SLIDE.items.has(el._sl) ? 0 : downward ? Math.min(downward.indexOf(el) * 15, 90) : Math.min(k++ * 25, 150)); });
+    all.forEach((el, j) => { const [how, op] = plan[j];
+      if (how === "hide") { el.style.visibility = "hidden"; return; }
+      if (how === "fade") return slideFadeOut(el, 150 + Math.min(Math.max(0, k - 1) * 25, 150), op);
+      if (how === "gone") { if (el._sl) SLIDE.items.delete(el._sl); el.style.visibility = "hidden"; return; }
+      slideOut(el, el._sl && SLIDE.items.has(el._sl) ? 0 : downward ? Math.min(downward.indexOf(el) * 15, 90) : Math.min(k++ * 25, 150), true); });
     slideGhostGone(oldLog);
     if (!backN) arrive(0, true, !stay);                             // the new ones: as soon as the old ones are off screen (back to a choice: they come down instead, see above)
   };
