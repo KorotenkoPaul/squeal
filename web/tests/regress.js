@@ -525,6 +525,31 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
       }
       t.errs.forEach(e => bad(name, e)); await t.ctx.close(); } });
 
+  /* #253 (the critic's longread.js, Chrome 320 px, Tell the Bees, the phone turned at tap 60: "at tap 100, with two answers,
+     the chat is 46-60 px above its end"). Not a place the chat stays in: it is the chat's own glide while the two answers
+     take their place (#250) — the test looked 0.9 s after a tap, in the middle of it; the turn only shifted its taps so
+     that tap 100 fell there. Held here: with the phone turned before, and without, the answers come in the same way — the
+     chat is at its end 0.6 s after they appear and stays there, the last answer above the panel. */
+  test('turned phone, then answers: the chat glides to its end as the answers come in, turned or not (320 px)', async () => { const name = 'turned phone, then answers', took = [];
+    for (const turn of [true, false]) { const t = await open(SMALL), { p } = t;
+      await p.evaluate(() => { const s = STORIES.find(x => x.id === 'tell-the-bees'), e = s.episodes[0];
+        localStorage.setItem('squeal:p:tell-the-bees', JSON.stringify({ ep: 0, pos: [e.nodes[e.start].messages.length - 1], path: [e.start], v: s.v })); openStory('tell-the-bees', 0); }); await sleep(1500);
+      if (turn) { await p.setViewportSize({ width: SMALL.height, height: SMALL.width }); await sleep(500); await p.setViewportSize(SMALL); await sleep(500); }
+      await p.evaluate(() => { window.__g = []; const scr = [...document.querySelectorAll('#layer .screen')].pop(), log = scr.querySelector('.log:not(.log-ghost)'); let t0 = 0;
+        const f = t => { const n = scr.querySelectorAll('.opt').length; if (n && !t0) t0 = t; if (t0) __g.push([Math.round(t - t0), Math.round(log.scrollHeight - log.clientHeight - log.scrollTop)]);
+          if (!t0 || t - t0 < 1500) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+      await t.tap(t.W / 2, t.H * .45); await sleep(4500);
+      const r = await p.evaluate(() => { const scr = [...document.querySelectorAll('#layer .screen')].pop(), log = scr.querySelector('.log:not(.log-ghost)'), foot = scr.querySelector('.foot'), o = [...scr.querySelectorAll('.opt')];
+        return { g: __g, opts: o.length, under: o.length ? Math.round(o[o.length - 1].getBoundingClientRect().bottom - (foot ? foot.getBoundingClientRect().top : innerHeight)) : null, strut: log.querySelector(':scope > .strut')?.offsetHeight || 0 }; });
+      const where = turn ? 'turned' : 'not turned';
+      if (r.opts < 2 || !r.g.length) { bad(name, `${where}: the answers did not come (${r.opts})`); await t.ctx.close(); continue; }
+      const late = r.g.filter(x => x[0] > 600 && x[1] > 2), settle = (r.g.filter(x => x[1] > 2).pop() || [0])[0];
+      if (late.length) bad(name, `${where}: ${late[0][1]} px from its end ${late[0][0]} ms after the answers appeared (and ${late[late.length - 1][1]} px at ${late[late.length - 1][0]} ms)`);
+      if (r.under > 0) bad(name, `${where}: the last answer is ${r.under} px under the panel`);
+      took.push(settle); notes.push(`${name}: ${where} — at its end ${settle} ms after the answers appear (from ${Math.max(...r.g.map(x => x[1]))} px), last answer ${-r.under} px above the panel`);
+      t.errs.forEach(e => bad(name, e)); await t.ctx.close(); }
+    if (took.length === 2 && Math.abs(took[0] - took[1]) > 200) bad(name, `turned, the chat reaches its end in ${took[0]} ms; not turned, in ${took[1]} ms`); });
+
   /* #242: the Menu's languages — calm taps 0.76 s apart always land (4 of 8 were lost); a double tap still picks nothing */
   test('menu languages: calm taps 0.76 s apart always work, a double tap picks nothing', async () => { const name = 'menu languages';
     const t = await open(PHONES.iphone16), { p } = t;
