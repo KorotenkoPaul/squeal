@@ -10,6 +10,9 @@
 //   genre        (Motion 3) a genre change: the new tiles rise row after row, 30 ms apart; nothing jumps or blinks
 //   menu         (Motion 3) Menu ⇄ languages: the words dissolve and the others come in the same places, 0.4 s in all
 //   paywall gap  (Motion 3) the panel starts to open with the last message, not after it
+//   back         (Motion 3) "Back to a choice" rewinds: what came after the choice leaves to its sides, what was written
+//                before it comes down to its place from exactly where it stood (or fades in coming down, when the choice
+//                was far above), then the answers grow in; never a cut, a jump or an overlap
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -218,6 +221,61 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       if (!whole || whole.t - t0 > 560) bad(name, `the paywall is whole ${whole ? (whole.t - t0).toFixed(0) : '—'} ms after it is due (about 0.4 s expected; it was up to 0.65)`);
       notes.push(`${name}: opens ${open ? (open.t - t0).toFixed(0) : '—'} ms in, whole at ${whole ? (whole.t - t0).toFixed(0) : '—'} ms`); }
     await done(t, name); };
+
+  tests['back to a choice: the chat rewinds — no cut, no jump, no overlap'] = async () => { const name = 'back';
+    for (const [what, turn, size] of [['the last choice (in sight)', -1, PHONES.iphone16], ['the first choice (far above)', 0, PHONES.iphone16], ['the last choice, 320 px', -1, { width: 320, height: 568 }]]) {
+      const t = await open({ size });
+      /* "haunted" read to an ending by its first answers: three choices, two messages after the last */
+      const info = await t.p.evaluate(turn => { const s = STORIES.find(x => x.id === 'haunted'), e = s.episodes[0], path = [e.start]; let n = 0;
+        for (;;) { const nd = e.nodes[path.at(-1)]; n += nd.messages.length; if (!nd.choices) break; n++; path.push(nd.choices[0].next); }
+        const q = prog(s); q.ep = 0; q.pos[0] = n; q.path = path; setProg(s, q); openStory('haunted', 0);
+        const k = turn < 0 ? path.length - 2 : turn, at = e.nodes[path[k]];
+        return { k, last: at.messages.at(-1).text.slice(0, 24), answers: at.choices.length }; }, turn);
+      await sleep(2600);
+      const sel = `.turn[data-k="${info.k}"]`; if (!(await t.xy(sel))) { bad(name, `${what}: no "Back to a choice" button`); await done(t, name); continue; }
+      const stood = await t.p.evaluate(txt => { const L = document.querySelector('.screen .log:not(.log-ghost)'), e = [...L.children].filter(x => x.textContent.slice(0, 24) === txt).pop(), b = L.getBoundingClientRect(); if (!e) return null;
+        const r = e.getBoundingClientRect(); return { top: r.top, seen: r.bottom > b.top && r.top < b.bottom }; }, info.last);
+      await t.p.evaluate(txt => { const scr0 = document.querySelector('#layer .screen');
+        __watch(() => { const scr = document.querySelector('#layer .screen'), L = scr.querySelector('.log:not(.log-ghost)'), G = scr.querySelector('.log-ghost'), f = scr.querySelector('.foot');
+          const ms = [...L.children].filter(e => !e.classList.contains('strut') && !e.classList.contains('draft') && !e.classList.contains('later')), dr = [...L.querySelectorAll(':scope > .draft')];
+          const box = e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return { top: r.top, bottom: r.bottom, l: r.left, r: r.right, op: cs.visibility === 'hidden' ? 0 : +cs.opacity }; };
+          const lb = L.getBoundingClientRect(), k = ms.filter(e => e.textContent.slice(0, 24) === txt).pop();
+          return { t: performance.now(), swapped: scr !== scr0, foot: f.getBoundingClientRect().height, lb: lb.bottom,
+            ghost: G ? [...G.children].filter(e => /msg/.test(e.className) && e.style.visibility !== 'hidden' && e.getBoundingClientRect().left < innerWidth && e.getBoundingClientRect().right > 0).length : 0,
+            k: k ? box(k) : null, last: ms.length ? box(ms.at(-1)) : null, n: ms.length, dr: dr.map(box) }; }); }, info.last);
+      await sleep(120); await t.tapEl(sel); await sleep(1900);
+      const f = await t.p.evaluate(() => __stop()), i0 = f.findIndex(x => x.swapped);
+      if (i0 < 0) { bad(name, `${what}: nothing happened`); await done(t, name); continue; }
+      const g = f.slice(i0), near = !!(stood && stood.seen);
+      if (turn < 0 && !near) notes.push(`${name} ${what}: the choice was not in sight here — checked as "far"`);
+      if (!g.some(x => x.ghost > 0)) bad(name, `${what}: the chat is cut to the choice in one frame (nothing leaves)`);
+      /* what stays: from where it stood, only downwards, never a jump */
+      const ks = g.filter(x => x.k); let jump = 0, up = 0, blink = 0;
+      for (let q = 1; q < ks.length; q++) { const d = ks[q].k.top - ks[q - 1].k.top, d0 = q > 1 ? ks[q - 1].k.top - ks[q - 2].k.top : d, d2 = q + 1 < ks.length ? ks[q + 1].k.top - ks[q].k.top : d;
+        if (Math.abs(d) > 24 && Math.abs(d) > 2.5 * Math.max(Math.abs(d0), Math.abs(d2), 4)) jump = Math.max(jump, Math.abs(d)); if (d < -1) up = Math.max(up, -d);
+        if (ks[q].k.op < ks[q - 1].k.op - .02) blink++; }
+      if (!ks.length) bad(name, `${what}: the message before the choice is not in the chat`);
+      else { if (near && Math.abs(ks[0].k.top - stood.top) > 1.5) bad(name, `${what}: the message before the choice jumps ${(ks[0].k.top - stood.top).toFixed(0)} px when the chat is swapped`);
+        if (near && ks[0].k.op < .99) bad(name, `${what}: the message before the choice blinks (opacity ${ks[0].k.op}) though it stays`);
+        if (!near && ks[0].k.op > .2) bad(name, `${what}: the conversation before the choice appears at once (opacity ${ks[0].k.op})`);
+        if (jump) bad(name, `${what}: the conversation jumps ${jump.toFixed(0)} px in one frame`);
+        if (up) bad(name, `${what}: the conversation moves up ${up.toFixed(1)} px while it rewinds`);
+        if (blink) bad(name, `${what}: the conversation fades back in ${blink} frames`);
+        const moved = ks.at(-1).k.top - ks[0].k.top, ms = (ks.find(x => Math.abs(x.k.top - ks.at(-1).k.top) < .5 && x.k.op > .99)?.t ?? 1e9) - g[0].t;
+        if (moved < 20) bad(name, `${what}: the conversation does not come down (${moved.toFixed(0)} px)`);
+        if (ms > 900) bad(name, `${what}: the conversation is in place only after ${ms.toFixed(0)} ms`);
+        notes.push(`${name} ${what}: comes down ${moved.toFixed(0)} px, in place ${ms.toFixed(0)} ms after the tap`); }
+      /* the answers: after the conversation, never over it */
+      let over = 0, early = 0; g.forEach(x => { const d = x.dr.find(d => d.op > .05); if (!d || !x.last) return; if (x.last.op > .05 && x.last.bottom - d.top > over) over = x.last.bottom - d.top;
+        if (x.k && ks.length && ks.at(-1).k.top - x.k.top > 40) early++; });
+      if (over > .5) bad(name, `${what}: an answer covers the message above it by ${over.toFixed(1)} px`);
+      if (early) bad(name, `${what}: the answers show while the conversation is still far from its place (${early} frames)`);
+      let fj = 0; for (let q = 1; q < g.length; q++) fj = Math.max(fj, Math.abs(g[q].foot - g[q - 1].foot)); if (fj > 14) bad(name, `${what}: the bottom panel jumps ${fj.toFixed(0)} px in one frame`);
+      const end = g.at(-1); if (end.ghost || end.dr.length !== info.answers || end.dr.some(d => d.op < .99) || !end.last || end.last.op < .99 || end.dr.at(-1).bottom > end.lb + .5)
+        bad(name, `${what}: after it — ${end.ghost} old messages left, ${end.dr.filter(d => d.op > .99).length} of ${info.answers} answers whole, the last answer ${end.dr.length ? (end.dr.at(-1).bottom - end.lb).toFixed(0) : '—'} px under the panel`);
+      /* and it still works: an answer can be picked */
+      const d = await t.xy('.screen .draft.opt'); if (d) { await t.tap(d[0], d[1]); await sleep(1500); if (await t.p.evaluate(() => document.querySelectorAll('.screen .log:not(.log-ghost) > .draft').length)) bad(name, `${what}: an answer tapped after the rewind is not sent`); }
+      await done(t, name); } };
 
   tests['curves: one family of three, in the styles and in the script'] = async () => { const name = 'curves';
     const t = await open();

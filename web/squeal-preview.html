@@ -3911,6 +3911,7 @@ let OPEN_FROM = "right";                                            // where a n
    Nothing fades — a message is fully there all the way; only the description and an ending's title fade. Arrivals
    wait until everything leaving has gone off the screen, then come in nearest the bottom first, 25 ms apart. */
 const SLIDE = { items: new Set(), raf: 0, t: 0 };
+const REWIND_MS = 420, REWIND_LAG = 120, REWIND_FAR = 72, REWIND_FAR_LAG = 200;   // back to a choice (Motion 3): see openStory
 const SLIDE_IN = 16, SLIDE_OUT = 12;      // spring rates (2026-11-10): an arrival is home in ≈0.4 s, a leaver off in ≈0.15 s, both start softly; turned back, ≤20 px run-on
 const slideSide = el => el.classList.contains("me") ? 1 : el.matches(".them, .typing") ? -1 : 0;
 /* how far a message has to go from its own place to be wholly off the screen — measured afresh on every frame from
@@ -4019,7 +4020,17 @@ function openStory(id, epIndex, opt) {
   /* Motion 2 (2026-12-20): "Read again" / "Start over" leave the same way as a part does (the read conversation used
      to be swapped for its beginning in one frame) */
   const againIn = !!again;
-  if (prev && prevEp != null && (prevEp !== st.ep || againIn) && !reduce()) { const ol = prev.querySelector(".log:not(.log-ghost)");
+  /* Motion 3 (2026-12-20): "Back to a choice" REWINDS. The chat used to be cut to the choice in one frame. Now the answer
+     that is taken back and everything after it leave to their sides, as a part does; what was written before the choice
+     comes down to its place above the answers — if the choice is still in sight, from exactly where it stands (one
+     glide, 0.42 s, the app's "move" curve, 0.12 s after the tap); if it is far above, the conversation comes down 72 px
+     while it fades in, 0.2 s after the tap (what leaves is off the screen by then: it goes 15 ms apart, not 25). The answers (A: the drafts) then grow in one after another, as they do while reading. The bottom
+     panel closes from its height over 0.4 s, as after "Read again". Reduced motion: at once, as before.
+     Swift: remove the cells after the choice with the part-switch transition; scroll to the choice with
+     `.smooth(duration: 0.42)`; then insert the answers. */
+  const backN = !again && opt?.back > 0 && prev && prevEp === st.ep ? opt.back : 0; let backAt = null;
+  if (prev && prevEp != null && (prevEp !== st.ep || againIn || backN) && !reduce()) { const ol = prev.querySelector(".log:not(.log-ghost)");
+    if (backN && ol) { const ans = [...ol.children].filter(e => e._ans); backAt = ans[ans.length - backN] || null; }
     ghosts = [...prev.querySelectorAll(".log-ghost")].map(g => ({ el: g, top: g.scrollTop }));
     if (ol) { oldLog = ol; oldTop = ol.scrollTop; oldH = ol.clientHeight; oldRef = ol.lastElementChild ? ol.lastElementChild.getBoundingClientRect().top : null; prevIntro = null;
       footFrom = prev.querySelector(".foot")?.getBoundingClientRect().height || 0; } }
@@ -4304,9 +4315,9 @@ function openStory(id, epIndex, opt) {
       const d = adopt; adopt = null; let above = d.previousElementSibling; while (above && above.classList.contains("draft")) above = above.previousElementSibling;
       if (d.textContent !== m.text) d.textContent = m.text;
       d.className = "msg me"; d.removeAttribute("role"); d.removeAttribute("tabindex"); delete d.dataset.k; d.onclick = null; d.style.pointerEvents = "";
-      place(d, m, above); room = 0; fromTyping = null; return; }
+      d._ans = !!m.answer; place(d, m, above); room = 0; fromTyping = null; return; }
     adopt = null;
-    const d = document.createElement("div"); d.className = "msg " + (m.from === ep.right ? "me" : "them");
+    const d = document.createElement("div"); d.className = "msg " + (m.from === ep.right ? "me" : "them"); d._ans = !!m.answer;   // (an answer the reader picked: "back to a choice" finds it, Motion 3)
     if (m.silence) { room = 0; fromTyping = null; return; }           // a silence leaves nothing in the conversation
     if (m.call) {                                                     // a missed call: a line of the phone itself, in the middle
       const out = m.from === ep.right;
@@ -4373,14 +4384,28 @@ function openStory(id, epIndex, opt) {
        and in again — they simply stay) */
     const stay = againIn && (() => { const a = oldLog.querySelector(".intro"), b = log.querySelector(".intro"); if (!a || !b || !seen(oldLog, a)) return false;
       const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return Math.abs(ra.top - rb.top) < 1 && Math.abs(ra.left - rb.left) < 1 && a.textContent === b.textContent; })();
+    /* back to a choice: the last message before the choice, as it stood (a) and as it stands now (b) */
+    let kept = null;
+    if (backN) { const news = [...log.children].filter(e => !e.classList.contains("strut") && !e.classList.contains("draft") && !e.classList.contains("later"));
+      const a = backAt ? backAt.previousElementSibling : null, b = news.at(-1);
+      const near = !!(a && b && !a.classList.contains("strut") && seen(oldLog, a));
+      const dy = near ? a.getBoundingClientRect().top - b.getBoundingClientRect().top : -REWIND_FAR, box = log.getBoundingClientRect(), reach = Math.abs(dy) + 40;
+      if (near) { kept = new Set(); for (let e = a; e; e = e.previousElementSibling) kept.add(e); }
+      const lag = near ? REWIND_LAG : REWIND_FAR_LAG;
+      if (Math.abs(dy) > .5) news.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < box.top - reach || r.top > box.bottom + reach) return;
+        el.animate?.([{ transform: `translateY(${dy.toFixed(2)}px)`, opacity: near ? 1 : 0 }, { transform: "none", opacity: 1 }], { duration: REWIND_MS, delay: lag, easing: M_MOVE, fill: "backwards" }); }); }
+    /* (back to a choice: the answer taken back goes first, then what followed it — from the top down, 15 ms apart; what
+       comes down from above finds its way clear) */
+    const downward = backN ? [...oldLog.children].filter(el => !(kept && kept.has(el)) && slideSide(el) && seen(oldLog, el)) : null;
     let k = 0;
     [...oldLog.children].reverse().forEach(el => {
+      if (kept && kept.has(el)) { el.style.visibility = "hidden"; return; }   // (its twin in the new conversation stands in its very place and carries on from there)
       if (stay && el.classList.contains("intro")) { el.style.visibility = "hidden"; return; }
       if (!slideSide(el)) return slideFadeOut(el, 150 + Math.min(Math.max(0, k - 1) * 25, 150));
       if (!seen(oldLog, el)) { if (el._sl) SLIDE.items.delete(el._sl); el.style.visibility = "hidden"; return; }
-      slideOut(el, el._sl && SLIDE.items.has(el._sl) ? 0 : Math.min(k++ * 25, 150)); });
+      slideOut(el, el._sl && SLIDE.items.has(el._sl) ? 0 : downward ? Math.min(downward.indexOf(el) * 15, 90) : Math.min(k++ * 25, 150)); });
     slideGhostGone(oldLog);
-    arrive(0, true, !stay);                                         // the new ones: as soon as the old ones are off screen
+    if (!backN) arrive(0, true, !stay);                             // the new ones: as soon as the old ones are off screen (back to a choice: they come down instead, see above)
   };
   let busy = false;
   const save = () => { const p = prog(s);
@@ -4436,7 +4461,7 @@ function openStory(id, epIndex, opt) {
        (not at the end: there everything moves up together, while "Tap to continue" fades) */
     /* (Motion 3: nor at the paywall — the panel waited up to 0.26 s for the last message, then opened 0.4 s: the reader
        looked at an empty panel for 0.4 s. It now opens with the message, the words come 0.11 s in, as at an ending.) */
-    const now = performance.now(), d = h1 > h0 && gliding && !ending && !paying ? Math.max(0, glideEnd - now) : 0, ms = 400; footEnd = now + d + ms; payShow(d + 110);                 // (#264: the paywall's words come in once the panel is two thirds open)
+    const now = performance.now(), d = h1 > h0 && gliding && !ending && !paying ? Math.max(0, glideEnd - now) : from && backN ? REWIND_LAG : 0, ms = 400;   /* (back to a choice: the panel closes when the conversation sets off, not before — closing at once it pushed what stays into the answer that was still leaving) */ footEnd = now + d + ms; payShow(d + 110);                 // (#264: the paywall's words come in once the panel is two thirds open)
     /* the panel's height is set by hand, frame by frame, from this very moment (2026-11-09): a browser animation may
        start a frame late on iPhone, and for that frame the panel would jump to its new height and the chat with it */
     footAnim = (() => { let raf = 0, done = false; const t0 = performance.now(), api = { onfinish: null, oncancel: null };
@@ -4504,7 +4529,10 @@ function openStory(id, epIndex, opt) {
           const first = off > under ? Math.min(180, Math.max(60, 360 * (1 - Math.cbrt(under / off)))) : 60;
           opts.forEach((d, k) => setTimeout(() => { if (!d.isConnected) return; d.style.visibility = ""; if (alive()) inflate(d, 1e5); }, first + k * 110));
         }, Math.max(120, settled));
-        else { opts.forEach(d => log.appendChild(d)); if (at) log.scrollTop = log.scrollHeight; }
+        else { opts.forEach(d => log.appendChild(d)); if (at) log.scrollTop = log.scrollHeight;
+          /* back to a choice (Motion 3): their room stands from the start; they grow in once the conversation has come down */
+          if (backN && footFirst && oldLog && !reduce()) opts.forEach((d, k) => { d.style.visibility = "hidden";
+            setTimeout(() => { if (!d.isConnected) return; d.style.visibility = ""; if (alive()) inflate(d, 1e5); }, REWIND_FAR_LAG + REWIND_MS - 180 + k * 110); }); }
         scr._nudge = () => { if (reduce()) return; opts.forEach((d, k) => d.isConnected && !d.classList.contains("on") && d.animate?.([{ transform: "none" }, { transform: "scale(1.035)", offset: .35 }, { transform: "none" }], { duration: 420, delay: k * 70, easing: "cubic-bezier(.3,.7,.4,1)" })); };
       } else {
         foot.classList.add("pick", "ans-" + V.toLowerCase());
@@ -4635,10 +4663,11 @@ function openStory(id, epIndex, opt) {
             `<button class="turn" data-k="${t.k}" aria-label="Back to choice ${j + 1}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6.5h6.5a4 4 0 0 1 0 8H7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>${j + 1}</button>`).join("")}</div>`);
           foot.querySelectorAll(".turn").forEach(b => b.onclick = e => {
             e.stopPropagation(); if (early() || endEarly()) return;
+            const taken = path.length - 1 - +b.dataset.k;               // how many of the answers given are taken back
             path = path.slice(0, +b.dataset.k + 1);
             const n = flatten().length, p = prog(s);
             p.ep = st.ep; p.pos[st.ep] = n; p.path = path; setProg(s, p);
-            openStory(id, st.ep);
+            openStory(id, st.ep, { back: taken });
           });
         }
       }
