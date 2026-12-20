@@ -29,3 +29,19 @@ Rule: STORY_NOTES.md, "Никто не пишет, когда есть дело 
 - part 2, node `held`, #5 — Noemi: "banging on the side of the truck. he can't hear me. the blade's moving" → Noemi: "he can't hear me. blade's moving"
 - part 2, node `talk`, #0 — Noemi: "banging. both of us. screaming" → Mercer: "Camera 3. Your lid's jumping. There's no sound on this app."
   - why: she is banging and screaming: Mercer sees it on camera
+
+## Round 2 (critic)
+
+Critic: hide 4, held 6, talk 5–6 (she can't see the cab), quiet 6–7, fence 1. Mercer reports from camera 3 instead; held 6 → silence; talk keeps its existing silence 8.
+
+Same changes in de/fr/es/ru. Node message counts unchanged; flattened `messages` updated where the node is on that path.
+
+| node | idx | old | new |
+|---|---|---|---|
+| hide | 3 | he's lifting the edge of the lid. I can see his fingers. what do I do | He's lifting the edge of your lid. I can see his fingers on it. |
+| fence | 0 | running | going |
+| held | 5 | he can't hear me. blade's moving | {"from": "Noemi", "silence": 6} |
+| talk | 4 | we're in. light's up. we're both screaming at the camera | Camera 3. You're both in the hopper. You're screaming up at the camera. |
+| talk | 5 | the driver's still turned to the window. he's laughing at something | The driver's still turned to his window, talking to the van guy. He's laughing at something. |
+| quiet | 5 | he's whispering. your friend upstairs is still watching, ladies. we'll take the van | Camera 3. Lid's up. He's leaning in, talking to you. Now he's looking right up at my camera. |
+| quiet | 6 | he's got yolanda by the arm. he's reaching in for my phone | He's got Yolanda by the arm. He's pulling her out. Now he's reaching in for you. |

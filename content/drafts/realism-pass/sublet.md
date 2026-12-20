@@ -19,3 +19,14 @@ Rule: STORY_NOTES.md «Никто не пишет, когда есть дело 
 | stairs | 3 | {"from": "Priya", "text": "basement door's wide open"} | {"text": "Priya, answer me", "from": "(right speaker)"} |
 | stairs | 4 | {"from": "Priya", "text": "out. sidewalk"} | out. sidewalk. the basement door was wide open |
 
+
+## Round 2 (critic)
+
+Critic: a lit screen under the blanket with him on the bed. sleep 3 is now a silence, and his sitting is told in msg 4 once he is in the shower. sleep_tight 2 is a Dana question instead of a silence (a 6th trick would be over the limit). Minor: the blocked choice now says "get down behind it" instead of "hold it", so deposit 1-2 are typed from cover. Same changes in de/fr/es/ru; message counts per node unchanged; flattened `messages` updated.
+
+| node | idx (1-based) | old | new |
+|---|---|---|---|
+| sleep | 3 | {"from": "Priya", "text": "he's sitting on the end of the bed"} | {"from": "Priya", "silence": 5} |
+| sleep | 4 | {"from": "Priya", "text": "bathroom. shower's running"} | {"from": "Priya", "text": "he sat on the end of the bed a long time. now bathroom. shower's running"} |
+| sleep_tight | 2 | {"from": "Priya", "text": "he's back. sitting"} | {"from": "Dana", "text": "is he back?"} |
+| blocked | choice 1 | Shove the bed against the bedroom door and hold it. The cops are on their way. | Shove the bed against the bedroom door and get down behind it. The cops are on their way. |

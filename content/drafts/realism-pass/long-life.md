@@ -10,3 +10,11 @@ Changed messages (English; same changes mirrored in de/fr/es/ru, message counts 
 - part 0, node `hung_up`, [2] (Rae): "it has my face. I look so calm" → "chain's on. it took its hands out of its pockets and helped me wrap it. it has my face. I look so calm"
 - part 0, node `face`, [0] (Rae): "I'm out. Dutch is cutting the rope. I've got Duke's head" → "going out"
 - part 0, node `face`, [1] (Rae): "Duke quit fighting. he's staring past me at the trail" → "Duke's loose. Dutch cut the rope. Duke quit fighting. he's staring past me at the trail"
+
+## Round 2 (critic)
+
+Critic: "the beech just cracked" was typed at the moment of the crack. Now it is a warning before it. Same changes in de/fr/es/ru; message counts per node unchanged; flattened `messages` updated.
+
+| node | idx (1-based) | old | new |
+|---|---|---|---|
+| under | 7 | {"from": "Rae", "text": "the beech just cracked"} | {"from": "Rae", "text": "the beech is groaning louder. it's leaning"} |

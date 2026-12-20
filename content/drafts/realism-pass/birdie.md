@@ -16,3 +16,10 @@ Why:
 - pretend: Audrey no longer texts while Nate lies next to her stroking her hair; she reports it once he has got up and gone down to the kitchen.
 - front: no texting while she runs down the loud stairs; silence, then she tells it from the porch.
 - backstairs: she no longer types "he's behind me on the st" while running up steep stairs with him behind her; silence, then Jess's messages.
+
+## Round 2 (critic)
+
+Must-fixes from critic-tests/realism-review-2026-12-20.md. Same changes in de/fr/es/ru; flattened `messages` updated. Indices are 0-based, old node.
+- **back [0]** (Audrey): {"text": "on the back stairs. so steep. hand on the wall"} → {"text": "going down the back stairs. phone in my pocket"}
+- **back [1]** (Audrey): {"text": "halfway"} → {"silence": 4}
+- **back [2]** (Audrey): {"text": "the kitchen light just came on"} → {"text": "halfway down the kitchen light came on"}

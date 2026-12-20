@@ -14,3 +14,11 @@ Rule: STORY_NOTES.md «Никто не пишет, когда есть дело 
 | sparklers | 3 | {"from": "Teddy", "text": "paper tore. cage hit the asphalt. envelopes everywhere"} | grabbed the box. paper tore. cage hit the asphalt. envelopes everywhere |
 | sparklers | 4 | {"from": "Teddy", "text": "and the whole sparkler line just came around the building"} | and right then the whole sparkler line came around the building |
 
+
+## Round 2 (critic)
+
+Critic: face-off with one hand on the box. Now told just after it (text, not silence, to stay within 5 tricks). Same changes in de/fr/es/ru; message counts per node unchanged; flattened `messages` updated.
+
+| node | idx (1-based) | old | new |
+|---|---|---|---|
+| hall | 6 | {"from": "Teddy", "text": "he's bigger"} | {"from": "Teddy", "text": "he let me hold it. he's bigger than me"} |

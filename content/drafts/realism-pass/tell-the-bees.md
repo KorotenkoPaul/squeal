@@ -12,3 +12,14 @@ Rule: STORY_NOTES.md, "Никто не пишет, когда есть дело 
 - part 1, node `veil`, #3 — Della: "it's at 41" → Della: "out of the row. they're in my sleeves, on my mouth. it's at 41"
 - part 2, node `m_smoke`, #0 — Della: "got the smoker. puffing him down" → Della: "got the smoker. going in"
   - why: she is working the smoker with both hands: the line now goes before she starts
+
+## Round 2 (critic)
+
+Critic: m_smoke 1–2, live report while working the smoker in the swarm → silence 5, then past tense.
+
+Same changes in de/fr/es/ru. Node message counts unchanged; flattened `messages` updated where the node is on that path.
+
+| node | idx | old | new |
+|---|---|---|---|
+| m_smoke | 1 | they're sliding off him like a coat. he's coughing, he's ok, and he's running for his rental car | {"from": "Della", "silence": 5} |
+| m_smoke | 2 | they didn't go home. they're hanging over the yard in one cloud. turning. looking | got them off him. they slid off like a coat. he's coughing but he's ok, he ran for his rental car. they didn't go home. they're hanging over the yard in one cloud. turning. looking |

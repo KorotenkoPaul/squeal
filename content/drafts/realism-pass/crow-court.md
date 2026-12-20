@@ -18,3 +18,10 @@ Why:
 - car: no texting while walking 40 yards through the ring of 300 crows; silence, then she tells it from inside the locked car.
 - drive: no texting while driving with crows on the windshield; she reports once she's stopped at the county road stop sign.
 - sack: she no longer types while carrying the sack in both arms; it's on one shoulder and she texts once she has stopped outside.
+
+## Round 2 (critic)
+
+Must-fixes from critic-tests/realism-review-2026-12-20.md. Same changes in de/fr/es/ru; flattened `messages` updated. Indices are 0-based, old node.
+- sack: message count 6 → 5 (same in all 5 languages)
+- **sack [1]** (Lena): {"text": "they opened a lane for me. right up to the barn door. Two-Toes hopped off the latch"} → {"text": "got it. they opened a lane there and back. it's heavy and it smells. I'm outside again"}
+- **sack [2]** (Lena): {"text": "got it. it's heavy and it smells. it's on my shoulder. going back out"} → removed

@@ -19,3 +19,13 @@ Rule: STORY_NOTES.md, "Никто не пишет, когда есть дело 
 - part 1, node `ortiz`, #8 — Lily: "the chain's off. he's looking past me" → Sam: "you told me about Biscuit. on the phone"
 - part 1, node `ortiz`, #9 — Lily: "he said come on in, Lily" → Lily: "he took the chain off and looked right past me. said come on in, Lily"
 - part 1, node `ortiz`, #10 — Lily: "it went in. his door's shut. I'm still out here" → Lily: "and it went in"
+
+## Round 2 (critic)
+
+Critic: run 1 "running" → "going".
+
+Same changes in de/fr/es/ru. Node message counts unchanged; flattened `messages` updated where the node is on that path.
+
+| node | idx | old | new |
+|---|---|---|---|
+| run | 0 | running | going |

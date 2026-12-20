@@ -28,3 +28,12 @@ Rule: STORY_NOTES.md «Никто не пишет, когда есть дело 
 | green_jacket | 6 | {"from": "Nico", "text": "he wants my hands up. so they look at the jacket"} | {"text": "dispatch says the man in the green jacket is at the fire door with his hands up. somebody's right behind him. they're only looking at the jacket", "from": "(right speaker)"} |
 | room_14 | 0 | {"from": "Nico", "text": "they're in. hands up. cuffed"} | {"text": "Nico? they're in, aren't they", "from": "(right speaker)"} |
 
+
+## Round 2 (critic)
+
+Critic: "he has me" during the takedown. Now a Joelle line; first line reads "yelled it. they're in" (minor). No new silence (stays at 5 tricks). Same changes in de/fr/es/ru; message counts per node unchanged; flattened `messages` updated.
+
+| node | idx (1-based) | old | new |
+|---|---|---|---|
+| green_jacket | 1 | {"from": "Nico", "text": "they're in"} | {"from": "Nico", "text": "yelled it. they're in"} |
+| green_jacket | 6 | {"from": "Nico", "text": "he has me"} | {"from": "Joelle", "text": "Nico. is that you at the door?"} |

@@ -11,3 +11,14 @@ Rule: STORY_NOTES.md, "Никто не пишет, когда есть дело 
 - part 1, node `paid_in_full`, #3 — Lottie: "two" → Lottie: "one on each eye. one. two"
 - part 1, node `a_penny_each`, #0 — Lottie: "his collar. his chin. reaching" → Emmett: "Lottie? Talk to me."
   - why: she is reaching for his face with the pennies: Emmett speaks instead
+
+## Round 2 (critic)
+
+Critic: a_penny_each 3–5, "can't look away" yet she types. Emmett's warning instead, one cut-off "his thumbs", then the existing silence 8.
+
+Same changes in de/fr/es/ru. Node message counts unchanged; flattened `messages` updated where the node is on that path.
+
+| node | idx | old | new |
+|---|---|---|---|
+| a_penny_each | 2 | his eyes are so pale. like the skin on milk. I can't look away | Lottie, don't look at his eyes. |
+| a_penny_each | 4 | he's doing it for me. his thumbs are so cold | his thumbs |

@@ -25,3 +25,18 @@ Rule: STORY_NOTES.md, "Никто не пишет, когда есть дело 
 - part 1, node `escape_room`, #4 — Roz: "the volunteer's right under us. the engine's around front on the fire and he's radioed for a ground ladder. he says if that window goes, drop him and he'll catch" → Roz: "volunteer's right under us. ground ladder's on its way. says if that window goes, drop him, he'll catch"
 - part 1, node `in_the_way`, #0 — Roz: "hit it. again. it moved an inch. my shoulder's gone" → Roz: "hit it twice. it moved an inch. my shoulder's gone"
   - why: was typed between shoulder hits as play-by-play; now reported after
+
+## Round 2 (critic)
+
+Critic: escape_up 2–4 / escape_room 1–3, typing while getting an 84-year-old down a fire escape. escape_up: silence 8, then from the bottom landing. escape_room: Casey's "Are you out?" stands for the silence (keeps the story at 5 phone tricks), then from the bottom landing.
+
+Same changes in de/fr/es/ru. Node message counts unchanged; flattened `messages` updated where the node is on that path.
+
+| node | idx | old | new |
+|---|---|---|---|
+| escape_up | 1 | bedroom. his oak chair went through the window. the smoke's pulling out past us | {"from": "Roz", "silence": 8} |
+| escape_up | 2 | hob's out on the grate holding the rail. the stairs are rusted but they're holding | bottom landing. his oak chair went through the bedroom window and we went out after it. hob held the rail all the way down. rusted, but it held |
+| escape_up | 3 | bottom landing. window next to us is orange. drop ladder's latched up, 12 feet to the alley | window next to us is orange. drop ladder's latched up, 12 feet to the alley |
+| escape_room | 0 | window's out. his oak chair went right through it. the door's still holding | Roz? Are you out? |
+| escape_room | 1 | hob's out on the grate holding the rail. the stairs are rusted but they're holding | bottom landing. his oak chair took the window out, the door held long enough. hob held the rail all the way down. rusted, but it held |
+| escape_room | 2 | bottom landing. window next to us is orange, the glass is cracking. drop ladder's latched up, 12 feet to the alley | window next to us is orange, the glass is cracking. drop ladder's latched up, 12 feet to the alley |

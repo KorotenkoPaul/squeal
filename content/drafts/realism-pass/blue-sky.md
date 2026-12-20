@@ -24,3 +24,9 @@ Why:
 - keep: no "it's at my knees" while he's climbing the chimney; silence (Dad's "CLIMB" still works), then the lost shoe is told from the top.
 - never_wrap / anchor: no "he's got it" while he holds the webbing with a man on the other end; "throwing" before, then silence.
 - daylight: no "almost" mid-sprint; silence. The final "I can see the car" (the 4:11 timestamp twist) is kept: it's three words at the canyon mouth and the ending depends on it.
+
+## Round 2 (critic)
+
+Must-fixes from critic-tests/realism-review-2026-12-20.md. Same changes in de/fr/es/ru; flattened `messages` updated. Indices are 0-based, old node.
+- **back [3]** (Eli): {"text": "chockstone's up a chimney. back on one wall, feet on the other"} → {"text": "Jo's halfway up already. she climbs. I don't"}
+- **back [4]** (Eli): {"text": "Jo's halfway up already. she climbs. I don't"} → {"text": "chockstone's up a chimney. back on one wall, feet on the other. phone away, going up"}

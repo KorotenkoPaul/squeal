@@ -15,3 +15,15 @@ Changed messages (English; same changes mirrored in de/fr/es/ru, message counts 
 - part 0, node `evening_private`, [3] (Jo): "nobody's looking at us. everybody's looking at the ridge" → "nobody's looking. they're all watching the ridge"
 - part 0, node `evening_private`, [4] (Jo): "he says "evening, private." real friendly. like at the campfire last night. I didn't know him in the dark" → ""evening, private." so friendly. he was at our campfire last night"
 - part 0, node `evening_private`, [5] (Jo): "he says walk with me. we're walking into the trees" → "walking me into the trees"
+
+## Round 2 (critic)
+
+Must-fixes from critic-tests/realism-review-2026-12-20.md. Same changes in de/fr/es/ru; flattened `messages` updated. Indices are 0-based, old node.
+- evening_private: message count 9 → 5 (same in all 5 languages)
+- **evening_private [1]** (Jo): {"text": "he knows I called it"} → removed
+- **evening_private [3]** (Jo): {"text": "nobody's looking. they're all watching the ridge"} → removed
+- **evening_private [4]** (Jo): {"text": "\"evening, private.\" so friendly. he was at our campfire last night"} → removed
+- **evening_private [5]** (Jo): {"text": "walking me into the trees"} → removed
+- **evening_private [6]** (Jo): {"text": "he wants my phone. deleting this so he doesn't see", "deleted": 2} → {"text": "\"evening, private.\" he wants my phone. deleting this so he doesn't see", "deleted": 2}
+- **deputy [7]** (Jo): {"text": "I could drift down the line and get his cap box. or fall out, say I'm sick, and walk ames straight to him"} → {"text": "drift down, get his caps? or fall out sick, bring ames"}
+- the "evening, private." line moved into the deleted message so the ending title keeps its source

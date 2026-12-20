@@ -14,3 +14,16 @@ Changed messages (English; same changes mirrored in de/fr/es/ru, message counts 
 - part 1, node `down`, [3] (Tamsin): "he grabbed the helmet strap as I went by. he's not pulling. just holding on" → "he's got my helmet strap. not pulling. just holding"
 - part 1, node `down`, [4] (Tamsin): "he says let go and you're back in line in a minute. hold on and we can do this all morning. 9:19" → ""let go and you're back in line in a minute." 9:19"
 - part 1, node `stand`, [0] (Tamsin): "out. running. 9:38. courthouse doors" → "made it. 9:38. at the courthouse doors"
+
+## Round 2 (critic)
+
+Must-fixes from critic-tests/realism-review-2026-12-20.md. Same changes in de/fr/es/ru; flattened `messages` updated. Indices are 0-based, old node.
+- **record [1]** (Tamsin): {"text": "phone's out again. I asked him how much royce pays him"} → {"text": "phone's out again. I asked him how much royce pays him while it was recording"}
+- **record [2]** (Tamsin): {"text": "he looked right at my pocket. then nice and loud: \"ma'am, I don't know you. I'm going to work\""} → {"text": "when I asked, he looked right at my pocket. then nice and loud: \"ma'am, I don't know you. I'm going to work\""}
+- down: message count 7 → 5 (same in all 5 languages)
+- **down [3]** (Tamsin): {"text": "he's got my helmet strap. not pulling. just holding"} → {"text": "he's got my helmet strap. just holding. \"let go and you're back in line in a minute.\" 9:19"}
+- **down [4]** (Tamsin): {"text": "\"let go and you're back in line in a minute.\" 9:19"} → removed
+- **down [6]** (Tamsin): {"text": "the door's right there. 10 steps"} → removed
+- stand: message count 8 → 7 (same in all 5 languages)
+- **stand [3]** (Tamsin): {"text": "the judge just said the people call tamsin okoro"} → removed
+- **stand [4]** (Tamsin): {"text": "done. they played it. all 40 seconds. royce looked at his shoes the whole time"} → {"text": "done. they called me and played it. all 40 seconds. royce looked at his shoes the whole time"}

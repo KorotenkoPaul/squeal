@@ -16,3 +16,12 @@ Why:
 - back: she was narrating "crackle, cut" while cutting with both hands by feel; now she puts the phone down first.
 - pull: physical contradiction (elbow held + knife in the other hand + typing); the knife is in her pocket now, and the line is shorter.
 - last_sheaf: she is cutting her own hair with a knife against the clock; the long narrated lines became short bursts between cuts (the hands-free moments). Mrs Ostler's quote through the door stays: Lacey is just passing on what she hears.
+
+## Round 2 (critic)
+
+Must-fixes from critic-tests/realism-review-2026-12-20.md. Same changes in de/fr/es/ru; flattened `messages` updated. Indices are 0-based, old node.
+- last_sheaf: message count 10 → 9 (same in all 5 languages)
+- **last_sheaf [0]** (Lacey): {"text": "running"} → {"text": "going"}
+- **last_sheaf [7]** (Lacey): {"text": "it's getting so warm in here"} → removed
+- **last_sheaf [8]** (Lacey): {"text": "dina my roots are going gold. faster than the knife"} → {"text": "dina my roots are going gold faster than the kn"}
+- last_sheaf [0] "running" → "going" (rule: no live action reports)

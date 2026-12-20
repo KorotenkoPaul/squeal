@@ -17,3 +17,10 @@ Why:
 - shut: the exact case the owner named. "pushing. he's pushing back" was typed while she was holding the door against him. Now there's silence while she fights the door, then "got it shut. he yelled. deadbolt's on".
 - crowd_s / crowd_b: the clue about Thursday's alarm (the doors lock again) is kept but cut to short lines while she walks down the packed stairwell.
 - mr_okafor: she no longer types "hand on my arm" and his words while crawling through smoke and being grabbed. "door's open. can't see anything" stays, then silence, then a missed call from her phone (Owen's "Amara??" follows). What happened comes through Owen's call with the bellman, as before.
+
+## Round 2 (critic)
+
+Must-fixes from critic-tests/realism-review-2026-12-20.md. Same changes in de/fr/es/ru; flattened `messages` updated. Indices are 0-based, old node.
+- mr_okafor: message count 8 → 7 (same in all 5 languages)
+- **mr_okafor [0]** (Amara): {"text": "going"} → {"text": "going. opening the door"}
+- **mr_okafor [1]** (Amara): {"text": "door's open. can't see anything"} → removed

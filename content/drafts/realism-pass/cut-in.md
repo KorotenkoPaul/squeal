@@ -26,3 +26,19 @@ Why:
 - feather: no "30 degrees. 50" while she's cranking the pitch by hand; silence, then "FAULT". Hutch's line next to Garrett is shorter.
 - door / feathered: Hutch texts once he's at the door, not while he walks with Garrett following him; while Garrett is a foot from his face he sends only "Not moving from this door." The exchange is told after Garrett lets go.
 - thank_god: shorter lines while Garrett unclips her (she is hurt; he plays the rescuer).
+
+## Round 2 (critic)
+
+Must-fixes from critic-tests/realism-review-2026-12-20.md. Same changes in de/fr/es/ru; flattened `messages` updated. Indices are 0-based, old node.
+- nose: message count 7 → 5 (same in all 5 languages)
+- **nose [3]** (Reyna): {"text": "it's turning. slow. the blade under me is swinging toward my rope"} → {"text": "it's turning. slow. a turn a minute. the blade under me crosses my rope in 30 sec. hatch still open behind me"}
+- **nose [4]** (Hutch): {"text": "How fast?"} → removed
+- **nose [5]** (Reyna): {"text": "a turn a minute. crosses my line in 30 sec. hatch still open behind me"} → removed
+- drop: message count 7 → 5 (same in all 5 languages)
+- **drop [3]** (Reyna): {"text": "150 ft to go. the blades reach down to about 120"} → {"text": "150 ft to go. the blades reach down to about 120. every puff swings me in toward the tower"}
+- **drop [4]** (Reyna): {"text": "every puff swings me in toward the tower. into where the blade goes"} → removed
+- **drop [6]** (Reyna): {"text": "7.1"} → removed
+- thank_god: message count 9 → 7 (same in all 5 languages)
+- **thank_god [4]** (Reyna): {"text": "he's unclipping me. has my kit. says nobody needs to know I came down the rope"} → removed
+- **thank_god [5]** (Reyna): {"text": "truck, he says"} → removed
+- flattened `messages` rebuilt along the new longest path start → wait → feather → feathered (40), as build.py --check requires
