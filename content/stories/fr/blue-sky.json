@@ -1,734 +1,734 @@
 {
- "id": "blue-sky",
- "title": "Ciel bleu",
- "author": "Dex Harlan",
- "genre": "thriller",
- "fear": 4,
- "description": "Ciel bleu au-dessus de Kettle Wash, pas un nuage. Dix miles en amont, un orage s'est déjà vidé sur le plateau, et chaque goutte dévale vers l'unique fissure dans la roche où se tient Eli. Son seul lien avec l'extérieur : des messages par satellite, lents, un à la fois.",
- "interactive": true,
- "parts": [
-  {
-   "prologue": "Kettle Wash est un canyon étroit du sud de l'Utah, si serré par endroits qu'on peut toucher les deux parois. Eli, 27 ans, a laissé son itinéraire à son père, qui surveille la sonde du ruisseau depuis la table de la cuisine chaque fois que son fils part en canyon. En bas, pas de réseau : le téléphone d'Eli envoie ses messages par satellite, lentement, et seulement là où il voit le ciel. Ce matin, trois voitures étaient garées au départ du sentier : la sienne, une citadine bleue et un pickup blanc. Les mesures sont américaines : un pied (ft) fait environ 30 cm, un yard environ 90 cm, un mile environ 1,6 km.",
-   "left": "Eli",
-   "right": "Papa",
-   "wallpaper": [
-    "rock",
-    "drop",
-    "clock",
-    "phone"
-   ],
-   "wallpaperEndings": {
-    "high_water": [
-     "lamp",
-     "moon"
-    ],
-    "never_wrap": [
-     "people"
-    ],
-    "anchor": [
-     "backpack"
-    ],
-    "driftwood": [
-     "tree",
-     "car"
-    ],
-    "daylight": [
-     "sms",
-     "road"
-    ]
-   },
-   "start": "start",
-   "nodes": {
-    "start": {
-     "messages": [
-      {
-       "from": "Papa",
-       "text": "Eli. la sonde du ruisseau au-dessus de toi vient de passer de sec à 6 pieds"
-      },
-      {
-       "from": "Papa",
-       "text": "crue éclair qui descend Kettle Wash. 30 min jusqu'à toi. peut-être moins"
-      },
-      {
-       "from": "Eli",
-       "text": "ciel bleu ici"
-      },
-      {
-       "from": "Papa",
-       "text": "l'orage est sur le plateau, 10 miles plus haut. d'en bas tu peux pas le voir"
-      },
-      {
-       "from": "Eli",
-       "text": "je suis à un mile dans les étroits. la sortie est à 1,2 de plus"
-      },
-      {
-       "from": "Eli",
-       "text": "des troncs coincés entre les parois au-dessus de moi. à 20 ft"
-      },
-      {
-       "from": "Papa",
-       "text": "c'est la dernière crue. monte plus haut ou sors"
-      },
-      {
-       "from": "Eli",
-       "text": "Jo est derrière moi. une femme du parking. arrêtée pour des photos il y a 10 min"
-      },
-      {
-       "from": "Eli",
-       "text": "son téléphone fait pas satellite. elle sait pas"
-      },
-      {
-       "from": "Eli",
-       "text": "le bloc coincé est là-bas derrière. après elle"
-      },
-      {
-       "from": "Papa",
-       "text": "haut comment"
-      },
-      {
-       "from": "Eli",
-       "text": "30 ft. un groupe l'a grimpé ce matin"
-      },
-      {
-       "from": "Eli",
-       "text": "ou je cours. 1,2 mile de désescalades. 30 min si je tombe pas"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Cours. Ce sont tes 30 minutes. Si Jo l'entend, elle pourra grimper.",
-       "next": "run"
-      },
-      {
-       "text": "Retourne chercher Jo. Montez tous les deux sur ce bloc.",
-       "next": "back"
-      }
-     ]
-    },
-    "run": {
-     "messages": [
-      {
-       "from": "Eli",
-       "text": "je cours. j'ai crié à Jo derrière. rien"
-      },
-      {
-       "from": "Papa",
-       "text": "j'ai appelé le shérif. personne n'entre avant que ça baisse"
-      },
-      {
-       "from": "Papa",
-       "text": "ton dernier a mis 4 min à arriver"
-      },
-      {
-       "from": "Eli",
-       "text": "le ciel est une fente. fais court"
-      },
-      {
-       "from": "Eli",
-       "text": "le vent vient de se lever. il souffle vers l'aval. froid"
-      },
-      {
-       "from": "Papa",
-       "text": "c'est l'air poussé devant l'eau"
-      },
-      {
-       "from": "Eli",
-       "text": "au Spout. ressaut de 12 ft. la vasque est marron. je vois pas le fond"
-      },
-      {
-       "from": "Eli",
-       "text": "descendre à la main courante prend 5 min. ou je saute"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Saute. Les pieds d'abord, genoux souples. Il te faut ces 5 minutes.",
-       "next": "jump"
-      },
-      {
-       "text": "Prends la corde. Une cheville cassée en bas et c'est fini.",
-       "next": "line"
-      }
-     ]
-    },
-    "jump": {
-     "messages": [
-      {
-       "from": "Eli",
-       "text": "sauté"
-      },
-      {
-       "from": "Papa",
-       "text": "Eli ?"
-      },
-      {
-       "from": "Eli",
-       "text": "un tronc sous l'eau. ma cheville a pris"
-      },
-      {
-       "from": "Eli",
-       "text": "elle tient. c'est moche. lent"
-      },
-      {
-       "from": "Eli",
-       "text": "le canyon s'ouvre. je vois la sortie. 300 yards. le parking est juste après"
-      },
-      {
-       "from": "Eli",
-       "text": "banc de sable sur le côté. 15 ft. du bois flotté coincé sur la paroi au-dessus. un genévrier qui pousse dans la roche"
-      },
-      {
-       "from": "Eli",
-       "text": "je l'entends. comme un train dans un tunnel"
-      },
-      {
-       "from": "Papa",
-       "text": "quand tu l'entends, t'as une minute. peut-être deux"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Monte sur le banc. Si ça passe par-dessus, attrape ce genévrier et lâche pas.",
-       "next": "driftwood"
-      },
-      {
-       "text": "Cours vers la lumière. 300 yards. Vas-y.",
-       "next": "daylight"
-      }
-     ]
-    },
-    "line": {
-     "messages": [
-      {
-       "from": "Eli",
-       "text": "sur la corde"
-      },
-      {
-       "from": "Eli",
-       "text": "la corde est mouillée. j'ai glissé"
-      },
-      {
-       "from": "Papa",
-       "text": "Eli ?"
-      },
-      {
-       "from": "Eli",
-       "text": "en bas. la corde m'a arraché la peau des deux mains. j'arrive pas à fermer la gauche"
-      },
-      {
-       "from": "Eli",
-       "text": "les jambes ça va. le canyon s'ouvre. je vois la sortie. 300 yards. le parking est juste après"
-      },
-      {
-       "from": "Eli",
-       "text": "banc de sable sur le côté. 15 ft. du bois flotté coincé sur la paroi au-dessus. un genévrier qui pousse dans la roche"
-      },
-      {
-       "from": "Eli",
-       "text": "je l'entends. comme un train dans un tunnel"
-      },
-      {
-       "from": "Papa",
-       "text": "quand tu l'entends, t'as une minute. peut-être deux"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Monte sur le banc. Si ça passe par-dessus, attrape ce genévrier et lâche pas.",
-       "next": "daylight"
-      },
-      {
-       "text": "Cours vers la lumière. 300 yards. Vas-y.",
-       "next": "driftwood"
-      }
-     ]
-    },
-    "back": {
-     "messages": [
-      {
-       "from": "Eli",
-       "text": "trouvé Jo. elle a vu ma tête et a rien demandé"
-      },
-      {
-       "from": "Papa",
-       "text": "j'ai appelé le shérif. personne n'entre avant que ça baisse"
-      },
-      {
-       "from": "Papa",
-       "text": "celui-là a mis 3 min à m'arriver. fais court"
-      },
-      {
-       "from": "Eli",
-       "text": "le bloc est en haut d'une cheminée. dos contre une paroi, pieds sur l'autre"
-      },
-      {
-       "from": "Eli",
-       "text": "Jo est déjà à mi-hauteur. elle grimpe. pas moi"
-      },
-      {
-       "from": "Eli",
-       "text": "sur une vire à mi-hauteur. mon sac accroche tout le temps. il a failli me faire tomber"
-      },
-      {
-       "from": "Eli",
-       "text": "veste, frontale, eau. tout pour cette nuit"
-      },
-      {
-       "from": "Eli",
-       "text": "l'eau est marron en bas maintenant. ça coule"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Lâche le sac. Grimpe léger. Le froid, ce sera pour plus tard.",
-       "next": "light"
-      },
-      {
-       "text": "Garde-le. Vas-y doucement. Tu auras besoin de cette veste cette nuit.",
-       "next": "keep"
-      }
-     ]
-    },
-    "light": {
-     "messages": [
-      {
-       "from": "Eli",
-       "text": "lâché"
-      },
-      {
-       "from": "Eli",
-       "text": "en haut. Jo m'a tiré par-dessus le bord. trempé jusqu'aux genoux. pas de veste. j'arrête pas de trembler"
-      },
-      {
-       "from": "Eli",
-       "text": "elle arrive"
-      },
-      {
-       "from": "Papa",
-       "text": "Eli ?"
-      },
-      {
-       "from": "Eli",
-       "text": "elle a emporté les troncs. elle est 5 ft sous nous. ça monte encore"
-      },
-      {
-       "from": "Eli",
-       "text": "un type sur un tronc contre la paroi. à 15 ft de nous. il crie. le pickup blanc, forcément"
-      },
-      {
-       "from": "Eli",
-       "text": "Jo a une sangle. rien ici pour l'attacher. elle tiendra ma ceinture"
-      },
-      {
-       "from": "Eli",
-       "text": "elle dit de jamais l'enrouler autour de la main. s'il part, tu pars"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Lance-la. Il est à 15 pieds. Tu peux pas juste regarder.",
-       "next": "never_wrap"
-      },
-      {
-       "text": "Reste à plat et tiens le rocher. Cette eau prend tous ceux qui tendent le bras.",
-       "next": "high_water"
-      }
-     ]
-    },
-    "keep": {
-     "messages": [
-      {
-       "from": "Eli",
-       "text": "je monte doucement"
-      },
-      {
-       "from": "Eli",
-       "text": "ça m'arrive aux genoux. ça m'a pris une chaussure"
-      },
-      {
-       "from": "Papa",
-       "text": "GRIMPE"
-      },
-      {
-       "from": "Eli",
-       "text": "en haut. Jo m'a hissé par la bretelle du sac"
-      },
-      {
-       "from": "Eli",
-       "text": "elle a emporté les troncs. elle est 5 ft sous nous. ça monte encore"
-      },
-      {
-       "from": "Eli",
-       "text": "un type sur un tronc contre la paroi. à 15 ft de nous. il crie. le pickup blanc, forcément"
-      },
-      {
-       "from": "Eli",
-       "text": "Jo a coincé mon sac derrière le bloc. elle a clippé sa sangle à la ceinture du sac"
-      },
-      {
-       "from": "Eli",
-       "text": "elle dit de jamais l'enrouler autour de la main. s'il part et que le sac tient pas, tu pars"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Lance-la. Le sac, c'est ton ancre.",
-       "next": "anchor"
-      },
-      {
-       "text": "Reste à plat et tiens le rocher. Une seule chaussure sur du rocher mouillé. Tends pas le bras.",
-       "next": "high_water"
-      }
-     ]
-    },
-    "high_water": {
-     "messages": [
-      {
-       "from": "Eli",
-       "text": "on reste à plat"
-      },
-      {
-       "from": "Eli",
-       "text": "il crie toujours. j'arrive pas à regarder"
-      },
-      {
-       "from": "Eli",
-       "text": "l'eau est à un pied sous le rocher. elle monte plus"
-      },
-      {
-       "from": "Papa",
-       "text": "Eli ?"
-      },
-      {
-       "from": "Eli",
-       "text": "il fait nuit. ça baisse. Jo dit que ça va gronder toute la nuit"
-      },
-      {
-       "from": "Eli",
-       "text": "matin. l'hélico nous a récupérés. on est sortis"
-      },
-      {
-       "from": "Eli",
-       "text": "ils ont trouvé le type du pickup sur un embâcle un mile plus bas. vivant"
-      },
-      {
-       "from": "Eli",
-       "text": "il dit qu'il a vu la frontale de Jo toute la nuit. il a crié jusqu'à plus pouvoir"
-      }
-     ],
-     "ending": "Hautes eaux"
-    },
-    "never_wrap": {
-     "messages": [
-      {
-       "from": "Eli",
-       "text": "lancé"
-      },
-      {
-       "from": "Eli",
-       "text": "il l'a"
-      },
-      {
-       "from": "Papa",
-       "text": "Eli ?"
-      },
-      {
-       "from": "Papa",
-       "text": "Eli réponds"
-      },
-      {
-       "from": "Eli",
-       "text": "c'est Jo. le téléphone d'Eli était sur le rocher"
-      },
-      {
-       "from": "Eli",
-       "text": "le type est là-haut avec moi. Eli l'a tiré"
-      },
-      {
-       "from": "Eli",
-       "text": "et puis la sangle était autour du poignet d'Eli. je tenais sa ceinture. et puis plus"
-      },
-      {
-       "from": "Eli",
-       "text": "le type arrête pas de dire merci. à l'eau"
-      }
-     ],
-     "ending": "Jamais autour de la main"
-    },
-    "anchor": {
-     "messages": [
-      {
-       "from": "Eli",
-       "text": "lancé"
-      },
-      {
-       "from": "Eli",
-       "text": "il l'a"
-      },
-      {
-       "from": "Papa",
-       "text": "Eli ?"
-      },
-      {
-       "from": "Papa",
-       "text": "Eli réponds"
-      },
-      {
-       "from": "Eli",
-       "text": "glissé. le pied sans chaussure. dans l'eau jusqu'à la taille"
-      },
-      {
-       "from": "Eli",
-       "text": "le sac a tenu. Jo nous a remontés tous les deux"
-      },
-      {
-       "from": "Eli",
-       "text": "matin. l'hélico nous a pris tous les trois"
-      },
-      {
-       "from": "Eli",
-       "text": "les secours ont sorti mon sac de la fente. la ceinture était à moitié déchirée"
-      }
-     ],
-     "ending": "Ancre"
-    },
-    "driftwood": {
-     "messages": [
-      {
-       "from": "Eli",
-       "text": "j'y suis"
-      },
-      {
-       "from": "Eli",
-       "text": "elle arr"
-      },
-      {
-       "from": "Papa",
-       "text": "Eli"
-      },
-      {
-       "from": "Papa",
-       "text": "le shérif dit que la sonde baisse. réponds-moi"
-      },
-      {
-       "from": "Eli",
-       "text": "là"
-      },
-      {
-       "from": "Eli",
-       "text": "ça m'est monté jusqu'à la poitrine. ça a tiré et tiré. puis ça m'a lâché"
-      },
-      {
-       "from": "Eli",
-       "text": "matin. un adjoint du shérif est avec moi. la citadine de Jo est toujours au parking"
-      },
-      {
-       "from": "Eli",
-       "text": "tu as dit si Jo l'entend elle pourra grimper"
-      }
-     ],
-     "ending": "Bois flotté"
-    },
-    "daylight": {
-     "messages": [
-      {
-       "from": "Eli",
-       "text": "je peux pas grimper comme ça. je fonce vers la sortie"
-      },
-      {
-       "from": "Eli",
-       "text": "presque"
-      },
-      {
-       "from": "Papa",
-       "text": "Eli ??"
-      },
-      {
-       "from": "Papa",
-       "text": "Eli réponds-moi"
-      },
-      {
-       "from": "Papa",
-       "text": "ça fait 30 min. dis n'importe quoi"
-      },
-      {
-       "from": "Eli",
-       "text": "je vois la voiture"
-      },
-      {
-       "from": "Papa",
-       "text": "ça vient d'arriver. c'est marqué envoyé à 16:11"
-      },
-      {
-       "from": "Papa",
-       "text": "l'adjoint au parking dit que l'eau est sortie du canyon à 16:11"
-      }
-     ],
-     "ending": "Lumière du jour"
+  "id": "blue-sky",
+  "title": "Ciel bleu",
+  "author": "Dex Harlan",
+  "genre": "thriller",
+  "fear": 4,
+  "description": "Ciel bleu au-dessus de Kettle Wash, pas un nuage. Dix miles en amont, un orage s'est déjà vidé sur le plateau, et chaque goutte dévale vers l'unique fissure dans la roche où se tient Eli. Son seul lien avec l'extérieur : des messages par satellite, lents, un à la fois.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "Kettle Wash est un canyon étroit du sud de l'Utah, si serré par endroits qu'on peut toucher les deux parois. Eli, 27 ans, a laissé son itinéraire à son père, qui surveille la sonde du ruisseau depuis la table de la cuisine chaque fois que son fils part en canyon. En bas, pas de réseau : le téléphone d'Eli envoie ses messages par satellite, lentement, et seulement là où il voit le ciel. Ce matin, trois voitures étaient garées au départ du sentier : la sienne, une citadine bleue et un pickup blanc. Les mesures sont américaines : un pied (ft) fait environ 30 cm, un yard environ 90 cm, un mile environ 1,6 km.",
+      "left": "Eli",
+      "right": "Papa",
+      "wallpaper": [
+        "rock",
+        "drop",
+        "clock",
+        "phone"
+      ],
+      "wallpaperEndings": {
+        "high_water": [
+          "lamp",
+          "moon"
+        ],
+        "never_wrap": [
+          "people"
+        ],
+        "anchor": [
+          "backpack"
+        ],
+        "driftwood": [
+          "tree",
+          "car"
+        ],
+        "daylight": [
+          "sms",
+          "road"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Papa",
+              "text": "Eli. la sonde du ruisseau au-dessus de toi vient de passer de sec à 6 pieds"
+            },
+            {
+              "from": "Papa",
+              "text": "crue éclair qui descend Kettle Wash. 30 min jusqu'à toi. peut-être moins"
+            },
+            {
+              "from": "Eli",
+              "text": "ciel bleu ici"
+            },
+            {
+              "from": "Papa",
+              "text": "l'orage est sur le plateau, 10 miles plus haut. d'en bas tu peux pas le voir"
+            },
+            {
+              "from": "Eli",
+              "text": "je suis à un mile dans les étroits. la sortie est à 1,2 de plus"
+            },
+            {
+              "from": "Eli",
+              "text": "des troncs coincés entre les parois au-dessus de moi. à 20 ft"
+            },
+            {
+              "from": "Papa",
+              "text": "c'est la dernière crue. monte plus haut ou sors"
+            },
+            {
+              "from": "Eli",
+              "text": "Jo est derrière moi. une femme du parking. arrêtée pour des photos il y a 10 min"
+            },
+            {
+              "from": "Eli",
+              "text": "son téléphone fait pas satellite. elle sait pas"
+            },
+            {
+              "from": "Eli",
+              "text": "le bloc coincé est là-bas derrière. après elle"
+            },
+            {
+              "from": "Papa",
+              "text": "haut comment"
+            },
+            {
+              "from": "Eli",
+              "text": "30 ft. un groupe l'a grimpé ce matin"
+            },
+            {
+              "from": "Eli",
+              "text": "ou je cours. 1,2 mile de désescalades. 30 min si je tombe pas"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Cours. Ce sont tes 30 minutes. Si Jo l'entend, elle pourra grimper.",
+              "next": "run"
+            },
+            {
+              "text": "Retourne chercher Jo. Montez tous les deux sur ce bloc.",
+              "next": "back"
+            }
+          ]
+        },
+        "run": {
+          "messages": [
+            {
+              "from": "Eli",
+              "text": "j'ai crié à Jo derrière. rien. j'y vais"
+            },
+            {
+              "from": "Papa",
+              "text": "j'ai appelé le shérif. personne n'entre avant que ça baisse"
+            },
+            {
+              "from": "Papa",
+              "text": "ton dernier a mis 4 min à arriver"
+            },
+            {
+              "from": "Eli",
+              "text": "le ciel est une fente. fais court"
+            },
+            {
+              "from": "Eli",
+              "text": "arrêté sous un bout de ciel. le vent vient de se lever. il souffle vers l'aval. froid"
+            },
+            {
+              "from": "Papa",
+              "text": "c'est l'air poussé devant l'eau"
+            },
+            {
+              "from": "Eli",
+              "text": "au Spout. ressaut de 12 ft. la vasque est marron. je vois pas le fond"
+            },
+            {
+              "from": "Eli",
+              "text": "descendre à la main courante prend 5 min. ou je saute"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Saute. Les pieds d'abord, genoux souples. Il te faut ces 5 minutes.",
+              "next": "jump"
+            },
+            {
+              "text": "Prends la corde. Une cheville cassée en bas et c'est fini.",
+              "next": "line"
+            }
+          ]
+        },
+        "jump": {
+          "messages": [
+            {
+              "from": "Eli",
+              "text": "sauté"
+            },
+            {
+              "from": "Papa",
+              "text": "Eli ?"
+            },
+            {
+              "from": "Eli",
+              "text": "un tronc sous l'eau. ma cheville a pris"
+            },
+            {
+              "from": "Eli",
+              "text": "elle tient. c'est moche. lent"
+            },
+            {
+              "from": "Eli",
+              "text": "le canyon s'ouvre. je vois la sortie. 300 yards. le parking est juste après"
+            },
+            {
+              "from": "Eli",
+              "text": "banc de sable sur le côté. 15 ft. du bois flotté coincé sur la paroi au-dessus. un genévrier qui pousse dans la roche"
+            },
+            {
+              "from": "Eli",
+              "text": "je l'entends. comme un train dans un tunnel"
+            },
+            {
+              "from": "Papa",
+              "text": "quand tu l'entends, t'as une minute. peut-être deux"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Monte sur le banc. Si ça passe par-dessus, attrape ce genévrier et lâche pas.",
+              "next": "driftwood"
+            },
+            {
+              "text": "Cours vers la lumière. 300 yards. Vas-y.",
+              "next": "daylight"
+            }
+          ]
+        },
+        "line": {
+          "messages": [
+            {
+              "from": "Eli",
+              "text": "téléphone rangé. je descends la corde"
+            },
+            {
+              "from": "Eli",
+              "silence": 6
+            },
+            {
+              "from": "Papa",
+              "text": "Eli ?"
+            },
+            {
+              "from": "Eli",
+              "text": "en bas. la corde était mouillée, j'ai glissé presque tout le long. ça m'a arraché la peau des deux mains. j'arrive pas à fermer la gauche"
+            },
+            {
+              "from": "Eli",
+              "text": "les jambes ça va. le canyon s'ouvre. je vois la sortie. 300 yards. le parking est juste après"
+            },
+            {
+              "from": "Eli",
+              "text": "banc de sable sur le côté. 15 ft. du bois flotté coincé sur la paroi au-dessus. un genévrier qui pousse dans la roche"
+            },
+            {
+              "from": "Eli",
+              "text": "je l'entends. comme un train dans un tunnel"
+            },
+            {
+              "from": "Papa",
+              "text": "quand tu l'entends, t'as une minute. peut-être deux"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Monte sur le banc. Si ça passe par-dessus, attrape ce genévrier et lâche pas.",
+              "next": "daylight"
+            },
+            {
+              "text": "Cours vers la lumière. 300 yards. Vas-y.",
+              "next": "driftwood"
+            }
+          ]
+        },
+        "back": {
+          "messages": [
+            {
+              "from": "Eli",
+              "text": "trouvé Jo. elle a vu ma tête et a rien demandé"
+            },
+            {
+              "from": "Papa",
+              "text": "j'ai appelé le shérif. personne n'entre avant que ça baisse"
+            },
+            {
+              "from": "Papa",
+              "text": "celui-là a mis 3 min à m'arriver. fais court"
+            },
+            {
+              "from": "Eli",
+              "text": "le bloc est en haut d'une cheminée. dos contre une paroi, pieds sur l'autre"
+            },
+            {
+              "from": "Eli",
+              "text": "Jo est déjà à mi-hauteur. elle grimpe. pas moi"
+            },
+            {
+              "from": "Eli",
+              "text": "sur une vire à mi-hauteur. mon sac accroche tout le temps. il a failli me faire tomber"
+            },
+            {
+              "from": "Eli",
+              "text": "veste, frontale, eau. tout pour cette nuit"
+            },
+            {
+              "from": "Eli",
+              "text": "l'eau est marron en bas maintenant. ça coule"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Lâche le sac. Grimpe léger. Le froid, ce sera pour plus tard.",
+              "next": "light"
+            },
+            {
+              "text": "Garde-le. Vas-y doucement. Tu auras besoin de cette veste cette nuit.",
+              "next": "keep"
+            }
+          ]
+        },
+        "light": {
+          "messages": [
+            {
+              "from": "Eli",
+              "text": "lâché"
+            },
+            {
+              "from": "Eli",
+              "text": "en haut. Jo m'a tiré par-dessus le bord. trempé jusqu'aux genoux. pas de veste. j'arrête pas de trembler"
+            },
+            {
+              "from": "Eli",
+              "text": "elle arrive"
+            },
+            {
+              "from": "Papa",
+              "text": "Eli ?"
+            },
+            {
+              "from": "Eli",
+              "text": "elle a emporté les troncs. elle est 5 ft sous nous. ça monte encore"
+            },
+            {
+              "from": "Eli",
+              "text": "un type sur un tronc contre la paroi. à 15 ft de nous. il crie. le pickup blanc, forcément"
+            },
+            {
+              "from": "Eli",
+              "text": "Jo a une sangle. rien ici pour l'attacher. elle tiendra ma ceinture"
+            },
+            {
+              "from": "Eli",
+              "text": "elle dit de jamais l'enrouler autour de la main. s'il part, tu pars"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Lance-la. Il est à 15 pieds. Tu peux pas juste regarder.",
+              "next": "never_wrap"
+            },
+            {
+              "text": "Reste à plat et tiens le rocher. Cette eau prend tous ceux qui tendent le bras.",
+              "next": "high_water"
+            }
+          ]
+        },
+        "keep": {
+          "messages": [
+            {
+              "from": "Eli",
+              "text": "je monte doucement"
+            },
+            {
+              "from": "Eli",
+              "silence": 5
+            },
+            {
+              "from": "Papa",
+              "text": "GRIMPE"
+            },
+            {
+              "from": "Eli",
+              "text": "en haut. Jo m'a hissé par la bretelle du sac. l'eau m'est d'abord arrivée aux genoux. ça m'a pris une chaussure"
+            },
+            {
+              "from": "Eli",
+              "text": "elle a emporté les troncs. elle est 5 ft sous nous. ça monte encore"
+            },
+            {
+              "from": "Eli",
+              "text": "un type sur un tronc contre la paroi. à 15 ft de nous. il crie. le pickup blanc, forcément"
+            },
+            {
+              "from": "Eli",
+              "text": "Jo a coincé mon sac derrière le bloc. elle a clippé sa sangle à la ceinture du sac"
+            },
+            {
+              "from": "Eli",
+              "text": "elle dit de jamais l'enrouler autour de la main. s'il part et que le sac tient pas, tu pars"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Lance-la. Le sac, c'est ton ancre.",
+              "next": "anchor"
+            },
+            {
+              "text": "Reste à plat et tiens le rocher. Une seule chaussure sur du rocher mouillé. Tends pas le bras.",
+              "next": "high_water"
+            }
+          ]
+        },
+        "high_water": {
+          "messages": [
+            {
+              "from": "Eli",
+              "text": "on reste à plat"
+            },
+            {
+              "from": "Eli",
+              "text": "il crie toujours. j'arrive pas à regarder"
+            },
+            {
+              "from": "Eli",
+              "text": "l'eau est à un pied sous le rocher. elle monte plus"
+            },
+            {
+              "from": "Papa",
+              "text": "Eli ?"
+            },
+            {
+              "from": "Eli",
+              "text": "il fait nuit. ça baisse. Jo dit que ça va gronder toute la nuit"
+            },
+            {
+              "from": "Eli",
+              "text": "matin. l'hélico nous a récupérés. on est sortis"
+            },
+            {
+              "from": "Eli",
+              "text": "ils ont trouvé le type du pickup sur un embâcle un mile plus bas. vivant"
+            },
+            {
+              "from": "Eli",
+              "text": "il dit qu'il a vu la frontale de Jo toute la nuit. il a crié jusqu'à plus pouvoir"
+            }
+          ],
+          "ending": "Hautes eaux"
+        },
+        "never_wrap": {
+          "messages": [
+            {
+              "from": "Eli",
+              "text": "je lance"
+            },
+            {
+              "from": "Eli",
+              "silence": 6
+            },
+            {
+              "from": "Papa",
+              "text": "Eli ?"
+            },
+            {
+              "from": "Papa",
+              "text": "Eli réponds"
+            },
+            {
+              "from": "Eli",
+              "text": "c'est Jo. le téléphone d'Eli était sur le rocher"
+            },
+            {
+              "from": "Eli",
+              "text": "le type est là-haut avec moi. Eli l'a tiré"
+            },
+            {
+              "from": "Eli",
+              "text": "et puis la sangle était autour du poignet d'Eli. je tenais sa ceinture. et puis plus"
+            },
+            {
+              "from": "Eli",
+              "text": "le type arrête pas de dire merci. à l'eau"
+            }
+          ],
+          "ending": "Jamais autour de la main"
+        },
+        "anchor": {
+          "messages": [
+            {
+              "from": "Eli",
+              "text": "je lance"
+            },
+            {
+              "from": "Eli",
+              "silence": 6
+            },
+            {
+              "from": "Papa",
+              "text": "Eli ?"
+            },
+            {
+              "from": "Papa",
+              "text": "Eli réponds"
+            },
+            {
+              "from": "Eli",
+              "text": "glissé. le pied sans chaussure. dans l'eau jusqu'à la taille"
+            },
+            {
+              "from": "Eli",
+              "text": "le sac a tenu. Jo nous a remontés tous les deux"
+            },
+            {
+              "from": "Eli",
+              "text": "matin. l'hélico nous a pris tous les trois"
+            },
+            {
+              "from": "Eli",
+              "text": "les secours ont sorti mon sac de la fente. la ceinture était à moitié déchirée"
+            }
+          ],
+          "ending": "Ancre"
+        },
+        "driftwood": {
+          "messages": [
+            {
+              "from": "Eli",
+              "text": "j'y suis"
+            },
+            {
+              "from": "Eli",
+              "text": "elle arr"
+            },
+            {
+              "from": "Papa",
+              "text": "Eli"
+            },
+            {
+              "from": "Papa",
+              "text": "le shérif dit que la sonde baisse. réponds-moi"
+            },
+            {
+              "from": "Eli",
+              "text": "là"
+            },
+            {
+              "from": "Eli",
+              "text": "ça m'est monté jusqu'à la poitrine. ça a tiré et tiré. puis ça m'a lâché"
+            },
+            {
+              "from": "Eli",
+              "text": "matin. un adjoint du shérif est avec moi. la citadine de Jo est toujours au parking"
+            },
+            {
+              "from": "Eli",
+              "text": "tu as dit si Jo l'entend elle pourra grimper"
+            }
+          ],
+          "ending": "Bois flotté"
+        },
+        "daylight": {
+          "messages": [
+            {
+              "from": "Eli",
+              "text": "je peux pas grimper comme ça. je fonce vers la sortie"
+            },
+            {
+              "from": "Eli",
+              "silence": 4
+            },
+            {
+              "from": "Papa",
+              "text": "Eli ??"
+            },
+            {
+              "from": "Papa",
+              "text": "Eli réponds-moi"
+            },
+            {
+              "from": "Papa",
+              "text": "ça fait 30 min. dis n'importe quoi"
+            },
+            {
+              "from": "Eli",
+              "text": "je vois la voiture"
+            },
+            {
+              "from": "Papa",
+              "text": "ça vient d'arriver. c'est marqué envoyé à 16:11"
+            },
+            {
+              "from": "Papa",
+              "text": "l'adjoint au parking dit que l'eau est sortie du canyon à 16:11"
+            }
+          ],
+          "ending": "Lumière du jour"
+        }
+      },
+      "messages": [
+        {
+          "from": "Papa",
+          "text": "Eli. la sonde du ruisseau au-dessus de toi vient de passer de sec à 6 pieds"
+        },
+        {
+          "from": "Papa",
+          "text": "crue éclair qui descend Kettle Wash. 30 min jusqu'à toi. peut-être moins"
+        },
+        {
+          "from": "Eli",
+          "text": "ciel bleu ici"
+        },
+        {
+          "from": "Papa",
+          "text": "l'orage est sur le plateau, 10 miles plus haut. d'en bas tu peux pas le voir"
+        },
+        {
+          "from": "Eli",
+          "text": "je suis à un mile dans les étroits. la sortie est à 1,2 de plus"
+        },
+        {
+          "from": "Eli",
+          "text": "des troncs coincés entre les parois au-dessus de moi. à 20 ft"
+        },
+        {
+          "from": "Papa",
+          "text": "c'est la dernière crue. monte plus haut ou sors"
+        },
+        {
+          "from": "Eli",
+          "text": "Jo est derrière moi. une femme du parking. arrêtée pour des photos il y a 10 min"
+        },
+        {
+          "from": "Eli",
+          "text": "son téléphone fait pas satellite. elle sait pas"
+        },
+        {
+          "from": "Eli",
+          "text": "le bloc coincé est là-bas derrière. après elle"
+        },
+        {
+          "from": "Papa",
+          "text": "haut comment"
+        },
+        {
+          "from": "Eli",
+          "text": "30 ft. un groupe l'a grimpé ce matin"
+        },
+        {
+          "from": "Eli",
+          "text": "ou je cours. 1,2 mile de désescalades. 30 min si je tombe pas"
+        },
+        {
+          "from": "Papa",
+          "text": "Cours. Ce sont tes 30 minutes. Si Jo l'entend, elle pourra grimper."
+        },
+        {
+          "from": "Eli",
+          "text": "j'ai crié à Jo derrière. rien. j'y vais"
+        },
+        {
+          "from": "Papa",
+          "text": "j'ai appelé le shérif. personne n'entre avant que ça baisse"
+        },
+        {
+          "from": "Papa",
+          "text": "ton dernier a mis 4 min à arriver"
+        },
+        {
+          "from": "Eli",
+          "text": "le ciel est une fente. fais court"
+        },
+        {
+          "from": "Eli",
+          "text": "arrêté sous un bout de ciel. le vent vient de se lever. il souffle vers l'aval. froid"
+        },
+        {
+          "from": "Papa",
+          "text": "c'est l'air poussé devant l'eau"
+        },
+        {
+          "from": "Eli",
+          "text": "au Spout. ressaut de 12 ft. la vasque est marron. je vois pas le fond"
+        },
+        {
+          "from": "Eli",
+          "text": "descendre à la main courante prend 5 min. ou je saute"
+        },
+        {
+          "from": "Papa",
+          "text": "Saute. Les pieds d'abord, genoux souples. Il te faut ces 5 minutes."
+        },
+        {
+          "from": "Eli",
+          "text": "sauté"
+        },
+        {
+          "from": "Papa",
+          "text": "Eli ?"
+        },
+        {
+          "from": "Eli",
+          "text": "un tronc sous l'eau. ma cheville a pris"
+        },
+        {
+          "from": "Eli",
+          "text": "elle tient. c'est moche. lent"
+        },
+        {
+          "from": "Eli",
+          "text": "le canyon s'ouvre. je vois la sortie. 300 yards. le parking est juste après"
+        },
+        {
+          "from": "Eli",
+          "text": "banc de sable sur le côté. 15 ft. du bois flotté coincé sur la paroi au-dessus. un genévrier qui pousse dans la roche"
+        },
+        {
+          "from": "Eli",
+          "text": "je l'entends. comme un train dans un tunnel"
+        },
+        {
+          "from": "Papa",
+          "text": "quand tu l'entends, t'as une minute. peut-être deux"
+        },
+        {
+          "from": "Papa",
+          "text": "Monte sur le banc. Si ça passe par-dessus, attrape ce genévrier et lâche pas."
+        },
+        {
+          "from": "Eli",
+          "text": "j'y suis"
+        },
+        {
+          "from": "Eli",
+          "text": "elle arr"
+        },
+        {
+          "from": "Papa",
+          "text": "Eli"
+        },
+        {
+          "from": "Papa",
+          "text": "le shérif dit que la sonde baisse. réponds-moi"
+        },
+        {
+          "from": "Eli",
+          "text": "là"
+        },
+        {
+          "from": "Eli",
+          "text": "ça m'est monté jusqu'à la poitrine. ça a tiré et tiré. puis ça m'a lâché"
+        },
+        {
+          "from": "Eli",
+          "text": "matin. un adjoint du shérif est avec moi. la citadine de Jo est toujours au parking"
+        },
+        {
+          "from": "Eli",
+          "text": "tu as dit si Jo l'entend elle pourra grimper"
+        }
+      ]
     }
-   },
-   "messages": [
-    {
-     "from": "Papa",
-     "text": "Eli. la sonde du ruisseau au-dessus de toi vient de passer de sec à 6 pieds"
-    },
-    {
-     "from": "Papa",
-     "text": "crue éclair qui descend Kettle Wash. 30 min jusqu'à toi. peut-être moins"
-    },
-    {
-     "from": "Eli",
-     "text": "ciel bleu ici"
-    },
-    {
-     "from": "Papa",
-     "text": "l'orage est sur le plateau, 10 miles plus haut. d'en bas tu peux pas le voir"
-    },
-    {
-     "from": "Eli",
-     "text": "je suis à un mile dans les étroits. la sortie est à 1,2 de plus"
-    },
-    {
-     "from": "Eli",
-     "text": "des troncs coincés entre les parois au-dessus de moi. à 20 ft"
-    },
-    {
-     "from": "Papa",
-     "text": "c'est la dernière crue. monte plus haut ou sors"
-    },
-    {
-     "from": "Eli",
-     "text": "Jo est derrière moi. une femme du parking. arrêtée pour des photos il y a 10 min"
-    },
-    {
-     "from": "Eli",
-     "text": "son téléphone fait pas satellite. elle sait pas"
-    },
-    {
-     "from": "Eli",
-     "text": "le bloc coincé est là-bas derrière. après elle"
-    },
-    {
-     "from": "Papa",
-     "text": "haut comment"
-    },
-    {
-     "from": "Eli",
-     "text": "30 ft. un groupe l'a grimpé ce matin"
-    },
-    {
-     "from": "Eli",
-     "text": "ou je cours. 1,2 mile de désescalades. 30 min si je tombe pas"
-    },
-    {
-     "from": "Papa",
-     "text": "Cours. Ce sont tes 30 minutes. Si Jo l'entend, elle pourra grimper."
-    },
-    {
-     "from": "Eli",
-     "text": "je cours. j'ai crié à Jo derrière. rien"
-    },
-    {
-     "from": "Papa",
-     "text": "j'ai appelé le shérif. personne n'entre avant que ça baisse"
-    },
-    {
-     "from": "Papa",
-     "text": "ton dernier a mis 4 min à arriver"
-    },
-    {
-     "from": "Eli",
-     "text": "le ciel est une fente. fais court"
-    },
-    {
-     "from": "Eli",
-     "text": "le vent vient de se lever. il souffle vers l'aval. froid"
-    },
-    {
-     "from": "Papa",
-     "text": "c'est l'air poussé devant l'eau"
-    },
-    {
-     "from": "Eli",
-     "text": "au Spout. ressaut de 12 ft. la vasque est marron. je vois pas le fond"
-    },
-    {
-     "from": "Eli",
-     "text": "descendre à la main courante prend 5 min. ou je saute"
-    },
-    {
-     "from": "Papa",
-     "text": "Saute. Les pieds d'abord, genoux souples. Il te faut ces 5 minutes."
-    },
-    {
-     "from": "Eli",
-     "text": "sauté"
-    },
-    {
-     "from": "Papa",
-     "text": "Eli ?"
-    },
-    {
-     "from": "Eli",
-     "text": "un tronc sous l'eau. ma cheville a pris"
-    },
-    {
-     "from": "Eli",
-     "text": "elle tient. c'est moche. lent"
-    },
-    {
-     "from": "Eli",
-     "text": "le canyon s'ouvre. je vois la sortie. 300 yards. le parking est juste après"
-    },
-    {
-     "from": "Eli",
-     "text": "banc de sable sur le côté. 15 ft. du bois flotté coincé sur la paroi au-dessus. un genévrier qui pousse dans la roche"
-    },
-    {
-     "from": "Eli",
-     "text": "je l'entends. comme un train dans un tunnel"
-    },
-    {
-     "from": "Papa",
-     "text": "quand tu l'entends, t'as une minute. peut-être deux"
-    },
-    {
-     "from": "Papa",
-     "text": "Monte sur le banc. Si ça passe par-dessus, attrape ce genévrier et lâche pas."
-    },
-    {
-     "from": "Eli",
-     "text": "j'y suis"
-    },
-    {
-     "from": "Eli",
-     "text": "elle arr"
-    },
-    {
-     "from": "Papa",
-     "text": "Eli"
-    },
-    {
-     "from": "Papa",
-     "text": "le shérif dit que la sonde baisse. réponds-moi"
-    },
-    {
-     "from": "Eli",
-     "text": "là"
-    },
-    {
-     "from": "Eli",
-     "text": "ça m'est monté jusqu'à la poitrine. ça a tiré et tiré. puis ça m'a lâché"
-    },
-    {
-     "from": "Eli",
-     "text": "matin. un adjoint du shérif est avec moi. la citadine de Jo est toujours au parking"
-    },
-    {
-     "from": "Eli",
-     "text": "tu as dit si Jo l'entend elle pourra grimper"
-    }
-   ]
-  }
- ]
+  ]
 }

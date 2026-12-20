@@ -1,0 +1,16 @@
+# Realism pass — held-momentarily
+
+Problem: Tamsin typed while running up 90 stairs ("40. 50. my legs"), typed with her phone "in her pocket" while recording, narrated live while a hand felt for her chin strap, and typed while running to the courthouse. Fix: a silence (with the door bang as a knock) for the climb and the story told at the top; a cut-off message when the hand touches her and the details afterwards; the phone goes into the pocket and comes back out; she says she arrived instead of "running". The stairs knock moved onto the silence, so the trick count stays at 4.
+
+Changed messages (English; same changes mirrored in de/fr/es/ru, message counts per node unchanged, flattened `messages` regenerated):
+
+- part 0, node `strap`, [4] (Tamsin): "there's a hand on my chin strap. it's feeling for the buckle" → "something's on my ch"
+- part 0, node `strap`, [5] (Tamsin): "it found it. it's just resting there" → "a hand. on my chin strap. it found the buckle and just rested there. then it was gone"
+- part 0, node `record`, [0] (Tamsin): "recording. phone's in my jacket pocket" → "recording. phone's going in my jacket pocket"
+- part 0, node `record`, [1] (Tamsin): "I said how much did you say royce pays you" → "phone's out again. I asked him how much royce pays him"
+- part 1, node `stairs`, [1] (Tamsin): "40. 50. my legs" → [silence 7, knock 1]
+- part 1, node `stairs`, [2] (Tamsin): "the door just banged open at the bottom" [knock 1] → "at the top. that was the door down at the bottom. it banged open"
+- part 1, node `stairs`, [3] (Tamsin): "top. hit the push bar. alarm's screaming. the grate lifts 2 inches and stops. there's a chain and a padlock on it. I can see shoes going by" → "hit the push bar. alarm's screaming. the grate lifts 2 inches and stops. chain and padlock. I can see shoes going by"
+- part 1, node `down`, [3] (Tamsin): "he grabbed the helmet strap as I went by. he's not pulling. just holding on" → "he's got my helmet strap. not pulling. just holding"
+- part 1, node `down`, [4] (Tamsin): "he says let go and you're back in line in a minute. hold on and we can do this all morning. 9:19" → ""let go and you're back in line in a minute." 9:19"
+- part 1, node `stand`, [0] (Tamsin): "out. running. 9:38. courthouse doors" → "made it. 9:38. at the courthouse doors"

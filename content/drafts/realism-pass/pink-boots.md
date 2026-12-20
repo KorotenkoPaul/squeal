@@ -1,0 +1,13 @@
+# Realism pass: pink-boots
+
+Rule: nobody texts while doing something more urgent (STORY_NOTES.md, 2026-12-19). Same changes applied in de/fr/es/ru; message counts per node unchanged.
+
+- node `follow`, #5: [Gabby] "in the corn. pushed in sideways. he's standing where I was. looking at my shoe prints in the mud" → [Gabby] (silence 7) — she's pressed into the corn with him a few feet away: no texting, silence
+- node `follow`, #6: [Gabby] "he kept going. faster. toward 11. there was a white pickup on the back road when we parked. right behind my car. by the emergency exit past 11" → [Gabby] "he's gone. I was pushed in the corn sideways and he stood right where I'd been, looking at my prints. then he went on, fast, toward 11. a white pickup was on the back road when we parked. right behind my car. by the exit past 11" — what she saw from the corn is told after he walks off
+- node `all_twelve`, #2: [Gabby] "found her. yellow raincoat, one boot. told her orange vests at the bridge and she ran. he grabbed my jacket. I slid out of it" → [Gabby] (silence 8) — she's grabbing the child and slipping out of his grip: silence, not a report
+- node `all_twelve`, #3: [Gabby] "running. bridge. orange vests. she went right to them. she's ok" → [Gabby] "at the bridge. found her. yellow raincoat, one boot. told her orange vests and she ran. he grabbed my jacket, I slid out of it. she's with the vests. she's ok" — 'running. bridge.' was typed mid-sprint; now the whole rescue is told once she's at the bridge
+- node `other_boot`, #4: [Gabby] "a dad's got my arm. "let's just wait for staff." he walked out the exit. nobody stopped him" → [Gabby] "a dad held my arm. "let's just wait for staff." he walked out the exit. nobody stopped him" — 'a dad's got my arm' = texting while held; now past tense
+- node `plate_only`, #1: [Gabby] "he's at his truck. looking at my car. then at the corn" → [Gabby] (silence 6) — she's recording video of him from hiding: she can't text at the same time
+- node `maze_crew`, #1: [Gabby] "he saw it. he's walking at me" → [Gabby] "he's coming" — flag in one hand, a man walking at her: two words at most
+- node `maze_crew`, #3: [Gabby] "backing toward the bridge. flag still up. he keeps looking up at the kid on it" → [Gabby] (silence 8) — backing away from him with the flag up: silence instead of narration
+- node `maze_crew`, #4: [Gabby] "bridge kid's yelling into his radio. "that's Wade! from the crew!" he heard his name. he stopped" → [Gabby] "ok. at the bridge. bridge kid yelled into his radio, "that's Wade! from the crew!" he heard his name and stopped dead" — the radio call is told after, once she's reached the bridge

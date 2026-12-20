@@ -198,7 +198,7 @@
      "messages": [
       {
        "from": "Nico",
-       "text": "geh los. Kurt ist vor mir. hinterer flur: toiletten, eine notausgangstür. er ist auf dem herrenklo"
+       "text": "hinterer flur. er ist aufs herrenklo. Kurt steht an der tür, ich direkt hinter ihm"
       },
       {
        "from": "Nico",
@@ -214,7 +214,7 @@
       },
       {
        "from": "Nico",
-       "text": "er kam hinter mir rein. hat an mir vorbei in die papierhandtücher gegriffen"
+       "silence": 5
       },
       {
        "from": "Joelle",
@@ -222,7 +222,7 @@
       },
       {
        "from": "Nico",
-       "text": "er hat mich angelächelt. ist zurück an die bar. hand unterm shirt. Kurt hat’s nicht gesehen"
+       "text": "er kam hinter mir rein. hat an mir vorbei in die papierhandtücher gegriffen. hat mich angelächelt und ist zurück an die bar. hand unterm shirt. Kurt hat’s nicht gesehen"
       },
       {
        "from": "Nico",
@@ -268,11 +268,11 @@
       },
       {
        "from": "Nico",
-       "text": "er sieht mir beim tippen zu. kommt rüber. „wem schreibst du, kumpel?“"
+       "text": "er hat gesehen, dass ich tippe. er kommt rüber"
       },
       {
        "from": "Nico",
-       "text": "Kurt sagt, zeig’s ihm oder er nimmt es dir weg"
+       "text": "„wem schreibst du, kumpel?“ Kurt sagt, zeig’s ihm oder er nimmt es dir weg"
       }
      ],
      "choices": [
@@ -374,23 +374,23 @@
      "messages": [
       {
        "from": "Nico",
-       "text": "sie sind drin. hände hoch"
+       "silence": 6
       },
       {
        "from": "Joelle",
        "text": "Nico?"
       },
       {
-       "from": "Nico",
-       "text": "handschellen. auf dem boden. ok"
+       "from": "Joelle",
+       "text": "Nico. antworte, wenn du kannst."
       },
       {
        "from": "Nico",
-       "text": "sie haben ihn. waffe im hosenbund"
+       "text": "handschellen sind ab. sie haben ihn. waffe im hosenbund"
       },
       {
        "from": "Nico",
-       "text": "um 10:15 kamen die handschellen ab. Benny hat dem detective die türkamera gezeigt"
+       "text": "es ist 10:15. Benny hat dem detective die türkamera gezeigt"
       },
       {
        "from": "Nico",
@@ -411,7 +411,7 @@
       },
       {
        "from": "Nico",
-       "text": "sie sind drin"
+       "silence": 4
       },
       {
        "from": "Joelle",
@@ -422,12 +422,12 @@
        "text": "Nico"
       },
       {
-       "from": "Nico",
-       "text": "boden. knie im rücken. rippen"
+       "from": "Joelle",
+       "text": "Nico bitte"
       },
       {
        "from": "Nico",
-       "text": "ihn haben sie auch. eine minute später. der trooper, der mich umgerissen hat, kam zurück und hat nach mir geschaut"
+       "text": "sie haben mich umgerissen. knie im rücken, rippen. ihn haben sie auch, eine minute später. der trooper, der mich umgerissen hat, kam zurück und hat nach mir geschaut"
       },
       {
        "from": "Nico",
@@ -444,27 +444,27 @@
       },
       {
        "from": "Nico",
-       "text": "er hat mich"
-      },
-      {
-       "from": "Nico",
-       "text": "waffe in meinem rücken"
+       "silence": 6
       },
       {
        "from": "Joelle",
        "text": "Nico??"
       },
       {
-       "from": "Nico",
-       "silence": 5
-      },
-      {
        "from": "Joelle",
        "text": "ich hab es gemeldet. die leitstelle sagt, sie sehen zwei männer am notausgang. sie sehen die jacke"
       },
       {
+       "from": "Joelle",
+       "text": "Nico, antworte"
+      },
+      {
        "from": "Nico",
-       "text": "er will, dass ich die hände hochnehme. damit sie auf die jacke schauen"
+       "text": "er hat mich"
+      },
+      {
+       "from": "Joelle",
+       "text": "die leitstelle sagt, der mann in der grünen jacke steht mit erhobenen händen am notausgang. jemand ist direkt hinter ihm. sie schauen nur auf die jacke"
       }
      ],
      "ending": "Grüne Jacke"
@@ -472,8 +472,8 @@
     "room_14": {
      "messages": [
       {
-       "from": "Nico",
-       "text": "sie sind drin. hände hoch. handschellen"
+       "from": "Joelle",
+       "text": "Nico? sie sind drin, oder?"
       },
       {
        "from": "Joelle",
@@ -602,7 +602,7 @@
     },
     {
      "from": "Nico",
-     "text": "geh los. Kurt ist vor mir. hinterer flur: toiletten, eine notausgangstür. er ist auf dem herrenklo"
+     "text": "hinterer flur. er ist aufs herrenklo. Kurt steht an der tür, ich direkt hinter ihm"
     },
     {
      "from": "Nico",
@@ -618,7 +618,7 @@
     },
     {
      "from": "Nico",
-     "text": "er kam hinter mir rein. hat an mir vorbei in die papierhandtücher gegriffen"
+     "silence": 5
     },
     {
      "from": "Joelle",
@@ -626,7 +626,7 @@
     },
     {
      "from": "Nico",
-     "text": "er hat mich angelächelt. ist zurück an die bar. hand unterm shirt. Kurt hat’s nicht gesehen"
+     "text": "er kam hinter mir rein. hat an mir vorbei in die papierhandtücher gegriffen. hat mich angelächelt und ist zurück an die bar. hand unterm shirt. Kurt hat’s nicht gesehen"
     },
     {
      "from": "Nico",
@@ -637,8 +637,8 @@
      "text": "Geh zurück zu den Tischen. Hände hoch. Lass es gut sein."
     },
     {
-     "from": "Nico",
-     "text": "sie sind drin. hände hoch. handschellen"
+     "from": "Joelle",
+     "text": "Nico? sie sind drin, oder?"
     },
     {
      "from": "Joelle",

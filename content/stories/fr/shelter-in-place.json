@@ -198,7 +198,7 @@
      "messages": [
       {
        "from": "Nico",
-       "text": "j’y vais. Kurt est devant moi. couloir du fond : toilettes, une porte coupe-feu. il est dans les toilettes hommes"
+       "text": "couloir du fond. il est entré dans les toilettes hommes. Kurt est à la porte, moi juste derrière"
       },
       {
        "from": "Nico",
@@ -214,7 +214,7 @@
       },
       {
        "from": "Nico",
-       "text": "il est entré derrière moi. il a tendu le bras devant moi dans les essuie-mains"
+       "silence": 5
       },
       {
        "from": "Joelle",
@@ -222,7 +222,7 @@
       },
       {
        "from": "Nico",
-       "text": "il m’a souri. il est retourné au bar. la main sous son t-shirt. Kurt a rien vu"
+       "text": "il est entré derrière moi. il a tendu le bras devant moi dans les essuie-mains. il m’a souri et il est retourné au bar. la main sous son t-shirt. Kurt a rien vu"
       },
       {
        "from": "Nico",
@@ -268,11 +268,11 @@
       },
       {
        "from": "Nico",
-       "text": "il me regarde taper. il vient vers moi. « tu textes qui, mon pote ? »"
+       "text": "il m’a vu taper. il vient vers moi"
       },
       {
        "from": "Nico",
-       "text": "Kurt dit montre-lui ou il le prend"
+       "text": "« tu textes qui, mon pote ? » Kurt dit montre-lui ou il le prend"
       }
      ],
      "choices": [
@@ -374,23 +374,23 @@
      "messages": [
       {
        "from": "Nico",
-       "text": "ils sont entrés. mains en l’air"
+       "silence": 6
       },
       {
        "from": "Joelle",
        "text": "Nico ?"
       },
       {
-       "from": "Nico",
-       "text": "menotté. par terre. ça va"
+       "from": "Joelle",
+       "text": "Nico. réponds quand tu peux."
       },
       {
        "from": "Nico",
-       "text": "ils l’ont eu. arme à la ceinture"
+       "text": "on m’a enlevé les menottes. ils l’ont eu. arme à la ceinture"
       },
       {
        "from": "Nico",
-       "text": "on m’a enlevé les menottes à 22h15. Benny a sorti la caméra de la porte pour l’inspecteur"
+       "text": "il est 22h15. Benny a sorti la caméra de la porte pour l’inspecteur"
       },
       {
        "from": "Nico",
@@ -411,7 +411,7 @@
       },
       {
        "from": "Nico",
-       "text": "ils sont entrés"
+       "silence": 4
       },
       {
        "from": "Joelle",
@@ -422,12 +422,12 @@
        "text": "Nico"
       },
       {
-       "from": "Nico",
-       "text": "par terre. un genou dans le dos. les côtes"
+       "from": "Joelle",
+       "text": "Nico s’il te plaît"
       },
       {
        "from": "Nico",
-       "text": "ils l’ont eu aussi. une minute après. le policier qui m’a plaqué est revenu voir comment j’allais"
+       "text": "ils m’ont plaqué au sol. un genou dans le dos, les côtes. ils l’ont eu aussi, une minute après. le policier qui m’a plaqué est revenu voir comment j’allais"
       },
       {
        "from": "Nico",
@@ -444,27 +444,27 @@
       },
       {
        "from": "Nico",
-       "text": "il me tient"
-      },
-      {
-       "from": "Nico",
-       "text": "une arme dans le dos"
+       "silence": 6
       },
       {
        "from": "Joelle",
        "text": "Nico ??"
       },
       {
-       "from": "Nico",
-       "silence": 5
-      },
-      {
        "from": "Joelle",
        "text": "j’ai appelé. le central dit qu’ils voient deux hommes à la porte coupe-feu. ils voient la veste"
       },
       {
+       "from": "Joelle",
+       "text": "Nico, réponds-moi"
+      },
+      {
        "from": "Nico",
-       "text": "il veut que je lève les mains. pour qu’ils regardent la veste"
+       "text": "il me tient"
+      },
+      {
+       "from": "Joelle",
+       "text": "le central dit que l’homme à la veste verte est à la porte coupe-feu, les mains en l’air. quelqu’un est juste derrière lui. ils ne regardent que la veste"
       }
      ],
      "ending": "Veste verte"
@@ -472,8 +472,8 @@
     "room_14": {
      "messages": [
       {
-       "from": "Nico",
-       "text": "ils sont entrés. mains en l’air. menotté"
+       "from": "Joelle",
+       "text": "Nico ? ils sont entrés, c’est ça ?"
       },
       {
        "from": "Joelle",
@@ -602,7 +602,7 @@
     },
     {
      "from": "Nico",
-     "text": "j’y vais. Kurt est devant moi. couloir du fond : toilettes, une porte coupe-feu. il est dans les toilettes hommes"
+     "text": "couloir du fond. il est entré dans les toilettes hommes. Kurt est à la porte, moi juste derrière"
     },
     {
      "from": "Nico",
@@ -618,7 +618,7 @@
     },
     {
      "from": "Nico",
-     "text": "il est entré derrière moi. il a tendu le bras devant moi dans les essuie-mains"
+     "silence": 5
     },
     {
      "from": "Joelle",
@@ -626,7 +626,7 @@
     },
     {
      "from": "Nico",
-     "text": "il m’a souri. il est retourné au bar. la main sous son t-shirt. Kurt a rien vu"
+     "text": "il est entré derrière moi. il a tendu le bras devant moi dans les essuie-mains. il m’a souri et il est retourné au bar. la main sous son t-shirt. Kurt a rien vu"
     },
     {
      "from": "Nico",
@@ -637,8 +637,8 @@
      "text": "Retourne aux tables. Mains en l’air. Laisse tomber."
     },
     {
-     "from": "Nico",
-     "text": "ils sont entrés. mains en l’air. menotté"
+     "from": "Joelle",
+     "text": "Nico ? ils sont entrés, c’est ça ?"
     },
     {
      "from": "Joelle",

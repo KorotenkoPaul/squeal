@@ -1,0 +1,31 @@
+# tuesday-pickup — realism pass (2026-12-20)
+
+Rule: STORY_NOTES.md, "Никто не пишет, когда есть дело важнее" (Pavel, 2026-12-19). Same changes applied by index to de, fr, es, ru; the flattened `messages` updated to match. Message counts per node unchanged.
+
+16 changed messages:
+
+- part 1, node `start`, #8 — Noemi: "I texted 911 and it bounced back. text to 911 isn't available in this county. I can't call. it's dead quiet back here, he'd hear every word" → Noemi: "texted 911. bounced. not available in this county. can't call, he'd hear every word"
+  - why: hiding behind the barrel while he walks up the row: shortened
+- part 1, node `fence`, #2 — Noemi: "fence. my sleeve's caught on the top" → Mercer: "You're at the fence. Your sleeve's caught on the top."
+  - why: she is climbing a fence while being chased: Mercer reports it from the camera instead
+- part 1, node `sixfeet`, #0 — Noemi: "ripped it. I'm at the top" → Mercer: "You're up on top. He's right under you."
+  - why: on top of the fence, then grabbed: Mercer reports it from the camera; Noemi silent until after
+- part 1, node `sixfeet`, #1 — Noemi: "he's got my ankle" → Mercer: "He's got your ankle."
+- part 1, node `alarm`, #3 — Noemi: "lid's up. all the way. he's looking right at me" → Mercer: "He's got the lid all the way up. He's looking right in at you."
+  - why: he is looking straight at her: Mercer reports it
+- part 1, node `sign`, #3 — Noemi: "he cut me off under the nail salon sign" → Mercer: "He cut you off. Right under the nail salon sign."
+  - why: she is running and being cut off: Mercer reports it
+- part 2, node `noise`, #0 — Noemi: "banging. both fists. screaming into the rug. it all just comes out as noise" → Mercer: "Camera 3. Your lid's jumping. There's no sound on this app."
+  - why: she is banging and screaming: Mercer sees it on camera instead
+- part 2, node `camera`, #1 — Noemi: "upside down. falling. bags everywhere" → Mercer: "Camera 3. Your bin's up over the cab."
+  - why: the bin is being lifted and flipped: Mercer reports it; Noemi tells it once they land
+- part 2, node `camera`, #2 — Noemi: "we're in the hopper. phone's up over my head. yolanda's waving both arms" → Mercer: "It's tipping."
+- part 2, node `camera`, #3 — Noemi: "the truck stopped. it's dead quiet" → Noemi: "we're in the hopper. I had the light up over my head, yolanda waving both arms. the truck stopped. dead quiet"
+- part 2, node `held`, #1 — Noemi: "upside down. I've got the rim. I've got yolanda's wrist" → Mercer: "Camera 3. It's over the cab. Upside down."
+  - why: she is holding the rim and Yolanda's wrist upside down: Mercer reports it; Noemi tells it from the ground
+- part 2, node `held`, #2 — Noemi: "he's shaking it. he's shaking the bin" → Mercer: "He's shaking it. Hang on."
+- part 2, node `held`, #3 — Noemi: "I lost her. the bags and the rug came down on top of her" → Noemi: "on the ground. I had the rim and her wrist and I lost her"
+- part 2, node `held`, #4 — Noemi: "it came back down and I let go. fell off the side. hit the step. I'm on the ground" → Noemi: "the bags and the rug came down on her. when it dropped back I fell off the side. hit the step"
+- part 2, node `held`, #5 — Noemi: "banging on the side of the truck. he can't hear me. the blade's moving" → Noemi: "he can't hear me. blade's moving"
+- part 2, node `talk`, #0 — Noemi: "banging. both of us. screaming" → Mercer: "Camera 3. Your lid's jumping. There's no sound on this app."
+  - why: she is banging and screaming: Mercer sees it on camera

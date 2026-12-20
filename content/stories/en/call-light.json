@@ -1,641 +1,641 @@
 {
- "id": "call-light",
- "title": "Call Light",
- "author": "Wren Ashby",
- "genre": "horror",
- "fear": 4,
- "description": "Rosa is the only nurse on a hospital wing that's been shut for thirty years and reopened tonight for flu overflow. At 3:10 a.m. the call light comes on in room 412. Room 412 is empty. Taped inside the desk drawer is a typewritten card telling her exactly what to say.",
- "interactive": true,
- "parts": [
-  {
-   "prologue": "St. Brendan's Hospital in Erie, Pennsylvania, closed its old 4 West wing in 1991 and never said why. Tonight the flu filled every bed downstairs, so 4 West is open again: one hallway, six patients, one nurse. Rosa is three weeks out of nursing school. Her roommate Jen tends bar and never sleeps before four.",
-   "left": "Rosa",
-   "right": "Jen",
-   "wallpaper": [
-    "clock",
-    "clipboard",
-    "pill",
-    "door"
-   ],
-   "wallpaperEndings": {
-    "right": [
-     "hat",
-     "document"
-    ],
-    "discharged": [
-     "chair",
-     "cart"
-    ],
-    "admitted": [
-     "bandage",
-     "hourglass"
-    ],
-    "yes": [
-     "glasses",
-     "window"
-    ]
-   },
-   "start": "start",
-   "nodes": {
-    "start": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "Jen are you up"
-      },
-      {
-       "from": "Jen",
-       "text": "just got home from the bar. aren't you at work?"
-      },
-      {
-       "from": "Rosa",
-       "text": "the call light for room 412 just came on. nobody's been in 412 since 1991"
-      },
-      {
-       "from": "Rosa",
-       "text": "can't call. the whole hall's asleep and the walls are paper. they reopened this wing tonight for flu overflow. six patients, just me"
-      },
-      {
-       "from": "Jen",
-       "text": "so it's thirty year old wiring"
-      },
-      {
-       "from": "Rosa",
-       "text": "it's 3:10 on the dot. Denise, the night supervisor, said it when she gave me the keys. \"if 412 rings at 3:10, answer it.\" she laughed"
-      },
-      {
-       "from": "Rosa",
-       "text": "and there's a card taped inside the desk drawer. typewriter. \"Answer within five minutes. Stand in his doorway. Say: Someone will be right with you. He'll wait. They always wait for that.\""
-      },
-      {
-       "from": "Jen",
-       "text": "HIS doorway??"
-      },
-      {
-       "from": "Rosa",
-       "text": "Denise told the rest at handoff like a ghost story. a man died in 412 in 1974. coat and shoes on, sitting on the bed, waiting to go home. the night nurse said someone would be right with him. nobody came"
-      },
-      {
-       "from": "Rosa",
-       "text": "last line on the card:"
-      },
-      {
-       "from": "Rosa",
-       "text": "\"If he ever asks are you my nurse, never say yes.\""
-      },
-      {
-       "from": "Jen",
-       "text": "Rosa that's a campfire story"
-      },
-      {
-       "from": "Rosa",
-       "text": "3:13. still on. 412's at the dead end past all my patients"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Do what the card says. Go answer it.",
-       "next": "answer"
-      },
-      {
-       "text": "Don't go down there alone. Stay at the desk and call Denise.",
-       "next": "wait"
-      }
-     ]
-    },
-    "answer": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "at his door. it's open a crack. dark in there. smells like aftershave and pine cleaner"
-      },
-      {
-       "from": "Rosa",
-       "text": "said it. the light went off. then the bed creaked. like somebody lying back down"
-      },
-      {
-       "from": "Rosa",
-       "text": "back at the desk. there's a logbook under the card. last entry, October '91:"
-      },
-      {
-       "from": "Rosa",
-       "text": "\"No answer, Carol at a code. 3:40 security saw Carol push an empty wheelchair out the fire doors. Not seen since.\""
-      },
-      {
-       "from": "Jen",
-       "text": "so he can't leave on his own. somebody has to take him out"
-      },
-      {
-       "from": "Rosa",
-       "text": "4:20. the unit printer just woke up. and 412's light is back on"
-      },
-      {
-       "from": "Rosa",
-       "text": "old carbon form. \"TRANSFER ALL 4 WEST PTS TO 3 EAST. NURSE TO ESCORT.\""
-      },
-      {
-       "from": "Jen",
-       "text": "that's him. he wants you wheeling people out those doors"
-      },
-      {
-       "from": "Rosa",
-       "text": "bed board's line just rings and rings. and if it's real? they've been moving flu patients all night. five of my six can't walk"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Follow the order. Move everyone downstairs.",
-       "next": "evac"
-      },
-      {
-       "text": "Nobody's picking up. It's him. Keep them in bed and stay at the desk.",
-       "next": "hall"
-      }
-     ]
-    },
-    "wait": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "calling her. she picked up. first thing she asked: \"how long has it been ringing?\" six minutes now"
-      },
-      {
-       "from": "Rosa",
-       "text": "she went quiet. then: \"he can't get past the fire doors unless a nurse walks him through. don't let him catch you alone.\""
-      },
-      {
-       "from": "Rosa",
-       "text": "then she got paged to a code in ICU. gone"
-      },
-      {
-       "from": "Jen",
-       "text": "what does that MEAN"
-      },
-      {
-       "from": "Rosa",
-       "text": "412 just went dark. 411 came on. now 410"
-      },
-      {
-       "from": "Jen",
-       "text": "he's pressing call buttons. on his way up the hall"
-      },
-      {
-       "from": "Rosa",
-       "text": "toward the desk. the fire doors are right behind me. I could be through them in five seconds"
-      },
-      {
-       "from": "Rosa",
-       "text": "but he'll pass all six rooms. Mr. Pruitt's in 406. he's 81, confused at night. he says yes to anything you ask him"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Stay at the desk with your patients. Say the line when he comes.",
-       "next": "hall"
-      },
-      {
-       "text": "Get through the fire doors. He can't follow you.",
-       "next": "redline"
-      }
-     ]
-    },
-    "evac": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "moving them"
-      },
-      {
-       "from": "Jen",
-       "text": "Rosa?"
-      },
-      {
-       "from": "Rosa",
-       "text": "five through the fire doors, parked by the elevators. went back for Mrs. Lindgren in 411. she's 94, can't stand"
-      },
-      {
-       "from": "Rosa",
-       "text": "Jen she's already out in the hall. in a wheelchair. I didn't put her there"
-      },
-      {
-       "from": "Rosa",
-       "text": "she says a nice man in a coat helped her up. he told her the nurse would take them both"
-      },
-      {
-       "from": "Jen",
-       "text": "where is he"
-      },
-      {
-       "from": "Rosa",
-       "text": "412's empty. but the doorway right behind her chair smells like aftershave and pine cleaner"
-      },
-      {
-       "from": "Rosa",
-       "text": "transport just called. they're holding the elevator for 4 West"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Push her through now. They're holding the elevator.",
-       "next": "discharged"
-      },
-      {
-       "text": "Don't touch that chair yet. Say the line first.",
-       "next": "right"
-      }
-     ]
-    },
-    "hall": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "staying at the desk"
-      },
-      {
-       "from": "Rosa",
-       "text": "call lights are coming on down the hall. one room at a time. toward me. 408. 407"
-      },
-      {
-       "from": "Rosa",
-       "text": "I can hear him now. hard leather soles on the tile. slow"
-      },
-      {
-       "from": "Jen",
-       "text": "you have the card?"
-      },
-      {
-       "from": "Rosa",
-       "text": "in my hand. but it says HIS doorway. he's not in his room anymore. what if it only works at 412"
-      },
-      {
-       "from": "Rosa",
-       "text": "402 is empty, right behind the desk. bed's made up. I could get in and pull up the sheet. he wants a nurse, not a patient"
-      },
-      {
-       "from": "Rosa",
-       "text": "403 just lit up. right across from the desk. the footsteps stopped"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Stay at the desk. Eyes down. Say it to that doorway.",
-       "next": "right"
-      },
-      {
-       "text": "Get in the bed in 402. Be a patient.",
-       "next": "admitted"
-      }
-     ]
-    },
-    "redline": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "through. doors shut behind me. there's a little wire-glass window in them"
-      },
-      {
-       "from": "Rosa",
-       "text": "the lights are still coming. 407. 406"
-      },
-      {
-       "from": "Rosa",
-       "text": "406 stayed on. he's in Mr. Pruitt's doorway"
-      },
-      {
-       "from": "Rosa",
-       "text": "I can hear Mr. Pruitt. \"evening, son\""
-      },
-      {
-       "from": "Jen",
-       "text": "Rosa if he asks him"
-      },
-      {
-       "from": "Rosa",
-       "text": "Denise said a NURSE has to walk him out. Mr. Pruitt's a patient. and if I go back in, I'm the only nurse on that hall"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Go back in. Get to 406 and say the line.",
-       "next": "right"
-      },
-      {
-       "text": "Stay behind the doors. He wants a nurse, not Mr. Pruitt.",
-       "next": "yes"
-      }
-     ]
-    },
-    "right": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "I said it to the doorway he was standing in. voice cracked, but I said it. \"someone will be right with you\""
-      },
-      {
-       "from": "Rosa",
-       "text": "the call lights went off. 412 last. then the bed in there creaked"
-      },
-      {
-       "from": "Jen",
-       "text": "is everyone ok?"
-      },
-      {
-       "from": "Rosa",
-       "text": "everyone's ok. they're keeping this wing open all flu season. I'm on nights"
-      },
-      {
-       "from": "Rosa",
-       "text": "7:05. walked past 412 on my way out. bed's made. coat on the chair. shoes by the door, side by side. like he's ready to go"
-      },
-      {
-       "from": "Rosa",
-       "text": "the whiteboard by his bed. YOUR NURSE TODAY IS. somebody filled it in"
-      },
-      {
-       "from": "Rosa",
-       "text": "Rosa"
-      }
-     ],
-     "ending": "Right With You"
-    },
-    "discharged": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "pushing"
-      },
-      {
-       "from": "Rosa",
-       "text": "it's so heavy. like pushing two"
-      },
-      {
-       "from": "Rosa",
-       "text": "through the doors. Jen there's a hand on mine. on the handle. cold"
-      },
-      {
-       "from": "Jen",
-       "text": "let go of the chair"
-      },
-      {
-       "from": "Rosa",
-       "text": "he says thank you, nurse"
-      },
-      {
-       "from": "Jen",
-       "text": "ROSA"
-      },
-      {
-       "from": "Rosa",
-       "text": "elevator's open. it isn't transport holding the door. white dress, little white cap. her name tag says Carol"
-      }
-     ],
-     "ending": "Discharged"
-    },
-    "admitted": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "in the bed. sheet up to my chin"
-      },
-      {
-       "from": "Rosa",
-       "text": "he's in the doorway"
-      },
-      {
-       "from": "Rosa",
-       "text": "he's by the bed. he patted my hand. his hand is so cold"
-      },
-      {
-       "from": "Rosa",
-       "text": "Jen he said it. \"someone will be right with you\""
-      },
-      {
-       "from": "Jen",
-       "text": "GET UP"
-      },
-      {
-       "from": "Rosa",
-       "text": "it's ok. I'll wait"
-      },
-      {
-       "from": "Jen",
-       "text": "Rosa it's 7:15. day shift's there. are you out??"
-      },
-      {
-       "from": "Rosa",
-       "text": "not yet. someone will be right with me"
-      }
-     ],
-     "ending": "Admitted"
-    },
-    "yes": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "staying"
-      },
-      {
-       "from": "Rosa",
-       "text": "a man's voice. old. polite. \"are you my nurse?\""
-      },
-      {
-       "from": "Rosa",
-       "text": "and Mr. Pruitt. \"yes\""
-      },
-      {
-       "from": "Jen",
-       "text": "no no no"
-      },
-      {
-       "from": "Rosa",
-       "text": "406 went dark. slippers and hard shoes coming up the hall. toward the doors"
-      },
-      {
-       "from": "Rosa",
-       "text": "I got down on the floor. didn't look. the doors opened. then closed"
-      },
-      {
-       "from": "Jen",
-       "text": "Rosa??"
-      },
-      {
-       "from": "Rosa",
-       "text": "7:00. Mr. Pruitt's bed is made. his slippers are lined up by the fire doors"
-      },
-      {
-       "from": "Rosa",
-       "text": "they're keeping this wing open all flu season. twelve beds by tonight. half of them confused old people"
-      },
-      {
-       "from": "Rosa",
-       "text": "and now he knows he doesn't need a nurse. just somebody who says yes"
-      }
-     ],
-     "ending": "Somebody Said Yes"
+  "id": "call-light",
+  "title": "Call Light",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 4,
+  "description": "Rosa is the only nurse on a hospital wing that's been shut for thirty years and reopened tonight for flu overflow. At 3:10 a.m. the call light comes on in room 412. Room 412 is empty. Taped inside the desk drawer is a typewritten card telling her exactly what to say.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "St. Brendan's Hospital in Erie, Pennsylvania, closed its old 4 West wing in 1991 and never said why. Tonight the flu filled every bed downstairs, so 4 West is open again: one hallway, six patients, one nurse. Rosa is three weeks out of nursing school. Her roommate Jen tends bar and never sleeps before four.",
+      "left": "Rosa",
+      "right": "Jen",
+      "wallpaper": [
+        "clock",
+        "clipboard",
+        "pill",
+        "door"
+      ],
+      "wallpaperEndings": {
+        "right": [
+          "hat",
+          "document"
+        ],
+        "discharged": [
+          "chair",
+          "cart"
+        ],
+        "admitted": [
+          "bandage",
+          "hourglass"
+        ],
+        "yes": [
+          "glasses",
+          "window"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "Jen are you up"
+            },
+            {
+              "from": "Jen",
+              "text": "just got home from the bar. aren't you at work?"
+            },
+            {
+              "from": "Rosa",
+              "text": "the call light for room 412 just came on. nobody's been in 412 since 1991"
+            },
+            {
+              "from": "Rosa",
+              "text": "can't call. the whole hall's asleep and the walls are paper. they reopened this wing tonight for flu overflow. six patients, just me"
+            },
+            {
+              "from": "Jen",
+              "text": "so it's thirty year old wiring"
+            },
+            {
+              "from": "Rosa",
+              "text": "it's 3:10 on the dot. Denise, the night supervisor, said it when she gave me the keys. \"if 412 rings at 3:10, answer it.\" she laughed"
+            },
+            {
+              "from": "Rosa",
+              "text": "and there's a card taped inside the desk drawer. typewriter. \"Answer within five minutes. Stand in his doorway. Say: Someone will be right with you. He'll wait. They always wait for that.\""
+            },
+            {
+              "from": "Jen",
+              "text": "HIS doorway??"
+            },
+            {
+              "from": "Rosa",
+              "text": "Denise told the rest at handoff like a ghost story. a man died in 412 in 1974. coat and shoes on, sitting on the bed, waiting to go home. the night nurse said someone would be right with him. nobody came"
+            },
+            {
+              "from": "Rosa",
+              "text": "last line on the card:"
+            },
+            {
+              "from": "Rosa",
+              "text": "\"If he ever asks are you my nurse, never say yes.\""
+            },
+            {
+              "from": "Jen",
+              "text": "Rosa that's a campfire story"
+            },
+            {
+              "from": "Rosa",
+              "text": "3:13. still on. 412's at the dead end past all my patients"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Do what the card says. Go answer it.",
+              "next": "answer"
+            },
+            {
+              "text": "Don't go down there alone. Stay at the desk and call Denise.",
+              "next": "wait"
+            }
+          ]
+        },
+        "answer": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "at his door. it's open a crack. dark in there. smells like aftershave and pine cleaner"
+            },
+            {
+              "from": "Rosa",
+              "text": "said it. the light went off. then the bed creaked. like somebody lying back down"
+            },
+            {
+              "from": "Rosa",
+              "text": "back at the desk. there's a logbook under the card. last entry, October '91:"
+            },
+            {
+              "from": "Rosa",
+              "text": "\"No answer, Carol at a code. 3:40 security saw Carol push an empty wheelchair out the fire doors. Not seen since.\""
+            },
+            {
+              "from": "Jen",
+              "text": "so he can't leave on his own. somebody has to take him out"
+            },
+            {
+              "from": "Rosa",
+              "text": "4:20. the unit printer just woke up. and 412's light is back on"
+            },
+            {
+              "from": "Rosa",
+              "text": "old carbon form. \"TRANSFER ALL 4 WEST PTS TO 3 EAST. NURSE TO ESCORT.\""
+            },
+            {
+              "from": "Jen",
+              "text": "that's him. he wants you wheeling people out those doors"
+            },
+            {
+              "from": "Rosa",
+              "text": "bed board's line just rings and rings. and if it's real? they've been moving flu patients all night. five of my six can't walk"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Follow the order. Move everyone downstairs.",
+              "next": "evac"
+            },
+            {
+              "text": "Nobody's picking up. It's him. Keep them in bed and stay at the desk.",
+              "next": "hall"
+            }
+          ]
+        },
+        "wait": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "called her. first thing she asked: \"how long has it been ringing?\" six minutes now"
+            },
+            {
+              "from": "Rosa",
+              "text": "she went quiet. then: \"he can't get past the fire doors unless a nurse walks him through. don't let him catch you alone.\""
+            },
+            {
+              "from": "Rosa",
+              "text": "then she got paged to a code in ICU. gone"
+            },
+            {
+              "from": "Jen",
+              "text": "what does that MEAN"
+            },
+            {
+              "from": "Rosa",
+              "text": "412 just went dark. 411 came on. now 410"
+            },
+            {
+              "from": "Jen",
+              "text": "he's pressing call buttons. on his way up the hall"
+            },
+            {
+              "from": "Rosa",
+              "text": "toward the desk. the fire doors are right behind me. I could be through them in five seconds"
+            },
+            {
+              "from": "Rosa",
+              "text": "but he'll pass all six rooms. Mr. Pruitt's in 406. he's 81, confused at night. he says yes to anything you ask him"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Stay at the desk with your patients. Say the line when he comes.",
+              "next": "hall"
+            },
+            {
+              "text": "Get through the fire doors. He can't follow you.",
+              "next": "redline"
+            }
+          ]
+        },
+        "evac": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "moving them"
+            },
+            {
+              "from": "Jen",
+              "text": "Rosa?"
+            },
+            {
+              "from": "Rosa",
+              "text": "five through the fire doors, parked by the elevators. went back for Mrs. Lindgren in 411. she's 94, can't stand"
+            },
+            {
+              "from": "Rosa",
+              "text": "Jen she's already out in the hall. in a wheelchair. I didn't put her there"
+            },
+            {
+              "from": "Rosa",
+              "text": "she says a nice man in a coat helped her up. he told her the nurse would take them both"
+            },
+            {
+              "from": "Jen",
+              "text": "where is he"
+            },
+            {
+              "from": "Rosa",
+              "text": "412's empty. but the doorway right behind her chair smells like aftershave and pine cleaner"
+            },
+            {
+              "from": "Rosa",
+              "text": "transport just called. they're holding the elevator for 4 West"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Push her through now. They're holding the elevator.",
+              "next": "discharged"
+            },
+            {
+              "text": "Don't touch that chair yet. Say the line first.",
+              "next": "right"
+            }
+          ]
+        },
+        "hall": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "staying at the desk"
+            },
+            {
+              "from": "Rosa",
+              "text": "call lights are coming on down the hall. one room at a time. toward me. 408. 407"
+            },
+            {
+              "from": "Rosa",
+              "text": "I can hear him now. hard leather soles on the tile. slow"
+            },
+            {
+              "from": "Jen",
+              "text": "you have the card?"
+            },
+            {
+              "from": "Rosa",
+              "text": "in my hand. but it says HIS doorway. he's not in his room anymore. what if it only works at 412"
+            },
+            {
+              "from": "Rosa",
+              "text": "402 is empty, right behind the desk. bed's made up. I could get in and pull up the sheet. he wants a nurse, not a patient"
+            },
+            {
+              "from": "Rosa",
+              "text": "403 just lit up. right across from the desk. the footsteps stopped"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Stay at the desk. Eyes down. Say it to that doorway.",
+              "next": "right"
+            },
+            {
+              "text": "Get in the bed in 402. Be a patient.",
+              "next": "admitted"
+            }
+          ]
+        },
+        "redline": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "through. doors shut behind me. there's a little wire-glass window in them"
+            },
+            {
+              "from": "Rosa",
+              "text": "the lights are still coming. 407. 406"
+            },
+            {
+              "from": "Rosa",
+              "text": "406 stayed on. he's in Mr. Pruitt's doorway"
+            },
+            {
+              "from": "Rosa",
+              "text": "I can hear Mr. Pruitt. \"evening, son\""
+            },
+            {
+              "from": "Jen",
+              "text": "Rosa if he asks him"
+            },
+            {
+              "from": "Rosa",
+              "text": "Denise said a NURSE has to walk him out. Mr. Pruitt's a patient. and if I go back in, I'm the only nurse on that hall"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Go back in. Get to 406 and say the line.",
+              "next": "right"
+            },
+            {
+              "text": "Stay behind the doors. He wants a nurse, not Mr. Pruitt.",
+              "next": "yes"
+            }
+          ]
+        },
+        "right": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "I said it to the doorway he was standing in. voice cracked, but I said it. \"someone will be right with you\""
+            },
+            {
+              "from": "Rosa",
+              "text": "the call lights went off. 412 last. then the bed in there creaked"
+            },
+            {
+              "from": "Jen",
+              "text": "is everyone ok?"
+            },
+            {
+              "from": "Rosa",
+              "text": "everyone's ok. they're keeping this wing open all flu season. I'm on nights"
+            },
+            {
+              "from": "Rosa",
+              "text": "7:05. walked past 412 on my way out. bed's made. coat on the chair. shoes by the door, side by side. like he's ready to go"
+            },
+            {
+              "from": "Rosa",
+              "text": "the whiteboard by his bed. YOUR NURSE TODAY IS. somebody filled it in"
+            },
+            {
+              "from": "Rosa",
+              "text": "Rosa"
+            }
+          ],
+          "ending": "Right With You"
+        },
+        "discharged": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "pushing"
+            },
+            {
+              "from": "Rosa",
+              "silence": 5
+            },
+            {
+              "from": "Rosa",
+              "text": "through the doors. it was so heavy, like pushing two. Jen there's a hand on mine. on the handle. cold"
+            },
+            {
+              "from": "Jen",
+              "text": "let go of the chair"
+            },
+            {
+              "from": "Rosa",
+              "text": "he says thank you, nurse"
+            },
+            {
+              "from": "Jen",
+              "text": "ROSA"
+            },
+            {
+              "from": "Rosa",
+              "text": "elevator's open. it isn't transport holding the door. white dress, little white cap. her name tag says Carol"
+            }
+          ],
+          "ending": "Discharged"
+        },
+        "admitted": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "in the bed. sheet up to my chin"
+            },
+            {
+              "from": "Rosa",
+              "silence": 5
+            },
+            {
+              "from": "Rosa",
+              "text": "he was in the doorway. then by the bed. he patted my hand. his hand is so cold"
+            },
+            {
+              "from": "Rosa",
+              "text": "Jen he said it. \"someone will be right with you\""
+            },
+            {
+              "from": "Jen",
+              "text": "GET UP"
+            },
+            {
+              "from": "Rosa",
+              "text": "it's ok. I'll wait"
+            },
+            {
+              "from": "Jen",
+              "text": "Rosa it's 7:15. day shift's there. are you out??"
+            },
+            {
+              "from": "Rosa",
+              "text": "not yet. someone will be right with me"
+            }
+          ],
+          "ending": "Admitted"
+        },
+        "yes": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "staying"
+            },
+            {
+              "from": "Rosa",
+              "text": "a man's voice. old. polite. \"are you my nurse?\""
+            },
+            {
+              "from": "Rosa",
+              "text": "and Mr. Pruitt. \"yes\""
+            },
+            {
+              "from": "Jen",
+              "text": "no no no"
+            },
+            {
+              "from": "Rosa",
+              "text": "406 went dark. slippers and hard shoes coming up the hall. toward the doors"
+            },
+            {
+              "from": "Rosa",
+              "text": "I got down on the floor. didn't look. the doors opened. then closed"
+            },
+            {
+              "from": "Jen",
+              "text": "Rosa??"
+            },
+            {
+              "from": "Rosa",
+              "text": "7:00. Mr. Pruitt's bed is made. his slippers are lined up by the fire doors"
+            },
+            {
+              "from": "Rosa",
+              "text": "they're keeping this wing open all flu season. twelve beds by tonight. half of them confused old people"
+            },
+            {
+              "from": "Rosa",
+              "text": "and now he knows he doesn't need a nurse. just somebody who says yes"
+            }
+          ],
+          "ending": "Somebody Said Yes"
+        }
+      },
+      "messages": [
+        {
+          "from": "Rosa",
+          "text": "Jen are you up"
+        },
+        {
+          "from": "Jen",
+          "text": "just got home from the bar. aren't you at work?"
+        },
+        {
+          "from": "Rosa",
+          "text": "the call light for room 412 just came on. nobody's been in 412 since 1991"
+        },
+        {
+          "from": "Rosa",
+          "text": "can't call. the whole hall's asleep and the walls are paper. they reopened this wing tonight for flu overflow. six patients, just me"
+        },
+        {
+          "from": "Jen",
+          "text": "so it's thirty year old wiring"
+        },
+        {
+          "from": "Rosa",
+          "text": "it's 3:10 on the dot. Denise, the night supervisor, said it when she gave me the keys. \"if 412 rings at 3:10, answer it.\" she laughed"
+        },
+        {
+          "from": "Rosa",
+          "text": "and there's a card taped inside the desk drawer. typewriter. \"Answer within five minutes. Stand in his doorway. Say: Someone will be right with you. He'll wait. They always wait for that.\""
+        },
+        {
+          "from": "Jen",
+          "text": "HIS doorway??"
+        },
+        {
+          "from": "Rosa",
+          "text": "Denise told the rest at handoff like a ghost story. a man died in 412 in 1974. coat and shoes on, sitting on the bed, waiting to go home. the night nurse said someone would be right with him. nobody came"
+        },
+        {
+          "from": "Rosa",
+          "text": "last line on the card:"
+        },
+        {
+          "from": "Rosa",
+          "text": "\"If he ever asks are you my nurse, never say yes.\""
+        },
+        {
+          "from": "Jen",
+          "text": "Rosa that's a campfire story"
+        },
+        {
+          "from": "Rosa",
+          "text": "3:13. still on. 412's at the dead end past all my patients"
+        },
+        {
+          "from": "Jen",
+          "text": "Do what the card says. Go answer it."
+        },
+        {
+          "from": "Rosa",
+          "text": "at his door. it's open a crack. dark in there. smells like aftershave and pine cleaner"
+        },
+        {
+          "from": "Rosa",
+          "text": "said it. the light went off. then the bed creaked. like somebody lying back down"
+        },
+        {
+          "from": "Rosa",
+          "text": "back at the desk. there's a logbook under the card. last entry, October '91:"
+        },
+        {
+          "from": "Rosa",
+          "text": "\"No answer, Carol at a code. 3:40 security saw Carol push an empty wheelchair out the fire doors. Not seen since.\""
+        },
+        {
+          "from": "Jen",
+          "text": "so he can't leave on his own. somebody has to take him out"
+        },
+        {
+          "from": "Rosa",
+          "text": "4:20. the unit printer just woke up. and 412's light is back on"
+        },
+        {
+          "from": "Rosa",
+          "text": "old carbon form. \"TRANSFER ALL 4 WEST PTS TO 3 EAST. NURSE TO ESCORT.\""
+        },
+        {
+          "from": "Jen",
+          "text": "that's him. he wants you wheeling people out those doors"
+        },
+        {
+          "from": "Rosa",
+          "text": "bed board's line just rings and rings. and if it's real? they've been moving flu patients all night. five of my six can't walk"
+        },
+        {
+          "from": "Jen",
+          "text": "Follow the order. Move everyone downstairs."
+        },
+        {
+          "from": "Rosa",
+          "text": "moving them"
+        },
+        {
+          "from": "Jen",
+          "text": "Rosa?"
+        },
+        {
+          "from": "Rosa",
+          "text": "five through the fire doors, parked by the elevators. went back for Mrs. Lindgren in 411. she's 94, can't stand"
+        },
+        {
+          "from": "Rosa",
+          "text": "Jen she's already out in the hall. in a wheelchair. I didn't put her there"
+        },
+        {
+          "from": "Rosa",
+          "text": "she says a nice man in a coat helped her up. he told her the nurse would take them both"
+        },
+        {
+          "from": "Jen",
+          "text": "where is he"
+        },
+        {
+          "from": "Rosa",
+          "text": "412's empty. but the doorway right behind her chair smells like aftershave and pine cleaner"
+        },
+        {
+          "from": "Rosa",
+          "text": "transport just called. they're holding the elevator for 4 West"
+        },
+        {
+          "from": "Jen",
+          "text": "Push her through now. They're holding the elevator."
+        },
+        {
+          "from": "Rosa",
+          "text": "pushing"
+        },
+        {
+          "from": "Rosa",
+          "silence": 5
+        },
+        {
+          "from": "Rosa",
+          "text": "through the doors. it was so heavy, like pushing two. Jen there's a hand on mine. on the handle. cold"
+        },
+        {
+          "from": "Jen",
+          "text": "let go of the chair"
+        },
+        {
+          "from": "Rosa",
+          "text": "he says thank you, nurse"
+        },
+        {
+          "from": "Jen",
+          "text": "ROSA"
+        },
+        {
+          "from": "Rosa",
+          "text": "elevator's open. it isn't transport holding the door. white dress, little white cap. her name tag says Carol"
+        }
+      ]
     }
-   },
-   "messages": [
-    {
-     "from": "Rosa",
-     "text": "Jen are you up"
-    },
-    {
-     "from": "Jen",
-     "text": "just got home from the bar. aren't you at work?"
-    },
-    {
-     "from": "Rosa",
-     "text": "the call light for room 412 just came on. nobody's been in 412 since 1991"
-    },
-    {
-     "from": "Rosa",
-     "text": "can't call. the whole hall's asleep and the walls are paper. they reopened this wing tonight for flu overflow. six patients, just me"
-    },
-    {
-     "from": "Jen",
-     "text": "so it's thirty year old wiring"
-    },
-    {
-     "from": "Rosa",
-     "text": "it's 3:10 on the dot. Denise, the night supervisor, said it when she gave me the keys. \"if 412 rings at 3:10, answer it.\" she laughed"
-    },
-    {
-     "from": "Rosa",
-     "text": "and there's a card taped inside the desk drawer. typewriter. \"Answer within five minutes. Stand in his doorway. Say: Someone will be right with you. He'll wait. They always wait for that.\""
-    },
-    {
-     "from": "Jen",
-     "text": "HIS doorway??"
-    },
-    {
-     "from": "Rosa",
-     "text": "Denise told the rest at handoff like a ghost story. a man died in 412 in 1974. coat and shoes on, sitting on the bed, waiting to go home. the night nurse said someone would be right with him. nobody came"
-    },
-    {
-     "from": "Rosa",
-     "text": "last line on the card:"
-    },
-    {
-     "from": "Rosa",
-     "text": "\"If he ever asks are you my nurse, never say yes.\""
-    },
-    {
-     "from": "Jen",
-     "text": "Rosa that's a campfire story"
-    },
-    {
-     "from": "Rosa",
-     "text": "3:13. still on. 412's at the dead end past all my patients"
-    },
-    {
-     "from": "Jen",
-     "text": "Do what the card says. Go answer it."
-    },
-    {
-     "from": "Rosa",
-     "text": "at his door. it's open a crack. dark in there. smells like aftershave and pine cleaner"
-    },
-    {
-     "from": "Rosa",
-     "text": "said it. the light went off. then the bed creaked. like somebody lying back down"
-    },
-    {
-     "from": "Rosa",
-     "text": "back at the desk. there's a logbook under the card. last entry, October '91:"
-    },
-    {
-     "from": "Rosa",
-     "text": "\"No answer, Carol at a code. 3:40 security saw Carol push an empty wheelchair out the fire doors. Not seen since.\""
-    },
-    {
-     "from": "Jen",
-     "text": "so he can't leave on his own. somebody has to take him out"
-    },
-    {
-     "from": "Rosa",
-     "text": "4:20. the unit printer just woke up. and 412's light is back on"
-    },
-    {
-     "from": "Rosa",
-     "text": "old carbon form. \"TRANSFER ALL 4 WEST PTS TO 3 EAST. NURSE TO ESCORT.\""
-    },
-    {
-     "from": "Jen",
-     "text": "that's him. he wants you wheeling people out those doors"
-    },
-    {
-     "from": "Rosa",
-     "text": "bed board's line just rings and rings. and if it's real? they've been moving flu patients all night. five of my six can't walk"
-    },
-    {
-     "from": "Jen",
-     "text": "Follow the order. Move everyone downstairs."
-    },
-    {
-     "from": "Rosa",
-     "text": "moving them"
-    },
-    {
-     "from": "Jen",
-     "text": "Rosa?"
-    },
-    {
-     "from": "Rosa",
-     "text": "five through the fire doors, parked by the elevators. went back for Mrs. Lindgren in 411. she's 94, can't stand"
-    },
-    {
-     "from": "Rosa",
-     "text": "Jen she's already out in the hall. in a wheelchair. I didn't put her there"
-    },
-    {
-     "from": "Rosa",
-     "text": "she says a nice man in a coat helped her up. he told her the nurse would take them both"
-    },
-    {
-     "from": "Jen",
-     "text": "where is he"
-    },
-    {
-     "from": "Rosa",
-     "text": "412's empty. but the doorway right behind her chair smells like aftershave and pine cleaner"
-    },
-    {
-     "from": "Rosa",
-     "text": "transport just called. they're holding the elevator for 4 West"
-    },
-    {
-     "from": "Jen",
-     "text": "Push her through now. They're holding the elevator."
-    },
-    {
-     "from": "Rosa",
-     "text": "pushing"
-    },
-    {
-     "from": "Rosa",
-     "text": "it's so heavy. like pushing two"
-    },
-    {
-     "from": "Rosa",
-     "text": "through the doors. Jen there's a hand on mine. on the handle. cold"
-    },
-    {
-     "from": "Jen",
-     "text": "let go of the chair"
-    },
-    {
-     "from": "Rosa",
-     "text": "he says thank you, nurse"
-    },
-    {
-     "from": "Jen",
-     "text": "ROSA"
-    },
-    {
-     "from": "Rosa",
-     "text": "elevator's open. it isn't transport holding the door. white dress, little white cap. her name tag says Carol"
-    }
-   ]
-  }
- ]
+  ]
 }

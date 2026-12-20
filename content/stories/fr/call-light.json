@@ -1,641 +1,641 @@
 {
- "id": "call-light",
- "title": "Sonnette d'appel",
- "author": "Wren Ashby",
- "genre": "horror",
- "fear": 4,
- "description": "Rosa est la seule infirmière d'une aile d'hôpital fermée depuis trente ans, rouverte ce soir à cause de l'afflux de grippes. À 3 h 10, le voyant d'appel de la chambre 412 s'allume. La chambre 412 est vide. Scotchée dans le tiroir du bureau, une carte tapée à la machine lui dit exactement quoi dire.",
- "interactive": true,
- "parts": [
-  {
-   "prologue": "L'hôpital St. Brendan's, à Erie en Pennsylvanie, a fermé sa vieille aile 4 Ouest en 1991 sans jamais dire pourquoi. Ce soir, la grippe a rempli tous les lits du dessous, alors la 4 Ouest rouvre : un couloir, six patients, une infirmière. Rosa est sortie de l'école d'infirmières il y a trois semaines. Sa colocataire Jen est barmaid et ne dort jamais avant quatre heures.",
-   "left": "Rosa",
-   "right": "Jen",
-   "wallpaper": [
-    "clock",
-    "clipboard",
-    "pill",
-    "door"
-   ],
-   "wallpaperEndings": {
-    "right": [
-     "hat",
-     "document"
-    ],
-    "discharged": [
-     "chair",
-     "cart"
-    ],
-    "admitted": [
-     "bandage",
-     "hourglass"
-    ],
-    "yes": [
-     "glasses",
-     "window"
-    ]
-   },
-   "start": "start",
-   "nodes": {
-    "start": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "Jen t'es réveillée"
-      },
-      {
-       "from": "Jen",
-       "text": "je viens de rentrer du bar. t'es pas au boulot ?"
-      },
-      {
-       "from": "Rosa",
-       "text": "le voyant de la chambre 412 vient de s'allumer. personne n'a mis les pieds en 412 depuis 1991"
-      },
-      {
-       "from": "Rosa",
-       "text": "je peux pas appeler. tout le couloir dort et les murs sont en papier. ils ont rouvert l'aile ce soir pour les grippés. six patients, juste moi"
-      },
-      {
-       "from": "Jen",
-       "text": "donc c'est du câblage vieux de trente ans"
-      },
-      {
-       "from": "Rosa",
-       "text": "il est 3 h 10 pile. Denise, la surveillante de nuit, l'a dit en me donnant les clés. \"si la 412 sonne à 3 h 10, allez-y.\" elle riait"
-      },
-      {
-       "from": "Rosa",
-       "text": "et il y a une carte scotchée dans le tiroir du bureau. tapée à la machine. \"Répondre dans les cinq minutes. Se tenir sur le seuil de sa chambre. Dire : Quelqu'un arrive tout de suite. Il attendra. Ils attendent toujours ça.\""
-      },
-      {
-       "from": "Jen",
-       "text": "SA chambre ??"
-      },
-      {
-       "from": "Rosa",
-       "text": "Denise a raconté le reste à la relève comme une histoire de fantômes. un homme est mort en 412 en 1974. manteau et chaussures aux pieds, assis sur le lit, il attendait de rentrer chez lui. l'infirmière de nuit lui avait dit que quelqu'un arrivait tout de suite. personne n'est venu"
-      },
-      {
-       "from": "Rosa",
-       "text": "dernière ligne de la carte :"
-      },
-      {
-       "from": "Rosa",
-       "text": "\"S'il vous demande un jour êtes-vous mon infirmière, ne dites jamais oui.\""
-      },
-      {
-       "from": "Jen",
-       "text": "Rosa c'est une histoire de feu de camp"
-      },
-      {
-       "from": "Rosa",
-       "text": "3 h 13. toujours allumé. la 412 est au fond du couloir, après tous mes patients"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Fais ce que dit la carte. Va répondre.",
-       "next": "answer"
-      },
-      {
-       "text": "N'y va pas seule. Reste au bureau et appelle Denise.",
-       "next": "wait"
-      }
-     ]
-    },
-    "answer": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "devant sa porte. elle est entrouverte. noir là-dedans. ça sent l'after-shave et le produit au pin"
-      },
-      {
-       "from": "Rosa",
-       "text": "je l'ai dit. le voyant s'est éteint. puis le lit a grincé. comme si quelqu'un se recouchait"
-      },
-      {
-       "from": "Rosa",
-       "text": "retour au bureau. il y a un registre sous la carte. dernière entrée, octobre '91 :"
-      },
-      {
-       "from": "Rosa",
-       "text": "\"Pas de réponse, Carol en code. 3 h 40, la sécurité a vu Carol pousser un fauteuil roulant vide par les portes coupe-feu. Pas revue depuis.\""
-      },
-      {
-       "from": "Jen",
-       "text": "donc il peut pas partir tout seul. il faut que quelqu'un l'emmène"
-      },
-      {
-       "from": "Rosa",
-       "text": "4 h 20. l'imprimante du service vient de se réveiller. et le voyant de la 412 est rallumé"
-      },
-      {
-       "from": "Rosa",
-       "text": "vieux formulaire carbone. \"TRANSFÉRER TOUS LES PATIENTS DE 4 OUEST EN 3 EST. INFIRMIÈRE EN ACCOMPAGNEMENT.\""
-      },
-      {
-       "from": "Jen",
-       "text": "c'est lui. il veut que tu fasses sortir des gens par ces portes"
-      },
-      {
-       "from": "Rosa",
-       "text": "la ligne de la gestion des lits sonne et sonne. et si c'est vrai ? ils transfèrent des grippés toute la nuit. cinq de mes six ne peuvent pas marcher"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Suivre l'ordre. Descendre tout le monde.",
-       "next": "evac"
-      },
-      {
-       "text": "Personne ne décroche. C'est lui. Les garder au lit et rester au bureau.",
-       "next": "hall"
-      }
-     ]
-    },
-    "wait": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "je l'appelle. elle a décroché. première question : \"depuis combien de temps ça sonne ?\" six minutes maintenant"
-      },
-      {
-       "from": "Rosa",
-       "text": "elle s'est tue. puis : \"il ne peut pas passer les portes coupe-feu si une infirmière ne l'accompagne pas. ne te laisse pas surprendre seule par lui.\""
-      },
-      {
-       "from": "Rosa",
-       "text": "puis elle a été appelée pour un code en réa. partie"
-      },
-      {
-       "from": "Jen",
-       "text": "ça veut dire QUOI"
-      },
-      {
-       "from": "Rosa",
-       "text": "la 412 vient de s'éteindre. la 411 s'allume. maintenant la 410"
-      },
-      {
-       "from": "Jen",
-       "text": "il appuie sur les boutons d'appel. il remonte le couloir"
-      },
-      {
-       "from": "Rosa",
-       "text": "vers le bureau. les portes coupe-feu sont juste derrière moi. je pourrais les passer en cinq secondes"
-      },
-      {
-       "from": "Rosa",
-       "text": "mais il va passer devant les six chambres. M. Pruitt est en 406. il a 81 ans, il est confus la nuit. il dit oui à tout ce qu'on lui demande"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Rester au bureau avec tes patients. Dire la phrase quand il arrive.",
-       "next": "hall"
-      },
-      {
-       "text": "Passer les portes coupe-feu. Il ne peut pas te suivre.",
-       "next": "redline"
-      }
-     ]
-    },
-    "evac": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "je les déplace"
-      },
-      {
-       "from": "Jen",
-       "text": "Rosa ?"
-      },
-      {
-       "from": "Rosa",
-       "text": "cinq passés par les portes coupe-feu, garés près des ascenseurs. retournée chercher Mme Lindgren en 411. elle a 94 ans, elle ne tient pas debout"
-      },
-      {
-       "from": "Rosa",
-       "text": "Jen elle est déjà dans le couloir. en fauteuil roulant. c'est pas moi qui l'y ai mise"
-      },
-      {
-       "from": "Rosa",
-       "text": "elle dit qu'un monsieur gentil en manteau l'a aidée à se lever. il lui a dit que l'infirmière les emmènerait tous les deux"
-      },
-      {
-       "from": "Jen",
-       "text": "il est où"
-      },
-      {
-       "from": "Rosa",
-       "text": "la 412 est vide. mais le seuil juste derrière son fauteuil sent l'after-shave et le produit au pin"
-      },
-      {
-       "from": "Rosa",
-       "text": "le transport vient d'appeler. ils retiennent l'ascenseur pour la 4 Ouest"
-      }
-     ],
-     "choices": [
-      {
-       "text": "La pousser maintenant. Ils retiennent l'ascenseur.",
-       "next": "discharged"
-      },
-      {
-       "text": "Ne touche pas encore à ce fauteuil. Dis d'abord la phrase.",
-       "next": "right"
-      }
-     ]
-    },
-    "hall": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "je reste au bureau"
-      },
-      {
-       "from": "Rosa",
-       "text": "les voyants s'allument dans le couloir. une chambre après l'autre. vers moi. 408. 407"
-      },
-      {
-       "from": "Rosa",
-       "text": "je l'entends maintenant. des semelles de cuir dur sur le carrelage. lentement"
-      },
-      {
-       "from": "Jen",
-       "text": "t'as la carte ?"
-      },
-      {
-       "from": "Rosa",
-       "text": "dans ma main. mais elle dit SA chambre. il n'est plus dans sa chambre. et si ça marchait que devant la 412"
-      },
-      {
-       "from": "Rosa",
-       "text": "la 402 est vide, juste derrière le bureau. le lit est fait. je pourrais me glisser dedans et remonter le drap. lui veut une infirmière, pas une patiente"
-      },
-      {
-       "from": "Rosa",
-       "text": "la 403 vient de s'allumer. juste en face du bureau. les pas se sont arrêtés"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Rester au bureau. Les yeux baissés. Dire la phrase à cette porte.",
-       "next": "right"
-      },
-      {
-       "text": "Te mettre dans le lit de la 402. Faire la patiente.",
-       "next": "admitted"
-      }
-     ]
-    },
-    "redline": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "passée. portes refermées derrière moi. il y a une petite vitre armée dedans"
-      },
-      {
-       "from": "Rosa",
-       "text": "les voyants continuent. 407. 406"
-      },
-      {
-       "from": "Rosa",
-       "text": "la 406 est restée allumée. il est sur le seuil de M. Pruitt"
-      },
-      {
-       "from": "Rosa",
-       "text": "j'entends M. Pruitt. \"bonsoir, mon garçon\""
-      },
-      {
-       "from": "Jen",
-       "text": "Rosa s'il lui demande"
-      },
-      {
-       "from": "Rosa",
-       "text": "Denise a dit qu'une INFIRMIÈRE doit l'accompagner dehors. M. Pruitt est un patient. et si je rentre, je suis la seule infirmière de ce couloir"
-      }
-     ],
-     "choices": [
-      {
-       "text": "Retourner. Aller à la 406 et dire la phrase.",
-       "next": "right"
-      },
-      {
-       "text": "Rester derrière les portes. Il veut une infirmière, pas M. Pruitt.",
-       "next": "yes"
-      }
-     ]
-    },
-    "right": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "je l'ai dit au seuil où il se tenait. la voix cassée, mais je l'ai dit. \"quelqu'un arrive tout de suite\""
-      },
-      {
-       "from": "Rosa",
-       "text": "les voyants se sont éteints. la 412 en dernier. puis le lit a grincé là-dedans"
-      },
-      {
-       "from": "Jen",
-       "text": "tout le monde va bien ?"
-      },
-      {
-       "from": "Rosa",
-       "text": "tout le monde va bien. ils gardent l'aile ouverte toute la saison de la grippe. je suis de nuit"
-      },
-      {
-       "from": "Rosa",
-       "text": "7 h 05. passée devant la 412 en partant. lit fait. manteau sur la chaise. chaussures près de la porte, côte à côte. comme s'il était prêt à partir"
-      },
-      {
-       "from": "Rosa",
-       "text": "le tableau blanc près de son lit. VOTRE INFIRMIÈRE AUJOURD'HUI. quelqu'un l'a rempli"
-      },
-      {
-       "from": "Rosa",
-       "text": "Rosa"
-      }
-     ],
-     "ending": "Tout de suite"
-    },
-    "discharged": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "je pousse"
-      },
-      {
-       "from": "Rosa",
-       "text": "c'est tellement lourd. comme si j'en poussais deux"
-      },
-      {
-       "from": "Rosa",
-       "text": "les portes passées. Jen il y a une main sur la mienne. sur la poignée. froide"
-      },
-      {
-       "from": "Jen",
-       "text": "lâche le fauteuil"
-      },
-      {
-       "from": "Rosa",
-       "text": "il dit merci, mademoiselle l'infirmière"
-      },
-      {
-       "from": "Jen",
-       "text": "ROSA"
-      },
-      {
-       "from": "Rosa",
-       "text": "l'ascenseur est ouvert. c'est pas le transport qui retient la porte. robe blanche, petite coiffe blanche. son badge dit Carol"
-      }
-     ],
-     "ending": "Sortie"
-    },
-    "admitted": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "dans le lit. drap jusqu'au menton"
-      },
-      {
-       "from": "Rosa",
-       "text": "il est sur le seuil"
-      },
-      {
-       "from": "Rosa",
-       "text": "il est près du lit. il m'a tapoté la main. sa main est tellement froide"
-      },
-      {
-       "from": "Rosa",
-       "text": "Jen il l'a dit. \"quelqu'un arrive tout de suite\""
-      },
-      {
-       "from": "Jen",
-       "text": "LÈVE-TOI"
-      },
-      {
-       "from": "Rosa",
-       "text": "c'est bon. j'attendrai"
-      },
-      {
-       "from": "Jen",
-       "text": "Rosa il est 7 h 15. l'équipe de jour est là. t'es sortie ??"
-      },
-      {
-       "from": "Rosa",
-       "text": "pas encore. quelqu'un arrive tout de suite pour moi"
-      }
-     ],
-     "ending": "Admise"
-    },
-    "yes": {
-     "messages": [
-      {
-       "from": "Rosa",
-       "text": "je reste"
-      },
-      {
-       "from": "Rosa",
-       "text": "une voix d'homme. vieille. polie. \"êtes-vous mon infirmière ?\""
-      },
-      {
-       "from": "Rosa",
-       "text": "et M. Pruitt. \"oui\""
-      },
-      {
-       "from": "Jen",
-       "text": "non non non"
-      },
-      {
-       "from": "Rosa",
-       "text": "la 406 s'est éteinte. des pantoufles et des chaussures dures remontent le couloir. vers les portes"
-      },
-      {
-       "from": "Rosa",
-       "text": "je me suis allongée par terre. j'ai pas regardé. les portes se sont ouvertes. puis refermées"
-      },
-      {
-       "from": "Jen",
-       "text": "Rosa ??"
-      },
-      {
-       "from": "Rosa",
-       "text": "7 h 00. le lit de M. Pruitt est fait. ses pantoufles sont alignées près des portes coupe-feu"
-      },
-      {
-       "from": "Rosa",
-       "text": "ils gardent l'aile ouverte toute la saison de la grippe. douze lits d'ici ce soir. la moitié de vieux confus"
-      },
-      {
-       "from": "Rosa",
-       "text": "et maintenant il sait qu'il n'a pas besoin d'une infirmière. juste de quelqu'un qui dit oui"
-      }
-     ],
-     "ending": "Quelqu'un a dit oui"
+  "id": "call-light",
+  "title": "Sonnette d'appel",
+  "author": "Wren Ashby",
+  "genre": "horror",
+  "fear": 4,
+  "description": "Rosa est la seule infirmière d'une aile d'hôpital fermée depuis trente ans, rouverte ce soir à cause de l'afflux de grippes. À 3 h 10, le voyant d'appel de la chambre 412 s'allume. La chambre 412 est vide. Scotchée dans le tiroir du bureau, une carte tapée à la machine lui dit exactement quoi dire.",
+  "interactive": true,
+  "parts": [
+    {
+      "prologue": "L'hôpital St. Brendan's, à Erie en Pennsylvanie, a fermé sa vieille aile 4 Ouest en 1991 sans jamais dire pourquoi. Ce soir, la grippe a rempli tous les lits du dessous, alors la 4 Ouest rouvre : un couloir, six patients, une infirmière. Rosa est sortie de l'école d'infirmières il y a trois semaines. Sa colocataire Jen est barmaid et ne dort jamais avant quatre heures.",
+      "left": "Rosa",
+      "right": "Jen",
+      "wallpaper": [
+        "clock",
+        "clipboard",
+        "pill",
+        "door"
+      ],
+      "wallpaperEndings": {
+        "right": [
+          "hat",
+          "document"
+        ],
+        "discharged": [
+          "chair",
+          "cart"
+        ],
+        "admitted": [
+          "bandage",
+          "hourglass"
+        ],
+        "yes": [
+          "glasses",
+          "window"
+        ]
+      },
+      "start": "start",
+      "nodes": {
+        "start": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "Jen t'es réveillée"
+            },
+            {
+              "from": "Jen",
+              "text": "je viens de rentrer du bar. t'es pas au boulot ?"
+            },
+            {
+              "from": "Rosa",
+              "text": "le voyant de la chambre 412 vient de s'allumer. personne n'a mis les pieds en 412 depuis 1991"
+            },
+            {
+              "from": "Rosa",
+              "text": "je peux pas appeler. tout le couloir dort et les murs sont en papier. ils ont rouvert l'aile ce soir pour les grippés. six patients, juste moi"
+            },
+            {
+              "from": "Jen",
+              "text": "donc c'est du câblage vieux de trente ans"
+            },
+            {
+              "from": "Rosa",
+              "text": "il est 3 h 10 pile. Denise, la surveillante de nuit, l'a dit en me donnant les clés. \"si la 412 sonne à 3 h 10, allez-y.\" elle riait"
+            },
+            {
+              "from": "Rosa",
+              "text": "et il y a une carte scotchée dans le tiroir du bureau. tapée à la machine. \"Répondre dans les cinq minutes. Se tenir sur le seuil de sa chambre. Dire : Quelqu'un arrive tout de suite. Il attendra. Ils attendent toujours ça.\""
+            },
+            {
+              "from": "Jen",
+              "text": "SA chambre ??"
+            },
+            {
+              "from": "Rosa",
+              "text": "Denise a raconté le reste à la relève comme une histoire de fantômes. un homme est mort en 412 en 1974. manteau et chaussures aux pieds, assis sur le lit, il attendait de rentrer chez lui. l'infirmière de nuit lui avait dit que quelqu'un arrivait tout de suite. personne n'est venu"
+            },
+            {
+              "from": "Rosa",
+              "text": "dernière ligne de la carte :"
+            },
+            {
+              "from": "Rosa",
+              "text": "\"S'il vous demande un jour êtes-vous mon infirmière, ne dites jamais oui.\""
+            },
+            {
+              "from": "Jen",
+              "text": "Rosa c'est une histoire de feu de camp"
+            },
+            {
+              "from": "Rosa",
+              "text": "3 h 13. toujours allumé. la 412 est au fond du couloir, après tous mes patients"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Fais ce que dit la carte. Va répondre.",
+              "next": "answer"
+            },
+            {
+              "text": "N'y va pas seule. Reste au bureau et appelle Denise.",
+              "next": "wait"
+            }
+          ]
+        },
+        "answer": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "devant sa porte. elle est entrouverte. noir là-dedans. ça sent l'after-shave et le produit au pin"
+            },
+            {
+              "from": "Rosa",
+              "text": "je l'ai dit. le voyant s'est éteint. puis le lit a grincé. comme si quelqu'un se recouchait"
+            },
+            {
+              "from": "Rosa",
+              "text": "retour au bureau. il y a un registre sous la carte. dernière entrée, octobre '91 :"
+            },
+            {
+              "from": "Rosa",
+              "text": "\"Pas de réponse, Carol en code. 3 h 40, la sécurité a vu Carol pousser un fauteuil roulant vide par les portes coupe-feu. Pas revue depuis.\""
+            },
+            {
+              "from": "Jen",
+              "text": "donc il peut pas partir tout seul. il faut que quelqu'un l'emmène"
+            },
+            {
+              "from": "Rosa",
+              "text": "4 h 20. l'imprimante du service vient de se réveiller. et le voyant de la 412 est rallumé"
+            },
+            {
+              "from": "Rosa",
+              "text": "vieux formulaire carbone. \"TRANSFÉRER TOUS LES PATIENTS DE 4 OUEST EN 3 EST. INFIRMIÈRE EN ACCOMPAGNEMENT.\""
+            },
+            {
+              "from": "Jen",
+              "text": "c'est lui. il veut que tu fasses sortir des gens par ces portes"
+            },
+            {
+              "from": "Rosa",
+              "text": "la ligne de la gestion des lits sonne et sonne. et si c'est vrai ? ils transfèrent des grippés toute la nuit. cinq de mes six ne peuvent pas marcher"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Suivre l'ordre. Descendre tout le monde.",
+              "next": "evac"
+            },
+            {
+              "text": "Personne ne décroche. C'est lui. Les garder au lit et rester au bureau.",
+              "next": "hall"
+            }
+          ]
+        },
+        "wait": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "je l'ai appelée. première question : \"depuis combien de temps ça sonne ?\" six minutes maintenant"
+            },
+            {
+              "from": "Rosa",
+              "text": "elle s'est tue. puis : \"il ne peut pas passer les portes coupe-feu si une infirmière ne l'accompagne pas. ne te laisse pas surprendre seule par lui.\""
+            },
+            {
+              "from": "Rosa",
+              "text": "puis elle a été appelée pour un code en réa. partie"
+            },
+            {
+              "from": "Jen",
+              "text": "ça veut dire QUOI"
+            },
+            {
+              "from": "Rosa",
+              "text": "la 412 vient de s'éteindre. la 411 s'allume. maintenant la 410"
+            },
+            {
+              "from": "Jen",
+              "text": "il appuie sur les boutons d'appel. il remonte le couloir"
+            },
+            {
+              "from": "Rosa",
+              "text": "vers le bureau. les portes coupe-feu sont juste derrière moi. je pourrais les passer en cinq secondes"
+            },
+            {
+              "from": "Rosa",
+              "text": "mais il va passer devant les six chambres. M. Pruitt est en 406. il a 81 ans, il est confus la nuit. il dit oui à tout ce qu'on lui demande"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Rester au bureau avec tes patients. Dire la phrase quand il arrive.",
+              "next": "hall"
+            },
+            {
+              "text": "Passer les portes coupe-feu. Il ne peut pas te suivre.",
+              "next": "redline"
+            }
+          ]
+        },
+        "evac": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "je les déplace"
+            },
+            {
+              "from": "Jen",
+              "text": "Rosa ?"
+            },
+            {
+              "from": "Rosa",
+              "text": "cinq passés par les portes coupe-feu, garés près des ascenseurs. retournée chercher Mme Lindgren en 411. elle a 94 ans, elle ne tient pas debout"
+            },
+            {
+              "from": "Rosa",
+              "text": "Jen elle est déjà dans le couloir. en fauteuil roulant. c'est pas moi qui l'y ai mise"
+            },
+            {
+              "from": "Rosa",
+              "text": "elle dit qu'un monsieur gentil en manteau l'a aidée à se lever. il lui a dit que l'infirmière les emmènerait tous les deux"
+            },
+            {
+              "from": "Jen",
+              "text": "il est où"
+            },
+            {
+              "from": "Rosa",
+              "text": "la 412 est vide. mais le seuil juste derrière son fauteuil sent l'after-shave et le produit au pin"
+            },
+            {
+              "from": "Rosa",
+              "text": "le transport vient d'appeler. ils retiennent l'ascenseur pour la 4 Ouest"
+            }
+          ],
+          "choices": [
+            {
+              "text": "La pousser maintenant. Ils retiennent l'ascenseur.",
+              "next": "discharged"
+            },
+            {
+              "text": "Ne touche pas encore à ce fauteuil. Dis d'abord la phrase.",
+              "next": "right"
+            }
+          ]
+        },
+        "hall": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "je reste au bureau"
+            },
+            {
+              "from": "Rosa",
+              "text": "les voyants s'allument dans le couloir. une chambre après l'autre. vers moi. 408. 407"
+            },
+            {
+              "from": "Rosa",
+              "text": "je l'entends maintenant. des semelles de cuir dur sur le carrelage. lentement"
+            },
+            {
+              "from": "Jen",
+              "text": "t'as la carte ?"
+            },
+            {
+              "from": "Rosa",
+              "text": "dans ma main. mais elle dit SA chambre. il n'est plus dans sa chambre. et si ça marchait que devant la 412"
+            },
+            {
+              "from": "Rosa",
+              "text": "la 402 est vide, juste derrière le bureau. le lit est fait. je pourrais me glisser dedans et remonter le drap. lui veut une infirmière, pas une patiente"
+            },
+            {
+              "from": "Rosa",
+              "text": "la 403 vient de s'allumer. juste en face du bureau. les pas se sont arrêtés"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Rester au bureau. Les yeux baissés. Dire la phrase à cette porte.",
+              "next": "right"
+            },
+            {
+              "text": "Te mettre dans le lit de la 402. Faire la patiente.",
+              "next": "admitted"
+            }
+          ]
+        },
+        "redline": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "passée. portes refermées derrière moi. il y a une petite vitre armée dedans"
+            },
+            {
+              "from": "Rosa",
+              "text": "les voyants continuent. 407. 406"
+            },
+            {
+              "from": "Rosa",
+              "text": "la 406 est restée allumée. il est sur le seuil de M. Pruitt"
+            },
+            {
+              "from": "Rosa",
+              "text": "j'entends M. Pruitt. \"bonsoir, mon garçon\""
+            },
+            {
+              "from": "Jen",
+              "text": "Rosa s'il lui demande"
+            },
+            {
+              "from": "Rosa",
+              "text": "Denise a dit qu'une INFIRMIÈRE doit l'accompagner dehors. M. Pruitt est un patient. et si je rentre, je suis la seule infirmière de ce couloir"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Retourner. Aller à la 406 et dire la phrase.",
+              "next": "right"
+            },
+            {
+              "text": "Rester derrière les portes. Il veut une infirmière, pas M. Pruitt.",
+              "next": "yes"
+            }
+          ]
+        },
+        "right": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "je l'ai dit au seuil où il se tenait. la voix cassée, mais je l'ai dit. \"quelqu'un arrive tout de suite\""
+            },
+            {
+              "from": "Rosa",
+              "text": "les voyants se sont éteints. la 412 en dernier. puis le lit a grincé là-dedans"
+            },
+            {
+              "from": "Jen",
+              "text": "tout le monde va bien ?"
+            },
+            {
+              "from": "Rosa",
+              "text": "tout le monde va bien. ils gardent l'aile ouverte toute la saison de la grippe. je suis de nuit"
+            },
+            {
+              "from": "Rosa",
+              "text": "7 h 05. passée devant la 412 en partant. lit fait. manteau sur la chaise. chaussures près de la porte, côte à côte. comme s'il était prêt à partir"
+            },
+            {
+              "from": "Rosa",
+              "text": "le tableau blanc près de son lit. VOTRE INFIRMIÈRE AUJOURD'HUI. quelqu'un l'a rempli"
+            },
+            {
+              "from": "Rosa",
+              "text": "Rosa"
+            }
+          ],
+          "ending": "Tout de suite"
+        },
+        "discharged": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "je pousse"
+            },
+            {
+              "from": "Rosa",
+              "silence": 5
+            },
+            {
+              "from": "Rosa",
+              "text": "les portes passées. c'était tellement lourd, comme si j'en poussais deux. Jen il y a une main sur la mienne. sur la poignée. froide"
+            },
+            {
+              "from": "Jen",
+              "text": "lâche le fauteuil"
+            },
+            {
+              "from": "Rosa",
+              "text": "il dit merci, mademoiselle l'infirmière"
+            },
+            {
+              "from": "Jen",
+              "text": "ROSA"
+            },
+            {
+              "from": "Rosa",
+              "text": "l'ascenseur est ouvert. c'est pas le transport qui retient la porte. robe blanche, petite coiffe blanche. son badge dit Carol"
+            }
+          ],
+          "ending": "Sortie"
+        },
+        "admitted": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "dans le lit. drap jusqu'au menton"
+            },
+            {
+              "from": "Rosa",
+              "silence": 5
+            },
+            {
+              "from": "Rosa",
+              "text": "il était sur le seuil. puis près du lit. il m'a tapoté la main. sa main est tellement froide"
+            },
+            {
+              "from": "Rosa",
+              "text": "Jen il l'a dit. \"quelqu'un arrive tout de suite\""
+            },
+            {
+              "from": "Jen",
+              "text": "LÈVE-TOI"
+            },
+            {
+              "from": "Rosa",
+              "text": "c'est bon. j'attendrai"
+            },
+            {
+              "from": "Jen",
+              "text": "Rosa il est 7 h 15. l'équipe de jour est là. t'es sortie ??"
+            },
+            {
+              "from": "Rosa",
+              "text": "pas encore. quelqu'un arrive tout de suite pour moi"
+            }
+          ],
+          "ending": "Admise"
+        },
+        "yes": {
+          "messages": [
+            {
+              "from": "Rosa",
+              "text": "je reste"
+            },
+            {
+              "from": "Rosa",
+              "text": "une voix d'homme. vieille. polie. \"êtes-vous mon infirmière ?\""
+            },
+            {
+              "from": "Rosa",
+              "text": "et M. Pruitt. \"oui\""
+            },
+            {
+              "from": "Jen",
+              "text": "non non non"
+            },
+            {
+              "from": "Rosa",
+              "text": "la 406 s'est éteinte. des pantoufles et des chaussures dures remontent le couloir. vers les portes"
+            },
+            {
+              "from": "Rosa",
+              "text": "je me suis allongée par terre. j'ai pas regardé. les portes se sont ouvertes. puis refermées"
+            },
+            {
+              "from": "Jen",
+              "text": "Rosa ??"
+            },
+            {
+              "from": "Rosa",
+              "text": "7 h 00. le lit de M. Pruitt est fait. ses pantoufles sont alignées près des portes coupe-feu"
+            },
+            {
+              "from": "Rosa",
+              "text": "ils gardent l'aile ouverte toute la saison de la grippe. douze lits d'ici ce soir. la moitié de vieux confus"
+            },
+            {
+              "from": "Rosa",
+              "text": "et maintenant il sait qu'il n'a pas besoin d'une infirmière. juste de quelqu'un qui dit oui"
+            }
+          ],
+          "ending": "Quelqu'un a dit oui"
+        }
+      },
+      "messages": [
+        {
+          "from": "Rosa",
+          "text": "Jen t'es réveillée"
+        },
+        {
+          "from": "Jen",
+          "text": "je viens de rentrer du bar. t'es pas au boulot ?"
+        },
+        {
+          "from": "Rosa",
+          "text": "le voyant de la chambre 412 vient de s'allumer. personne n'a mis les pieds en 412 depuis 1991"
+        },
+        {
+          "from": "Rosa",
+          "text": "je peux pas appeler. tout le couloir dort et les murs sont en papier. ils ont rouvert l'aile ce soir pour les grippés. six patients, juste moi"
+        },
+        {
+          "from": "Jen",
+          "text": "donc c'est du câblage vieux de trente ans"
+        },
+        {
+          "from": "Rosa",
+          "text": "il est 3 h 10 pile. Denise, la surveillante de nuit, l'a dit en me donnant les clés. \"si la 412 sonne à 3 h 10, allez-y.\" elle riait"
+        },
+        {
+          "from": "Rosa",
+          "text": "et il y a une carte scotchée dans le tiroir du bureau. tapée à la machine. \"Répondre dans les cinq minutes. Se tenir sur le seuil de sa chambre. Dire : Quelqu'un arrive tout de suite. Il attendra. Ils attendent toujours ça.\""
+        },
+        {
+          "from": "Jen",
+          "text": "SA chambre ??"
+        },
+        {
+          "from": "Rosa",
+          "text": "Denise a raconté le reste à la relève comme une histoire de fantômes. un homme est mort en 412 en 1974. manteau et chaussures aux pieds, assis sur le lit, il attendait de rentrer chez lui. l'infirmière de nuit lui avait dit que quelqu'un arrivait tout de suite. personne n'est venu"
+        },
+        {
+          "from": "Rosa",
+          "text": "dernière ligne de la carte :"
+        },
+        {
+          "from": "Rosa",
+          "text": "\"S'il vous demande un jour êtes-vous mon infirmière, ne dites jamais oui.\""
+        },
+        {
+          "from": "Jen",
+          "text": "Rosa c'est une histoire de feu de camp"
+        },
+        {
+          "from": "Rosa",
+          "text": "3 h 13. toujours allumé. la 412 est au fond du couloir, après tous mes patients"
+        },
+        {
+          "from": "Jen",
+          "text": "Fais ce que dit la carte. Va répondre."
+        },
+        {
+          "from": "Rosa",
+          "text": "devant sa porte. elle est entrouverte. noir là-dedans. ça sent l'after-shave et le produit au pin"
+        },
+        {
+          "from": "Rosa",
+          "text": "je l'ai dit. le voyant s'est éteint. puis le lit a grincé. comme si quelqu'un se recouchait"
+        },
+        {
+          "from": "Rosa",
+          "text": "retour au bureau. il y a un registre sous la carte. dernière entrée, octobre '91 :"
+        },
+        {
+          "from": "Rosa",
+          "text": "\"Pas de réponse, Carol en code. 3 h 40, la sécurité a vu Carol pousser un fauteuil roulant vide par les portes coupe-feu. Pas revue depuis.\""
+        },
+        {
+          "from": "Jen",
+          "text": "donc il peut pas partir tout seul. il faut que quelqu'un l'emmène"
+        },
+        {
+          "from": "Rosa",
+          "text": "4 h 20. l'imprimante du service vient de se réveiller. et le voyant de la 412 est rallumé"
+        },
+        {
+          "from": "Rosa",
+          "text": "vieux formulaire carbone. \"TRANSFÉRER TOUS LES PATIENTS DE 4 OUEST EN 3 EST. INFIRMIÈRE EN ACCOMPAGNEMENT.\""
+        },
+        {
+          "from": "Jen",
+          "text": "c'est lui. il veut que tu fasses sortir des gens par ces portes"
+        },
+        {
+          "from": "Rosa",
+          "text": "la ligne de la gestion des lits sonne et sonne. et si c'est vrai ? ils transfèrent des grippés toute la nuit. cinq de mes six ne peuvent pas marcher"
+        },
+        {
+          "from": "Jen",
+          "text": "Suivre l'ordre. Descendre tout le monde."
+        },
+        {
+          "from": "Rosa",
+          "text": "je les déplace"
+        },
+        {
+          "from": "Jen",
+          "text": "Rosa ?"
+        },
+        {
+          "from": "Rosa",
+          "text": "cinq passés par les portes coupe-feu, garés près des ascenseurs. retournée chercher Mme Lindgren en 411. elle a 94 ans, elle ne tient pas debout"
+        },
+        {
+          "from": "Rosa",
+          "text": "Jen elle est déjà dans le couloir. en fauteuil roulant. c'est pas moi qui l'y ai mise"
+        },
+        {
+          "from": "Rosa",
+          "text": "elle dit qu'un monsieur gentil en manteau l'a aidée à se lever. il lui a dit que l'infirmière les emmènerait tous les deux"
+        },
+        {
+          "from": "Jen",
+          "text": "il est où"
+        },
+        {
+          "from": "Rosa",
+          "text": "la 412 est vide. mais le seuil juste derrière son fauteuil sent l'after-shave et le produit au pin"
+        },
+        {
+          "from": "Rosa",
+          "text": "le transport vient d'appeler. ils retiennent l'ascenseur pour la 4 Ouest"
+        },
+        {
+          "from": "Jen",
+          "text": "La pousser maintenant. Ils retiennent l'ascenseur."
+        },
+        {
+          "from": "Rosa",
+          "text": "je pousse"
+        },
+        {
+          "from": "Rosa",
+          "silence": 5
+        },
+        {
+          "from": "Rosa",
+          "text": "les portes passées. c'était tellement lourd, comme si j'en poussais deux. Jen il y a une main sur la mienne. sur la poignée. froide"
+        },
+        {
+          "from": "Jen",
+          "text": "lâche le fauteuil"
+        },
+        {
+          "from": "Rosa",
+          "text": "il dit merci, mademoiselle l'infirmière"
+        },
+        {
+          "from": "Jen",
+          "text": "ROSA"
+        },
+        {
+          "from": "Rosa",
+          "text": "l'ascenseur est ouvert. c'est pas le transport qui retient la porte. robe blanche, petite coiffe blanche. son badge dit Carol"
+        }
+      ]
     }
-   },
-   "messages": [
-    {
-     "from": "Rosa",
-     "text": "Jen t'es réveillée"
-    },
-    {
-     "from": "Jen",
-     "text": "je viens de rentrer du bar. t'es pas au boulot ?"
-    },
-    {
-     "from": "Rosa",
-     "text": "le voyant de la chambre 412 vient de s'allumer. personne n'a mis les pieds en 412 depuis 1991"
-    },
-    {
-     "from": "Rosa",
-     "text": "je peux pas appeler. tout le couloir dort et les murs sont en papier. ils ont rouvert l'aile ce soir pour les grippés. six patients, juste moi"
-    },
-    {
-     "from": "Jen",
-     "text": "donc c'est du câblage vieux de trente ans"
-    },
-    {
-     "from": "Rosa",
-     "text": "il est 3 h 10 pile. Denise, la surveillante de nuit, l'a dit en me donnant les clés. \"si la 412 sonne à 3 h 10, allez-y.\" elle riait"
-    },
-    {
-     "from": "Rosa",
-     "text": "et il y a une carte scotchée dans le tiroir du bureau. tapée à la machine. \"Répondre dans les cinq minutes. Se tenir sur le seuil de sa chambre. Dire : Quelqu'un arrive tout de suite. Il attendra. Ils attendent toujours ça.\""
-    },
-    {
-     "from": "Jen",
-     "text": "SA chambre ??"
-    },
-    {
-     "from": "Rosa",
-     "text": "Denise a raconté le reste à la relève comme une histoire de fantômes. un homme est mort en 412 en 1974. manteau et chaussures aux pieds, assis sur le lit, il attendait de rentrer chez lui. l'infirmière de nuit lui avait dit que quelqu'un arrivait tout de suite. personne n'est venu"
-    },
-    {
-     "from": "Rosa",
-     "text": "dernière ligne de la carte :"
-    },
-    {
-     "from": "Rosa",
-     "text": "\"S'il vous demande un jour êtes-vous mon infirmière, ne dites jamais oui.\""
-    },
-    {
-     "from": "Jen",
-     "text": "Rosa c'est une histoire de feu de camp"
-    },
-    {
-     "from": "Rosa",
-     "text": "3 h 13. toujours allumé. la 412 est au fond du couloir, après tous mes patients"
-    },
-    {
-     "from": "Jen",
-     "text": "Fais ce que dit la carte. Va répondre."
-    },
-    {
-     "from": "Rosa",
-     "text": "devant sa porte. elle est entrouverte. noir là-dedans. ça sent l'after-shave et le produit au pin"
-    },
-    {
-     "from": "Rosa",
-     "text": "je l'ai dit. le voyant s'est éteint. puis le lit a grincé. comme si quelqu'un se recouchait"
-    },
-    {
-     "from": "Rosa",
-     "text": "retour au bureau. il y a un registre sous la carte. dernière entrée, octobre '91 :"
-    },
-    {
-     "from": "Rosa",
-     "text": "\"Pas de réponse, Carol en code. 3 h 40, la sécurité a vu Carol pousser un fauteuil roulant vide par les portes coupe-feu. Pas revue depuis.\""
-    },
-    {
-     "from": "Jen",
-     "text": "donc il peut pas partir tout seul. il faut que quelqu'un l'emmène"
-    },
-    {
-     "from": "Rosa",
-     "text": "4 h 20. l'imprimante du service vient de se réveiller. et le voyant de la 412 est rallumé"
-    },
-    {
-     "from": "Rosa",
-     "text": "vieux formulaire carbone. \"TRANSFÉRER TOUS LES PATIENTS DE 4 OUEST EN 3 EST. INFIRMIÈRE EN ACCOMPAGNEMENT.\""
-    },
-    {
-     "from": "Jen",
-     "text": "c'est lui. il veut que tu fasses sortir des gens par ces portes"
-    },
-    {
-     "from": "Rosa",
-     "text": "la ligne de la gestion des lits sonne et sonne. et si c'est vrai ? ils transfèrent des grippés toute la nuit. cinq de mes six ne peuvent pas marcher"
-    },
-    {
-     "from": "Jen",
-     "text": "Suivre l'ordre. Descendre tout le monde."
-    },
-    {
-     "from": "Rosa",
-     "text": "je les déplace"
-    },
-    {
-     "from": "Jen",
-     "text": "Rosa ?"
-    },
-    {
-     "from": "Rosa",
-     "text": "cinq passés par les portes coupe-feu, garés près des ascenseurs. retournée chercher Mme Lindgren en 411. elle a 94 ans, elle ne tient pas debout"
-    },
-    {
-     "from": "Rosa",
-     "text": "Jen elle est déjà dans le couloir. en fauteuil roulant. c'est pas moi qui l'y ai mise"
-    },
-    {
-     "from": "Rosa",
-     "text": "elle dit qu'un monsieur gentil en manteau l'a aidée à se lever. il lui a dit que l'infirmière les emmènerait tous les deux"
-    },
-    {
-     "from": "Jen",
-     "text": "il est où"
-    },
-    {
-     "from": "Rosa",
-     "text": "la 412 est vide. mais le seuil juste derrière son fauteuil sent l'after-shave et le produit au pin"
-    },
-    {
-     "from": "Rosa",
-     "text": "le transport vient d'appeler. ils retiennent l'ascenseur pour la 4 Ouest"
-    },
-    {
-     "from": "Jen",
-     "text": "La pousser maintenant. Ils retiennent l'ascenseur."
-    },
-    {
-     "from": "Rosa",
-     "text": "je pousse"
-    },
-    {
-     "from": "Rosa",
-     "text": "c'est tellement lourd. comme si j'en poussais deux"
-    },
-    {
-     "from": "Rosa",
-     "text": "les portes passées. Jen il y a une main sur la mienne. sur la poignée. froide"
-    },
-    {
-     "from": "Jen",
-     "text": "lâche le fauteuil"
-    },
-    {
-     "from": "Rosa",
-     "text": "il dit merci, mademoiselle l'infirmière"
-    },
-    {
-     "from": "Jen",
-     "text": "ROSA"
-    },
-    {
-     "from": "Rosa",
-     "text": "l'ascenseur est ouvert. c'est pas le transport qui retient la porte. robe blanche, petite coiffe blanche. son badge dit Carol"
-    }
-   ]
-  }
- ]
+  ]
 }

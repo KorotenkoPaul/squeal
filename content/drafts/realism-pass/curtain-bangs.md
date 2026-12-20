@@ -1,0 +1,18 @@
+# curtain-bangs — realism pass (2026-12-20)
+
+Rule: nobody texts while doing something more urgent (STORY_NOTES.md, 2026-12-19).
+
+6 changed messages. Same message count per node; same changes in de/fr/es/ru; flattened `messages` updated.
+
+- **back [1]** (Lacey): "doing it by feel. crackle, cut. crackle, cut. my hands are shaking" → "ok. phone on the sink. doing it by feel"
+- **pull [5]** (Lacey): "they're walking me round the field. like her. it's a big field, once round is ten minutes, then the torch. mrs ostler's just holding my elbow. the knife's in my other hand, and the house is right there. the bathroom locks" → "they're walking me round the field. like her. once round is ten minutes, then the torch. mrs ostler's got my elbow. the knife's in my pocket. the house is right there. the bathroom locks"
+- **last_sheaf [1]** (Lacey): "in. door locked. sawing at it with the knife. it's like cutting rope" → "in. locked. cutting"
+- **last_sheaf [2]** (Lacey): "they didn't run after me. they walked. the whole town. I can hear them on the stairs. mrs ostler's still humming" → "they walked after me. the whole town. on the stairs now"
+- **last_sheaf [6]** (Lacey): "half the back's done. there's smoke coming under the door. tom's holding the torch right outside. he says "it doesn't hurt, lacey. it's warm."" → "half the back's done. smoke under the door. tom's right outside with the torch"
+- **last_sheaf [8]** (Lacey): "dina my roots. the inch I had. it's going gold. it's coming back faster than the knife" → "dina my roots are going gold. faster than the knife"
+
+Why:
+
+- back: she was narrating "crackle, cut" while cutting with both hands by feel; now she puts the phone down first.
+- pull: physical contradiction (elbow held + knife in the other hand + typing); the knife is in her pocket now, and the line is shorter.
+- last_sheaf: she is cutting her own hair with a knife against the clock; the long narrated lines became short bursts between cuts (the hands-free moments). Mrs Ostler's quote through the door stays: Lacey is just passing on what she hears.
