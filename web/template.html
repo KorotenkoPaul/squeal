@@ -4094,6 +4094,13 @@ function wallBring(chat, cfg, seed, vis, now, box) {
   return inEnd;
 }
 const wallRun = () => { if (!WALL.raf) WALL.raf = requestAnimationFrame(wallTick); };
+/* #293: a chat that is leaving (←, or swiped away) while its doodles still fly in: they stay where they are and go with it.
+   Their landing (each one moved by hand every frame, new ones made as their turn came, then the plain wallpaper swapped
+   in) carried on under the chat's own way out — in Safari at 320 px one frame of 130–370 ms. Nothing else changes: the
+   doodles are faint and the chat is gone 0.3 s later */
+function wallHold(chat) {
+  if (!chat || WALL.chat !== chat) return;
+  cancelAnimationFrame(WALL.raf); WALL.raf = 0; WALL.swapTok = null; }
 /* show a part's doodles in a chat (a fresh chat, or the same story's chat after a part switch) */
 function wallTo(chat, { cfg, seed, vis, intro, prevIntro, same, box }) {
   if (!wallItems(cfg, seed).length) return;
@@ -4420,15 +4427,19 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
   /* back: same as the swipe: the chat slides away right and you land where you opened the story */
   /* leaving the chat (back, swipe, another part): the message being typed or recorded is dropped */
   let rec = null;
-  scr._stop = () => { scr._carry?.(); if (scr._paid) { scr._paid = false; store.set("taps", freeTaps() + 1); } clearTimeout(timer); clearInterval(rec); if (scr._leaving) clearTimeout(PART_T); if (scr._leaving) { clearTimeout(idleT); if (LIVE_CHAT === scr) LIVE_CHAT = null; }   /* (#263: a chat that has closed is let go — its 10 s "idle" timer and the app's note of "the chat on screen" kept the last one in memory) */ if (nowPlaying) { nowPlaying(); nowPlaying = null; } };   // and a playing voice note stops
+  scr._stop = () => { scr._carry?.(); if (scr._leaving) wallHold(scr.querySelector(".chat")); if (scr._paid) { scr._paid = false; store.set("taps", freeTaps() + 1); } clearTimeout(timer); clearInterval(rec); if (scr._leaving) clearTimeout(PART_T); if (scr._leaving) { clearTimeout(idleT); if (LIVE_CHAT === scr) LIVE_CHAT = null; }   /* (#263: a chat that has closed is let go — its 10 s "idle" timer and the app's note of "the chat on screen" kept the last one in memory) */ if (nowPlaying) { nowPlaying(); nowPlaying = null; } };   // and a playing voice note stops
   scr.querySelector("#back").onclick = e => { closeTapAt(e);
-    scr._leaving = true; scr._stop(); scr.style.pointerEvents = "none";   // on its way out it takes no touches: a card tapped meanwhile opens (2026-11-10)
     /* the story page under this chat — taken now: a page opened meanwhile (a card tapped while the chat slides away)
        is not the one to close (2026-11-10) */
-    const sh = liveSheet(); if (sh) { sh.style.visibility = "hidden"; sh._leaving = true; }
+    const sh = liveSheet();
+    /* #293: where the chat goes (D: the card) is measured before anything changes — measured after the flying cover was
+       taken away and the page hidden, it made the phone style the whole app again in the tap itself */
+    const anim = !!scr.animate && !reduce(), home = anim && uiVar().open === "D" ? chatHomeTo(sh) : null;
+    scr._leaving = true; scr._stop(); scr.style.pointerEvents = "none";   // on its way out it takes no touches: a card tapped meanwhile opens (2026-11-10)
+    if (sh) { sh.style.visibility = "hidden"; sh._leaving = true; }
     const finish = () => { scr.remove(); syncBars(); if (sh?.isConnected) { if (liveSheet()) sh.remove(); else { sh.style.visibility = ""; closeSheet(sh, true); } } };   // a new page already open: the old one just goes
-    if (!scr.animate || reduce()) return finish();
-    if (uiVar().open === "D" && chatHome(scr, sh, finish)) return;    // Motion 8, D: back into the card it all came from
+    if (!anim) return finish();
+    if (home && chatHome(scr, home, finish)) return;                 // Motion 8, D: back into the card it all came from
     scr.animate([{ transform: "none" }, { transform: "translateX(100%)" }], { duration: 300, easing: M_MOVE, fill: "forwards" }).onfinish = finish;
   };
   /* part switch: tap a number, or drag the disc along the numbers; it follows the finger and on letting
@@ -5109,7 +5120,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
        frames with the CPU 4x slower while the chat was still coming in. */
     let Y0 = null, was = -1, moved = false;
     const heard = () => { if (log.scrollTop !== was) moved = true; }; log.addEventListener("scroll", heard, { passive: true });
-    const more = () => { if (!scr.isConnected || !anchor?.isConnected) return log.removeEventListener("scroll", heard);
+    const more = () => { if (!scr.isConnected || scr._leaving || !anchor?.isConnected) return log.removeEventListener("scroll", heard);   // (#293: not for a chat on its way out)
       if (pend <= 0) return log.removeEventListener("scroll", heard);
       if (Y0 == null || moved) { Y0 = at(); moved = false; }                  // (scrolled meanwhile — by the reader, or by the chat for a new message: from where it is now)
       /* #255: a dozen a frame only once the chat's own messages have slid in — while they slide (0.4–0.8 s: the doodles land
@@ -5183,15 +5194,20 @@ function chatCarry(scr) {
 }
 /* …and back (D, ←): the chat shrinks into the card the page grew from, as the page itself does on ✕ (0.3 s, faded over
    its last 45 %). No card in sight: it slides away as before. */
-function chatHome(scr, sh, finish) {
-  scr._carry?.();
+/* (#293) what it needs is read first, by the caller, before the tap changes anything: null = no card in sight */
+function chatHomeTo(sh) {
   const o = sh?._origin && document.body.contains(sh._origin) ? sh._origin.getBoundingClientRect() : null, full = appRect(), W = full.width, H = full.height;
-  if (!o || o.width <= 40 || o.bottom <= 0 || o.top >= H) return false;
+  if (!o || o.width <= 40 || o.bottom <= 0 || o.top >= H) return null;
   const k = Math.min(1, o.width / W);
+  return { to: `translate(${o.left - full.left}px, ${o.top}px) scale(${k})`, clip: `inset(0px 0px ${Math.max(0, H - o.height / k)}px 0px round ${Math.round(cornerOf(sh._origin) / k)}px)` };
+}
+function chatHome(scr, home, finish) {
+  scr._carry?.();
+  if (!home) return false;
   scr.getAnimations().forEach(a => a.cancel());
   scr.style.transformOrigin = "0 0";
   scr.animate([{ transform: "translate(0px, 0px) scale(1)", clipPath: "inset(0px 0px 0px 0px round 0px)", opacity: 1 }, { opacity: 1, offset: .55 },
-    { transform: `translate(${o.left - full.left}px, ${o.top}px) scale(${k})`, clipPath: `inset(0px 0px ${Math.max(0, H - o.height / k)}px 0px round ${Math.round(cornerOf(sh._origin) / k)}px)`, opacity: 0 }],
+    { transform: home.to, clipPath: home.clip, opacity: 0 }],
     { duration: 300, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }).onfinish = finish;
   setTimeout(() => scr.isConnected && finish(), 500);
   return true;

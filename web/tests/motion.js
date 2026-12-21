@@ -41,6 +41,8 @@
 //   carry        (Motion 8, "open" D) the page's cover flies into the chat's round picture (only shrinks, only comes
 //                nearer, lands on it, never a frame without one of them); ← shrinks the chat into the card; ← mid-flight
 //                leaves nothing behind; a swipe slides as before; reduced motion: at once
+//   cut short    (BUGS 293) ← while the chat still opens (A and D): the doodles hold still under the leaving chat (they
+//                kept landing, Safari 320: one 130–370 ms frame); nothing is left behind
 //   part progress (Motion 8, "prog") off by default; A a line under the chat header, B a ring round the picture; only grows
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
@@ -709,6 +711,34 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     st = await r.p.evaluate(() => ({ n: document.querySelectorAll('.carry').length, a: document.querySelector('.screen')?.getAnimations().length }));
     if (st.n || st.a) bad(name, `reduced motion: the cover still flies (${JSON.stringify(st)})`);
     await done(r, name); };
+
+  /* BUGS 293 (critic's carry.js, Safari 320): ← while the chat's opening still ran gave one frame of 130–370 ms (A and D).
+     The doodles' landing carried on under the chat's way out — every doodle moved by hand each frame, new ones made, then
+     the plain wallpaper swapped in — and in D the card was measured after the tap had already changed the page. Now a
+     chat on its way out holds its doodles still and the card is measured first. Counted, not timed: the doodle layer
+     must not change once ← is tapped (the old build changed it 100+ times in 0.25 s); the frames are noted (CPU 4x) */
+  tests['cut short: ← during the opening stops the opening\'s own work (doodles hold still), nothing left behind'] = async () => { const name = 'cut short';
+    for (const v of ['A', 'D']) for (const wait of [60, 160, 300]) { const t = await open({ size: SMALL, ls: { ui: { open: v } } });
+      const cdp = await t.ctx.newCDPSession(t.p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+      const id = await t.p.evaluate(() => { const s = STORIES.find(s => { const e = s.episodes[0]; return wallItems(e.wallpaperEndings ? { common: e.wallpaper, endings: e.wallpaperEndings } : e.wallpaper, s.id + ':0').length > 8 && document.getElementById('t-' + s.id); });
+        document.getElementById('t-' + s.id).scrollIntoView({ block: 'center' }); return s.id; }); await sleep(500);
+      await t.tapEl('#t-' + id); await sleep(1000); await t.tapEl('#pv-read'); await sleep(wait);
+      const before = await t.p.evaluate(() => { const fx = document.querySelector('.screen .wpfx'), ch = document.querySelector('.screen .chat'); window.__mut = 0; window.__armed = false;
+        addEventListener('click', e => { if (e.target.closest?.('#back')) { window.__mut = 0; window.__armed = true; } }, true);   // (counted from the ← itself: before it the doodles move, as they should)
+        if (fx) { window.__mo = new MutationObserver(l => { if (window.__armed) window.__mut += l.length; }); window.__mo.observe(fx, { childList: true, subtree: true, attributes: true }); window.__mo.observe(ch, { attributes: true, attributeFilter: ['style'] }); }
+        window.__fr = []; let l = performance.now(); window.__on = true; const g = n => { if (!window.__on) return; window.__fr.push(n - l); l = n; requestAnimationFrame(g); }; requestAnimationFrame(g);
+        return { n: fx ? fx.children.length : -1, moving: WALL.raf !== 0 }; });
+      await t.p.evaluate(() => document.querySelector('.screen #back').click()); await sleep(250);   // (a click, not a touch: in A the button is still sliding in, and a touch lands where it stood a moment before)
+      const mid = await t.p.evaluate(() => { const r = window.__armed ? window.__mut : -1; window.__mo?.disconnect(); return r; });
+      await sleep(900);
+      const end = await t.p.evaluate(() => { window.__on = false; return { left: document.querySelectorAll('.screen, .sheet, .carry, .wpfx').length, hid: [...document.querySelectorAll('[data-id]')].filter(e => getComputedStyle(e).visibility === 'hidden').length, fr: Math.round(Math.max(...window.__fr.slice(1, 12))) }; });
+      const tag = `${v}, ← ${wait} ms after Read (${id})`;
+      if (before.n < 0 || !before.moving) bad(name, `${tag}: the doodles were not landing when ← came (${JSON.stringify(before)}) — the test does not test`);
+      else if (mid < 0) bad(name, `${tag}: ← was not taken`);
+      else if (mid > 0) bad(name, `${tag}: the doodles kept landing under the leaving chat (${mid} changes in 0.25 s)`);
+      if (end.left || end.hid) bad(name, `${tag}: left ${JSON.stringify(end)}`);
+      notes.push(`cut short ${tag}: ${before.n} doodles, ${mid} changes after ←, longest frame ${end.fr} ms (CPU 4x)`);
+      await done(t, name); } };
 
   tests['part progress: the line under the chat header (A) and the ring (B) follow the reading; off by default'] = async () => { const name = 'part progress';
     for (const v of ['0', 'A', 'B']) { const t = await open({ ls: { ui: { prog: v } } });
