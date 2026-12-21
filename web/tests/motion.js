@@ -56,6 +56,12 @@
 //   typing       (Motion 10) the typing dots: 1.35 s beat, 0.17 s apart, rest at first while the bubble arrives
 //   launch       (Motion 10) the first paint: the home page's top and its first cards come up in order, row by row;
 //                only transform/opacity; then nothing is left marked; reduced motion: the fade only
+//   scrolled up  (Motion 11) scrolled up to reread: a reply that comes by itself does not move the view; a "↓" with a
+//                count rises above the panel; tapped, the chat glides down to its end and it goes; a tap reading on comes down
+//   run corner   (Motion 11) a bubble joining a run: the corner above changes in the frame the new one shows, never animated
+//   sent         (Motion 11) A: the picked draft turns into the sent bubble by opacity and a small 0.96 → 1 nod
+//   breathe      (Motion 11) "Tap to continue" breathes 3.2 s down to 0.5; a tap brings it back without a snap
+//   knock        (Motion 11) a knock moves the resting doodles as a layer of their own — no background animation
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -976,6 +982,114 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       const end = await p.evaluate(() => ({ rv: document.querySelector('.app').classList.contains('reveal'), m: document.querySelectorAll('.tile.rv').length }));
       if (end.rv || end.m) bad(name, `after the launch: ${JSON.stringify(end)}`);
       errs.forEach(e => bad(name, e)); await ctx.close(); } };
+
+  /* ---- Motion 11 ---- */
+  const toChoice = (p, id = 'two-knocks') => p.evaluate(id => { const s = STORIES.find(x => x.id === id), e = s.episodes[0];
+    localStorage.setItem('squeal:p:' + id, JSON.stringify({ ep: 0, pos: [e.nodes[e.start].messages.length], path: [e.start], v: s.v })); openStory(id, 0); }, id);
+  const gapOf = () => { const l = document.querySelector('#layer .screen .log'); return l ? l.scrollHeight - l.clientHeight - l.scrollTop : null; };
+  tests['scrolled up: what comes by itself does not pull the view down — a "↓" with a count does; tapped, it glides down'] = async () => { const name = 'scrolled up';
+    const t = await open(), { p } = t; await toChoice(p); await sleep(2600);
+    await t.tapEl('#layer .log > .draft'); await sleep(120);   // the other side answers by itself, 1 s on
+    await t.drag(t.W / 2, t.H * .3, t.W / 2, t.H * .72, 10); await sleep(80);
+    const g0 = await p.evaluate(gapOf);
+    if (!(g0 > 150)) { bad(name, `the drag did not scroll up (${g0})`); return done(t, name); }
+    await p.evaluate(g => { window.__g = new Function('return (' + g + ')()'); }, gapOf.toString());
+    await p.evaluate(() => __watch(() => ({ g: __g(), top: document.querySelector('#layer .log').scrollTop, pill: document.querySelector('#layer .newpill')?.classList.contains('on') || false, n: document.querySelector('#layer .newpill b')?.textContent || '' })));
+    await sleep(2600);
+    let f = await p.evaluate(() => __stop());
+    const moved = Math.max(...f.map(x => Math.abs(x.top - f[0].top)));
+    if (moved > 2) bad(name, `the reply came and the view moved ${Math.round(moved)} px (the reader had scrolled up ${Math.round(g0)} px)`);
+    const last = f.at(-1);
+    if (!last.pill) bad(name, 'no "↓" button after the reply came out of sight');
+    else if (!(+last.n >= 1)) bad(name, `the "↓" has no count (${JSON.stringify(last.n)})`);
+    /* it rises (transform), never in one frame */
+    const st = await p.evaluate(() => { const e = document.querySelector('#layer .newpill'); if (!e) return null; const r = e.getBoundingClientRect(), f = document.querySelector('#layer .foot').getBoundingClientRect();
+      return { bottom: r.bottom, footTop: f.top, right: r.right, w: r.width }; });
+    if (st && !(st.bottom <= st.footTop - 4 && st.bottom >= st.footTop - 30 && st.right <= t.W - 8)) bad(name, `the "↓" is not just above the panel at the right (${JSON.stringify(st)})`);
+    /* tapped: glides down frame by frame, the button goes */
+    await p.evaluate(() => __watch(() => __g())); await t.tapEl('#layer .newpill'); await sleep(800);
+    f = await p.evaluate(() => __stop());
+    const steps = f.slice(1).map((g, k) => f[k] - g), mid = f.filter(g => g > 4 && g < f[0] - 4).length;
+    if (f.at(-1) > 2) bad(name, `the "↓" tapped: the chat stops ${Math.round(f.at(-1))} px short of its end`);
+    if (mid < 4) bad(name, `the "↓" tapped: the chat jumps down (${mid} frames between)`);
+    if (steps.some(d => d < -1)) bad(name, 'the "↓" tapped: the chat goes back up on the way');
+    if (await p.evaluate(() => document.querySelector('#layer .newpill')?.classList.contains('on'))) bad(name, 'the "↓" stays after the chat came down');
+    /* read on: a tap that reads on brings the chat down by itself (and scrolling down by hand takes the button away) */
+    await sleep(1500); await t.drag(t.W / 2, t.H * .3, t.W / 2, t.H * .72, 10); await sleep(1200);
+    const tapNow = await p.evaluate(() => !document.querySelector('#layer .log > .draft') && !!document.querySelector('#layer .foot .cont'));
+    if (tapNow) { await t.tap(t.W / 2, t.H * .45); await sleep(900); const g = await p.evaluate(gapOf); if (g > 2) bad(name, `a tap that reads on, while scrolled up: the chat stays ${Math.round(g)} px up`); }
+    await done(t, name); };
+
+  tests['run corner: a bubble joining a run — the one above loses its pointed corner in the frame the new one shows; no corner is animated'] = async () => { const name = 'run corner';
+    const t = await open(), { p } = t; await p.evaluate(() => openStory('drop-line', 0)); await sleep(1500);
+    await p.evaluate(() => __watch(() => { const l = document.querySelector('#layer .log'); if (!l) return null;
+      const anims = document.getAnimations().filter(a => { const k = a.effect?.getKeyframes?.() || []; return a.transitionProperty?.includes('radius') || k.some(x => Object.keys(x).some(y => /Radius/.test(y))); }).map(a => a.transitionProperty || 'anim').join();
+      const kids = [...l.children].filter(e => e.matches('.msg, .typing'));
+      const out = kids.map(e => ({ more: e.classList.contains('more'), op: +getComputedStyle(e).opacity, j: e.classList.contains('joined') }));
+      return { anims, out }; }));
+    for (let k = 0; k < 8; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(700); }
+    const f = (await p.evaluate(() => __stop())).filter(Boolean);
+    const ra = [...new Set(f.map(x => x.anims).filter(Boolean))];
+    if (ra.length) bad(name, `a corner is animated: ${ra.join(' | ')}`);
+    /* for every frame: a bubble marked "more" while the bubble after it (of its run) is not yet seen */
+    let early = 0; for (const x of f) for (let k = 0; k + 1 < x.out.length; k++) if (x.out[k].more && x.out[k + 1].j && x.out[k + 1].op < .01) early++;
+    if (early) bad(name, `the corner above changed ${early} frame(s) before the new bubble was seen`);
+    if (!f.some(x => x.out.some(o => o.more))) bad(name, 'no run joined in this reading (the check saw nothing)');
+    await done(t, name); };
+
+  tests['sent: A — the picked draft becomes the sent bubble by opacity and a small nod; only transform/opacity move'] = async () => { const name = 'sent';
+    const t = await open(), { p } = t; await toChoice(p); await sleep(2600);
+    await p.evaluate(() => { document.querySelector('#layer .log > .draft').id = 'picked'; });
+    await p.evaluate(() => __watch(() => { const d = document.getElementById('picked'); if (!d) return null;
+      const props = [...new Set(d.getAnimations().flatMap(a => a.transitionProperty ? [a.transitionProperty] : a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => !['offset', 'easing', 'composite', 'computedOffset'].includes(k));
+      const fl = d.querySelector('.dfill'), r = d.getBoundingClientRect();
+      return { props, fill: fl ? +getComputedStyle(fl).opacity : null, cls: d.className, x: r.left, y: r.top, w: r.width, h: r.height, sc: r.width / (d.offsetWidth || 1) }; }));
+    await t.tapEl('#picked'); await sleep(900);
+    const f = (await p.evaluate(() => __stop())).filter(Boolean);
+    const props = [...new Set(f.flatMap(x => x.props))].filter(x => !['transform', 'opacity', 'scale', 'translate'].includes(x));
+    if (props.length) bad(name, `the picked draft animates ${props.join()}`);
+    const fills = f.map(x => x.fill).filter(x => x != null), mid = fills.filter(o => o > .05 && o < .95).length;
+    if (mid < 3) bad(name, `the sent colour does not fade in (${mid} frames between)`);
+    const sc = f.map(x => x.sc), lo = Math.min(...sc);
+    if (!(lo < .985 && lo > .94)) bad(name, `no small nod (smallest ${lo.toFixed(3)}; 0.94–0.985 expected)`);
+    const end = f.at(-1); if (!/\bmsg\b/.test(end.cls) || /sent-in|draft/.test(end.cls) || end.fill != null) bad(name, `it does not end as a plain sent bubble (${end.cls})`);
+    await done(t, name); };
+
+  tests['breathe: "Tap to continue" breathes calmly (3.2 s, to 0.5) and a tap brings it back without a snap'] = async () => { const name = 'breathe';
+    const t = await open(), { p } = t; await p.evaluate(() => openStory('nobodys-home', 0)); await sleep(1500);
+    await t.tap(t.W / 2, t.H * .45); await sleep(900);
+    const an = await p.evaluate(() => { const f = document.querySelector('#layer .foot'); f.classList.add('idle'); const a = f.querySelector('.cont').getAnimations()[0]; return a ? a.effect.getTiming().duration : null; });
+    if (an !== 3200) bad(name, `a breath lasts ${an} ms (3200 expected)`);
+    await sleep(1550);
+    const low = await p.evaluate(() => +getComputedStyle(document.querySelector('#layer .foot .cont')).opacity);
+    if (!(low < .6 && low > .45)) bad(name, `mid-breath it is at ${low} (about 0.5 expected)`);
+    await p.evaluate(() => __watch(() => { const c = document.querySelector('#layer .foot .cont'); return c ? +getComputedStyle(c).opacity : null; }));
+    await t.tap(t.W / 2, t.H * .45); await sleep(1200);
+    const f = (await p.evaluate(() => __stop())).filter(x => x != null);
+    let snap = 0; for (let k = 1; k < f.length; k++) snap = Math.max(snap, Math.abs(f[k] - f[k - 1]));
+    if (snap > .15) bad(name, `a tap snaps it by ${snap.toFixed(2)} in one frame`);
+    if (Math.abs(f.at(-1) - .9) > .02) bad(name, `after the tap it stands at ${f.at(-1)} (0.9 expected)`);
+    await done(t, name); };
+
+  tests['knock: the resting doodles twitch as a layer that only moves (no background animation), then all is as before'] = async () => { const name = 'knock';
+    const { execFileSync } = require('child_process'), path = require('path');
+    const story = JSON.parse(execFileSync('python3', [path.join(__dirname, '..', 'build.py'), '--check', path.join(__dirname, 'fixtures', 'phone-tricks.json')], { encoding: 'utf8' }));
+    const t = await open(), { p } = t;
+    await p.evaluate(story => { const like = STORIES.find(s => s.id === 'two-knocks'); STORIES.push({ ...story, v: 'fx', cover: like.cover, tint: like.tint }); openStory('fx-phone-tricks', 0); }, story); await sleep(2400);
+    for (let k = 0; k < 2; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(1100); }
+    const bg0 = await p.evaluate(() => document.querySelector('#layer .chat').style.backgroundImage);
+    await p.evaluate(() => __watch(() => { const c = document.querySelector('#layer .chat'), l = c.querySelector(':scope > .wpknock');
+      const props = [...new Set(document.getAnimations().flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => /background/i.test(k));
+      return { props, lay: !!l, ty: l ? new DOMMatrix(getComputedStyle(l).translate === 'none' ? 'none' : 'translate(' + getComputedStyle(l).translate.split(' ').map(v => v || '0px').join(',') + ')').m42 : 0, hid: getComputedStyle(c).backgroundImage === 'none' }; }));
+    await t.tap(t.W / 2, t.H * .45); await sleep(1300);
+    const f = await p.evaluate(() => __stop());
+    const bp = [...new Set(f.flatMap(x => x.props))]; if (bp.length) bad(name, `a knock animates ${bp.join()}`);
+    const lay = f.filter(x => x.lay); if (lay.length < 6) bad(name, `the doodles' layer is there ${lay.length} frames`);
+    if (lay.some(x => !x.hid)) bad(name, 'the chat\'s own doodles show under the layer (twice)');
+    if (!lay.some(x => x.ty > 1)) bad(name, 'the layer does not move');
+    const end = await p.evaluate(() => { const c = document.querySelector('#layer .chat'); return { lay: !!c.querySelector('.wpknock'), k: c.classList.contains('knocking'), bg: c.style.backgroundImage }; });
+    if (end.lay || end.k || end.bg !== bg0 || !bg0 || bg0 === 'none') bad(name, `after the knock: ${JSON.stringify({ ...end, bg: end.bg === bg0 ? 'same' : 'changed', bg0: bg0 ? bg0.slice(0, 20) : bg0 })}`);
+    await done(t, name); };
 
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }

@@ -322,6 +322,10 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 /* A: in the conversation, on the right; 8 px apart (3 + 5), 12 px below the last message */
 .log > .draft { align-self: flex-end; margin-top: 5px; } .log > .draft.lead { margin-top: 9px; }
 .cont.two { display: grid; text-align: center; } .cont.two > * { grid-area: 1 / 1; } .cont.two > :last-child { visibility: hidden; }
+/* Motion 11: A's picked draft turning into the sent bubble — its glass look for 0.24 s more, the sent colour (already in the
+   sent bubble's shape: the pointed corner) fading in over it, under the words. Only opacity moves. */
+.msg.me.sent-in { position: relative; isolation: isolate; background: rgba(106,75,184,.16); box-shadow: inset 0 0 0 1.5px rgba(155,127,240,.7); border-bottom-right-radius: 18px; }
+.msg.me.sent-in > .dfill { position: absolute; inset: 0; z-index: -1; border-radius: inherit; border-bottom-right-radius: 5px; background: var(--me); pointer-events: none; }
 /* B: in the panel, right-aligned, 8 px apart, as wide as they will be in the chat */
 .foot.ans-b { align-items: flex-end; }
 .foot.ans-b .ask { align-self: stretch; }
@@ -711,6 +715,9 @@ img.broke { display: none; }
 .chat.doodles { background-repeat: repeat; background-size: 280px 280px; }
 .chat { isolation: isolate; }
 .wpfx { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+/* Motion 11: a knock — the resting doodles lent to a layer of their own that only moves (see knock()) */
+.wpknock { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-repeat: repeat; background-size: 280px 280px; will-change: transform; }
+.chat.knocking { background-image: none !important; }
 .wpfx .wpi { position: absolute; left: 0; top: 0; will-change: transform; }
 .wpfx .wpi svg { display: block; }
 .chat > .wp-ghost { position: absolute; margin: 0; pointer-events: none; z-index: 0; }
@@ -745,7 +752,8 @@ img.broke { display: none; }
    only the last bubble of a run keeps the pointed corner (5 px); where two bubbles of a run touch, both corners on the
    sender's side are 8 px (.joined: the one above is of the same run; .more: one of the same run follows). Whether a bubble
    leads or continues is decided once, when it is made, and never changes. When a new message joins a run the only thing
-   that changes on the bubble above is its corner, 5 → 8 px over 0.26 s: a corner takes no room, so nothing moves.
+   that changes on the bubble above is its corner, 5 → 8 px, in the frame the new bubble is first seen (Motion 11; it was
+   animated over 0.26 s — a repaint every frame in Safari): a corner takes no room, so nothing moves.
    A voice message, a video circle, the description and an ending's title always stand apart (12 px, their own corner). */
 .log > .lead { margin-top: 9px; }
 /* Phone tricks (2026-12-19; content/STORY_FORMAT.md → «Приёмы телефона»).
@@ -766,7 +774,7 @@ img.broke { display: none; }
 .msg.del.was .t { opacity: 0; } .msg.del.was .gone { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .msg.del > * { transition: none; } }
 .log > .end { margin-top: 3px; }                                    /* (6 px above its own padding, as before) */
-.msg { transition: border-bottom-left-radius .26s ease-out, border-bottom-right-radius .26s ease-out; }
+/* (Motion 11: the corner is no longer animated — it changes in the frame the next bubble of the run is first seen) */
 .them.joined, .typing.joined { border-top-left-radius: 8px; } .them.more { border-bottom-left-radius: 8px; }
 .me.joined { border-top-right-radius: 8px; } .me.more { border-bottom-right-radius: 8px; }
 .typing { align-self: flex-start; background: var(--them); border-radius: 18px 18px 18px 5px; padding: 12px 14px; display: flex; gap: 4px; }
@@ -790,6 +798,21 @@ img.broke { display: none; }
 .typing, .typing.rec { padding: 9px 14px; line-height: 1.38; align-items: center; }
 .typing::before { content: "\200b"; width: 0; }                 /* an invisible line of text: exactly as tall as a one-line message, with no measuring (2026-11-09) */
 .typing.rec { font-size: inherit; } .typing.rec span { font-size: 14px; }
+/* Motion 11 (2026-12-21, chosen by Claude, Pavel may change): "↓ new messages". Scrolled up to reread, what comes by itself
+   stays out of sight below and this button rises at the right above the bottom panel: 38 px, the other side's bubble
+   colour, a chevron; a purple count of the new messages. It comes up 10 px from 0.6 on the pop spring (0.32 s, faded in
+   0.12 s) and goes 0.16 s; it rides on the panel's top edge (0.4 s, as the panel). Only transform and opacity move. */
+.newpill { position: absolute; right: max(14px, env(safe-area-inset-right, 0px)); bottom: 12px; z-index: 7; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--them); color: var(--text); display: grid; place-items: center; box-shadow: 0 3px 12px rgba(0,0,0,.38), inset 0 0 0 1px rgba(255,255,255,.06);
+  translate: 0 calc(-1 * var(--fh, 71px)); opacity: 0; transform: translateY(10px) scale(.6); pointer-events: none; -webkit-tap-highlight-color: transparent;
+  transition: opacity .16s ease-out, transform .16s ease-out, translate .4s cubic-bezier(.33,1,.68,1); }
+.newpill.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .12s ease-out, transform .32s var(--m-pop), translate .4s cubic-bezier(.33,1,.68,1); }
+.newpill::after { content: ""; position: absolute; inset: -6px; }   /* a 50 px target */
+.newpill svg { width: 16px; height: 16px; }
+.newpill b { position: absolute; top: -6px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: var(--accent);
+  color: #fff; font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.newpill b:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .newpill, .newpill.on { transform: none; transition: opacity .12s ease-out; } }
 /* the chat is a column that may be longer than the screen: nothing in it may be squeezed to fit (the bubble
    was flattened to a 7 px strip once the chat was longer than the screen; 2026-11-09) */
 /* Top fade (polish 2026-12-17, P5): messages scrolled up under the header dissolve over its last 24 px instead of being
@@ -812,8 +835,9 @@ img.broke { display: none; }
 .foot > * { transition: opacity .25s ease-out; }                /* after a picked answer lands, what comes next fades in over 0.25 s (2026-11-09: twice faster) */
 .foot.endfoot > * { transition-duration: .125s; }               /* the end's buttons: 0.125 s (2026-11-09: twice faster again) */
 .foot.wait > * { opacity: 0 !important; animation: none !important; pointer-events: none; transition: none; }
-.foot.idle .cont { animation: breathe 2.4s ease-in-out infinite; }
-@keyframes breathe { 0%, 100% { opacity: .9 } 50% { opacity: .4 } }
+/* Motion 11 (chosen by Claude, Pavel may change): calmer — 3.2 s a breath, down to 0.5 (was 2.4 s, down to 0.4) */
+.foot.idle .cont { animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { opacity: .9 } 50% { opacity: .5 } }
 .tap { flex: 1; padding: 14px; border-radius: 14px; background: var(--field); color: var(--muted); font-weight: 600; }
 /* the end (2026-11-09): the start-over / read-again button sits at the very bottom, its word exactly where
    "Tap to continue" stood (same place, same type); "Next part" and "Back to a choice" go above it */
@@ -893,7 +917,7 @@ const UI = {
     subAct: "Active", subNot: "Not active", subOn: "Demo: subscribed — no tap limit", subOff: "Demo: free reader — {n} taps", inApp: "{x} — in the iPhone app",
     more: "more", read: "Read", cont: "Continue", by: "Written by {a}", part: "Part {n}", partOver: "Part {n} starts over", storyOver: "Story starts over", allOver: "All parts start over",
     calling: "calling…", missedCall: "Missed call from {x}", noAnswer: "No answer from {x}", delThem: "This message was deleted", delMe: "You deleted this message", min: "{n} min", online: "online", typing: "typing…", recA: "recording audio…", recV: "recording video…", sending: "sending…",
-    tap: "Tap to continue", ask: "What do you say?", next: "Next part", startOver: "Start over", readAgain: "Read again", turns: "Back to a choice",
+    tap: "Tap to continue", newMsgs: "New messages", ask: "What do you say?", next: "Next part", startOver: "Start over", readAgain: "Read again", turns: "Back to a choice",
     ending: "Ending {n} of {m}", payT: "You've used your free taps", payB: "Subscribe to keep reading", back: "Back" },
   de: { all: "Alle", horror: "Horror", thriller: "Thriller", romance: "Romantik",
     fear: ["Beklemmend", "Unheimlich", "Gruselig", "Furchtbar", "Albtraum"],
@@ -904,7 +928,7 @@ const UI = {
     subAct: "Aktiv", subNot: "Nicht aktiv", subOn: "Demo: Abo aktiv — unbegrenzt tippen", subOff: "Demo: kostenlos — {n} Taps", inApp: "{x} — in der iPhone-App",
     more: "mehr", read: "Lesen", cont: "Weiterlesen", by: "Geschrieben von {a}", part: "Teil {n}", partOver: "Teil {n} beginnt von vorn", storyOver: "Story beginnt von vorn", allOver: "Alle Teile beginnen von vorn",
     calling: "ruft an…", missedCall: "Verpasster Anruf von {x}", noAnswer: "Keine Antwort von {x}", delThem: "Diese Nachricht wurde gelöscht", delMe: "Du hast diese Nachricht gelöscht", min: "{n} Min.", online: "online", typing: "schreibt…", recA: "nimmt Audio auf…", recV: "nimmt Video auf…", sending: "sendet…",
-    tap: "Tippen zum Weiterlesen", ask: "Was schreibst du?", next: "Nächster Teil", startOver: "Neu beginnen", readAgain: "Nochmal lesen", turns: "Zurück zur Wahl",
+    tap: "Tippen zum Weiterlesen", newMsgs: "Neue Nachrichten", ask: "Was schreibst du?", next: "Nächster Teil", startOver: "Neu beginnen", readAgain: "Nochmal lesen", turns: "Zurück zur Wahl",
     ending: "Ende {n} von {m}", payT: "Deine Gratis-Taps sind aufgebraucht", payB: "Abonnieren und weiterlesen", back: "Zurück" },
   fr: { all: "Tout", horror: "Horreur", thriller: "Thriller", romance: "Romance",
     fear: ["Troublant", "Glauque", "Effrayant", "Terrifiant", "Cauchemar"],
@@ -915,7 +939,7 @@ const UI = {
     subAct: "Actif", subNot: "Non actif", subOn: "Démo : abonné — sans limite", subOff: "Démo : lecture gratuite — {n} touches", inApp: "{x} — dans l'app iPhone",
     more: "plus", read: "Lire", cont: "Continuer", by: "Écrit par {a}", part: "Partie {n}", partOver: "La partie {n} recommence", storyOver: "L'histoire recommence", allOver: "Toutes les parties recommencent",
     calling: "appelle…", missedCall: "Appel manqué de {x}", noAnswer: "Pas de réponse de {x}", delThem: "Ce message a été supprimé", delMe: "Tu as supprimé ce message", min: "{n} min", online: "en ligne", typing: "écrit…", recA: "enregistre un audio…", recV: "enregistre une vidéo…", sending: "envoi…",
-    tap: "Touchez pour continuer", ask: "Que réponds-tu ?", next: "Partie suivante", startOver: "Recommencer", readAgain: "Relire", turns: "Revenir à un choix",
+    tap: "Touchez pour continuer", newMsgs: "Nouveaux messages", ask: "Que réponds-tu ?", next: "Partie suivante", startOver: "Recommencer", readAgain: "Relire", turns: "Revenir à un choix",
     ending: "Fin {n} sur {m}", payT: "Vos touches gratuites sont épuisées", payB: "Abonnez-vous pour continuer", back: "Retour" },
   es: { all: "Todo", horror: "Terror", thriller: "Suspense", romance: "Romance",
     fear: ["Inquietante", "Escalofriante", "Da miedo", "Aterrador", "Pesadilla"],
@@ -926,7 +950,7 @@ const UI = {
     subAct: "Activa", subNot: "No activa", subOn: "Demo: suscrito — sin límite de toques", subOff: "Demo: lector gratis — {n} toques", inApp: "{x} — en la app de iPhone",
     more: "más", read: "Leer", cont: "Continuar", by: "Escrita por {a}", part: "Parte {n}", partOver: "La parte {n} empieza de nuevo", storyOver: "La historia empieza de nuevo", allOver: "Todas las partes empiezan de nuevo",
     calling: "llamando…", missedCall: "Llamada perdida de {x}", noAnswer: "{x} no contesta", delThem: "Se eliminó este mensaje", delMe: "Eliminaste este mensaje", min: "{n} min", online: "en línea", typing: "escribiendo…", recA: "grabando audio…", recV: "grabando video…", sending: "enviando…",
-    tap: "Toca para continuar", ask: "¿Qué respondes?", next: "Siguiente parte", startOver: "Empezar de nuevo", readAgain: "Leer de nuevo", turns: "Volver a una elección",
+    tap: "Toca para continuar", newMsgs: "Mensajes nuevos", ask: "¿Qué respondes?", next: "Siguiente parte", startOver: "Empezar de nuevo", readAgain: "Leer de nuevo", turns: "Volver a una elección",
     ending: "Final {n} de {m}", payT: "Ya usaste tus toques gratis", payB: "Suscríbete para seguir leyendo", back: "Atrás" },
   ru: { all: "Все", horror: "Ужасы", thriller: "Триллер", romance: "Романтика",
     fear: ["Тревожно", "Жутко", "Страшно", "Ужасающе", "Кошмар"],
@@ -937,7 +961,7 @@ const UI = {
     subAct: "Активна", subNot: "Не активна", subOn: "Демо: подписка — без ограничений", subOff: "Демо: бесплатно — {n} нажатий", inApp: "{x} — в приложении для iPhone",
     more: "ещё", read: "Читать", cont: "Продолжить", by: "Автор: {a}", part: "Часть {n}", partOver: "Часть {n} начнётся заново", storyOver: "История начнётся заново", allOver: "Все части начнутся заново",
     calling: "звонит…", missedCall: "Пропущенный звонок: {x}", noAnswer: "Нет ответа: {x}", delThem: "Сообщение удалено", delMe: "Сообщение удалено", min: "{n} мин", online: "в сети", typing: "печатает…", recA: "записывает аудио…", recV: "записывает видео…", sending: "отправляет…",
-    tap: "Нажмите, чтобы продолжить", ask: "Что ответишь?", next: "Следующая часть", startOver: "Начать заново", readAgain: "Читать снова", turns: "Вернуться к выбору",
+    tap: "Нажмите, чтобы продолжить", newMsgs: "Новые сообщения", ask: "Что ответишь?", next: "Следующая часть", startOver: "Начать заново", readAgain: "Читать снова", turns: "Вернуться к выбору",
     ending: "Концовка {n} из {m}", payT: "Бесплатные нажатия закончились", payB: "Подписаться и читать дальше", back: "Назад" },
 };
 let LANG = "en";
@@ -4445,8 +4469,36 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     log.scrollTop = top;
     gliding = q < 1 || now < footEnd; if (gliding) glideRaf = requestAnimationFrame(keep);
   };
+  /* Motion 11 (2026-12-21, chosen by Claude, Pavel may change): the reader scrolled up to reread. What then comes by
+     itself — the reply after "typing…", the other side answering an answer, the drafts, an ending — no longer pulls the
+     view down (it glided 287 px down under the reader's eyes). It comes below, out of sight, and a small round "↓"
+     button rises above the bottom panel at the right, with a count of the messages that came (as Telegram / WhatsApp).
+     A tap on it — or a tap that reads on — brings the chat down; scrolled back down by hand, it goes by itself.
+     Only a real scroll (a finger, a wheel) counts as "away", and only more than AWAY px from the end.
+     Swift: `ScrollPosition` / `scrollPosition(id:)` — follow the end only while the last cell is visible; the button is
+     an overlay with `.transition(.scale(0.6).combined(with: .opacity))` on `.spring(duration: 0.27, bounce: 0.3)`. */
+  const AWAY = 96, ASKED = 200;
+  let upBy = false, askT = 0, touchT = 0, pill = null, pillN = 0, pillSeen = new WeakSet();
+  const awayNow = () => upBy && natural() - log.scrollTop > AWAY;
+  const pillPlace = () => { if (pill) pill.style.setProperty("--fh", (foot._h1 ?? foot.offsetHeight) + "px"); };
+  const pillOn = () => {
+    if (!pill) { pill = document.createElement("button"); pill.className = "newpill"; pill.setAttribute("aria-label", tr("newMsgs"));
+      pill.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b>`;
+      pill.onclick = e => { e.stopPropagation(); askT = performance.now(); glideDown(420); };
+      scr.querySelector(".chat").appendChild(pill); }
+    let e = log.lastElementChild; while (e && (e.classList.contains("strut") || e.classList.contains("draft"))) e = e.previousElementSibling;
+    const fresh1 = e && !e.classList.contains("typing") && !e.classList.contains("intro") && !pillSeen.has(e);
+    if (fresh1) { pillSeen.add(e); pillN++; }
+    const b = pill.querySelector("b"), was = b.textContent; b.textContent = pillN ? (pillN > 99 ? "99+" : pillN) : "";
+    pillPlace();
+    if (!pill.classList.contains("on")) { pill.offsetWidth; pill.classList.add("on"); }   // (from its hidden state: the rise is a transition)
+    else if (fresh1 && was && !reduce()) b.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.22)", offset: .4 }, { transform: "scale(1)" }], { duration: 300, easing: M_POP });   // a second message: the count nods
+  };
+  const pillOff = () => { if (!pill || !pill.classList.contains("on")) return; pill.classList.remove("on"); pillN = 0; pillSeen = new WeakSet(); };
   const glideDown = (ms = 260) => {
     if (quiet) return;                                                // an answer just picked: the chat stands exactly where it is (#173)
+    if (performance.now() - askT < ASKED) { upBy = false; pillOff(); }   // the reader asked for more (a tap reading on, the "↓"): down it comes
+    else if (awayNow()) { cancelAnimationFrame(glideRaf); gliding = false; return pillOn(); }
     cancelAnimationFrame(glideRaf);
     if (reduce()) { log.scrollTop = Math.max(log.scrollTop, natural()); return; }   // at once, but still never down
     /* a glide already under way goes straight on into the new one: no frame standing still between them (it stalled
@@ -4456,7 +4508,10 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
   };
   /* only a real scroll (a finger moving, a wheel) stops the glide; a quick tap to read on must not freeze the
      "typing…" bubble half behind the bottom panel (2026-11-09) */
-  ["touchmove", "wheel"].forEach(n => log.addEventListener(n, () => { cancelAnimationFrame(glideRaf); gliding = false; }, { passive: true }));
+  ["touchmove", "wheel"].forEach(n => log.addEventListener(n, () => { cancelAnimationFrame(glideRaf); gliding = false; upBy = true; touchT = performance.now(); }, { passive: true }));
+  log.addEventListener("scroll", () => { if (upBy && natural() - log.scrollTop < 8) { upBy = false; pillOff(); } }, { passive: true });   // (Motion 11: back at the end by hand)
+  /* a tap anywhere in the chat that reads on is "asked for" (Motion 11): it is heard before the tap's own handlers run */
+  scr.addEventListener("click", () => { askT = performance.now(); }, true);
   /* the top fade (P5) follows the scroll: none at the very top, full after 24 px */
   let fadeK = -1; const topFade = () => { const k = Math.round(Math.min(1, Math.max(0, log.scrollTop / 24)) * 20) / 20; if (k === fadeK) return; fadeK = k;
     log.classList.toggle("fade", k > 0); log.style.setProperty("--fade", k); };
@@ -4576,7 +4631,8 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     return 1 - Math.exp(-a * t) * (Math.cos(wd * t) + a / wd * Math.sin(wd * t)); };
   const SETTLE = .5;                                                 // s: by then it is within 0.2 % of its size
   /* follows the bottom while it grows, unless a glide already does or the reader scrolled away */
-  const pinTo = el => { const at = natural() - log.scrollTop < 8 || gliding; return () => { if (at && !gliding && !quiet && el.isConnected) log.scrollTop = Math.max(log.scrollTop, natural()); }; };
+  /* (Motion 11: a finger that scrolls while it grows takes over — the bubble no longer pulls the chat back down under it) */
+  const pinTo = el => { const at = natural() - log.scrollTop < 8 || gliding, t0 = performance.now(); return () => { if (at && touchT < t0 && !gliding && !quiet && el.isConnected) log.scrollTop = Math.max(log.scrollTop, natural()); }; };
   const growSet = new Set();
   const runGrow = (el, frame, end) => {
     el._grow?.(true); let raf = 0, t0 = 0; const pin = pinTo(el);
@@ -4599,7 +4655,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
      corner)` with `.spring(duration: 0.25, bounce: 0.3)` and `.opacity` 0 → 1 in 0.08 s, both started when the room
      holds 60 % of the bubble (≈ 0.1 s), at once when no room has to be opened. */
   const POP_FROM = .6, POP_S = .3, POP_FADE = .08;
-  const inflate = (el, room = 0) => { if (reduce()) return;
+  const inflate = (el, room = 0) => { if (reduce()) return joinNow(el);
     const h = el.getBoundingClientRect().height, mt = parseFloat(getComputedStyle(el).marginTop) || 0, gap = GAP + mt;   // the room it takes above itself: 3 px in a run, 12 px after another sender
     /* a chat shorter than the screen: the bubble just grows in its own place; a full chat: it grows at the bottom
        edge and pushes the conversation up as it grows — just the part that does not fit (the room kept after a choice counts) */
@@ -4611,12 +4667,12 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
       const free = h + gap + m0 * (1 - R);                              // from the bubble's bottom edge up to the message above, now
       if (t1 < 0 && (free >= POP_FROM * h + gap || t >= .16)) t1 = t;
       let k = POP_FROM, o = 0;
-      if (t1 >= 0) { k = Math.min(POP_FROM + (1 - POP_FROM) * pop((t - t1) / POP_S), Math.max(.05, (free - Math.min(gap, 2)) / h)); o = Math.min(1, (t - t1 + .0167) / POP_FADE); }   // (the first frame it is shown in already shows a step of the fade)
+      if (t1 >= 0) { k = Math.min(POP_FROM + (1 - POP_FROM) * pop((t - t1) / POP_S), Math.max(.05, (free - Math.min(gap, 2)) / h)); o = Math.min(1, (t - t1 + .0167) / POP_FADE); joinNow(el); }   // (the first frame it is shown in already shows a step of the fade)
       st.transform = `scale(${k.toFixed(4)})`; st.opacity = o.toFixed(3);
       st.marginTop = (mt + m0 * (1 - R)).toFixed(2) + "px"; },
-      () => { st.transform = ""; st.opacity = ""; st.marginTop = ""; }); };
+      () => { st.transform = ""; st.opacity = ""; st.marginTop = ""; joinNow(el); }); };
   /* "typing…" turns into the message: the same box goes from the dots' size to the message's */
-  const morph = (el, from) => { if (reduce()) return;
+  const morph = (el, from) => { joinNow(el); if (reduce()) return;
     const media = el.children.length > 0;
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
     if (media || r.height > 3 * from.height + 120) {                // a voice message, a video circle: they scale evenly instead
@@ -4687,7 +4743,11 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
   const runOf = m => m.video || m.voice || m.call ? null : m.from;
   const place = (el, m, above = into.lastElementChild || (into !== log ? intoAbove : null)) => { el._run = runOf(m);
     if (!above || above.classList.contains("strut")) return;
-    if (el._run != null && above._run === el._run) { el.classList.add("joined"); above.classList.add("more"); } else el.classList.add("lead"); };
+    if (el._run != null && above._run === el._run) { el.classList.add("joined");
+      /* Motion 11: the bubble above gives up its pointed corner in the very frame the new one is first seen (before, as the
+         new one was made — up to 0.1 s before it showed — and over 0.26 s of an animated corner, which Safari repaints) */
+      if (fresh && !reduce() && into === log) el._joinAbove = above; else above.classList.add("more"); } else el.classList.add("lead"); };
+  const joinNow = el => { const a = el._joinAbove; if (a) { el._joinAbove = null; a.classList.add("more"); } };
   const add = m => {
     if (adopt && adopt.isConnected && m.from === ep.right && !m.video && !m.voice && !m.call && !m.deleted) {   // A: the tapped draft becomes this message, where it stands
       const d = adopt; adopt = null; let above = d.previousElementSibling; while (above && above.classList.contains("draft")) above = above.previousElementSibling;
@@ -4804,7 +4864,12 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     setProg(s, p); };
   /* the hint stays still; only after 10 s with no tap does it start to breathe */
   let idleT = null;
-  const nudge = () => { clearTimeout(idleT); foot.classList.remove("idle"); idleT = setTimeout(() => { if (scr.isConnected) foot.classList.add("idle"); }, 10000); };
+  /* Motion 11: a tap while it breathes no longer snaps it back to full (it could be at 0.5 then: a blink under the finger) —
+     it comes back from where it is, 0.22 s */
+  const nudge = () => { clearTimeout(idleT);
+    if (foot.classList.contains("idle")) { const c = foot.querySelector(".cont"), o = c && !reduce() && c.animate ? +getComputedStyle(c).opacity : null;
+      foot.classList.remove("idle"); if (o != null && o < .89) c.animate([{ opacity: o }, { opacity: .9 }], { duration: 220, easing: "ease-out" }); }
+    idleT = setTimeout(() => { if (scr.isConnected) foot.classList.add("idle"); }, 10000); };
   scr.addEventListener("pointerdown", nudge);
   /* how long before this tap the previous one came (anywhere in the chat): the reading rhythm (#177) */
 
@@ -4822,7 +4887,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
        before measuring the new height, so the new change starts from there (2026-11-09) */
     footAnim?.cancel(); footAnim = null; foot._h0 = null;
     controlsNow();
-    const h1 = foot._h1 = foot.getBoundingClientRect().height, glide = wantGlide, gl = wantMs; wantGlide = false; wantMs = 260;
+    const h1 = foot._h1 = foot.getBoundingClientRect().height, glide = wantGlide, gl = wantMs; wantGlide = false; wantMs = 260; if (pill) pillPlace();   // (Motion 11: the "↓" rides on the panel's new edge)
     /* Motion 2 (2026-12-20): a chat that replaces another in place (the next part, "Read again") with a lower panel — the
        end's buttons were 116 px, "Tap to continue" is 71 — used to show the panel at its new height in one frame. It now
        closes from the old height over the same 0.4 s, "Tap to continue" standing where it will stay and fading in. */
@@ -4982,7 +5047,17 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
           /* the panel's new words ("Tap to continue") come in softly once the answer is on its way (0.18 s late, 0.25 s) */
           if (calm) [...foot.children].forEach(x => x.animate?.([{ opacity: 0 }, { opacity: 0, offset: .42 }, { opacity: 1 }], { duration: 430, easing: "ease-out" }));
           if (V === "A") {
-            if (calm) { b.animate?.([{ backgroundColor: "rgba(106,75,184,.16)", boxShadow: "inset 0 0 0 1.5px rgba(155,127,240,.7)", borderBottomRightRadius: "18px" }, {}], { duration: 240, easing: "ease-out" });
+            /* Motion 11 (chosen by Claude, Pavel may change): the draft becomes the sent bubble by opacity alone. It keeps its
+               glass look one moment longer while the sent colour, already in the sent bubble's shape (its pointed corner),
+               fades in over it (0.24 s); then it simply is the sent bubble — the same pixels. It also gives a small
+               "sent" nod: 0.96 → 1 on the pop spring (0.32 s). Before: its background, outline and corner were animated —
+               a repaint every frame while the doodles fell behind it. Swift: a `RoundedRectangle` fill with `.opacity`
+               over the glass one, `.scaleEffect(0.96 → 1)` with `.spring(duration: 0.27, bounce: 0.3)`. */
+            if (calm) { b.classList.add("sent-in"); const fill = document.createElement("i"); fill.className = "dfill"; fill.setAttribute("aria-hidden", "true"); b.prepend(fill);
+              const fa = fill.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease-out" });
+              let fin = false; const filled = () => { if (fin) return; fin = true; b.classList.remove("sent-in"); fill.remove(); };
+              if (fa) { fa.onfinish = filled; fa.oncancel = filled; } else filled(); setTimeout(filled, 700);
+              b.animate?.([{ scale: .96 }, { scale: 1 }], { duration: 320, easing: M_POP });
               const slide = glideTo(b, top0); setTimeout(() => { slide(() => others.forEach(x => x.remove())); }, 170); }
             else others.forEach(x => x.remove());
           } else if (fl) {
@@ -5072,7 +5147,8 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     }
     foot.classList.add("hint");
     if (!premium() && freeTaps() <= 0) return showPaywall();
-    foot.innerHTML = `<span class="cont">${tr("tap")}</span>`;   // free taps are counted quietly, never shown
+    { const oc = foot.children.length === 1 ? foot.firstElementChild : null;   // (Motion 11: the same words already there are kept — a new copy snapped a breathing one back to full)
+      if (!(oc && oc.className === "cont" && oc.textContent === tr("tap"))) foot.innerHTML = `<span class="cont">${tr("tap")}</span>`; }   // free taps are counted quietly, never shown
     /* a tap that is still part of the double tap which opened this chat does not read on (see early()) (2026-11-10) */
     foot.onclick = () => { if (!early()) step(); };
     nudge();
@@ -5104,9 +5180,18 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
   function knock(n) { n = Math.max(1, Math.min(5, n | 0));
     haptic.pattern(Array.from({ length: n * 2 - 1 }, (_, k) => k % 2 ? 195 : 45));
     const chat = scr.querySelector(".chat"); if (reduce() || !chat?.animate) return;
-    const o = { duration: 240, iterations: n, easing: "ease-out" };
-    scr._knock = chat.animate([{ backgroundPosition: "0 0" }, { backgroundPosition: "0 3px", offset: .2 }, { backgroundPosition: "0 0", offset: .6 }, { backgroundPosition: "0 0" }], o);
-    chat.querySelector(".wpfx")?.animate([{ translate: "0 0" }, { translate: "0 3px", offset: .2 }, { translate: "0 0", offset: .6 }, { translate: "0 0" }], o); }
+    const o = { duration: 240, iterations: n, easing: "ease-out" }, kf = [{ translate: "0 0" }, { translate: "0 3px", offset: .2 }, { translate: "0 0", offset: .6 }, { translate: "0 0" }];
+    /* Motion 11: the resting doodles twitch as a layer of their own (only moved), not by animating the chat's background
+       position — that repainted the whole chat every frame of the knock (WebKit 320: frames of 34–42 ms all through it).
+       For the knock their picture is lent to a plain layer at the same place (the chat's own is hidden meanwhile; a
+       wallpaper change during the knock still lands on the chat and shows once it is over). */
+    chat.querySelector(":scope > .wpknock")?._end?.();
+    const bg = chat.style.backgroundImage, lay = bg && bg !== "none" ? document.createElement("div") : null;
+    if (lay) { lay.className = "wpknock"; lay.setAttribute("aria-hidden", "true"); lay.style.backgroundImage = bg; chat.prepend(lay); chat.classList.add("knocking");
+      lay._end = () => { lay._end = null; lay.remove(); if (!chat.querySelector(":scope > .wpknock")) chat.classList.remove("knocking"); }; }
+    scr._knock = (lay || chat).animate(lay ? kf : [], o);
+    if (lay) { scr._knock.onfinish = scr._knock.oncancel = () => lay._end?.(); setTimeout(() => lay._end?.(), 240 * n + 300); }
+    chat.querySelector(".wpfx")?.animate(kf, o); }
   function step(free) {
     /* a chat on its way out (back, swipe, another part) takes no more taps: nothing new is read or saved there (2026-11-09) */
     if (busy || st.i >= ep.messages.length || scr._leaving || !scr.isConnected) return;

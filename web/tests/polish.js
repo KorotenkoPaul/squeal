@@ -307,7 +307,7 @@ const fails = [], notes = [];
       notes.push(`${name}: ${id} (${lang}, ${size.width} px) — ${n} messages, ${joined} of them continue a run`);
       await done(t, name); } });
   /* every frame while reading on: a message joining a run must not move anything written before (the bubble above only
-     changes its corner, 5 → 8 px), the "typing…" bubble stands exactly where its message will, and a bubble that has
+     changes its corner, 5 → 8 px — since Motion 11 in one step, in the frame the new bubble shows), the "typing…" bubble stands exactly where its message will, and a bubble that has
      taken its place never changes size */
   for (const [from, what] of [[0, 'a chat shorter than the screen'], [26, 'a full chat']]) test(`runs: nothing written moves when a message joins a run (${what})`, async () => { const name = 'runs still, ' + what;
     const t = await open({ ls: from ? { 'p:nobodys-home': { ep: 0, pos: [from, 0, 0] } } : {} });
@@ -336,7 +336,7 @@ const fails = [], notes = [];
       for (const id in was) if (c.o[id]?.age > 500) { const dy = c.o[id].gap - was[id]; delete was[id];      // (both at rest: the bubble has grown, the chat has made its room)
         if (Math.abs(dy) > .6) once('typing', `the message stands ${c.o[id].gap.toFixed(1)} px under the bubble above, "typing…" stood ${(c.o[id].gap - dy).toFixed(1)} px under it`); } }
     if (joined < 2 || softened < 2) bad(name, `too little to judge: ${joined} messages continue a run, ${softened} corners softened while reading`);
-    if (softened && !mids) bad(name, 'the corner of the bubble above snaps from 5 to 8 px (0.26 s expected)');
+    if (mids) bad(name, `the corner of the bubble above is animated (${mids} frames between 5 and 8 px; Motion 11: it changes in the frame the next bubble shows — motion.js "run corner")`);
     if (!typed) bad(name, 'no "typing…" bubble turned into a message');
     notes.push(`${name}: ${q.length} frames, ${softened} bubbles lost their tail to the next one, ${typed} "typing…" → message, written messages apart by ${worst.toFixed(2)} px at most`);
     await done(t, name); });
