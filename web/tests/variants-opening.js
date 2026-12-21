@@ -122,10 +122,13 @@ async ({ fails, notes, part, open }) => {
   /* ---- TEST-VARIANTS: Menu → "Design test": two rows of A / B / C, in 5 languages; a pick is kept and used ---- */
   await part('menu: design test', async name => { const { ctx, p, errs } = await open({ size: { width: 320, height: 568 }, ui: {} });
     await p.tap('#tab-menu'); await sleep(500);
-    const rows = await p.evaluate(() => [...document.querySelectorAll('#ui-test .ui-row')].map(r => ({ t: r.textContent.replace(/[ABC]/g, '').trim(), on: r.querySelector('[aria-checked="true"]')?.textContent })));
-    if (rows.length !== 2 || rows.some(r => r.on !== 'A')) fails.push(`${name}: rows ${JSON.stringify(rows)} (2 rows, A by default expected)`);
-    await p.locator('#ui-test [data-ui="choice"] [data-v="C"]').tap(); await p.locator('#ui-test [data-ui="open"] [data-v="B"]').tap(); await sleep(200);
-    const ui = await p.evaluate(() => uiVar()); if (ui.choice !== 'C' || ui.open !== 'B') fails.push(`${name}: the pick is not kept (${JSON.stringify(ui)})`);
+    /* Motion 8: a third row (part progress: – / A / B, off by default) and D for the opening */
+    const rows = await p.evaluate(() => [...document.querySelectorAll('#ui-test .ui-row')].map(r => ({ t: r.firstElementChild.textContent.trim(), n: r.querySelectorAll('button').length, on: r.querySelector('[aria-checked="true"]')?.dataset.v })));
+    if (rows.length !== 3 || rows[0].on !== 'A' || rows[1].on !== 'A' || rows[2].on !== '0' || rows.map(r => r.n).join() !== '3,4,3') fails.push(`${name}: rows ${JSON.stringify(rows)} (3 rows of 3/4/3, A, A and off by default expected)`);
+    await p.locator('#ui-test [data-ui="choice"] [data-v="C"]').tap(); await p.locator('#ui-test [data-ui="open"] [data-v="D"]').tap(); await p.locator('#ui-test [data-ui="prog"] [data-v="B"]').tap(); await sleep(200);
+    const ui = await p.evaluate(() => uiVar()); if (ui.choice !== 'C' || ui.open !== 'D' || ui.prog !== 'B') fails.push(`${name}: the pick is not kept (${JSON.stringify(ui)})`);
+    const fit = await p.evaluate(() => [...document.querySelectorAll('#ui-test .ui-row')].every(r => r.firstElementChild.getBoundingClientRect().right <= r.lastElementChild.getBoundingClientRect().left && r.lastElementChild.getBoundingClientRect().right <= innerWidth));
+    if (!fit) fails.push(`${name}: a row of the strip overlaps or leaves the screen at 320 px`);
     for (const [lang, word] of [['de', 'Design-Test'], ['fr', 'Test de design'], ['es', 'Prueba de diseño'], ['ru', 'Тест дизайна'], ['en', 'Design test']]) {
       await p.evaluate(l => { localStorage.setItem('squeal:lang', JSON.stringify(l)); }, lang); await p.reload(); await sleep(700); await p.tap('#tab-menu'); await sleep(400);
       const h = await p.locator('#ui-test .ui-h').innerText(); if (h.trim().toLowerCase() !== word.toLowerCase()) fails.push(`${name}: ${lang} heading "${h}"`); }

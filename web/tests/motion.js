@@ -38,6 +38,10 @@
 //   caption      (BUGS 289) the story page's caption line (genre · time · Interactive · N endings ●●●●) stays on one line:
 //                every story, 5 languages, 320 / 375 / 430 px, with and without endings found; the time never parts
 //   turn         (BUGS 290) the phone turned while the story page opens: the page ends up covering the app at the new size
+//   carry        (Motion 8, "open" D) the page's cover flies into the chat's round picture (only shrinks, only comes
+//                nearer, lands on it, never a frame without one of them); ← shrinks the chat into the card; ← mid-flight
+//                leaves nothing behind; a swipe slides as before; reduced motion: at once
+//   part progress (Motion 8, "prog") off by default; A a line under the chat header, B a ring round the picture; only grows
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -662,6 +666,65 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
   /* BUGS 290 (critic's chaos WebKit 320, seed 496): the phone turned while the story page was opening (or while anything on
      it moved) — the window's new size was let go, and the page stayed 480 px wide at left 44 (made on its side) or 320 px
      wide in a turned window, until it was closed */
+  tests['carry: D, the cover flies from the story page into the chat picture and back into the card'] = async () => { const name = 'carry';
+    const t = await open({ ls: { ui: { open: 'D' } } });
+    const tile = await t.p.evaluate(() => { document.getElementById('view').scrollTo(0, 380); return null; }); await sleep(500);
+    const card = await t.p.evaluate(() => { const e = [...document.querySelectorAll('.tile[data-id]')].find(e => { const r = e.getBoundingClientRect(); return r.top > 80 && r.bottom < innerHeight - 100; }); e.dataset.w = 'card'; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; });
+    await t.tap(card.x, card.y); await sleep(1000);
+    await t.p.evaluate(() => __watch(() => { const d = document.querySelector('.carry.round'), av = document.querySelector('.screen .avatar'), sc = document.querySelector('.screen');
+      const r = d?.getBoundingClientRect(), a = av?.getBoundingClientRect();
+      return { n: document.querySelectorAll('.carry').length, d: r ? { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, o: +getComputedStyle(d).opacity } : null,
+        av: av ? +getComputedStyle(av).opacity : null, a: a ? { x: a.left + a.width / 2, y: a.top + a.height / 2 } : null, sc: sc ? +getComputedStyle(sc).opacity : null, t: performance.now() }; }));
+    await t.tapEl('#pv-read'); await sleep(900);
+    const f = await t.p.evaluate(() => __stop()), fl = f.filter(x => x.d);
+    if (fl.length < 8) bad(name, `the cover's flight has only ${fl.length} frames`);
+    else { for (let k = 1; k < fl.length; k++) if (fl[k].d.w > fl[k - 1].d.w + .5) { bad(name, `the flying cover grows back (${fl[k - 1].d.w.toFixed(0)} → ${fl[k].d.w.toFixed(0)} px)`); break; }
+      const end = f.at(-1).a, d0 = fl[0].d; let far = Math.hypot(d0.x - end.x, d0.y - end.y);
+      for (const x of fl) { const dd = Math.hypot(x.d.x - end.x, x.d.y - end.y); if (dd > far + 2) { bad(name, `the cover turns away from the chat picture (${far.toFixed(0)} → ${dd.toFixed(0)} px)`); break; } far = Math.min(far, dd); }
+      const last = fl.at(-1).d; if (Math.abs(last.x - end.x) > 3 || Math.abs(last.y - end.y) > 3 || last.w > 45) bad(name, `the cover does not land on the chat picture (${JSON.stringify(last)} vs ${JSON.stringify(end)})`); }
+    /* never a frame with neither: once the chat is there, the copy or the picture is seen */
+    const gap = f.filter(x => x.sc != null && x.sc > .5 && (x.av ?? 0) < .9 && (!x.d || x.d.o < .9)); if (gap.length) bad(name, `the picture blinks: ${gap.length} frame(s) with neither the copy nor the chat's picture`);
+    let st = await t.p.evaluate(() => ({ n: document.querySelectorAll('.carry').length, cv: document.querySelector('.sheet .pv-cover')?.style.visibility, pic: !!document.querySelector('.screen .avatar.pic img, .screen .avatar.pic svg'), o: +getComputedStyle(document.querySelector('.screen')).opacity }));
+    if (st.n || st.cv || !st.pic || st.o < .99) bad(name, `after the flight: ${JSON.stringify(st)}`);
+    /* ← in D: the chat shrinks into the card it all came from */
+    await t.p.evaluate(() => __watch(() => { const sc = document.querySelector('.screen'); return sc ? sc.getBoundingClientRect().width : null; }));
+    await t.tapEl('#back'); await sleep(800);
+    const ws = (await t.p.evaluate(() => __stop())).filter(x => x != null);
+    if (ws.length < 5) bad(name, `← : the chat went in ${ws.length} frames`); else { for (let k = 1; k < ws.length; k++) if (ws[k] > ws[k - 1] + .5) { bad(name, '← : the chat grows while it goes back'); break; }
+      if (Math.min(...ws) > card.w * 1.3) bad(name, `← : the chat does not go into the card (narrowest ${Math.min(...ws).toFixed(0)} px, card ${card.w.toFixed(0)})`); }
+    st = await t.p.evaluate(() => ({ s: document.querySelectorAll('.screen, .sheet, .carry').length, card: getComputedStyle(document.querySelector('[data-w="card"]')).visibility }));
+    if (st.s || st.card !== 'visible') bad(name, `← left ${JSON.stringify(st)}`);
+    /* ← mid-flight, and a storm of taps: nothing is left behind */
+    for (const wait of [60, 160, 300]) { await t.tap(card.x, card.y); await sleep(900); await t.tapEl('#pv-read'); await sleep(wait); await t.tapEl('#back'); await sleep(900);
+      st = await t.p.evaluate(() => ({ s: document.querySelectorAll('.screen, .sheet, .carry').length, hid: [...document.querySelectorAll('[data-id]')].filter(e => getComputedStyle(e).visibility === 'hidden').length }));
+      if (st.s || st.hid) bad(name, `← ${wait} ms into the flight left ${JSON.stringify(st)}`); }
+    /* a swipe opens the chat its own way (it slides; no copy flies) */
+    await t.tap(card.x, card.y); await sleep(1000); await t.drag(t.W * .8, t.H * .6, t.W * .2, t.H * .6, 8); await sleep(80);
+    if (await t.p.evaluate(() => document.querySelectorAll('.carry').length)) bad(name, 'a swipe made the cover fly');
+    await sleep(700); await done(t, name);
+    /* reduced motion: at once, no copy */
+    const r = await open({ ls: { ui: { open: 'D' } }, reduce: true });
+    await r.p.evaluate(() => { lastCard = document.querySelector('.tile[data-id]'); preview(lastCard.dataset.id); }); await sleep(400);
+    await r.tapEl('#pv-read'); await sleep(30);
+    st = await r.p.evaluate(() => ({ n: document.querySelectorAll('.carry').length, a: document.querySelector('.screen')?.getAnimations().length }));
+    if (st.n || st.a) bad(name, `reduced motion: the cover still flies (${JSON.stringify(st)})`);
+    await done(r, name); };
+
+  tests['part progress: the line under the chat header (A) and the ring (B) follow the reading; off by default'] = async () => { const name = 'part progress';
+    for (const v of ['0', 'A', 'B']) { const t = await open({ ls: { ui: { prog: v } } });
+      await t.p.evaluate(() => openStory('two-knocks', 0)); await sleep(800);
+      const get = () => t.p.evaluate(() => { const e = document.querySelector('.screen .hprog') || document.querySelector('.screen .hring')?.parentNode; return { line: !!document.querySelector('.screen .hprog'), ring: !!document.querySelector('.screen .hring'), f: e ? +e.style.getPropertyValue('--f') : null,
+        w: (() => { const b = document.querySelector('.screen .hprog b'); return b ? b.getBoundingClientRect().width : null; })(), W: innerWidth }; });
+      let g = await get();
+      if (v === '0' && (g.line || g.ring)) bad(name, 'off by default, but the header shows progress');
+      if (v === 'A' && (!g.line || g.ring)) bad(name, `A: ${JSON.stringify(g)}`);
+      if (v === 'B' && (!g.ring || g.line)) bad(name, `B: ${JSON.stringify(g)}`);
+      if (v !== '0') { const fs = [g.f]; for (let k = 0; k < 5; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(600); fs.push((await get()).f); }
+        for (let k = 1; k < fs.length; k++) if (fs[k] < fs[k - 1]) { bad(name, `${v}: the progress goes back (${fs.join(' → ')})`); break; }
+        if (!(fs.at(-1) > fs[0]) || fs.at(-1) >= 1) bad(name, `${v}: the progress does not grow with the reading (${fs.join(' → ')})`);
+        if (v === 'A') { await sleep(600); g = await get(); if (Math.abs(g.w - g.W * g.f) > 2) bad(name, `A: the line is ${g.w.toFixed(0)} px for ${g.f}`); } }
+      await done(t, name); } };
+
   tests['turn: the phone turned while the story page opens, the page covers the app'] = async () => { const name = 'turn';
     const P = SMALL, Lnd = { width: SMALL.height, height: SMALL.width };
     for (const [from, to, at] of [[Lnd, P, 60], [P, Lnd, 60], [Lnd, P, 250], [P, Lnd, 250]]) { const t = await open({ size: from });

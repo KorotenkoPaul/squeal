@@ -115,7 +115,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .pv-cover .like, .chrome .like { position: absolute; top: 10px; right: max(12px, env(safe-area-inset-right, 0px)); width: 40px; height: 40px; border-radius: 50%; background: rgba(23,18,44,.6); display: grid; place-items: center; color: var(--muted); }
 .pv-cover .like[aria-pressed="true"], .chrome .like[aria-pressed="true"] { color: var(--text); background: var(--accent); }
 .pv-cover .like svg, .chrome .like svg { width: 27px; height: 27px; }
-.sheet .cap small { display: flex; align-items: center; line-height: 1; }
+:is(.sheet, .carry) .cap small { display: flex; align-items: center; line-height: 1; }
 .cap small .dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; margin: 0 9px; opacity: .7; flex: none; transform: translateY(-.5px); }
 /* start over: tap clears the part being read; hold (a ring fills round the button) clears every part */
 .chrome .reset { position: absolute; top: 10px; right: calc(max(12px, env(safe-area-inset-right, 0px)) + 52px); width: 40px; height: 40px;
@@ -277,7 +277,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
    (fitCap): 1 "Interactive ·" goes; 2 the dots between the parts come in to 6 px and the endings' dots to 2 px apart;
    3 the pill keeps only its dots (their number is the number of endings). The time and the genre never go. */
 .cap small { white-space: nowrap; }
-.sheet .cap small > * { flex: none; }
+:is(.sheet, .carry) .cap small > * { flex: none; }
 .cap small:is(.fit1, .fit2, .fit3) .ix-w { display: none; }
 .cap small:is(.fit2, .fit3) .dot { margin: 0 6px; }
 .cap small:is(.fit2, .fit3) .edots { gap: 2px; margin-left: 5px; }
@@ -327,9 +327,12 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .poll .opt:active { background: rgba(123,87,201,.16); }
 .poll :is(.opt, .opt-gh).on i { background: var(--me); box-shadow: inset 0 0 0 2px var(--me); } .poll :is(.opt, .opt-gh).on i::after { transform: scale(1); }
 /* TEST-VARIANTS: the switch in Menu, under the tiles */
-.ui-test { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
-.ui-test .ui-h { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
-.ui-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 15px; }
+/* (Motion 8 polish: one grid for all rows — the letters stand in columns, A under A, however many a row has) */
+.ui-test { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; align-items: center; }
+.ui-test .ui-h { grid-column: 1 / -1; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.ui-row { display: contents; color: var(--muted); font-size: 15px; }
+.ui-row > span { color: var(--muted); font-size: 15px; }
+.ui-row > .ui-seg { justify-self: start; }
 .ui-seg { flex: none; display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(40,36,66,.55); }
 .ui-seg button { width: 44px; height: 36px; border-radius: 10px; color: var(--muted); font-weight: 700; font-size: 15px; transition: background-color .2s ease-out, color .2s ease-out; }
 .ui-seg button[aria-checked="true"] { background: var(--me); color: var(--text); }
@@ -556,7 +559,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 
 /* covers (P3, 2026-12-17): each card is filled with its cover's own colour until the photo is there; the photo fades in */
 .tile, .hero, :is(.row-card, .row-out) .face, .thumb, .reel .row .th { background-color: var(--tint, var(--deep)); }
-.sheet .pv-cover { background-color: var(--tint, transparent); }
+:is(.sheet, .carry) .pv-cover { background-color: var(--tint, transparent); }
 img.cover.photo { transition: opacity .18s ease-out; }
 img.cover.photo.ld { opacity: 0; }
 img.broke { display: none; }
@@ -596,14 +599,14 @@ img.broke { display: none; }
 .sheet.still .part small { font-size: 12px; }
 .sheet.still .read { padding: 14px; }
 .sheet.still .demo { display: none; }
-.sheet .pv-cover img.cover, .sheet .pv-cover svg.cover { position: absolute; will-change: transform; }
+:is(.sheet, .carry) .pv-cover img.cover, :is(.sheet, .carry) .pv-cover svg.cover { position: absolute; will-change: transform; }
 
-.sheet .cap { position: absolute; left: 18px; bottom: 18px; right: 18px; display: flex; flex-direction: column; gap: 10px; transform-origin: 0 100%; }
-.sheet .cap small { color: var(--muted); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; text-shadow: 0 0 10px rgba(23,18,44,.9), 0 1px 3px rgba(23,18,44,.75); }   /* its own soft shade: readable over a light part of a cover too (Two Knocks, #183) */
-.sheet .cap h1 { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.1; text-wrap: balance; letter-spacing: -.01em; }   /* big titles a touch tighter (P10) */
+:is(.sheet, .carry) .cap { position: absolute; left: 18px; bottom: 18px; right: 18px; display: flex; flex-direction: column; gap: 10px; transform-origin: 0 100%; }
+:is(.sheet, .carry) .cap small { color: var(--muted); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; text-shadow: 0 0 10px rgba(23,18,44,.9), 0 1px 3px rgba(23,18,44,.75); }   /* its own soft shade: readable over a light part of a cover too (Two Knocks, #183) */
+:is(.sheet, .carry) .cap h1 { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.1; text-wrap: balance; letter-spacing: -.01em; }   /* big titles a touch tighter (P10) */
 .sheet .chrome { position: absolute; inset: 0 0 auto; height: 64px; pointer-events: none; }
 .sheet .chrome > * { pointer-events: auto; }
-.sheet .cap.one h1 { white-space: nowrap; text-wrap: nowrap; }
+:is(.sheet, .carry) .cap.one h1 { white-space: nowrap; text-wrap: nowrap; }
 .sheet .chrome .pull { position: absolute; top: 6px; left: 50%; margin-left: -18px; }
 .screen { position: fixed; top: 0; bottom: 0; background: var(--bg); display: flex; flex-direction: column; box-shadow: -20px 0 40px rgba(0,0,0,.35); }
 /* Pull to refresh (home) */
@@ -659,6 +662,24 @@ img.broke { display: none; }
 @media (max-width: 340px) { .head { gap: 7px; padding-left: 12px; padding-right: 12px; } }   /* the smallest iPhones: the name is never cut to "Ja…" next to the part numbers (2026-11-10) */
 .back { font-size: 30px; line-height: 1; padding: 0 6px 2px 0; color: var(--text); }
 .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 700; flex: none; }
+/* Motion 8 (2026-12-21, TEST-VARIANTS "open" D): the story's cover is the contact's picture — the page's cover flies into
+   it when the chat opens (chatCarry). Round, 38 px, the covers' own grade. */
+.avatar { position: relative; }
+.avatar.pic { background: var(--tabbar); }
+.avatar.pic > .cover { border-radius: 50%; }
+.carry { position: fixed; overflow: hidden; contain: layout paint; pointer-events: none !important; will-change: transform, opacity; }
+.carry.round { border-radius: 50%; }
+.carry .pv-cover { position: absolute; inset: 0; height: auto; min-height: 0; padding: 0; overflow: hidden; display: block; }
+/* Motion 8 (TEST-VARIANTS "prog"): the part's progress in the chat header. A: a 2 px line along the header's lower edge;
+   B: a 2 px ring round the avatar, 2 px off its edge. Fill #7b57c9 as on the tiles; it moves 0.5 s on the "in" curve. */
+.head { position: relative; }
+.hprog { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.06); pointer-events: none; }
+.hprog b { position: absolute; inset: 0; background: #7b57c9; transform-origin: 0 50%; transform: scaleX(var(--f, 0)); transition: transform .5s var(--m-in); }
+.hring { position: absolute; left: -4px; top: -4px; width: 46px; height: 46px; pointer-events: none; transform: rotate(-90deg); overflow: visible; }
+.hring circle { fill: none; stroke-width: 2; }
+.hring .tr { stroke: rgba(255,255,255,.1); }
+.hring .fl { stroke: #9b7ff0; stroke-linecap: round; stroke-dasharray: 138.23; stroke-dashoffset: calc(138.23px * (1 - var(--f, 0))); opacity: calc(var(--f, 0) * 40); transition: stroke-dashoffset .5s var(--m-in); }
+@media (prefers-reduced-motion: reduce) { .hprog b, .hring .fl { transition: none; } }
 .who { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
 .who b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* a narrow phone: the name gives way, nothing overlaps it */
 .who small { color: var(--muted); font-size: 12px; }
@@ -2935,12 +2956,12 @@ function menu() {
     <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>
     <div class="ui-test" id="ui-test"><!-- TEST-VARIANTS: temporary, for the owner to compare; remove with everything marked TEST-VARIANTS -->
       <span class="ui-h" data-w="0"></span>
-      ${["choice", "open"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${["A", "B", "C"].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}">${v}</button>`).join("")}</div></div>`).join("")}
+      ${["choice", "open", "prog"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
     </div>
     <p class="m-about" id="m-about"></p>`);
   /* TEST-VARIANTS: "Design test" — two rows of A / B / C (2026-12-19) */
-  const UI_W = { en: ["Design test", "Answer choice", "Story opening"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire"],
-    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории"] };
+  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression"],
+    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части"] };
   const uiWords = () => app.querySelectorAll("#ui-test [data-w]").forEach(x => { x.textContent = (UI_W[LANG] || UI_W.en)[+x.dataset.w];
     if (x.dataset.w !== "0") x.nextElementSibling.setAttribute("aria-label", x.textContent); });
   uiWords();
@@ -3044,9 +3065,13 @@ const REDUCE_MQ = matchMedia("(prefers-reduced-motion: reduce)");      // (#255:
 const reduce = () => REDUCE_MQ.matches;
 /* TEST-VARIANTS (2026-12-19): Pavel compares looks — Menu → "Design test", saved in squeal:ui; the defaults are Claude's pick.
    Remove with everything marked TEST-VARIANTS once he has chosen. */
-const UI_DEFAULT = { choice: "A", open: "A" };
-const uiVar = () => { const v = store.get("ui", {}) || {}, ok = x => ["A", "B", "C"].includes(x);
-  return { choice: ok(v.choice) ? v.choice : UI_DEFAULT.choice, open: ok(v.open) ? v.open : UI_DEFAULT.open }; };
+/* Motion 8 (2026-12-21): "open" D = A + the cover carried over into the chat (openStory, chatCarry); "prog" = the part's
+   progress in the chat header — "0" none (the default, as before), A a thin line under the header, B a ring round the avatar */
+const UI_DEFAULT = { choice: "A", open: "A", prog: "0" };
+const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"] };
+const uiVar = () => { const v = store.get("ui", {}) || {}, out = {};
+  for (const k in UI_OPTS) out[k] = UI_OPTS[k].includes(v[k]) ? v[k] : UI_DEFAULT[k];
+  return out; };
 const EASE = M_IN, OPEN_MS = 400, CLOSE_MS = 340;
 const px = r => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
 let lastCard = null;
@@ -3448,9 +3473,13 @@ function sheetShape(sheet) {
   const full = appRect(), W = full.width, H = full.height;
   const o = sheet._origin && document.body.contains(sheet._origin) ? sheet._origin.getBoundingClientRect() : null;
   if (o && o.width > 40 && o.bottom > 0 && o.top < H) { const k = Math.min(1, o.width / W);
-    return { transform: `translate(${o.left - full.left}px, ${o.top}px) scale(${k})`, clipPath: `inset(0px 0px ${Math.max(0, H - o.height / k)}px 0px round ${Math.round(16 / k)}px)`, opacity: 0 }; }
+    return { transform: `translate(${o.left - full.left}px, ${o.top}px) scale(${k})`, clipPath: `inset(0px 0px ${Math.max(0, H - o.height / k)}px 0px round ${Math.round(cornerOf(sheet._origin) / k)}px)`, opacity: 0 }; }
   return { transform: `translate(${W * .04}px, ${H * .04}px) scale(.92)`, clipPath: "inset(0px 0px 0px 0px round 24px)", opacity: 0 };
 }
+/* Motion 8 polish (2026-12-21): the window starts and ends with the card's own corners — tiles, the slider card and the
+   Favourites rows are 14 px; it was 16 px for every card, 2 px rounder than the card on the first and last frames. A
+   row with no corners of its own (Search, the reel) keeps the 16 px it had. */
+const cornerOf = el => { const r = el ? parseFloat(getComputedStyle(el).borderTopLeftRadius) : 0; return r > 0 ? r : 16; };
 const SHEET_REST = { transform: "translate(0px, 0px) scale(1)", clipPath: "inset(0px 0px 0px 0px round 0px)", opacity: 1 };
 function sheetMove(sheet, opening, done, shape) {
   if (!sheet.animate || reduce()) { done?.(); return null; }
@@ -3764,7 +3793,7 @@ function wire(sheet, s, fitted) {
       else if (Math.abs(ddx) > Math.abs(ddy) && ddx < 0) axis = "open-x";
       else if (Math.abs(ddy) >= Math.abs(ddx) && ddy < 0 && scroller.scrollTop >= scroller.scrollHeight - scroller.clientHeight - 1) axis = "open-y";
       else { x0 = null; return; }                                            // scrolling: not ours
-      if (axis.startsWith("open")) { if (e.cancelable) e.preventDefault(); x0 = null; OPEN_FROM = axis === "open-y" ? "bottom" : "right"; read.onclick(); OPEN_FROM = "right"; return; }
+      if (axis.startsWith("open")) { if (e.cancelable) e.preventDefault(); x0 = null; OPEN_FROM = axis === "open-y" ? "bottom" : "right"; OPEN_SWIPE = true; try { read.onclick(); } finally { OPEN_FROM = "right"; OPEN_SWIPE = false; } return; }
       sheet.style.transition = "none"; lastP = axis === "x" ? x : y; if (axis === "x") HSWIPE = true;
     }
     if (e.cancelable) e.preventDefault();
@@ -4163,6 +4192,7 @@ const FREE_TAPS = 100;
 const premium = () => store.get("premium", true);   // prototype: the owner reads as a subscriber by default (Menu → Subscription switches it)
 const freeTaps = () => store.get("taps", FREE_TAPS);
 let timer = null;
+let OPEN_SWIPE = false;                                             // (Motion 8: a chat opened by a swipe slides in the swipe's way, in D too)
 let OPEN_FROM = "right";                                            // where a new chat slides in from ("Read" and a swipe left: right; a swipe up: bottom)
 /* Messages sliding sideways (a part switch, a chat opening) — rewritten simply, like the doodles (2026-11-09):
    every message has one sideways offset pulled by a spring towards its goal: home (0) or just past its own side of
@@ -4301,19 +4331,33 @@ function openStory(id, epIndex, opt) {
   keepSeg?.remove();
   prev?._stop?.();                                                // whatever the old chat was typing or recording stops with it (2026-11-10)
   prev?.remove();
+  /* Motion 8 (TEST-VARIANTS "prog"): how far into this part the reader is, 0–1. A plain part: messages shown of all. A part
+     with choices: of the shortest way from here to an ending (so the line never runs ahead of the story); it only grows
+     while this chat is open, and an ending is always full. */
+  const UIV = uiVar();
+  const TAIL = new Map(), tailMin = n => { if (TAIL.has(n)) return TAIL.get(n); const N = base.nodes?.[n]; TAIL.set(n, 0);   // (memo; 0 while being worked out: a loop adds nothing)
+    let m = 0; if (N && !N.ending && N.choices?.length) { m = 1e9; for (const c of N.choices) m = Math.min(m, 1 + (base.nodes[c.next]?.messages.length || 0) + tailMin(c.next)); }
+    TAIL.set(n, m); return m; };
+  let partF = 0; const partNow = () => { const all = ep.messages.length; if (!all) return 0;
+    if (!path) return Math.min(1, st.i / all);
+    const N = base.nodes[path.at(-1)]; if (N.ending && st.i >= all) return 1;
+    return Math.min(1, st.i / Math.max(1, all + (N.choices?.length ? tailMin(path.at(-1)) : 0))); };
+  const partF0 = UIV.prog !== "0" ? (partF = +partNow().toFixed(3)) : 0;
   const scr = document.createElement("section"); scr._story = id; scr._ep = st.ep; LIVE_CHAT = scr; scr._wall = ep.wallpaper; scr._born = performance.now();
   const scrBox = appRect();                                        // (measured before the new chat is in the page: nothing has to be laid out for it)
   const IH0 = innerHeight;                                         // (#255: so is the window's height — asked further down, it laid out the chat's empty frame, once for nothing)
   scr.className = "screen"; Object.assign(scr.style, { left: scrBox.left + "px", width: scrBox.width + "px" });
   scr.innerHTML = `<section class="chat">
-      <div class="head"><button class="back" id="back" aria-label="Back"><svg viewBox="0 0 16 16" aria-hidden="true" style="width:16px;height:16px"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="avatar">${esc(ep.left[0])}</div>
+      <div class="head"><button class="back" id="back" aria-label="Back"><svg viewBox="0 0 16 16" aria-hidden="true" style="width:16px;height:16px"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="avatar${UIV.open === "D" ? " pic" : ""}" style="--f:${partF0}">${UIV.open === "D" ? cover(s).replace(' loading="lazy"', "") : esc(ep.left[0])}${UIV.prog === "B" ? '<svg class="hring" viewBox="0 0 46 46" aria-hidden="true"><circle class="tr" cx="23" cy="23" r="22"/><circle class="fl" cx="23" cy="23" r="22"/></svg>' : ""}</div>
         <div class="who"><b>${esc(ep.left)}</b><small id="status">${tr("online")}</small></div>
-        ${s.episodes.length > 1 ? `<div class="ep-seg" role="tablist" aria-label="Parts"><span class="ep-ind" style="transform:translateX(${st.ep * SEG_STEP}px)"></span>${s.episodes.map((e, k) => `<button role="tab" data-ep="${k}" aria-selected="${k === st.ep}" aria-label="Part ${k + 1}">${k + 1}</button>`).join("")}</div>` : ""}</div>
+        ${s.episodes.length > 1 ? `<div class="ep-seg" role="tablist" aria-label="Parts"><span class="ep-ind" style="transform:translateX(${st.ep * SEG_STEP}px)"></span>${s.episodes.map((e, k) => `<button role="tab" data-ep="${k}" aria-selected="${k === st.ep}" aria-label="Part ${k + 1}">${k + 1}</button>`).join("")}</div>` : ""}
+${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}"><b></b></i>` : ""}</div>
       <div class="log" id="log" aria-live="polite"><div class="intro">${esc(ep.prologue || "")}</div></div>
       <div class="foot" id="foot"></div></section>`;
   layer.appendChild(scr);
   /* a part switch replaces the chat in place, in the same frame: nothing blinks, the preview never shows */
-  if (scr.animate && !reduce() && !prev) scr.animate([{ transform: OPEN_FROM === "bottom" ? "translateY(100%)" : "translateX(100%)" }, { transform: "none" }], { duration: 340, easing: EASE });
+  if (scr.animate && !reduce() && !prev && !(UIV.open === "D" && !OPEN_SWIPE && chatCarry(scr)))
+    scr.animate([{ transform: OPEN_FROM === "bottom" ? "translateY(100%)" : "translateX(100%)" }, { transform: "none" }], { duration: 340, easing: EASE });
   const log = scr.querySelector("#log"), foot = scr.querySelector("#foot"), status = scr.querySelector("#status");
   /* like WhatsApp: when something new appears at the bottom, the conversation glides up to make room
      (0.26 s, easing out) instead of jumping; a finger on the chat stops the glide */
@@ -4376,7 +4420,7 @@ function openStory(id, epIndex, opt) {
   /* back: same as the swipe: the chat slides away right and you land where you opened the story */
   /* leaving the chat (back, swipe, another part): the message being typed or recorded is dropped */
   let rec = null;
-  scr._stop = () => { if (scr._paid) { scr._paid = false; store.set("taps", freeTaps() + 1); } clearTimeout(timer); clearInterval(rec); if (scr._leaving) clearTimeout(PART_T); if (scr._leaving) { clearTimeout(idleT); if (LIVE_CHAT === scr) LIVE_CHAT = null; }   /* (#263: a chat that has closed is let go — its 10 s "idle" timer and the app's note of "the chat on screen" kept the last one in memory) */ if (nowPlaying) { nowPlaying(); nowPlaying = null; } };   // and a playing voice note stops
+  scr._stop = () => { scr._carry?.(); if (scr._paid) { scr._paid = false; store.set("taps", freeTaps() + 1); } clearTimeout(timer); clearInterval(rec); if (scr._leaving) clearTimeout(PART_T); if (scr._leaving) { clearTimeout(idleT); if (LIVE_CHAT === scr) LIVE_CHAT = null; }   /* (#263: a chat that has closed is let go — its 10 s "idle" timer and the app's note of "the chat on screen" kept the last one in memory) */ if (nowPlaying) { nowPlaying(); nowPlaying = null; } };   // and a playing voice note stops
   scr.querySelector("#back").onclick = e => { closeTapAt(e);
     scr._leaving = true; scr._stop(); scr.style.pointerEvents = "none";   // on its way out it takes no touches: a card tapped meanwhile opens (2026-11-10)
     /* the story page under this chat — taken now: a page opened meanwhile (a card tapped while the chat slides away)
@@ -4384,6 +4428,7 @@ function openStory(id, epIndex, opt) {
     const sh = liveSheet(); if (sh) { sh.style.visibility = "hidden"; sh._leaving = true; }
     const finish = () => { scr.remove(); syncBars(); if (sh?.isConnected) { if (liveSheet()) sh.remove(); else { sh.style.visibility = ""; closeSheet(sh, true); } } };   // a new page already open: the old one just goes
     if (!scr.animate || reduce()) return finish();
+    if (uiVar().open === "D" && chatHome(scr, sh, finish)) return;    // Motion 8, D: back into the card it all came from
     scr.animate([{ transform: "none" }, { transform: "translateX(100%)" }], { duration: 300, easing: M_MOVE, fill: "forwards" }).onfinish = finish;
   };
   /* part switch: tap a number, or drag the disc along the numbers; it follows the finger and on letting
@@ -4676,7 +4721,9 @@ function openStory(id, epIndex, opt) {
     if (!backN) arrive(0, true, !stay);                             // the new ones: as soon as the old ones are off screen (back to a choice: they come down instead, see above)
   };
   let busy = false;
-  const save = () => { const p = prog(s);
+  const partUi = () => { if (UIV.prog === "0") return; const f = +Math.max(partF, partNow()).toFixed(3); if (f === partF) return; partF = f;
+    (scr.querySelector(".hprog") || scr.querySelector(".avatar"))?.style.setProperty("--f", f); };
+  const save = () => { partUi(); const p = prog(s);
     if (again) { if (st.i <= STUB) return;                          // read again, but only just begun: the old progress stands
       if (again === "all") p.pos = p.pos.map(() => 0); delete p.path; again = null; }
     p.ep = st.ep; p.pos[st.ep] = st.i;
@@ -5086,6 +5133,69 @@ function openStory(id, epIndex, opt) {
 /* Messenger-style swipe back: drag the chat to the right; it follows the finger and, let go far enough
    (or with a flick), slides away and drops you on the screen you opened the story from (the story
    page under it closes too). The page behind is shown while you drag. */
+/* Motion 8 (2026-12-21, TEST-VARIANTS "open" D — chosen by Claude, Pavel may change): the cover carries over. "Read" on
+   the story page: a copy of the page's cover (photo, shade, title — the very pixels) lifts off the page; its words fade
+   (0.14 s) and the cover fades (0.18 s) off a round piece of itself, which flies on the "move" curve into the chat's round
+   picture (0.44 s); the chat comes up under it 60 ms later (24 px, 0.38 s, faded in over the first 45 %). At 75 % the real picture is there
+   under it; in the last 20 % the copy fades off it.
+   Only transform, clip-path and opacity move; the copy is one picture, the chat moves as one layer. No cover in sight
+   (scrolled away), or opened by a swipe: the chat slides in as before. Returns false when it did nothing. */
+const CARRY_MS = 440;
+function chatCarry(scr) {
+  const sheet = liveSheet(), cv = sheet?.querySelector(".pv-cover"), av = scr.querySelector(".avatar");
+  if (!cv || !av || sheet.style.visibility === "hidden") return false;
+  const r = cv.getBoundingClientRect(), H = innerHeight, ct = Math.max(0, -r.top), cb = Math.max(0, r.bottom - H);
+  if (r.height - ct - cb < 60 || r.width < 60) return false;
+  const vis = r.height - ct - cb, q = Math.min(r.width, vis), sx = (r.width - q) / 2, sy = ct + (vis - q) * .35;
+  /* two copies, both only moved and faded (a clip that changes every frame repainted the filtered photo every frame in
+     Safari: 90–210 ms frames at 320 px): the whole cover as it stands (g), and the round piece of it that becomes the
+     picture (dot) — already round, at full size, inside g; g fades off it in the first 40 % (its words in 0.14 s) */
+  const g = document.createElement("div"); g.className = "carry"; g.setAttribute("aria-hidden", "true");
+  Object.assign(g.style, px(r)); g.appendChild(cv.cloneNode(true)); g.firstChild.removeAttribute("data-tint");
+  const dot = document.createElement("div"); dot.className = "carry round"; dot.setAttribute("aria-hidden", "true");
+  Object.assign(dot.style, px({ left: r.left + sx, top: r.top + sy, width: q, height: q }));
+  const inner = cv.cloneNode(true); inner.removeAttribute("data-tint"); inner.querySelectorAll(".cap, .shade").forEach(n => n.remove());
+  Object.assign(inner.style, { inset: "auto", left: -sx + "px", top: -sy + "px", width: r.width + "px", height: r.height + "px" }); dot.appendChild(inner);
+  layer.appendChild(dot); layer.appendChild(g); cv.style.visibility = "hidden";   // one cover in sight, never two
+  /* the chat starts 60 ms after the cover lifts: drawn whole in the tap's own frame, Safari 320 px had one 95–120 ms frame;
+     a beat later the cost is split (52–89 ms), and the cover leads, as it should */
+  scr.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, offset: .45 }, { opacity: 1, transform: "none" }], { duration: CARRY_MS - 60, delay: 60, fill: "backwards", easing: M_MOVE });
+  g.querySelectorAll(".cap, .shade").forEach(w => w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: "ease-out", fill: "forwards" }));
+  g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CARRY_MS * .4, easing: "ease-in", fill: "forwards" });
+  /* the real picture is there, whole, under the copy before the copy fades (a cross-fade of two would dip to ¾ in between) */
+  const pic = av.animate([{ opacity: 0 }, { opacity: 0, offset: .74 }, { opacity: 1, offset: .75 }, { opacity: 1 }], { duration: CARRY_MS, easing: "linear" });
+  let done = false; const end = () => { if (done) return; done = true; g.remove(); dot.remove(); cv.style.visibility = ""; pic.cancel(); scr._carry = null; };
+  scr._carry = end;
+  /* where the picture will stand is read in the next frame — the chat is laid out for its first frame anyway; asked now,
+     it would be laid out once more in the tap's frame (#254) */
+  requestAnimationFrame(() => { if (done) return; if (!scr.isConnected || scr._leaving) return end();
+    const a = av.getBoundingClientRect(), o = scr.getBoundingClientRect(), box = appRect();
+    const ax = box.left + (a.left - o.left) + a.width / 2, ay = (a.top - o.top) + a.height / 2;   // (where it ends: the chat's own rise taken out)
+    const k = a.width / q, dx = ax - (r.left + sx + q / 2), dy = ay - (r.top + sy + q / 2);
+    const to = `translate(${dx}px, ${dy}px) scale(${k})`, o2 = { duration: CARRY_MS - 16, easing: M_MOVE, fill: "forwards" };
+    g.style.transformOrigin = `${sx + q / 2}px ${sy + q / 2}px`; dot.style.transformOrigin = "50% 50%";
+    g.animate([{ transform: "none" }, { transform: to }], o2);
+    const fly = dot.animate([{ transform: "none" }, { transform: to }], o2);
+    dot.animate([{ opacity: 1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: CARRY_MS - 16, easing: "linear", fill: "forwards" });   // (its own clock: on the "move" curve it faded from a third of the way)
+    fly.onfinish = end; fly.oncancel = end; });
+  setTimeout(end, CARRY_MS + 400);                                   // whatever happens, the copy goes
+  return true;
+}
+/* …and back (D, ←): the chat shrinks into the card the page grew from, as the page itself does on ✕ (0.3 s, faded over
+   its last 45 %). No card in sight: it slides away as before. */
+function chatHome(scr, sh, finish) {
+  scr._carry?.();
+  const o = sh?._origin && document.body.contains(sh._origin) ? sh._origin.getBoundingClientRect() : null, full = appRect(), W = full.width, H = full.height;
+  if (!o || o.width <= 40 || o.bottom <= 0 || o.top >= H) return false;
+  const k = Math.min(1, o.width / W);
+  scr.getAnimations().forEach(a => a.cancel());
+  scr.style.transformOrigin = "0 0";
+  scr.animate([{ transform: "translate(0px, 0px) scale(1)", clipPath: "inset(0px 0px 0px 0px round 0px)", opacity: 1 }, { opacity: 1, offset: .55 },
+    { transform: `translate(${o.left - full.left}px, ${o.top}px) scale(${k})`, clipPath: `inset(0px 0px ${Math.max(0, H - o.height / k)}px 0px round ${Math.round(cornerOf(sh._origin) / k)}px)`, opacity: 0 }],
+    { duration: 300, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }).onfinish = finish;
+  setTimeout(() => scr.isConnected && finish(), 500);
+  return true;
+}
 function swipeBack(scr) {
   let x0 = null, y0 = 0, dx = 0, locked = false, lastX = 0, lastT = 0, vx = 0;
   const W = () => scr.offsetWidth;
