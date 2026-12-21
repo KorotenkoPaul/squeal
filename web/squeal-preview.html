@@ -384,6 +384,13 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 @keyframes favOut { to { transform: scale(0); opacity: 0; } }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes toastOut { to { opacity: 0; transform: translate(-50%, 6px); } }
+/* Motion 12: another toast takes the place of one still showing — the old one shrinks a little and fades in 0.12 s, the
+   new one comes up 0.09 s later: never two lines of words over each other (BUGS 305) */
+@keyframes toastSwap { to { opacity: 0; transform: translate(-50%, 0) scale(.94); } }
+.toast.next { animation-delay: .09s; }
+.toast.act { display: flex; align-items: center; gap: 14px; padding-block: 6px; padding-right: 6px; white-space: nowrap; }
+.toast .t-act { color: #b9a3ff; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
+.toast .t-act:active { background: rgba(255, 255, 255, .08); }
 .grid.swap .tile { animation: up .32s var(--m-in) both; animation-delay: var(--d, 0s); }   /* Motion 3: row after row, 30 ms apart (--d is set by setGenre) */
 .hint { color: var(--muted); font-size: 13px; text-align: center; }
 /* search, nothing found (P14, 2026-12-18): the owl (72 px) peeks up 24 px over the line above the words, in 0.3 s, once */
@@ -396,9 +403,16 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 
 /* Favourites */
 :is(.row-card, .row-out) { position: relative; border-radius: 14px; overflow: visible; touch-action: pan-y; }   /* the whole card slides, not its picture inside a frame */
-:is(.row-card, .row-out) .remove { position: absolute; inset: 0 0 0 auto; width: 0; padding: 0; visibility: hidden; background: var(--danger); color: var(--text); font-weight: 600; border-radius: 14px; overflow: hidden; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
-:is(.row-card, .row-out) .remove span { display: block; flex: none; }
-:is(.row-card, .row-out).snap .face, :is(.row-card, .row-out).snap .remove, :is(.row-card, .row-out).snap .remove span { transition: transform .34s var(--m-move), width .34s var(--m-move), opacity .2s; }
+/* Motion 12: the red "Remove" behind a row is drawn by a layer that only moves (transform), not a button whose width
+   changes every frame (a layout and a repaint per frame in Safari). The button itself is only the place a tap lands
+   (no paint, its width set at once); .rm-vis is the card's shape (a still clip, the card's 14 px corners), the red
+   pill .rm-vis i slides in from the right inside it — its left end rounded by itself, its right end by the clip —
+   and the word rides in the pill's middle. Looks the same as the stretching button. */
+:is(.row-card, .row-out) .remove { position: absolute; inset: 0 0 0 auto; width: 0; padding: 0; visibility: hidden; background: none; border-radius: 14px; }
+:is(.row-card, .row-out) .rm-vis { position: absolute; inset: 0; overflow: hidden; border-radius: 14px; visibility: hidden; pointer-events: none; color: var(--text); font-weight: 600; white-space: nowrap; }
+.rm-vis i { position: absolute; inset: 0; background: var(--danger); border-radius: 14px; overflow: hidden; transform: translateX(100%); will-change: transform; font-style: normal; }
+.rm-vis span { position: absolute; left: 0; top: 50%; transform: translate(0, -50%) translateX(-50%); }
+:is(.row-card, .row-out).snap .face, :is(.row-card, .row-out).snap .rm-vis i, :is(.row-card, .row-out).snap .rm-vis span { transition: transform .34s var(--m-move), opacity .2s; }
 :is(.row-card, .row-out).gone { transition: height .26s ease, margin .26s ease, opacity .2s; overflow: hidden; }
 :is(.row-card, .row-out) .face { position: relative; display: flex; align-items: center; min-height: 110px; padding: 20px; background: var(--deep); border-radius: 14px; width: 100%; text-align: left; overflow: hidden; will-change: transform; }
 :is(.row-card, .row-out) .face svg.cover { left: 40%; width: 60%; }
@@ -428,6 +442,9 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
    the field still narrows smoothly for Cancel as before. */
 .s-cancel { padding-inline: 0; transition-property: max-width, opacity, margin, padding; transition-duration: .28s, .2s, .28s, .28s; transition-timing-function: var(--m-move), ease, var(--m-move), var(--m-move); }
 .sbar.active .s-cancel { padding-inline: 6px; }
+/* Motion 12: the word is held at the right end of its growing box — it slides in from the screen's edge as the field
+   makes room (as on iPhone), instead of being uncovered letter by letter from its left ("C", "Can", "Cancel") */
+.s-cancel { display: flex; justify-content: flex-end; }
 .item { padding-inline: 0; }
 .sbar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; background: linear-gradient(var(--bg), rgba(38,36,63,0)); pointer-events: none; }
 .search input::placeholder { color: var(--muted); }
@@ -855,7 +872,7 @@ img.broke { display: none; }
 .toast { position: absolute; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; animation: toastIn .28s var(--m-in) both; background: var(--field); color: var(--text); padding: 10px 16px; border-radius: 12px; font-size: 14px; white-space: nowrap; max-width: calc(100% - 32px); box-sizing: border-box; width: max-content; white-space: normal; text-align: center; }   /* long toasts (ru) wrap instead of running off both edges (2026-11-12) */
 @keyframes msgIn { from { opacity: 0; transform: translateY(8px) scale(.9) } to { opacity: 1; transform: none } }   /* was "rise", which clashed with the water's "rise" */
 @keyframes blink { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
-@media (prefers-reduced-motion: reduce) { .pv-body > * { animation: none } .dots i.on::after { animation: none; transform: scaleX(1) } .msg, .typing { animation: none } .msg { transition: none } .typing i { animation-name: dotGlow } :is(.row-card, .row-out) .face { transition: none }
+@media (prefers-reduced-motion: reduce) { .pv-body > * { animation: none } .dots i.on::after { animation: none; transform: scaleX(1) } .msg, .typing { animation: none } .msg { transition: none } .typing i { animation-name: dotGlow } :is(.row-card, .row-out) .face, .rm-vis * { transition: none }
   /* nothing else slides, rises or pulses either (2026-11-13) */
   .grid.swap .tile, .toast, .chrome .note, .typing.rec svg, .foot.idle .cont { animation: none !important; } }
 /* Motion 4 (2026-12-20): what still moved under reduced motion — the page's ↺ and ♡ giving under the finger, Search's
@@ -915,7 +932,7 @@ const UI = {
   en: { all: "All", horror: "Horror", thriller: "Thriller", romance: "Romance",
     fear: ["Uneasy", "Creepy", "Scary", "Terrifying", "Nightmare"],
     top: "Choose your ending", found: "{n} of {m} found", ix: "Interactive", ends: { one: "{n} ending", other: "{n} endings" }, ai: "Some covers, voices and videos are made with AI tools.", pull: "Pull up for a random story", keep: "Keep pulling", release: "Release for a random story",
-    remove: "Remove", swipe: "Swipe a story left to remove it", emptyT: "It's empty in here :(", emptyS: "Hold your finger on a story",
+    remove: "Remove", removed: "Removed", undo: "Undo", swipe: "Swipe a story left to remove it", emptyT: "It's empty in here :(", emptyS: "Hold your finger on a story",
     search: "Search", cancel: "Cancel", noScary: "No stories this scary yet", nothing: "No stories for “{q}”",
     menu: ["Subscription", "Restore Purchases", "Language", "Suggest a Story", "E-mail Support"],
     subAct: "Active", subNot: "Not active", subOn: "Demo: subscribed — no tap limit", subOff: "Demo: free reader — {n} taps", inApp: "{x} — in the iPhone app",
@@ -926,7 +943,7 @@ const UI = {
   de: { all: "Alle", horror: "Horror", thriller: "Thriller", romance: "Romantik",
     fear: ["Beklemmend", "Unheimlich", "Gruselig", "Furchtbar", "Albtraum"],
     top: "Wähle dein Ende", found: "{n} von {m} gefunden", ix: "Interaktiv", ends: { one: "{n} Ende", other: "{n} Enden" }, ai: "Einige Cover, Stimmen und Videos sind mit KI-Werkzeugen erstellt.", pull: "Nach oben ziehen für eine Zufallsstory", keep: "Weiterziehen", release: "Loslassen für eine Zufallsstory",
-    remove: "Entfernen", swipe: "Wische eine Story nach links, um sie zu entfernen", emptyT: "Hier ist es leer :(", emptyS: "Halte den Finger auf eine Story",
+    remove: "Entfernen", removed: "Entfernt", undo: "Rückgängig", swipe: "Wische eine Story nach links, um sie zu entfernen", emptyT: "Hier ist es leer :(", emptyS: "Halte den Finger auf eine Story",
     search: "Suchen", cancel: "Abbrechen", noScary: "Noch keine Storys mit dieser Stufe", nothing: "Keine Storys zu „{q}“",
     menu: ["Abo", "Käufe wiederherstellen", "Sprache", "Story vorschlagen", "E-Mail-Support"],
     subAct: "Aktiv", subNot: "Nicht aktiv", subOn: "Demo: Abo aktiv — unbegrenzt tippen", subOff: "Demo: kostenlos — {n} Taps", inApp: "{x} — in der iPhone-App",
@@ -937,7 +954,7 @@ const UI = {
   fr: { all: "Tout", horror: "Horreur", thriller: "Thriller", romance: "Romance",
     fear: ["Troublant", "Glauque", "Effrayant", "Terrifiant", "Cauchemar"],
     top: "Choisis ta fin", found: "{n} sur {m} trouvées", ix: "Interactive", ends: { one: "{n} fin", other: "{n} fins" }, ai: "Certaines couvertures, voix et vidéos sont créées avec des outils d’IA.", pull: "Tirez vers le haut : histoire au hasard", keep: "Continuez", release: "Relâchez : histoire au hasard",
-    remove: "Retirer", swipe: "Glissez une histoire vers la gauche pour la retirer", emptyT: "C'est vide ici :(", emptyS: "Gardez le doigt appuyé sur une histoire",
+    remove: "Retirer", removed: "Retirée", undo: "Annuler", swipe: "Glissez une histoire vers la gauche pour la retirer", emptyT: "C'est vide ici :(", emptyS: "Gardez le doigt appuyé sur une histoire",
     search: "Rechercher", cancel: "Annuler", noScary: "Pas encore d'histoire aussi effrayante", nothing: "Aucune histoire pour « {q} »",
     menu: ["Abonnement", "Restaurer les achats", "Langue", "Proposer une histoire", "Assistance par e-mail"],
     subAct: "Actif", subNot: "Non actif", subOn: "Démo : abonné — sans limite", subOff: "Démo : lecture gratuite — {n} touches", inApp: "{x} — dans l'app iPhone",
@@ -948,7 +965,7 @@ const UI = {
   es: { all: "Todo", horror: "Terror", thriller: "Suspense", romance: "Romance",
     fear: ["Inquietante", "Escalofriante", "Da miedo", "Aterrador", "Pesadilla"],
     top: "Elige tu final", found: "{n} de {m} encontrados", ix: "Interactiva", ends: { one: "{n} final", other: "{n} finales" }, ai: "Algunas portadas, voces y vídeos están hechos con herramientas de IA.", pull: "Desliza hacia arriba: historia al azar", keep: "Sigue deslizando", release: "Suelta: historia al azar",
-    remove: "Quitar", swipe: "Desliza una historia a la izquierda para quitarla", emptyT: "Aquí no hay nada :(", emptyS: "Mantén el dedo sobre una historia",
+    remove: "Quitar", removed: "Quitada", undo: "Deshacer", swipe: "Desliza una historia a la izquierda para quitarla", emptyT: "Aquí no hay nada :(", emptyS: "Mantén el dedo sobre una historia",
     search: "Buscar", cancel: "Cancelar", noScary: "Aún no hay historias tan aterradoras", nothing: "No hay historias sobre «{q}»",
     menu: ["Suscripción", "Restaurar compras", "Idioma", "Sugerir una historia", "Soporte por correo"],
     subAct: "Activa", subNot: "No activa", subOn: "Demo: suscrito — sin límite de toques", subOff: "Demo: lector gratis — {n} toques", inApp: "{x} — en la app de iPhone",
@@ -959,7 +976,7 @@ const UI = {
   ru: { all: "Все", horror: "Ужасы", thriller: "Триллер", romance: "Романтика",
     fear: ["Тревожно", "Жутко", "Страшно", "Ужасающе", "Кошмар"],
     top: "Выбери концовку", found: "найдено {n} из {m}", ix: "Выбор", ends: { one: "{n} концовка", few: "{n} концовки", many: "{n} концовок", other: "{n} концовки" }, ai: "Некоторые обложки, голоса и видео сделаны с помощью ИИ.", pull: "Потяните вверх — случайная история", keep: "Тяните дальше", release: "Отпустите — случайная история",
-    remove: "Удалить", swipe: "Смахните историю влево, чтобы удалить", emptyT: "Здесь пусто :(", emptyS: "Удерживайте палец на истории",
+    remove: "Удалить", removed: "Удалено", undo: "Вернуть", swipe: "Смахните историю влево, чтобы удалить", emptyT: "Здесь пусто :(", emptyS: "Удерживайте палец на истории",
     search: "Поиск", cancel: "Отмена", noScary: "Пока нет таких страшных историй", nothing: "Нет историй про «{q}»",
     menu: ["Подписка", "Восстановить покупки", "Язык", "Предложить историю", "Написать в поддержку"],
     subAct: "Активна", subNot: "Не активна", subOn: "Демо: подписка — без ограничений", subOff: "Демо: бесплатно — {n} нажатий", inApp: "{x} — в приложении для iPhone",
@@ -1236,18 +1253,24 @@ function progress(s) {
   const n = p.pos.reduce((a, b) => a + b, 0), t = totalOf(s), r = n * 100 / t;
   return n >= t ? 100 : n ? Math.max(1, Math.min(99, Math.round(r))) : 0;
 }
-function toast(text) {
-  const gone = el => { if (el._gone) return; el._gone = true; el.style.animation = "toastOut .2s ease-in both"; setTimeout(() => el.remove(), 200); };
+function toast(text, act) {
+  const gone = (el, swap) => { if (el._gone) return; el._gone = true; el.style.animation = swap ? "toastSwap .12s ease-in both" : "toastOut .2s ease-in both"; setTimeout(() => el.remove(), swap ? 120 : 200); };
   /* Motion 6: the same words again (a second tap on "Restore Purchases", the subscription switched on and off and on) used to
      fade the toast out and in again at the same place — two copies over each other for 0.2 s, a blink. Now the toast that
      says it already stays, nods once (1 → 1.04 → 1, the app's spring, 0.26 s) and stays for its full time again. */
-  const same = [...document.querySelectorAll(".toast")].find(el => !el._gone && el.textContent === text);
+  const same = !act && [...document.querySelectorAll(".toast")].find(el => !el._gone && !el._act && el.textContent === text);
   if (same) { clearTimeout(toastTimer); toastTimer = setTimeout(() => gone(same), 1800);
     if (!reduce() && same.animate) same.animate([{ scale: 1, easing: "ease-out" }, { scale: 1.04, offset: .3, easing: M_POP }, { scale: 1 }], 260);
     return; }
-  document.querySelectorAll(".toast").forEach(gone);
-  const t = document.createElement("div"); t.className = "toast"; t.textContent = text; app.appendChild(t);
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => gone(t), 1800);
+  const was = document.querySelectorAll(".toast");
+  document.querySelectorAll(".toast").forEach(el => gone(el, true));
+  const t = document.createElement("div"); t.className = "toast" + (was.length ? " next" : ""); t.textContent = text;
+  /* Motion 12 (Design test → "Undo remove" A): a toast with one action — the word on its right; a tap does it and the
+     toast goes at once; it stays 4 s (the time to change one's mind) */
+  if (act) { t._act = true; t.classList.add("act"); const b = document.createElement("button"); b.className = "t-act"; b.textContent = act.label;
+    b.onclick = e => { e.stopPropagation(); if (t._gone) return; haptic.tap?.(); gone(t); act.fn(); }; t.append(b); }
+  app.appendChild(t);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => gone(t), act ? 4000 : 1800);
 }
 /* Haptics (2026-11-09). A web page on iPhone has no vibration API; two ways are tried: the standard one
    (navigator.vibrate: Android) and, on iOS 18+, a hidden "switch" control whose toggle the system answers
@@ -2558,23 +2581,57 @@ function favourites() {
   if (!list.length) return shell(`<div class="empty"><svg viewBox="-22 -2 132 112" aria-hidden="true"><defs><filter id="lift" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".35"/></filter></defs><rect x="0" y="20" width="40" height="40" rx="8" fill="#5f5b7d"/><rect x="0" y="68" width="40" height="40" rx="8" fill="#5f5b7d"/><rect x="48" y="68" width="40" height="40" rx="8" fill="#5f5b7d"/><g class="held"><g filter="url(#lift)"><rect class="sq" x="48" y="4.00" width="56.00" height="56.00" rx="10.3"/></g><g class="hb"><circle cx="91.17" cy="16.83" r="9.74" fill="#7b57c9"/><g transform="translate(85.92 11.37) scale(0.437)"><path class="hf" fill="#fff" d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/><path class="hs" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></g></g></g></svg><b>${tr("emptyT")}</b><span>${tr("emptyS")}</span></div>`);
   const groups = Object.keys(GENRES).filter(g => g !== "all" && list.some(s => s.genre === g));
   shell(groups.map(g => `<span class="label">${GENRES[g]}</span>` + list.filter(s => s.genre === g).map(s =>
-    `<div class="row-card" id="r-${s.id}" data-id="${s.id}"><button class="remove" data-remove="${s.id}" aria-label="Remove ${esc(s.title)}"><span>${tr("remove")}</span></button>
+    `<div class="row-card" id="r-${s.id}" data-id="${s.id}"><span class="rm-vis" aria-hidden="true"><i><span>${tr("remove")}</span></i></span><button class="remove" data-remove="${s.id}" aria-label="Remove ${esc(s.title)}"></button>
       <button class="face" data-open="${s.id}">${cover(s)}<span class="shade"></span>${tileProgress(s)}<div><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${padMark(s)}</small></div></button></div>`).join("")).join("") +
     `<p class="hint">${tr("swipe")}</p>`);
   /* iPhone-style swipe: the row follows the finger, the red button stretches with it;
      pull past ~60% and let go to remove at once, or stop halfway to leave the button open. */
   const OPEN = 96, GAP = 8;
-  const set = (card, x) => {
+  /* (Motion 12: the red pill and its word only move — see .rm-vis; the tap's place, the button, takes its width at once.
+     Closing, the red stays drawn until the row has slid back over it: it used to vanish in the first frame, and the
+     row slid back over an empty gap — BUGS 304) */
+  const set = (card, x, keep) => {
     card._x = x;
     card.querySelector(".face").style.transform = x ? `translateX(${x}px)` : "";
-    const w = Math.max(0, -x - GAP), btn = card.querySelector(".remove"), label = btn.firstElementChild;
+    const w = Math.max(0, -x - GAP), btn = card.querySelector(".remove"), vis = card.querySelector(".rm-vis"), pill = vis.firstElementChild, label = pill.firstElementChild;
+    const cw = card._cw || (card._cw = card.offsetWidth);
     btn.style.width = w + "px"; btn.style.visibility = w > 0 ? "visible" : "";
+    if (w > 0 || !keep) vis.style.visibility = w > 0 ? "visible" : "";
+    pill.style.transform = `translateX(${(cw - w).toFixed(1)}px)`;
     const k = Math.min(1, Math.max(0, (w - 24) / 56));
-    label.style.opacity = k; label.style.transform = `scale(${.85 + .15 * k})`;
+    label.style.opacity = k; label.style.transform = `translate(${(w / 2).toFixed(1)}px, -50%) translateX(-50%) scale(${.85 + .15 * k})`;
   };
-  const snap = (card, x) => { card.classList.add("snap"); set(card, x); setTimeout(() => card.classList.remove("snap"), 340); };
+  const snap = (card, x) => { card._cw = card.offsetWidth; card.classList.add("snap"); set(card, x, true); clearTimeout(card._snapT);
+    card._snapT = setTimeout(() => { card.classList.remove("snap"); if (!card._x) card.querySelector(".rm-vis").style.visibility = ""; }, 340); };
   /* the card slides away; if it was the last of its genre, the genre's heading fades with it; then
      everything below glides up into the space (each item from where it was to where it now belongs) */
+  /* the space a leaving row leaves closes ("clear": the row has already faded out where it stood — nothing of it is drawn) */
+  const closeGap = (card, label, clear) => {
+    /* every item glides from where it was to where it now is — those below up into the space, and, when the list
+       was scrolled to its end, those above down (the page could not stay where it was): never a jump (2026-11-09) */
+    const all = [...card.parentElement.children].filter(el => el !== card && el !== label && !el._ghost);
+    const before = all.map(el => el.getBoundingClientRect().top);
+    /* Motion 2 (2026-12-20): the red row no longer vanishes in one frame before the others move. It stays where it
+       was, out of the list's flow, and closes like a gap: its edge rides exactly with the row that moves into its
+       place (same 0.34 s, same curve) while it fades — nothing is ever drawn over it. Reduced motion: gone at once. */
+    const glide = !reduce() && !!card.animate, calm = glide && !clear, cr = calm && card.getBoundingClientRect();
+    if (calm) { card._ghost = true; card.removeAttribute("id"); Object.assign(card.style, { position: "absolute", width: cr.width + "px", height: cr.height + "px", margin: "0", pointerEvents: "none" }); }
+    else card.remove();
+    label?.remove();
+    const tops = all.map(el => el.getBoundingClientRect().top);
+    all.forEach((el, k) => { const dy = before[k] - tops[k];
+      if (Math.abs(dy) > .5 && glide) el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 340, easing: M_MOVE }); });   // (reduce motion: they stand in their new places at once — Motion 4)
+    if (calm) { const now = card.getBoundingClientRect(), hold = `translate(${cr.left - now.left}px, ${cr.top - now.top}px)`;
+      const nx = all.findIndex((el, k) => before[k] >= cr.bottom - 1), up = nx < 0 ? 0 : Math.max(0, before[nx] - tops[nx]);   // what stands below comes up by this much (more than the row's height when its genre heading goes too: closed sooner, still under nothing)
+      let pv = -1; all.forEach((el, k) => { if (before[k] < cr.top) pv = k; }); const down = pv < 0 ? 0 : Math.max(0, tops[pv] - before[pv]);   // (the list was at its end: the rows above come down)
+      /* (Motion 12: the gap closes by the red row's own height shrinking from its edges — a scale from its top and a
+         shift, both riding with the rows that move in, so its edges stay exactly on theirs. It used to be a clip that
+         changed every frame — a repaint each frame in Safari. The word fades first, so its squeeze is never seen.) */
+      const h = cr.height || 1, p0 = Math.min(1, h / Math.max(1, up + down)), at = s => `${hold} translateY(${(down * s).toFixed(1)}px) scaleY(${Math.max(0, 1 - (up + down) * s / h).toFixed(4)})`;
+      card.style.transformOrigin = "50% 0"; card.querySelector(".rm-vis span")?.animate([{ opacity: 0 }], { duration: 120, fill: "forwards" });
+      card.animate([{ transform: at(0), opacity: 1 }, { transform: at(p0), opacity: 1 - p0, offset: p0 }, { transform: at(p0), opacity: 0 }],
+        { duration: 340, easing: M_MOVE, fill: "forwards" }).onfinish = () => card.remove(); }
+  };
   const removeRow = card => {
     if (!card || card._removing) return; card._removing = true;      // a second tap on "Remove" never puts the story back (2026-11-11)
     /* (BUGS 285, critic: rows removed one after another every 0.2 s — only half went. The row on its way out was still a
@@ -2587,33 +2644,36 @@ function favourites() {
     while (prev?._removing) prev = prev.previousElementSibling; while (next?._removing) next = next.nextElementSibling;
     const label = prev?.classList.contains("label") && !next?.classList.contains("row-card") ? prev : null;
     label?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" });
+    if (!reduce()) card.querySelector(".rm-vis span")?.animate([{ opacity: 0 }], { delay: 140, duration: 80, fill: "forwards" });   // (Motion 12: the word is gone before the red closes — never squeezed)
     setTimeout(() => {
       toggleFav(card.dataset.id, false);
+      if (uiVar().undo === "A") { const id = card.dataset.id; toast(tr("removed"), { label: tr("undo"), fn: () => undoRemove(id) }); }   // (TEST-VARIANTS, Motion 12)
       if (tab !== "fav") { if (tab === "home") syncHearts(); return; }   // another tab opened meanwhile: only its hearts follow, no redraw (2026-11-12)
       if (!card.isConnected) return refresh();
       if (!favs().length) return refresh();                          // nothing left: the empty picture fades in
-      /* every item glides from where it was to where it now is — those below up into the space, and, when the list
-         was scrolled to its end, those above down (the page could not stay where it was): never a jump (2026-11-09) */
-      const all = [...card.parentElement.children].filter(el => el !== card && el !== label && !el._ghost);
-      const before = all.map(el => el.getBoundingClientRect().top);
-      /* Motion 2 (2026-12-20): the red row no longer vanishes in one frame before the others move. It stays where it
-         was, out of the list's flow, and closes like a gap: its edge rides exactly with the row that moves into its
-         place (same 0.34 s, same curve) while it fades — nothing is ever drawn over it. Reduced motion: gone at once. */
-      const calm = !reduce() && !!card.animate, cr = calm && card.getBoundingClientRect(), k0 = [...card.parentElement.children].filter(el => el !== label && !el._ghost).indexOf(card);
-      if (calm) { card._ghost = true; card.removeAttribute("id"); Object.assign(card.style, { position: "absolute", width: cr.width + "px", height: cr.height + "px", margin: "0", pointerEvents: "none" }); }
-      else card.remove();
-      label?.remove();
-      const tops = all.map(el => el.getBoundingClientRect().top);
-      all.forEach((el, k) => { const dy = before[k] - tops[k];
-        if (Math.abs(dy) > .5 && calm) el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 340, easing: M_MOVE }); });   // (reduce motion: they stand in their new places at once — Motion 4)
-      if (calm) { const now = card.getBoundingClientRect(), hold = `translate(${cr.left - now.left}px, ${cr.top - now.top}px)`;
-        const nx = all.findIndex((el, k) => before[k] >= cr.bottom - 1), up = nx < 0 ? 0 : Math.max(0, before[nx] - tops[nx]);   // what stands below comes up by this much (more than the row's height when its genre heading goes too: closed sooner, still under nothing)
-        let pv = -1; all.forEach((el, k) => { if (before[k] < cr.top) pv = k; }); const down = pv < 0 ? 0 : Math.max(0, tops[pv] - before[pv]);   // (the list was at its end: the rows above come down)
-        card.animate([{ transform: hold, clipPath: "inset(0 0 0 0 round 14px)", opacity: 1 }, { transform: hold, clipPath: `inset(${down}px 0 ${up}px 0 round 14px)`, opacity: 0 }],
-          { duration: 340, easing: M_MOVE, fill: "forwards" }).onfinish = () => card.remove(); }
+      closeGap(card, label);
     }, 220);
   };
   const cards = [...app.querySelectorAll(".row-card")];
+  /* Motion 12 (BUGS 303, chosen by Claude, Pavel may change): a story taken out of Favourites on its own page. The page
+     used to fly home into its row, and in the next frame the row was gone and every row below jumped up by a row's
+     height. Now the page lands in the row as always, the row stays for a breath (0.12 s), then fades and settles back a
+     little (0.2 s, to 0.96), and the rows below glide up into its place (0.34 s, the curve of a swipe's removal). Its
+     genre heading, if it was the last of its genre, fades with it. The last favourite: the empty picture, as before.
+     Reduced motion: as before (the list is redrawn). Only opacity and transform move. */
+  app.querySelector("#view")._leave = id => {
+    const card = app.querySelector(`#r-${CSS.escape(id)}`);
+    if (favs().includes(id) || reduce() || !card?.animate || card._removing || !card.isConnected) return false;
+    if (!cards.some(c => c !== card && c.isConnected && !c._removing)) return false;
+    card._removing = true; card.classList.replace("row-card", "row-out"); card.style.pointerEvents = "none";
+    let prev = card.previousElementSibling, next = card.nextElementSibling;
+    while (prev?._removing) prev = prev.previousElementSibling; while (next?._removing) next = next.nextElementSibling;
+    const label = prev?.classList.contains("label") && !next?.classList.contains("row-card") ? prev : null;
+    const out = { delay: 120, duration: 200, easing: "ease-in", fill: "forwards" };
+    label?.animate([{ opacity: 1 }, { opacity: 0 }], out);
+    card.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.96)" }], out).onfinish = () => { if (card.isConnected && tab === "fav") closeGap(card, label, true); };
+    return true;
+  };
   /* as on iPhone: with a row's "Remove" open, the next touch anywhere else (another row, an empty spot, a scroll) only
      closes it — nothing under that touch opens (2026-11-13) */
   app.querySelector("#view")?.addEventListener("pointerdown", e => {
@@ -2631,7 +2691,7 @@ function favourites() {
     card.addEventListener("pointerdown", e => {
       if (card._removing) { x0 = null; return; }
       cards.forEach(c => c !== card && c._x && !c._removing && snap(c, 0));   // a row on its way out keeps going (2026-11-11)
-      x0 = e.clientX; y0 = e.clientY; base = card._x; dragging = false; card._moved = false; vx = 0; lastX = e.clientX; lastT = e.timeStamp;
+      card._cw = card.offsetWidth; x0 = e.clientX; y0 = e.clientY; base = card._x; dragging = false; card._moved = false; vx = 0; lastX = e.clientX; lastT = e.timeStamp;
     });
     card.addEventListener("pointermove", e => {
       if (x0 == null) return;
@@ -2674,6 +2734,25 @@ function favourites() {
     const ok = () => !touched && first.isConnected && v.id === "view" && !first._x && !first._removing && !layer.childElementCount;
     setTimeout(() => { if (!ok()) return; store.set("hints", { ...store.get("hints", {}), swipe: 1 }); snap(first, -72); first._peek = true;
       setTimeout(() => { first._peek = false; if (first.isConnected && !first._removing && first._x === -72 && !HSWIPE) snap(first, 0); }, 840); }, 1200); }
+}
+/* Motion 12 (TEST-VARIANTS: Design test → "Undo remove" A, chosen by Claude, Pavel may change): "Undo" on the toast
+   after a removal puts the story back. On Favourites the list is made anew and every row glides from where it was to
+   where it now is (0.34 s, the removal's own curve), so the rows below make room; the story comes back in its place,
+   fading in from 0.96 (0.28 s, 0.06 s after the room starts to open); its genre heading too, if it had gone. Another
+   tab: the heart only. Reduced motion: at once. */
+function undoRemove(id) {
+  if (favs().includes(id)) return;
+  const v = document.getElementById("view"), key = el => el.dataset.id || "L:" + el.textContent;
+  const here = tab === "fav" && v && !reduce() && !!v.animate, was = new Map();
+  if (here) v.querySelectorAll(".row-card[data-id], .label").forEach(el => was.set(key(el), el.getBoundingClientRect().top));
+  toggleFav(id, true);
+  if (tab === "home") return syncHearts();
+  if (tab !== "fav") return;
+  refresh(); if (!here) return;
+  document.querySelectorAll("#view .row-card[data-id], #view .label").forEach(el => { const k = key(el), y = was.get(k);
+    if (k === id) el.animate([{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 280, delay: 60, easing: M_IN, fill: "backwards" });
+    else if (y == null) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 60, fill: "backwards" });
+    else { const dy = y - el.getBoundingClientRect().top; if (Math.abs(dy) > .5) el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 340, easing: M_MOVE }); } });
 }
 /* The Search list's rubber band for a whole page (Favourites, 2026-11-09): however few stories, the page (headings
    too) can be pulled down at its top or up at its end, stiffer the further you pull; let go and a critically damped
@@ -3002,12 +3081,12 @@ function menu() {
     <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>
     <div class="ui-test" id="ui-test"><!-- TEST-VARIANTS: temporary, for the owner to compare; remove with everything marked TEST-VARIANTS -->
       <span class="ui-h" data-w="0"></span>
-      ${["choice", "open", "prog", "pull"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
+      ${["choice", "open", "prog", "pull", "undo"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
     </div>
     <p class="m-about" id="m-about"></p>`);
   /* TEST-VARIANTS: "Design test" — two rows of A / B / C (2026-12-19) */
-  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas"],
-    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз"] };
+  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait"],
+    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления"] };
   const uiWords = () => app.querySelectorAll("#ui-test [data-w]").forEach(x => { x.textContent = (UI_W[LANG] || UI_W.en)[+x.dataset.w];
     if (x.dataset.w !== "0") x.nextElementSibling.setAttribute("aria-label", x.textContent); });
   uiWords();
@@ -3117,8 +3196,8 @@ const reduce = () => REDUCE_MQ.matches;
    A saved look from before (no "v") was written whole by the Menu — every row at once, whichever one was tapped — so an
    "A" opening or an "off" progress in it may be nothing but the old default: those take the new ones. Any other letter
    was picked on purpose and is kept. (A save without the "choice" row was not made by the Menu: kept as it is.) */
-const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
-const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"] };   /* (Motion 10: "pull" — see the story page's swipe down) */
+const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0", undo: "0" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
+const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"], undo: ["0", "A"] };   /* (Motion 10: "pull" — see the story page's swipe down; Motion 12: "undo" — see Favourites) */
 const uiVar = () => { const v = store.get("ui", {}) || {}, out = {}, old = v.v !== UI_V && "choice" in v;
   for (const k in UI_OPTS) out[k] = UI_OPTS[k].includes(v[k]) && !(old && UI_OLD[k] === v[k]) ? v[k] : UI_DEFAULT[k];
   return out; };
@@ -3596,7 +3675,7 @@ function closeSheet(sheet, now) {
   const finish = () => { (sheet._hide || []).forEach(e => e.style.visibility = ""); sheet.remove();
     syncBars();                                                    // a reset in the page: the search rows' lines follow too (2026-11-11)
     if (sheet._tab !== tab || sheet._sig === sig(sheet._story)) return;   // another tab opened meanwhile: it is fresh, never redrawn under the finger (2026-11-11)
-    if (tab === "home") syncHearts(); else refresh(); };
+    if (tab === "home") syncHearts(); else if (!(tab === "fav" && document.getElementById("view")?._leave?.(sheet._story.id))) refresh(); };
   /* ✕: it goes the way it came (after a swipe, or under a chat, the page is already out of sight and simply goes) */
   if (!now && !CARD_MORPH && sheet.animate && !reduce() && sheet.style.visibility !== "hidden") {
     sheet.style.pointerEvents = "none"; sheet.getAnimations({ subtree: true }).forEach(a => { if (a !== sheet._anim) a.finish(); });

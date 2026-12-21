@@ -122,14 +122,14 @@ async ({ fails, notes, part, open }) => {
   /* ---- Motion 9: a look saved before the new defaults. The Menu wrote every row at once, so its "A" opening and "off"
      progress may be just the old defaults: they become D and A; any other letter was picked and stays ---- */
   await part('saved look from before (migration)', async name => {
-    const cases = [[null, { choice: 'A', open: 'D', prog: 'A', pull: '0' }],
-      [{ choice: 'A', open: 'A' }, { choice: 'A', open: 'D', prog: 'A', pull: '0' }],                  // (before Motion 8: two rows)
-      [{ choice: 'B', open: 'A', prog: '0' }, { choice: 'B', open: 'D', prog: 'A', pull: '0' }],
-      [{ choice: 'A', open: 'C', prog: '0' }, { choice: 'A', open: 'C', prog: 'A', pull: '0' }],
-      [{ choice: 'A', open: 'A', prog: 'B' }, { choice: 'A', open: 'D', prog: 'B', pull: '0' }],
-      [{ choice: 'A', open: 'A', prog: '0', v: 2 }, { choice: 'A', open: 'A', prog: '0', pull: '0' }],   // picked after the change: kept
-      [{ open: 'A', prog: '0' }, { choice: 'A', open: 'A', prog: '0', pull: '0' }],                      // (not written by the Menu: kept)
-      [{ open: 'X', prog: 7 }, { choice: 'A', open: 'D', prog: 'A', pull: '0' }]];
+    const cases = [[null, { choice: 'A', open: 'D', prog: 'A', pull: '0', undo: '0' }],
+      [{ choice: 'A', open: 'A' }, { choice: 'A', open: 'D', prog: 'A', pull: '0', undo: '0' }],                  // (before Motion 8: two rows)
+      [{ choice: 'B', open: 'A', prog: '0' }, { choice: 'B', open: 'D', prog: 'A', pull: '0', undo: '0' }],
+      [{ choice: 'A', open: 'C', prog: '0' }, { choice: 'A', open: 'C', prog: 'A', pull: '0', undo: '0' }],
+      [{ choice: 'A', open: 'A', prog: 'B' }, { choice: 'A', open: 'D', prog: 'B', pull: '0', undo: '0' }],
+      [{ choice: 'A', open: 'A', prog: '0', v: 2 }, { choice: 'A', open: 'A', prog: '0', pull: '0', undo: '0' }],   // picked after the change: kept
+      [{ open: 'A', prog: '0' }, { choice: 'A', open: 'A', prog: '0', pull: '0', undo: '0' }],                      // (not written by the Menu: kept)
+      [{ open: 'X', prog: 7 }, { choice: 'A', open: 'D', prog: 'A', pull: '0', undo: '0' }]];
     const { ctx, p, errs } = await open();
     for (const [saved, want] of cases) { const got = await p.evaluate(sv => { if (sv) localStorage.setItem('squeal:ui', JSON.stringify(sv)); else localStorage.removeItem('squeal:ui'); return uiVar(); }, saved);
       if (JSON.stringify(got) !== JSON.stringify(want)) fails.push(`${name}: saved ${JSON.stringify(saved)} reads ${JSON.stringify(got)}, ${JSON.stringify(want)} expected`); }
@@ -146,7 +146,8 @@ async ({ fails, notes, part, open }) => {
     const rows = await p.evaluate(() => [...document.querySelectorAll('#ui-test .ui-row')].map(r => ({ t: r.firstElementChild.textContent.trim(), n: r.querySelectorAll('button').length, on: r.querySelector('[aria-checked="true"]')?.dataset.v })));
     /* Motion 9: the defaults are A (answers), D (opening), A (progress line) */
     /* Motion 10: a fourth row (swipe down: – / A, off by default) */
-    if (rows.length !== 4 || rows[0].on !== 'A' || rows[1].on !== 'D' || rows[2].on !== 'A' || rows[3].on !== '0' || rows.map(r => r.n).join() !== '3,4,3,2') fails.push(`${name}: rows ${JSON.stringify(rows)} (4 rows of 3/4/3/2, A, D, A and – by default expected)`);
+    /* Motion 12: a fifth row (undo remove: – / A, off by default) */
+    if (rows.length !== 5 || rows[0].on !== 'A' || rows[1].on !== 'D' || rows[2].on !== 'A' || rows[3].on !== '0' || rows[4].on !== '0' || rows.map(r => r.n).join() !== '3,4,3,2,2') fails.push(`${name}: rows ${JSON.stringify(rows)} (5 rows of 3/4/3/2/2, A, D, A, – and – by default expected)`);
     await p.locator('#ui-test [data-ui="choice"] [data-v="C"]').tap(); await p.locator('#ui-test [data-ui="open"] [data-v="D"]').tap(); await p.locator('#ui-test [data-ui="prog"] [data-v="B"]').tap(); await sleep(200);
     const ui = await p.evaluate(() => uiVar()); if (ui.choice !== 'C' || ui.open !== 'D' || ui.prog !== 'B') fails.push(`${name}: the pick is not kept (${JSON.stringify(ui)})`);
     /* and back to the old defaults, picked on purpose now: kept after a reload (they are not taken for an old save) */

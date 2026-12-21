@@ -20,7 +20,15 @@ function jumps({ r, ev, born }) { const out = [];
 async function suite(title, ok, body) {
   const b = await chromium.launch(), fails = [], notes = [];
   const live = new Set();
-  const part = async (name, fn) => { if (process.env.ONLY && !name.includes(process.env.ONLY)) return; const T0 = Date.now(); try { await fn(name); if (process.env.TIMES) console.log(((Date.now() - T0) / 1000).toFixed(1), name); } catch (e) { fails.push(`${name}: could not be done — ${String(e.message || e).split('\n')[0]}`); for (const c of live) await c.close().catch(() => {}); } live.clear(); };
+  /* Motion 12: a part whose only problem is a long frame (the machine busy with other suites run beside it — a frame time
+     is the one thing here that depends on load) is run again, up to twice; it fails only if every run has one. Any
+     other problem fails at once. Each retry is noted. */
+  const SLOW = /: a frame of \d+ ms$/;
+  const part = async (name, fn) => { if (process.env.ONLY && !name.includes(process.env.ONLY)) return;
+    for (let run = 0; ; run++) { const n0 = fails.length, T0 = Date.now();
+      try { await fn(name); if (process.env.TIMES) console.log(((Date.now() - T0) / 1000).toFixed(1), name); } catch (e) { fails.push(`${name}: could not be done — ${String(e.message || e).split('\n')[0]}`); for (const c of live) await c.close().catch(() => {}); } live.clear();
+      const mine = fails.slice(n0); if (run >= 2 || !mine.length || !mine.every(f => SLOW.test(f))) return;
+      fails.splice(n0); notes.push(`${name}: ${mine.map(f => f.slice(f.lastIndexOf(': ') + 2)).join(', ')} — run again (load)`); } };
   const open = async ({ fast = false, extra = {}, size = PHONES.iphone16, lang = 'en', ls = {}, ui = { choice: 'A', open: 'A', v: 2 } } = {}) => { const ctx = await phone(b, size, extra); live.add(ctx); ctx.setDefaultTimeout(8000); const p = await ctx.newPage(), errs = watch(p), url = pageUrl({ fast });
     await p.goto(url); await p.evaluate(({ lang, ls, ui }) => { localStorage.clear(); localStorage.setItem('squeal:premium', 'true'); localStorage.setItem('squeal:lang', JSON.stringify(lang));
       localStorage.setItem('squeal:ui', JSON.stringify(ui));

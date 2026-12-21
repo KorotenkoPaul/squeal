@@ -62,6 +62,13 @@
 //   sent         (Motion 11) A: the picked draft turns into the sent bubble by opacity and a small 0.96 → 1 nod
 //   breathe      (Motion 11) "Tap to continue" breathes 3.2 s down to 0.5; a tap brings it back without a snap
 //   knock        (Motion 11) a knock moves the resting doodles as a layer of their own — no background animation
+//   leave        (Motion 12, BUGS 303) a story unliked on its page opened from Favourites: the page lands in its row, then
+//                the row fades and the rows below glide up (it used to vanish and they jumped a row's height)
+//   red          (Motion 12, BUGS 304) the red "Remove" stays with the row as it slides back (it vanished in the first
+//                frame); only transform/opacity move; the closing gap has no clip-path
+//   toast swap   (Motion 12, BUGS 305) other words over a toast still showing: never two toasts readable at once
+//   cancel       (Motion 12) Search's Cancel slides in from the edge: its word held at the right end of its growing box
+//   undo         (Motion 12, Design test "Undo remove" A) Undo on the toast puts the row back without a jump; off: none
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -1090,6 +1097,91 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     const end = await p.evaluate(() => { const c = document.querySelector('#layer .chat'); return { lay: !!c.querySelector('.wpknock'), k: c.classList.contains('knocking'), bg: c.style.backgroundImage }; });
     if (end.lay || end.k || end.bg !== bg0 || !bg0 || bg0 === 'none') bad(name, `after the knock: ${JSON.stringify({ ...end, bg: end.bg === bg0 ? 'same' : 'changed', bg0: bg0 ? bg0.slice(0, 20) : bg0 })}`);
     await done(t, name); };
+
+  /* ---- Motion 12: the screens around the stories ---- */
+  tests['leave: a story taken out of Favourites on its page — the row leaves after the page lands, the rows below glide up'] = async () => { const name = 'leave';
+    const t = await open({ ls: { favs: ['grave', 'clown', 'two-knocks', 'birdie', 'no-shade'], hints: { swipe: 1 } } }), { p } = t;
+    await t.tapEl('#tab-fav'); await sleep(800);
+    const id = await p.evaluate(() => document.querySelectorAll('.row-card')[1].dataset.id);
+    await t.tapEl(`#r-${id} .face`); await sleep(1000); await t.tapEl('#pv-like'); await sleep(700);
+    await p.evaluate(id => __watch(() => { const c = document.querySelector('#r-' + id); return { sheet: !!document.querySelector('#layer .sheet'), row: c ? +getComputedStyle(c).opacity : null,
+      tops: [...document.querySelectorAll('#view .row-card')].filter(e => e.id !== 'r-' + id).map(e => e.getBoundingClientRect().top) }; }), id);
+    await t.tapEl('#pv-back'); await sleep(1300);
+    const f = await p.evaluate(() => __stop()), after = f.filter(x => !x.sheet);
+    const seen = after.filter(x => x.row != null && x.row > .9).length, fading = after.filter(x => x.row != null && x.row > .05 && x.row < .9).length;
+    if (seen < 3) bad(name, `the row is gone ${seen} frame(s) after the page landed`);
+    if (fading < 4) bad(name, `the row does not fade (${fading} frames between)`);
+    let jump = 0; for (let k = 1; k < after.length; k++) after[k].tops.forEach((y, i) => { const y0 = after[k - 1].tops[i]; if (y0 != null) jump = Math.max(jump, Math.abs(y - y0)); });
+    if (jump > 40) bad(name, `a row below jumps ${jump.toFixed(0)} px in one frame`);
+    const end = await p.evaluate(id => ({ row: !!document.querySelector('#r-' + id), rows: document.querySelectorAll('.row-card').length, fav: favs().includes(id) }), id);
+    if (end.row || end.rows !== 4 || end.fav) bad(name, `at the end: ${JSON.stringify(end)}`);
+    await done(t, name); };
+
+  tests['red: the red "Remove" moves with the row both ways and only by transform; the gap closes with no clip'] = async () => { const name = 'red';
+    const t = await open({ ls: { favs: ['grave', 'clown', 'two-knocks'], hints: { swipe: 1 } } }), { p } = t;
+    await t.tapEl('#tab-fav'); await sleep(800);
+    const r = await p.evaluate(() => { const c = document.querySelector('.row-card'); c.dataset.w = '1'; const q = c.getBoundingClientRect(); return [q.right - 30, q.top + q.height / 2]; });
+    await p.evaluate(() => __watch(() => { const c = document.querySelector('[data-w]'); if (!c) return null; const q = c.getBoundingClientRect(), face = c.querySelector('.face').getBoundingClientRect(), vis = c.querySelector('.rm-vis'), btn = c.querySelector('.remove');
+      let red = 0; if (vis) { if (getComputedStyle(vis).visibility === 'visible') red = Math.max(0, q.right - vis.firstElementChild.getBoundingClientRect().left); } else if (getComputedStyle(btn).visibility === 'visible') red = btn.getBoundingClientRect().width;
+      const anims = document.getAnimations().filter(a => c.contains(a.effect?.target)).flatMap(a => a.transitionProperty ? [a.transitionProperty] : a.effect.getKeyframes().flatMap(k => Object.keys(k))).filter(k => !['offset', 'easing', 'composite', 'computedOffset'].includes(k));
+      return { shift: q.right - face.right, red, anims }; }));
+    await t.drag(r[0], r[1], r[0] - 120, r[1] + 2, 8); await sleep(600);
+    await t.tap(t.W / 2, t.H - 140); await sleep(700);
+    const f = (await p.evaluate(() => __stop())).filter(Boolean);
+    const gap = f.filter(x => x.shift > 14 && x.red < x.shift - 8 - 4); if (gap.length) bad(name, `the row slides over an empty gap: ${gap.length} frame(s) (shift ${gap[0].shift.toFixed(0)} px, red ${gap[0].red.toFixed(0)} px)`);
+    const props = [...new Set(f.flatMap(x => x.anims))].filter(k => !['transform', 'opacity', 'scale', 'translate'].includes(k)); if (props.length) bad(name, `swiping animates ${props.join()}`);
+    if (!f.some(x => x.shift > 60) || f.at(-1).shift > 1) bad(name, `the row did not open and close (${f.map(x => x.shift | 0).join(' ')})`);
+    /* the removal's gap: no clip-path */
+    await p.evaluate(() => __watch(() => document.getAnimations().flatMap(a => a.effect?.getKeyframes ? a.effect.getKeyframes().flatMap(k => Object.keys(k)) : []).filter(k => /clip/i.test(k))));
+    const r2 = await t.xy('[data-w]'); await t.drag(r2[0] + 150, r2[1], r2[0] - 300, r2[1] + 4); await sleep(1000);
+    const clip = (await p.evaluate(() => __stop())).flat(); if (clip.length) bad(name, `the closing gap animates ${[...new Set(clip)].join()}`);
+    await done(t, name); };
+
+  tests['toast swap: other words take the place of a toast still showing — never two lines over each other'] = async () => { const name = 'toast swap';
+    const t = await open(), { p } = t;
+    for (const gap of [300, 900]) {
+      await p.evaluate(() => toast('Demo: subscribed — no tap limit')); await sleep(gap);
+      await p.evaluate(() => __watch(() => [...document.querySelectorAll('.toast')].map(e => +getComputedStyle(e).opacity)));
+      await p.evaluate(() => toast('Demo: free reader — 100 taps')); await sleep(500);
+      const f = await p.evaluate(() => __stop()), both = f.filter(x => x.filter(o => o > .3).length > 1);
+      if (both.length) bad(name, `${gap} ms: two toasts readable at once for ${both.length} frame(s) (${both[0].map(o => o.toFixed(2)).join(' / ')})`);
+      const end = await p.evaluate(() => [...document.querySelectorAll('.toast')].map(e => e.textContent)); if (end.length !== 1 || !/free/.test(end[0])) bad(name, `${gap} ms: at the end ${JSON.stringify(end)}`);
+      await sleep(2200); }
+    await done(t, name); };
+
+  tests['cancel: Search\'s Cancel slides in from the screen\'s edge — its word held at the right end of its box'] = async () => { const name = 'cancel';
+    const t = await open(), { p } = t;
+    await t.tapEl('#tab-search'); await sleep(800);
+    const word = () => { const b = document.querySelector('#s-cancel'), q = b.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(b); const w = g.getBoundingClientRect(), pr = parseFloat(getComputedStyle(b).paddingRight) || 0;
+      return { bw: q.width, off: (q.right - pr) - w.right, o: +getComputedStyle(b).opacity }; };
+    await p.evaluate(w => __watch(new Function('return (' + w + ')()')), word.toString());
+    await t.tapEl('#q'); await sleep(500);
+    let f = (await p.evaluate(() => __stop())).filter(x => x.bw > 4 && x.o > .05);
+    if (f.length < 3) bad(name, `Cancel came in ${f.length} frame(s)`);
+    const off = f.filter(x => Math.abs(x.off) > 2); if (off.length) bad(name, `the word is not held at the box's right end while it grows: ${off.length} frame(s) (${off[0].off.toFixed(0)} px off at ${off[0].bw.toFixed(0)} px wide)`);
+    await p.evaluate(w => __watch(new Function('return (' + w + ')()')), word.toString());
+    await t.tapEl('#s-cancel'); await sleep(500);
+    f = (await p.evaluate(() => __stop())).filter(x => x.bw > 4 && x.o > .05);
+    const off2 = f.filter(x => Math.abs(x.off) > 2); if (off2.length) bad(name, `going, the word is not held at the right end: ${off2.length} frame(s)`);
+    await done(t, name); };
+
+  tests['undo: Design test "Undo remove" A — the toast\'s Undo puts the row back, the rows below make room, it fades in'] = async () => { const name = 'undo';
+    for (const ui of [{ undo: 'A', v: 2 }, null]) { const t = await open({ ls: { favs: ['grave', 'clown', 'two-knocks', 'birdie', 'no-shade'], hints: { swipe: 1 }, ...(ui ? { ui } : {}) } }), { p } = t;
+      await t.tapEl('#tab-fav'); await sleep(800);
+      const id = await p.evaluate(() => document.querySelectorAll('.row-card')[1].dataset.id), r = await t.xy(`#r-${id}`);
+      await t.drag(r[0] + 150, r[1], r[0] - 300, r[1] + 4); await sleep(900);
+      const btn = await t.xy('.toast .t-act');
+      if (!ui) { if (btn) bad(name, 'an Undo with "Undo remove" off (–)'); await done(t, name); continue; }
+      if (!btn) { bad(name, 'no Undo on the toast after a removal'); await done(t, name); continue; }
+      await p.evaluate(id => __watch(() => { const c = document.querySelector('#r-' + id); return { row: c ? +getComputedStyle(c).opacity : null, tops: Object.fromEntries([...document.querySelectorAll('#view .row-card')].filter(e => e.id !== 'r-' + id).map(e => [e.id, e.getBoundingClientRect().top])) }; }), id);
+      await t.tap(btn[0], btn[1]); await sleep(900);
+      const f = await p.evaluate(() => __stop());
+      const mid = f.filter(x => x.row != null && x.row > .05 && x.row < .95).length; if (mid < 4) bad(name, `the row comes back in ${mid} frame(s) of fading in`);
+      let jump = 0; for (let k = 1; k < f.length; k++) for (const [i, y] of Object.entries(f[k].tops)) { const y0 = f[k - 1].tops[i]; if (y0 != null) jump = Math.max(jump, Math.abs(y - y0)); }
+      if (jump > 40) bad(name, `a row jumps ${jump.toFixed(0)} px in one frame`);
+      const end = await p.evaluate(id => ({ fav: favs().includes(id), row: !!document.querySelector('#r-' + id), rows: document.querySelectorAll('.row-card').length, toast: document.querySelectorAll('.toast').length }), id);
+      if (!end.fav || !end.row || end.rows !== 5) bad(name, `after Undo: ${JSON.stringify(end)}`);
+      await done(t, name); } };
 
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
