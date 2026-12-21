@@ -264,6 +264,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .edots { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; vertical-align: 1px; }
 .edots i { position: relative; width: 5px; height: 5px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(230,222,252,.55); }
 .edots i.on { background: #e6defc; box-shadow: none; }
+.edots i.g { margin-left: 4px; }   /* the story page, a story in parts: each part's dots a group, 4 px more between groups (#287) */
 .edots i.fresh { animation: edotIn .42s var(--m-pop) var(--ed, .55s) both; }
 .edots i.fresh::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1px #e6defc; opacity: 0; animation: edotRing .6s var(--m-in) var(--ed, .55s); }
 @keyframes edotIn { from { scale: .3; background: transparent; box-shadow: inset 0 0 0 1px rgba(230,222,252,.55); } 40% { background: #e6defc; box-shadow: none; } to { scale: 1; background: #e6defc; box-shadow: none; } }
@@ -1085,9 +1086,12 @@ const allEnds = s => s.episodes.flatMap((e, k) => e.nodes ? Object.keys(e.nodes)
 const endsFound = s => { const f = store.get("ends", {})[s.id]; return Array.isArray(f) ? f : []; };
 function endFound(s, key) { const all = store.get("ends", {}), f = Array.isArray(all[s.id]) ? all[s.id] : [];
   if (f.includes(key)) return false; all[s.id] = [...f, key]; store.set("ends", all); return true; }
-/* the dots: fresh = keys that pop in (a new one); "all" once every ending is found */
-const endDots = (s, fresh = []) => { const f = endsFound(s), all = allEnds(s);
-  return `<span class="edots${f.length >= all.length ? " all" : ""}" aria-hidden="true">${all.map(k => `<i class="${f.includes(k) ? "on" : ""}${fresh.includes(k) ? " fresh" : ""}"></i>`).join("")}</span>`; };
+/* the dots: fresh = keys that pop in (a new one); "all" once every ending is found. part = a part's number: only that
+   part's endings (the end card, under "Part 1 · Ending 4 of 4", BUGS #287); none = all of them (the story page), grouped
+   by part — the first dot of the 2nd, 3rd… part has class "g" and stands 4 px further off */
+const partEnds = (s, k) => allEnds(s).filter(x => x.startsWith(k + ":"));
+const endDots = (s, fresh = [], part = null) => { const all = part == null ? allEnds(s) : partEnds(s, part), f = endsFound(s).filter(k => all.includes(k));
+  return `<span class="edots${f.length >= all.length ? " all" : ""}" aria-hidden="true">${all.map((k, j) => `<i class="${f.includes(k) ? "on" : ""}${fresh.includes(k) ? " fresh" : ""}${j && k.split(":")[0] !== all[j - 1].split(":")[0] ? " g" : ""}"></i>`).join("")}</span>`; };
 const app = document.getElementById("app");
 let tab = store.get("tab", "home"), genre = "all", query = "", toastTimer;
 const favs = () => store.get("favs", []);
@@ -4853,8 +4857,9 @@ function openStory(id, epIndex, opt) {
       /* Motion 7: the ending is remembered; reached for the first time while reading, its dot fills with a pop (and a light
          tap of the phone); the last one found makes all the dots nod one after another */
       const endKey = path ? st.ep + ":" + path.at(-1) : null, isNew = endKey ? endFound(s, endKey) : false, celebrate = isNew && calm;
-      const allNow = celebrate && endsFound(s).length >= allEnds(s).length;
-      const endHTML = `<div class="end"><span>${esc(s.title)}${s.episodes.length > 1 ? " · " + tr("part", { n: st.ep + 1 }) : ""}</span>${path ? `<em>${tr("ending", { n: which, m: endings.length })} · ${esc(node.ending)}</em>` : ""}${path ? endDots(s, celebrate ? [endKey] : []).replace('aria-hidden="true"', `role="img" aria-label="${esc(tr("found", { n: endsFound(s).length, m: allEnds(s).length }))}"`) : ""}</div>`;
+      const partAll = path ? partEnds(s, st.ep) : [], partFound = endsFound(s).filter(k => partAll.includes(k)).length;   // this part only (#287)
+      const allNow = celebrate && partFound >= partAll.length;
+      const endHTML = `<div class="end"><span>${esc(s.title)}${s.episodes.length > 1 ? " · " + tr("part", { n: st.ep + 1 }) : ""}</span>${path ? `<em>${tr("ending", { n: which, m: endings.length })} · ${esc(node.ending)}</em>` : ""}${path ? endDots(s, celebrate ? [endKey] : [], st.ep).replace('aria-hidden="true"', `role="img" aria-label="${esc(tr("found", { n: partFound, m: partAll.length }))}"`) : ""}</div>`;
       const lastMsg = log.lastElementChild, growing = calm && lastMsg?.offsetHeight > 120 && (!!lastMsg._grow || lastMsg.getAnimations?.().some(a => a.playState === "running"));   // only a tall one (video, voice, photo): text endings stay as they are
       const putEnd = () => { if (!scr.isConnected || scr._leaving) return; log.insertAdjacentHTML("beforeend", endHTML);
         if (celebrate && !reduce()) { const end = log.lastElementChild;

@@ -27,6 +27,7 @@
 //                cards change with a short rise, "Release" in white; the long pull's first frames stay short
 //   toast        (Motion 6) the same toast asked for again stays (one nod) instead of fading out and in over itself
 //   endings      (Motion 7) endings found are remembered: a new one fills its dot with a pop once, the story page shows it
+//   ends parts   (BUGS 287) a story in parts: the end card shows only this part's dots, the page groups them by part (320 px)
 //   hints        (Motion 7) first use: the Favourites row peeks and the fear dial glides, once for good, never over a touch
 //   reel tab     (BUGS 282) a tab switch while the reel settles: Home comes back with the reel put away
 //   fast remove  (BUGS 285) Favourites rows swiped away every 0.2 s: every swipe takes its row (half of them went)
@@ -500,6 +501,30 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     if (!p1 || p1.on !== 1 || p1.fresh !== 1 || !/1 of 4 found/.test(p1.label)) bad(name, `page dots, first time (${JSON.stringify(p1)})`);
     if (!p2 || p2.on !== 1 || p2.fresh) bad(name, `page dots, second time (${JSON.stringify(p2)})`);
     notes.push(`endings: end ${JSON.stringify(e1)}, page ${JSON.stringify(p1)} → ${JSON.stringify(p2)}`);
+    await done(t, name); };
+
+  /* BUGS #287: a story in parts — the end card shows only this part's dots ("Part 1 · Ending n of 4" over 4 dots, not 8);
+     the story page shows them all, grouped by part (4 px more between groups), and fits at 320 px */
+  tests['endings in parts: the end card counts this part, the page groups by part'] = async () => { const name = 'ends parts';
+    const id = 'one-thousand-souls', t = await open({ size: SMALL });
+    await t.p.evaluate(id => { const s = STORIES.find(x => x.id === id), e = s.episodes[0];
+      const path = [e.start]; while (!e.nodes[path.at(-1)].ending) path.push(e.nodes[path.at(-1)].choices[0].next);
+      let n = 0; path.forEach((nid, k) => { n += e.nodes[nid].messages.length + (k ? 1 : 0); });
+      localStorage.setItem('squeal:ends', JSON.stringify({ [id]: ['1:' + Object.keys(s.episodes[1].nodes).find(k => s.episodes[1].nodes[k].ending)] }));
+      localStorage.setItem('squeal:p:' + id, JSON.stringify({ ep: 0, pos: [n - 1], path, v: s.v })); openStory(id, 0); }, id);
+    await sleep(1300);
+    for (let k = 0; k < 4 && !(await t.p.evaluate(() => !!document.querySelector('.screen .end'))); k++) { await t.tapEl('.screen #foot'); await sleep(700); }
+    await sleep(200);
+    const e = await t.p.evaluate(() => { const d = document.querySelector('.screen .end .edots'); return d && { n: d.children.length, on: d.querySelectorAll('.on').length, fresh: d.querySelectorAll('.fresh').length, g: d.querySelectorAll('.g').length, label: d.getAttribute('aria-label') }; });
+    if (!e || e.n !== 4 || e.on !== 1 || e.fresh !== 1 || e.g || !/1 of 4 found/.test(e.label || '')) bad(name, `end card of part 1 (${JSON.stringify(e)})`);
+    await t.p.evaluate(() => document.querySelector('.screen #back').click()); await sleep(900);
+    await t.p.evaluate(id => preview(id), id); await sleep(900);
+    const pg = await t.p.evaluate(() => { const d = document.querySelector('#layer .sheet .pill.ix .edots'); if (!d) return null; const is = [...d.children], r = d.getBoundingClientRect(), pill = d.closest('.pill').getBoundingClientRect();
+      const gaps = is.slice(1).map((x, k) => Math.round(x.getBoundingClientRect().left - is[k].getBoundingClientRect().right));
+      return { n: is.length, on: d.querySelectorAll('.on').length, gaps, w: Math.round(is[0].getBoundingClientRect().width), fit: r.right <= pill.right + .5 && pill.right <= innerWidth, label: d.closest('.pill').getAttribute('aria-label') }; });
+    const small = pg && pg.gaps.filter(x => x < 4), big = pg && pg.gaps.filter(x => x >= 4);
+    if (!pg || pg.n !== 8 || pg.on !== 2 || pg.w !== 5 || big.length !== 1 || pg.gaps.indexOf(big[0]) !== 3 || big[0] - small[0] !== 4 || !pg.fit || !/2 of 8 found/.test(pg.label)) bad(name, `story page groups (${JSON.stringify(pg)})`);
+    notes.push(`ends parts: end ${JSON.stringify(e)}, page ${JSON.stringify(pg)}`);
     await done(t, name); };
 
   /* Motion 7: first-use hints — the Favourites row peeks once, the fear dial glides once; never again, never over a touch */
