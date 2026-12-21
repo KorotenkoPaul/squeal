@@ -271,6 +271,18 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 @keyframes edotRing { from { opacity: .9; scale: 1; } to { opacity: 0; scale: 2.6; } }
 /* on a 320 px phone the page's caption line has no room for the words and the dots: "Interactive ·" steps aside there, as on a narrow tile (375 px and wider: all fit, checked for every interactive story in 5 languages) */
 @media (max-width: 359px) { .cap small .pill.ix:has(.edots) .ix-w { display: none; } .cap small .edots { gap: 2px; margin-left: 5px; } }
+/* #289 (2026-12-21): the caption line never wraps — "8 MIN" stood as "8" over "MIN" on a 320 px phone (Russian with the dots,
+   English 10-11 min even without). Every part keeps to one line (nowrap, no shrinking); when the line is still too long
+   for the page, the least needed parts step aside in turn, measured once per story, language, width and endings found
+   (fitCap): 1 "Interactive ·" goes; 2 the dots between the parts come in to 6 px and the endings' dots to 2 px apart;
+   3 the pill keeps only its dots (their number is the number of endings). The time and the genre never go. */
+.cap small { white-space: nowrap; }
+.sheet .cap small > * { flex: none; }
+.cap small:is(.fit1, .fit2, .fit3) .ix-w { display: none; }
+.cap small:is(.fit2, .fit3) .dot { margin: 0 6px; }
+.cap small:is(.fit2, .fit3) .edots { gap: 2px; margin-left: 5px; }
+.cap small.fit3 .pill.ix:has(.edots) .ix-n { display: none; }
+.cap small.fit3 .edots { margin-left: 0; }
 .end .edots { justify-content: center; gap: 6px; margin: 8px 0 0; }
 .end .edots i { width: 6px; height: 6px; box-shadow: inset 0 0 0 1px rgba(170,166,196,.5); }
 .end .edots i.on { background: #9a7be0; box-shadow: none; }
@@ -1080,7 +1092,7 @@ function topOfWeek() {      // (the old name is kept: the slider's five stories)
    the first word steps aside and the pill reads "4 endings" (CSS @container tile). */
 const PLURAL = {}, plural = n => (PLURAL[LANG] || (PLURAL[LANG] = new Intl.PluralRules(LANG))).select(n);   // (made once per language: making one for every pill took 11 ms of a home page, #212)
 const endsText = n => { const f = (UI[LANG] && UI[LANG].ends) || UI.en.ends, k = plural(n); return (f[k] || f.other).replace("{n} ", n + "\u00a0"); };   // the number never parts from its word
-const ixPill = (s, dots = "") => s.interactive ? `<span class="pill ix" aria-label="${esc(tr("ix") + ", " + endsText(s.endings) + (dots ? ", " + tr("found", { n: endsFound(s).length, m: allEnds(s).length }) : ""))}"><span class="ix-w" aria-hidden="true">${tr("ix")} · </span><span aria-hidden="true">${endsText(s.endings)}</span>${dots}</span>` : "";
+const ixPill = (s, dots = "") => s.interactive ? `<span class="pill ix" aria-label="${esc(tr("ix") + ", " + endsText(s.endings) + (dots ? ", " + tr("found", { n: endsFound(s).length, m: allEnds(s).length }) : ""))}"><span class="ix-w" aria-hidden="true">${tr("ix")} · </span><span class="ix-n" aria-hidden="true">${endsText(s.endings)}</span>${dots}</span>` : "";
 /* Motion 7 (2026-12-21, chosen by Claude, Pavel may change): the endings a reader has reached are remembered, per story,
    for good ("Start over" and "Read again" keep them) — squeal:ends = { storyId: ["part:node", …] }. They show as small
    dots (one per ending, filled = found): in the "Interactive · 4 endings" pill on the story page (only once one is found:
@@ -3049,8 +3061,16 @@ function appRect() { const a = app.getBoundingClientRect(); return { left: a.lef
    app exactly (2026-11-10: they stayed at the size they were opened with) */
 addEventListener("resize", () => { const r = appRect();
   layer.querySelectorAll(".screen").forEach(s => { if (!s._leaving) { Object.assign(s.style, { left: r.left + "px", width: r.width + "px" }); s._remeasure?.(); } });
-  /* not while the page is opening or closing; the parts' water (its waves, its finished settle) does not count (2026-11-11) */
-  const sh = liveSheet(); if (sh && !sh.getAnimations({ subtree: true }).some(a => a.playState === "running" && !a.effect?.target?.closest?.(".water"))) { Object.assign(sh.style, px(r)); fitStill(sh); } });
+  sheetToApp(); });
+/* The story page keeps covering the app. Not while something on it moves (it opens, its words rise in, a button gives
+   under the finger); the parts' water (its waves, its finished settle) does not count (2026-11-11). #290 (2026-12-21,
+   chaos WebKit 320): the page then simply stayed the size it had — opened with the phone on its side and turned back
+   while it was opening, it stood 480 px wide at left 44 until it was closed. Now the fit waits for what moves to end
+   and is made then, with the window's size of that moment. */
+function sheetToApp() { const sh = liveSheet(); if (!sh) return;
+  const moving = sh.getAnimations({ subtree: true }).filter(a => a.playState === "running" && !a.effect?.target?.closest?.(".water") && a.effect?.getTiming?.().iterations !== Infinity);
+  if (moving.length) { if (!sh._refit) { sh._refit = true; Promise.allSettled(moving.map(a => a.finished)).then(() => { sh._refit = false; sheetToApp(); }); } return; }
+  Object.assign(sh.style, px(appRect())); if (sh._story) fitCap(sh, sh._story); fitStill(sh); }
 /* The card's own dressing (its gradient, chips, heart) is laid over the card's spot on the sheet
    and fades while the sheet opens, so the first and last frames are exactly the card. */
 function addGhost(sheet, geo, at) {
@@ -3130,6 +3150,18 @@ function pageDots(s, dry) { const f = endsFound(s); if (!f.length) return "";
   const seen = store.get("endsSeen", {}), n = Math.min(seen[s.id] || 0, f.length), fresh = f.slice(n);
   if (fresh.length && !dry) { seen[s.id] = f.length; store.set("endsSeen", seen); }
   return endDots(s, dry ? [] : fresh); }
+/* #289: how much of the caption line steps aside (0-3, see the CSS) — measured once for a story, language, page width,
+   endings found and fonts in; the page made ahead in an idle moment (#254) measures it, so a tap lays nothing out twice */
+const CAPFIT = new Map();
+const capKey = s => s.id + ":" + LANG + ":" + Math.round(appRect().width) + ":" + endsFound(s).length + ":" + fontsIn();
+function fitCap(sheet, s) {
+  const sm = sheet.querySelector(".cap small"); if (!sm) return;
+  const key = capKey(s), set = n => { sm.classList.remove("fit1", "fit2", "fit3"); if (n) sm.classList.add("fit" + n); };
+  let n = CAPFIT.get(key);
+  if (n == null) { for (n = 0; ; n++) { set(n); if (n === 3 || sm.scrollWidth <= sm.clientWidth) break; } CAPFIT.set(key, n); }
+  set(n);
+}
+document.fonts?.addEventListener?.("loadingdone", () => { const sh = liveSheet(); if (sh?._story) fitCap(sh, sh._story); });   // (measured in the stand-in letters: again in the real ones)
 function sheetHTML(s, dry) {
   const pct = progress(s), total = totalOf(s), liked = favs().includes(s.id), pr = prog(s), multi = s.episodes.length > 1;
   /* the part a tap on the main button opens: the current one, or the next unfinished */
@@ -3140,7 +3172,7 @@ function sheetHTML(s, dry) {
   const readLabel = readWord(s, pr, at);
   return `<div class="scroll">
     <div class="pv-cover" data-tint="${s.id}">${cover(s)}<span class="shade"></span>
-      <div class="cap"><small>${GENRES[s.genre]}<span class="dot" aria-hidden="true"></span><span id="pv-time">${readMin(s)}</span>${s.interactive ? '<span class="dot" aria-hidden="true"></span>' + ixPill(s, pageDots(s, dry)) : ""}</small><h1>${esc(s.title)}</h1></div></div>
+      <div class="cap"><small${CAPFIT.get(capKey(s)) ? ` class="fit${CAPFIT.get(capKey(s))}"` : ""}>${GENRES[s.genre]}<span class="dot" aria-hidden="true"></span><span id="pv-time">${readMin(s)}</span>${s.interactive ? '<span class="dot" aria-hidden="true"></span>' + ixPill(s, pageDots(s, dry)) : ""}</small><h1>${esc(s.title)}</h1></div></div>
     <div class="pv-body">
       <div class="desc-w"><p class="desc">${esc(s.description)}</p><button class="more" id="pv-more" hidden>${tr("more")}</button></div>
       ${s.author ? `<span class="by">${esc(tr("by", { a: s.author }))}</span>` : ""}
@@ -3390,6 +3422,7 @@ function preview(id, dry) {
   const geo = card ? cardGeometry(card) : null;
   sheet._origin = geo ? geo.el : null; sheet._hide = geo ? geo.hide : []; sheet._story = s; sheet._sig = sig(s); sheet._tab = tab;
   layer.appendChild(sheet);
+  fitCap(sheet, s);                                                   // (#289: known already unless this is the first time)
   if (!CARD_MORPH) { fitStill(sheet);                                 // laid out before its first frame (the one layout)
     const away = sheet.animate && !reduce() ? sheetShape(sheet) : null, place = coverNow(pic);
     wire(sheet, s, true); place?.();
@@ -3559,7 +3592,7 @@ function wire(sheet, s, fitted) {
       if (sheet._swiping?.()) return setTimeout(run, 120);
       stop();                                                       // a hold begun on the old button ends with it: no reset of its own (2026-11-11)
       sheet._keepSel = sel;                                        // the part selected now stays selected (picked while the water drained too, 2026-11-11)
-      sheet.innerHTML = sheetHTML(s); wire(sheet, s);
+      sheet.innerHTML = sheetHTML(s); fitCap(sheet, s); wire(sheet, s);
       sheet.querySelector(".parts")?.classList.add("still");        // redrawn after a reset: the parts' water just stands, no wave plays (2026-11-09)
       const n = document.createElement("div"); n.className = "note"; n.textContent = msg; n.setAttribute("role", "status");
       sheet.querySelector(".chrome").appendChild(n); if (n.scrollWidth > n.clientWidth + 1) n.classList.add("two");   // too long for one line beside the ✕
@@ -3720,7 +3753,9 @@ function wire(sheet, s, fitted) {
   let x0 = null, y0 = 0, dx = 0, dy = 0, axis = null, v = 0, lastP = 0, lastT = 0;
   /* a touch that starts on any button never swipes the page away */
   sheet._swiping = () => x0 != null && !!axis;                       // a reset's redraw waits until a swipe under way ends (2026-11-11)
-  const start = (x, y, target) => { if (sheet._closing || target?.closest?.("button")) return; sheet._anim?.finish(); x0 = x; y0 = y; dx = dy = 0; axis = null; v = 0; lastT = performance.now(); };
+  /* #290: a new touch first ends a swipe whose end never came (its finger lifted over something taken out of the page,
+     so the end went nowhere): the page settles back to its place, and a touch on a button does not carry it on */
+  const start = (x, y, target) => { if (x0 != null) end(true); if (sheet._closing || target?.closest?.("button")) return; sheet._anim?.finish(); x0 = x; y0 = y; dx = dy = 0; axis = null; v = 0; lastT = performance.now(); };
   const move = (x, y, e) => {
     if (x0 == null) return;
     const ddx = x - x0, ddy = y - y0;

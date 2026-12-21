@@ -35,6 +35,9 @@
 //   drafts       (BUGS 288) answer A: the drafts grow in one after another while the reader taps the chat twice, holds
 //                a message, taps the panel or picks the first one at once — each is hidden only until its turn (≤ 0.45 s
 //                in the conversation), never left hidden; picked, the others go
+//   caption      (BUGS 289) the story page's caption line (genre · time · Interactive · N endings ●●●●) stays on one line:
+//                every story, 5 languages, 320 / 375 / 430 px, with and without endings found; the time never parts
+//   turn         (BUGS 290) the phone turned while the story page opens: the page ends up covering the app at the new size
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -631,6 +634,55 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       if (way.includes('picked') ? !picked || end.length : end.length !== 2) bad(name, `${way}: ${end.length} draft(s) in the chat${way.includes('picked') ? `, the answer sent: ${picked}` : ', 2 expected'}`);
       notes.push(`drafts, ${way}: hidden at most ${Math.max(0, ...f.flat().filter(d => d.hid).map(d => d.at)).toFixed(0)} ms`);
       await done(t, name); } };
+
+  /* BUGS 289 (critic's capwrap.js): "8 MIN" stood as "8" over "MIN" at 320 px. Each story's page is made by the page's own
+     code (sheetHTML + fitCap) at the page's real size and style; nothing may wrap or run past the right edge */
+  tests['caption: the story page caption stays on one line'] = async () => { const name = 'caption'; let checked = 0; const lv = {};
+    for (const size of [SMALL, PHONES.iphoneSE, { width: 430, height: 932 }]) for (const L of ['en', 'de', 'fr', 'es', 'ru']) for (const found of [false, true]) {
+      const t = await open({ size, ls: { lang: JSON.stringify(L) } });
+      if (found) { await t.p.evaluate(() => localStorage.setItem('squeal:ends', JSON.stringify(Object.fromEntries(STORIES.map(s => [s.id, s.episodes.flatMap((e, i) => e.nodes ? Object.keys(e.nodes).filter(n => e.nodes[n].ending).map(n => i + ':' + n) : [])]))))); await t.p.reload(); await sleep(1200); }
+      const r = await t.p.evaluate(L => { if (LANG !== L) throw new Error('language ' + LANG + ', not ' + L); return STORIES.map(s => { const d = document.createElement('section'); d.className = 'sheet still'; d.style.cssText = `position:fixed;left:0;top:0;width:${innerWidth}px;height:${innerHeight}px;visibility:hidden`;
+        d.innerHTML = sheetHTML(s, true); document.body.appendChild(d); if (window.fitCap) fitCap(d, s);
+        const sm = d.querySelector('.cap small'), c = d.querySelector('.cap'), tm = d.querySelector('#pv-time'), q = tm.getBoundingClientRect(), lh = parseFloat(getComputedStyle(tm).fontSize) * 1.6;
+        const right = Math.max(...[...sm.children].map(e => e.getBoundingClientRect().right)), room = c.getBoundingClientRect().right;
+        const out = { id: s.id, wrap: tm.getClientRects().length > 1 || q.height > lh, over: right - room, lv: (sm.className.match(/fit(\d)/) || [0, 0])[1] }; d.remove(); return out; }); }, L);
+      checked += r.length; r.forEach(x => { lv[x.lv] = (lv[x.lv] || 0) + 1; });
+      const badOnes = r.filter(x => x.wrap || x.over > .5);
+      if (badOnes.length) bad(name, `${size.width} ${L}${found ? ' all endings found' : ''}: ${badOnes.length} caption(s) wrap or run over (${badOnes.slice(0, 3).map(x => x.id + (x.wrap ? ' time wraps' : '') + (x.over > .5 ? ' ' + x.over.toFixed(0) + ' px over' : '')).join(', ')})`);
+      await done(t, name); }
+    /* the real page: opened by a tap at 320 px, Russian, every ending of a long story found */
+    const t = await open({ size: SMALL, ls: { lang: '"ru"' } });
+    await t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'no-shade'); localStorage.setItem('squeal:ends', JSON.stringify({ 'no-shade': s.episodes.flatMap((e, i) => Object.keys(e.nodes || {}).filter(n => e.nodes[n].ending).map(n => i + ':' + n)) })); preview('no-shade'); });
+    await sleep(1500);
+    const live = await t.p.evaluate(() => { const tm = document.querySelector('.sheet #pv-time'); if (!tm) return null; const sm = tm.parentNode; return { rects: tm.getClientRects().length, h: tm.getBoundingClientRect().height, over: sm.scrollWidth - sm.clientWidth, cls: sm.className }; });
+    if (!live) bad(name, 'the no-shade page did not open'); else if (live.rects > 1 || live.h > 22 || live.over > 0) bad(name, `the open page at 320 px (ru, all found): ${JSON.stringify(live)}`);
+    notes.push(`caption: ${checked} captions on one line; steps used ${JSON.stringify(lv)}; the open page ${JSON.stringify(live)}`);
+    await done(t, name); };
+
+  /* BUGS 290 (critic's chaos WebKit 320, seed 496): the phone turned while the story page was opening (or while anything on
+     it moved) — the window's new size was let go, and the page stayed 480 px wide at left 44 (made on its side) or 320 px
+     wide in a turned window, until it was closed */
+  tests['turn: the phone turned while the story page opens, the page covers the app'] = async () => { const name = 'turn';
+    const P = SMALL, Lnd = { width: SMALL.height, height: SMALL.width };
+    for (const [from, to, at] of [[Lnd, P, 60], [P, Lnd, 60], [Lnd, P, 250], [P, Lnd, 250]]) { const t = await open({ size: from });
+      await t.p.evaluate(() => { const e = document.querySelector('.grid .tile'); e.scrollIntoView({ block: 'center' }); }); await sleep(300);
+      await t.tapEl('.grid .tile'); await sleep(at); await t.p.setViewportSize(to); await sleep(1500);
+      const r = await t.p.evaluate(() => { const s = document.querySelector('#layer .sheet'), a = document.getElementById('app').getBoundingClientRect(); if (!s) return null; const q = s.getBoundingClientRect(); return { l: q.left, w: q.width, h: q.height, al: a.left, aw: a.width, vh: innerHeight }; });
+      const tag = `opened at ${from.width}x${from.height}, turned to ${to.width}x${to.height} after ${at} ms`;
+      if (!r) bad(name, `${tag}: no page`); else if (Math.abs(r.l - r.al) > 1 || Math.abs(r.w - r.aw) > 1 || Math.abs(r.h - r.vh) > 1) bad(name, `${tag}: the page stands at left ${r.l}, ${r.w}x${r.h} (the app: left ${r.al}, ${r.aw}x${r.vh})`);
+      await done(t, name); }
+    /* a swipe whose end never came (lifted over something taken out of the page): the next touch, even on a button, puts it back */
+    const t = await open({ size: P }); await t.tapEl('.grid .tile'); await sleep(900);
+    await t.p.evaluate(() => { const s = document.querySelector('#layer .sheet'), o = s.querySelector('.desc'), q = o.getBoundingClientRect(), x = q.left + 20, y = q.top + 5;
+      const ev = (type, pts) => { const e = new Event(type, { bubbles: true, cancelable: true }); Object.defineProperty(e, 'touches', { value: pts }); Object.defineProperty(e, 'changedTouches', { value: pts.length ? pts : [{ clientX: x + 60, clientY: y }] }); return e; };
+      o.dispatchEvent(ev('touchstart', [{ clientX: x, clientY: y }])); for (let k = 1; k <= 6; k++) o.dispatchEvent(ev('touchmove', [{ clientX: x + k * 10, clientY: y }]));
+      o.remove(); o.dispatchEvent(ev('touchend', []));                       // (the end goes to a node no longer in the page)
+      const b = s.querySelector('#pv-like'); b.dispatchEvent(ev('touchstart', [{ clientX: 1, clientY: 1 }])); b.dispatchEvent(ev('touchend', [])); });
+    await sleep(600);
+    const sw = await t.p.evaluate(() => { const s = [...document.querySelectorAll('#layer .sheet')].find(x => !x._closing && !x._leaving); return s ? { l: s.getBoundingClientRect().left, tf: s.style.transform, hs: HSWIPE } : null; });
+    if (!sw) bad(name, 'a tap on ♡ after a swipe with a lost end closed the page (the old swipe carried on)');
+    else if (Math.abs(sw.l) > 1 || sw.tf || sw.hs) bad(name, `a swipe with a lost end is left standing (${JSON.stringify(sw)})`);
+    await done(t, name); };
 
   tests['reduce: with reduced motion each of these happens at once'] = async () => { const name = 'reduce';
     let t = await open({ reduce: true, ls: { favs: ['grave', 'clown', 'two-knocks'] } });
