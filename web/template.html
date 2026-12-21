@@ -575,7 +575,8 @@ img.broke { display: none; }
    rises there, spinning with your finger. Past half a screen, let go: the reel spins, slows and stops on
    the chosen story, which flashes and opens. Nothing ever sits on top of the cards. */
 .pull-hint.hide { visibility: hidden; }
-#pull-hint { transition: opacity .2s; }
+#pull-hint { transition: opacity .2s, color .2s; }
+#pull-hint.go { color: var(--text); }   /* "Release": the moment you may let go (Motion 6) */
 .view { -webkit-user-select: none; user-select: none; }
 .rnd { position: absolute; left: 0; right: 0; top: 0; bottom: var(--tabs-h, 64px); z-index: 5; pointer-events: none; overflow: hidden; opacity: 0; }
 /* #182: hidden by "opacity", not "visibility": that one is handed down to every row, cover and word of the reel, and showing
@@ -587,7 +588,7 @@ img.broke { display: none; }
 .slot .say { display: none; }   /* the words are the hint line under the cards (2026-11-09) */
 /* the window is exactly one story tall and as wide as the page; rows look like search results */
 .reel { position: relative; flex: none; width: calc(100% - 2 * max(18px, env(safe-area-inset-left, 0px))); height: 84px; overflow: hidden;
-  border-radius: 16px; background: var(--field); transition: transform .35s var(--m-in); }
+  border-radius: 16px; background: var(--field); transition: transform .32s var(--m-pop); }   /* the chosen row steps forward on the app's spring (Motion 6; was .35 s ease-out) */
 .reel .strip { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
 .reel .row { height: 84px; display: flex; align-items: center; gap: 14px; padding: 0 10px; }
 .reel .row .th { position: relative; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; flex: none; background: var(--deep); }
@@ -1117,7 +1118,14 @@ function progress(s) {
   return n >= t ? 100 : n ? Math.max(1, Math.min(99, Math.round(r))) : 0;
 }
 function toast(text) {
-  const gone = el => { el.style.animation = "toastOut .2s ease-in both"; setTimeout(() => el.remove(), 200); };
+  const gone = el => { if (el._gone) return; el._gone = true; el.style.animation = "toastOut .2s ease-in both"; setTimeout(() => el.remove(), 200); };
+  /* Motion 6: the same words again (a second tap on "Restore Purchases", the subscription switched on and off and on) used to
+     fade the toast out and in again at the same place — two copies over each other for 0.2 s, a blink. Now the toast that
+     says it already stays, nods once (1 → 1.04 → 1, the app's spring, 0.26 s) and stays for its full time again. */
+  const same = [...document.querySelectorAll(".toast")].find(el => !el._gone && el.textContent === text);
+  if (same) { clearTimeout(toastTimer); toastTimer = setTimeout(() => gone(same), 1800);
+    if (!reduce() && same.animate) same.animate([{ scale: 1, easing: "ease-out" }, { scale: 1.04, offset: .3, easing: M_POP }, { scale: 1 }], 260);
+    return; }
   document.querySelectorAll(".toast").forEach(gone);
   const t = document.createElement("div"); t.className = "toast"; t.textContent = text; app.appendChild(t);
   clearTimeout(toastTimer); toastTimer = setTimeout(() => gone(t), 1800);
@@ -1770,7 +1778,7 @@ function pullForRandom() {
   rnd.innerHTML = `<div class="slot"><span class="say"></span><div class="reel"><div class="strip"></div></div></div>`;
   app.appendChild(rnd);
   const slot = rnd.querySelector(".slot"), say = rnd.querySelector(".say"), reel = rnd.querySelector(".reel"), strip = rnd.querySelector(".strip");
-  const ROW = 84, LOOPS = 3;   // (3 turns of the list are all the window can ever show; 8 were built — 280 rows with covers — in the first frame of the pull, #178)
+  const ROW = 84;   // (once 8 turns of the list were built — 280 rows with covers — in the first frame of the pull, #178; then 3; since Motion 6 only the window's two rows are on the page)
   let y0 = null, d = 0, pick = null, busy = false, list = [], offset = 0, free = 0;
   /* the empty space already under the last card (the hint line, the page's bottom padding) is used
      first, so the page lifts only as much as the reel still needs */
@@ -1795,36 +1803,48 @@ function pullForRandom() {
     const pool = fresh.length ? fresh : unfinished.length ? unfinished : shelf;
     /* the reel holds the candidates: whatever row is in the window when you let go is the story */
     list = [...(pool.length > 2 ? pool : shelf.length > 2 ? shelf : STORIES)].sort(() => Math.random() - .5);
-    return Array.from({ length: LOOPS }, () => list).flat();
   };
-  const rowsHTML = rows => rows.map(s => `<div class="row"><span class="th" data-tint="${s.id}">${cover(s).replace("cover photo ld", "cover photo")}${tileProgress(s)}</span><span class="tx"><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${padMark(s)}</small></span></div>`).join("");
+  const rowHTML = s => `<div class="row"><span class="th" data-tint="${s.id}">${cover(s).replace("cover photo ld", "cover photo")}${tileProgress(s)}</span><span class="tx"><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${padMark(s)}</small></span></div>`;
+  /* Motion 6 (audit row 43): a windowed reel. It used to hold 3 turns of the list — 225 rows with covers — and the phone
+     painted all of them the moment the reel turned visible, in the first move of the pull (74–93 ms frames with the CPU
+     4x slower). Now each story's row is made once, off the page (no layout, no painting), and the strip holds only the two
+     rows the window can show; when the reel turns past a row, the next one is put in its place. On screen it is the same
+     strip: the same rows, in the same order, turning with the finger and settling on a whole row. */
+  const made = new Map();                                            // story id → its row, made ahead, kept off the page until it is in the window
+  let shownAt = null;                                                // which row is at the top of the window
+  const rowOf = s => { let r = made.get(s.id); if (!r) { const t = document.createElement("div"); t.innerHTML = rowHTML(s); r = t.firstElementChild;   // (a plain box, not a <template>: a picture in a template never loads)
+      made.set(s.id, r);
+    }
+    return r; };
+  /* the covers of the rows next to the window are decoded ahead, so a row coming in never shows an empty box for a frame —
+     only those few: decoding every cover of the list (big photos) at once loaded the phone for seconds and its memory */
+  const warm = i => { const n = list.length; if (!n) return; for (const k of [-1, 0, 1, 2, 3]) { const r = rowOf(list[((i + k) % n + n) % n]), im = r.querySelector("img.cover");
+    if (im && !r._warm) { r._warm = true; im.loading = "eager"; im.decode?.().catch(() => { r._warm = false; }); } } };   // (a row off the page loads its picture only when asked: "lazy" waits for the screen)
   const deal = () => {
-    part = null; strip.innerHTML = rowsHTML(shuffle());
+    part = null; made.clear(); shuffle(); shownAt = null;
     offset = 0; setStrip(0);
-    /* #182: …and measured ahead too. The reel's place above the tab bar used to be set in the first move of the pull, and
-       the phone laid all its rows out right there (11–17 ms of that frame with the CPU 4x slower, at times 40) */
+    /* #182: …and measured ahead too. The reel's place above the tab bar used to be set in the first move of the pull */
     tabsRoom(); void rnd.offsetHeight;
   };
   const tabsRoom = () => { const th = (app.clientHeight - tabs.offsetTop) + "px"; if (rnd._th !== th) rnd.style.setProperty("--tabs-h", rnd._th = th); };
   /* #178: the rows are made ahead — in the phone's idle time, soon after the page is shown — not in the first
-     frame of the pull (50–67 ms with the CPU 4x slower). Made anew after every pull (a new shuffle), and at once if
-     the genre or what has been read changed meanwhile */
+     frame of the pull. Made anew after every pull (a new shuffle), and at once if the genre or what has been read
+     changed meanwhile */
   let dealt = null, pre = false;
   const dealKey = () => genre + "|" + STORIES.map(s => !prog(s).pos.some(Boolean) ? 0 : progress(s) < 100 ? 1 : 2).join("");
-  /* #215: made ahead in pieces — 15 rows in each idle moment of the phone, not all 129 (3 turns of 43 stories) in one: that
-     one piece of work took 45–50 ms with the CPU 4x slower, and it could come in the middle of a scroll. A pull that starts
-     before the last piece is in adds the rest at once. */
-  let part = null;                                                   // rows still to be added: { key, rows, n }
+  /* #215: made ahead in pieces — 15 rows in each idle moment of the phone. A pull that starts before the last piece is in
+     makes only the rows it shows (the rest as the reel turns to them) */
+  let part = null;                                                   // rows still to be made: { key, n }
   const settled = () => { offset = 0; setStrip(0); tabsRoom(); };
-  const finish = () => { strip.insertAdjacentHTML("beforeend", rowsHTML(part.rows.slice(part.n))); dealt = part.key; part = null; settled(); void rnd.offsetHeight; };
+  const finish = () => { dealt = part.key; part = null; settled(); void rnd.offsetHeight; };
   const ready = () => { const k = dealKey(); if (part && part.key === k) return finish(); if (k !== dealt) { deal(); dealt = k; } };
   const piece = () => { if (!part || !view.isConnected) return; if (y0 != null) return idle(piece);   // (a finger on the page: later)
     if (view.id !== "view") return;                                  // (kept unseen while another tab is open: on its return, #207)
-    const n = Math.min(part.rows.length, part.n + 15); strip.insertAdjacentHTML("beforeend", rowsHTML(part.rows.slice(part.n, n))); part.n = n;
-    if (n < part.rows.length) return idle(piece);
-    dealt = part.key; part = null; settled(); };
+    const n = Math.min(list.length, part.n + 15); for (let i = part.n; i < n; i++) rowOf(list[i]); part.n = n;
+    if (n < list.length) return idle(piece);
+    dealt = part.key; part = null; settled(); };   // (settled → setStrip(0): the first rows are put in the window and their covers warmed)
   const readyLater = () => { const k = dealKey(); if (k === dealt || part?.key === k) return;
-    part = { key: k, rows: shuffle(), n: 0 }; strip.innerHTML = ""; setStrip(0); piece(); };
+    made.clear(); shuffle(); shownAt = null; part = { key: k, n: 0 }; setStrip(0); piece(); };
   const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 600 }) : setTimeout(f, 200);
   let preGenre = null;
   const ahead = () => { if (genre !== preGenre) pre = false;        // another genre picked: another shelf
@@ -1833,7 +1853,11 @@ function pullForRandom() {
   (view._onShow ||= []).push(() => { if (part) idle(piece); else ahead(); });
   const stale = () => { dealt = null; pre = false; setTimeout(ahead, 400); };
   view.addEventListener("scroll", ahead, { passive: true }); setTimeout(ahead, 600);
-  const setStrip = o => { const span = list.length * ROW; strip.style.transform = `translateY(${-(((o % span) + span) % span) - span}px)`; };   // rows move up
+  /* rows move up: the row at the top of the window is list[i], the window shows it and the one after it */
+  const setStrip = o => { const n = list.length; if (!n) return; const span = n * ROW, at = ((o % span) + span) % span;
+    let i = Math.floor(at / ROW); const frac = at - i * ROW; i %= n;
+    if (i !== shownAt) { shownAt = i; strip.replaceChildren(rowOf(list[i]), rowOf(list[(i + 1) % n])); warm(i); }
+    strip.style.transform = `translateY(${-frac}px)`; };
   let lastLift = 0, spin = null;
   /* pulled on past the top (2026-11-09): the reel stays put in its place (its rows go on turning with the finger); the whole page
      stretches on up with growing resistance, like the search list, and springs back when let go */
@@ -1862,7 +1886,13 @@ function pullForRandom() {
     rnd.classList.toggle("ready", k >= 1);
     /* one line of words, always in the hint's place: pull up… → keep pulling → release */
     const hint = document.getElementById("pull-hint");
-    if (hint && !(busy && liftAs == null && raw)) hint.textContent = !raw ? tr("pull") : k >= 1 ? tr("release") : tr("keep");
+    /* Motion 6: the words change only when they are new (they were written again on every move of the finger — the line laid
+       out anew 60 times a second), and a new word comes in with a short rise (0.18 s, 3 px, from 25 %) instead of a cut;
+       "Release" stands in the app's white, so the moment you may let go is seen, not only read */
+    if (hint && !(busy && liftAs == null && raw)) { const w = !raw ? tr("pull") : k >= 1 ? tr("release") : tr("keep");
+      if (hint.textContent !== w) { hint.textContent = w;
+        if (raw && !reduce() && hint.animate) hint.animate([{ opacity: .25, transform: "translateY(3px)" }, { opacity: 1, transform: "none" }], { duration: 180, easing: M_IN }); }
+      hint.classList.toggle("go", !!raw && k >= 1); }
     if (raw) setStrip(offset + (spin ?? raw * .9));                 // the reel turns with your finger
   };
   /* sinking back is a spring that can be caught: a new touch takes the reel from where it is */
@@ -2858,12 +2888,19 @@ function menu() {
     LANG_PEND?.();                                                  // (a language just picked is switched before the words change)
     if (busy || mode === to) return; busy = true; tapsFrom = 1e12;
     back.classList.toggle("on", to === "lang");
-    if (reduce() || !rows[0].animate) { mode = to; fill(); busy = false; tapsFrom = performance.now() + 450; return; }
+    if (reduce() || !rows[0].animate) { mode = to; fill(); busy = false; tapsFrom = performance.now() + 450; letGo(); return; }
     [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.id !== "press" && a.cancel()); b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-in", fill: "forwards" }); });
     setTimeout(() => { mode = to; fill(); tapsFrom = performance.now() + 380;     // (0.54 s after the tap that began the change, exactly as before: the second tap of a double tap, up to 0.45 s, picks nothing; the rows have been whole for 0.14 s by then)
       [title, owl, ...rows].forEach(b => { b.getAnimations().forEach(a => a.id !== "press" && a.cancel()); b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease-out", fill: "backwards" }); });
-      busy = false; }, 160);
+      busy = false; letGo(); }, 160);
   };
+  /* Motion 6: the tabs kept alive behind the Menu (Home's cards above all) are let go once the language list is open and
+     still, in an idle moment. A language picked lets them go anyway (BUGS 274) — and that teardown was the extra cost of
+     the first pick of a launch in Safari (its frame 10–20 ms longer than any later pick's, at times ≈ 100 ms; the later
+     picks have no kept tabs left to let go). Now it happens while nothing on the screen moves. Going back without a pick:
+     the next tab is built anew, as on the first visit. */
+  const letGo = () => { if (mode !== "lang") return;
+    setTimeout(() => idleDo(() => { if (mode === "lang" && !busy && view.id === "view" && view.isConnected) for (const t in PANES) dropPane(t); }, 400), 450); };
   back.onclick = () => swap("menu");
   const view = app.querySelector("#view");
   let sx = null, sy = 0, st0 = 0, horiz = null;

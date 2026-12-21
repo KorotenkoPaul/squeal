@@ -22,6 +22,10 @@
 //                once, not once per message (that made Safari's 90–150 ms frame at 320 px)
 //   lang pick    (Motion 5, BUGS 274) picking a language: the kept tabs are let go first, the switch waits for an idle
 //                moment; the longest frame stays short (it was 117–267 ms with the CPU 4x slower); no tick ghost on the Menu
+//   reel         (Motion 6, audit row 43) the random reel is windowed: never more than its two rows on the page, every row in
+//                the window whole with its cover, and the story that opens is the row it stopped on; the words under the
+//                cards change with a short rise, "Release" in white; the long pull's first frames stay short
+//   toast        (Motion 6) the same toast asked for again stays (one nod) instead of fading out and in over itself
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -405,6 +409,61 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     if (med > 95) bad(name, `longest frame after a pick ${worst.join(' / ')} ms with the CPU 4x slower (was 117–267: every kept tab laid out again, BUGS 274)`);
     notes.push(`${name}: longest frame ${worst.join(' / ')} ms (CPU 4x)`);
     await done(t, name); };
+  tests['reel: windowed, whole rows with covers, opens the row it stopped on; the words rise in'] = async () => { const name = 'reel';
+    for (const size of [PHONES.iphoneSE, { width: 430, height: 932 }]) { const t = await open({ size }), { p } = t;
+      const cdp = await t.ctx.newCDPSession(p), T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+      for (let run = 0; run < 3; run++) {
+        await p.evaluate(() => document.getElementById('view').scrollTo(0, 1e6)); await sleep(1200);
+        await p.evaluate(() => __watch(() => { const reel = document.querySelector('.rnd .reel'); if (!reel || !document.querySelector('.rnd.on')) return null; const w = reel.getBoundingClientRect(), rows = [...document.querySelectorAll('.rnd .strip .row')];
+          const seen = rows.filter(r => { const b = r.getBoundingClientRect(); return b.bottom > w.top + .5 && b.top < w.bottom - .5; });
+          const h = document.getElementById('pull-hint');
+          return { n: rows.length, seen: seen.length, cover: seen.every(r => { const im = r.querySelector('img.cover'); return !im || (im.complete && im.naturalWidth > 0); }),
+            gap: seen.length === 2 ? seen[1].getBoundingClientRect().top - seen[0].getBoundingClientRect().bottom : 0, word: h.textContent, go: h.classList.contains('go'), ho: +getComputedStyle(h).opacity }; }));
+        const x = t.W / 2, y = t.H - 120, L = 320 + 260 * run; await T('touchStart', [{ x, y }]);
+        for (let k = 1; k <= 30; k++) { await T('touchMove', [{ x, y: y - L * k / 30 }]); await sleep(16); }
+        await T('touchEnd', []); await sleep(280);
+        const landed = await p.evaluate(() => { const w = document.querySelector('.rnd .reel').getBoundingClientRect(); const r = [...document.querySelectorAll('.rnd .strip .row')].find(r => Math.abs(r.getBoundingClientRect().top - w.top) < 2); return r?.querySelector('b').textContent; });
+        await sleep(1100);
+        const f = (await p.evaluate(() => __stop())).filter(Boolean), opened = await p.evaluate(() => document.querySelector('#layer .sheet h1')?.textContent);
+        const tag = `${size.width} run ${run + 1}`;
+        if (!f.length) { bad(name, `${tag}: the reel did not come out`); continue; }
+        const many = f.filter(x => x.n > 2); if (many.length) bad(name, `${tag}: ${many[0].n} rows on the page (the window shows two)`);
+        if (f.some(x => !x.seen)) bad(name, `${tag}: a frame with an empty window`);
+        if (f.some(x => !x.cover)) bad(name, `${tag}: a row in the window without its cover`);
+        if (f.some(x => Math.abs(x.gap) > .5)) bad(name, `${tag}: rows in the window are not one strip (gap ${f.find(x => Math.abs(x.gap) > .5).gap.toFixed(1)} px)`);
+        if (!landed || landed !== opened) bad(name, `${tag}: stopped on "${landed}", opened "${opened}"`);
+        const words = [...new Set(f.map(x => x.word))]; if (!words.includes('Release for a random story')) bad(name, `${tag}: no "Release" (${words.join(' / ')})`);
+        if (!f.some(x => x.go && x.word.startsWith('Release'))) bad(name, `${tag}: "Release" is not set apart`);
+        const cut = f.findIndex((x, i) => i && x.word !== f[i - 1].word); if (cut > 0 && f[cut].ho > .9) bad(name, `${tag}: the new words appear at once (opacity ${f[cut].ho.toFixed(2)})`);
+        await p.evaluate(() => { const s = document.querySelector('#layer .sheet'); s?.querySelector('.x, #pv-x, [aria-label="Close"]')?.click(); }); await sleep(900);
+        await p.evaluate(() => { document.querySelectorAll('#layer .sheet').forEach(s => s.remove()); }); await sleep(200);
+      }
+      await done(t, name); }
+    /* the pull's first frames with the CPU 4x slower (they were 74–93 ms: all 225 rows painted as the reel turned visible) */
+    const t = await open({ size: PHONES.iphoneSE }), { p } = t, cdp = await t.ctx.newCDPSession(p); const T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+    await sleep(1500); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    await p.evaluate(() => document.getElementById('view').scrollTo(0, 1e6)); await sleep(1800);
+    await p.evaluate(() => { window.__f = []; let last = performance.now(); const f = t => { __f.push(t - last); last = t; if (window.__on) requestAnimationFrame(f); }; window.__on = true; requestAnimationFrame(f); });
+    const x = t.W / 2; await T('touchStart', [{ x, y: t.H - 150 }]); for (let k = 1; k <= 16; k++) { await T('touchMove', [{ x, y: t.H - 150 - 220 * k / 16 }]); await sleep(16); } await sleep(100);
+    const fr = await p.evaluate(() => { __on = false; return __f.slice(1); }); await T('touchEnd', []); await sleep(1200);
+    const max = Math.max(...fr); notes.push(`reel: longest frame of the pull ${max.toFixed(0)} ms (CPU 4x, 375)`);
+    if (max > 67) bad(name, `a frame of ${max.toFixed(0)} ms as the pull begins (CPU 4x)`);
+    await done(t, name); };
+
+  tests['toast: the same words again stay and nod, no fade over itself'] = async () => { const name = 'toast';
+    const t = await open(), { p } = t;
+    await p.evaluate(() => toast('Hello')); await sleep(500);
+    await p.evaluate(() => __watch(() => [...document.querySelectorAll('.toast')].map(e => +getComputedStyle(e).opacity)));
+    await p.evaluate(() => toast('Hello')); await sleep(350);
+    const f = await p.evaluate(() => __stop());
+    if (f.some(x => x.length > 1)) bad(name, 'two toasts over each other');
+    if (f.some(x => x.length && x[0] < .99)) bad(name, `the toast faded (opacity ${Math.min(...f.map(x => x[0] ?? 1)).toFixed(2)})`);
+    await sleep(1600); if (!await p.evaluate(() => document.querySelector('.toast'))) bad(name, 'the toast did not stay its full time again');
+    await p.evaluate(() => toast('Other')); await sleep(500);
+    const n = await p.evaluate(() => [...document.querySelectorAll('.toast')].map(e => e.textContent).join());
+    if (n !== 'Other') bad(name, `other words: ${n}`);
+    await done(t, name); };
+
   tests['reduce: with reduced motion each of these happens at once'] = async () => { const name = 'reduce';
     let t = await open({ reduce: true, ls: { favs: ['grave', 'clown', 'two-knocks'] } });
     await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '1'); openStory('grave', 0); }); await sleep(900);

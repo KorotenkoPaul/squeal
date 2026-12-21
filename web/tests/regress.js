@@ -310,7 +310,8 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
       await p.evaluate(() => document.getElementById('view').scrollTo(0, 1e6)); await sleep(1500);
       const rows0 = await p.evaluate(() => document.querySelectorAll('.rnd .strip .row').length);
       if (!rows0) bad(name, `${size.width}: the reel's rows are not made ahead of the pull`);
-      if (rows0 > 3 * await p.evaluate(() => STORIES.length)) bad(name, `${size.width}: ${rows0} rows in the reel (3 turns of the list are enough)`);
+      /* Motion 6: a windowed reel — only the two rows the window can show are on the page (it held 225, all painted in the pull's first frame) */
+      if (rows0 > 2) bad(name, `${size.width}: ${rows0} rows in the reel (the window shows two)`);
       await p.evaluate(() => { window.__f = []; let last = performance.now(); const f = t => { window.__f.push(t - last); last = t; if (window.__on) requestAnimationFrame(f); }; window.__on = true; requestAnimationFrame(f); window.__cls = 0; });
       await t.drag(x, t.H - 150, x, t.H - 330, 16, 16, false); await sleep(100);
       const r = await p.evaluate(() => { window.__on = false; const s = document.querySelector('.rnd .slot'); return { f: window.__f.slice(1), cls: window.__cls, top: getComputedStyle(s).top, tr: s.style.transform, on: !!document.querySelector('.rnd.on') }; });
@@ -428,7 +429,7 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
       return { ids: [...document.querySelectorAll('#grid .tile')].map(t => t.dataset.id).join(), want: want.join(), n: want.length, cls: window.__cls,
         rows: document.querySelectorAll('.rnd .strip .row').length, hint: document.getElementById('pull-hint').getBoundingClientRect().top > innerHeight }; });
     if (r.ids !== r.want) bad(name, `the cards are not all there in order after 2.6 s (${r.ids.split(',').length} of ${r.n})`);
-    if (r.rows !== 3 * r.n) bad(name, `the reel has ${r.rows} rows, not ${3 * r.n}`);
+    if (r.rows !== 2) bad(name, `the reel has ${r.rows} rows on the page, not the window's 2 (Motion 6)`);
     if (r.cls > .001) bad(name, `layout shift ${r.cls.toFixed(3)}`);
     const first = f[0], later = Math.max(...f.slice(1));
     /* (#212: was 67–83 ms with 43 stories; the reel's rows, made in one piece, took a 50–67 ms frame about a second later) */
