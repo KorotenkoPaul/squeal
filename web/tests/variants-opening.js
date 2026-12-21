@@ -3,10 +3,10 @@
 // The page grows out of the tapped card and ✕ sends it back into it — from a tile, the slider, Favourites, Search and
 // the random reel; ✕ mid-way, a storm of taps, swipes, reduce motion; for A, B and C of the opening: nothing written on
 // the page shows while the window is still small (Pavel: the Read button slid out of the tile's edge).
-// Run: node web/tests/variants-opening.js   (≈ 2 min; OPENS=AB to run some)
+// Run: node web/tests/variants-opening.js   (≈ 2 min; OPENS=AB to run some; D opens the page as A does)
 // (was a part of variants.js — BUGS 251)
 const { suite, sleep } = require('./variants-lib');
-const OPENS = [...(process.env.OPENS || 'ABC')];
+const OPENS = [...(process.env.OPENS || 'ABCD')];
 suite('variants-opening', 'out of the card — tile, slider, Favourites, Search, random reel, ✕, ✕ mid-way, tap storm, Read and back, swipes, reduce motion; A/B/C: nothing written shows while the window is small; Menu → Design test (5 languages)',
 async ({ fails, notes, part, open }) => {
   /* ---- the story page grows out of the tapped card and ✕ sends it back into it ---- */
@@ -119,14 +119,39 @@ async ({ fails, notes, part, open }) => {
     const s = await state(p); if (!s.live || s.moving || JSON.stringify(s.rect) !== JSON.stringify([0, 0, 393, 852])) fails.push(`${name}: not at once (${JSON.stringify(s)})`);
     await tapX(p); await sleep(80); if ((await state(p)).n) fails.push(`${name}: ✕ does not close at once`);
     errs.forEach(e => fails.push(`${name}: ${e}`)); await ctx.close(); });
+  /* ---- Motion 9: a look saved before the new defaults. The Menu wrote every row at once, so its "A" opening and "off"
+     progress may be just the old defaults: they become D and A; any other letter was picked and stays ---- */
+  await part('saved look from before (migration)', async name => {
+    const cases = [[null, { choice: 'A', open: 'D', prog: 'A' }],
+      [{ choice: 'A', open: 'A' }, { choice: 'A', open: 'D', prog: 'A' }],                  // (before Motion 8: two rows)
+      [{ choice: 'B', open: 'A', prog: '0' }, { choice: 'B', open: 'D', prog: 'A' }],
+      [{ choice: 'A', open: 'C', prog: '0' }, { choice: 'A', open: 'C', prog: 'A' }],
+      [{ choice: 'A', open: 'A', prog: 'B' }, { choice: 'A', open: 'D', prog: 'B' }],
+      [{ choice: 'A', open: 'A', prog: '0', v: 2 }, { choice: 'A', open: 'A', prog: '0' }],   // picked after the change: kept
+      [{ open: 'A', prog: '0' }, { choice: 'A', open: 'A', prog: '0' }],                      // (not written by the Menu: kept)
+      [{ open: 'X', prog: 7 }, { choice: 'A', open: 'D', prog: 'A' }]];
+    const { ctx, p, errs } = await open();
+    for (const [saved, want] of cases) { const got = await p.evaluate(sv => { if (sv) localStorage.setItem('squeal:ui', JSON.stringify(sv)); else localStorage.removeItem('squeal:ui'); return uiVar(); }, saved);
+      if (JSON.stringify(got) !== JSON.stringify(want)) fails.push(`${name}: saved ${JSON.stringify(saved)} reads ${JSON.stringify(got)}, ${JSON.stringify(want)} expected`); }
+    /* with nothing saved, a story opens the new way: the picture in the chat header is the cover, the line is under it */
+    await p.evaluate(() => localStorage.removeItem('squeal:ui')); await p.reload(); await sleep(900);
+    await p.locator('.tile[data-id="clown"]').scrollIntoViewIfNeeded(); await p.locator('.tile[data-id="clown"]').tap(); await sleep(900); await p.tap('#pv-read'); await sleep(900);
+    const ch = await p.evaluate(() => ({ pic: !!document.querySelector('.screen .avatar.pic img'), line: !!document.querySelector('.screen .hprog'), ring: !!document.querySelector('.screen .hring') }));
+    if (!ch.pic || !ch.line || ch.ring) fails.push(`${name}: with nothing saved the chat is not opened the new way (${JSON.stringify(ch)})`);
+    errs.forEach(e => fails.push(`${name}: ${e}`)); await ctx.close(); });
   /* ---- TEST-VARIANTS: Menu → "Design test": two rows of A / B / C, in 5 languages; a pick is kept and used ---- */
   await part('menu: design test', async name => { const { ctx, p, errs } = await open({ size: { width: 320, height: 568 }, ui: {} });
     await p.tap('#tab-menu'); await sleep(500);
     /* Motion 8: a third row (part progress: – / A / B, off by default) and D for the opening */
     const rows = await p.evaluate(() => [...document.querySelectorAll('#ui-test .ui-row')].map(r => ({ t: r.firstElementChild.textContent.trim(), n: r.querySelectorAll('button').length, on: r.querySelector('[aria-checked="true"]')?.dataset.v })));
-    if (rows.length !== 3 || rows[0].on !== 'A' || rows[1].on !== 'A' || rows[2].on !== '0' || rows.map(r => r.n).join() !== '3,4,3') fails.push(`${name}: rows ${JSON.stringify(rows)} (3 rows of 3/4/3, A, A and off by default expected)`);
+    /* Motion 9: the defaults are A (answers), D (opening), A (progress line) */
+    if (rows.length !== 3 || rows[0].on !== 'A' || rows[1].on !== 'D' || rows[2].on !== 'A' || rows.map(r => r.n).join() !== '3,4,3') fails.push(`${name}: rows ${JSON.stringify(rows)} (3 rows of 3/4/3, A, D and A by default expected)`);
     await p.locator('#ui-test [data-ui="choice"] [data-v="C"]').tap(); await p.locator('#ui-test [data-ui="open"] [data-v="D"]').tap(); await p.locator('#ui-test [data-ui="prog"] [data-v="B"]').tap(); await sleep(200);
     const ui = await p.evaluate(() => uiVar()); if (ui.choice !== 'C' || ui.open !== 'D' || ui.prog !== 'B') fails.push(`${name}: the pick is not kept (${JSON.stringify(ui)})`);
+    /* and back to the old defaults, picked on purpose now: kept after a reload (they are not taken for an old save) */
+    await p.locator('#ui-test [data-ui="open"] [data-v="A"]').tap(); await p.locator('#ui-test [data-ui="prog"] [data-v="0"]').tap(); await sleep(200);
+    await p.reload(); await sleep(700);
+    const ui2 = await p.evaluate(() => uiVar()); if (ui2.choice !== 'C' || ui2.open !== 'A' || ui2.prog !== '0') fails.push(`${name}: A and off, picked in the Menu, are not kept after a reload (${JSON.stringify(ui2)})`);
     const fit = await p.evaluate(() => [...document.querySelectorAll('#ui-test .ui-row')].every(r => r.firstElementChild.getBoundingClientRect().right <= r.lastElementChild.getBoundingClientRect().left && r.lastElementChild.getBoundingClientRect().right <= innerWidth));
     if (!fit) fails.push(`${name}: a row of the strip overlaps or leaves the screen at 320 px`);
     for (const [lang, word] of [['de', 'Design-Test'], ['fr', 'Test de design'], ['es', 'Prueba de diseño'], ['ru', 'Тест дизайна'], ['en', 'Design test']]) {

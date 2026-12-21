@@ -41,9 +41,11 @@
 //   carry        (Motion 8, "open" D) the page's cover flies into the chat's round picture (only shrinks, only comes
 //                nearer, lands on it, never a frame without one of them); ← shrinks the chat into the card; ← mid-flight
 //                leaves nothing behind; a swipe slides as before; reduced motion: at once
+//   ways in      (Motion 9) D from a tile, the slider, Favourites, Search and the reel: the cover flies and rounds off, the
+//                doodles wait for it to land; ← into the card (found anew after a language change), else a calm sink
 //   cut short    (BUGS 293) ← while the chat still opens (A and D): the doodles hold still under the leaving chat (they
 //                kept landing, Safari 320: one 130–370 ms frame); nothing is left behind
-//   part progress (Motion 8, "prog") off by default; A a line under the chat header, B a ring round the picture; only grows
+//   part progress (Motion 8, "prog") a line by default since Motion 9 ("–" = none); A a line under the chat header, B a ring round the picture; only grows
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -740,13 +742,50 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       notes.push(`cut short ${tag}: ${before.n} doodles, ${mid} changes after ←, longest frame ${end.fr} ms (CPU 4x)`);
       await done(t, name); } };
 
-  tests['part progress: the line under the chat header (A) and the ring (B) follow the reading; off by default'] = async () => { const name = 'part progress';
+  /* Motion 9 (D the default): every way in is the same — tile, slider, Favourites, Search, the random reel: "Read" carries the
+     cover into the chat's picture; the doodles set off only as it lands (not under its flight); the square cover rounds off on
+     its way. ← goes into the card the story came from; if that card was made anew (language change, the list redrawn) into
+     the same story's card on screen now; no card in sight (scrolled away, another tab, the reel put away): it sinks to 92 %
+     and fades — never a slide sideways. Nothing is left behind or hidden. */
+  tests['ways in: D from every source, and ← back into each (or a calm sink when the card is gone)'] = async () => { const name = 'ways in';
+    const SRC = { tile: ['.tile[data-id]', t => t.p.evaluate(() => document.getElementById('view').scrollTo(0, 380))], slider: ['.hero:not(.loop)', async () => {}],
+      fav: ['.row-card .face', t => t.p.evaluate(() => document.getElementById('tab-fav').click())], search: ['#results [data-id]', t => t.p.evaluate(() => document.getElementById('tab-search').click())], reel: [null, null] };
+    const DIST = { none: async () => {}, scrolled: t => t.p.evaluate(() => { const v = document.getElementById('view'); v.scrollTo(0, v.scrollTop > 2000 ? 0 : v.scrollTop + 3000); }),
+      lang: t => t.p.evaluate(() => { setLang('ru'); store.set('lang', 'ru'); render(); }), tab: t => t.p.evaluate(() => document.getElementById(tab === 'home' ? 'tab-menu' : 'tab-home').click()) };
+    const want = { 'tile/none': 'card', 'tile/scrolled': 'sink', 'tile/lang': 'card', 'tile/tab': 'sink', 'slider/none': 'card', 'slider/tab': 'sink', 'fav/none': 'card', 'fav/lang': 'card', 'search/none': 'card', 'search/tab': 'card', 'reel/none': 'sink', 'reel/lang': 'sink' };
+    for (const [key, exp] of Object.entries(want)) { const [src, dist] = key.split('/'); const t = await open({ ls: { favs: ['grave', 'clown', 'two-knocks'] } });
+      if (src === 'reel') await t.p.evaluate(() => { lastCard = null; preview(STORIES[5].id); });
+      else { await SRC[src][1](t); await sleep(900);
+        const c = await t.p.evaluate(s => { const e = [...document.querySelectorAll(s)].find(e => { const r = e.getBoundingClientRect(); return r.width > 20 && r.top >= 0 && r.bottom < innerHeight - 90; }); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, SRC[src][0]);
+        if (!c) { bad(name, `${key}: no card to tap`); await done(t, name); continue; } await t.tap(...c); }
+      await sleep(1000);
+      await t.p.evaluate(() => __watch(() => { const g = document.querySelector('.carry:not(.round)'), d = document.querySelector('.carry.round'), fx = document.querySelector('.screen .wpfx');
+        return { t: performance.now(), g: g ? parseFloat(getComputedStyle(g).borderTopLeftRadius) : null, d: d ? d.getBoundingClientRect().width : null, fx: fx ? fx.children.length : 0 }; }));
+      await t.p.evaluate(() => document.querySelector('#pv-read').click()); await sleep(1300);
+      const f = (await t.p.evaluate(() => __stop())), fl = f.filter(x => x.d != null);
+      if (fl.length < 8) bad(name, `${key}: the cover did not fly (${fl.length} frames)`);
+      else { const rs = f.filter(x => x.g != null).map(x => x.g); if (!(Math.max(...rs) > 20)) bad(name, `${key}: the cover does not round off on its way (corners up to ${Math.max(...rs).toFixed(0)} px)`);
+        const big = fl[0].d, first = f.find(x => x.fx > 0), at = first ? f.filter(x => x.d != null && x.t <= first.t).at(-1) : null;
+        if (first && at && at.d > 38 + (big - 38) * .1) bad(name, `${key}: the doodles set off under the flight (the cover still ${at.d.toFixed(0)} of ${big.toFixed(0)} px)`); }
+      await DIST[dist](t); await sleep(400);
+      await t.p.evaluate(() => __watch(() => { const s = document.querySelector('#layer .screen'); if (!s) return null; const r = s.getBoundingClientRect(); const cp = getComputedStyle(s).clipPath; return { l: r.left, w: r.width, cx: r.left + r.width / 2, o: +getComputedStyle(s).opacity, clip: !!cp && cp !== 'none' && !/^inset\(0px( 0px)*( round 0px)?\)$/.test(cp) }; }));
+      await t.p.evaluate(() => document.querySelector('#layer .screen #back').click()); await sleep(800);
+      const o = (await t.p.evaluate(() => __stop())).filter(Boolean), W = t.W, mid = o[Math.min(o.length - 1, 8)];
+      const side = o.some(x => x.l > 12 && x.w > W * .97), mode = !mid ? '?' : side ? 'slide' : mid.clip ? 'card' : mid.w < W * .995 && Math.abs(mid.cx - W / 2) < 2 ? 'sink' : '?';
+      if (mode !== exp) bad(name, `${key}: ← went "${mode}", "${exp}" expected (${JSON.stringify(mid)})`);
+      for (let k = 1; k < o.length; k++) if (o[k].w > o[k - 1].w + .5) { bad(name, `${key}: ← grows back`); break; }
+      const left = await t.p.evaluate(() => ({ s: document.querySelectorAll('#layer .screen, #layer .sheet, .carry').length, hid: [...document.querySelectorAll('[data-id],[data-open]')].filter(e => getComputedStyle(e).visibility === 'hidden').length }));
+      if (left.s || left.hid) bad(name, `${key}: ← left ${JSON.stringify(left)}`);
+      notes.push(`ways in ${key}: ← ${mode}, ${o.length} frames`);
+      await done(t, name); } };
+
+  tests['part progress: the line under the chat header (A) and the ring (B) follow the reading; "–" shows none'] = async () => { const name = 'part progress';
     for (const v of ['0', 'A', 'B']) { const t = await open({ ls: { ui: { prog: v } } });
       await t.p.evaluate(() => openStory('two-knocks', 0)); await sleep(800);
       const get = () => t.p.evaluate(() => { const e = document.querySelector('.screen .hprog') || document.querySelector('.screen .hring')?.parentNode; return { line: !!document.querySelector('.screen .hprog'), ring: !!document.querySelector('.screen .hring'), f: e ? +e.style.getPropertyValue('--f') : null,
         w: (() => { const b = document.querySelector('.screen .hprog b'); return b ? b.getBoundingClientRect().width : null; })(), W: innerWidth }; });
       let g = await get();
-      if (v === '0' && (g.line || g.ring)) bad(name, 'off by default, but the header shows progress');
+      if (v === '0' && (g.line || g.ring)) bad(name, 'off (–), but the header shows progress');
       if (v === 'A' && (!g.line || g.ring)) bad(name, `A: ${JSON.stringify(g)}`);
       if (v === 'B' && (!g.ring || g.line)) bad(name, `B: ${JSON.stringify(g)}`);
       if (v !== '0') { const fs = [g.f]; for (let k = 0; k < 5; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(600); fs.push((await get()).f); }

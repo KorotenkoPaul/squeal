@@ -21,7 +21,7 @@ async function suite(title, ok, body) {
   const b = await chromium.launch(), fails = [], notes = [];
   const live = new Set();
   const part = async (name, fn) => { if (process.env.ONLY && !name.includes(process.env.ONLY)) return; const T0 = Date.now(); try { await fn(name); if (process.env.TIMES) console.log(((Date.now() - T0) / 1000).toFixed(1), name); } catch (e) { fails.push(`${name}: could not be done — ${String(e.message || e).split('\n')[0]}`); for (const c of live) await c.close().catch(() => {}); } live.clear(); };
-  const open = async ({ fast = false, extra = {}, size = PHONES.iphone16, lang = 'en', ls = {}, ui = { choice: 'A', open: 'A' } } = {}) => { const ctx = await phone(b, size, extra); live.add(ctx); ctx.setDefaultTimeout(8000); const p = await ctx.newPage(), errs = watch(p), url = pageUrl({ fast });
+  const open = async ({ fast = false, extra = {}, size = PHONES.iphone16, lang = 'en', ls = {}, ui = { choice: 'A', open: 'A', v: 2 } } = {}) => { const ctx = await phone(b, size, extra); live.add(ctx); ctx.setDefaultTimeout(8000); const p = await ctx.newPage(), errs = watch(p), url = pageUrl({ fast });
     await p.goto(url); await p.evaluate(({ lang, ls, ui }) => { localStorage.clear(); localStorage.setItem('squeal:premium', 'true'); localStorage.setItem('squeal:lang', JSON.stringify(lang));
       localStorage.setItem('squeal:ui', JSON.stringify(ui));
       for (const [k, v] of Object.entries(ls)) localStorage.setItem('squeal:' + k, JSON.stringify(v)); }, { lang, ls, ui });

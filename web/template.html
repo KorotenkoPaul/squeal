@@ -2966,7 +2966,7 @@ function menu() {
     if (x.dataset.w !== "0") x.nextElementSibling.setAttribute("aria-label", x.textContent); });
   uiWords();
   app.querySelectorAll("#ui-test .ui-seg button").forEach(b => b.onclick = () => { const k = b.parentNode.dataset.ui;
-    store.set("ui", { ...uiVar(), [k]: b.dataset.v }); haptic.tap?.();
+    store.set("ui", { ...uiVar(), [k]: b.dataset.v, v: UI_V }); haptic.tap?.();
     b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); });
   const rows = [...app.querySelectorAll(".m-row")], back = app.querySelector("#m-back"), title = app.querySelector("#m-title"), owl = app.querySelector(".m-owl");
   app.querySelector("#m-about").textContent = tr("ai");     // About (2026-12-19, re-audit #12): one quiet line at the very bottom
@@ -3066,11 +3066,15 @@ const reduce = () => REDUCE_MQ.matches;
 /* TEST-VARIANTS (2026-12-19): Pavel compares looks — Menu → "Design test", saved in squeal:ui; the defaults are Claude's pick.
    Remove with everything marked TEST-VARIANTS once he has chosen. */
 /* Motion 8 (2026-12-21): "open" D = A + the cover carried over into the chat (openStory, chatCarry); "prog" = the part's
-   progress in the chat header — "0" none (the default, as before), A a thin line under the header, B a ring round the avatar */
-const UI_DEFAULT = { choice: "A", open: "A", prog: "0" };
+   progress in the chat header — "0" none (the default until Motion 9), A a thin line under the header, B a ring round the avatar */
+/* Motion 9 (2026-12-21, chosen by Claude, Pavel may change): the defaults are now opening D and progress A (were A and off).
+   A saved look from before (no "v") was written whole by the Menu — every row at once, whichever one was tapped — so an
+   "A" opening or an "off" progress in it may be nothing but the old default: those take the new ones. Any other letter
+   was picked on purpose and is kept. (A save without the "choice" row was not made by the Menu: kept as it is.) */
+const UI_DEFAULT = { choice: "A", open: "D", prog: "A" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
 const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"] };
-const uiVar = () => { const v = store.get("ui", {}) || {}, out = {};
-  for (const k in UI_OPTS) out[k] = UI_OPTS[k].includes(v[k]) ? v[k] : UI_DEFAULT[k];
+const uiVar = () => { const v = store.get("ui", {}) || {}, out = {}, old = v.v !== UI_V && "choice" in v;
+  for (const k in UI_OPTS) out[k] = UI_OPTS[k].includes(v[k]) && !(old && UI_OLD[k] === v[k]) ? v[k] : UI_DEFAULT[k];
   return out; };
 const EASE = M_IN, OPEN_MS = 400, CLOSE_MS = 340;
 const px = r => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
@@ -4102,7 +4106,7 @@ function wallHold(chat) {
   if (!chat || WALL.chat !== chat) return;
   cancelAnimationFrame(WALL.raf); WALL.raf = 0; WALL.swapTok = null; }
 /* show a part's doodles in a chat (a fresh chat, or the same story's chat after a part switch) */
-function wallTo(chat, { cfg, seed, vis, intro, prevIntro, same, box }) {
+function wallTo(chat, { cfg, seed, vis, intro, prevIntro, same, box, later = 0 }) {
   if (!wallItems(cfg, seed).length) return;
   const now = performance.now();
   if (reduce()) { WALL.chat = chat; WALL.rest = { cfg, seed }; WALL.vis = vis; chat.style.backgroundImage = wallpaper(cfg, seed, vis); return; }   // (kept, so a choice can still drop closed endings' doodles, 2026-11-11)
@@ -4131,7 +4135,7 @@ function wallTo(chat, { cfg, seed, vis, intro, prevIntro, same, box }) {
     }
   }
   WALL.rest = { cfg, seed }; WALL.vis = vis; WALL.chat = chat; WALL.restOn = false; WALL.bgVis = new Set();
-  const inEnd = wallBring(chat, cfg, seed, vis, now, box);
+  const inEnd = wallBring(chat, cfg, seed, vis, now + later, box);
   WALL.intro = null;            // the description is the chat's own business now: it fades only with the messages on a part switch (2026-11-09)
   wallRun();
 }
@@ -4423,7 +4427,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
   const wallCfg = base.wallpaperEndings ? { common: base.wallpaper, endings: base.wallpaperEndings } : ep.wallpaper;
   const inReach = () => path && base.wallpaperEndings ? new Set(["*", ...endingsFrom(base.nodes, path.at(-1))]) : null;
   if (wallItems(wallCfg, s.id + ":" + st.ep).length) { const c = scr.querySelector(".chat"); c.classList.add("doodles");
-    wallTo(c, { cfg: wallCfg, seed: s.id + ":" + st.ep, vis: inReach(), intro: scr.querySelector(".log .intro"), prevIntro, same: prevEp === st.ep, box: scrBox }); }
+    wallTo(c, { cfg: wallCfg, seed: s.id + ":" + st.ep, vis: inReach(), intro: scr.querySelector(".log .intro"), prevIntro, same: prevEp === st.ep, box: scrBox, later: scr._carried ? CARRY_WALL : 0 }); }
   /* back: same as the swipe: the chat slides away right and you land where you opened the story */
   /* leaving the chat (back, swipe, another part): the message being typed or recorded is dropped */
   let rec = null;
@@ -4437,7 +4441,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     const anim = !!scr.animate && !reduce(), home = anim && uiVar().open === "D" ? chatHomeTo(sh) : null;
     scr._leaving = true; scr._stop(); scr.style.pointerEvents = "none";   // on its way out it takes no touches: a card tapped meanwhile opens (2026-11-10)
     if (sh) { sh.style.visibility = "hidden"; sh._leaving = true; }
-    const finish = () => { scr.remove(); syncBars(); if (sh?.isConnected) { if (liveSheet()) sh.remove(); else { sh.style.visibility = ""; closeSheet(sh, true); } } };   // a new page already open: the old one just goes
+    const finish = () => { scr.remove(); syncBars(); if (sh?.isConnected) { if (liveSheet()) { (sh._hide || []).forEach(e => { if (e !== liveSheet()?._origin) e.style.visibility = ""; }); sh.remove(); } else { sh.style.visibility = ""; closeSheet(sh, true); } } };   // a new page already open: the old one just goes (its cards shown again, Motion 9)
     if (!anim) return finish();
     if (home && chatHome(scr, home, finish)) return;                 // Motion 8, D: back into the card it all came from
     scr.animate([{ transform: "none" }, { transform: "translateX(100%)" }], { duration: 300, easing: M_MOVE, fill: "forwards" }).onfinish = finish;
@@ -5151,11 +5155,11 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
    under it; in the last 20 % the copy fades off it.
    Only transform, clip-path and opacity move; the copy is one picture, the chat moves as one layer. No cover in sight
    (scrolled away), or opened by a swipe: the chat slides in as before. Returns false when it did nothing. */
-const CARRY_MS = 440;
+const CARRY_MS = 440, CARRY_WALL = 160;   // (Motion 9: the doodles set off 0.16 s later than in A — at 0.28 s, as the cover lands, not under its flight)
 function chatCarry(scr) {
   const sheet = liveSheet(), cv = sheet?.querySelector(".pv-cover"), av = scr.querySelector(".avatar");
   if (!cv || !av || sheet.style.visibility === "hidden") return false;
-  const r = cv.getBoundingClientRect(), H = innerHeight, ct = Math.max(0, -r.top), cb = Math.max(0, r.bottom - H);
+  const r = cv.getBoundingClientRect(), H = innerHeight, ct = Math.max(0, -r.top), cb = Math.max(0, r.bottom - H), still = !sheet._anim && !sheet.classList.contains("morph");
   if (r.height - ct - cb < 60 || r.width < 60) return false;
   const vis = r.height - ct - cb, q = Math.min(r.width, vis), sx = (r.width - q) / 2, sy = ct + (vis - q) * .35;
   /* two copies, both only moved and faded (a clip that changes every frame repainted the filtered photo every frame in
@@ -5167,7 +5171,7 @@ function chatCarry(scr) {
   Object.assign(dot.style, px({ left: r.left + sx, top: r.top + sy, width: q, height: q }));
   const inner = cv.cloneNode(true); inner.removeAttribute("data-tint"); inner.querySelectorAll(".cap, .shade").forEach(n => n.remove());
   Object.assign(inner.style, { inset: "auto", left: -sx + "px", top: -sy + "px", width: r.width + "px", height: r.height + "px" }); dot.appendChild(inner);
-  layer.appendChild(dot); layer.appendChild(g); cv.style.visibility = "hidden";   // one cover in sight, never two
+  layer.appendChild(dot); layer.appendChild(g); cv.style.visibility = "hidden"; scr._carried = true;   // one cover in sight, never two
   /* the chat starts 60 ms after the cover lifts: drawn whole in the tap's own frame, Safari 320 px had one 95–120 ms frame;
      a beat later the cost is split (52–89 ms), and the cover leads, as it should */
   scr.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, offset: .45 }, { opacity: 1, transform: "none" }], { duration: CARRY_MS - 60, delay: 60, fill: "backwards", easing: M_MOVE });
@@ -5186,6 +5190,9 @@ function chatCarry(scr) {
     const to = `translate(${dx}px, ${dy}px) scale(${k})`, o2 = { duration: CARRY_MS - 16, easing: M_MOVE, fill: "forwards" };
     g.style.transformOrigin = `${sx + q / 2}px ${sy + q / 2}px`; dot.style.transformOrigin = "50% 50%";
     g.animate([{ transform: "none" }, { transform: to }], o2);
+    /* Motion 9: the square cover rounds off on its way (0 → half the circle's width, as it fades), so it turns into the
+       circle rather than handing over to it; only the corners' mask is redrawn, the photo is its own layer */
+    if (still) g.animate([{ borderRadius: "0px" }, { borderRadius: q / 2 + "px" }], { duration: CARRY_MS * .4, easing: M_MOVE, fill: "forwards" });   // (not while the page itself still grows: its photo is then cut by a moving clip, and rounding it too gave Safari 320 px one 270–315 ms frame — the critic's "← then quickly another story + Read")
     const fly = dot.animate([{ transform: "none" }, { transform: to }], o2);
     dot.animate([{ opacity: 1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: CARRY_MS - 16, easing: "linear", fill: "forwards" });   // (its own clock: on the "move" curve it faded from a third of the way)
     fly.onfinish = end; fly.oncancel = end; });
@@ -5195,20 +5202,46 @@ function chatCarry(scr) {
 /* …and back (D, ←): the chat shrinks into the card the page grew from, as the page itself does on ✕ (0.3 s, faded over
    its last 45 %). No card in sight: it slides away as before. */
 /* (#293) what it needs is read first, by the caller, before the tap changes anything: null = no card in sight */
+/* Motion 9 (2026-12-21): every way in goes back the same way. The card the story was opened from is where the chat goes —
+   or, when that card has been made anew since (the home page rebuilt after a language change, a list redrawn), the card
+   of the same story that stands on screen now. A card out of sight (scrolled away up, down or sideways, in a tab not
+   shown, the random reel put away) or no card at all: the chat goes as the page does with no card — it sinks to 92 % in
+   the middle and fades (0.3 s), never a slide to the side that no other way out of D has. */
+const cardSeen = e => { if (!e || !e.isConnected || layer.contains(e)) return null;
+  const v = e.closest("main.view"); if (v && v.id !== "view") return null;   // (in a tab kept unseen under the open one)
+  const r = e.getBoundingClientRect(), f = appRect();
+  return r.width > 40 && r.height > 20 && r.bottom > 0 && r.top < f.height && r.right > f.left + 8 && r.left < f.left + f.width - 8 ? r : null; };
+function homeCard(sh) {
+  if (!sh) return null;
+  if (cardSeen(sh._origin)) return sh._origin;
+  const id = sh._story?.id; if (!id || !sh._origin) return null;           // (opened with no card — the reel put away: none now either)
+  for (const e of document.querySelectorAll(`[data-id="${id}"], [data-open="${id}"]`)) { const c = e.classList.contains("thumb") ? e.closest(".item") || e : e;
+    if (cardSeen(c)) return c; }
+  return null;
+}
 function chatHomeTo(sh) {
-  const o = sh?._origin && document.body.contains(sh._origin) ? sh._origin.getBoundingClientRect() : null, full = appRect(), W = full.width, H = full.height;
-  if (!o || o.width <= 40 || o.bottom <= 0 || o.top >= H) return null;
-  const k = Math.min(1, o.width / W);
-  return { to: `translate(${o.left - full.left}px, ${o.top}px) scale(${k})`, clip: `inset(0px 0px ${Math.max(0, H - o.height / k)}px 0px round ${Math.round(cornerOf(sh._origin) / k)}px)` };
+  const c = homeCard(sh), full = appRect(), W = full.width, H = full.height;
+  if (!c) return sh ? { none: true } : null;
+  const o = c.getBoundingClientRect(), k = Math.min(1, o.width / W);
+  return { card: c, sh, to: `translate(${o.left - full.left}px, ${o.top}px) scale(${k})`, clip: `inset(0px 0px ${Math.max(0, H - o.height / k)}px 0px round ${Math.round(cornerOf(c) / k)}px)` };
 }
 function chatHome(scr, home, finish) {
   scr._carry?.();
   if (!home) return false;
   scr.getAnimations().forEach(a => a.cancel());
-  scr.style.transformOrigin = "0 0";
-  scr.animate([{ transform: "translate(0px, 0px) scale(1)", clipPath: "inset(0px 0px 0px 0px round 0px)", opacity: 1 }, { opacity: 1, offset: .55 },
-    { transform: home.to, clipPath: home.clip, opacity: 0 }],
-    { duration: 300, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }).onfinish = finish;
+  const full = appRect();
+  if (home.none) {                                                    // no card in sight: as the page with no card
+    scr.style.transformOrigin = "50% 50%";
+    scr.animate([{ transform: "scale(1)", opacity: 1 }, { opacity: 1, offset: .3 }, { transform: "scale(.92)", opacity: 0 }],
+      { duration: 300, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }).onfinish = finish;
+  } else {
+    const sh = home.sh;                                               // a card found anew stays hidden under the chat until it is the chat
+    if (sh && home.card !== sh._origin && !(sh._hide || []).includes(home.card)) { home.card.style.visibility = "hidden"; (sh._hide ||= []).push(home.card); }
+    scr.style.transformOrigin = "0 0";
+    scr.animate([{ transform: "translate(0px, 0px) scale(1)", clipPath: "inset(0px 0px 0px 0px round 0px)", opacity: 1 }, { opacity: 1, offset: .55 },
+      { transform: home.to, clipPath: home.clip, opacity: 0 }],
+      { duration: 300, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }).onfinish = finish;
+  }
   setTimeout(() => scr.isConnected && finish(), 500);
   return true;
 }
