@@ -257,6 +257,30 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 @container tile (max-width: 129.9px) { .pill.ix .ix-w { display: none; } .pills { gap: 6px 4px; } .pill { padding-inline: 6px; } }   /* (#216: 6 px at the sides there, not 8 — a two-digit "12 min" beside "Thriller" / "Suspense" kept to its row; three rows of pills pushed the title into the NEW badge) */
 /* on the story page it stands in the caption line (capitals, 13 px): the pill keeps its own small letters */
 .cap small .pill.ix { font-size: 12px; letter-spacing: 0; text-transform: none; line-height: normal; padding: 4px 9px 3px; }
+/* Motion 7 (2026-12-21, chosen by Claude, Pavel may change): endings found, one dot per ending (filled = found). In the
+   page's pill: 5 px, 3 px apart, 6 px after the words. In the chat, under "Ending 1 of 4": 6 px, 6 px apart. A dot found
+   since it was last seen fills with the app's pop spring (0.42 s, from 0.3) and sends out one soft ring (2.6x, 0.6 s);
+   every ending found: the dots stand in the light purple of the pill's words. Reduced motion: just filled. */
+.edots { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; vertical-align: 1px; }
+.edots i { position: relative; width: 5px; height: 5px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(230,222,252,.55); }
+.edots i.on { background: #e6defc; box-shadow: none; }
+.edots i.fresh { animation: edotIn .42s var(--m-pop) var(--ed, .55s) both; }
+.edots i.fresh::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1px #e6defc; opacity: 0; animation: edotRing .6s var(--m-in) var(--ed, .55s); }
+@keyframes edotIn { from { scale: .3; background: transparent; box-shadow: inset 0 0 0 1px rgba(230,222,252,.55); } 40% { background: #e6defc; box-shadow: none; } to { scale: 1; background: #e6defc; box-shadow: none; } }
+@keyframes edotRing { from { opacity: .9; scale: 1; } to { opacity: 0; scale: 2.6; } }
+/* on a 320 px phone the page's caption line has no room for the words and the dots: "Interactive ·" steps aside there, as on a narrow tile (375 px and wider: all fit, checked for every interactive story in 5 languages) */
+@media (max-width: 359px) { .cap small .pill.ix:has(.edots) .ix-w { display: none; } .cap small .edots { gap: 2px; margin-left: 5px; } }
+.end .edots { justify-content: center; gap: 6px; margin: 8px 0 0; }
+.end .edots i { width: 6px; height: 6px; box-shadow: inset 0 0 0 1px rgba(170,166,196,.5); }
+.end .edots i.on { background: #9a7be0; box-shadow: none; }
+.end .edots.all i.on { background: #e6defc; }
+.end .edots i.fresh { --ed: .5s; }
+.end .edots i.fresh::after { box-shadow: 0 0 0 1px #b79cf0; }
+@keyframes edotInEnd { from { scale: .3; background: transparent; } 40% { background: #b79cf0; } to { scale: 1; } }
+.end .edots i.fresh { animation-name: edotInEnd; }
+.end .edots.all i.wave { animation: edotWave .42s var(--m-pop) both; }
+@keyframes edotWave { 50% { scale: 1.5; } }
+@media (prefers-reduced-motion: reduce) { .edots i.fresh, .edots i.fresh::after, .end .edots.all i.wave { animation: none; } }
 /* end of an interactive story: small buttons back to each turning point of the path just read */
 .foot.ended { flex-wrap: wrap; }
 .foot .cont.gone { opacity: 0; }
@@ -814,7 +838,7 @@ const LANGS = [["en", "English"], ["de", "Deutsch"], ["fr", "Français"], ["es",
 const UI = {
   en: { all: "All", horror: "Horror", thriller: "Thriller", romance: "Romance",
     fear: ["Uneasy", "Creepy", "Scary", "Terrifying", "Nightmare"],
-    top: "Choose your ending", ix: "Interactive", ends: { one: "{n} ending", other: "{n} endings" }, ai: "Some covers, voices and videos are made with AI tools.", pull: "Pull up for a random story", keep: "Keep pulling", release: "Release for a random story",
+    top: "Choose your ending", found: "{n} of {m} found", ix: "Interactive", ends: { one: "{n} ending", other: "{n} endings" }, ai: "Some covers, voices and videos are made with AI tools.", pull: "Pull up for a random story", keep: "Keep pulling", release: "Release for a random story",
     remove: "Remove", swipe: "Swipe a story left to remove it", emptyT: "It's empty in here :(", emptyS: "Hold your finger on a story",
     search: "Search", cancel: "Cancel", noScary: "No stories this scary yet", nothing: "No stories for “{q}”",
     menu: ["Subscription", "Restore Purchases", "Language", "Suggest a Story", "E-mail Support"],
@@ -825,7 +849,7 @@ const UI = {
     ending: "Ending {n} of {m}", payT: "You've used your free taps", payB: "Subscribe to keep reading", back: "Back" },
   de: { all: "Alle", horror: "Horror", thriller: "Thriller", romance: "Romantik",
     fear: ["Beklemmend", "Unheimlich", "Gruselig", "Furchtbar", "Albtraum"],
-    top: "Wähle dein Ende", ix: "Interaktiv", ends: { one: "{n} Ende", other: "{n} Enden" }, ai: "Einige Cover, Stimmen und Videos sind mit KI-Werkzeugen erstellt.", pull: "Nach oben ziehen für eine Zufallsstory", keep: "Weiterziehen", release: "Loslassen für eine Zufallsstory",
+    top: "Wähle dein Ende", found: "{n} von {m} gefunden", ix: "Interaktiv", ends: { one: "{n} Ende", other: "{n} Enden" }, ai: "Einige Cover, Stimmen und Videos sind mit KI-Werkzeugen erstellt.", pull: "Nach oben ziehen für eine Zufallsstory", keep: "Weiterziehen", release: "Loslassen für eine Zufallsstory",
     remove: "Entfernen", swipe: "Wische eine Story nach links, um sie zu entfernen", emptyT: "Hier ist es leer :(", emptyS: "Halte den Finger auf eine Story",
     search: "Suchen", cancel: "Abbrechen", noScary: "Noch keine Storys mit dieser Stufe", nothing: "Keine Storys zu „{q}“",
     menu: ["Abo", "Käufe wiederherstellen", "Sprache", "Story vorschlagen", "E-Mail-Support"],
@@ -836,7 +860,7 @@ const UI = {
     ending: "Ende {n} von {m}", payT: "Deine Gratis-Taps sind aufgebraucht", payB: "Abonnieren und weiterlesen", back: "Zurück" },
   fr: { all: "Tout", horror: "Horreur", thriller: "Thriller", romance: "Romance",
     fear: ["Troublant", "Glauque", "Effrayant", "Terrifiant", "Cauchemar"],
-    top: "Choisis ta fin", ix: "Interactive", ends: { one: "{n} fin", other: "{n} fins" }, ai: "Certaines couvertures, voix et vidéos sont créées avec des outils d’IA.", pull: "Tirez vers le haut : histoire au hasard", keep: "Continuez", release: "Relâchez : histoire au hasard",
+    top: "Choisis ta fin", found: "{n} sur {m} trouvées", ix: "Interactive", ends: { one: "{n} fin", other: "{n} fins" }, ai: "Certaines couvertures, voix et vidéos sont créées avec des outils d’IA.", pull: "Tirez vers le haut : histoire au hasard", keep: "Continuez", release: "Relâchez : histoire au hasard",
     remove: "Retirer", swipe: "Glissez une histoire vers la gauche pour la retirer", emptyT: "C'est vide ici :(", emptyS: "Gardez le doigt appuyé sur une histoire",
     search: "Rechercher", cancel: "Annuler", noScary: "Pas encore d'histoire aussi effrayante", nothing: "Aucune histoire pour « {q} »",
     menu: ["Abonnement", "Restaurer les achats", "Langue", "Proposer une histoire", "Assistance par e-mail"],
@@ -847,7 +871,7 @@ const UI = {
     ending: "Fin {n} sur {m}", payT: "Vos touches gratuites sont épuisées", payB: "Abonnez-vous pour continuer", back: "Retour" },
   es: { all: "Todo", horror: "Terror", thriller: "Suspense", romance: "Romance",
     fear: ["Inquietante", "Escalofriante", "Da miedo", "Aterrador", "Pesadilla"],
-    top: "Elige tu final", ix: "Interactiva", ends: { one: "{n} final", other: "{n} finales" }, ai: "Algunas portadas, voces y vídeos están hechos con herramientas de IA.", pull: "Desliza hacia arriba: historia al azar", keep: "Sigue deslizando", release: "Suelta: historia al azar",
+    top: "Elige tu final", found: "{n} de {m} encontrados", ix: "Interactiva", ends: { one: "{n} final", other: "{n} finales" }, ai: "Algunas portadas, voces y vídeos están hechos con herramientas de IA.", pull: "Desliza hacia arriba: historia al azar", keep: "Sigue deslizando", release: "Suelta: historia al azar",
     remove: "Quitar", swipe: "Desliza una historia a la izquierda para quitarla", emptyT: "Aquí no hay nada :(", emptyS: "Mantén el dedo sobre una historia",
     search: "Buscar", cancel: "Cancelar", noScary: "Aún no hay historias tan aterradoras", nothing: "No hay historias sobre «{q}»",
     menu: ["Suscripción", "Restaurar compras", "Idioma", "Sugerir una historia", "Soporte por correo"],
@@ -858,7 +882,7 @@ const UI = {
     ending: "Final {n} de {m}", payT: "Ya usaste tus toques gratis", payB: "Suscríbete para seguir leyendo", back: "Atrás" },
   ru: { all: "Все", horror: "Ужасы", thriller: "Триллер", romance: "Романтика",
     fear: ["Тревожно", "Жутко", "Страшно", "Ужасающе", "Кошмар"],
-    top: "Выбери концовку", ix: "Выбор", ends: { one: "{n} концовка", few: "{n} концовки", many: "{n} концовок", other: "{n} концовки" }, ai: "Некоторые обложки, голоса и видео сделаны с помощью ИИ.", pull: "Потяните вверх — случайная история", keep: "Тяните дальше", release: "Отпустите — случайная история",
+    top: "Выбери концовку", found: "найдено {n} из {m}", ix: "Выбор", ends: { one: "{n} концовка", few: "{n} концовки", many: "{n} концовок", other: "{n} концовки" }, ai: "Некоторые обложки, голоса и видео сделаны с помощью ИИ.", pull: "Потяните вверх — случайная история", keep: "Тяните дальше", release: "Отпустите — случайная история",
     remove: "Удалить", swipe: "Смахните историю влево, чтобы удалить", emptyT: "Здесь пусто :(", emptyS: "Удерживайте палец на истории",
     search: "Поиск", cancel: "Отмена", noScary: "Пока нет таких страшных историй", nothing: "Нет историй про «{q}»",
     menu: ["Подписка", "Восстановить покупки", "Язык", "Предложить историю", "Написать в поддержку"],
@@ -999,7 +1023,7 @@ const coversLater = later => { if (!later.length) return; const left = later.sli
 const COVER_RO = typeof ResizeObserver === "function" ? new ResizeObserver(es => { const H = innerHeight + 200, soon = [], later = [];
   for (const e of es) { const ims = e.target.querySelectorAll(":scope > img.cover[data-safe]"); if (!ims.length) continue;
     const far = !e.target._seen && e.target.getBoundingClientRect().top >= H; e.target._seen = true;      // (only a box new to the page can wait: a box that changed size is placed now)
-    for (const im of ims) (far ? later : soon).push(im); }
+    for (const im of ims) if (im.complete && im.naturalWidth) (far ? later : soon).push(im); }   // (BUGS 283: a cover still loading is placed by its own "load" — asked here too, it was measured twice)
   fitCovers(soon); coversLater(later); }) : null;
 function watchCover(img, now) {
   if (img._fit) return; img._fit = true;
@@ -1055,7 +1079,19 @@ function topOfWeek() {      // (the old name is kept: the slider's five stories)
    the first word steps aside and the pill reads "4 endings" (CSS @container tile). */
 const PLURAL = {}, plural = n => (PLURAL[LANG] || (PLURAL[LANG] = new Intl.PluralRules(LANG))).select(n);   // (made once per language: making one for every pill took 11 ms of a home page, #212)
 const endsText = n => { const f = (UI[LANG] && UI[LANG].ends) || UI.en.ends, k = plural(n); return (f[k] || f.other).replace("{n} ", n + "\u00a0"); };   // the number never parts from its word
-const ixPill = s => s.interactive ? `<span class="pill ix" aria-label="${esc(tr("ix") + ", " + endsText(s.endings))}"><span class="ix-w" aria-hidden="true">${tr("ix")} · </span><span aria-hidden="true">${endsText(s.endings)}</span></span>` : "";
+const ixPill = (s, dots = "") => s.interactive ? `<span class="pill ix" aria-label="${esc(tr("ix") + ", " + endsText(s.endings) + (dots ? ", " + tr("found", { n: endsFound(s).length, m: allEnds(s).length }) : ""))}"><span class="ix-w" aria-hidden="true">${tr("ix")} · </span><span aria-hidden="true">${endsText(s.endings)}</span>${dots}</span>` : "";
+/* Motion 7 (2026-12-21, chosen by Claude, Pavel may change): the endings a reader has reached are remembered, per story,
+   for good ("Start over" and "Read again" keep them) — squeal:ends = { storyId: ["part:node", …] }. They show as small
+   dots (one per ending, filled = found): in the "Interactive · 4 endings" pill on the story page (only once one is found:
+   a first-time reader sees the plain pill) and under "Ending 1 of 4" in the chat. squeal:endsSeen = { storyId: n } — how
+   many the story page has already shown, so a dot found since fills with a pop the first time the page shows it. */
+const allEnds = s => s.episodes.flatMap((e, k) => e.nodes ? Object.keys(e.nodes).filter(n => e.nodes[n].ending).map(n => k + ":" + n) : []);
+const endsFound = s => { const f = store.get("ends", {})[s.id]; return Array.isArray(f) ? f : []; };
+function endFound(s, key) { const all = store.get("ends", {}), f = Array.isArray(all[s.id]) ? all[s.id] : [];
+  if (f.includes(key)) return false; all[s.id] = [...f, key]; store.set("ends", all); return true; }
+/* the dots: fresh = keys that pop in (a new one); "all" once every ending is found */
+const endDots = (s, fresh = []) => { const f = endsFound(s), all = allEnds(s);
+  return `<span class="edots${f.length >= all.length ? " all" : ""}" aria-hidden="true">${all.map(k => `<i class="${f.includes(k) ? "on" : ""}${fresh.includes(k) ? " fresh" : ""}"></i>`).join("")}</span>`; };
 const app = document.getElementById("app");
 let tab = store.get("tab", "home"), genre = "all", query = "", toastTimer;
 const favs = () => store.get("favs", []);
@@ -1968,7 +2004,9 @@ function pullForRandom() {
     reel.classList.add("chosen");                                  // the chosen one pops forward a little
     await wait(380);
     /* another tab opened while the reel settled: no story page pops up over it (2026-11-11) */
-    if (!view.isConnected || view.id !== "view") { busy = false; ov = 0; return; }   // (another tab meanwhile: the home page may be kept, unseen, #207)
+    /* (BUGS 282, critic: the reel was left out — "Release" showing, no finger — when Home came back; now it is put away,
+       unseen, as after a pick: the kept page comes back at rest) */
+    if (!view.isConnected || view.id !== "view") { reel.classList.remove("chosen"); view.classList.remove("lift", "drop"); busy = false; ov = 0; show(d = 0); stale(); return; }   // (another tab meanwhile: the home page may be kept, unseen, #207)
     /* the page grows out of the chosen row (not out of whatever card the finger started on) */
     const row = [...strip.children].find(r => { const b = r.getBoundingClientRect(), w = reel.getBoundingClientRect(); return b.top >= w.top - 2 && b.bottom <= w.bottom + 2; });
     lastCard = row || null;
@@ -2521,11 +2559,22 @@ function favourites() {
     const card = b.closest(".row-card");
     if (card._removing) return;
     if (card._moved) { card._moved = false; return; }
-    if (card._x) return snap(card, 0);
+    if (card._x && !card._peek) return snap(card, 0);                 // (a row still peeking (Motion 7 hint) opens, as it would at rest)
+    if (card._peek) snap(card, 0);
     openTapAt(e); preview(b.dataset.open); });
   app.querySelectorAll("[data-remove]").forEach(b => b.onclick = () => removeRow(b.closest(".row-card")));
   rubberBand(app.querySelector("#view"));
   app.querySelector("#view")._canKeep = () => !cards.some(c => c._x || c._removing);   // (a row left open or on its way out: built anew, #207)
+  /* Motion 7 (2026-12-21, chosen by Claude, Pavel may change): a first-use hint, once for good. The first time Favourites
+     shows rows, the top row peeks 1.2 s in (after a still moment: whoever came to open a story has tapped by then): it slides 72 px left on the swipe's own curve (0.34 s), shows the red
+     "Remove" behind it for 0.5 s and slides home — as Mail shows its swipe. Any touch first: no peek (and it is not used
+     up). Reduced motion: no peek (the line under the list still says it). squeal:hints.swipe */
+  const first = cards[0], hints = store.get("hints", {});
+  if (first && !hints.swipe && !reduce()) { const v = app.querySelector("#view"); let touched = false;
+    v.addEventListener("pointerdown", () => { touched = true; }, { once: true, capture: true });
+    const ok = () => !touched && first.isConnected && v.id === "view" && !first._x && !first._removing && !layer.childElementCount;
+    setTimeout(() => { if (!ok()) return; store.set("hints", { ...store.get("hints", {}), swipe: 1 }); snap(first, -72); first._peek = true;
+      setTimeout(() => { first._peek = false; if (first.isConnected && !first._removing && first._x === -72 && !HSWIPE) snap(first, 0); }, 840); }, 1200); }
 }
 /* The Search list's rubber band for a whole page (Favourites, 2026-11-09): however few stories, the page (headings
    too) can be pulled down at its top or up at its end, stiffer the further you pull; let go and a critically damped
@@ -2809,6 +2858,16 @@ function search() {
   view.addEventListener("click", e => { if (eatClick) { eatClick = false; e.preventDefault(); e.stopPropagation(); } }, true);
   if (!query) { showLevel(); centreTo(fearLevel, false); }          // (#259: the list first, then the dial is centred — one layout for both, not one each)
   if (query) showSearch();
+  /* Motion 7 (2026-12-21, chosen by Claude, Pavel may change): a first-use hint, once for good. The first time Search is
+     open with the dial, its names glide 34 px to the left 1 s in (0.45 s, the "move" curve) and back (0.6 s) — the row
+     shows that it turns. Nothing is chosen, the list does not change. A touch meanwhile: the names hurry home (4x). Any
+     touch before it: no hint (not used up). Reduced motion: none. squeal:hints.dial */
+  if (!query && !store.get("hints", {}).dial && !reduce() && lv.animate) { let touched = false, anims = [];
+    const hurry = () => { touched = true; anims.forEach(a => a.playState === "running" && a.updatePlaybackRate(4)); };
+    sv.addEventListener("pointerdown", hurry, { once: true, capture: true });
+    setTimeout(() => { if (touched || !lv.isConnected || sv.id !== "view" || fear.classList.contains("gone") || layer.childElementCount) return;
+      store.set("hints", { ...store.get("hints", {}), dial: 1 });
+      anims = names.map(n => n.animate([{ translate: "0 0", easing: "cubic-bezier(.32,.72,0,1)" }, { translate: "-34px 0", offset: .43, easing: "cubic-bezier(.32,.72,0,1)" }, { translate: "0 0" }], { duration: 1050 })); }, 1000); }
 }
 
 function menu() {
@@ -3042,7 +3101,12 @@ const WAVES = `<svg class="w2" viewBox="0 0 200 10" preserveAspectRatio="none"><
    read to the end opens at its end, where "Read again" is). No percentage: the water in the parts and the bar on the
    card already show it. The button is as wide as the page and one line tall whatever the word. */
 const readWord = (s, p, k) => { const n = p.pos[k] || 0; return n > STUB && n < s.episodes[k].messages.length ? tr("cont") : tr("read"); };
-function sheetHTML(s) {
+/* the story page's dots (Motion 7): none until an ending is found; one found since the page last showed them pops in */
+function pageDots(s, dry) { const f = endsFound(s); if (!f.length) return "";
+  const seen = store.get("endsSeen", {}), n = Math.min(seen[s.id] || 0, f.length), fresh = f.slice(n);
+  if (fresh.length && !dry) { seen[s.id] = f.length; store.set("endsSeen", seen); }
+  return endDots(s, dry ? [] : fresh); }
+function sheetHTML(s, dry) {
   const pct = progress(s), total = totalOf(s), liked = favs().includes(s.id), pr = prog(s), multi = s.episodes.length > 1;
   /* the part a tap on the main button opens: the current one, or the next unfinished */
   const at = nextPart(s, pr);
@@ -3052,7 +3116,7 @@ function sheetHTML(s) {
   const readLabel = readWord(s, pr, at);
   return `<div class="scroll">
     <div class="pv-cover" data-tint="${s.id}">${cover(s)}<span class="shade"></span>
-      <div class="cap"><small>${GENRES[s.genre]}<span class="dot" aria-hidden="true"></span><span id="pv-time">${readMin(s)}</span>${s.interactive ? '<span class="dot" aria-hidden="true"></span>' + ixPill(s) : ""}</small><h1>${esc(s.title)}</h1></div></div>
+      <div class="cap"><small>${GENRES[s.genre]}<span class="dot" aria-hidden="true"></span><span id="pv-time">${readMin(s)}</span>${s.interactive ? '<span class="dot" aria-hidden="true"></span>' + ixPill(s, pageDots(s, dry)) : ""}</small><h1>${esc(s.title)}</h1></div></div>
     <div class="pv-body">
       <div class="desc-w"><p class="desc">${esc(s.description)}</p><button class="more" id="pv-more" hidden>${tr("more")}</button></div>
       ${s.author ? `<span class="by">${esc(tr("by", { a: s.author }))}</span>` : ""}
@@ -3289,7 +3353,7 @@ function preview(id, dry) {
   /* #254 (dry): the page made ahead in an idle moment, unseen, by this very code — so the phone has read all of it, and
      shaped the page's type, before the first tap. Never "the page on screen" (liveSheet skips it); taken away at once. */
   if (dry) { sheet.style.visibility = "hidden"; sheet.inert = true; sheet._closing = true; }
-  sheet.innerHTML = sheetHTML(s);
+  sheet.innerHTML = sheetHTML(s, dry);
   const pic = sheet.querySelector("img.cover"); pic?.removeAttribute("loading");
   /* #254: one layout in the tap's frame, not four. The page gets its size and the tapped card is measured before the page
      is put in (nothing is laid out for that); then everything is read from that one layout — does the page fit, where
@@ -4770,9 +4834,16 @@ function openStory(id, epIndex, opt) {
       if (calm) contGhost();                                            // "Tap to continue" fades out where it stands
       /* the title comes in once the message before it has grown (a video circle grows 210 px in 0.26 s; the title added in
          the same frame made the chat jump, BUGS #151, 2026-11-12), then rides up with the conversation */
-      const endHTML = `<div class="end"><span>${esc(s.title)}${s.episodes.length > 1 ? " · " + tr("part", { n: st.ep + 1 }) : ""}</span>${path ? `<em>${tr("ending", { n: which, m: endings.length })} · ${esc(node.ending)}</em>` : ""}</div>`;
+      /* Motion 7: the ending is remembered; reached for the first time while reading, its dot fills with a pop (and a light
+         tap of the phone); the last one found makes all the dots nod one after another */
+      const endKey = path ? st.ep + ":" + path.at(-1) : null, isNew = endKey ? endFound(s, endKey) : false, celebrate = isNew && calm;
+      const allNow = celebrate && endsFound(s).length >= allEnds(s).length;
+      const endHTML = `<div class="end"><span>${esc(s.title)}${s.episodes.length > 1 ? " · " + tr("part", { n: st.ep + 1 }) : ""}</span>${path ? `<em>${tr("ending", { n: which, m: endings.length })} · ${esc(node.ending)}</em>` : ""}${path ? endDots(s, celebrate ? [endKey] : []).replace('aria-hidden="true"', `role="img" aria-label="${esc(tr("found", { n: endsFound(s).length, m: allEnds(s).length }))}"`) : ""}</div>`;
       const lastMsg = log.lastElementChild, growing = calm && lastMsg?.offsetHeight > 120 && (!!lastMsg._grow || lastMsg.getAnimations?.().some(a => a.playState === "running"));   // only a tall one (video, voice, photo): text endings stay as they are
-      const putEnd = () => { if (!scr.isConnected || scr._leaving) return; log.insertAdjacentHTML("beforeend", endHTML); if (growing) { inflate(log.lastElementChild); if (log.scrollHeight - log.clientHeight - log.scrollTop < 140) glideDown(); } };   // (scrolled up meanwhile: left where it is)
+      const putEnd = () => { if (!scr.isConnected || scr._leaving) return; log.insertAdjacentHTML("beforeend", endHTML);
+        if (celebrate && !reduce()) { const end = log.lastElementChild;
+          setTimeout(() => { if (end.isConnected) haptic.tap(); }, 520);
+          if (allNow) [...end.querySelectorAll(".edots i:not(.fresh)")].forEach((d, k) => { d.classList.add("wave"); d.style.animationDelay = (1.0 + k * .07).toFixed(2) + "s"; }); } if (growing) { inflate(log.lastElementChild); if (log.scrollHeight - log.clientHeight - log.scrollTop < 140) glideDown(); } };   // (scrolled up meanwhile: left where it is)
       scr._endLate = growing; if (growing) setTimeout(putEnd, 270); else putEnd();
       if (calm) { endIn = true; foot.classList.add("wait"); }          // the title rides up with the conversation; the buttons wait
       wantGlide = true;

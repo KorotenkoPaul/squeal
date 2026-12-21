@@ -26,6 +26,9 @@
 //                the window whole with its cover, and the story that opens is the row it stopped on; the words under the
 //                cards change with a short rise, "Release" in white; the long pull's first frames stay short
 //   toast        (Motion 6) the same toast asked for again stays (one nod) instead of fading out and in over itself
+//   endings      (Motion 7) endings found are remembered: a new one fills its dot with a pop once, the story page shows it
+//   hints        (Motion 7) first use: the Favourites row peeks and the fear dial glides, once for good, never over a touch
+//   reel tab     (BUGS 282) a tab switch while the reel settles: Home comes back with the reel put away
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -462,6 +465,77 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     await p.evaluate(() => toast('Other')); await sleep(500);
     const n = await p.evaluate(() => [...document.querySelectorAll('.toast')].map(e => e.textContent).join());
     if (n !== 'Other') bad(name, `other words: ${n}`);
+    await done(t, name); };
+
+  /* Motion 7: endings found are remembered; a new one fills its dot with a pop (once), the page shows it next time */
+  tests['endings: a new ending fills its dot once, remembered on the story page'] = async () => { const name = 'endings';
+    const t = await open();
+    const reach = () => t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'do-not-disturb'), e = s.episodes[0];
+      const path = [e.start]; while (!e.nodes[path.at(-1)].ending) path.push(e.nodes[path.at(-1)].choices[0].next);
+      let n = 0; path.forEach((id, k) => { n += e.nodes[id].messages.length + (k ? 1 : 0); });
+      localStorage.setItem('squeal:p:do-not-disturb', JSON.stringify({ ep: 0, pos: [n - 1], path, v: s.v })); openStory('do-not-disturb', 0); return '0:' + path.at(-1); });
+    const page0 = await t.p.evaluate(() => { const d = document.createElement('div'); d.innerHTML = sheetHTML(STORIES.find(x => x.id === 'do-not-disturb'), true); return d.querySelectorAll('.edots').length; });
+    if (page0) bad(name, 'dots on the page before any ending is found');
+    const key = await reach(); await sleep(1300);
+    for (let k = 0; k < 4 && !(await t.p.evaluate(() => !!document.querySelector('.screen .end'))); k++) { await t.tapEl('.screen #foot'); await sleep(700); }
+    await sleep(200);
+    const e1 = await t.p.evaluate(() => { const d = document.querySelector('.screen .end .edots'); return d && { n: d.children.length, on: d.querySelectorAll('.on').length, fresh: d.querySelectorAll('.fresh').length, anim: [...d.querySelectorAll('.fresh')].map(i => getComputedStyle(i).animationName).join() }; });
+    const saved = await t.p.evaluate(() => JSON.parse(localStorage.getItem('squeal:ends') || '{}')['do-not-disturb'] || []);
+    if (!e1 || e1.n !== 4 || e1.on !== 1 || e1.fresh !== 1 || !/edotInEnd/.test(e1.anim)) bad(name, `the end has no fresh dot (${JSON.stringify(e1)})`);
+    if (saved.length !== 1 || saved[0] !== key) bad(name, `ending not remembered (${JSON.stringify(saved)})`);
+    /* reached again: filled, no pop */
+    await t.p.evaluate(() => document.querySelector('.screen #back').click()); await sleep(900);
+    await reach(); await sleep(1300);
+    for (let k = 0; k < 4 && !(await t.p.evaluate(() => !!document.querySelector('.screen .end'))); k++) { await t.tapEl('.screen #foot'); await sleep(700); }
+    const e2 = await t.p.evaluate(() => { const d = document.querySelector('.screen .end .edots'); return d && { on: d.querySelectorAll('.on').length, fresh: d.querySelectorAll('.fresh').length }; });
+    if (!e2 || e2.on !== 1 || e2.fresh) bad(name, `the same ending pops again (${JSON.stringify(e2)})`);
+    await t.p.evaluate(() => document.querySelector('.screen #back').click()); await sleep(900);
+    /* the page: the dot pops the first time it is shown, then just stands */
+    const pg = async () => { await t.p.evaluate(() => preview('do-not-disturb')); await sleep(900);
+      const r = await t.p.evaluate(() => { const d = document.querySelector('#layer .sheet .pill.ix .edots'); return d && { on: d.querySelectorAll('.on').length, fresh: d.querySelectorAll('.fresh').length, label: d.closest('.pill').getAttribute('aria-label') }; });
+      await t.p.evaluate(() => document.getElementById('pv-back').click()); await sleep(800); return r; };
+    const p1 = await pg(), p2 = await pg();
+    if (!p1 || p1.on !== 1 || p1.fresh !== 1 || !/1 of 4 found/.test(p1.label)) bad(name, `page dots, first time (${JSON.stringify(p1)})`);
+    if (!p2 || p2.on !== 1 || p2.fresh) bad(name, `page dots, second time (${JSON.stringify(p2)})`);
+    notes.push(`endings: end ${JSON.stringify(e1)}, page ${JSON.stringify(p1)} → ${JSON.stringify(p2)}`);
+    await done(t, name); };
+
+  /* Motion 7: first-use hints — the Favourites row peeks once, the fear dial glides once; never again, never over a touch */
+  tests['hints: favourites row peeks and the dial glides, once for good'] = async () => { const name = 'hints';
+    const t = await open({ ls: { favs: ['do-not-disturb', 'birdie'] } });
+    const peek = async () => { await t.tapEl('#tab-fav'); await t.p.evaluate(() => __watch(() => { const c = document.querySelector('.row-card'); return c ? Math.round((c.querySelector('.face').getBoundingClientRect().left - c.getBoundingClientRect().left) * 10) / 10 : 0; })); await sleep(2500); return (await t.p.evaluate(() => __stop())); };
+    const f1 = await peek(), min1 = Math.min(...f1), last1 = f1.at(-1);
+    if (min1 > -50 || Math.abs(last1) > .5) bad(name, `favourites: no peek or not back home (min ${min1}, last ${last1})`);
+    await t.tapEl('#tab-search'); await sleep(200);
+    const dial = () => t.p.evaluate(() => __watch(() => { const b = document.querySelector('#fear .lv button'); return b ? parseFloat(getComputedStyle(b).translate) || 0 : 0; }));
+    await dial(); await sleep(2400); const d1 = await t.p.evaluate(() => __stop());
+    if (Math.min(...d1) > -30 || d1.at(-1) !== 0) bad(name, `dial: no glide or not home (min ${Math.min(...d1)}, last ${d1.at(-1)})`);
+    const lvl = await t.p.evaluate(() => fearLevel);
+    if (lvl !== 3) bad(name, `the dial's glide chose a level (${lvl})`);
+    /* a jump between frames of more than 12 px would be a cut */
+    const jumps = [f1, d1].map(a => Math.max(0, ...a.slice(1).map((v, k) => Math.abs(v - a[k]))));
+    if (jumps.some(j => j > 16)) bad(name, `a jump in a hint (${jumps.join(' / ')} px a frame)`);
+    /* reload: never again (tabs built anew) */
+    await t.p.reload(); await sleep(1500);
+    const f2 = await peek(); if (Math.min(...f2) < -.5) bad(name, 'favourites peeked a second time');
+    await t.tapEl('#tab-search'); await sleep(200); await dial(); await sleep(1500); const d2 = await t.p.evaluate(() => __stop());
+    if (Math.min(...d2) < 0) bad(name, 'the dial glided a second time');
+    notes.push(`hints: row peek to ${min1} px, dial to ${Math.min(...d1).toFixed(1)} px, largest step ${jumps.map(j => j.toFixed(1)).join(' / ')} px`);
+    await done(t, name);
+    /* a touch before the hint: none, and it is kept for later */
+    const t2 = await open({ ls: { favs: ['do-not-disturb'] } }); await t2.tapEl('#tab-search'); await sleep(150); await t2.tap(t2.W / 2, t2.H * .8);
+    await sleep(1600); const h = await t2.p.evaluate(() => JSON.parse(localStorage.getItem('squeal:hints') || '{}'));
+    if (h.dial) bad(name, 'the dial hint was used up by a touch before it'); await done(t2, name); };
+
+  /* BUGS 282 (critic): a tab switch while the reel settles — on the way back to Home the reel is put away, not left out */
+  tests['reel tab: away and back mid-spin, the reel is put away'] = async () => { const name = 'reel tab';
+    const t = await open({ size: PHONES.iphoneSE }), { p } = t, x = t.W / 2;
+    await p.evaluate(() => document.getElementById('view').scrollTo(0, 1e6)); await sleep(1200);
+    const cdp = await t.ctx.newCDPSession(p), T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+    await T('touchStart', [{ x, y: t.H - 150 }]); for (let k = 1; k <= 16; k++) { await T('touchMove', [{ x, y: t.H - 150 - 220 * k / 16 }]); await sleep(16); } await sleep(100); await T('touchEnd', []);
+    await sleep(150); await t.tapEl('#tab-search'); await sleep(500); await t.tapEl('#tab-home'); await sleep(1000);
+    const st = await p.evaluate(() => ({ cls: document.querySelector('.rnd')?.className, say: document.querySelector('#pull-hint')?.textContent, tr: document.getElementById('view').style.transform }));
+    if (/\bon\b|ready/.test(st.cls || '')) bad(name, `the reel is left out after the tab came back (${JSON.stringify(st)})`);
     await done(t, name); };
 
   tests['reduce: with reduced motion each of these happens at once'] = async () => { const name = 'reduce';
