@@ -42,7 +42,8 @@
 //                nearer, lands on it, never a frame without one of them); ← shrinks the chat into the card; ← mid-flight
 //                leaves nothing behind; a swipe slides as before; reduced motion: at once
 //   ways in      (Motion 9) D from a tile, the slider, Favourites, Search and the reel: the cover flies and rounds off, the
-//                doodles wait for it to land; ← into the card (found anew after a language change), else a calm sink
+//                doodles wait for it to land; only transform and opacity move in the flight (BUGS 296: an animated corner
+//                cost Safari 320 one 66–386 ms frame); ← into the card (found anew after a language change), else a calm sink
 //   cut short    (BUGS 293) ← while the chat still opens (A and D): the doodles hold still under the leaving chat (they
 //                kept landing, Safari 320: one 130–370 ms frame); nothing is left behind
 //   part progress (Motion 8, "prog") a line by default since Motion 9 ("–" = none); A a line under the chat header, B a ring round the picture; only grows
@@ -759,12 +760,22 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
         const c = await t.p.evaluate(s => { const e = [...document.querySelectorAll(s)].find(e => { const r = e.getBoundingClientRect(); return r.width > 20 && r.top >= 0 && r.bottom < innerHeight - 90; }); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, SRC[src][0]);
         if (!c) { bad(name, `${key}: no card to tap`); await done(t, name); continue; } await t.tap(...c); }
       await sleep(1000);
-      await t.p.evaluate(() => __watch(() => { const g = document.querySelector('.carry:not(.round)'), d = document.querySelector('.carry.round'), fx = document.querySelector('.screen .wpfx');
-        return { t: performance.now(), g: g ? parseFloat(getComputedStyle(g).borderTopLeftRadius) : null, d: d ? d.getBoundingClientRect().width : null, fx: fx ? fx.children.length : 0 }; }));
-      await t.p.evaluate(() => document.querySelector('#pv-read').click()); await sleep(1300);
+      /* the round-off (BUGS 296): the cover's round cut ("iris") against the cover's diagonal — 1 and more = square
+         corners, the picture's circle ≈ 0.7 or less */
+      await t.p.evaluate(() => __watch(() => { const g = document.querySelector('.carry:not(.round)'), i = g?.querySelector('.iris'), d = document.querySelector('.carry.round'), fx = document.querySelector('.screen .wpfx');
+        const gr = g?.getBoundingClientRect(), ir = i?.getBoundingClientRect();
+        return { t: performance.now(), g: gr && ir ? ir.width / Math.hypot(gr.width, gr.height) : null, d: d ? d.getBoundingClientRect().width : null, fx: fx ? fx.children.length : 0 }; }));
+      /* (BUGS 296) what moves in the flight: only transform and opacity. An animated corner (border-radius) or clip is
+         drawn again every frame in Safari — one 66–386 ms frame at 320 px */
+      const props = await t.p.evaluate(() => { document.querySelector('#pv-read').click();
+        return new Promise(res => requestAnimationFrame(() => requestAnimationFrame(() => res([...new Set(document.getAnimations().filter(a => a.effect?.target?.closest?.('.carry, .screen .avatar'))
+          .flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))).filter(k => !['offset', 'computedOffset', 'easing', 'composite', 'transform', 'opacity'].includes(k)))]))));
+      });
+      if (props.length) bad(name, `${key}: the flight animates ${props.join(', ')} (only transform and opacity are drawn by the GPU)`);
+      await sleep(1300);
       const f = (await t.p.evaluate(() => __stop())), fl = f.filter(x => x.d != null);
       if (fl.length < 8) bad(name, `${key}: the cover did not fly (${fl.length} frames)`);
-      else { const rs = f.filter(x => x.g != null).map(x => x.g); if (!(Math.max(...rs) > 20)) bad(name, `${key}: the cover does not round off on its way (corners up to ${Math.max(...rs).toFixed(0)} px)`);
+      else { const rs = f.filter(x => x.g != null).map(x => x.g); if (!(Math.min(...rs) < .8)) bad(name, `${key}: the cover does not round off on its way (round cut down to ${(Math.min(...rs) * 100).toFixed(0)} % of its diagonal)`);
         const big = fl[0].d, first = f.find(x => x.fx > 0), at = first ? f.filter(x => x.d != null && x.t <= first.t).at(-1) : null;
         if (first && at && at.d > 38 + (big - 38) * .1) bad(name, `${key}: the doodles set off under the flight (the cover still ${at.d.toFixed(0)} of ${big.toFixed(0)} px)`); }
       await DIST[dist](t); await sleep(400);

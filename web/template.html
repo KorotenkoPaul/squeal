@@ -668,7 +668,8 @@ img.broke { display: none; }
 .avatar.pic { background: var(--tabbar); }
 .avatar.pic > .cover { border-radius: 50%; }
 .carry { position: fixed; overflow: hidden; contain: layout paint; pointer-events: none !important; will-change: transform, opacity; }
-.carry.round { border-radius: 50%; }
+.carry.round, .carry .iris { border-radius: 50%; }
+.carry .iris { position: absolute; overflow: hidden; will-change: transform; }   /* BUGS 296: the cover's round cut, only scaled */
 .carry .pv-cover { position: absolute; inset: 0; height: auto; min-height: 0; padding: 0; overflow: hidden; display: block; }
 /* Motion 8 (TEST-VARIANTS "prog"): the part's progress in the chat header. A: a 2 px line along the header's lower edge;
    B: a 2 px ring round the avatar, 2 px off its edge. Fill #7b57c9 as on the tiles; it moves 0.5 s on the "in" curve. */
@@ -5155,6 +5156,9 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
    under it; in the last 20 % the copy fades off it.
    Only transform, clip-path and opacity move; the copy is one picture, the chat moves as one layer. No cover in sight
    (scrolled away), or opened by a swipe: the chat slides in as before. Returns false when it did nothing. */
+/* the value of a CSS cubic-bezier(x1, y1, x2, y2) at time t (0–1), for keyframes that must follow a curve step by step */
+const bezier = (x1, y1, x2, y2) => { const f = (a, b, u) => 3 * a * u * (1 - u) ** 2 + 3 * b * u * u * (1 - u) + u ** 3;
+  return t => { let lo = 0, hi = 1; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (f(x1, x2, m) < t) lo = m; else hi = m; } return f(y1, y2, (lo + hi) / 2); }; };
 const CARRY_MS = 440, CARRY_WALL = 160;   // (Motion 9: the doodles set off 0.16 s later than in A — at 0.28 s, as the cover lands, not under its flight)
 function chatCarry(scr) {
   const sheet = liveSheet(), cv = sheet?.querySelector(".pv-cover"), av = scr.querySelector(".avatar");
@@ -5165,8 +5169,18 @@ function chatCarry(scr) {
   /* two copies, both only moved and faded (a clip that changes every frame repainted the filtered photo every frame in
      Safari: 90–210 ms frames at 320 px): the whole cover as it stands (g), and the round piece of it that becomes the
      picture (dot) — already round, at full size, inside g; g fades off it in the first 40 % (its words in 0.14 s) */
-  const g = document.createElement("div"); g.className = "carry"; g.setAttribute("aria-hidden", "true");
-  Object.assign(g.style, px(r)); g.appendChild(cv.cloneNode(true)); g.firstChild.removeAttribute("data-tint");
+  const g = document.createElement("div"); g.className = "carry"; g.setAttribute("aria-hidden", "true"); Object.assign(g.style, px(r));
+  /* (BUGS 296) the square → circle of Motion 9 without a moving corner: an animated border-radius made Safari redraw the
+     copy's mask, one 66–320 ms frame at 320 px. Now the whole cover sits in a fixed circle (an "iris", round from the
+     start and big enough to hold every corner of the cover in sight) that only scales down onto the picture's circle,
+     while the cover inside is scaled back up by as much — so only transforms move, and the cover's corners are cut
+     round more and more as it goes. */
+  const cx = sx + q / 2, cy = sy + q / 2, R0 = Math.ceil(Math.max(...[[0, ct], [r.width, ct], [0, r.height - cb], [r.width, r.height - cb]].map(([x, y]) => Math.hypot(x - cx, y - cy)))) + 1;
+  const iris = document.createElement("div"); iris.className = "iris";
+  Object.assign(iris.style, px({ left: cx - R0, top: cy - R0, width: 2 * R0, height: 2 * R0 }));
+  const whole = cv.cloneNode(true); whole.removeAttribute("data-tint");
+  Object.assign(whole.style, { inset: "auto", left: R0 - cx + "px", top: R0 - cy + "px", width: r.width + "px", height: r.height + "px", transformOrigin: `${cx}px ${cy}px` });
+  iris.appendChild(whole); g.appendChild(iris);
   const dot = document.createElement("div"); dot.className = "carry round"; dot.setAttribute("aria-hidden", "true");
   Object.assign(dot.style, px({ left: r.left + sx, top: r.top + sy, width: q, height: q }));
   const inner = cv.cloneNode(true); inner.removeAttribute("data-tint"); inner.querySelectorAll(".cap, .shade").forEach(n => n.remove());
@@ -5190,9 +5204,12 @@ function chatCarry(scr) {
     const to = `translate(${dx}px, ${dy}px) scale(${k})`, o2 = { duration: CARRY_MS - 16, easing: M_MOVE, fill: "forwards" };
     g.style.transformOrigin = `${sx + q / 2}px ${sy + q / 2}px`; dot.style.transformOrigin = "50% 50%";
     g.animate([{ transform: "none" }, { transform: to }], o2);
-    /* Motion 9: the square cover rounds off on its way (0 → half the circle's width, as it fades), so it turns into the
-       circle rather than handing over to it; only the corners' mask is redrawn, the photo is its own layer */
-    if (still) g.animate([{ borderRadius: "0px" }, { borderRadius: q / 2 + "px" }], { duration: CARRY_MS * .4, easing: M_MOVE, fill: "forwards" });   // (not while the page itself still grows: its photo is then cut by a moving clip, and rounding it too gave Safari 320 px one 270–315 ms frame — the critic's "← then quickly another story + Read")
+    /* Motion 9: the square cover rounds off on its way (as it fades, 40 % of the flight on the "move" curve), so it turns
+       into the circle rather than handing over to it. BUGS 296: the iris and the cover in it scale against each other
+       (12 steps of the same curve, so the cover inside stays put to a fraction of a pixel) */
+    if (still) { const e = bezier(.32, .72, 0, 1), k0 = q / (2 * R0), n = 12, fi = [], fw = [];
+      for (let i = 0; i <= n; i++) { const s0 = 1 + (k0 - 1) * e(i / n); fi.push({ offset: i / n, transform: `scale(${s0})` }); fw.push({ offset: i / n, transform: `scale(${1 / s0})` }); }
+      const o3 = { duration: CARRY_MS * .4, easing: "linear", fill: "forwards" }; iris.animate(fi, o3); whole.animate(fw, o3); }   // (not while the page itself still grows: rounding a copy whose photo the growing page still cuts gave Safari 320 px one 270–315 ms frame, BUGS 295)
     const fly = dot.animate([{ transform: "none" }, { transform: to }], o2);
     dot.animate([{ opacity: 1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: CARRY_MS - 16, easing: "linear", fill: "forwards" });   // (its own clock: on the "move" curve it faded from a third of the way)
     fly.onfinish = end; fly.oncancel = end; });
