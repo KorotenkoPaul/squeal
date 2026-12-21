@@ -32,6 +32,9 @@
 //   reel tab     (BUGS 282) a tab switch while the reel settles: Home comes back with the reel put away
 //   fast remove  (BUGS 285) Favourites rows swiped away every 0.2 s: every swipe takes its row (half of them went)
 //   reel scroll  (BUGS 286) the page scrolled up while the reel settles: no story page, the reel sinks back calmly
+//   drafts       (BUGS 288) answer A: the drafts grow in one after another while the reader taps the chat twice, holds
+//                a message, taps the panel or picks the first one at once — each is hidden only until its turn (≤ 0.45 s
+//                in the conversation), never left hidden; picked, the others go
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -52,7 +55,7 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     const xy = sel => p.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, sel);
     const tapEl = async sel => { const r = await xy(sel); if (!r) throw new Error('no ' + sel); await tap(r[0], r[1]); };
     const drag = async (x0, y0, x1, y1, n = 12) => { await T('touchStart', [{ x: x0, y: y0 }]); for (let k = 1; k <= n; k++) { await T('touchMove', [{ x: x0 + (x1 - x0) * k / n, y: y0 + (y1 - y0) * k / n }]); await sleep(16); } await T('touchEnd', []); };
-    return { ctx, p, errs, tap, tapEl, drag, xy, W: size.width, H: size.height };
+    return { ctx, p, errs, T, tap, tapEl, drag, xy, W: size.width, H: size.height };
   };
   const done = async (t, name) => { t.errs.forEach(e => bad(name, e)); await t.ctx.close(); };
   const tests = {};
@@ -598,6 +601,35 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       let jump = 0; for (let k = 1; k < f.length; k++) jump = Math.max(jump, Math.abs(f[k].v - f[k - 1].v));
       notes.push(`reel scroll ${at} ms: ${moving} frames of coming down, largest step ${jump.toFixed(0)} px`);
       if (!st.pv && (moving < 4 || jump > 40)) bad(name, `${at} ms: the reel is not put away calmly (${moving} frames of coming down, largest step ${jump.toFixed(0)} px)`);
+      await done(t, name); } };
+
+  tests['drafts: interrupted while they grow in, every draft still shows (or goes with a pick)'] = async () => { const name = 'drafts';
+    const W = PHONES.iphoneSE.width, H = PHONES.iphoneSE.height;
+    const hold = async (t, x, y, ms) => { await t.T('touchStart', [{ x, y }]); await sleep(ms); await t.T('touchEnd', []); };
+    const ways = {
+      'two taps on the chat': async t => { await t.tap(W * .87, H * .42); await sleep(150); await t.tap(W * .87, H * .42); },
+      'a held message': t => hold(t, 75, 139, 520),
+      'a tap on the panel': t => t.tap(W * .34, H - 49),
+      'the first one picked at once': async t => { for (let k = 0; k < 40; k++) { const r = await t.xy('.screen #log > .draft[data-k="0"]');
+        if (r) await t.tap(r[0], r[1]); if (await t.p.evaluate(() => !!document.querySelector('.screen #log > .draft.on') || !document.querySelector('.screen #log > .draft'))) break; await sleep(25); } },
+      'two taps, a hold, a tap (chaos seed 364)': async t => { for (let k = 0; k < 2; k++) { await t.tap(328, 281); await sleep(150); } await hold(t, 75, 139, 520); await t.tap(126, 618); } };
+    for (const [way, act] of Object.entries(ways)) { const t = await open({ size: PHONES.iphoneSE, ls: { ui: { choice: 'A' } } });
+      await t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0], ms = e.nodes[e.start].messages;
+        ms.at(-1).dur = 1;                                                  // (the voice message before the choice: 1 s of "recording", not 10)
+        localStorage.setItem('squeal:p:two-knocks', JSON.stringify({ ep: 0, pos: [ms.length - 1], path: [e.start], v: s.v })); openStory('two-knocks', 0); });
+      await sleep(1300);
+      await t.p.evaluate(() => { window.__born = {}; __watch(() => { const now = performance.now();
+        return [...document.querySelectorAll('.screen .log:not(.log-ghost) > .draft')].map(d => { const k = d.dataset.k; if (!(k in window.__born)) window.__born[k] = now;
+          return { k, at: now - window.__born[k], hid: d.style.visibility === 'hidden' }; }); }); });
+      await t.tap(W / 2, H * .4);                                           // reads the voice message: the drafts follow it
+      await t.p.waitForFunction(() => document.querySelector('.screen #log > .draft'), null, { polling: 'raf', timeout: 8000 });
+      await act(t); await sleep(1600);
+      const f = await t.p.evaluate(() => __stop()), end = await t.p.evaluate(() => [...document.querySelectorAll('.screen .log:not(.log-ghost) > .draft')].map(d => ({ k: d.dataset.k, hid: d.style.visibility === 'hidden', on: d.classList.contains('on') })));
+      const long = f.flat().filter(d => d.hid && d.at > 450); if (long.length) bad(name, `${way}: draft ${long[0].k + 1} hidden in the conversation for ${long.at(-1).at.toFixed(0)} ms`);
+      const hid = end.filter(d => d.hid); if (hid.length) bad(name, `${way}: ${hid.length} draft(s) left hidden (${end.length} in the chat)`);
+      const picked = await t.p.evaluate(() => { const e = STORIES.find(x => x.id === 'two-knocks').episodes[0]; return [...document.querySelectorAll('.screen #log > .msg.me')].some(m => m.textContent === e.nodes[e.start].choices[0].text); });
+      if (way.includes('picked') ? !picked || end.length : end.length !== 2) bad(name, `${way}: ${end.length} draft(s) in the chat${way.includes('picked') ? `, the answer sent: ${picked}` : ', 2 expected'}`);
+      notes.push(`drafts, ${way}: hidden at most ${Math.max(0, ...f.flat().filter(d => d.hid).map(d => d.at)).toFixed(0)} ms`);
       await done(t, name); } };
 
   tests['reduce: with reduced motion each of these happens at once'] = async () => { const name = 'reduce';
