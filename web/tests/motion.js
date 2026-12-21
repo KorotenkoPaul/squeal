@@ -47,6 +47,15 @@
 //   cut short    (BUGS 293) ← while the chat still opens (A and D): the doodles hold still under the leaving chat (they
 //                kept landing, Safari 320: one 130–370 ms frame); nothing is left behind
 //   part progress (Motion 8, "prog") a line by default since Motion 9 ("–" = none); A a line under the chat header, B a ring round the picture; only grows
+//   depth        (Motion 10) the screen under a story page dims (30 %) as the page grows and lights up as it goes — ✕, a
+//                swipe (with the finger), ← from the chat (A and D); only its opacity moves; nothing open: none
+//   catch        (Motion 10) the chat's edge swipe can be caught: let go short, it slides back — a finger on it holds it
+//                where it is (no jump) and it follows on; a quick flick slides it away faster than a slow drag
+//   pull         (Motion 10, "pull" A) the story page dragged down shrinks with the finger (the point held stays under it)
+//                and flies home into its card; short of the way it springs back; "–" slides off as before
+//   typing       (Motion 10) the typing dots: 1.35 s beat, 0.17 s apart, rest at first while the bubble arrives
+//   launch       (Motion 10) the first paint: the home page's top and its first cards come up in order, row by row;
+//                only transform/opacity; then nothing is left marked; reduced motion: the fade only
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -850,6 +859,123 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     const tp = await t.p.evaluate(() => [getComputedStyle(document.getElementById('s-cancel')).transitionProperty, getComputedStyle(document.getElementById('fear')).transform]);
     if (tp[0] !== 'opacity' || tp[1] !== 'none') bad(name, `Search still slides under reduced motion (${tp.join(' / ')})`);
     await done(t, name); };
+
+
+  /* ---- Motion 10 ---- */
+  const dep = () => { const d = document.getElementById('depth'); return d ? +getComputedStyle(d).opacity : 0; };
+  tests['depth: the screen under a story page dims as it grows, lights up as it goes (✕, swipe, ←)'] = async () => { const name = 'depth';
+    for (const open_ of ['A', 'D']) { const t = await open({ ls: { ui: { open: open_ } } }), { p } = t;
+      await p.evaluate(dep => { window.__dep = new Function('return (' + dep + ')()'); }, dep.toString());
+      await p.evaluate(() => __watch(() => __dep())); await t.tapEl('.grid .tile'); await sleep(700);
+      let f = await p.evaluate(() => __stop()), mid = f.filter(o => o > .02 && o < .28).length;
+      if (Math.abs(f.at(-1) - .3) > .01) bad(name, `${open_}: under the open page the shade is ${f.at(-1)} (0.3 expected)`);
+      if (mid < 3) bad(name, `${open_}: the shade comes at once (${mid} frames between)`);
+      for (let k = 1; k < f.length; k++) if (f[k] < f[k - 1] - .01) { bad(name, `${open_}: the shade goes back while the page opens`); break; }
+      /* the animations on it: opacity only */
+      const props = await p.evaluate(() => [...new Set((document.getElementById('depth')?.getAnimations() || []).flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => !['offset', 'easing', 'composite', 'computedOffset'].includes(k)).join());
+      if (props && props !== 'opacity') bad(name, `the shade animates ${props}`);
+      await p.evaluate(() => __watch(() => __dep())); await t.tapEl('#pv-back'); await sleep(600);
+      f = await p.evaluate(() => __stop()); mid = f.filter(o => o > .02 && o < .28).length;
+      if (f.at(-1) > .005 || mid < 3) bad(name, `${open_}: ✕ — the shade ends at ${f.at(-1)}, ${mid} frames between`);
+      /* a sideways swipe on the page: the shade follows the finger */
+      await t.tapEl('.grid .tile'); await sleep(800);
+      await t.T('touchStart', [{ x: 60, y: t.H * .5 }]); for (let k = 1; k <= 6; k++) { await t.T('touchMove', [{ x: 60 + k * 15, y: t.H * .5 }]); await sleep(16); }
+      await sleep(60); const held = await p.evaluate(() => __dep()); await sleep(150); await t.T('touchEnd', []); await sleep(500);
+      if (!(held > .1 && held < .27)) bad(name, `${open_}: a page swiped half way: the shade is ${held.toFixed(3)} (between 0.1 and 0.27 expected)`);
+      if (Math.abs(await p.evaluate(() => __dep()) - .3) > .01) bad(name, `${open_}: the swipe called off: the shade is not back to 0.3`);
+      /* Read, then ←: lights up with the chat going */
+      await t.tapEl('#pv-read'); await sleep(900);
+      await p.evaluate(() => __watch(() => __dep())); await t.tapEl('#back'); await sleep(700);
+      f = await p.evaluate(() => __stop()); mid = f.filter(o => o > .02 && o < .28).length;
+      if (f.at(-1) > .005 || mid < 3) bad(name, `${open_}: ← from the chat — the shade ends at ${f.at(-1)}, ${mid} frames between`);
+      /* whatever empties the layer, no shade is left */
+      await t.tapEl('.grid .tile'); await sleep(700); await p.evaluate(() => document.querySelectorAll('#layer > *').forEach(e => e.remove())); await sleep(300);
+      if (await p.evaluate(() => __dep()) > .005) bad(name, `${open_}: the page taken away, the shade stays`);
+      await done(t, name); } };
+
+  tests['catch: the chat let go mid-swipe can be caught where it is; a flick goes faster'] = async () => { const name = 'catch';
+    const t = await open(), { p } = t; await t.tapEl('.grid .tile'); await sleep(800); await t.tapEl('#pv-read'); await sleep(1100);
+    const sx = () => p.evaluate(() => { const s = document.querySelector('#layer .screen'); return s ? s.getBoundingClientRect().left : null; });
+    /* drag 120 px, stop, let go (slides back), catch it 70 ms later */
+    await t.T('touchStart', [{ x: 6, y: t.H * .55 }]); for (let k = 1; k <= 10; k++) { await t.T('touchMove', [{ x: 6 + k * 12, y: t.H * .55 }]); await sleep(16); }
+    await sleep(160); await t.T('touchEnd', []);
+    await p.evaluate(() => __watch(() => { const s = document.querySelector('#layer .screen'); return s ? s.getBoundingClientRect().left : null; }));
+    await sleep(70); const at = await sx();
+    await t.T('touchStart', [{ x: at + 60, y: t.H * .5 }]); await sleep(120);
+    const heldA = await sx(); await sleep(100); const heldB = await sx();
+    if (!(at > 20)) bad(name, `the chat had already slid back (${at})`);
+    else { if (Math.abs(heldB - heldA) > 2) bad(name, `caught, the chat keeps moving (${heldA.toFixed(0)} → ${heldB.toFixed(0)})`);
+      if (heldA > at + 2 || heldA < 4) bad(name, `caught at ${at.toFixed(0)} px, it stands at ${heldA.toFixed(0)} (it went on sliding)`); }
+    for (let k = 1; k <= 6; k++) { await t.T('touchMove', [{ x: at + 60 + k * 5, y: t.H * .5 }]); await sleep(16); }
+    await sleep(40); const moved = await sx(); if (Math.abs(moved - (heldA + 30)) > 6) bad(name, `after the catch the chat does not follow the finger (${heldA.toFixed(0)} + 30 → ${moved.toFixed(0)})`);
+    await sleep(150); await t.T('touchEnd', []); await sleep(500);
+    const f = (await p.evaluate(() => __stop())).filter(x => x != null);
+    for (let k = 2; k < f.length; k++) if (Math.abs(f[k] - f[k - 1]) > 40) { bad(name, `the chat jumps ${Math.round(f[k] - f[k - 1])} px in one frame`); break; }
+    if (Math.abs(await sx()) > 1) bad(name, 'the chat did not settle back');
+    /* a quick flick: away in less time than a slow drag past the line */
+    const dur = async (fast) => { await t.T('touchStart', [{ x: 6, y: t.H * .55 }]);
+      for (let k = 1; k <= (fast ? 3 : 14); k++) { await t.T('touchMove', [{ x: 6 + k * (fast ? 70 : 16), y: t.H * .55 }]); await sleep(fast ? 8 : 16); }
+      if (!fast) await sleep(160); await t.T('touchEnd', []); await sleep(20);
+      const ms = await p.evaluate(() => { const s = document.querySelector('#layer .screen'); return s ? parseFloat(s.style.transition.split(' ')[1]) : null; });
+      await sleep(600); return ms; };
+    const slow = await dur(false); await t.tapEl('.grid .tile'); await sleep(800); await t.tapEl('#pv-read'); await sleep(1100); const fast = await dur(true);
+    if (!(slow >= 290) || !(fast < slow - 30 && fast >= 160)) bad(name, `slide away: slow ${slow} ms, flick ${fast} ms (≈300, and a flick quicker, ≥ 160)`);
+    if (await p.evaluate(() => document.querySelectorAll('#layer > *').length)) bad(name, 'something is left in the layer');
+    await done(t, name); };
+
+  tests['pull: (A) the page dragged down shrinks with the finger and flies home into its card; "–" slides as before'] = async () => { const name = 'pull';
+    for (const v of ['A', '0']) { const t = await open({ ls: { ui: { pull: v } } }), { p } = t;
+      const card = await p.evaluate(() => { const e = document.querySelector('.grid .tile'); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; });
+      await t.tap(card.x, card.y); await sleep(900);
+      await p.evaluate(() => __watch(() => { const s = document.querySelector('#layer .sheet'); if (!s) return null; const r = s.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width }; }));
+      const x0 = t.W * .5, y0 = t.H * .35; await t.T('touchStart', [{ x: x0, y: y0 }]);
+      for (let k = 1; k <= 14; k++) { await t.T('touchMove', [{ x: x0, y: y0 + k * 22 }]); await sleep(16); } await sleep(40);
+      const held = await p.evaluate(([x0, y0]) => { const s = document.querySelector('#layer .sheet'), r = s.getBoundingClientRect(), k = r.width / s.offsetWidth;
+        return { k, gy: r.top + k * (y0 - 0) }; }, [x0, y0]);
+      if (v === 'A') { if (!(held.k < .96 && held.k > .8)) bad(name, `A: the page dragged 308 px is at ${(held.k * 100).toFixed(0)} % (80–96 expected)`);
+        if (Math.abs(held.gy - (y0 + 308)) > 8) bad(name, `A: the point held is ${Math.round(held.gy - y0 - 308)} px from the finger`); }
+      else if (Math.abs(held.k - 1) > .001) bad(name, `–: the page shrinks (${held.k})`);
+      await t.T('touchEnd', []); await sleep(650);
+      const f = (await p.evaluate(() => __stop())).filter(Boolean);
+      const last = f.at(-1), gone = await p.evaluate(() => document.querySelectorAll('#layer .sheet').length);
+      if (gone) bad(name, `${v}: the page is still there`);
+      if (v === 'A') for (let k = 1; k < f.length; k++) if (Math.hypot(f[k].x - f[k - 1].x, f[k].y - f[k - 1].y) > 90) { bad(name, `${v}: the page jumps ${Math.round(Math.hypot(f[k].x - f[k - 1].x, f[k].y - f[k - 1].y))} px in one frame`); break; }
+      if (v === 'A' && (last.w > card.w * 1.4 || Math.abs(last.x + last.w / 2 - card.x) > 40)) bad(name, `A: it does not fly into the card (ends ${Math.round(last.w)} px wide at x ${Math.round(last.x + last.w / 2)}; card ${Math.round(card.w)} at ${Math.round(card.x)})`);
+      /* short of the way: back to its place, square again */
+      await t.tap(card.x, card.y); await sleep(900);
+      await t.T('touchStart', [{ x: x0, y: y0 }]); for (let k = 1; k <= 4; k++) { await t.T('touchMove', [{ x: x0, y: y0 + k * 18 }]); await sleep(16); } await sleep(160); await t.T('touchEnd', []); await sleep(600);
+      const st = await p.evaluate(() => { const s = document.querySelector('#layer .sheet'); return s ? { w: s.getBoundingClientRect().width, t: s.style.transform, c: s.style.clipPath, d: +getComputedStyle(document.getElementById('depth')).opacity } : null; });
+      if (!st || Math.abs(st.w - t.W) > 1 || st.t || st.c) bad(name, `${v}: called off, the page is not back (${JSON.stringify(st)})`);
+      else if (Math.abs(st.d - .3) > .01) bad(name, `${v}: called off, the shade is ${st.d}`);
+      await done(t, name); } };
+
+  tests['typing: the dots rest while the bubble arrives, then a 1.35 s wave, 0.17 s apart'] = async () => { const name = 'typing';
+    const t = await open(), { p } = t; await p.evaluate(() => openStory('grave', 0)); await sleep(1200);
+    await p.evaluate(() => __watch(() => { const d = [...document.querySelectorAll('#layer .typing:not(.rec) i')]; if (!d.length) return null;
+      return d.map(i => { const a = i.getAnimations()[0]; return a ? { ms: a.effect.getTiming().duration, dl: a.effect.getTiming().delay, ct: a.currentTime, y: i.getBoundingClientRect().top } : null; }); }));
+    for (let k = 0; k < 4; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(500); }
+    const f = (await p.evaluate(() => __stop())).filter(x => x && x[0]);
+    if (!f.length) { bad(name, 'no typing bubble seen'); return done(t, name); }
+    const a = f[0]; if (a[0].ms !== 1350 || a.map(x => Math.round(x.dl)).join() !== '240,410,580') bad(name, `beat ${a[0].ms} ms, delays ${a.map(x => x.dl).join()} (1350; 240, 410, 580 expected)`);
+    await done(t, name); };
+
+  tests['launch: the home page comes up in order, row by row (only transform and opacity); reduced motion: the fade only'] = async () => { const name = 'launch';
+    for (const reduce of [false, true]) { const ctx = await phone(b, PHONES.iphone16, reduce ? { reducedMotion: 'reduce' } : {}), p = await ctx.newPage(), errs = watch(p);
+      await ctx.addInitScript(() => { window.__f = []; const g = () => { const v = document.getElementById('view'); if (v) { const o = e => e ? +getComputedStyle(e).opacity : null, y = e => e ? e.getBoundingClientRect().top : null;
+          const ts = v.querySelectorAll('#grid > .tile'); window.__f.push({ app: o(document.getElementById('app') || document.querySelector('.app')), sl: o(v.querySelector('.slider')), t0: o(ts[0]), t4: o(ts[4]), y0: y(ts[0]), rv: document.querySelector('.app').classList.contains('reveal'),
+            props: [...new Set(document.getAnimations().filter(a => a.animationName === 'revealIn').flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => !['offset', 'easing', 'composite', 'computedOffset'].includes(k)).join() }); }
+        if (window.__f.length < 400) requestAnimationFrame(g); }; requestAnimationFrame(g); });
+      await p.goto(url); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('squeal:lang', '"en"'); }); await p.reload(); await sleep(2600);
+      const f = await p.evaluate(() => window.__f), on = f.filter(x => x.rv);
+      if (!reduce) { if (on.length < 5) bad(name, `the reveal ran ${on.length} frames`);
+        const k = on.findIndex(x => x.t4 > .05), j = on.findIndex(x => x.t0 > .05), q = on.findIndex(x => x.sl > .05 && x.app > .05);
+        if (!(j >= 0 && k > j)) bad(name, `the third row did not come after the first (first row from frame ${j}, third ${k})`);
+        const props = [...new Set(on.map(x => x.props).filter(Boolean))].join();
+        if (props && props.split(',').some(x => !['opacity', 'transform'].includes(x))) bad(name, `the reveal animates ${props}`); }
+      else if (on.some(x => x.props)) bad(name, 'reduced motion: the home page still moves at launch');
+      const end = await p.evaluate(() => ({ rv: document.querySelector('.app').classList.contains('reveal'), m: document.querySelectorAll('.tile.rv').length }));
+      if (end.rv || end.m) bad(name, `after the launch: ${JSON.stringify(end)}`);
+      errs.forEach(e => bad(name, e)); await ctx.close(); } };
 
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }

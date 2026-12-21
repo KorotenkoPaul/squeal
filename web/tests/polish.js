@@ -225,7 +225,7 @@ const fails = [], notes = [];
     await done(t, name); });
 
   /* ---------- P6: typing dots ---------- */
-  for (const rm of [false, true]) test(`typing: the dots ${rm ? 'only brighten (reduce motion)' : 'wave 3 px, 1.2 s, 0.15 s apart'}; the bubble never changes size`, async () => {
+  for (const rm of [false, true]) test(`typing: the dots ${rm ? 'only brighten (reduce motion)' : 'wave 2.5 px, 1.35 s, 0.17 s apart, after the bubble has arrived (Motion 10)'}; the bubble never changes size`, async () => {
     const name = 'typing' + (rm ? ' reduce' : ''), t = await open(rm ? { extra: { reducedMotion: 'reduce' } } : {});
     await t.p.evaluate(() => openStory('nobodys-home', 0)); await sleep(1500);
     for (let i = 0; i < 8 && !(await t.p.$('.screen .typing:not(.rec)')); i++) { await t.p.tap('.screen #foot'); await sleep(120); }
@@ -236,7 +236,7 @@ const fails = [], notes = [];
         for (const d of dots) { const y = new DOMMatrix(getComputedStyle(d).transform).f; lo = Math.min(lo, y); hi = Math.max(hi, y); } }
       return { ...out, sizes: hs.size, list: [...hs], rise: hi - lo, ms: performance.now() - t0 }; });
     if (!r) { bad(name, 'no typing bubble appeared'); return done(t, name); }
-    if (r.name !== (rm ? 'dotGlow' : 'dotWave') || r.dur !== '1.2s' || r.delays !== '0s 0.15s 0.3s') bad(name, `animation ${r.name} ${r.dur} ${r.delays}`);
+    if (r.name !== (rm ? 'dotGlow' : 'dotWave') || r.dur !== '1.35s' || r.delays !== '0.24s 0.41s 0.58s') bad(name, `animation ${r.name} ${r.dur} ${r.delays}`);
     if (r.sizes > 1) bad(name, `the bubble changed size while typing (${[...r.list].join(' | ')})`);
     if (!rm && (r.rise < 2 || r.rise > 3.5)) bad(name, `the dots rose ${r.rise.toFixed(1)} px (3 expected)`);
     if (rm && r.rise > .1) bad(name, `the dots move under reduce motion (${r.rise.toFixed(1)} px)`);

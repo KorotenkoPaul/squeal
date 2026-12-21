@@ -51,6 +51,17 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .app > main.view { grid-area: 1 / 1; min-height: 0; will-change: opacity; z-index: 2; } .app > nav.tabs { grid-area: 2 / 1; }
 /* the first launch shows the app once its fonts are in (at most 1.5 s), fading in, so nothing jumps when they arrive (2026-11-11) */
 .app.boot { opacity: 0; pointer-events: none; } .app.shown { transition: opacity .25s ease-out; }
+/* Motion 10 (2026-12-21, chosen by Claude, Pavel may change): the launch is a short reveal, not one flat fade — the app
+   fades in (0.25 s) while the home page's parts come up 10 px into place one after another (label and slider, the dots,
+   the genres, then the cards row by row, 40 ms apart, at most 0.24 s late), 0.46 s each on the "arrive" curve; the tab bar
+   is simply there. Only transform and opacity; once played the class goes. Reduced motion: the fade only. */
+@keyframes revealIn { from { opacity: 0; transform: translateY(10px); } }
+.app.reveal .view > :is(.label, .slider, .dots, .chips), .app.reveal .grid > .tile.rv { animation: revealIn .46s var(--m-in) both; animation-delay: var(--rd, 0s); }
+@media (prefers-reduced-motion: reduce) { .app.reveal .view > *, .app.reveal .grid > .tile { animation: none !important; } }
+/* Motion 10: depth — the screen under an open story page is dimmed a little (30 %), so the page comes forward as it grows
+   and the home page lights up again as it goes (or follows the finger of a swipe back). One fixed sheet of shade between
+   the app and the pages; only its opacity changes. */
+#depth { position: fixed; inset: 0; z-index: 19; background: #07060e; opacity: 0; pointer-events: none !important; will-change: opacity; }
 .view { flex: 1; overflow-y: auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); padding-block: 18px 24px; display: flex; flex-direction: column; gap: 14px; overscroll-behavior-y: contain; }
 .label { color: var(--muted); font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin-top: 6px; }
 
@@ -762,10 +773,16 @@ img.broke { display: none; }
 /* typing dots (polish 2026-12-17, P6): a gentle wave instead of a flat blink — each dot rises 3 px and brightens
    (0.4 → 1) and settles back, 1.2 s, the next one 0.15 s later; the bubble itself (size, corner, its turning into
    the message) is untouched. Reduce motion: the brightening only. */
-.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: dotWave 1.2s ease-in-out infinite; }
-.typing i:nth-child(2) { animation-delay: .15s } .typing i:nth-child(3) { animation-delay: .3s }
-@keyframes dotWave { 0%, 60%, 100% { transform: none; opacity: .4; } 30% { transform: translateY(-3px); opacity: 1; } }
-@keyframes dotGlow { 0%, 60%, 100% { opacity: .4; } 30% { opacity: 1; } }
+/* Motion 10 (2026-12-21, chosen by Claude, Pavel may change): a more natural rhythm. The bubble first arrives (0.24 s,
+   dots at rest), then the wave starts; one beat is 1.35 s — the three dots go up one after another, evenly (0.17 s apart),
+   each 2.5 px and a touch bigger (1.1), and fall back softly; then all three rest together for about half a beat, as
+   iMessage / Telegram do (was 1.2 s with no breath between waves, the dots 0.15 s apart, rising with a hard turn). */
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); opacity: .4; animation: dotWave 1.35s infinite .24s both; }
+.typing i:nth-child(2) { animation-delay: .41s } .typing i:nth-child(3) { animation-delay: .58s }
+@keyframes dotWave { 0% { transform: none; opacity: .4; animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  20% { transform: translateY(-2.5px) scale(1.1); opacity: 1; animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  44%, 100% { transform: none; opacity: .4; } }
+@keyframes dotGlow { 0% { opacity: .4; animation-timing-function: cubic-bezier(.45,0,.55,1); } 20% { opacity: 1; animation-timing-function: cubic-bezier(.45,0,.55,1); } 44%, 100% { opacity: .4; } }
 .typing.rec { align-items: center; gap: 8px; padding: 9px 14px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .typing.rec svg { width: 18px; height: 18px; fill: currentColor; color: var(--red); animation: blink 1.2s infinite; }
 .typing.rec.sending svg { animation: none; color: var(--muted); }
@@ -2957,12 +2974,12 @@ function menu() {
     <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>
     <div class="ui-test" id="ui-test"><!-- TEST-VARIANTS: temporary, for the owner to compare; remove with everything marked TEST-VARIANTS -->
       <span class="ui-h" data-w="0"></span>
-      ${["choice", "open", "prog"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
+      ${["choice", "open", "prog", "pull"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
     </div>
     <p class="m-about" id="m-about"></p>`);
   /* TEST-VARIANTS: "Design test" — two rows of A / B / C (2026-12-19) */
-  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression"],
-    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части"] };
+  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas"],
+    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз"] };
   const uiWords = () => app.querySelectorAll("#ui-test [data-w]").forEach(x => { x.textContent = (UI_W[LANG] || UI_W.en)[+x.dataset.w];
     if (x.dataset.w !== "0") x.nextElementSibling.setAttribute("aria-label", x.textContent); });
   uiWords();
@@ -3072,8 +3089,8 @@ const reduce = () => REDUCE_MQ.matches;
    A saved look from before (no "v") was written whole by the Menu — every row at once, whichever one was tapped — so an
    "A" opening or an "off" progress in it may be nothing but the old default: those take the new ones. Any other letter
    was picked on purpose and is kept. (A save without the "choice" row was not made by the Menu: kept as it is.) */
-const UI_DEFAULT = { choice: "A", open: "D", prog: "A" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
-const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"] };
+const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
+const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"] };   /* (Motion 10: "pull" — see the story page's swipe down) */
 const uiVar = () => { const v = store.get("ui", {}) || {}, out = {}, old = v.v !== UI_V && "choice" in v;
   for (const k in UI_OPTS) out[k] = UI_OPTS[k].includes(v[k]) && !(old && UI_OLD[k] === v[k]) ? v[k] : UI_DEFAULT[k];
   return out; };
@@ -3453,6 +3470,7 @@ function preview(id, dry) {
     const away = sheet.animate && !reduce() ? sheetShape(sheet) : null, place = coverNow(pic);
     wire(sheet, s, true); place?.();
     sheetMove(sheet, true, null, away);                               // it grows out of the tapped card
+    if (!dry) depth(DEPTH, away ? 380 : 0);                           // Motion 10: what is under it steps back
     if (dry) { void sheet.offsetHeight; sheet.getAnimations?.({ subtree: true }).forEach(a => a.cancel()); sheet._wired?.abort(); sheet.remove(); }
     return; }
   wire(sheet, s);
@@ -3486,6 +3504,24 @@ function sheetShape(sheet) {
    row with no corners of its own (Search, the reel) keeps the 16 px it had. */
 const cornerOf = el => { const r = el ? parseFloat(getComputedStyle(el).borderTopLeftRadius) : 0; return r > 0 ? r : 16; };
 const SHEET_REST = { transform: "translate(0px, 0px) scale(1)", clipPath: "inset(0px 0px 0px 0px round 0px)", opacity: 1 };
+/* Motion 10 (2026-12-21, chosen by Claude, Pavel may change): depth. What lies under an open story page (the home page,
+   a list) is dimmed by DEPTH (30 %): it darkens as the page grows (0.38 s, as the page) and lightens as the page or the
+   chat over it goes (with them: 0.3 s, or under the finger of a swipe). One fixed shade between the app and #layer, only
+   its opacity moves. depth(to, ms) goes from wherever it stands now (read from its own animation, never from a style,
+   so nothing in the app is styled for it); ms 0 = at once (a finger). Nothing open in #layer: it is off (a watcher). */
+const DEPTH = .3;
+function depth(to, ms = 0, easing = M_MOVE) {
+  let d = document.getElementById("depth");
+  if (!d) { if (!to) return; d = document.createElement("div"); d.id = "depth"; d.setAttribute("aria-hidden", "true"); document.body.appendChild(d); }
+  const a = d._a; let from = d._v || 0;
+  if (a && a.playState === "running") { const pr = a.effect.getComputedTiming().progress; if (pr != null) from = a._f + (a._t - a._f) * pr; }
+  if (a) { a.cancel(); d._a = null; }
+  d._v = to; d.style.opacity = to;
+  if (ms > 0 && !reduce() && Math.abs(from - to) > .004 && d.animate) { const n = d._a = d.animate([{ opacity: from }, { opacity: to }], { duration: ms, easing }); n._f = from; n._t = to;
+    n.onfinish = () => { if (d._a === n) d._a = null; }; }
+}
+const depthNow = () => { const d = document.getElementById("depth"); return d ? d._v || 0 : 0; };
+new MutationObserver(() => { if (depthNow() && !layer.querySelector(":scope > .sheet:not([inert]), :scope > .screen")) depth(0, 160); }).observe(layer, { childList: true });
 function sheetMove(sheet, opening, done, shape) {
   if (!sheet.animate || reduce()) { done?.(); return null; }
   sheet.style.transformOrigin = "0 0";
@@ -3493,6 +3529,8 @@ function sheetMove(sheet, opening, done, shape) {
   let from = opening ? away : SHEET_REST;
   if (!opening && sheet._anim) {                                   // still opening: it turns back from where it stands
     const cs = getComputedStyle(sheet); from = { transform: cs.transform, clipPath: cs.clipPath, opacity: cs.opacity }; }
+  else if (!opening && sheet._dragFrom) from = sheet._dragFrom;    // Motion 10 (pull A): from under the finger
+  sheet._dragFrom = null;
   sheet._anim?.cancel();
   const a = sheet._anim = sheet.animate([from, { opacity: 1, offset: opening ? .3 : .55 }, opening ? SHEET_REST : away],
     { duration: opening ? 380 : 300, easing: opening ? M_MOVE : "cubic-bezier(.4,0,.6,1)", fill: opening ? "none" : "forwards" });
@@ -3534,6 +3572,7 @@ function closeSheet(sheet, now) {
   /* ✕: it goes the way it came (after a swipe, or under a chat, the page is already out of sight and simply goes) */
   if (!now && !CARD_MORPH && sheet.animate && !reduce() && sheet.style.visibility !== "hidden") {
     sheet.style.pointerEvents = "none"; sheet.getAnimations({ subtree: true }).forEach(a => { if (a !== sheet._anim) a.finish(); });
+    if (!liveSheet()) depth(0, 300, "cubic-bezier(.4,0,.6,1)");      // Motion 10: the page under lights up as the page goes
     let gone = false; sheetMove(sheet, false, () => { if (!gone) { gone = true; finish(); } }); return; }
   sheet._anim?.cancel();
   sheet.getAnimations({ subtree: true }).forEach(a => a.finish());
@@ -3780,7 +3819,12 @@ function wire(sheet, s, fitted) {
   /* Two swipes close the page (besides the cross): left to right (anywhere, mostly sideways), and down
      (when the page is scrolled to its top). The page follows the finger; let go past a third of the way,
      or with a quick flick, and it slides off that way; otherwise it settles back. */
-  let x0 = null, y0 = 0, dx = 0, dy = 0, axis = null, v = 0, lastP = 0, lastT = 0;
+  /* Motion 10 (TEST-VARIANTS "pull", chosen by Claude, Pavel may change). "–" (the default): the page slides off the way
+     it is swiped, as before. A: a swipe down picks the page up — it shrinks with the finger (to 75 % at a full screen's
+     pull, about the point held, which stays under the finger), its corners round to 24 px (on a phone that is inside the
+     screen's own corners), and let go it flies home into the card it grew from (as ✕ does), or sinks when no card is in
+     sight; not far enough: it springs back. In both the screen under it lightens with the finger (depth). */
+  let x0 = null, y0 = 0, dx = 0, dy = 0, axis = null, v = 0, lastP = 0, lastT = 0, lift = null, liftT = 0;
   /* a touch that starts on any button never swipes the page away */
   sheet._swiping = () => x0 != null && !!axis;                       // a reset's redraw waits until a swipe under way ends (2026-11-11)
   /* #290: a new touch first ends a swipe whose end never came (its finger lifted over something taken out of the page,
@@ -3800,11 +3844,18 @@ function wire(sheet, s, fitted) {
       else { x0 = null; return; }                                            // scrolling: not ours
       if (axis.startsWith("open")) { if (e.cancelable) e.preventDefault(); x0 = null; OPEN_FROM = axis === "open-y" ? "bottom" : "right"; OPEN_SWIPE = true; try { read.onclick(); } finally { OPEN_FROM = "right"; OPEN_SWIPE = false; } return; }
       sheet.style.transition = "none"; lastP = axis === "x" ? x : y; if (axis === "x") HSWIPE = true;
+      clearTimeout(liftT); lift = null; sheet._sz = 0;
+      if (axis === "y" && uiVar().pull === "A" && !reduce()) { const r = sheet.getBoundingClientRect();
+        lift = { gx: x0 - r.left, gy: y0 - r.top, H: r.height }; sheet.style.transformOrigin = "0 0"; sheet.style.clipPath = "inset(0px 0px 0px 0px round 24px)"; }
     }
     if (e.cancelable) e.preventDefault();
     const p = axis === "x" ? x : y, now = e?.timeStamp || performance.now(); v = .7 * v + .3 * (p - lastP) / Math.max(8, now - lastT); lastP = p; lastT = now;
     dx = Math.max(0, ddx); dy = Math.max(0, ddy);
+    if (lift) { const k = 1 - .25 * Math.min(1, dy / lift.H);       // (the point held stays under the finger)
+      sheet.style.transform = `translate(${(lift.gx * (1 - k) + ddx).toFixed(1)}px, ${(lift.gy * (1 - k) + dy).toFixed(1)}px) scale(${k.toFixed(4)})`;
+      depth(DEPTH * (1 - Math.min(1, dy / (lift.H * .4)))); return; }
     sheet.style.transform = axis === "x" ? (dx ? `translateX(${dx}px)` : "") : (dy ? `translateY(${dy}px)` : "");
+    depth(DEPTH * (1 - Math.min(1, (axis === "x" ? dx : dy) / (sheet._sz ||= axis === "x" ? sheet.offsetWidth : sheet.offsetHeight))));
   };
   const end = (cancel, ev) => {
     if (x0 == null) return; x0 = null;
@@ -3812,9 +3863,14 @@ function wire(sheet, s, fitted) {
     HSWIPE = false;
     if ((ev?.timeStamp ?? performance.now()) - lastT > 100) v = 0;                    // the finger stopped before it lifted: no flick (2026-11-12)
     if (cancel === true) { v = 0; dx = dy = 0; }                   // the phone took the touch: the page settles back
-    const size = axis === "x" ? sheet.offsetWidth : sheet.offsetHeight, d = axis === "x" ? dx : dy, go = d > size * .33 || v > .5;
+    const size = axis === "x" ? sheet.offsetWidth : sheet.offsetHeight, d = axis === "x" ? dx : dy, go = d > size * (lift ? .2 : .33) || v > .5;
+    if (lift) { lift = null;
+      if (go) { sheet._dragFrom = { transform: sheet.style.transform, clipPath: sheet.style.clipPath, opacity: 1 }; closeSheet(sheet); return; }   // home into its card, from under the finger
+      sheet.style.transition = "transform .3s var(--m-move), clip-path .3s var(--m-move)"; sheet.style.transform = ""; sheet.style.clipPath = "inset(0px 0px 0px 0px round 0px)"; depth(DEPTH, 300);
+      liftT = setTimeout(() => { if (x0 != null) return; sheet.style.transition = ""; sheet.style.clipPath = ""; }, 320); return; }
     sheet.style.transition = "transform .3s var(--m-move)";
-    if (!go) { sheet.style.transform = ""; return; }
+    if (!go) { sheet.style.transform = ""; depth(DEPTH, 300); return; }
+    depth(0, 300);
     sheet.style.transform = axis === "x" ? `translateX(${size}px)` : `translateY(${size}px)`; sheet._leaving = true;
     setTimeout(() => { sheet.style.transition = ""; closeSheet(sheet, true); }, 300);
   };
@@ -4444,6 +4500,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     if (sh) { sh.style.visibility = "hidden"; sh._leaving = true; }
     const finish = () => { scr.remove(); syncBars(); if (sh?.isConnected) { if (liveSheet()) { (sh._hide || []).forEach(e => { if (e !== liveSheet()?._origin) e.style.visibility = ""; }); sh.remove(); } else { sh.style.visibility = ""; closeSheet(sh, true); } } };   // a new page already open: the old one just goes (its cards shown again, Motion 9)
     if (!anim) return finish();
+    if (sh && !liveSheet()) depth(0, 300, home ? "cubic-bezier(.4,0,.6,1)" : M_MOVE);   // Motion 10: the screen under lights up with it
     if (home && chatHome(scr, home, finish)) return;                 // Motion 8, D: back into the card it all came from
     scr.animate([{ transform: "none" }, { transform: "translateX(100%)" }], { duration: 300, easing: M_MOVE, fill: "forwards" }).onfinish = finish;
   };
@@ -5270,7 +5327,17 @@ function swipeBack(scr) {
   /* like iOS messengers: the swipe has to begin at the very left edge of the conversation; the top bar
      (back, name, part numbers) never closes the chat */
   const EDGE = 24;
-  const start = (x, y, t) => { if (scr._leaving || (t && t.closest && t.closest(".head")) || x - scr.getBoundingClientRect().left > EDGE) return; x0 = x; y0 = y; dx = 0; locked = false; vx = 0; lastX = x; lastT = performance.now(); };
+  /* Motion 10 (2026-12-21, chosen by Claude, Pavel may change): the swipe can be caught. A chat let go short of the way
+     slides back: a finger put anywhere on it meanwhile holds it where it is, and it follows from there (it used to jump back to the finger's own place). Let go, it goes on at the speed it was
+     thrown: the slide takes as long as that speed needs on the "move" curve (0.16–0.34 s; 0.3 s without a flick). The
+     screen under it lightens with the finger (depth). */
+  let settleT = 0, base = 0;
+  const start = (x, y, t) => { if (scr._leaving || (t && t.closest && t.closest(".head"))) return;
+    const left = scr.getBoundingClientRect().left - appRect().left, moving = scr._settling && left > 1;
+    if (!moving && x - appRect().left - left > EDGE) return;           // (moving: a finger anywhere on it holds it)
+    x0 = x; y0 = y; dx = 0; locked = false; vx = 0; lastX = x; lastT = performance.now(); base = sheetOf() ? DEPTH : 0;
+    if (moving) { clearTimeout(settleT); scr._settling = false; scr.style.transition = "none"; setX(left); x0 = x - left; dx = left;   // caught: held where it stands
+      locked = true; scr._dragged = true; scr._swipe = true; HSWIPE = true; } };
   const move = (x, y, e) => {
     if (x0 == null) return;
     const ddx = x - x0, ddy = y - y0;
@@ -5283,23 +5350,25 @@ function swipeBack(scr) {
     }
     if (e.cancelable) e.preventDefault();
     const now = e?.timeStamp || performance.now(); vx = .7 * vx + .3 * (x - lastX) / Math.max(8, now - lastT); lastX = x; lastT = now;
-    dx = Math.max(0, ddx); setX(dx);
+    dx = Math.max(0, ddx); setX(dx); depth(base * (1 - Math.min(1, dx / W())));
   };
+  const fling = (dist, v) => v > .25 ? Math.round(Math.min(340, Math.max(160, 2.25 * dist / v))) : 300;   // (the "move" curve starts at 2.25× its mean speed)
   const end = (cancel, ev) => {
     if (x0 == null) return; x0 = null; scr._swipe = false; HSWIPE = false;
     if (!locked) return;
     if ((ev?.timeStamp ?? performance.now()) - lastT > 100 || cancel === true) vx = 0;   // stopped before lifting, or the phone took the touch: no flick (2026-11-12)
     if (cancel === true) dx = 0;
-    const go = dx > W() * .35 || vx > .5;
-    scr.style.transition = "transform .3s var(--m-move)";
-    if (!go) { setX(0); const sh = sheetOf(); setTimeout(() => { scr._dragged = false; }, 60);   // the next tap reads on
-      setTimeout(() => { if (scr._leaving || (x0 != null && locked)) return; if (sh) sh.style.visibility = ""; scr.style.transition = ""; }, 300); return; }   // back or a new swipe meanwhile: the page under stays hidden (2026-11-11)
-    scr._leaving = true; scr._stop?.(); scr.style.pointerEvents = "none"; setX(W());
+    const go = dx > W() * .35 || vx > .5, ms = go ? fling(W() - dx, vx) : fling(dx, -vx);
+    scr.style.transition = `transform ${ms}ms var(--m-move)`;
+    if (!go) { setX(0); depth(base, ms); const sh = sheetOf(); setTimeout(() => { scr._dragged = false; }, 60);   // the next tap reads on
+      scr._settling = true; clearTimeout(settleT);
+      settleT = setTimeout(() => { scr._settling = false; if (scr._leaving || (x0 != null && locked)) return; if (sh) sh.style.visibility = ""; scr.style.transition = ""; }, ms); return; }   // back or a new swipe meanwhile: the page under stays hidden (2026-11-11)
+    scr._leaving = true; scr._settling = false; clearTimeout(settleT); scr._stop?.(); scr.style.pointerEvents = "none"; setX(W()); depth(0, ms);
     const under = sheetOf(); if (under) under._leaving = true;         // taken now, not when the chat has gone (2026-11-10)
     setTimeout(() => {
       scr.remove(); syncBars();
       if (under?.isConnected) { if (liveSheet()) under.remove(); else { under.style.visibility = ""; closeSheet(under, true); } }
-    }, 300);
+    }, ms);
   };
   scr.addEventListener("touchstart", e => { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });   // a second finger never restarts the swipe (2026-11-10)
   scr.addEventListener("touchmove", e => move(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
@@ -5326,6 +5395,17 @@ setTimeout(() => { const go = () => { if (menu._ru) return;
   (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1500 }) : go()); }, 1000);
 /* the slider titles, the genre chips and the text are measured in their own fonts: with the phone's stand-in fonts they
    jumped when the real ones arrived (2026-11-11) */
+/* Motion 10 (2026-12-21, chosen by Claude, Pavel may change): the launch reveal (the CSS is at ".app.reveal"). Only the
+   home page's top and the cards the screen can show take part (no layout is read: rows are counted from the cards' order) */
+function reveal() {
+  const v = document.getElementById("view"); if (reduce() || !v || v.dataset.pane !== "home" || document.querySelector("#layer > *")) return;
+  const set = (e, d) => e && e.style.setProperty("--rd", d + "s");
+  set(v.querySelector(":scope > .dots"), .04); set(v.querySelector(":scope > .chips"), .08);
+  const tiles = [...v.querySelectorAll("#grid > .tile")].slice(0, firstTiles());
+  tiles.forEach((t, i) => { t.classList.add("rv"); set(t, Math.min(.24, .12 + .04 * (i >> 1))); });
+  app.classList.add("reveal");
+  setTimeout(() => { app.classList.remove("reveal"); tiles.forEach(t => { t.classList.remove("rv"); t.style.removeProperty("--rd"); }); }, 900);
+}
 Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 1500))]).then(() =>
-  requestAnimationFrame(() => requestAnimationFrame(() => { app.classList.add("shown"); app.classList.remove("boot"); })));
+  requestAnimationFrame(() => requestAnimationFrame(() => { reveal(); app.classList.add("shown"); app.classList.remove("boot"); })));
 </script>
