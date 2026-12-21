@@ -76,7 +76,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
    under the cover's own fade to the page colour, so the cover still melts into the page with no seam; the grain fades out
    over the lowest 30 % for the same reason. */
 .pv-cover .shade::after { -webkit-mask-image: linear-gradient(0deg, transparent, #000 30%); mask-image: linear-gradient(0deg, transparent, #000 30%); }
-.row-card .face img.cover { left: 40%; width: 60%; }
+:is(.row-card, .row-out) .face img.cover { left: 40%; width: 60%; }
 
 /* Home */
 /* the slider runs edge to edge of the screen, so whole cards slide out left and the next comes in
@@ -364,17 +364,17 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 @media (prefers-reduced-motion: reduce) { .none .peek svg { animation: none; } }
 
 /* Favourites */
-.row-card { position: relative; border-radius: 14px; overflow: visible; touch-action: pan-y; }   /* the whole card slides, not its picture inside a frame */
-.row-card .remove { position: absolute; inset: 0 0 0 auto; width: 0; padding: 0; visibility: hidden; background: var(--danger); color: var(--text); font-weight: 600; border-radius: 14px; overflow: hidden; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
-.row-card .remove span { display: block; flex: none; }
-.row-card.snap .face, .row-card.snap .remove, .row-card.snap .remove span { transition: transform .34s var(--m-move), width .34s var(--m-move), opacity .2s; }
-.row-card.gone { transition: height .26s ease, margin .26s ease, opacity .2s; overflow: hidden; }
-.row-card .face { position: relative; display: flex; align-items: center; min-height: 110px; padding: 20px; background: var(--deep); border-radius: 14px; width: 100%; text-align: left; overflow: hidden; will-change: transform; }
-.row-card .face svg.cover { left: 40%; width: 60%; }
-.row-card .face .shade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--deep) 42%, rgba(23,18,44,0) 85%); }
-.row-card .face div { position: relative; display: flex; flex-direction: column; gap: 4px; }
-.row-card b { font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
-.row-card small { color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+:is(.row-card, .row-out) { position: relative; border-radius: 14px; overflow: visible; touch-action: pan-y; }   /* the whole card slides, not its picture inside a frame */
+:is(.row-card, .row-out) .remove { position: absolute; inset: 0 0 0 auto; width: 0; padding: 0; visibility: hidden; background: var(--danger); color: var(--text); font-weight: 600; border-radius: 14px; overflow: hidden; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
+:is(.row-card, .row-out) .remove span { display: block; flex: none; }
+:is(.row-card, .row-out).snap .face, :is(.row-card, .row-out).snap .remove, :is(.row-card, .row-out).snap .remove span { transition: transform .34s var(--m-move), width .34s var(--m-move), opacity .2s; }
+:is(.row-card, .row-out).gone { transition: height .26s ease, margin .26s ease, opacity .2s; overflow: hidden; }
+:is(.row-card, .row-out) .face { position: relative; display: flex; align-items: center; min-height: 110px; padding: 20px; background: var(--deep); border-radius: 14px; width: 100%; text-align: left; overflow: hidden; will-change: transform; }
+:is(.row-card, .row-out) .face svg.cover { left: 40%; width: 60%; }
+:is(.row-card, .row-out) .face .shade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--deep) 42%, rgba(23,18,44,0) 85%); }
+:is(.row-card, .row-out) .face div { position: relative; display: flex; flex-direction: column; gap: 4px; }
+:is(.row-card, .row-out) b { font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+:is(.row-card, .row-out) small { color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
 
 /* Search */
 .search { display: flex; align-items: center; gap: 8px; background: var(--field); border-radius: 12px; padding: 10px 12px; color: var(--muted); }
@@ -510,22 +510,22 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
    220 ms. A tile held on sinks on to 0.96, as before (the like). Genre chips: none (the oval is their answer). Uses the
    separate `scale` property, so it never fights a card's own transform (a row's swipe, the like beat). Reduce motion:
    only the darkening. */
-.tile, .hero, .read, .row-card .face, .item { --pd: 0; transition-property: transform, scale; transition-duration: .3s, .22s; transition-timing-function: var(--m-in), var(--m-pop); }
-.row-card .face { transition-duration: 0s, .22s; }
-.tile.press, .row-card .face.press, .item.press { scale: .97; transition-duration: .3s, .08s; transition-timing-function: var(--m-in), ease-out; }
-.row-card .face.press { transition-duration: 0s, .08s; }
+.tile, .hero, .read, :is(.row-card, .row-out) .face, .item { --pd: 0; transition-property: transform, scale; transition-duration: .3s, .22s; transition-timing-function: var(--m-in), var(--m-pop); }
+:is(.row-card, .row-out) .face { transition-duration: 0s, .22s; }
+.tile.press, :is(.row-card, .row-out) .face.press, .item.press { scale: .97; transition-duration: .3s, .08s; transition-timing-function: var(--m-in), ease-out; }
+:is(.row-card, .row-out) .face.press { transition-duration: 0s, .08s; }
 .hero.press, .read.press { scale: .985; transition-duration: .3s, .08s; transition-timing-function: var(--m-in), ease-out; }
 .tile.press.deep { scale: .96; transition-duration: .3s, .5s; transition-timing-function: var(--m-in); }
-.row-card.snap .face { transition: transform .34s var(--m-move), scale .22s var(--m-pop); }
+:is(.row-card, .row-out).snap .face { transition: transform .34s var(--m-move), scale .22s var(--m-pop); }
 /* the 8 % darkening: a filter only while pressed (no extra layer on every card) */
-.tile.press, .hero.press, .read.press, .row-card .face.press, .item.press .thumb { filter: brightness(.92); }
+.tile.press, .hero.press, .read.press, :is(.row-card, .row-out) .face.press, .item.press .thumb { filter: brightness(.92); }
 .tabs button svg { transition: scale .22s var(--m-pop); }
 .view.tab-ghost { position: fixed; box-sizing: border-box; z-index: 5; margin: 0; background: var(--bg); pointer-events: none; }   /* the tab being left, fading out on top (P16) */
 .tabs button.press svg { scale: .88; transition: scale .08s ease-out; }
 .press-now { transition: none !important; }
 /* Motion 4: the scroll edge (see "the top edge of Home…" in the script) — the chat's own top fade (P5), on the tabs too */
 .edge-top { position: fixed; height: 24px; z-index: 4; pointer-events: none; opacity: 0; background: linear-gradient(var(--bg), rgba(38,36,63,0)); }
-@media (prefers-reduced-motion: reduce) { .tile.press, .hero.press, .read.press, .row-card .face.press, .item.press, .tile.press.deep, .tabs button.press svg { scale: none; } }
+@media (prefers-reduced-motion: reduce) { .tile.press, .hero.press, .read.press, :is(.row-card, .row-out) .face.press, .item.press, .tile.press.deep, .tabs button.press svg { scale: none; } }
 .tile .fav { z-index: 2; }
 /* progress, the same everywhere (tiles, favourites, search, the random reel): a thin line inside the cover,
    3 px high, 12 px in from the sides and 6 px up from the bottom, so the corner radius never cuts it (P8, 2026-12-18);
@@ -542,7 +542,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 @media (prefers-reduced-motion: reduce) { .empty > * { animation: none; } .tile .fav.pop { animation: none; } }
 
 /* covers (P3, 2026-12-17): each card is filled with its cover's own colour until the photo is there; the photo fades in */
-.tile, .hero, .row-card .face, .thumb, .reel .row .th { background-color: var(--tint, var(--deep)); }
+.tile, .hero, :is(.row-card, .row-out) .face, .thumb, .reel .row .th { background-color: var(--tint, var(--deep)); }
 .sheet .pv-cover { background-color: var(--tint, transparent); }
 img.cover.photo { transition: opacity .18s ease-out; }
 img.cover.photo.ld { opacity: 0; }
@@ -779,7 +779,7 @@ img.broke { display: none; }
 .toast { position: absolute; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; animation: toastIn .28s var(--m-in) both; background: var(--field); color: var(--text); padding: 10px 16px; border-radius: 12px; font-size: 14px; white-space: nowrap; max-width: calc(100% - 32px); box-sizing: border-box; width: max-content; white-space: normal; text-align: center; }   /* long toasts (ru) wrap instead of running off both edges (2026-11-12) */
 @keyframes msgIn { from { opacity: 0; transform: translateY(8px) scale(.9) } to { opacity: 1; transform: none } }   /* was "rise", which clashed with the water's "rise" */
 @keyframes blink { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
-@media (prefers-reduced-motion: reduce) { .pv-body > * { animation: none } .dots i.on::after { animation: none; transform: scaleX(1) } .msg, .typing { animation: none } .msg { transition: none } .typing i { animation-name: dotGlow } .row-card .face { transition: none }
+@media (prefers-reduced-motion: reduce) { .pv-body > * { animation: none } .dots i.on::after { animation: none; transform: scaleX(1) } .msg, .typing { animation: none } .msg { transition: none } .typing i { animation-name: dotGlow } :is(.row-card, .row-out) .face { transition: none }
   /* nothing else slides, rises or pulses either (2026-11-13) */
   .grid.swap .tile, .toast, .chrome .note, .typing.rec svg, .foot.idle .cont { animation: none !important; } }
 /* Motion 4 (2026-12-20): what still moved under reduced motion — the page's ↺ and ♡ giving under the finger, Search's
@@ -2000,9 +2000,25 @@ function pullForRandom() {
         if (d) view.style.transform = `translateY(${-(lastLift + ovPx(ov))}px)`;   // only the page: the rows are settling on their own
         if (q < 1 && ov) requestAnimationFrame(back); };
       requestAnimationFrame(back); }
-    await tween(Math.round(120 + 90 * Math.abs(to - from) / ROW), t => 1 - Math.pow(1 - t, 3), t => setStrip(lerp(from, to, t)));
+    /* (BUGS 286, critic; chosen by Claude, Pavel may change) the page scrolled up while the reel still turns or settles:
+       the reader has gone back to the cards — no story page pops up. The reel is put away as after a tab switch (BUGS 282),
+       but in sight, so calmly: it sinks back behind the tabs and the page comes down to its place in 0.3 s, as after a
+       short pull (reduced motion: at once). A finger moving down 10 px on the page, or the page scrolled up 4 px, is enough. */
+    let quit = false, cur = from, ty = null; const top0 = view.scrollTop, bye = new AbortController(), on = { signal: bye.signal, passive: true, capture: true };
+    const away = () => { if (quit || !busy) return; quit = true; bye.abort();
+      reel.classList.remove("chosen"); ov = 0; const d0 = d; offset = cur - d0 * .9;          // (the rows go on from where they stand)
+      const fin = () => { busy = false; show(d = 0); stale(); };
+      if (reduce() || !view.isConnected) return fin();
+      tween(300, t => 1 - Math.pow(1 - t, 3), t => { if (t < 1) show(d = d0 * (1 - t)); }).then(fin); };
+    view.addEventListener("touchstart", e => { ty = e.touches[0].clientY; }, on);
+    view.addEventListener("touchmove", e => { if (ty != null && e.touches[0].clientY - ty > 10) away(); }, on);
+    view.addEventListener("scroll", () => { if (view.scrollTop < top0 - 4) away(); }, on);
+    view.addEventListener("wheel", e => { if (e.deltaY < 0) away(); }, on);
+    await tween(Math.round(120 + 90 * Math.abs(to - from) / ROW), t => 1 - Math.pow(1 - t, 3), t => { if (!quit) setStrip(cur = lerp(from, to, t)); });
+    if (quit) return;
     reel.classList.add("chosen");                                  // the chosen one pops forward a little
     await wait(380);
+    bye.abort(); if (quit) return;
     /* another tab opened while the reel settled: no story page pops up over it (2026-11-11) */
     /* (BUGS 282, critic: the reel was left out — "Release" showing, no finger — when Home came back; now it is put away,
        unseen, as after a pick: the kept page comes back at rest) */
@@ -2481,7 +2497,11 @@ function favourites() {
   /* the card slides away; if it was the last of its genre, the genre's heading fades with it; then
      everything below glides up into the space (each item from where it was to where it now belongs) */
   const removeRow = card => {
-    if (card._removing) return; card._removing = true;               // a second tap on "Remove" never puts the story back (2026-11-11)
+    if (!card || card._removing) return; card._removing = true;      // a second tap on "Remove" never puts the story back (2026-11-11)
+    /* (BUGS 285, critic: rows removed one after another every 0.2 s — only half went. The row on its way out was still a
+       "row-card" under the finger for 0.22 s + its 0.34 s close: the next swipe and the next "Remove" landed on it and did
+       nothing.) Now it leaves the list's gestures at once: another class with the same look, and touches pass through it */
+    card.classList.replace("row-card", "row-out"); card.style.pointerEvents = "none";
     snap(card, -card.offsetWidth - GAP);
     /* rows already on their way out do not count: the second of two quick removals takes the genre heading (2026-11-13) */
     let prev = card.previousElementSibling, next = card.nextElementSibling;
@@ -2557,7 +2577,7 @@ function favourites() {
   });
   app.querySelectorAll("[data-open]").forEach(b => b.onclick = e => {
     const card = b.closest(".row-card");
-    if (card._removing) return;
+    if (!card || card._removing) return;
     if (card._moved) { card._moved = false; return; }
     if (card._x && !card._peek) return snap(card, 0);                 // (a row still peeking (Motion 7 hint) opens, as it would at rest)
     if (card._peek) snap(card, 0);

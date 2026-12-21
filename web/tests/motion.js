@@ -29,6 +29,8 @@
 //   endings      (Motion 7) endings found are remembered: a new one fills its dot with a pop once, the story page shows it
 //   hints        (Motion 7) first use: the Favourites row peeks and the fear dial glides, once for good, never over a touch
 //   reel tab     (BUGS 282) a tab switch while the reel settles: Home comes back with the reel put away
+//   fast remove  (BUGS 285) Favourites rows swiped away every 0.2 s: every swipe takes its row (half of them went)
+//   reel scroll  (BUGS 286) the page scrolled up while the reel settles: no story page, the reel sinks back calmly
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -537,6 +539,41 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     const st = await p.evaluate(() => ({ cls: document.querySelector('.rnd')?.className, say: document.querySelector('#pull-hint')?.textContent, tr: document.getElementById('view').style.transform }));
     if (/\bon\b|ready/.test(st.cls || '')) bad(name, `the reel is left out after the tab came back (${JSON.stringify(st)})`);
     await done(t, name); };
+
+  tests['fast remove: rows swiped away every 0.2 s all go'] = async () => { const name = 'fast remove';
+    const favs = ['grave', 'clown', 'two-knocks', 'love-till-death', 'skinless', 'nobodys-home', 'tell-the-bees', 'haunted'];
+    const t = await open({ ls: { favs, hints: { swipe: true } } }), { p } = t; await t.tapEl('#tab-fav'); await sleep(700);
+    const n0 = await p.evaluate(() => favs().length); let swiped = 0;
+    for (let k = 0; k < 6; k++) { const r = await p.evaluate(() => { const c = document.querySelector('.row-card'); if (!c) return null; const q = c.getBoundingClientRect(); return [q.right - 30, q.top + q.height / 2]; });
+      if (!r) break; await t.drag(r[0], r[1], r[0] - 260, r[1], 8); swiped++; await sleep(90); }   // (as the critic's edge.js: ~0.2 s from swipe to swipe)
+    await sleep(1200);
+    const left = await p.evaluate(() => ({ favs: favs().length, rows: document.querySelectorAll('.row-card').length, out: document.querySelectorAll('.row-out').length }));
+    if (left.favs !== n0 - swiped || left.rows !== left.favs || left.out) bad(name, `${swiped} quick swipes took ${n0 - left.favs} rows (${JSON.stringify(left)})`);
+    /* the row on its way out is out of the list's gestures at once, with the same look */
+    const r = await p.evaluate(() => { const c = document.querySelector('.row-card'); c.dataset.w = '1'; const q = c.getBoundingClientRect(); return [q.right - 30, q.top + q.height / 2]; });
+    await t.drag(r[0], r[1], r[0] - 260, r[1], 8); await sleep(40);
+    const g = await p.evaluate(() => { const c = document.querySelector('[data-w]'); return c && { card: c.classList.contains('row-card'), pe: getComputedStyle(c).pointerEvents, red: getComputedStyle(c.querySelector('.remove')).backgroundColor, abs: getComputedStyle(c.querySelector('.remove')).position }; });
+    if (!g || g.card || g.pe !== 'none' || g.abs !== 'absolute') bad(name, `the leaving row still takes gestures or lost its look (${JSON.stringify(g)})`);
+    await done(t, name); };
+
+  tests['reel scroll: scrolled up mid-spin, no story page, the reel sinks back calmly'] = async () => { const name = 'reel scroll';
+    for (const at of [60, 250]) { const t = await open({ size: PHONES.iphoneSE }), { p } = t, x = t.W / 2;
+      await p.evaluate(() => document.getElementById('view').scrollTo(0, 1e6)); await sleep(1200);
+      const cdp = await t.ctx.newCDPSession(p), T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+      await T('touchStart', [{ x, y: t.H - 150 }]); for (let k = 1; k <= 16; k++) { await T('touchMove', [{ x, y: t.H - 150 - 220 * k / 16 }]); await sleep(16); } await sleep(100); await T('touchEnd', []);
+      await sleep(at);
+      await p.evaluate(() => __watch(() => { const s = document.querySelector('.rnd .slot'), v = document.getElementById('view'); return { on: document.querySelector('.rnd').classList.contains('on'), y: s ? new DOMMatrix(getComputedStyle(s).transform).f : 0, v: new DOMMatrix(getComputedStyle(v).transform).f }; }));
+      await T('touchStart', [{ x, y: t.H * .3 }]); for (let k = 1; k <= 10; k++) { await T('touchMove', [{ x, y: t.H * .3 + 30 * k }]); await sleep(16); } await T('touchEnd', []);
+      await sleep(1500); const f = await p.evaluate(() => __stop());
+      const st = await p.evaluate(() => ({ pv: !!document.querySelector('#pv-read') && document.querySelector('#pv-read').getBoundingClientRect().height > 0, cls: document.querySelector('.rnd').className, say: document.querySelector('#pull-hint')?.textContent, tr: document.getElementById('view').style.transform }));
+      if (st.pv) bad(name, `${at} ms: the story page popped out after the page was scrolled up`);
+      if (/\bon\b|ready|chosen/.test(st.cls) || st.tr && st.tr !== 'none') bad(name, `${at} ms: the reel is left out (${JSON.stringify(st)})`);
+      /* calm: the page comes down over several frames, never more than 40 px a frame */
+      const k0 = f.findIndex(q => !q.on), moving = f.slice(0, k0 < 0 ? f.length : k0).filter((q, k, a) => k && Math.abs(q.v - a[k - 1].v) > .5).length;
+      let jump = 0; for (let k = 1; k < f.length; k++) jump = Math.max(jump, Math.abs(f[k].v - f[k - 1].v));
+      notes.push(`reel scroll ${at} ms: ${moving} frames of coming down, largest step ${jump.toFixed(0)} px`);
+      if (!st.pv && (moving < 4 || jump > 40)) bad(name, `${at} ms: the reel is not put away calmly (${moving} frames of coming down, largest step ${jump.toFixed(0)} px)`);
+      await done(t, name); } };
 
   tests['reduce: with reduced motion each of these happens at once'] = async () => { const name = 'reduce';
     let t = await open({ reduce: true, ls: { favs: ['grave', 'clown', 'two-knocks'] } });
