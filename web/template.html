@@ -1264,7 +1264,26 @@ function toast(text, act) {
   /* Motion 12 (Design test → "Undo remove" A): a toast with one action — the word on its right; a tap does it and the
      toast goes at once; it stays 4 s (the time to change one's mind) */
   if (act) { t._act = true; t.classList.add("act"); const b = document.createElement("button"); b.className = "t-act"; b.textContent = act.label;
-    b.onclick = e => { e.stopPropagation(); if (t._gone) return; haptic.tap?.(); gone(t); act.fn(); }; t.append(b); }
+    const run = () => { if (t._gone) return; haptic.tap?.(); gone(t); act.fn(); };
+    /* (BUGS 306) it acts on the finger's lift, not on the click: a quick swipe ends in a flick, and Chrome takes the next
+       tap for the one that stops that flick and sends it no click — "Undo" tapped in the first ~0.8 s after the swipe
+       did nothing. A touch the double-tap guards hold back (SPOT, CLOSE_TAP stop its pointerdown) never reaches the
+       button, so they still work.
+       The action runs just after the lift (a task later): run inside pointerup, the redrawn list cost that touch its
+       touchend. Keyboard: the click. */
+    let down = null;
+    b.addEventListener("pointerdown", e => { down = e.isPrimary ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null; });
+    b.addEventListener("pointercancel", () => { down = null; });
+    b.addEventListener("pointerup", e => { const d = down; down = null;
+      if (!d || d.id !== e.pointerId || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10) return;
+      const r = b.getBoundingClientRect(); if (e.clientX < r.left - 8 || e.clientX > r.right + 8 || e.clientY < r.top - 8 || e.clientY > r.bottom + 8) return;
+      /* the click this lift may still make is the tap's own: by then the list may be redrawn under it (Undo puts a row
+         back where the toast stood), so it is eaten — once, near the lift, within 0.4 s */
+      const x = e.clientX, y = e.clientY, eat = ev => { if (Math.hypot(ev.clientX - x, ev.clientY - y) > 24) return; off(); ev.preventDefault(); ev.stopImmediatePropagation(); },
+        off = () => window.removeEventListener("click", eat, true);
+      window.addEventListener("click", eat, true); setTimeout(off, 400);
+      setTimeout(run, 0); });
+    b.onclick = e => { e.stopPropagation(); run(); }; t.append(b); }
   app.appendChild(t);
   clearTimeout(toastTimer); toastTimer = setTimeout(() => gone(t), act ? 4000 : 1800);
 }

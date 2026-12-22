@@ -69,6 +69,7 @@
 //   toast swap   (Motion 12, BUGS 305) other words over a toast still showing: never two toasts readable at once
 //   cancel       (Motion 12) Search's Cancel slides in from the edge: its word held at the right end of its growing box
 //   undo         (Motion 12, Design test "Undo remove" A) Undo on the toast puts the row back without a jump; off: none
+//   undo quick   (BUGS 306) Undo tapped 0.3 s after the toast shows, right after a quick swipe, works (four times in a row); a later Undo opens nothing under it
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -1182,6 +1183,27 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       const end = await p.evaluate(id => ({ fav: favs().includes(id), row: !!document.querySelector('#r-' + id), rows: document.querySelectorAll('.row-card').length, toast: document.querySelectorAll('.toast').length }), id);
       if (!end.fav || !end.row || end.rows !== 5) bad(name, `after Undo: ${JSON.stringify(end)}`);
       await done(t, name); } };
+
+  /* BUGS 306: a quick swipe ends in a flick, and Chrome sends the tap that stops it no click — Undo tapped 0.3 s after the
+     toast showed did nothing. Four times in a row (each removal's Undo), then twice 1.1 s after the toast (its click comes:
+     the row put back under the finger must not open). */
+  tests['undo quick: Undo tapped 0.3 s after the toast shows, right after a quick swipe, puts the row back'] = async () => { const name = 'undo quick';
+    const t = await open({ ls: { hints: { swipe: 1 }, ui: { undo: 'A', v: 2 } } }), { p, T } = t;   /* a full list: rows stand under the toast */
+    await p.evaluate(() => { localStorage.setItem('squeal:favs', JSON.stringify(STORIES.slice(0, 14).map(s => s.id))); }); await p.reload(); await sleep(1500);
+    await t.tapEl('#tab-fav'); await sleep(900);
+    for (const [k, at] of [[1, 520], [2, 520], [3, 520], [0, 520], [1, 1300], [0, 1300]]) {   /* (a later tap: its click does come — it must not open the row put back under it) */
+      const id = await p.evaluate(k => document.querySelectorAll('.row-card')[k].dataset.id, k), r = await t.xy(`#r-${id}`);
+      await T('touchStart', [{ x: t.W - 30, y: r[1] }]); for (let s = 1; s <= 8; s++) { await T('touchMove', [{ x: t.W - 30 - s * 30, y: r[1] }]); await sleep(12); } await T('touchEnd', []);
+      /* the toast shows 0.22 s after the lift; the tap comes 0.3 s after that (where the toast's Undo will stand) */
+      const t0 = Date.now(); await sleep(260);
+      const btn = await p.evaluate(() => { const e = [...document.querySelectorAll('.toast .t-act')].find(e => !e.closest('.toast')._gone); if (!e) return null; const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; });
+      if (!btn) { bad(name, `removal ${k}: no Undo on the toast`); break; }
+      await sleep(Math.max(0, at - (Date.now() - t0))); await t.tap(btn[0], btn[1]); await sleep(700);
+      const end = await p.evaluate(id => ({ fav: favs().includes(id), row: !!document.querySelector('#r-' + id), toast: [...document.querySelectorAll('.toast')].length, pages: document.querySelectorAll('#layer > *').length }), id);
+      if (!end.fav || !end.row) { bad(name, `removal ${k}: Undo tapped ${at - 220} ms after the toast showed did nothing (${JSON.stringify(end)})`); break; }
+      if (end.pages) { bad(name, `removal ${k}: the Undo tap also opened the story now under it (${end.pages} page(s))`); break; }
+      await sleep(600); }
+    await done(t, name); };
 
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
