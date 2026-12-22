@@ -182,7 +182,7 @@ const fails = [], notes = [];
 
   /* ---------- P11: spacing ---------- */
   test('spacing: Home 12 / 20 / 16, Search on 18 px edges, 20 / 16, Cancel still slides in', async () => { const name = 'spacing', t = await open();
-    const h = await t.p.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const hero = r('#slider .hero:not(.loop)'), dot = r('#dots i'), c = r('.chips'), g = r('#grid');
+    const h = await t.p.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const hero = r('#slider .hero:not(.loop)'), dot = r('#dots i'), c = r('.chip'), g = r('#grid');
       return [dot.top - hero.bottom, c.top - dot.bottom, g.top - c.bottom].map(x => Math.round(x)); });
     if (h.join() !== '12,20,16') bad(name, `Home gaps ${h.join(' / ')}, 12 / 20 / 16 expected`);
     await t.p.click('#tab-search'); await sleep(700);

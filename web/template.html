@@ -21,7 +21,7 @@
   --tabbar: #1f1d36;
   --field: #34315a;       /* search field, chips */
   --text: #ffffff;
-  --muted: #9b97b3;       /* lavender captions */
+  --muted: #a09cb7;       /* lavender captions (Motion 13: was #9b97b3 — 4.31:1 on the field colour #34315a, under AA; now 4.6:1, the same lavender) */
   --accent: #7b57c9;      /* favourite heart, active states */
   --danger: #b5525b;      /* remove */
   --red: #b5525b;         /* "red" in Squeal: the pale red of the owl's eyes (blood fill, remove) */
@@ -139,8 +139,10 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .chrome .reset.done .hold { opacity: 1; stroke-dashoffset: 0; transition: none; }                 /* closed: stays a second… */
 .chrome .reset.done.fade .hold { opacity: 0; transition: opacity .45s ease; }                     /* …then dissolves */
 /* a press on start-over or the heart: the button (with its round background) gives a little and springs back */
-.chrome .reset, .chrome .like { transition: transform .12s ease-out, background-color .2s, color .2s; }
-.chrome .reset.pressed, .chrome .like.pressed { transform: scale(.88); }
+.chrome .reset, .chrome .like { transition: transform .22s var(--m-pop), background-color .2s, color .2s; }
+.chrome .reset.pressed, .chrome .like.pressed { transform: scale(.88); transition: transform .08s ease-out, background-color .2s, color .2s; }
+/* (Motion 13: the same press as their neighbours ✕ and ← and every other button — in 0.08 s, back on the app's spring
+   0.22 s; it was 0.12 s ease-out both ways, the one press in the app that did not spring back) */
 
 /* the note sits to the left of the buttons, level with them, so the finger on the button never hides it */
 /* the note docks to the buttons (2026-11-09): as tall as their circles (40 px), the same backdrop, the same 12 px
@@ -148,12 +150,12 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .chrome .note { position: absolute; top: 10px; right: calc(max(12px, env(safe-area-inset-right, 0px)) + 104px); height: 40px; box-sizing: border-box;
   display: flex; align-items: center; padding: 0 16px; border-radius: 20px;
   background: rgba(23,18,44,.6); color: var(--muted); font-size: 15px; font-weight: 400; line-height: 1.45;   /* the arrow's and the plain heart's colour (2026-11-09) */
-  white-space: nowrap; transform-origin: right center; animation: noteIn .3s var(--m-move) both;
+  white-space: nowrap; transform-origin: right center; animation: noteIn .28s var(--m-in) both;
   /* never over the ✕ (long notes in de/es/fr/ru ran over it and took its taps): it keeps clear of it, wraps to two
      lines when it must, and takes no touches (2026-11-12) */
   max-width: calc(100% - 2 * max(12px, env(safe-area-inset-right, 0px)) - 104px - 48px); pointer-events: none; }
 .chrome .note.two { white-space: normal; height: auto; min-height: 40px; padding-block: 4px; line-height: 1.2; font-size: 14px; text-align: right; }
-.chrome .note.out { animation: noteOut .25s ease-in both; }
+.chrome .note.out { animation: noteOut .2s ease-in both; }   /* Motion 13: in 0.28 s on the arrive curve, out 0.2 s — as a toast (was 0.3 s move / 0.25 s) */
 @keyframes noteIn { from { opacity: 0; transform: translateX(8px) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes noteOut { to { opacity: 0; transform: translateX(6px); } }
 .pv-cover div { position: relative; display: flex; flex-direction: column; gap: 4px; }
@@ -344,7 +346,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 /* TEST-VARIANTS: the switch in Menu, under the tiles */
 /* (Motion 8 polish: one grid for all rows — the letters stand in columns, A under A, however many a row has) */
 .ui-test { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; align-items: center; }
-.ui-test .ui-h { grid-column: 1 / -1; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.ui-test .ui-h { grid-column: 1 / -1; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .88; }   /* (Motion 13: .8 → .88, AA 4.7:1) */
 .ui-row { display: contents; color: var(--muted); font-size: 15px; }
 .ui-row > span { color: var(--muted); font-size: 15px; }
 .ui-row > .ui-seg { justify-self: start; }
@@ -390,7 +392,6 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .toast.next { animation-delay: .09s; }
 .toast.act { display: flex; align-items: center; gap: 14px; padding-block: 6px; padding-right: 6px; white-space: nowrap; }
 .toast .t-act { color: #b9a3ff; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
-.toast .t-act:active { background: rgba(255, 255, 255, .08); }
 .grid.swap .tile { animation: up .32s var(--m-in) both; animation-delay: var(--d, 0s); }   /* Motion 3: row after row, 30 ms apart (--d is set by setGenre) */
 .hint { color: var(--muted); font-size: 13px; text-align: center; }
 /* search, nothing found (P14, 2026-12-18): the owl (72 px) peeks up 24 px over the line above the words, in 0.3 s, once */
@@ -489,12 +490,11 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
   opacity: 0; pointer-events: none; transition: opacity .35s; }
 .m-back svg { width: 18px; height: 18px; }
 .m-back.on { opacity: 1; pointer-events: auto; }
-.m-back:active { opacity: .5; }
 .m-back::after { content: ""; position: absolute; inset: -8px; }
 .group { flex: none; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 /* About (2026-12-19, App Store re-audit #12): one quiet line at the bottom of the menu, under everything — 12.5 px, the
    captions' lavender at 75 %, centred; it never moves the tiles (margin-top: auto keeps it at the bottom) */
-.m-about { margin: auto 8px 0; padding-top: 20px; font-size: 12.5px; line-height: 1.4; color: var(--muted); opacity: .75; text-align: center; text-wrap: balance; }
+.m-about { margin: auto 8px 0; padding-top: 20px; font-size: 12.5px; line-height: 1.4; color: var(--muted); opacity: .88; text-align: center; text-wrap: balance; }   /* (Motion 13: .75 → .88, AA 4.7:1) */
 .m-row { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-width: 0; height: 124px; padding: 14px;
   border-radius: 14px; text-align: left; color: var(--text); background: var(--field); transition: transform .3s var(--m-move), box-shadow .25s; }
 .m-row.wide { grid-column: 1 / -1; height: 96px; }
@@ -822,7 +822,7 @@ img.broke { display: none; }
 .newpill { position: absolute; right: max(14px, env(safe-area-inset-right, 0px)); bottom: 12px; z-index: 7; width: 38px; height: 38px; border-radius: 50%;
   background: var(--them); color: var(--text); display: grid; place-items: center; box-shadow: 0 3px 12px rgba(0,0,0,.38), inset 0 0 0 1px rgba(255,255,255,.06);
   translate: 0 calc(-1 * var(--fh, 71px)); opacity: 0; transform: translateY(10px) scale(.6); pointer-events: none; -webkit-tap-highlight-color: transparent;
-  transition: opacity .16s ease-out, transform .16s ease-out, translate .4s cubic-bezier(.33,1,.68,1); }
+  transition: opacity .2s ease-in, transform .2s ease-in, translate .4s cubic-bezier(.33,1,.68,1); }   /* (Motion 13: goes like the toast, 0.2 s ease-in; was 0.16 s ease-out) */
 .newpill.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .12s ease-out, transform .32s var(--m-pop), translate .4s cubic-bezier(.33,1,.68,1); }
 .newpill::after { content: ""; position: absolute; inset: -6px; }   /* a 50 px target */
 .newpill svg { width: 16px; height: 16px; }
@@ -883,6 +883,21 @@ img.broke { display: none; }
   .s-cancel { transition-property: opacity; transition-duration: .2s; }
   .fear.gone { transform: none; } .fear { transition: opacity .25s; }
   .ep-ind { transition: none; } .m-tick, .m-row.cur .m-tick { transition: opacity .2s; transform: none; } }
+/* Motion 13 (2026-12-22, accessibility; chosen by Claude, Pavel may change). Nothing here changes the look.
+   Hit targets of at least 44 px (Apple's minimum): an invisible area round the tab buttons (38 → the bar's full 58 px),
+   the genre chips (34 → 44: the row gets 5 px of room above and below, taken back by its margins), the part numbers in
+   the chat's header (40 → 44), the voice message's play button (34 → 44), Search's Cancel (24 → 44 tall), the Design
+   test letters (36 → 44). Reduced motion: a swiped Favourites row snaps instead of sliding 0.34 s. */
+.tabs button { position: relative; } .tabs button::after { content: ""; position: absolute; inset: -10px 0; }
+.chips { padding-block: 5px; margin-top: -5px; margin-bottom: -3px; } .chip-ind { top: 5px; bottom: 5px; }
+.chip { position: relative; } .chip::after { content: ""; position: absolute; inset: -5px -4px; }
+.ep-seg button::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; }
+.vplay { position: relative; } .vplay::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
+.s-cancel { padding-block: 11px; margin-block: -11px; }
+.ui-seg button { position: relative; } .ui-seg button::after { content: ""; position: absolute; inset: -4px -2px; }
+/* words only for VoiceOver (the toasts' announcer) */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { :is(.row-card, .row-out).snap :is(.face, .rm-vis i, .rm-vis span) { transition: none; } }
 </style>
 
 <div class="app boot" id="app"></div>
@@ -1063,6 +1078,10 @@ function fitCovers(list) { const ws = list.map(measureCover); ws.forEach(w => w 
 function measureCover(img) {
   const z = img.dataset.safe?.split(",").map(Number), box = img.parentElement;
   if (!z || z.length !== 4 || !box || !img.naturalWidth || img.closest(".morph")) return null;
+  /* BUGS 307 (Motion 13): the chat's round avatar (D) is a 38 px circle — the hand placing above (made for cards that cut
+     what spills out) gave a wide cover 57 × 38 px, drawn as an oval over the name. It fills the circle, centred on the
+     picture's safe part. */
+  if (box.classList.contains("avatar")) { Object.assign(img.style, { objectFit: "cover", objectPosition: `${(z[0] + z[2]) * 50}% ${(z[1] + z[3]) * 50}%` }); return null; }
   if (!img._frame) { const bw0 = box.clientWidth, bh0 = box.clientHeight; if (!bw0 || !bh0) return null;
     img._frame = { l: img.offsetLeft / bw0, t: img.offsetTop / bh0, w: img.offsetWidth / bw0, h: img.offsetHeight / bh0 }; }
   const fr = img._frame, BW = box.clientWidth, BH = box.clientHeight; if (!BW || !BH) return null;
@@ -1168,7 +1187,7 @@ function topOfWeek() {      // (the old name is kept: the slider's five stories)
    the first word steps aside and the pill reads "4 endings" (CSS @container tile). */
 const PLURAL = {}, plural = n => (PLURAL[LANG] || (PLURAL[LANG] = new Intl.PluralRules(LANG))).select(n);   // (made once per language: making one for every pill took 11 ms of a home page, #212)
 const endsText = n => { const f = (UI[LANG] && UI[LANG].ends) || UI.en.ends, k = plural(n); return (f[k] || f.other).replace("{n} ", n + "\u00a0"); };   // the number never parts from its word
-const ixPill = (s, dots = "") => s.interactive ? `<span class="pill ix" aria-label="${esc(tr("ix") + ", " + endsText(s.endings) + (dots ? ", " + tr("found", { n: endsFound(s).length, m: allEnds(s).length }) : ""))}"><span class="ix-w" aria-hidden="true">${tr("ix")} · </span><span class="ix-n" aria-hidden="true">${endsText(s.endings)}</span>${dots}</span>` : "";
+const ixPill = (s, dots = "") => s.interactive ? `<span class="pill ix" role="text" aria-label="${esc(tr("ix") + ", " + endsText(s.endings) + (dots ? ", " + tr("found", { n: endsFound(s).length, m: allEnds(s).length }) : ""))}"><span class="ix-w" aria-hidden="true">${tr("ix")} · </span><span class="ix-n" aria-hidden="true">${endsText(s.endings)}</span>${dots}</span>` : "";
 /* Motion 7 (2026-12-21, chosen by Claude, Pavel may change): the endings a reader has reached are remembered, per story,
    for good ("Start over" and "Read again" keep them) — squeal:ends = { storyId: ["part:node", …] }. They show as small
    dots (one per ending, filled = found): in the "Interactive · 4 endings" pill on the story page (only once one is found:
@@ -1249,6 +1268,10 @@ function progress(s) {
   const n = p.pos.reduce((a, b) => a + b, 0), t = totalOf(s), r = n * 100 / t;
   return n >= t ? 100 : n ? Math.max(1, Math.min(99, Math.round(r))) : 0;
 }
+/* Motion 13 (accessibility): what a toast says is read out by VoiceOver — one polite live region that stays in the page
+   (a region made together with its words is often not read); emptied first, so the same words twice are read twice */
+const SAY = document.createElement("div"); SAY.className = "sr"; SAY.id = "say"; SAY.setAttribute("role", "status"); SAY.setAttribute("aria-live", "polite"); document.body.appendChild(SAY);
+let sayT = 0; function say(text) { SAY.textContent = ""; clearTimeout(sayT); sayT = setTimeout(() => { SAY.textContent = text; }, 60); }
 function toast(text, act) {
   const gone = (el, swap) => { if (el._gone) return; el._gone = true; el.style.animation = swap ? "toastSwap .12s ease-in both" : "toastOut .2s ease-in both"; setTimeout(() => el.remove(), swap ? 120 : 200); };
   /* Motion 6: the same words again (a second tap on "Restore Purchases", the subscription switched on and off and on) used to
@@ -1284,7 +1307,7 @@ function toast(text, act) {
       window.addEventListener("click", eat, true); setTimeout(off, 400);
       setTimeout(run, 0); });
     b.onclick = e => { e.stopPropagation(); run(); }; t.append(b); }
-  app.appendChild(t);
+  app.appendChild(t); say(act ? text + ", " + act.label : text);
   clearTimeout(toastTimer); toastTimer = setTimeout(() => gone(t), act ? 4000 : 1800);
 }
 /* Haptics (2026-11-09). A web page on iPhone has no vibration API; two ways are tried: the standard one
@@ -3201,6 +3224,14 @@ function menu() {
 
 /* ---------- Story sheet: the tapped card itself grows into the full screen and shrinks back. ---------- */
 const layer = document.createElement("div"); layer.id = "layer"; document.body.appendChild(layer);
+/* Motion 13 (accessibility): while a story page or a chat is open over the app, VoiceOver reads only the top one — what
+   lies under it (the home page, the tab bar, a page under its chat) is hidden from it, as a sheet or a pushed screen hides
+   what is under it in an iPhone app. Swift: `.fullScreenCover` / `NavigationStack` do this themselves. */
+new MutationObserver(() => {
+  const live = [...layer.children].filter(e => e.matches(".sheet, .screen") && !(e.getAttribute("aria-hidden") === "true" && !e.dataset.ax));
+  if (live.length) app.setAttribute("aria-hidden", "true"); else app.removeAttribute("aria-hidden");
+  live.forEach((e, k) => { if (k < live.length - 1) { e.setAttribute("aria-hidden", "true"); e.dataset.ax = "1"; } else if (e.dataset.ax) { e.removeAttribute("aria-hidden"); delete e.dataset.ax; } });
+}).observe(layer, { childList: true });
 const REDUCE_MQ = matchMedia("(prefers-reduced-motion: reduce)");      // (#255: asked for once — the answer stays live; asked anew at every use it cost 2 ms of a chat's opening frame with the CPU 4x slower)
 const reduce = () => REDUCE_MQ.matches;
 /* TEST-VARIANTS (2026-12-19): Pavel compares looks — Menu → "Design test", saved in squeal:ui; the defaults are Claude's pick.
@@ -3471,7 +3502,7 @@ window.addEventListener("pointercancel", e => { if (PRESSED && e.pointerId === P
    darken 10 % in 0.08 s; let go and they spring back with the app's spring (--m-pop, 0.22 s); a quick tap still shows
    at least 0.09 s of the dip. Cancel (words only) dims to 50 % instead, as iOS text buttons do. A finger that moves
    8 px is a scroll or a slide: the press lets go. Reduce motion: only the darkening. Visual only — never a tap. */
-const PRESS2 = [[".tap, .paywall button, .m-row, .part", .97], [".turn", .95], ["#pv-back, .head .back", .88], [".s-cancel", 0]];
+const PRESS2 = [[".tap, .paywall button, .m-row, .part", .97], [".turn", .95], ["#pv-back, .head .back", .88], [".s-cancel, .toast .t-act", 0], [".m-back, .newpill", .88]];   // (Motion 13: the toast's Undo dims like Cancel; the Menu's ← and the chat's "↓" give like ← and ✕ — the Menu's ← had an instant 50 % jump, the "↓" nothing)
 let P2 = null;
 function press2End(cancel) {
   const P = P2; if (!P) return; P2 = null;
@@ -4588,11 +4619,12 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     const fresh1 = e && !e.classList.contains("typing") && !e.classList.contains("intro") && !pillSeen.has(e);
     if (fresh1) { pillSeen.add(e); pillN++; }
     const b = pill.querySelector("b"), was = b.textContent; b.textContent = pillN ? (pillN > 99 ? "99+" : pillN) : "";
+    pill.setAttribute("aria-label", tr("newMsgs") + (pillN ? ", " + b.textContent : "")); pill.removeAttribute("aria-hidden");   // (Motion 13: VoiceOver hears the count)
     pillPlace();
     if (!pill.classList.contains("on")) { pill.offsetWidth; pill.classList.add("on"); }   // (from its hidden state: the rise is a transition)
     else if (fresh1 && was && !reduce()) b.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.22)", offset: .4 }, { transform: "scale(1)" }], { duration: 300, easing: M_POP });   // a second message: the count nods
   };
-  const pillOff = () => { if (!pill || !pill.classList.contains("on")) return; pill.classList.remove("on"); pillN = 0; pillSeen = new WeakSet(); };
+  const pillOff = () => { if (!pill || !pill.classList.contains("on")) return; pill.classList.remove("on"); pill.setAttribute("aria-hidden", "true"); pillN = 0; pillSeen = new WeakSet(); };
   const glideDown = (ms = 260) => {
     if (quiet) return;                                                // an answer just picked: the chat stands exactly where it is (#173)
     if (performance.now() - askT < ASKED) { upBy = false; pillOff(); }   // the reader asked for more (a tap reading on, the "↓"): down it comes

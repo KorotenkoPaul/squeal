@@ -1,0 +1,230 @@
+# Squeal — motion spec for the Swift rewrite
+
+Design team, «Движение 13», 2026-12-22. Taken from the web prototype's code (`web/template.html` on branch
+`claude/project-thread-v4m9ny`, after Motion 13), not from memory: every number below is the number in the CSS or the
+script, with the line it lives in findable by the words in the "Where" column. Copy also at
+`/mnt/project-files/design-team/motion-spec.md`. Owner's decisions with the same numbers: `IDEAS.md` → «Решения по
+интерфейсу» (Движение 2–13). Bugs to re-check: `BUGS.md`.
+
+How to read it
+- Times are in seconds (s) or milliseconds (ms) exactly as in the code. "Curve" names refer to the tokens in section 1.
+- **Interrupt**: what happens when a new touch or a new state arrives mid-animation. "From where it is" = the new
+  animation starts from the presented value (SwiftUI does this by default for springs and for `withAnimation` on the same
+  property; for `timingCurve` it also retargets but without keeping velocity).
+- **Reduced motion** = iOS *Reduce Motion* (`@Environment(\.accessibilityReduceMotion)`). Rule of the app: nothing travels,
+  scales or bounces; fades stay; things that only change colour stay.
+- Only `transform` (offset / scale / rotation) and `opacity` move in the web wherever possible; keep the same in SwiftUI
+  (`.offset`, `.scaleEffect`, `.opacity`, `.rotationEffect`) — never animate frames or paddings unless a row says so.
+
+## 1. The motion family (tokens)
+
+| Token | Web value | Use for | SwiftUI — exact | SwiftUI — interruptible equivalent |
+|---|---|---|---|---|
+| `--m-move` / `M_MOVE` | `cubic-bezier(.32,.72,0,1)` | anything that travels or changes size: page open, chat slide, rows, the genre oval, Cancel, eyes, glides | `.timingCurve(0.32, 0.72, 0, 1, duration: D)` | `.spring(response: 0.58 × D, dampingFraction: 1.0)` (critically damped; max deviation from the bezier 3.3 % of the travel). E.g. D 0.38 → response 0.22; D 0.34 → 0.20; D 0.30 → 0.17 |
+| `--m-in` / `M_IN` | `cubic-bezier(.2,.9,.3,1)` | anything that arrives: text rising, tiles after a genre change, toasts, the page's words, progress fills | `.timingCurve(0.2, 0.9, 0.3, 1, duration: D)` | no close spring (best critically damped fit is 7.8 % off) — keep the timing curve; for interruptions it retargets from where it is |
+| `--m-pop` / `M_POP` | real spring, damping ratio 0.7 (4.6 % over and back), as a 27-point `linear()`; fallback `cubic-bezier(.3,1.4,.5,1)` | answers to a touch and small pops: a press let go, tab icon, tile heart, poll dot, chosen reel row, "↓" pill, the sent "nod", toast nod, endings dots | `.spring(response: 0.82 × T, dampingFraction: 0.7)` = `.spring(duration: T / 1.21, bounce: 0.3)` where T is the web duration (peak 1.046 at 0.577 T) | same (it is a spring) |
+| bubble spring `SPRING` | per frame, `d .36, z .82` (period 0.36 s, damping ratio 0.82; within 0.2 % at 0.5 s) | a new message's room / frame | `.spring(response: 0.36, dampingFraction: 0.82)` = `.spring(duration: 0.36, bounce: 0.18)` | — |
+| bubble pop | `--m-pop` 0.3 s from 0.6, opacity in 0.08 s | the bubble itself | `.spring(duration: 0.25, bounce: 0.3)` on `.scaleEffect(0.6 → 1, anchor: tail corner)` + `.opacity` `.linear(duration: 0.08)` | — |
+| slide springs `SLIDE_IN 16`, `SLIDE_OUT 12` | critically damped, ω = 16 /s (arrive, home in ≈ 0.4 s) and 12 /s (leave, off in ≈ 0.15 s) | messages sliding sideways on a part switch / chat opening | in: `.spring(response: 0.39, dampingFraction: 1)`; out: `.spring(response: 0.52, dampingFraction: 1)` | velocity kept; any switch only changes the goal |
+| rubber band | critically damped ω = 13 /s, from the finger's speed (± 2500 px/s, scaled by remaining pull) | Favourites, Search and chat over-pull | `.interpolatingSpring` / `.spring(response: 0.48, dampingFraction: 1)` with initial velocity | catchable: a finger takes it where it is |
+| panel ease | `1 − (1 − t)³` (= `cubic-bezier(.33,1,.68,1)`), per frame | the chat's bottom panel height, the chat glide to the bottom, the reel settle, the oval/part frame glides, doodles flying in | `.timingCurve(0.33, 1, 0.68, 1, duration: D)` | `.spring(response: 0.74 × D, dampingFraction: 1)` (7.7 % off) |
+| close curve | `cubic-bezier(.4,0,.6,1)` | a page or chat going back into its card (symmetric: it retraces the opening) | `.timingCurve(0.4, 0, 0.6, 1, duration: 0.3)` | — |
+| exits | `ease-in`, 0.12–0.2 s (`linear` for pure cross-fades) | things leaving | `.easeIn(duration:)` / `.linear(duration:)` | — |
+
+Press family (one for the whole app, Motion 4 + 13): finger down → give in **0.08 s ease-out** (scale and a darkening:
+cards 0.97 + brightness 0.92; the hero card and "Read" 0.985; round icon buttons 0.88; choice pills 0.95; wide buttons 0.97
++ brightness 0.9; text-only buttons dim to 50 % opacity instead); let go → back on `--m-pop` **0.22 s** (opacity 0.16 s
+ease-out for text buttons); a quick tap still shows ≥ 0.09 s of the dip; a finger that moves 8 px cancels the press.
+SwiftUI: one `ButtonStyle` with `configuration.isPressed` → `.scaleEffect` `.easeOut(duration: 0.08)` down,
+`.spring(duration: 0.18, bounce: 0.3)` up. Reduced motion: only the darkening / dimming.
+
+## 2. Every animation
+
+Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · **Curve** · **Delay / stagger** · **Interrupt** · **Reduced motion**
+
+### 2.1 Launch, tabs, home
+
+| # | Where | Trigger | What moves | Duration | Curve | Delay / stagger | Interrupt | Reduced motion |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Launch | fonts ready (≤ 1.5 s) | whole app opacity 0 → 1 | 0.25 s | ease-out | — | — | same |
+| 2 | Launch reveal (home) | first show | label + slider, dots, genre chips, visible tiles: opacity 0 → 1 and translateY 10 → 0 | 0.46 s each | `--m-in` | label/slider 0, dots 0.04, genres 0.08, tiles 0.12 + 0.04 per row, max 0.24 s; tab bar not animated | runs once | fade only (row 1) |
+| 3 | Tab bar | tap another tab | old tab cross-fades out on top (snapshot) / kept tab fades in | 0.12 s | linear | — | new tab takes touches at once | same (fade) |
+| 4 | Tab bar icon | tab tapped | icon scale 0.88 → 1 | 0.22 s | `--m-pop` | — | restarts | none |
+| 5 | Tab bar icon press | finger down on a tab | icon scale → 0.88 | 0.08 s down / 0.22 s up | ease-out / `--m-pop` | down at once (tabs and Read have no 60 ms wait) | lifts on 8 px move | none |
+| 6 | Any list, open tab re-tapped | tap the open tab | list scrolls to top | 0.32–0.5 s (320 ms + 0.12 ms per px, max 500; jumps first to 2 screens) | `1 − (1 − t)⁴` | — | a touch or wheel stops it where it is | jump to top |
+| 7 | List top edge (Home, Favourites, Search) | scroll 0 → 24 px | a strip in the background colour: opacity 0 → 1 in 5 % steps with the scroll | follows scroll | — | — | — | same |
+| 8 | Slider (top of the week) | every 4 s, or a swipe | native paging scroll (snap); dots + "worm" follow every frame | native smooth scroll | system | 4 s between turns; clock stands while a finger is down | finger takes it | instant jump between cards (native `behavior` auto) |
+| 9 | Genre chips — oval | tap a chip | the oval's x and width glide to the chip | 160 ms + 0.6 ms per px, max 340 ms | panel ease `1−(1−t)³` | press on another chip: slides over in 0.18 s after a 90 ms wait (or the first sideways move) | follows the finger when dragged; let go → nearest chip | jump |
+| 10 | Genre chips — word colour | oval passes the middle | chip text #aaa6c4 ↔ white | 0.15 s | ease | — | — | same |
+| 11 | Genre change — grid | genre picked | old grid opacity 1 → 0 | 0.12 s | ease-in | — | a new genre cancels and restarts | grid swaps at once |
+| 12 | Genre change — tiles | after 11 | each tile opacity 0 → 1, translateY 18 → 0 | 0.32 s | `--m-in` | 30 ms per row (2 tiles a row), max 150 ms (6th row and on) | restarts on a new genre | swap at once |
+| 13 | Tile progress line | a tile with new progress shown | fill scaleX 0 → f | 0.9 s | `--m-in` | 0.15 s | coming back to a tab: no replay; a change while shown: 0.6 s `--m-in` from the old value | no animation |
+| 14 | Tile press | finger down 60 ms | scale 0.97 + brightness 0.92 | 0.08 s down / 0.22 s up | ease-out / `--m-pop` | 60 ms before it shows (so a scroll never dips the card); held 80 ms more → 0.96 over 0.5 s (towards the like) | 8 px move cancels | darkening only |
+| 15 | Hero (slider card) / "Read" press | finger down | scale 0.985 + brightness 0.92 | 0.08 / 0.22 s | ease-out / `--m-pop` | Read: at once | 8 px move cancels | darkening only |
+| 16 | Tile like (long press 0.38 s) | like | card scale 0.96 → 1.08 (at 40 %) → 1 | 0.48 s | `cubic-bezier(.3,1.2,.5,1)` (owner's like, kept) | — | — | none |
+| 17 | Tile heart badge — like | with 16 | badge scale 0 → 1.12 (30 %) → 0.97 (50 %) → 1; outline drawn 17–78 %; fill 0.6 → 1 from 66 % | 0.39 s | ease-out; stroke `cubic-bezier(.45,.05,.35,1)` | — | — | appears at once |
+| 18 | Tile unlike (long press) | unlike | card 0.96 → 1.03 → 1 (as 16); badge cracks: two halves rotate ∓7° in 45 % (`--m-in`), fade after 45 % to scale 0.8 | 0.32 s (long press) / 0.2 s (quiet) | ease-in | — | — | removed at once |
+| 19 | Tile heart (sync) | liked elsewhere | badge `favPop` scale 0 → 1 / `favOut` → 0 | 0.34 s / 0.2 s | `--m-pop` / ease-in | — | — | at once |
+| 20 | Pull to refresh — page | pull down at top | page follows the finger with resistance `150 × (1 − e^(−raw/170))` | finger | — | — | — | same (direct manipulation) |
+| 21 | Pull to refresh — eyes | let go past the line | lids open (from where they are) | 0.28 s × shut fraction | ease-out | — | — | same |
+| 22 | Pull to refresh — blink | eyes open | wait 0.38 s → shut 0.12 s (ease-in) → stay shut until loaded (≥ 0.06 s) → page swapped behind → open red 0.22 s (ease-out) → wait 0.5 s | as listed | as listed | — | a finger holds it down; waits for the page to stand still 140 ms | same |
+| 23 | Pull to refresh — way back up | after 22 | page and eyes scroll up together | 0.38 s | `--m-move` | — | a finger takes the page; waits again | jump |
+| 24 | Pull to refresh — release without refresh | let go short | page `.drop` back | 0.35 s | `--m-move` | — | — | jump |
+| 25 | Random reel — pull up at the end | pull past the end | the reel rises with the finger (1:1); the "Pull / Keep pulling / Release" word: new word opacity .25 → 1 + 3 px rise | finger; word 0.18 s | `--m-in` | — | — | word swaps without the rise |
+| 26 | Random reel — settle | let go | the strip settles on the nearest row | 120 ms + 90 ms per row | `1−(1−t)³` | — | the page scrolled meanwhile: reel goes (row 28) | jump |
+| 27 | Random reel — chosen row | settled | row steps forward (scale) + purple ring opacity 0 → 1 | 0.32 s / ring 0.35 s | `--m-pop` / ease | then 0.38 s wait → the story page grows out of that row (row 33) | another tab: no page | no scale; ring fades |
+| 28 | Random reel — put away | page scrolled up while turning | reel sinks behind the tabs, page comes down | 0.3 s | `1−(1−t)³` | — | — | at once |
+| 29 | Depth (under an open page) | page opens / closes / swiped / ← home | one dark layer #07060e: opacity 0 → 0.3 and back | in 0.38 s; out 0.3 s; nothing open → 0.16 s | in `--m-move`; out `cubic-bezier(.4,0,.6,1)` (or `--m-move` when the chat slides out sideways); under a finger: follows | — | from where it is (reads its own running value) | at once |
+| 30 | Toast | message | opacity 0 → 1, y +10 → 0 | 0.28 s; stays 1.8 s (4 s with an action) | `--m-in` | — | another toast: row 31; same words: row 32 | appears / goes at once |
+| 31 | Toast swap | other words while one shows | old: opacity → 0, scale 0.94; new: as row 30 | old 0.12 s; new 0.28 s | old ease-in; new `--m-in` | new starts 0.09 s later | — | at once |
+| 32 | Toast nod | same words again | scale 1 → 1.04 → 1 | 0.26 s | ease-out then `--m-pop` | timer restarts | — | none |
+| 33 | Toast out | timer ends | opacity → 0, y +6 | 0.2 s | ease-in | — | — | at once |
+
+### 2.2 Story page (preview sheet)
+
+| # | Where | Trigger | What moves | Duration | Curve | Delay / stagger | Interrupt | Reduced motion |
+|---|---|---|---|---|---|---|---|---|
+| 34 | Page open (from a card) | tap a tile / slider card / Favourites row / Search row / reel row | the page window: translate + scale from the card's rect (scale = card width / screen), clip from the card's height, corner radius = the card's own (14 px; Search / reel rows 16) → full screen; opacity 0 → 1 by 30 % | 0.38 s | `--m-move` | — | ✕ while opening: turns back from where it stands (close, row 37) | appears at once |
+| 35 | Page open (no card in sight) | e.g. a deep link | from translate 4 % / 4 %, scale 0.92, radius 24 | 0.38 s | `--m-move` | — | as 34 | at once |
+| 36 | Page content (variant A — the default) | with 34 | cover grows with the window; caption, title, description, author, parts, Read each opacity 0 → 1, y 10 → 0; ✕ ↺ ♡ opacity 0 → 1, scale 0.85 → 1 | each 0.34 s; buttons 0.3 s | `--m-in` | from 0.17 s, 60 ms apart; buttons at 0.19 s | close fades them | none (all there) |
+| 36b | Page content B / C (Design test) | with 34 | B: all at once from scale 0.97, opacity 0 (0.3 s, from 0.18 s). C: title y 26 → 0 (0.38 s from 0.17 s); body y −18 → 0, opaque by 60 % (0.38 s, from 0.19 s, 50 ms apart) | as listed | `--m-in` | as listed | — | none |
+| 37 | Page close (✕) | ✕ | content opacity → 0 (0.12 s, ease-in); window shrinks back into its card (reverse of 34), opacity 1 until 55 %, then → 0 | 0.3 s | `cubic-bezier(.4,0,.6,1)` | content first | still opening: from where it is | goes at once |
+| 38 | Page close, card not visible | ✕ after the list moved | page opacity → 0, y +60, scale 0.94 | 0.26 s | ease-in | — | — | at once |
+| 39 | Page swipe right / down (default) | finger | page follows 1:1; let go past 33 % of its width/height or a flick (> 0.5 px/ms) → slides off (0.3 s) and is gone; short → back (0.3 s) | 0.3 s | `--m-move` | — | a finger takes it again | follows the finger; release snaps |
+| 40 | Page swipe down — variant A "lift" (Design test) | finger down the page | page scales to 0.75 at a full-height pull (the point under the finger stays under it), corners 24 px; let go > 20 % of the height or a flick (> 0.5 px/ms) → into its card (as 37) or settles (as 38); short → back 0.3 s | 0.3 s | `--m-move` (back), close curve (home) | — | catchable | follows finger |
+| 41 | Page ✕ / ↺ / ♡ press | finger down | round button scale 0.88 | 0.08 s / 0.22 s | ease-out / `--m-pop` | — | — | none (Motion 13: ↺ ♡ now spring back like ✕) |
+| 42 | Page like ♡ | tap | circle background → purple (0.2 s); heart outline drawn + filled as row 17 | 0.39 s | as 17 | — | quick unlike: cancels, circle still fades | at once |
+| 43 | Page unlike ♡ | tap | heart cracks (as 18, 0.32 s), circle dims; plain heart returns opacity 0 → 1, scale 0.7 → 1 | 0.32 s + 0.18 s | ease-in; return ease-out | plain heart after 0.32 s | a quick second tap likes again | at once |
+| 44 | ↺ hold ring (multi-part) | hold ↺ | ring stroke draws round | 0.3 s | linear | — | let go early: winds back 0.3 s `cubic-bezier(.4,0,.2,1)`, fades 0.12 s after 0.26 s | same |
+| 45 | ↺ done | hold completes | ring stays 1 s, then fades | 0.45 s fade | ease | 1 s | — | same |
+| 46 | ↺ icon | reset done | icon rotates | 0.45 s | `--m-move` | — | — | none |
+| 47 | Note beside ↺ ("Hold to start…") | tap ↺ on a multi-part story | note opacity 0 → 1, x +8 → 0, scale 0.96 → 1 (from its right edge) | 0.28 s in / 0.2 s out (out: x +6, opacity 0) | `--m-in` / ease-in | — | — | at once (Motion 13: was 0.3 s move / 0.25 s) |
+| 48 | Parts — water (progress fill) | page shown | water rises (height 0 → f) | 1 s | `--m-in` | — | still on a kept page | no water motion, no waves |
+| 49 | Parts — waves | with 48 | wave 1 rolls 2.2 s linear × 2 then settles 2.4 s `cubic-bezier(.4,0,.2,1)` from 0.9 s (page) / 1.9 s (tiles); wave 2 rolls 3.1 s × 2, settles 2.2 s from 0.7 / 1.7 s | as listed | as listed | as listed | choosing a calmed part replays | none |
+| 50 | Parts — drain | ↺ resets progress | fill height → 0; wave surface holds to 85 % then flattens | 1 s | `cubic-bezier(.45,0,.55,1)` | — | — | at once |
+| 51 | Parts — selection frame | tap a part | frame glides to the part | 150 ms + 0.8 ms per px, max 320 ms | `1−(1−t)³` | — | follows a drag | jump |
+| 52 | Read ↔ Continue word | part changed | old word cross-fades out, new in | 0.12 s | linear | — | — | same |
+| 53 | Part press, wide buttons | finger down | scale 0.97 + brightness 0.9 | 0.08 / 0.22 s | ease-out / `--m-pop` | — | 8 px cancels | darkening only |
+| 54 | Endings dots on the page pill | page shown with a newly found ending | the new dot: scale 0.3 → 1, fill from 40 %; a ring scales 1 → 2.6 and fades | dot 0.42 s; ring 0.6 s | `--m-pop`; ring `--m-in` | 0.55 s | plays once (squeal:endsSeen) | filled at once |
+
+### 2.3 Opening a story into the chat
+
+| # | Where | Trigger | What moves | Duration | Curve | Delay / stagger | Interrupt | Reduced motion |
+|---|---|---|---|---|---|---|---|---|
+| 55 | "Read" — opening D (default): cover → avatar | Read | a copy of the page cover: words + shade fade (0.14 s ease-out); the copy fades from a circle (0.176 s ease-in); a circle ("iris": circle mask shrinks, image inside scales back up, 12 steps, only scales) flies into the chat avatar (translate + scale) | 0.44 s (`CARRY_MS`) | `--m-move`; iris 0.176 s linear steps | — | ← while flying: chat goes home (row 63), doodles freeze | chat appears at once |
+| 56 | Opening D — the chat under it | with 55 | chat opacity 0 → 1 by 45 %, y +24 → 0 | 0.38 s | `--m-move` | 60 ms | — | at once |
+| 57 | Opening D — the real avatar | with 55 | avatar opacity 0 → 1 at 75 % (one step); the flying copy fades in the last 20 % | 0.44 s | linear | — | — | at once |
+| 58 | Opening A (Design test) / any swipe-open | Read, swipe left / up on the page | whole chat slides in from the right (or from the bottom after a swipe up) | 0.34 s | `--m-in` | — | — | at once |
+| 59 | Chat wallpaper doodles — fly in | chat opens / part switch | each doodle flies from a random side to its place, rotating up to ±60° less | 0.65–1.0 s each | `1−(1−t)³` | set off randomly over 0.9 s (D: whole fly-in 0.16 s later, `CARRY_WALL`); ≤ 6 new per frame | a part switch: they fall (row 60) | doodles simply there |
+| 60 | Chat wallpaper doodles — fall | part switch / a choice closing endings | each falls from where it is under gravity 2800 px/s², spins up to ±40° over 0.8 s | until off screen | gravity | randomised | the new part's fly in starts as the fall ends | none |
+| 61 | Chat description (intro) | part switch | old fades out 1 s as the fall starts; new fades in over the last 1 s of the fly-in | 1 s | linear | — | — | same |
+| 62 | Messages sliding sideways | part switch, chat opening with messages | each message x → off its own side (theirs left, mine right) and in | spring ω 12 (out, ≈ 0.15 s) / ω 16 (in, ≈ 0.4 s) | critically damped | arrivals wait until all leavers are off, then nearest the bottom first, 25 ms apart | a new switch only changes goals: speed kept, ≤ 20 px run-on | at once |
+| 63 | ← in D: chat back into its card | ← | chat: translate + scale + clip into the card it came from (card radius), opacity 1 until 55 % then → 0 | 0.3 s | `cubic-bezier(.4,0,.6,1)` | — | language changed: into the same story's new card | at once |
+| 64 | ← in D, no card in sight | ← | chat scale 1 → 0.92, opacity 1 until 30 % then → 0 | 0.3 s | `cubic-bezier(.4,0,.6,1)` | — | — | at once |
+| 65 | ← in A | ← | chat x 0 → 100 % | 0.3 s | `--m-move` | — | — | at once |
+| 66 | Chat swipe back | finger from the left 24 px edge | chat follows 1:1; let go past 35 % of the width or a flick (> 0.5 px/ms) → off; else back | 2.25 × rest / finger speed, clamped 0.16–0.34 s (no flick: 0.3 s) | `--m-move` | — | catchable anywhere in the chat while it moves | follows finger; snaps |
+
+### 2.4 Inside the chat
+
+| # | Where | Trigger | What moves | Duration | Curve | Delay / stagger | Interrupt | Reduced motion |
+|---|---|---|---|---|---|---|---|---|
+| 67 | New message — room | a message arrives | the chat opens room at the bottom (only what does not fit) | 0.36 s (settled 0.5 s) | bubble spring | — | a finger scrolling takes over | at once |
+| 68 | New message — bubble | with 67 | bubble scale 0.6 → 1 evenly from its tail corner, opacity 0 → 1 | 0.3 s (pop), fade 0.08 s | `--m-pop` (≤ 2.5 px past full size) | first shown when its 60 % fits the room (≈ 0.1 s); at once where room stands | — | appears at once |
+| 69 | "typing…" → message | message ready | the dots bubble's frame grows to the message's size from the same corner; words (laid out at final width) fade in | 0.36 s; words 0.03–0.2 s | bubble spring | — | — | at once |
+| 70 | Run corner ("tail") | next message from the same sender | the bubble above: pointed corner 5 px → 8 px | instant, in the frame the new bubble is first visible | — | — | — | same |
+| 71 | "typing…" dots | typing shown | bubble arrives (row 68); dots rest 0.24 s; then a wave: each dot y −2.5 px, scale 1.1, opacity .4 → 1 and back; all rest ~half the beat | beat 1.35 s, loop | sine (`cubic-bezier(.45,0,.55,1)`) | dots 0.17 s apart (0.24 / 0.41 / 0.58 s) | removed when the message comes | opacity only (`dotGlow`) |
+| 72 | Recording a voice message | "recording…" bubble | mic icon opacity .25 ↔ 1 | 1.2 s loop | ease | — | — | still |
+| 73 | Chat glide to bottom | new message while at the bottom; "↓" tap | scroll to the end, never upwards | 0.26 s (default), 0.42 s ("↓") | `1−(1−t)³` | — | a glide in progress continues into the new one | jump |
+| 74 | Bottom panel height | panel content changes (answers, end buttons, paywall) | panel height h0 → h1, chat glides with its edge | 0.4 s | `1−(1−t)³` (per frame) | waits for a gliding message; back to a choice: 0.12 s | a new change starts from where it is | at once |
+| 75 | Panel content | after an answer / at an end | items opacity 0 → 1 | 0.25 s (end buttons 0.125 s; "Read again" 0.25 s) | ease-out | end: title first, buttons 0.125 s (0.4 s when late) | — | at once (end buttons) |
+| 76 | "Tap to continue" breathing | 10 s without a tap | opacity 0.9 → 0.5 → 0.9 | 3.2 s loop | ease-in-out | 10 s | a tap: back to 0.9 from where it is in 0.22 s ease-out | no breathing |
+| 77 | "Tap to continue" ↔ "What do you say?" (A) | a choice | words swap in place (both stand in one cell) | 0.125 s out / in | ease-out | — | — | same |
+| 78 | Answers A — drafts arrive | choice reached | chat makes room in one movement; each draft grows from its bottom-right corner (as row 68) | room 0.36 s; drafts bubble spring | bubble spring | first draft when its place clears the panel (0.06–0.18 s), next 0.11 s later; not before 0.12 s after the last message has grown | a tap meanwhile: drafts hidden ≤ 0.19 s then shown | at once |
+| 79 | Answers A — nudge | tap beside the drafts | drafts scale to 1.035 and back | 0.42 s | `--m-pop` | 2nd 0.07 s later | — | none |
+| 80 | Answers A — pick | tap a draft | others: opacity → 0, scale 0.92 to their right edge (0.17 s); chosen: rises to its place (spring 0.4 s, damping 0.9); sent colour fades in over the glass 0.24 s, corner already 5 px; "nod" 0.96 → 1 | 0.17 / 0.4 / 0.24 / 0.32 s | ease-in / spring ζ 0.9 / ease-out / `--m-pop` | — | — | at once, colour swap |
+| 81 | Answers B / C (Design test) — pick | tap | chosen flies to its sent place (spring 0.42 s, ζ 1; B fills purple 0.3 s ease-out); the panel picture fades + 6 px down | fly 0.42 s; ghost 0.2 s | spring; ghost ease-in | — | — | at once |
+| 82 | Draft / answer-chip pressed | finger down | background rgba(106,75,184,.34) (A), poll option `rgba(123,87,201,.16)`, choice pill scale 0.95 | instant bg; pill 0.08 / 0.22 s | — / press family | — | — | bg only |
+| 83 | Poll (C) option dot | pick | inner dot scale 0 → 1 | 0.26 s | `--m-pop` | — | — | at once |
+| 84 | Back to a choice (rewind) | "Back to a choice" | the conversation comes down (translateY), messages far above opacity-in | 0.42 s | `--m-move` | 0.12 s lag (0.2 s when far, > 72 px) | — | at once |
+| 85 | Back to a choice — drafts again | after 84 | drafts grow again (row 78) | bubble spring | — | 0.2 + 0.42 − 0.18 s + 0.11 s each | — | at once |
+| 86 | Scrolled up — new messages stay below | reader scrolled > 96 px up by finger | nothing moves; "↓" pill rises: scale 0.6 → 1, y +10 → 0, opacity 0 → 1 | 0.32 s; opacity 0.12 s | `--m-pop`; ease-out | — | rides with the panel's top edge (0.4 s, panel ease) | opacity only |
+| 87 | "↓" pill out | back at the bottom / tap | opacity → 0, scale 0.6, y +10 | 0.2 s | ease-in | — | — | opacity only (Motion 13: was 0.16 s ease-out) |
+| 88 | "↓" pill press | finger down | scale 0.88 | 0.08 / 0.22 s | press family | — | — | none (Motion 13: new) |
+| 89 | Part progress line (A, default) | a message read | fill scaleX f0 → f1, only forward | 0.5 s | `--m-in` | — | — | jump |
+| 90 | Part progress ring (B, Design test) | same | stroke-dashoffset | 0.5 s | `--m-in` | — | — | jump |
+| 91 | Part switch — the disc | tap a part number / drag | disc x | 0.32 s | `--m-move` | — | follows the finger while dragged | jump |
+| 92 | Part number colour | selected | muted ↔ white | 0.25 s | ease | — | — | same |
+| 93 | Chat rubber band | over-pull at either end | whole conversation y | spring ω 13 back | critically damped | — | catchable | follows the finger; snaps back |
+| 94 | Deleted message (phone trick) | its time | text cross-fades to "message deleted" (italic + icon) | 0.3 s | ease | — | — | at once |
+| 95 | Knock (phone trick) | its time | wallpaper doodles only: y 0 → 3 px (20 %) → 0 (60 %) | 0.24 s × n knocks (1–5) | ease-out | — | — | buzz only |
+| 96 | Silence (phone trick) | its time | "typing…" for 1.4 s then fades | 0.2 s | ease-in | 1.4 s | — | at once |
+| 97 | Missed call (phone trick) | its time | header "calling…" 1.8 s with two buzzes; no motion | — | — | — | — | same |
+| 98 | Voice message playing | play | waveform ticks colour .35 → white as it plays | 0.15 s per tick | ease | — | — | same |
+| 99 | Video circle | play | ring opacity 0 → 1 | 0.2 s | ease | — | — | same |
+| 100 | End of part — ending card dots | a new ending | new dot scale 0.3 → 1, fill #b79cf0 from 40 %; ring 1 → 2.6 fade; all found → every dot scale 1 → 1.5 → 1 | 0.42 s; ring 0.6 s; wave 0.42 s | `--m-pop`; ring `--m-in` | 0.55 s | — | filled at once |
+| 101 | Paywall | free taps used | panel opens with the last message (row 74); "Subscribe" fades in | 0.25 s | ease-out | words 0.11 s into the panel's opening | — | at once |
+| 102 | End / paywall buttons press | finger down | scale 0.97 + brightness 0.9 | 0.08 / 0.22 s | press family | — | — | darkening only |
+
+### 2.5 Favourites
+
+| # | Where | Trigger | What moves | Duration | Curve | Delay / stagger | Interrupt | Reduced motion |
+|---|---|---|---|---|---|---|---|---|
+| 103 | Row swipe | finger left | row x follows 1:1, the red "Remove" layer moves with it; word appears 24 → 80 px of width | finger | — | — | — | same |
+| 104 | Row snap open / closed | let go (flick wins over position) | row x → −96 px (open) or 0; red layer and word with it | 0.34 s | `--m-move`; word opacity 0.2 s | — | a new finger takes it | snaps (Motion 13: no 0.34 s slide) |
+| 105 | Row remove (tap Remove or full swipe) | remove | row leaves left; the gap closes: red scales by height from its top edge + shifts with the rows; word fades 0.08 s from 0.14 s; rows below glide up | 0.34 s | `--m-move` | word 0.14 s | — | list redrawn at once |
+| 106 | Rows below glide (FLIP) | any removal / insertion | translateY dy → 0 | 0.34 s | `--m-move` | — | — | at once |
+| 107 | Unliked on its page, then ✕ | page lands in its row (row 37) | row waits 0.12 s, then opacity → 0, scale 0.96 (0.2 s, ease-in); rows below glide up (row 106); a genre heading left empty fades with it | 0.2 s + 0.34 s | ease-in / `--m-move` | 0.12 s | — | at once |
+| 108 | Undo toast (Design test "Undo remove" A) | after a swipe removal | toast "Removed · Undo" (row 30), 4 s | 0.28 s | `--m-in` | — | — | at once |
+| 109 | Undo | tap Undo | rows below make room (0.34 s, `--m-move`); the row opacity 0 → 1 from scale 0.96 (0.28 s, `--m-in`); a returning heading fades in 0.2 s | 0.28 / 0.34 s | as listed | 0.06 s | — | at once |
+| 110 | First-time swipe hint | Favourites shown with rows, 1.2 s still | top row x → −72 (0.34 s), red shows 0.5 s, back | 0.34 s × 2 | `--m-move` | 1.2 s; back after 0.84 s | any touch before: no hint | none |
+| 111 | Row press | finger down 60 ms | scale 0.97 + brightness 0.92 | 0.08 / 0.22 s | press family | 60 ms | 8 px cancels | darkening only |
+| 112 | Empty state | Favourites empty | picture, title, hint: opacity 0 → 1, y 10 → 0, scale 0.98 → 1 | 0.6 s | `--m-in` | 0 / 0.1 / 0.18 s | — | at once |
+| 113 | Empty state — "hold" picture | with 112 | the held square shrinks to 0.714 → 1.03 → 1 and back, grey → light; heart pops 0 → 1.12 → 1, outline drawn, filled | 1.8 s (once) | `--m-in` / ease / ease-out; stroke `cubic-bezier(.45,.05,.35,1)` | 0.35 s | — | still |
+
+### 2.6 Search
+
+| # | Where | Trigger | What moves | Duration | Curve | Delay / stagger | Interrupt | Reduced motion |
+|---|---|---|---|---|---|---|---|---|
+| 114 | Field focus | tap the field | fear dial and list dissolve in place | 0.12 s | linear | — | — | same |
+| 115 | Field ring | focus | 1.5 px ring #9b7ff0 | 0.2 s | ease | — | — | same |
+| 116 | Cancel in | searching | Cancel's box grows (max-width 0 → 90, margin 0 → 12) with the word held at its right end (slides in from the screen edge); opacity 0 → 1 | 0.28 s; opacity 0.2 s | `--m-move`; ease | — | — | opacity only |
+| 117 | Cancel out / dial back | Cancel | reverse of 116; dial back from y −8, opacity (0.25 s); list fades in | 0.28 / 0.25 s; list 0.16 s | `--m-move` / ease / ease-out | — | — | opacity only |
+| 118 | Typing results | each key | results swap instantly (no animation, as iOS) | — | — | — | — | same |
+| 119 | Nothing found | empty result | owl peeks up 24 px | 0.3 s | `--m-in` | 0.05 s | — | still |
+| 120 | Fear dial | drag / tap | native snap scroll; side words dim (opacity by distance) | native | system | — | — | same |
+| 121 | Fear dial first-time hint | first Search visit, 1 s still | dial words x 0 → −34 px (43 %) → 0 | 1.05 s | `--m-move` both ways | 1 s | a touch speeds it ×4 | none |
+| 122 | Search row press | finger down | thumb brightness 0.92, row scale 0.97 | 0.08 / 0.22 s | press family | 60 ms | — | darkening only |
+
+### 2.7 Menu
+
+| # | Where | Trigger | What moves | Duration | Curve | Delay / stagger | Interrupt | Reduced motion |
+|---|---|---|---|---|---|---|---|---|
+| 123 | Menu ⇄ Languages | tap Language / ← | title, owl and rows: out opacity → 0 (0.16 s ease-in), swapped in place, in 0 → 1 (0.24 s ease-out) | 0.4 s in all | ease-in / ease-out | — | — | same (fades) |
+| 124 | Menu ← appears | Languages shown | ← opacity 0 → 1 | 0.35 s | ease | — | — | same |
+| 125 | Language picked | tap a language | tick opacity 0 → 1 (0.2 s), scale 0.6 → 1 (0.3 s `--m-move`); 0.15 s later the list folds back (row 123) | 0.3 s | `--m-move` | 150 ms | — | tick fades only |
+| 126 | Menu tile / row press | finger down | scale 0.97 + brightness 0.9 | 0.08 / 0.22 s | press family | — | — | darkening only |
+| 127 | Menu ← press | finger down | scale 0.88 | 0.08 / 0.22 s | press family | — | — | none (Motion 13: was an instant 50 % dim) |
+| 128 | Menu tile art | subscription switched | line art colour | 0.4 s | ease | — | — | same |
+| 129 | Owl on the Subscription tile | always | legs swing twice every 7 s (scaleY .72, ±6°) | 7 s loop | ease-in-out | right leg 0.32 s later | — | still |
+| 130 | Design test letters | tap | background → purple, colour → white | 0.2 s | ease-out | — | — | same |
+
+## 3. Things that do not animate (on purpose)
+
+Typing in Search (results swap per key); the run corner (row 70); tab bar during launch; the like/unlike of a heart badge
+under Reduce Motion; the keyboard (system); scroll positions restored when a kept tab comes back (instant, nothing laid
+out anew); the chat's time stamps (none exist).
+
+## 4. Accessibility notes that go with the motion (Motion 13)
+
+- VoiceOver: while a story page or a chat is open, everything under it is hidden from VoiceOver (web: `aria-hidden` on the
+  app and on a page under its chat; Swift: `.fullScreenCover` / navigation do this).
+- Toasts are announced (web: one polite live region, `role=status`; Swift: `AccessibilityNotification.Announcement`).
+  The Undo toast stays 4 s — in Swift keep it on screen while VoiceOver focus is on it.
+- The "↓" pill reads "New messages, 3" (count included); it is hidden from VoiceOver when not shown.
+- The endings pill reads "Interactive, 4 endings, 1 of 4 found" (its dots are decorative).
+- Chat messages are read in order as they arrive (web: `aria-live=polite` on the log). Swift: post an announcement per
+  new message and prefix it with the sender's name ("James: …") — the web does not say who speaks (BUGS 310).
+- Hit targets ≥ 44 pt everywhere (web: invisible extended areas; Swift: `.contentShape` / `.frame(minWidth: 44, minHeight: 44)`).
+- Text: secondary lavender `#a09cb7` (was #9b97b3) — 4.6:1 on the field colour `#34315a`, 5.6:1 on the background.
+  Use Dynamic Type in Swift; the web was checked with every font size × 1.3 at 375 pt: nothing overlaps, the page's
+  endings pill drops its first word as on narrow phones, tiles wrap titles to two lines.
