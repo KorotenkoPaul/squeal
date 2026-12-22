@@ -223,7 +223,8 @@ out anew); the chat's time stamps (none exist).
 - The "↓" pill reads "New messages, 3" (count included); it is hidden from VoiceOver when not shown.
 - The endings pill reads "Interactive, 4 endings, 1 of 4 found" (its dots are decorative).
 - Chat messages are read in order as they arrive (web: `aria-live=polite` on the log). Swift: post an announcement per
-  new message and prefix it with the sender's name ("James: …") — the web does not say who speaks (BUGS 310).
+  new message and prefix it with the sender's name ("James: …") — the web does too since Motion 14 (BUGS 310: the name
+  is the alt text of an empty `::before`, never seen); a video circle reads "James: Video message: …".
 - Hit targets ≥ 44 pt everywhere (web: invisible extended areas; Swift: `.contentShape` / `.frame(minWidth: 44, minHeight: 44)`).
 - Text: secondary lavender `#a09cb7` (was #9b97b3) — 4.6:1 on the field colour `#34315a`, 5.6:1 on the background.
   Use Dynamic Type in Swift; the web was checked with every font size × 1.3 at 375 pt: nothing overlaps, the page's

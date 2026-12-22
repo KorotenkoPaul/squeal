@@ -897,6 +897,9 @@ img.broke { display: none; }
 .ui-seg button { position: relative; } .ui-seg button::after { content: ""; position: absolute; inset: -4px -2px; }
 /* words only for VoiceOver (the toasts' announcer) */
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* #310: VoiceOver says who writes ("James: …"): the name is generated text, read by screen readers but never seen and
+   never part of the bubble's own text (textContent, sizes and the layout stay exactly as they were) */
+.msg[data-who]:not(.vcircle)::before { content: "" / attr(data-who) ": "; }
 @media (prefers-reduced-motion: reduce) { :is(.row-card, .row-out).snap :is(.face, .rm-vis i, .rm-vis span) { transition: none; } }
 </style>
 
@@ -3582,7 +3585,7 @@ function warmChat() {
   const box = appRect(); Object.assign(d.style, { left: box.left + "px", width: box.width + "px" });
   d.innerHTML = `<section class="chat doodles"><div class="head"><button class="back"><svg viewBox="0 0 16 16" style="width:16px;height:16px"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="avatar">${esc((ep.left || "?")[0])}</div>
     <div class="who"><b>${esc(ep.left || "")}</b><small>${tr("online")}</small></div><div class="ep-seg"><span class="ep-ind"></span>${s.episodes.map((e, k) => `<button>${k + 1}</button>`).join("")}</div></div>
-    <div class="log"><div class="intro">${esc(ep.prologue || "")}</div>${ms.map((m, k) => `<div class="msg ${m.from === ep.right ? "me" : "them"} ${k && ms[k - 1].from === m.from ? "joined" : "lead"}">${esc(m.text)}</div>`).join("")}</div>
+    <div class="log"><div class="intro">${esc(ep.prologue || "")}</div>${ms.map((m, k) => `<div class="msg ${m.from === ep.right ? "me" : "them"} ${k && ms[k - 1].from === m.from ? "joined" : "lead"}" data-who="${esc(m.from || "")}">${esc(m.text)}</div>`).join("")}</div>
     <div class="foot"><span class="cont">${tr("tap")}</span></div></section>`;
   layer.appendChild(d); void d.offsetHeight; d.remove();
 }
@@ -4236,9 +4239,17 @@ function wallLay(cfg, seed, W, H, vis) { const T = WALL_T, out = [];
     for (let ox = -T; ox < W + T; ox += T) for (let oy = 0; oy < H + T; oy += T) {
       const x = ox + it.px, y = oy + it.py; if (x > -it.s && x < W && y > -it.s && y < H) out.push({ ...it, x, y }); } }
   return out; }
+/* Motion 14: each doodle is a copy of one made once per drawing (the same span and SVG as before), not read anew from
+   text — a part switch makes every doodle of the wallpaper at once (to let them fall): making them was a third of that tap's
+   work (21 of 66 ms with the CPU 4x slower), and a copy costs ~40 % less than reading the same text anew */
+const WALL_PROTO = new Map();
 function wallEl(it) {
-  const el = document.createElement("span"); el.className = "wpi"; el.style.width = el.style.height = it.s.toFixed(1) + "px";
-  el.innerHTML = `<svg viewBox="0 0 24 24" width="${it.s.toFixed(1)}" height="${it.s.toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".075" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${DOODLE[it.name] || ""}</svg>`;
+  let p = WALL_PROTO.get(it.name);
+  if (!p) { p = document.createElement("span"); p.className = "wpi";
+    p.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-opacity=".075" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${DOODLE[it.name] || ""}</svg>`;
+    WALL_PROTO.set(it.name, p); }
+  const el = p.cloneNode(true), sz = it.s.toFixed(1), svg = el.firstChild;
+  el.style.width = el.style.height = sz + "px"; svg.setAttribute("width", sz); svg.setAttribute("height", sz);
   el.style.transform = `translate(${it.cx.toFixed(1)}px, ${it.cy.toFixed(1)}px) rotate(${it.crot.toFixed(1)}deg)`;
   WALL.fx.appendChild(el); return el; }
 const WALL_G = 2800;                                                    // px/s²: a brisk, natural fall on a phone screen
@@ -4377,7 +4388,7 @@ let nowPlaying = null;
 function videoCircle(d, m) {
   d.classList.add("vcircle");
   d.innerHTML = `<div class="vc"><video src="${m.video}" muted loop playsinline preload="metadata" autoplay></video><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5"/></svg><span class="vcdur">0:${String(m.dur || 0).padStart(2, "0")}</span></div>`;
-  d.setAttribute("aria-label", "Video message: " + m.text);   // no caption on screen; the description is kept for screen readers
+  d.setAttribute("aria-label", (m.from ? m.from + ": " : "") + "Video message: " + m.text);   // no caption on screen; the description is kept for screen readers
   const v = d.querySelector("video"), ring = d.querySelector(".ring circle"), lab = d.querySelector(".vcdur"), L = 2 * Math.PI * 48.5;
   ring.style.strokeDasharray = L; ring.style.strokeDashoffset = L;
   const paint = () => { ring.style.strokeDashoffset = d.classList.contains("playing") && v.duration ? L * (1 - v.currentTime / v.duration) : L;
@@ -4886,10 +4897,10 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     if (adopt && adopt.isConnected && m.from === ep.right && !m.video && !m.voice && !m.call && !m.deleted) {   // A: the tapped draft becomes this message, where it stands
       const d = adopt; adopt = null; let above = d.previousElementSibling; while (above && above.classList.contains("draft")) above = above.previousElementSibling;
       if (d.textContent !== m.text) d.textContent = m.text;
-      d.className = "msg me"; d.removeAttribute("role"); d.removeAttribute("tabindex"); delete d.dataset.k; d.onclick = null; d.style.pointerEvents = "";
+      d.className = "msg me"; d.removeAttribute("role"); d.removeAttribute("tabindex"); delete d.dataset.k; d.onclick = null; d.style.pointerEvents = ""; if (m.from) d.dataset.who = m.from;
       d._ans = !!m.answer; place(d, m, above); room = 0; fromTyping = null; return; }
     adopt = null;
-    const d = document.createElement("div"); d.className = "msg " + (m.from === ep.right ? "me" : "them"); d._ans = !!m.answer;   // (an answer the reader picked: "back to a choice" finds it, Motion 3)
+    const d = document.createElement("div"); d.className = "msg " + (m.from === ep.right ? "me" : "them"); d._ans = !!m.answer; if (m.from) d.dataset.who = m.from;   // (#310)   // (an answer the reader picked: "back to a choice" finds it, Motion 3)
     if (m.silence) { room = 0; fromTyping = null; return; }           // a silence leaves nothing in the conversation
     if (m.call) {                                                     // a missed call: a line of the phone itself, in the middle
       const out = m.from === ep.right;
