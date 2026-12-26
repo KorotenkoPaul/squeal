@@ -95,6 +95,51 @@ const path = require('path');
     await p.evaluate(() => setLang('en'));
     await p.close();
   }
+  /* BUGS 334: VoiceOver names follow the language. In de/fr/es/ru no aria-label on the main screens (the four tabs, a story's
+     page, a chat with parts and a video message, an interactive chat at its ending, Favourites with a story, Search with
+     its filters, the Menu) is one of the English names; the tab bar's names change when the language is picked in the Menu */
+  {
+    const EN = new Set(['Stories', 'Favourites', 'Search', 'Menu', 'Sections', 'Filters', 'How scary', 'How scary?', 'Fear level', 'Read', 'Close',
+      'Start over', 'Favourite', 'Parts', 'Back', 'Off', 'New messages', 'Play voice message', 'Pause voice message', 'Continue', 'Choose your ending',
+      'Tap: start this part over. Hold: start every part over']);
+    const EN_RE = [/^Remove /, /\d+% read$/, /^Part \d+$/, /^Back to choice \d+$/, /Video message:/];
+    const p = await b.newPage({ viewport: { width: 393, height: 852 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(url); await p.waitForTimeout(300);
+    const english = labs => [...new Set(labs.filter(a => EN.has(a) || EN_RE.some(r => r.test(a))))];
+    for (const l of ['de', 'fr', 'es', 'ru', 'en']) {
+      const seen = await p.evaluate(async l => {
+        const wait = ms => new Promise(r => setTimeout(r, ms)), labs = () => [...document.querySelectorAll('[aria-label]')].map(e => e.getAttribute('aria-label')), all = [];
+        const clear = () => { document.querySelectorAll('#layer > .screen, #layer > .sheet').forEach(x => x.remove()); };
+        const multi = STORIES.find(s => s.episodes.length > 1 && !s.interactive) || STORIES.find(s => s.episodes.length > 1);
+        const vid = STORIES.find(s => s.episodes.some(e => (e.messages || []).some(m => m.video)));
+        const ix = STORIES.find(s => s.interactive && s.episodes.length === 1);
+        localStorage.clear(); localStorage.setItem('squeal:favs', JSON.stringify([STORIES[0].id]));
+        localStorage.setItem('squeal:p:' + multi.id, JSON.stringify({ ep: 0, pos: multi.episodes.map(e => Math.floor((e.messages || []).length / 2)) }));
+        setLang(l); clear();
+        for (const t of ['home', 'fav', 'search', 'menu']) { tab = t; render(); await wait(60); all.push(...labs()); }
+        tab = 'search'; render(); document.querySelectorAll('#view .sf').forEach(x => x.click()); await wait(60); all.push(...labs());
+        tab = 'home'; render(); preview(multi.id); await wait(120); all.push(...labs()); clear();
+        openStory(multi.id, 0); await wait(300); all.push(...labs()); clear();
+        if (vid) { const k = vid.episodes.findIndex(e => (e.messages || []).some(m => m.video)); localStorage.setItem('squeal:p:' + vid.id, JSON.stringify({ ep: k, pos: vid.episodes.map(e => (e.messages || []).length) }));
+          openStory(vid.id, k); await wait(300); all.push(...labs()); clear(); }
+        if (ix) { const e = ix.episodes[0], seen = new Set(), q = [[e.start]]; let path = null;   // the shortest way to an ending
+          while (q.length && !path) { const w = q.shift(), n = e.nodes[w.at(-1)]; if (n.ending && w.length > 1) { path = w; break; } for (const c of n.choices || []) if (!seen.has(c.next)) { seen.add(c.next); q.push([...w, c.next]); } }
+          if (path) { const len = path.reduce((a, n, k) => a + e.nodes[n].messages.length + (k ? 1 : 0), 0);
+            localStorage.setItem('squeal:p:' + ix.id, JSON.stringify({ ep: 0, pos: [len], path, v: ix.v })); openStory(ix.id, 0); await wait(600); all.push(...labs(), document.querySelector('.screen .turn') ? '#turns' : '#no-turns'); clear(); } }
+        return all; }, l);
+      const own = new Set(await p.evaluate(l => Object.values(UI[l]).filter(v => typeof v === 'string'), l));   // (a word that is the same in this language — fr "Menu", "Sections" — is not English)
+      const en = l === 'en' ? english(seen) : english(seen).filter(a => !own.has(a));
+      if (l === 'en') { if (en.length < 12) fails.push(`aria labels en: only ${en.length} English names found — the check sees too little (${en.join(', ')})`); if (!seen.includes('#turns')) fails.push('aria labels: the interactive chat at its ending shows no "back to a choice" buttons — the check misses them'); }
+      else if (en.length) fails.push(`aria labels ${l}: English names: ${en.join(' | ')}`);
+    }
+    /* the tab bar after a language picked in the Menu (it is made once and kept) */
+    await p.evaluate(() => { localStorage.clear(); setLang('en'); tab = 'menu'; render(); });
+    await p.click('[data-m="lang"]'); await p.waitForTimeout(800); await p.click('[data-m="l:ru"]'); await p.waitForTimeout(900);
+    const tabs = await p.evaluate(() => [document.querySelector('nav.tabs').getAttribute('aria-label'), ...[...document.querySelectorAll('nav.tabs [data-tab]')].map(x => x.getAttribute('aria-label'))].join(', '));
+    if (tabs !== 'Разделы, Истории, Избранное, Поиск, Меню') fails.push(`aria labels: after picking Русский in the Menu the tab bar says "${tabs}"`);
+    errs.forEach(e => fails.push('aria labels: page error ' + e));
+    await p.close();
+  }
   /* the menu owl swings both legs every 7 s, and neither with reduced motion (BUGS 172) */
   for (const rm of ['no-preference', 'reduce']) {
     const p = await b.newPage({ viewport: { width: 393, height: 852 }, reducedMotion: rm });
@@ -137,5 +182,5 @@ const path = require('path');
   }
   await b.close();
   if (fails.length) { console.error('SMOKE FAILED\n  ' + fails.join('\n  ')); process.exit(1); }
-  console.log(`smoke ok: ${stories.length} stories x 5 progress states, 4 tabs, slider titles fit at 320/390/430, chat doodles fall and fly in, 5 languages, home: interactive slider/grid first, endings pills, AI line`);
+  console.log(`smoke ok: ${stories.length} stories x 5 progress states, 4 tabs, slider titles fit at 320/390/430, chat doodles fall and fly in, 5 languages, VoiceOver names in each language, home: interactive slider/grid first, endings pills, AI line`);
 })();

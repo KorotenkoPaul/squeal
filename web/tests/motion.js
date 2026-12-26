@@ -942,7 +942,7 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '1'); openStory('grave', 0); }); await sleep(1500);
       for (let k = 0; k < 3; k++) { await t.tap(t.W / 2, t.H * .4); await sleep(800); } await sleep(900);
       const r = await t.p.evaluate(() => { const w = document.querySelector('.paywall'); if (!w) return null; const rs = document.getElementById('pay-restore'), q = w.getBoundingClientRect();
-        return { head: w.querySelector(':scope > span')?.textContent || '', bg: getComputedStyle(w.querySelector('#pay')).backgroundColor, what: w.querySelector('.pay-what')?.textContent || '', terms: w.querySelector('.pay-terms')?.textContent || '', price: typeof PAY_PRICE === 'string' ? PAY_PRICE : null, restore: !!rs, bottom: q.bottom, vh: innerHeight,
+        return { head: w.querySelector(':scope > span')?.textContent || '', bg: getComputedStyle(w.querySelector('#pay')).backgroundColor, what: w.querySelector('.pay-what')?.textContent || '', terms: w.querySelector('.pay-terms')?.textContent || '', price: typeof payPrice === 'function' ? payPrice() : null, restore: !!rs, bottom: q.bottom, vh: innerHeight,
           over: [...w.querySelectorAll('*')].some(e => { const b = e.getBoundingClientRect(); return b.width && (b.left < -.5 || b.right > innerWidth + .5); }) }; });
       if (!r) { bad(name, `${size.width} ${lang}: no paywall`); await done(t, name); continue; }
       if (!/\d/.test(r.what)) bad(name, `${size.width} ${lang}: no line saying what opens (${r.what})`);
