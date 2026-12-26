@@ -7,7 +7,7 @@
 // All of it takes over 30 min now ("fixes #191" taps every answer of every interactive story, 7 screens): longer than a
 // test may run here. Run it in two: SKIP="#191" node web/tests/polish.js   and   node web/tests/polish.js "#191"  (in the background).
 const { chromium } = require('playwright');
-const { pageUrl, PHONES, phone, watch, sleep } = require('./lib');
+const { pageUrl, PHONES, SMALL, phone, watch, sleep } = require('./lib');
 const only = process.argv[2] || '';
 const fails = [], notes = [];
 (async () => {
@@ -510,6 +510,41 @@ const fails = [], notes = [];
         if (w.moved > 1.5) bad(name, `${V} ${size.width} ${lang} ${s.id} answer ${k + 1}: what was written before moved ${w.moved.toFixed(1)} px`); }
       await done(t, name); }
     notes.push(`${name}: ${picks} answers picked, at most ${worst.toFixed(1)} px behind the panel`); });
+
+  /* ---------- BUGS 325 / 326 (2026-12-26): narrow screens ---------- */
+  test('narrow: Search chips at 320 px are whole in en/de/ru; es/fr fade at the right until scrolled to the end (#326)', async () => { const name = 'narrow chips';
+    for (const lang of ['en', 'de', 'ru', 'es', 'fr']) { const t = await open({ size: SMALL, lang });
+      await t.p.click('#tab-search'); await sleep(900);
+      const look = () => t.p.evaluate(() => { const r = document.querySelector('.sfilt'), cs = getComputedStyle(r);
+        return { over: r.scrollWidth - r.clientWidth, mask: (cs.maskImage || cs.webkitMaskImage || 'none') !== 'none',
+          font: Math.min(...[...r.children].map(c => parseFloat(getComputedStyle(c).fontSize))), h: Math.min(...[...r.children].map(c => c.offsetHeight - 2 * parseFloat(getComputedStyle(c, '::after').top))) }; });
+      const a = await look();
+      if (a.font < 13 || a.h < 44) bad(name, `${lang}: words ${a.font} px, finger area ${a.h} px (13 / 44 at least)`);
+      if (['en', 'de', 'ru'].includes(lang)) { if (a.over > 0 || a.mask) bad(name, `${lang}: the row overflows by ${a.over} px, fade ${a.mask}`); }
+      else { if (a.over > 0 && !a.mask) bad(name, `${lang}: ${a.over} px off the row and no fade`); if (!a.mask) bad(name, `${lang}: no fade`);
+        await t.p.evaluate(() => { document.querySelector('.sfilt').scrollLeft = 999; }); await sleep(250);
+        if ((await look()).mask) bad(name, `${lang}: the fade stays at the end of the row`); }
+      await done(t, name); } });
+  test('narrow: "Back to a choice" at 262 and 240 px stays on the screen, the words over the numbers (#325)', async () => { const name = 'narrow turns';
+    for (const width of [262, 240, 393]) for (const lang of ['en', 'de', 'ru', 'es', 'fr']) { const t = await open({ size: { width, height: 568 }, lang });
+      /* the story with the most choices on its way (the first answer every time), read to that ending: opened again it
+         shows the end at once */
+      await t.p.evaluate(() => { let best = null;
+        for (const s of STORIES) { const e = s.episodes[0]; if (!s.interactive || !e.nodes) continue;
+          const path = [e.start]; let n = e.nodes[e.start], len = n.messages.length;
+          while (n.choices?.length) { path.push(n.choices[0].next); n = e.nodes[n.choices[0].next]; len += n.messages.length + 1; }
+          if (!best || path.length > best.path.length) best = { s, path, len }; }
+        const { s, path, len } = best; localStorage.setItem('squeal:p:' + s.id, JSON.stringify({ ep: 0, pos: [len], path, v: s.v })); openStory(s.id, 0); });
+      await t.p.waitForSelector('.screen .turn', { timeout: 8000 }).catch(() => {}); await sleep(900);
+      const q = await t.p.evaluate(() => { const row = document.querySelector('.screen .turns'); if (!row) return null;
+        const w = row.querySelector('span').getBoundingClientRect(), bs = [...row.querySelectorAll('.turn')].map(b => b.getBoundingClientRect());
+        return { out: [w, ...bs].filter(r => r.left < 0 || r.right > innerWidth + .5).length, over: row.scrollWidth - row.clientWidth, under: bs.every(b => b.top >= w.bottom),
+          one: bs.every(b => b.top < w.bottom && b.bottom > w.top), n: bs.length }; });
+      if (!q || q.n < 3) bad(name, `${width} ${lang}: no "Back to a choice" row with 3 numbers (${q?.n})`);
+      else { if (q.out || q.over > 0) bad(name, `${width} ${lang}: ${q.out} of the row's items off the screen, row ${q.over} px too wide`);
+        if (!q.one && !q.under) bad(name, `${width} ${lang}: the words are neither beside all the numbers nor above them all`);
+        if (width === 393 && lang === 'en' && !q.one) bad(name, `${width} ${lang}: the row broke on a full-size phone`); }
+      await done(t, name); } });
 
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue; if (process.env.SKIP && name.includes(process.env.SKIP)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
