@@ -920,7 +920,7 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
 
   /* R6: the paywall says what opens, the price and period, "Cancel any time · Restore"; nothing cut off at 320 px */
   tests['paywall words: what opens, the price, cancel any time, Restore'] = async () => { const name = 'paywall words';
-    for (const [size, lang] of [[SMALL, 'de'], [PHONES.iphoneSE, 'en'], [SMALL, 'ru']]) { const t = await open({ size, ls: { lang: JSON.stringify(lang) } });
+    for (const [size, lang] of [[SMALL, 'de'], [PHONES.iphoneSE, 'en'], [SMALL, 'ru'], [SMALL, 'en'], [SMALL, 'fr'], [SMALL, 'es']]) { const t = await open({ size, ls: { lang: JSON.stringify(lang) } });
       await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '1'); openStory('grave', 0); }); await sleep(1500);
       for (let k = 0; k < 3; k++) { await t.tap(t.W / 2, t.H * .4); await sleep(800); } await sleep(900);
       const r = await t.p.evaluate(() => { const w = document.querySelector('.paywall'); if (!w) return null; const rs = document.getElementById('pay-restore'), q = w.getBoundingClientRect();
@@ -929,13 +929,33 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       if (!r) { bad(name, `${size.width} ${lang}: no paywall`); await done(t, name); continue; }
       if (!/\d/.test(r.what)) bad(name, `${size.width} ${lang}: no line saying what opens (${r.what})`);
       if (r.bg !== 'rgb(123, 87, 201)') bad(name, `${size.width} ${lang}: the button is not the accent purple (${r.bg})`);
-      const head = { en: 'Your free messages are used up', de: 'Deine Gratis-Nachrichten sind aufgebraucht', ru: 'Бесплатные сообщения закончились' }[lang];
+      const head = { en: 'Your free messages are used up', de: 'Deine Gratis-Nachrichten sind aufgebraucht', fr: 'Vos messages gratuits sont épuisés', es: 'Se acabaron tus mensajes gratis', ru: 'Бесплатные сообщения закончились' }[lang];
       if (r.head !== head) bad(name, `${size.width} ${lang}: the heading reads "${r.head}"`);
       if (!r.price || !r.terms.includes(r.price)) bad(name, `${size.width} ${lang}: no price in "${r.terms}"`);
       if (!r.restore) bad(name, `${size.width} ${lang}: no Restore`);
+      /* BUGS 318: Restore on its own line under the terms, centred; 44 px to tap; each of the two on one line */
+      const rl = r.restore && await t.p.evaluate(() => { const rs = document.getElementById('pay-restore'), tm = document.querySelector('.pay-terms'), a = rs.getBoundingClientRect(), b = tm.getBoundingClientRect(), pad = parseFloat(getComputedStyle(rs, '::after').height), cy = a.top + a.height / 2;
+        const lines = e => { const g = document.createRange(); g.selectNodeContents(e); return new Set([...g.getClientRects()].filter(x => x.width).map(x => Math.round(x.bottom / 6))).size; };
+        return { pad, under: a.top >= b.bottom - .5, off: Math.abs(a.left + a.width / 2 - innerWidth / 2), l: [lines(tm), lines(rs)], hit: [-20, 18].filter(d => document.elementFromPoint(a.left + a.width / 2, cy + d) !== rs) }; });
+      if (rl && (rl.pad < 44 || rl.hit.length)) bad(name, `${size.width} ${lang}: Restore tap area under 44 px (pad ${rl.pad}, misses at ${rl.hit})`);
+      if (rl && (!rl.under || rl.off > 1)) bad(name, `${size.width} ${lang}: Restore is not on its own centred line (under ${rl.under}, off ${rl.off.toFixed(1)})`);
+      if (rl && rl.l.join() !== '1,1') bad(name, `${size.width} ${lang}: terms / Restore on ${rl.l} lines`);
       if (r.bottom > r.vh + .5 || r.over) bad(name, `${size.width} ${lang}: cut off (bottom ${r.bottom.toFixed(0)} of ${r.vh}, sideways ${r.over})`);
       if (r.restore) { await sleep(600); await t.tapEl('#pay-restore'); await sleep(300); const toast = await t.p.evaluate(() => document.querySelector('.toast')?.textContent || '');
         if (!toast) bad(name, `${size.width} ${lang}: Restore does nothing`); }
+      await done(t, name); } };
+
+  /* BUGS 319: the note after ↺ is under the row of buttons, one line, over no button: 320 px, 5 languages, its three texts */
+  tests['restart note: one line under the buttons, over neither ✕ nor ↺'] = async () => { const name = 'restart note';
+    for (const lang of ['en', 'de', 'fr', 'es', 'ru']) { const t = await open({ size: SMALL, ls: { lang: JSON.stringify(lang), 'p:grave': { ep: 0, pos: [30] } } });
+      await t.p.evaluate(() => preview('grave')); await sleep(1400);
+      const look = () => t.p.evaluate(() => { const n = document.querySelector('#layer .sheet .note:not(.out)'); if (!n) return null; const q = n.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(n);
+        const over = [...document.querySelectorAll('#layer .sheet :is(#pv-back, #pv-reset:not(.none), #pv-like)')].filter(b => { const r = b.getBoundingClientRect(); return q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }).map(b => b.id);
+        return { text: n.textContent, over, lines: new Set([...g.getClientRects()].map(x => Math.round(x.bottom / 6))).size, two: n.classList.contains('two'), cut: n.scrollWidth > n.clientWidth + 1, inside: q.left >= -.5 && q.right <= innerWidth + .5 }; });
+      const check = r => { if (!r) return bad(name, `${lang}: no note`); if (r.over.length || r.lines !== 1 || r.two || r.cut || !r.inside) bad(name, `${lang} "${r.text}": ${r.lines} line(s), over ${r.over.join() || 'nothing'}, cut ${r.cut}, inside ${r.inside}`); };
+      await t.tapEl('#pv-reset'); await sleep(900); check(await look());
+      /* the two other texts in the same box */
+      for (const k of ['storyOver', 'allOver']) { await t.p.evaluate(k => { const n = document.querySelector('#layer .sheet .note') || document.querySelector('#layer .sheet .chrome').appendChild(Object.assign(document.createElement('div'), { className: 'note' })); n.textContent = tr(k); }, k); await sleep(100); check(await look()); }
       await done(t, name); } };
 
   /* R11: the story page: three lines of description and "more"; marks for voice, video, parts where the story has them */
@@ -967,6 +987,8 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     const f = await t.p.evaluate(() => __stop()), ys = f.map(x => x[1]), rs = f.map(x => x[0]);
     if (Math.max(...ys) - Math.min(...ys) > .5 || rs.some(y => y == null)) bad(name, `Home moves while the chat leaves (genres ${Math.min(...ys).toFixed(0)}–${Math.max(...ys).toFixed(0)}, row ${rs.includes(null) ? 'missing in some frames' : 'there'})`);
     const pos = await t.p.evaluate(() => prog(STORIES.find(s => s.id === 'grave')).pos[0]);
+    const ring = await t.p.evaluate(() => { const q = document.querySelector('.cont-card .cc-ring').getBoundingClientRect(); return [q.width, q.height]; });
+    if (ring.join() !== '26,26') bad(name, `the card's ring is ${ring} px (26)`);
     const g = await t.p.evaluate(() => { const r = document.querySelector('.cont-row'), d = document.getElementById('dots').getBoundingClientRect(), c = document.querySelector('#view > .chips').getBoundingClientRect(), q = r.getBoundingClientRect(); return { above: q.top - d.bottom, below: c.top + 5 - q.bottom, h: q.height }; });
     if (Math.abs(g.above - 20) > 1.5 || Math.abs(g.below - 16) > 1.5) bad(name, `spacing dots → row ${g.above.toFixed(1)} (20), row → genres ${g.below.toFixed(1)} (16)`);
     await t.tapEl('.cont-card[data-cont="grave"]'); await sleep(1300);

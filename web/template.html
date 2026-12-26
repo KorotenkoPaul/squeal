@@ -147,16 +147,15 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 /* (Motion 13: the same press as their neighbours ✕ and ← and every other button — in 0.08 s, back on the app's spring
    0.22 s; it was 0.12 s ease-out both ways, the one press in the app that did not spring back) */
 
-/* the note sits to the left of the buttons, level with them, so the finger on the button never hides it */
-/* the note docks to the buttons (2026-11-09): as tall as their circles (40 px), the same backdrop, the same 12 px
-   gap to the reset button as between reset and heart, and the preview description's type */
-.chrome .note { position: absolute; top: 10px; right: calc(max(12px, env(safe-area-inset-right, 0px)) + 104px); height: 40px; box-sizing: border-box;
+/* the note after ↺: under the row of buttons, at the right, the whole width free for one line (BUGS 319: beside them it
+   was squeezed between ✕ and ↺ into two lines at 320). The buttons' backdrop and 40 px, the description's type. 62 px:
+   the buttons end at 50, their tap areas at 58 */
+.chrome .note { position: absolute; top: 62px; right: max(12px, env(safe-area-inset-right, 0px)); height: 40px; box-sizing: border-box;
   display: flex; align-items: center; padding: 0 16px; border-radius: 20px;
   background: rgba(23,18,44,.6); color: var(--muted); font-size: 15px; font-weight: 400; line-height: 1.45;   /* the arrow's and the plain heart's colour (2026-11-09) */
   white-space: nowrap; transform-origin: right center; animation: noteIn .28s var(--m-in) both;
-  /* never over the ✕ (long notes in de/es/fr/ru ran over it and took its taps): it keeps clear of it, wraps to two
-     lines when it must, and takes no touches (2026-11-12) */
-  max-width: calc(100% - 2 * max(12px, env(safe-area-inset-right, 0px)) - 104px - 48px); pointer-events: none; }
+  /* two lines only if it ever cannot fit; it takes no touches (2026-11-12) */
+  max-width: calc(100% - 2 * max(12px, env(safe-area-inset-right, 0px))); pointer-events: none; }
 .chrome .note.two { white-space: normal; height: auto; min-height: 40px; padding-block: 4px; line-height: 1.2; font-size: 14px; text-align: right; }
 .chrome .note.out { animation: noteOut .2s ease-in both; }   /* Motion 13: in 0.28 s on the arrive curve, out 0.2 s — as a toast (was 0.3 s move / 0.25 s) */
 @keyframes noteIn { from { opacity: 0; transform: translateX(8px) scale(.96); } to { opacity: 1; transform: none; } }
@@ -249,14 +248,14 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
    line) round a white play mark */
 .cont-row { flex: none; display: flex; gap: 10px; margin: 0 -18px 2px; padding: 0 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 18px; scrollbar-width: none; overscroll-behavior-x: contain; }
 .cont-row::-webkit-scrollbar { display: none; }
-.cont-card { flex: none; width: 100%; scroll-snap-align: start; display: flex; align-items: center; gap: 12px; height: 60px; padding: 8px 12px 8px 8px; border-radius: 14px; background: rgba(52,49,90,.85); text-align: left; transition: transform .22s var(--m-pop); }
+.cont-card { flex: none; width: 100%; scroll-snap-align: start; display: flex; align-items: center; gap: 8px; height: 60px; padding: 8px 10px 8px 8px; border-radius: 14px; background: rgba(52,49,90,.85); text-align: left; transition: transform .22s var(--m-pop); }
 .cont-row.many .cont-card { width: 82%; }
 .cont-card.pressing { transform: scale(.97); transition-duration: .08s; transition-timing-function: ease-out; }
 .cont-card .mini { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--deep); }
 .cont-card .cc-w { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .cont-card small { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cont-card b { font-size: 15px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cc-ring { flex: none; width: 30px; height: 30px; }
+.cc-ring { flex: none; width: 26px; height: 26px; }
 .cc-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .cc-ring circle { fill: none; stroke-width: 2.5; } .cc-ring .tr { stroke: rgba(255,255,255,.14); } .cc-ring .fl { stroke: #7b57c9; stroke-linecap: round; stroke-dasharray: 1; }
 .cc-ring path { fill: #fff; transform: rotate(90deg); transform-origin: 16px 16px; }
@@ -884,12 +883,13 @@ img.cover, img.cover-bg { max-width: none !important; max-height: none !importan
 /* Free taps are counted quietly (never shown); when they run out, the paywall replaces "Tap to continue" */
 .paywall { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
 .paywall > span { color: var(--muted); font-size: 14px; }
-/* R6: what opens (white, 15 px), and under the button the price · cancel · Restore (12 px, muted; Restore underlined) */
+/* R6: what opens (white, 15 px), and under the button the price · cancel, then Restore on its own line (12 px, muted; Restore underlined) */
 .paywall { gap: 10px; } .paywall .pay-what { font-size: 15px; font-weight: 600; color: #e6e3f2; text-align: center; text-wrap: balance; margin-bottom: 2px; }
 .paywall .pay-terms { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 6px; color: var(--muted); font-size: 12px; line-height: 1.4; text-align: center; }
 .paywall .pay-terms .sep { opacity: .7; }
-.paywall #pay-restore { position: relative; padding: 0; background: none; color: var(--muted); font: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.paywall #pay-restore::after { content: ""; position: absolute; inset: -14px -8px; }
+/* BUGS 318: Restore on its own quiet line under the terms (4 px), its tap area 44 px tall (an invisible pad) */
+.paywall #pay-restore { position: relative; margin-top: -6px; padding: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; line-height: 1.4; white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; }
+.paywall #pay-restore::after { content: ""; position: absolute; left: -16px; right: -16px; top: 50%; height: 44px; margin-top: -24px; }   /* (2 px up: the whole pad stays on a 568 px screen) */
 .paywall button { padding: 13px 22px; max-width: 100%; line-height: 1.25; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 800; font-size: 16px; }
 @media (max-width: 340px) { .paywall button { padding-inline: 16px; } }   /* the smallest iPhone: every language on one line with room to spare (#184) */
 .cont { color: var(--muted); opacity: .9; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
@@ -4044,7 +4044,7 @@ function wire(sheet, s, fitted) {
         r.animate([{ opacity: 1, visibility: "visible" }, { opacity: 0, visibility: "visible" }], { duration: 200, easing: M_IN }); }
       sheet.querySelector(".parts")?.classList.add("still");        // redrawn after a reset: the parts' water just stands, no wave plays (2026-11-09)
       const n = document.createElement("div"); n.className = "note"; n.textContent = msg; n.setAttribute("role", "status");
-      sheet.querySelector(".chrome").appendChild(n); if (n.scrollWidth > n.clientWidth + 1) n.classList.add("two");   // too long for one line beside the ✕
+      sheet.querySelector(".chrome").appendChild(n); if (n.scrollWidth > n.clientWidth + 1) n.classList.add("two");   // too long for one line
       setTimeout(() => { n.classList.add("out"); setTimeout(() => n.remove(), 300); }, 1800);
     }; setTimeout(run, Math.max(380, drain(ks))); };
     /* A tap starts the selected part over (no ring). Holding: after a short beat (0.2 s, so a tap never
@@ -5563,7 +5563,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     /* R6 (research 2026-12, chosen by Claude 2026-12-26, Pavel may change): the same place and button, plus what opens,
        the price and its period, "Cancel any time · Restore" — no price before the store's sheet is the category's first
        complaint. The price: PAY_PRICE (one place). */
-    foot.innerHTML = `<div class="paywall"><span>${tr("payT")}</span><b class="pay-what">${esc(trN("payWhat", STORIES.length))}</b><button id="pay">${tr("payB")}</button><small class="pay-terms"><span>${esc(tr("payPer", { p: PAY_PRICE }))}</span><span class="sep" aria-hidden="true">·</span><span>${tr("payCancel")}</span><span class="sep" aria-hidden="true">·</span><button id="pay-restore">${tr("payRestore")}</button></small></div>`;
+    foot.innerHTML = `<div class="paywall"><span>${tr("payT")}</span><b class="pay-what">${esc(trN("payWhat", STORIES.length))}</b><button id="pay">${tr("payB")}</button><small class="pay-terms"><span>${esc(tr("payPer", { p: PAY_PRICE }))}</span><span class="sep" aria-hidden="true">·</span><span>${tr("payCancel")}</span></small><button id="pay-restore">${tr("payRestore")}</button></div>`;
     const payAt = performance.now();
     foot.querySelector("#pay-restore").onclick = e => { e.stopPropagation(); if (performance.now() - payAt < 450) return; toast(tr("inApp", { x: trA("menu")[1] })); };
     foot.querySelector("#pay").onclick = e => { e.stopPropagation(); if (performance.now() - payAt < 450) return;   // fast reading into the paywall never presses it (2026-11-13)
