@@ -409,8 +409,11 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .ui-seg button { width: 44px; height: 36px; border-radius: 10px; color: var(--muted); font-weight: 700; font-size: 15px; transition: background-color .2s ease-out, color .2s ease-out; }
 .ui-seg button[aria-checked="true"] { background: var(--me); color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .draft, .rchip, .poll .opt, .poll .opt i, .poll .opt i::after { transition: none; } }
-.turns { flex: 1 0 100%; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 2px; }
-.turns span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-right: 4px; }
+.turns { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin-bottom: 2px; }
+.turns span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-align: center; flex: 1 1 88px; max-width: max-content; }
+/* BUGS 325: the numbers move as one group, the words beside them wrap down to 88 px; a row too narrow even for that (a
+   zoomed page) puts the numbers under the words */
+.turns .tn { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 100%; }
 .turn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px 7px 10px; border-radius: 999px; border: 1.5px solid #9b7ff0; color: var(--text); font-weight: 700; font-size: 14px; }
 .turn svg { width: 14px; height: 14px; }
 .turn:active { background: rgba(123,87,201,.25); }
@@ -542,6 +545,10 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .sf::after { content: ""; position: absolute; inset: -6px -4px; }
 .sf[aria-pressed="true"] { color: #fff; }
 .sf[aria-pressed="true"]::before { opacity: 1; }
+/* BUGS 326 (2026-12-26): a narrow phone (320 px) — the chips a little tighter, so English, German and Russian show all
+   three whole; a row that still does not fit (Spanish, French) fades out at the right edge until it is scrolled to its end */
+@media (max-width: 340px) { .sfilt { gap: 6px; } .sf { padding: 0 11px; } .sf::after { inset: -6px -3px; } }
+.sfilt.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
 .fear-cap { margin: 0 0 -4px; text-align: center; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
 @media (prefers-reduced-motion: reduce) { .sf::before { transition: none; } }
 
@@ -3355,6 +3362,11 @@ function search() {
   /* R18: a chip turns on or off; the list under it is made anew at once and dissolves in (0.16 s, as after Cancel) */
   sv.querySelectorAll(".sf").forEach(b => b.onclick = () => { const k = b.dataset.f; S_FILT.has(k) ? S_FILT.delete(k) : S_FILT.add(k); b.setAttribute("aria-pressed", S_FILT.has(k)); haptic.tap?.();
     if (query) showSearch(); else if (document.activeElement !== q) showLevel(); else return; results.scrollTop = 0; listIn(); });
+  /* BUGS 326: "there is more to the right" — while the row of chips can still be scrolled that way */
+  const sfRow = sv.querySelector(".sfilt");
+  if (sfRow) { const more = () => sfRow.classList.toggle("more", sfRow.scrollWidth - sfRow.clientWidth - sfRow.scrollLeft > 1);
+    sfRow.addEventListener("scroll", more, { passive: true });
+    if (RO) { const o = new ResizeObserver(more); [sfRow, ...sfRow.children].forEach(e => o.observe(e)); } else requestAnimationFrame(more); }
   if (!query) { showLevel(); centreTo(fearLevel, false); }          // (#259: the list first, then the dial is centred — one layout for both, not one each)
   if (query) showSearch();
   /* Motion 7 (2026-12-21, chosen by Claude, Pavel may change): a first-use hint, once for good. The first time Search is
@@ -5776,8 +5788,8 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
         const turns = path.slice(0, -1).map((n, k) => ({ k, upto: path.slice(0, k + 1) }));
         if (turns.length) {
           foot.classList.add("ended");
-          foot.insertAdjacentHTML("afterbegin", `<div class="turns"><span>${tr("turns")}</span>${turns.map((t, j) =>
-            `<button class="turn" data-k="${t.k}" aria-label="Back to choice ${j + 1}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6.5h6.5a4 4 0 0 1 0 8H7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>${j + 1}</button>`).join("")}</div>`);
+          foot.insertAdjacentHTML("afterbegin", `<div class="turns"><span>${tr("turns")}</span><div class="tn">${turns.map((t, j) =>
+            `<button class="turn" data-k="${t.k}" aria-label="Back to choice ${j + 1}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6.5h6.5a4 4 0 0 1 0 8H7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>${j + 1}</button>`).join("")}</div></div>`);
           foot.querySelectorAll(".turn").forEach(b => b.onclick = e => {
             e.stopPropagation(); if (early() || endEarly()) return;
             const taken = path.length - 1 - +b.dataset.k;               // how many of the answers given are taken back
