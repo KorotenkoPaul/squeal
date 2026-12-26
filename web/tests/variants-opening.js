@@ -13,8 +13,12 @@ async ({ fails, notes, part, open }) => {
   /* every frame: where the page stands (its box as drawn) */
   const WATCH = () => { window.__s = []; window.__on = true; let last = performance.now();
     const f = t => { const all = document.querySelectorAll('.sheet'), s = all[all.length - 1], r = s?.getBoundingClientRect();
-      const c = s ? Math.max(0, ...[s.querySelector('.cap'), ...s.querySelectorAll('.pv-body > *'), s.querySelector('.chrome')].filter(Boolean).map(e => +getComputedStyle(e).opacity)) : 0;   // the most visible of the words and buttons on it
-      window.__s.push({ t, dt: t - last, n: all.length, l: r?.left, y: r?.top, w: r?.width, o: s ? +getComputedStyle(s).opacity : 0, c }); last = t; if (window.__on) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+      const op = e => { let o = 1; for (let a = e; a && a !== s; a = a.parentElement) o *= +getComputedStyle(a).opacity; return o; };
+      const c = s ? Math.max(0, ...[...s.querySelectorAll('.pv-body > *'), s.querySelector('.chrome')].filter(Boolean).map(op)) : 0;   // the most visible of the words and buttons under the cover
+      /* (2026-12-26, Text reveal A) the title and genre line are the hero: they may ride with the window — but never cut by its edge */
+      let cut = 0; const cap = s?.querySelector('.cap'); if (cap && op(cap) > .1) { const m = /inset\(\s*[-\d.]+px\s+[-\d.]+px\s+([-\d.]+)px/.exec(getComputedStyle(s).clipPath), k = r.width / s.offsetWidth;
+        cut = Math.max(0, cap.getBoundingClientRect().bottom - (r.top + (s.offsetHeight - (m ? +m[1] : 0)) * k)); }
+      window.__s.push({ t, dt: t - last, n: all.length, l: r?.left, y: r?.top, w: r?.width, o: s ? +getComputedStyle(s).opacity : 0, c, cut }); last = t; if (window.__on) requestAnimationFrame(f); }; requestAnimationFrame(f); };
   const frames = p => p.evaluate(() => { window.__on = false; return window.__s; });
   const state = p => p.evaluate(() => { const all = [...document.querySelectorAll('.sheet')], s = all.find(x => !x._closing && !x._leaving), r = s?.getBoundingClientRect();
     return { n: all.length, live: !!s, rect: r ? [r.left, r.top, r.width, r.height].map(Math.round) : null, moving: !!s?._anim, read: (() => { const q = s?.querySelector('#pv-read')?.getBoundingClientRect(); return q ? q.bottom <= innerHeight + 1 && q.top > 0 : false; })(), chat: !!document.querySelector('.screen') }; });
@@ -29,8 +33,9 @@ async ({ fails, notes, part, open }) => {
       if (Math.abs(x.l - l) > 3 || Math.abs(x.y - y) > 3) { fails.push(`${name}: the page is off the line from its card (at ${x.w.toFixed(0)} px wide it stands at ${x.l.toFixed(0)}, ${x.y.toFixed(0)}; expected ${l.toFixed(0)}, ${y.toFixed(0)})`); break; } }
     if (W - ow <= 30) { const edge = opening ? first : lastF; if (Math.abs(edge.y - o.t) > Math.max(40, o.t * .5)) fails.push(`${name}: the page ${opening ? 'starts' : 'ends'} at ${edge.y.toFixed(0)} px from the top, its card is at ${o.t.toFixed(0)}`); }
     const slow = Math.max(...f.slice(1).map(x => x.dt)); if (slow > 50) fails.push(`${name}: a frame of ${slow.toFixed(0)} ms`);
-    /* the words and buttons wait until the page has room: none shows while the window is under 80 % of the screen's width (D, 2026-12-19) */
+    /* the words and buttons under the cover wait until the page has room: none shows while the window is under 80 % of the screen's width (D, 2026-12-19; since 2026-12-26 the title and genre line may ride with the window, never cut) */
     if (opening && W - ow > 60) { const early = f.find(x => x.w < ow + (W - ow) * .8 && x.c > .1); if (early) fails.push(`${name}: words or buttons already show (${early.c.toFixed(2)}) while the page is only ${early.w.toFixed(0)} px wide`); }
+    { const cut = f.find(x => x.cut > 1.5); if (cut) fails.push(`${name}: the title shows cut by the window's edge (${cut.cut.toFixed(0)} px under it, the page ${cut.w.toFixed(0)} px wide)`); }
     if (opening && (lastF.w < W - .5 || Math.abs(lastF.l) > .5 || Math.abs(lastF.y) > .5 || lastF.o < .99)) fails.push(`${name}: the open page is not the full screen (${JSON.stringify(lastF)})`); };
   const box = (p, sel) => p.evaluate(sel => { const e = [...document.querySelectorAll(sel)].find(e => { const r = e.getBoundingClientRect(); return r.width > 40 && r.left >= 0 && r.right <= innerWidth + 1 && r.top > 0 && r.bottom < innerHeight - 90 && e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }); if (!e) return null;
     const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height }; }, sel);
@@ -122,18 +127,19 @@ async ({ fails, notes, part, open }) => {
   /* ---- Motion 9: a look saved before the new defaults. The Menu wrote every row at once, so its "A" opening and "off"
      progress may be just the old defaults: they become D and A; any other letter was picked and stays ---- */
   await part('saved look from before (migration)', async name => {
-    const cases = [[null, { choice: 'A', open: 'D', prog: 'A', pull: '0', undo: '0' }],
-      [{ choice: 'A', open: 'A' }, { choice: 'A', open: 'D', prog: 'A', pull: '0', undo: '0' }],                  // (before Motion 8: two rows)
-      [{ choice: 'B', open: 'A', prog: '0' }, { choice: 'B', open: 'D', prog: 'A', pull: '0', undo: '0' }],
-      [{ choice: 'A', open: 'C', prog: '0' }, { choice: 'A', open: 'C', prog: 'A', pull: '0', undo: '0' }],
-      [{ choice: 'A', open: 'A', prog: 'B' }, { choice: 'A', open: 'D', prog: 'B', pull: '0', undo: '0' }],
-      [{ choice: 'A', open: 'A', prog: '0', v: 2 }, { choice: 'A', open: 'A', prog: '0', pull: '0', undo: '0' }],   // picked after the change: kept
-      [{ open: 'A', prog: '0' }, { choice: 'A', open: 'A', prog: '0', pull: '0', undo: '0' }],                      // (not written by the Menu: kept)
-      [{ open: 'X', prog: 7 }, { choice: 'A', open: 'D', prog: 'A', pull: '0', undo: '0' }]];
+    const cases = [[null, { choice: 'A', open: 'D', prog: 'A', pull: '0', undo: '0', reveal: 'A' }],
+      [{ choice: 'A', open: 'A' }, { choice: 'A', open: 'D', prog: 'A', pull: '0', undo: '0', reveal: 'A' }],                  // (before Motion 8: two rows)
+      [{ choice: 'B', open: 'A', prog: '0' }, { choice: 'B', open: 'D', prog: 'A', pull: '0', undo: '0', reveal: 'A' }],
+      [{ choice: 'A', open: 'C', prog: '0' }, { choice: 'A', open: 'C', prog: 'A', pull: '0', undo: '0', reveal: 'A' }],
+      [{ choice: 'A', open: 'A', prog: 'B' }, { choice: 'A', open: 'D', prog: 'B', pull: '0', undo: '0', reveal: 'A' }],
+      [{ choice: 'A', open: 'A', prog: '0', v: 2 }, { choice: 'A', open: 'A', prog: '0', pull: '0', undo: '0', reveal: 'A' }],   // picked after the change: kept
+      [{ choice: 'A', open: 'D', prog: 'A', reveal: '0', v: 2 }, { choice: 'A', open: 'D', prog: 'A', pull: '0', undo: '0', reveal: '0' }],   // (2026-12-26: the old cascade picked on purpose: kept)
+      [{ open: 'A', prog: '0' }, { choice: 'A', open: 'A', prog: '0', pull: '0', undo: '0', reveal: 'A' }],                      // (not written by the Menu: kept)
+      [{ open: 'X', prog: 7 }, { choice: 'A', open: 'D', prog: 'A', pull: '0', undo: '0', reveal: 'A' }]];
     const { ctx, p, errs } = await open();
     for (const [saved, want] of cases) { const got = await p.evaluate(sv => { if (sv) localStorage.setItem('squeal:ui', JSON.stringify(sv)); else localStorage.removeItem('squeal:ui'); return uiVar(); }, saved);
-      const gotW = Object.fromEntries(Object.keys(want).map(k => [k, got[k]]));   /* (rows added later have their own checks: only these five here) */
-      if (JSON.stringify(gotW) !== JSON.stringify(want)) fails.push(`${name}: saved ${JSON.stringify(saved)} reads ${JSON.stringify(got)}, ${JSON.stringify(want)} expected`); }
+      const pick = o => JSON.stringify(Object.fromEntries(Object.keys(want).map(k => [k, o[k]])));   // (rows added later by other builds are not this check's business)
+      if (pick(got) !== pick(want)) fails.push(`${name}: saved ${JSON.stringify(saved)} reads ${JSON.stringify(got)}, ${JSON.stringify(want)} expected`); }
     /* with nothing saved, a story opens the new way: the picture in the chat header is the cover, the line is under it */
     await p.evaluate(() => localStorage.removeItem('squeal:ui')); await p.reload(); await sleep(900);
     await p.locator('.tile[data-id="clown"]').scrollIntoViewIfNeeded(); await p.locator('.tile[data-id="clown"]').tap(); await sleep(900); await p.tap('#pv-read'); await sleep(900);
@@ -150,8 +156,10 @@ async ({ fails, notes, part, open }) => {
     /* Motion 12: a fifth row (undo remove: – / A, off by default) */
     /* research build 2026-12-26: three more rows (Continue row, Next story, Calm tiles: – / A, A by default) — other rows may follow */
     const by = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('#ui-test .ui-seg')].map(g => [g.dataset.ui, g.querySelector('[aria-checked="true"]')?.dataset.v + '/' + g.querySelectorAll('button').length])));
-    if (rows.length < 8 || rows[0].on !== 'A' || rows[1].on !== 'D' || rows[2].on !== 'A' || rows[3].on !== '0' || rows[4].on !== '0' || rows.slice(0, 5).map(r => r.n).join() !== '3,4,3,2,2'
+    if (rows.length < 9 || rows[0].on !== 'A' || rows[1].on !== 'D' || rows[2].on !== 'A' || rows[3].on !== '0' || rows[4].on !== '0' || rows.slice(0, 5).map(r => r.n).join() !== '3,4,3,2,2'
       || by.cont !== 'A/2' || by.next !== 'A/2' || by.tiles !== 'A/2') fails.push(`${name}: rows ${JSON.stringify(rows)} (3/4/3/2/2 A, D, A, –, –, then Continue row, Next story, Calm tiles – / A on A expected)`);
+    const rv = rows.at(-1);   /* (2026-12-26: "Text on opening" is the last row; rows other builds put between are not checked here) */
+    if (rows.length < 9 || rows[0].on !== 'A' || rows[1].on !== 'D' || rows[2].on !== 'A' || rows[3].on !== '0' || rows[4].on !== '0' || rv.on !== 'A' || rv.n !== 4 || rows.slice(0, 5).map(r => r.n).join() !== '3,4,3,2,2') fails.push(`${name}: rows ${JSON.stringify(rows)} (3/4/3/2/2 … 4, A, D, A, –, – … A by default expected)`);
     await p.locator('#ui-test [data-ui="choice"] [data-v="C"]').tap(); await p.locator('#ui-test [data-ui="open"] [data-v="D"]').tap(); await p.locator('#ui-test [data-ui="prog"] [data-v="B"]').tap(); await sleep(200);
     const ui = await p.evaluate(() => uiVar()); if (ui.choice !== 'C' || ui.open !== 'D' || ui.prog !== 'B') fails.push(`${name}: the pick is not kept (${JSON.stringify(ui)})`);
     /* and back to the old defaults, picked on purpose now: kept after a reload (they are not taken for an old save) */
