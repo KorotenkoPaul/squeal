@@ -803,6 +803,15 @@ img.cover, img.cover-bg { max-width: none !important; max-height: none !importan
 .typing { transform-origin: 0 100%; }
 .them { align-self: flex-start; background: var(--them); border-bottom-left-radius: 5px; }
 .me { align-self: flex-end; background: var(--me); border-bottom-right-radius: 5px; }
+/* R7 (research 2026-12, chat round 2, 2026-12-26; Design test "Message status" A, chosen by Claude, Pavel may change): a
+   quiet "Delivered" / "Read" under the reader's latest message, as in iMessage — 11 px, the muted colour, right under the
+   bubble's right edge (2 px below it, 4 px in). The bubble keeps 15 px below itself for it (opened with the bubble's own
+   room, one movement); the words are drawn by the bubble itself (::after: never part of its text), fade in 0.2 s. */
+.msg.me.rc { position: relative; margin-bottom: 15px; }
+.msg.me.rc::after { content: attr(data-rc); content: attr(data-rc) / ""; position: absolute; right: 4px; top: calc(100% + 2px); font-size: 11px; line-height: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .2s var(--m-in); }
+.msg.me.rc.rc-on::after { opacity: 1; }
+.msg.me.rc.rc-out::after { opacity: 0; transition: opacity .12s ease-in; }
+@media (prefers-reduced-motion: reduce) { .msg.me.rc::after { transition: none !important; } }
 /* Runs (2026-12-18, P1): messages in a row from one sender stand 3 px apart, a new sender 12 px away (.lead: 3 + 9);
    only the last bubble of a run keeps the pointed corner (5 px); where two bubbles of a run touch, both corners on the
    sender's side are 8 px (.joined: the one above is of the same run; .more: one of the same run follows). Whether a bubble
@@ -822,12 +831,13 @@ img.cover, img.cover-bg { max-width: none !important; max-height: none !importan
 .sys svg { flex: none; width: 15px; height: 15px; fill: none; stroke: var(--red); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .sys.out svg { stroke: currentColor; }
 .msg.del { display: grid; }
-.msg.del > * { grid-area: 1 / 1; transition: opacity .3s ease; }
+.msg.del > *, .msg.del > .mt > * { grid-area: 1 / 1; transition: opacity .3s ease; }
+.msg > .tghost { grid-area: auto; animation: none; }                 /* R2: the dots of "typing…" fading inside the bubble that grows out of it */
 .msg.del .gone { display: flex; align-items: center; gap: 6px; align-self: center; font-style: italic; font-size: 14px; color: var(--muted); opacity: 0; white-space: nowrap; }
 .msg.del.me .gone { color: rgba(255,255,255,.72); }
 .msg.del .gone svg { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .msg.del.was .t { opacity: 0; } .msg.del.was .gone { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .msg.del > * { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .msg.del > *, .msg.del > .mt > * { transition: none; } }
 .log > .end { margin-top: 3px; }                                    /* (6 px above its own padding, as before) */
 /* (Motion 11: the corner is no longer animated — it changes in the frame the next bubble of the run is first seen) */
 .them.joined, .typing.joined { border-top-left-radius: 8px; } .them.more { border-bottom-left-radius: 8px; }
@@ -1021,7 +1031,7 @@ const UI = {
     menu: ["Subscription", "Restore Purchases", "Language", "Suggest a Story", "E-mail Support"],
     subAct: "Active", subNot: "Not active", subOn: "Demo: subscribed — no tap limit", subOff: "Demo: free reader — {n} taps", inApp: "{x} — in the iPhone app",
     more: "more", read: "Read", cont: "Continue", by: "Written by {a}", part: "Part {n}", partOver: "Part {n} starts over", storyOver: "Story starts over", allOver: "All parts start over",
-    calling: "calling…", missedCall: "Missed call from {x}", noAnswer: "No answer from {x}", delThem: "This message was deleted", delMe: "You deleted this message", min: "{n} min", online: "online", typing: "typing…", recA: "recording audio…", recV: "recording video…", sending: "sending…",
+    rcD: "Delivered", rcR: "Read", calling: "calling…", missedCall: "Missed call from {x}", noAnswer: "No answer from {x}", delThem: "This message was deleted", delMe: "You deleted this message", min: "{n} min", online: "online", typing: "typing…", recA: "recording audio…", recV: "recording video…", sending: "sending…",
     tap: "Tap to continue", newMsgs: "New messages", ask: "What do you say?", next: "Next part", startOver: "Start over", readAgain: "Read again", turns: "Back to a choice",
     ending: "Ending {n} of {m}", payT: "Your free messages are used up", payB: "Subscribe to keep reading", back: "Back",
     payWhat: { other: "All {n} stories. No limits, no ads." }, payPer: "{p} a month", payCancel: "Cancel any time", payRestore: "Restore", nextS: "Next story", mVoice: "Voice", mVideo: "Video", mParts: { other: "{n} parts" } },
@@ -1033,7 +1043,7 @@ const UI = {
     menu: ["Abo", "Käufe wiederherstellen", "Sprache", "Story vorschlagen", "E-Mail-Support"],
     subAct: "Aktiv", subNot: "Nicht aktiv", subOn: "Demo: Abo aktiv — unbegrenzt tippen", subOff: "Demo: kostenlos — {n} Taps", inApp: "{x} — in der iPhone-App",
     more: "mehr", read: "Lesen", cont: "Weiterlesen", by: "Geschrieben von {a}", part: "Teil {n}", partOver: "Teil {n} beginnt von vorn", storyOver: "Story beginnt von vorn", allOver: "Alle Teile beginnen von vorn",
-    calling: "ruft an…", missedCall: "Verpasster Anruf von {x}", noAnswer: "Keine Antwort von {x}", delThem: "Diese Nachricht wurde gelöscht", delMe: "Du hast diese Nachricht gelöscht", min: "{n} Min.", online: "online", typing: "schreibt…", recA: "nimmt Audio auf…", recV: "nimmt Video auf…", sending: "sendet…",
+    rcD: "Zugestellt", rcR: "Gelesen", calling: "ruft an…", missedCall: "Verpasster Anruf von {x}", noAnswer: "Keine Antwort von {x}", delThem: "Diese Nachricht wurde gelöscht", delMe: "Du hast diese Nachricht gelöscht", min: "{n} Min.", online: "online", typing: "schreibt…", recA: "nimmt Audio auf…", recV: "nimmt Video auf…", sending: "sendet…",
     tap: "Tippen zum Weiterlesen", newMsgs: "Neue Nachrichten", ask: "Was schreibst du?", next: "Nächster Teil", startOver: "Neu beginnen", readAgain: "Nochmal lesen", turns: "Zurück zur Wahl",
     ending: "Ende {n} von {m}", payT: "Deine Gratis-Nachrichten sind aufgebraucht", payB: "Abonnieren und weiterlesen", back: "Zurück",
     payWhat: { other: "Alle {n} Storys. Ohne Limit, ohne Werbung." }, payPer: "{p} im Monat", payCancel: "Jederzeit kündbar", payRestore: "Wiederherstellen", nextS: "Nächste Story", mVoice: "Stimme", mVideo: "Video", mParts: { other: "{n} Teile" } },
@@ -1045,7 +1055,7 @@ const UI = {
     menu: ["Abonnement", "Restaurer les achats", "Langue", "Proposer une histoire", "Assistance par e-mail"],
     subAct: "Actif", subNot: "Non actif", subOn: "Démo : abonné — sans limite", subOff: "Démo : lecture gratuite — {n} touches", inApp: "{x} — dans l'app iPhone",
     more: "plus", read: "Lire", cont: "Continuer", by: "Écrit par {a}", part: "Partie {n}", partOver: "La partie {n} recommence", storyOver: "L'histoire recommence", allOver: "Toutes les parties recommencent",
-    calling: "appelle…", missedCall: "Appel manqué de {x}", noAnswer: "Pas de réponse de {x}", delThem: "Ce message a été supprimé", delMe: "Tu as supprimé ce message", min: "{n} min", online: "en ligne", typing: "écrit…", recA: "enregistre un audio…", recV: "enregistre une vidéo…", sending: "envoi…",
+    rcD: "Distribué", rcR: "Lu", calling: "appelle…", missedCall: "Appel manqué de {x}", noAnswer: "Pas de réponse de {x}", delThem: "Ce message a été supprimé", delMe: "Tu as supprimé ce message", min: "{n} min", online: "en ligne", typing: "écrit…", recA: "enregistre un audio…", recV: "enregistre une vidéo…", sending: "envoi…",
     tap: "Touchez pour continuer", newMsgs: "Nouveaux messages", ask: "Que réponds-tu ?", next: "Partie suivante", startOver: "Recommencer", readAgain: "Relire", turns: "Revenir à un choix",
     ending: "Fin {n} sur {m}", payT: "Vos messages gratuits sont épuisés", payB: "Abonnez-vous pour continuer", back: "Retour",
     payWhat: { other: "Les {n} histoires. Sans limite, sans pub." }, payPer: "{p} par mois", payCancel: "Résiliable à tout moment", payRestore: "Restaurer", nextS: "Histoire suivante", mVoice: "Voix", mVideo: "Vidéo", mParts: { other: "{n} parties" } },
@@ -1057,7 +1067,7 @@ const UI = {
     menu: ["Suscripción", "Restaurar compras", "Idioma", "Sugerir una historia", "Soporte por correo"],
     subAct: "Activa", subNot: "No activa", subOn: "Demo: suscrito — sin límite de toques", subOff: "Demo: lector gratis — {n} toques", inApp: "{x} — en la app de iPhone",
     more: "más", read: "Leer", cont: "Continuar", by: "Escrita por {a}", part: "Parte {n}", partOver: "La parte {n} empieza de nuevo", storyOver: "La historia empieza de nuevo", allOver: "Todas las partes empiezan de nuevo",
-    calling: "llamando…", missedCall: "Llamada perdida de {x}", noAnswer: "{x} no contesta", delThem: "Se eliminó este mensaje", delMe: "Eliminaste este mensaje", min: "{n} min", online: "en línea", typing: "escribiendo…", recA: "grabando audio…", recV: "grabando video…", sending: "enviando…",
+    rcD: "Entregado", rcR: "Leído", calling: "llamando…", missedCall: "Llamada perdida de {x}", noAnswer: "{x} no contesta", delThem: "Se eliminó este mensaje", delMe: "Eliminaste este mensaje", min: "{n} min", online: "en línea", typing: "escribiendo…", recA: "grabando audio…", recV: "grabando video…", sending: "enviando…",
     tap: "Toca para continuar", newMsgs: "Mensajes nuevos", ask: "¿Qué respondes?", next: "Siguiente parte", startOver: "Empezar de nuevo", readAgain: "Leer de nuevo", turns: "Volver a una elección",
     ending: "Final {n} de {m}", payT: "Se acabaron tus mensajes gratis", payB: "Suscríbete para seguir leyendo", back: "Atrás",
     payWhat: { other: "Las {n} historias. Sin límites ni anuncios." }, payPer: "{p} al mes", payCancel: "Cancela cuando quieras", payRestore: "Restaurar", nextS: "Siguiente historia", mVoice: "Voz", mVideo: "Vídeo", mParts: { other: "{n} partes" } },
@@ -1069,7 +1079,7 @@ const UI = {
     menu: ["Подписка", "Восстановить покупки", "Язык", "Предложить историю", "Написать в поддержку"],
     subAct: "Активна", subNot: "Не активна", subOn: "Демо: подписка — без ограничений", subOff: "Демо: бесплатно — {n} нажатий", inApp: "{x} — в приложении для iPhone",
     more: "ещё", read: "Читать", cont: "Продолжить", by: "Автор: {a}", part: "Часть {n}", partOver: "Часть {n} начнётся заново", storyOver: "История начнётся заново", allOver: "Все части начнутся заново",
-    calling: "звонит…", missedCall: "Пропущенный звонок: {x}", noAnswer: "Нет ответа: {x}", delThem: "Сообщение удалено", delMe: "Сообщение удалено", min: "{n} мин", online: "в сети", typing: "печатает…", recA: "записывает аудио…", recV: "записывает видео…", sending: "отправляет…",
+    rcD: "Доставлено", rcR: "Прочитано", calling: "звонит…", missedCall: "Пропущенный звонок: {x}", noAnswer: "Нет ответа: {x}", delThem: "Сообщение удалено", delMe: "Сообщение удалено", min: "{n} мин", online: "в сети", typing: "печатает…", recA: "записывает аудио…", recV: "записывает видео…", sending: "отправляет…",
     tap: "Нажмите, чтобы продолжить", newMsgs: "Новые сообщения", ask: "Что ответишь?", next: "Следующая часть", startOver: "Начать заново", readAgain: "Читать снова", turns: "Вернуться к выбору",
     ending: "Концовка {n} из {m}", payT: "Бесплатные сообщения закончились", payB: "Подписаться и читать дальше", back: "Назад",
     payWhat: { one: "Все {n} история. Без ограничений и рекламы.", few: "Все {n} истории. Без ограничений и рекламы.", other: "Все {n} историй. Без ограничений и рекламы." }, payPer: "{p} в месяц", payCancel: "Отмена в любой момент", payRestore: "Восстановить", nextS: "Следующая история", mVoice: "Голос", mVideo: "Видео", mParts: { one: "{n} часть", few: "{n} части", other: "{n} частей" } },
@@ -3272,12 +3282,12 @@ function menu() {
     <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>
     <div class="ui-test" id="ui-test"><!-- TEST-VARIANTS: temporary, for the owner to compare; remove with everything marked TEST-VARIANTS -->
       <span class="ui-h" data-w="0"></span>
-      ${["choice", "open", "prog", "pull", "undo", "cont", "next", "tiles", "reveal"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
+      ${["choice", "open", "prog", "pull", "undo", "cont", "next", "tiles", "reveal", "rcpt"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
     </div>
     <p class="m-about" id="m-about"></p>`);
   /* TEST-VARIANTS: "Design test" — two rows of A / B / C (2026-12-19) */
-  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove", "Continue row", "Next story", "Calm tiles", "Text on opening"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig", "Weiterlesen", "Nächste Story", "Ruhige Kacheln", "Text beim Öffnen"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait", "Reprendre", "Histoire suivante", "Tuiles calmes", "Texte à l’ouverture"],
-    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer", "Seguir leyendo", "Siguiente historia", "Tarjetas calmas", "Texto al abrir"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления", "Продолжить", "Следующая история", "Спокойные плитки", "Текст при открытии"] };
+  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove", "Continue row", "Next story", "Calm tiles", "Text on opening", "Message status"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig", "Weiterlesen", "Nächste Story", "Ruhige Kacheln", "Text beim Öffnen", "Nachrichtenstatus"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait", "Reprendre", "Histoire suivante", "Tuiles calmes", "Texte à l’ouverture", "Statut des messages"],
+    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer", "Seguir leyendo", "Siguiente historia", "Tarjetas calmas", "Texto al abrir", "Estado de mensajes"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления", "Продолжить", "Следующая история", "Спокойные плитки", "Текст при открытии", "Статус сообщений"] };
   const uiWords = () => app.querySelectorAll("#ui-test [data-w]").forEach(x => { x.textContent = (UI_W[LANG] || UI_W.en)[+x.dataset.w];
     if (x.dataset.w !== "0") x.nextElementSibling.setAttribute("aria-label", x.textContent); });
   uiWords();
@@ -3395,8 +3405,8 @@ const reduce = () => REDUCE_MQ.matches;
    A saved look from before (no "v") was written whole by the Menu — every row at once, whichever one was tapped — so an
    "A" opening or an "off" progress in it may be nothing but the old default: those take the new ones. Any other letter
    was picked on purpose and is kept. (A save without the "choice" row was not made by the Menu: kept as it is.) */
-const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0", undo: "0", cont: "A", next: "A", tiles: "A", reveal: "A" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
-const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"], undo: ["0", "A"], cont: ["0", "A"], next: ["0", "A"], tiles: ["0", "A"], reveal: ["0", "A", "B", "C"] };   /* (2026-12-26: "reveal" — the story page's text, see sheetContent) (research build 2026-12-26: "cont" — the Continue row on Home (R1), "next" — the next story at an ending (R5), "tiles" — calm tiles (R9); all three on by default, Claude's pick) */   /* (Motion 10: "pull" — see the story page's swipe down; Motion 12: "undo" — see Favourites) */
+const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0", undo: "0", cont: "A", next: "A", tiles: "A", reveal: "A", rcpt: "A" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
+const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"], undo: ["0", "A"], cont: ["0", "A"], next: ["0", "A"], tiles: ["0", "A"], reveal: ["0", "A", "B", "C"], rcpt: ["0", "A"] };   /* (chat round 2, 2026-12-26: "rcpt" — Delivered / Read under the reader's last message, R7; on by default, Claude's pick) */   /* (2026-12-26: "reveal" — the story page's text, see sheetContent) (research build 2026-12-26: "cont" — the Continue row on Home (R1), "next" — the next story at an ending (R5), "tiles" — calm tiles (R9); all three on by default, Claude's pick) */   /* (Motion 10: "pull" — see the story page's swipe down; Motion 12: "undo" — see Favourites) */
 const uiVar = () => { const v = store.get("ui", {}) || {}, out = {}, old = v.v !== UI_V && "choice" in v;
   for (const k in UI_OPTS) out[k] = UI_OPTS[k].includes(v[k]) && !(old && UI_OLD[k] === v[k]) ? v[k] : UI_DEFAULT[k];
   return out; };
@@ -5039,10 +5049,11 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
      holds 60 % of the bubble (≈ 0.1 s), at once when no room has to be opened. */
   const POP_FROM = .6, POP_S = .3, POP_FADE = .08;
   const inflate = (el, room = 0) => { if (reduce()) return joinNow(el);
-    const h = el.getBoundingClientRect().height, mt = parseFloat(getComputedStyle(el).marginTop) || 0, gap = GAP + mt;   // the room it takes above itself: 3 px in a run, 12 px after another sender
+    const ecs = getComputedStyle(el), h = el.getBoundingClientRect().height, mt = parseFloat(ecs.marginTop) || 0, gap = GAP + mt;   // the room it takes above itself: 3 px in a run, 12 px after another sender
+    const mb = parseFloat(ecs.marginBottom) || 0;                       // R7: the 15 px kept under the reader's latest message for "Delivered" open with its room, in the same movement
     /* a chat shorter than the screen: the bubble just grows in its own place; a full chat: it grows at the bottom
        edge and pushes the conversation up as it grows — just the part that does not fit (the room kept after a choice counts) */
-    const over = log.scrollHeight - log.clientHeight - 8, m0 = over > 0 ? -Math.min(Math.max(0, h + gap - room - freeBelow(el.offsetTop - gap)), over) : 0;
+    const over = log.scrollHeight - log.clientHeight - 8, m0 = over > 0 ? -Math.min(Math.max(0, h + gap + mb - room - freeBelow(el.offsetTop - gap)), over) : 0;
     const st = el.style; let t1 = m0 ? -1 : 0;                          // when the bubble itself sets off (-1: its room is not there yet)
     /* a big bubble goes less far past its size: never more than 2.5 px on its longer side (1.8 % of a message as wide as the chat was 5 px: a wobble) */
     const far = Math.min(1, 2.5 / (Math.max(el.offsetWidth, h, 1) * (1 - POP_FROM) * .046)), pop = u => { const v = popAt(u); return v > 1 ? 1 + (v - 1) * far : v; };
@@ -5054,22 +5065,51 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
       st.transform = `scale(${k.toFixed(4)})`; st.opacity = o.toFixed(3);
       st.marginTop = (mt + m0 * (1 - R)).toFixed(2) + "px"; },
       () => { st.transform = ""; st.opacity = ""; st.marginTop = ""; joinNow(el); }); };
-  /* "typing…" turns into the message: the same box goes from the dots' size to the message's */
+  /* "typing…" turns into the message: the same box goes from the dots' size to the message's.
+     R2 (research 2026-12, chat round 2, 2026-12-26; chosen by Claude, Pavel may change): ONE object changes shape.
+     - every message after "typing…" / "recording…" grows its frame from that bubble (a voice message and a long text too:
+       before, they — and a text taller than 3 dots' bubbles + 120 px — dropped the recording bubble, stood empty for up to
+       4 frames and popped in anew from 60 %; only a video circle, round, still arrives on its own, see below);
+     - the dots (or the microphone and its timer) stay in the growing bubble where they stood and fade out over its first
+       0.1 s (before: gone in one frame, and the bubble stood empty for ~3 frames until the words came);
+     - the words are laid out at their final width AND stand still on the screen where they will rest: the growing frame
+       uncovers them. (Before, in a full chat they rode up with the bubble's top edge, 40 px for two lines.) They fade in
+       from 0.03 s to 0.2 s, as before.
+     Same spring as before (0.36 s, ζ 0.82); the messages above move with it (the chat follows the bottom).
+     Swift: the cell's frame `.spring(duration: 0.36, bounce: 0.18)` from the dots bubble's size, anchor the tail corner;
+     the text in a fixed-width `Text` aligned to the edge that stays still, clipped by the frame; dots `.opacity` 0.1 s. */
+  const TG_FADE = 100;
+  /* what "typing…" showed as it went: a still copy of it (its dots frozen where they were in their wave), for the bubble
+     that takes its place; and where it stood */
+  const typingSnap = t => { const r = t.getBoundingClientRect(), g = t.cloneNode(true);
+    const a = [t, ...t.querySelectorAll("*")], b = [g, ...g.querySelectorAll("*")];
+    a.forEach((x, k) => { const cs = getComputedStyle(x); if (cs.animationName !== "none") Object.assign(b[k].style, { animation: "none", opacity: cs.opacity, transform: cs.transform }); });
+    g.className = t.className + " tghost"; g.removeAttribute("id"); g.setAttribute("aria-hidden", "true");
+    Object.assign(g.style, { opacity: "", transform: "", marginTop: "" });
+    return { left: r.left, top: r.top, width: r.width, height: r.height, ghost: g }; };
   const morph = (el, from) => { joinNow(el); if (reduce()) return;
-    const media = el.children.length > 0;
-    const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-    if (media || r.height > 3 * from.height + 120) {                // a voice message, a video circle: they scale evenly instead
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el), g = from.ghost;
+    if (el.classList.contains("vcircle")) {                         // a video circle is round: it arrives evenly as before, and the recording bubble melts where it stood meanwhile (no empty frames)
+      if (g) { const L = log.getBoundingClientRect(); Object.assign(g.style, { position: "absolute", left: from.left - L.left + "px", top: from.top - L.top + log.scrollTop + "px", width: from.width + "px", height: from.height + "px", margin: 0, boxSizing: "border-box", pointerEvents: "none", zIndex: 0 });
+        log.appendChild(g); const a = g.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-in", fill: "forwards" }); if (a) a.onfinish = () => g.remove(); setTimeout(() => g.remove(), 400); }
       const gap = GAP + (parseFloat(cs.marginTop) || 0); return inflate(el, Math.min(r.height, from.height) + gap); }   // (the room counts the gap too: without it the chat sank 3 px when a deleted message came in, walk.js)
     const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), w1 = r.width, h1 = r.height, w0 = Math.min(w1, from.width), h0 = Math.min(h1, from.height);
-    /* the words at their final width from the first frame: they never re-wrap while the box grows */
-    /* the words in a box of their own while it grows; at the end they are plain words again, exactly as measured (left in
-       their box, the bubble came out a little narrower or wider than it grew: a snap) */
-    const text = el.textContent, words = document.createElement("span"); words.className = "mt"; words.textContent = text; el.textContent = ""; el.appendChild(words);
-    Object.assign(words.style, { display: "block", width: (w1 - padX) + "px" });
-    const st = el.style; Object.assign(st, { boxSizing: "border-box", overflow: "hidden", maxWidth: "none" });   // (the 78 % limit is for the words alone: on the whole box it cut the padding off — 278.5 px, then a snap to 306.5)
-    runGrow(el, (x, t) => { x = Math.min(1, x); st.width = (w0 + (w1 - w0) * x).toFixed(2) + "px"; st.height = (h0 + (h1 - h0) * x).toFixed(2) + "px";   /* (the box never goes past its size: past and back, the bubble's width ended with a sub-pixel snap) */
-      words.style.opacity = Math.max(0, Math.min(1, (t - .03) / .17)).toFixed(3); },   // (from 0.03 s to 0.2 s: the dots' bubble never stands empty)
-      () => { Object.assign(st, { boxSizing: "", overflow: "", maxWidth: "", width: "", height: "" }); if (words.parentNode === el) el.textContent = text; }); };
+    /* how much of the growth the chat climbs (it follows the bottom): the words start where they will rest, so that much
+       above the small box — then the frame's growth uncovers them in place; in a short chat (or into the room kept after
+       an answer) the frame grows down and the words hang from its top */
+    const S = (natural() - log.scrollTop < h1 - h0 + 8 || gliding) ? Math.max(0, Math.min(h1 - h0, natural() - log.scrollTop)) : 0, free = h1 - h0 - S;
+    /* the content at its final width from the first frame (it never re-wraps), in a box of its own while it grows; at the
+       end it is the bubble's own again, exactly as measured */
+    const words = document.createElement("span"); words.className = "mt"; words.append(...el.childNodes); el.appendChild(words);
+    Object.assign(words.style, { display: cs.display === "grid" ? "grid" : "block", width: (w1 - padX) + "px" });   // (a deleted message stacks its two lines in a grid)
+    const st = el.style; Object.assign(st, { boxSizing: "border-box", overflow: "hidden", maxWidth: "none", minWidth: "0", position: "relative" });   // (the 78 % limit is for the words alone: on the whole box it cut the padding off — 278.5 px, then a snap to 306.5) (a voice message's 230 px minimum is its final size, not its start)
+    if (g) { Object.assign(g.style, { position: "absolute", left: 0, [S > 0 ? "bottom" : "top"]: 0, width: from.width + "px", height: from.height + "px", margin: 0, background: "none", boxSizing: "border-box", pointerEvents: "none" });
+      el.appendChild(g); }
+    runGrow(el, (x, t) => { x = Math.min(1, x); const h = h0 + (h1 - h0) * x; st.width = (w0 + (w1 - w0) * x).toFixed(2) + "px"; st.height = h.toFixed(2) + "px";   /* (the box never goes past its size: past and back, the bubble's width ended with a sub-pixel snap) */
+      const dy = Math.max(0, h - h0 - free) - S; words.style.transform = dy < -.05 ? `translateY(${dy.toFixed(2)}px)` : "";
+      words.style.opacity = Math.max(0, Math.min(1, (t - .03) / .17)).toFixed(3);   // (from 0.03 s to 0.2 s: the dots fade out over the first 0.1 s — the bubble never stands empty)
+      if (g?.isConnected) { const u = Math.min(1, t * 1000 / TG_FADE); if (u >= 1) g.remove(); else g.style.opacity = (1 - u * u).toFixed(3); } },   // (ease-in, as everything that leaves: the dots and the first words overlap, never both faint; written in the same frame as the size, no animation of its own — in Safari a new one cost the first message 15-20 ms)
+      () => { g?.remove(); Object.assign(st, { boxSizing: "", overflow: "", maxWidth: "", minWidth: "", position: "", width: "", height: "" }); if (words.parentNode === el) { el.append(...words.childNodes); words.remove(); } }); };
   /* TEST-VARIANTS (answers, 2026-12-19): the helpers of the three looks */
   const springAt = (t, d, z) => { const w = 2 * Math.PI / d; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
     const a = z * w, wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-a * t) * (Math.cos(wd * t) + a / wd * Math.sin(wd * t)); };
@@ -5117,6 +5157,40 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
   function freeBelow(y) { const st = strut(); if (!st) return 0;
     return Math.max(0, st.offsetHeight - (parseFloat(getComputedStyle(log).paddingBottom) || 0) - y); }
   let room = 0, fromTyping = null;
+  /* R7 (research 2026-12, chat round 2, 2026-12-26; Design test "Message status" A, chosen by Claude, Pavel may change):
+     "Delivered", then "Read", under the reader's latest message — only that one, and only until the other side's next
+     bubble ("typing…", a message, a call) comes under it; drafts and an ending leave it standing ("Read" and silence).
+     Timing: the words fade in 0.35 s after the tap (once the bubble has landed), 0.2 s; "Read" 1.4 s later (the old word
+     fades 0.12 s, the new one comes in 0.2 s). A story can set `receipt` on the reader's message: "read" (Read at once),
+     "delivered" (never read), "none" (nothing). Leaving, the words fade (0.12 s) and their 15 px go to the bubble that
+     comes — no jump; where the room kept after an answer stands under it, the 15 px simply stay.
+     Swift: a `Text` (11 pt, secondary) under the last outgoing cell, `.transition(.opacity)`; its height is part of the
+     cell, so the list moves once. */
+  const RC = UIV.rcpt === "A";
+  let rcEl = null, rcT = [];
+  const rcWord = (b, w) => { if (!b.isConnected || rcEl !== b) return;
+    if (!b.dataset.rc) { b.dataset.rc = w; b.classList.add("rc-on"); return; }
+    if (b.dataset.rc === w) return;
+    if (reduce()) { b.dataset.rc = w; return; }
+    b.classList.add("rc-out"); rcT.push(setTimeout(() => { if (rcEl !== b) return; b.dataset.rc = w; b.classList.remove("rc-out"); }, 120)); };
+  /* late: a picked answer — its 15 px are taken only with the words, once the drafts left below it are gone (taken at the
+     pick, they pushed the drafts below the room kept after the answer, and their going let the chat drop 16 px) */
+  const rcOn = (b, m, at = 350, late = false) => { if (!RC || !b || m.receipt === "none" || m.receipt === false) return;
+    if (!late) b.classList.add("rc"); b.dataset.rc = ""; rcEl = b;
+    rcT.push(setTimeout(() => { if (late && rcEl === b && b.isConnected) b.classList.add("rc"); rcWord(b, tr(m.receipt === "read" ? "rcR" : "rcD")); }, at));
+    if (!m.receipt) rcT.push(setTimeout(() => rcWord(b, tr("rcR")), at + 1400)); };
+  /* the other side's next bubble comes: the words go; give = their 15 px become its room (returned) */
+  const rcDrop = give => { const b = rcEl; rcEl = null; rcT.forEach(clearTimeout); rcT = []; if (!b || !b.isConnected) return 0;
+    let last = log.lastElementChild; while (last && last.classList.contains("strut")) last = last.previousElementSibling;
+    const mb = parseFloat(getComputedStyle(b).marginBottom) || 0;
+    b.classList.add("rc-out");
+    if (give && last === b && !(strut() && freeBelow(b.offsetTop + b.offsetHeight) > 0)) {
+      b.style.marginBottom = "0px"; setTimeout(() => { if (rcEl === b) return; b.classList.remove("rc", "rc-on", "rc-out"); delete b.dataset.rc; b.style.marginBottom = ""; }, reduce() ? 0 : 140);
+      return mb; }
+    return 0; };
+  /* the header's word when nobody is typing: "online", or what the story last set (`status` on a message: "last seen
+     3:04", "offline"; "" = online again) */
+  const idle = () => { for (let k = st.i - 1; k >= 0; k--) { const x = ep.messages[k]; if (x && x.status != null) return x.status || tr("online"); } return tr("online"); };
   let fresh = false;                                                 // messages read before are simply there
   /* Runs (P1, 2026-12-18; the look is in the CSS, see ".lead"). Called once for a bubble (a message, or the "typing…"
      bubble that will turn into it) just before it joins the conversation: it continues the run of the bubble above
@@ -5136,7 +5210,9 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
       const d = adopt; adopt = null; let above = d.previousElementSibling; while (above && (above.classList.contains("draft") || above.classList.contains("ask-l"))) above = above.previousElementSibling;
       if (d.textContent !== m.text) d.textContent = m.text;
       d.className = "msg me"; d.removeAttribute("role"); d.removeAttribute("tabindex"); delete d.dataset.k; d.onclick = null; d.style.pointerEvents = ""; if (m.from) d.dataset.who = m.from;
-      d._ans = !!m.answer; place(d, m, above); room = 0; fromTyping = null; return; }
+      d._ans = !!m.answer; place(d, m, above); room = 0; fromTyping = null;
+      if ((fresh || quiet) && into === log) { rcDrop(false); rcOn(d, m, 450, true); }   // (R7: once it has risen to its place; a pick reads its answer with fresh off, see quiet)
+      return; }
     adopt = null;
     const d = document.createElement("div"); d.className = "msg " + (m.from === ep.right ? "me" : "them"); d._ans = !!m.answer; if (m.from) d.dataset.who = m.from;   // (#310)   // (an answer the reader picked: "back to a choice" finds it, Motion 3)
     if (m.silence) { room = 0; fromTyping = null; return; }           // a silence leaves nothing in the conversation
@@ -5151,7 +5227,10 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
       const gone = () => { d.classList.add("was"); d.querySelector(".t").setAttribute("aria-hidden", "true"); };
       if (fresh) setTimeout(gone, (m.deleted === true ? 2.5 : m.deleted) * 1000); else gone(); }
     else d.textContent = m.text;
-    place(d, m); into.appendChild(d); if (fresh) { if (fromTyping) morph(d, fromTyping); else inflate(d, room); remember(false); } room = 0; fromTyping = null;
+    if ((fresh || quiet) && into === log) { const g = rcDrop(fresh && !fromTyping); if (fresh && !fromTyping) room += g; }   // (R7)
+    place(d, m); into.appendChild(d);
+    if ((fresh || quiet) && into === log && d.classList.contains("me") && !d.classList.contains("sys")) rcOn(d, m, quiet ? 650 : 350, quiet);   // (B, C: once the flyer has landed)
+    if (fresh) { if (fromTyping) morph(d, fromTyping); else inflate(d, room); remember(false); } room = 0; fromTyping = null;
   };
   /* #214: of a long conversation read before, only its end can be on the screen when the chat opens (it opens at the last
      message read). The messages far above it come from the next frames on, a few a frame, from the bottom up — each time
@@ -5175,6 +5254,10 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     topEl = box.firstElementChild; log.insertBefore(box, next); };
   older(SHOW);                                                      // messages already read are simply there: the last of them now
   fresh = true;
+  { const lm = ep.messages[st.i - 1], b = log.lastElementChild;        // (R7) a chat opened where the reader wrote last: "Read" is simply there
+    if (RC && lm && lm.from === ep.right && !lm.call && b?.classList.contains("me") && !b.classList.contains("sys") && lm.receipt !== "none" && lm.receipt !== false) {
+      b.classList.add("rc", "rc-on"); b.dataset.rc = tr(lm.receipt === "delivered" ? "rcD" : "rcR"); rcEl = b; }
+    status.textContent = idle(); }
   /* (#182: the conversation is not measured here any more — the bottom panel is not in yet, and the phone laid the whole
      chat out twice in the frame it opened; it lands on the last message read right after the panel is in, see below) */
   requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });    // land on the last message read
@@ -5611,7 +5694,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
        then the line "Missed call from …" grows in like a message */
     if (m.call) { busy = true; status.textContent = tr("calling"); if (m.haptic !== false) haptic.pattern([280, 220, 280, 620, 280, 220, 280]);
       timer = setTimeout(() => { if (scr._leaving || !scr.isConnected) return;
-        haptic.stop(); scr._paid = false; add(m); st.i++; save(); status.textContent = tr("online"); busy = false; glideDown(); controls(); }, msgWait(m));
+        haptic.stop(); scr._paid = false; add(m); st.i++; save(); status.textContent = idle(); busy = false; glideDown(); controls(); }, msgWait(m));
       return; }
     busy = true; status.textContent = m.video ? tr("recV") : m.voice ? tr("recA") : tr("typing");
     const t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>";
@@ -5628,13 +5711,14 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
         if (sec >= (m.dur || 3) && !t.classList.contains("sending")) { t.classList.add("sending"); status.textContent = tr("sending"); }   // recorded: about a second to send
       }, 250);
     }
-    place(t, m); log.appendChild(t); inflate(t); glideDown(); remember(false);
+    const given = rcDrop(true);                                      // (R7: the words under the reader's message go; their room is the dots')
+    place(t, m); log.appendChild(t); inflate(t, given); glideDown(); remember(false);
     /* a silence (phone tricks): "typing…" for 1.4 s — then the dots go (0.2 s) and nothing comes, for as many seconds as
        the story says; taps do not hurry it. Nothing moves when the dots go: the room they took is kept (the same strut as
        after an answer, #173), and the next message comes into it. */
     if (m.silence) {
       timer = setTimeout(() => { if (scr._leaving || !scr.isConnected) return;
-        status.textContent = tr("online");
+        status.textContent = idle();
         const quietOn = () => { if (scr._leaving || !scr.isConnected || !t.isConnected) return;
           holdHeight(Math.max(strut()?.offsetHeight || 0, log.scrollHeight)); const top = log.scrollTop; t.remove(); log.scrollTop = top;
           if (m.knock) knock(m.knock);
@@ -5644,7 +5728,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
       return; }
     const delay = msgWait(m);                          // the same with Reduce Motion: "typing…" and recording are pacing, not motion (2026-11-13)                     // the same delays the reading time counts
     timer = setTimeout(() => { clearInterval(rec); if (scr._leaving || !scr.isConnected) return;
-      fromTyping = t.getBoundingClientRect(); t.remove(); scr._paid = false; add(m); if (m.knock) knock(m.knock); st.i++; save(); status.textContent = tr("online"); busy = false; glideDown(); controls(); }, delay);
+      fromTyping = typingSnap(t); t.remove(); scr._paid = false; add(m); if (m.knock) knock(m.knock); st.i++; save(); status.textContent = idle(); busy = false; glideDown(); controls(); }, delay);
   }
   /* the rubber band: exactly the one of Search and Favourites (2026-11-09) — the whole chat, the description too */
   rubberBand(log, { move: x => log.style.setProperty("--ry", Math.abs(x) > .05 ? x.toFixed(2) + "px" : "0px"),

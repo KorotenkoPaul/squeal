@@ -1,6 +1,6 @@
 # Squeal — motion spec for the Swift rewrite
 
-Design team, «Движение 13», 2026-12-22. Taken from the web prototype's code (`web/template.html` on branch
+Design team, «Движение 13», 2026-12-22; chat rows 69, 69a, 102a, 102b — chat round 2, 2026-12-26. Taken from the web prototype's code (`web/template.html` on branch
 `claude/project-thread-v4m9ny`, after Motion 13), not from memory: every number below is the number in the CSS or the
 script, with the line it lives in findable by the words in the "Where" column. Copy also at
 `/mnt/project-files/design-team/motion-spec.md`. Owner's decisions with the same numbers: `IDEAS.md` → «Решения по
@@ -133,7 +133,8 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 |---|---|---|---|---|---|---|---|---|
 | 67 | New message — room | a message arrives | the chat opens room at the bottom (only what does not fit) | 0.36 s (settled 0.5 s) | bubble spring | — | a finger scrolling takes over | at once |
 | 68 | New message — bubble | with 67 | bubble scale 0.6 → 1 evenly from its tail corner, opacity 0 → 1 | 0.3 s (pop), fade 0.08 s | `--m-pop` (≤ 2.5 px past full size) | first shown when its 60 % fits the room (≈ 0.1 s); at once where room stands | — | appears at once |
-| 69 | "typing…" → message | message ready | the dots bubble's frame grows to the message's size from the same corner; words (laid out at final width) fade in | 0.36 s; words 0.03–0.2 s | bubble spring | — | — | at once |
+| 69 | "typing…" / "recording…" → message (chat round 2, R2, 2026-12-26) | message ready | the SAME bubble: its frame grows from the dots bubble's size to the message's, from the tail corner (text, voice, long text alike); the dots (mic + timer) stay inside and fade out; the words are laid out at final width and stand still on the screen where they will rest (the frame uncovers them) | frame 0.36 s (settled 0.5 s); dots out 0.1 s; words in 0.03–0.2 s | bubble spring; dots ease-in | — | a finger scrolling takes over (the chat stops following) | at once |
+| 69a | "recording video…" → video circle (R2) | circle ready | the circle arrives as row 68 (round: no frame morph); the recording bubble melts where it stood meanwhile | circle as 68; old bubble 0.16 s | as 68; ease-in | — | — | at once |
 | 70 | Run corner ("tail") | next message from the same sender | the bubble above: pointed corner 5 px → 8 px | instant, in the frame the new bubble is first visible | — | — | — | same |
 | 71 | "typing…" dots | typing shown | bubble arrives (row 68); dots rest 0.24 s; then a wave: each dot y −2.5 px, scale 1.1, opacity .4 → 1 and back; all rest ~half the beat | beat 1.35 s, loop | sine (`cubic-bezier(.45,0,.55,1)`) | dots 0.17 s apart (0.24 / 0.41 / 0.58 s) | removed when the message comes | opacity only (`dotGlow`) |
 | 72 | Recording a voice message | "recording…" bubble | mic icon opacity .25 ↔ 1 | 1.2 s loop | ease | — | — | still |
@@ -168,6 +169,8 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | 100 | End of part — ending card dots | a new ending | new dot scale 0.3 → 1, fill #b79cf0 from 40 %; ring 1 → 2.6 fade; all found → every dot scale 1 → 1.5 → 1 | 0.42 s; ring 0.6 s; wave 0.42 s | `--m-pop`; ring `--m-in` | 0.55 s | — | filled at once |
 | 101 | Paywall | free taps used | panel opens with the last message (row 74); "Subscribe" fades in | 0.25 s | ease-out | words 0.11 s into the panel's opening | — | at once |
 | 102 | End / paywall buttons press | finger down | scale 0.97 + brightness 0.9 | 0.08 / 0.22 s | press family | — | — | darkening only |
+| 102a | "Delivered" / "Read" (R7, Design test "Message status" A, 2026-12-26) | the reader's message sent | 11 px muted words under its right edge (2 px below, 4 px in): opacity 0 → 1; the bubble's 15 px for them open with its room (row 67) | 0.2 s in; "Read" 1.4 s later (old word 0.12 s out, new 0.2 s in) | `--m-in`; out ease-in | 0.35 s after the tap (answer A 0.45 s, B/C 0.65 s) | the other side's next bubble: words fade 0.12 s, their 15 px become that bubble's room (nothing moves down); drafts / ending leave them | no fade |
+| 102b | Header status (story `status`, 2026-12-26) | after a message with `status` | the word under the name changes ("last seen 3:04"); typing / recording / calling still show while they last | instant | — | — | — | same |
 
 ### 2.5 Favourites
 

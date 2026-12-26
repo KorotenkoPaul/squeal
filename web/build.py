@@ -250,7 +250,7 @@ problems = []
 # Phone tricks (2026-12-19): the four message kinds that only a phone can play — see content/STORY_FORMAT.md
 def trick_problems(m, ep):
     out = []
-    known = {"from", "text", "voice", "video", "dur", "deleted", "call", "haptic", "silence", "knock"}
+    known = {"from", "text", "voice", "video", "dur", "deleted", "call", "haptic", "silence", "knock", "receipt", "status"}
     if set(m) - known: out.append("unknown fields %s" % sorted(set(m) - known))
     whole = lambda v: isinstance(v, int) and not isinstance(v, bool)
     kinds = [k for k in ("voice", "video", "call", "silence", "deleted") if m.get(k) or k in m]
@@ -272,6 +272,11 @@ def trick_problems(m, ep):
     if "knock" in m:
         if not (whole(m["knock"]) and 1 <= m["knock"] <= 5): out.append("knock must be the number of knocks, 1-5 (%r)" % (m["knock"],))
         if m.get("voice") or m.get("video") or m.get("call"): out.append("a knock goes with a text message or a silence")
+    # chat round 2 (2026-12-26, R7): "Delivered / Read" under the reader's message, and the header's word after a message
+    if "receipt" in m:
+        if m["receipt"] not in ("read", "delivered", "none"): out.append("receipt must be \"read\", \"delivered\" or \"none\" (%r)" % (m["receipt"],))
+        if m.get("from") != ep["right"]: out.append("a receipt belongs to the reader's own message (from must be %r)" % ep["right"])
+    if "status" in m and not (isinstance(m["status"], str) and len(m["status"]) <= 30): out.append("status is the header's short word, 30 letters at most (%r)" % (m["status"],))
     return out
 # doodle names must exist in the app's library (DOODLE in template.html)
 _doodles = set(_re.findall(r"^  ([a-z]+): '", (ROOT / "web" / "template.html").read_text().split("const DOODLE")[1].split("};")[0], _re.M))

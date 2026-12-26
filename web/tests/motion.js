@@ -79,6 +79,13 @@
 //   intro        (2026-12-26) the chat's prologue: left aligned, 78 % wide at most, one opacity fade 0.25-0.3 s
 //   ask above    (2026-12-26) answers A: "What do you say?" above the drafts, with the first one; none in the panel
 //   reset mark   (2026-12-26) the story page's start over only with progress
+//   typing grows (chat round 2, R2) "typing…" itself grows into the message: its dots fade inside it over ~0.1 s, the bubble
+//                never stands empty, the words stand still where they will rest; a voice message grows out of the recording
+//                bubble (it was dropped, nothing for 4 frames, and a new bubble popped in at 3x its size)
+//   sent guard   (chat round 2, R3/R4 — a guard: the old build passes too) the reader's own message never covers the one above
+//                in any frame; the picked answer (A, B, C; right after a voice message too) never fades below 0.9
+//   receipts     (chat round 2, R7, Design test "Message status") "Delivered" then "Read" under the reader's latest message
+//                only, 11 px, fading in; it goes when the other side's bubble comes, nothing moves down; "–": none
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -1487,6 +1494,97 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       if (!end.fav || !end.row) { bad(name, `removal ${k}: Undo tapped ${at - 220} ms after the toast showed did nothing (${JSON.stringify(end)})`); break; }
       if (end.pages) { bad(name, `removal ${k}: the Undo tap also opened the story now under it (${end.pages} page(s))`); break; }
       await sleep(600); }
+    await done(t, name); };
+
+  /* chat round 2 (2026-12-26): R2, R3/R4 guard, R7 */
+  const toMsg = async (t, id, k) => t.p.evaluate(([id, k]) => { document.querySelectorAll('#layer > *').forEach(n => n.remove()); const s = STORIES.find(x => x.id === id), e = s.episodes[0];
+    localStorage.setItem('squeal:p:' + id, JSON.stringify(e.nodes ? { ep: 0, pos: [k], path: [e.start], v: s.v } : { ep: 0, pos: [k], v: s.v })); openStory(id, 0); }, [id, k]);
+  const lastBubble = () => __watch(() => { const l = [...document.querySelectorAll('#layer .screen .log:not(.log-ghost)')].pop(); if (!l) return null;
+    let e = l.lastElementChild; while (e && (e.classList.contains('strut') || e.classList.contains('tghost'))) e = e.previousElementSibling; if (!e) return null;
+    const r = e.getBoundingClientRect(), g = e.querySelector(':scope > .tghost'), w = e.querySelector(':scope > .mt');
+    return { typing: e.classList.contains('typing'), me: e.classList.contains('me'), voice: e.classList.contains('voice'), w: r.width * 1, h: r.height, o: +getComputedStyle(e).opacity,
+      g: g ? +getComputedStyle(g).opacity : 0, wo: w ? +getComputedStyle(w).opacity : (e.classList.contains('typing') ? 0 : 1), wy: w ? w.getBoundingClientRect().top : null }; });
+  /* one "typing…" → message change in a list of frames: the typing's last frame and the message's first ones */
+  const turns = f => { const out = []; for (let k = 1; k < f.length; k++) if (f[k - 1] && f[k] && f[k - 1].typing && !f[k].typing && !f[k].me) out.push({ before: f[k - 1], after: f.slice(k, k + 18) }); return out; };
+
+  tests['typing grows: "typing…" itself becomes the message — its dots fade inside it, never an empty bubble, words still'] = async () => { const name = 'typing grows';
+    const t = await open(); await toMsg(t, 'nobodys-home', 8); await sleep(3000);
+    await t.p.evaluate(lastBubble); for (let k = 0; k < 9; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(1100); }
+    const f = await t.p.evaluate(() => __stop()), tt = turns(f);
+    if (tt.length < 3) bad(name, `only ${tt.length} "typing…" → message changes seen`);
+    tt.forEach(({ before, after }, i) => { const a = after[0];
+      if (Math.abs(a.w - before.w) > 3 || Math.abs(a.h - before.h) > 3) bad(name, `message ${i}: its first frame is ${a.w.toFixed(0)}×${a.h.toFixed(0)}, the dots bubble was ${before.w.toFixed(0)}×${before.h.toFixed(0)}`);
+      const dots = after.filter(x => x.g > .05).length; if (dots < 2) bad(name, `message ${i}: the dots are gone in one frame (seen fading in ${dots} frame(s))`);
+      const empty = after.slice(0, 12).filter(x => x.g < .05 && x.wo < .1).length; if (empty) bad(name, `message ${i}: the bubble stands empty for ${empty} frame(s) (no dots, no words)`); });
+    /* a long message in a full chat: the words do not ride up with the growing top edge */
+    await toMsg(t, 'clear-mile', 5); await sleep(3000); await t.p.evaluate(lastBubble); await t.tap(t.W / 2, t.H * .45); await sleep(1300);
+    const g = turns(await t.p.evaluate(() => __stop()))[0];
+    if (!g) bad(name, 'clear-mile: no "typing…" → message change');
+    else { const ys = g.after.filter(x => x.wy != null && x.wo > .05).map(x => x.wy), run = ys.length ? Math.max(...ys) - Math.min(...ys) : 0;
+      if (g.after.at(-1).h < 150) bad(name, `clear-mile: the message is only ${g.after.at(-1).h.toFixed(0)} px tall`);
+      if (run > 2) bad(name, `clear-mile: the words travel ${run.toFixed(0)} px while the bubble grows (should stand still)`); }
+    /* a voice message grows out of the recording bubble */
+    const vk = await t.p.evaluate(() => { const e = STORIES.find(x => x.id === 'two-knocks').episodes[0]; return (e.nodes ? e.nodes[e.start].messages : e.messages).findIndex(m => m.voice); });
+    await toMsg(t, 'two-knocks', vk); await sleep(3000); await t.p.evaluate(lastBubble); await t.tap(t.W / 2, t.H * .45); await sleep(12500);
+    const v = turns(await t.p.evaluate(() => __stop())).find(x => x.after.at(-1).voice);
+    if (!v) bad(name, 'two-knocks: no recording → voice message change');
+    else { const a = v.after[0], ratio = a.w * a.h / (v.before.w * v.before.h), nothing = v.after.slice(0, 10).filter(x => x.o < .3 && x.g < .05).length;
+      if (ratio > 1.3) bad(name, `voice: the new bubble's first frame is ${ratio.toFixed(1)}× the recording bubble (it popped in anew)`);
+      if (nothing) bad(name, `voice: for ${nothing} frame(s) there is no bubble at all`);
+      if (v.after.filter(x => x.g > .05).length < 2) bad(name, 'voice: the microphone and timer vanish in one frame'); }
+    await done(t, name); };
+
+  tests['sent guard: the reader\'s message never covers the one above; the picked answer never fades (A, B, C)'] = async () => { const name = 'sent guard';
+    const ov = () => __watch(() => { const l = [...document.querySelectorAll('#layer .screen .log:not(.log-ghost)')].pop(); if (!l) return 0; const ms = [...l.children].filter(e => e.matches('.msg, .typing, .sys') && !e.matches('.draft, .ask-l'));
+      let worst = 0; for (let k = 1; k < ms.length; k++) { const e = ms[k]; if (!e.classList.contains('me') || +getComputedStyle(e).opacity < .3) continue; const a = ms[k - 1].getBoundingClientRect(), r = e.getBoundingClientRect();
+        if (Math.min(a.right, r.right) - Math.max(a.left, r.left) > 4) worst = Math.max(worst, a.bottom - r.top); } return worst; });
+    for (const size of [PHONES.iphone16, SMALL]) { const t = await open({ size }); await toMsg(t, 'nobodys-home', 8); await sleep(3000);
+      await t.p.evaluate(ov); for (let k = 0; k < 12; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(k % 3 ? 400 : 1000); }
+      const w = Math.max(...await t.p.evaluate(() => __stop())); if (w > .5) bad(name, `${size.width}: a sent message covers the one above by ${w.toFixed(1)} px`);
+      await done(t, name); }
+    for (const V of ['A', 'B', 'C']) { const t = await open({ ls: { ui: { choice: V, v: 2 } } });
+      for (const id of ['two-knocks', 'stand-in']) for (const k of [0, 1]) {
+        await t.p.evaluate(id => { document.querySelectorAll('#layer > *').forEach(n => n.remove()); const s = STORIES.find(x => x.id === id), e = s.episodes[0];
+          localStorage.setItem('squeal:p:' + id, JSON.stringify({ ep: 0, pos: [e.nodes[e.start].messages.length], path: [e.start], v: s.v })); openStory(id, 0); }, id); await sleep(3400);
+        const o = await t.p.evaluate(k => { const x = [...document.querySelectorAll('#layer .screen .opt')][k]; if (!x) return null; const r = x.getBoundingClientRect(); return { xy: [r.left + r.width / 2, r.top + r.height / 2], key: x.textContent.trim().slice(0, 14) }; }, k);
+        if (!o) { bad(name, `${V} ${id}: no answer ${k}`); continue; }
+        await t.p.evaluate(key => __watch(() => { let v = 0; document.querySelectorAll('#layer .screen .log > *, #layer .screen > .fly, #layer .screen .foot .opt').forEach(e => { if (!(e.textContent || '').trim().startsWith(key)) return;
+          let op = 1; for (let n = e; n && !n.classList.contains('screen'); n = n.parentElement) op *= +getComputedStyle(n).opacity; v = Math.max(v, op); }); return v; }), o.key);
+        await t.tap(...o.xy); await sleep(1400);
+        const f = (await t.p.evaluate(() => __stop())).slice(2), low = Math.min(...f);
+        if (low < .9) bad(name, `${V} ${id} #${k}: the picked answer fades to ${low.toFixed(2)} (${f.filter(x => x < .9).length} frame(s))`); }
+      await done(t, name); } };
+
+  tests['receipts: "Delivered" then "Read" under the reader\'s latest message only; it goes when they type; "–" none'] = async () => { const name = 'receipts';
+    const st = () => t.p.evaluate(() => { const l = document.querySelector('#layer .screen .log'); const rc = [...l.querySelectorAll('.msg.rc')];
+      const shown = rc.filter(e => +getComputedStyle(e, '::after').opacity > .05 && e.dataset.rc); const e = shown[0];
+      let last = l.lastElementChild; while (last && last.classList.contains('strut')) last = last.previousElementSibling;
+      return { n: shown.length, word: e?.dataset.rc || '', size: e ? getComputedStyle(e, '::after').fontSize : '', op: e ? +getComputedStyle(e, '::after').opacity : 0, isLast: !!e && e === last, lastMe: !!last && last.classList.contains('me') }; });
+    let t = await open(); await toMsg(t, 'nobodys-home', 8); await sleep(3000);
+    let me = false; for (let k = 0; k < 12 && !me; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(120); me = (await st()).lastMe; if (!me) await sleep(1000); }
+    if (!me) bad(name, 'no message of the reader reached');
+    else { const a = await st(); if (a.n) bad(name, `the words show at once (${a.word})`);
+      await sleep(700); const b = await st();
+      if (b.word !== 'Delivered' || b.n !== 1 || !b.isLast) bad(name, `0.8 s after sending: ${JSON.stringify(b)} (want one "Delivered" under the last message)`);
+      if (b.size !== '11px') bad(name, `the words are ${b.size}, not 11 px`);
+      await sleep(1700); const c = await st(); if (c.word !== 'Read' || c.n !== 1) bad(name, `2.5 s after sending: ${JSON.stringify(c)} (want "Read")`);
+      /* they type: the words go, nothing written moves down */
+      await t.p.evaluate(() => __watch(() => { const l = document.querySelector('#layer .screen .log'); let n = window.__k || 0; const ys = {}; [...l.querySelectorAll('.msg')].slice(-6).forEach(e => { if (!e.__k) e.__k = window.__k = ++n; ys[e.__k] = e.getBoundingClientRect().top; }); return { ys, rc: [...l.querySelectorAll('.msg.rc')].map(e => +getComputedStyle(e, '::after').opacity) }; }));
+      await t.tap(t.W / 2, t.H * .45); await sleep(900);
+      const f = await t.p.evaluate(() => __stop()); let down = 0; for (let k = 1; k < f.length; k++) Object.entries(f[k].ys).forEach(([i, y]) => { if (f[k - 1].ys[i] != null) down = Math.max(down, y - f[k - 1].ys[i]); });
+      if (down > 1) bad(name, `when they start typing the conversation moves down by ${down.toFixed(1)} px in a frame`);
+      const d = await st(); if (d.n) bad(name, `the words stay once they type (${d.word})`);
+      const fade = f.filter(x => x.rc.some(o => o > .05 && o < .95)).length; if (fade < 2) bad(name, `the words leave in one frame`); }
+    await done(t, name);
+    /* opened where the reader wrote last: "Read" is there; Russian words */
+    t = await open({ ls: { lang: '"ru"' } }); await t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'nobodys-home'), e = s.episodes[0], ms = e.nodes ? e.nodes[e.start].messages : e.messages;
+      const k = ms.findIndex((m, i) => i > 3 && m.from === e.right); localStorage.setItem('squeal:p:nobodys-home', JSON.stringify(e.nodes ? { ep: 0, pos: [k + 1], path: [e.start], v: s.v } : { ep: 0, pos: [k + 1, 0, 0], v: s.v })); openStory('nobodys-home', 0); }); await sleep(2500);
+    const r = await st(); if (r.word !== 'Прочитано' || r.n !== 1) bad(name, `reopened where the reader wrote last (ru): ${JSON.stringify(r)} (want "Прочитано")`);
+    await done(t, name);
+    /* Design test "Message status" –: nothing */
+    t = await open({ ls: { ui: { rcpt: '0', v: 2 } } }); await toMsg(t, 'nobodys-home', 8); await sleep(3000);
+    for (let k = 0; k < 8; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(1000); }
+    const z = await t.p.evaluate(() => document.querySelectorAll('#layer .screen .msg.rc').length); if (z) bad(name, `"–": ${z} message(s) still carry the words`);
     await done(t, name); };
 
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;

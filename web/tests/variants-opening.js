@@ -158,8 +158,8 @@ async ({ fails, notes, part, open }) => {
     const by = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('#ui-test .ui-seg')].map(g => [g.dataset.ui, g.querySelector('[aria-checked="true"]')?.dataset.v + '/' + g.querySelectorAll('button').length])));
     if (rows.length < 9 || rows[0].on !== 'A' || rows[1].on !== 'D' || rows[2].on !== 'A' || rows[3].on !== '0' || rows[4].on !== '0' || rows.slice(0, 5).map(r => r.n).join() !== '3,4,3,2,2'
       || by.cont !== 'A/2' || by.next !== 'A/2' || by.tiles !== 'A/2') fails.push(`${name}: rows ${JSON.stringify(rows)} (3/4/3/2/2 A, D, A, –, –, then Continue row, Next story, Calm tiles – / A on A expected)`);
-    const rv = rows.at(-1);   /* (2026-12-26: "Text on opening" is the last row; rows other builds put between are not checked here) */
-    if (rows.length < 9 || rows[0].on !== 'A' || rows[1].on !== 'D' || rows[2].on !== 'A' || rows[3].on !== '0' || rows[4].on !== '0' || rv.on !== 'A' || rv.n !== 4 || rows.slice(0, 5).map(r => r.n).join() !== '3,4,3,2,2') fails.push(`${name}: rows ${JSON.stringify(rows)} (3/4/3/2/2 … 4, A, D, A, –, – … A by default expected)`);
+    /* (2026-12-26: "Text on opening" and, chat round 2, "Message status" — found by their keys: rows other builds put between are not checked here) */
+    if (rows.length < 10 || rows[0].on !== 'A' || rows[1].on !== 'D' || rows[2].on !== 'A' || rows[3].on !== '0' || rows[4].on !== '0' || by.reveal !== 'A/4' || by.rcpt !== 'A/2' || rows.slice(0, 5).map(r => r.n).join() !== '3,4,3,2,2') fails.push(`${name}: rows ${JSON.stringify(rows)} (3/4/3/2/2 … 4, A, D, A, –, – … A by default expected)`);
     await p.locator('#ui-test [data-ui="choice"] [data-v="C"]').tap(); await p.locator('#ui-test [data-ui="open"] [data-v="D"]').tap(); await p.locator('#ui-test [data-ui="prog"] [data-v="B"]').tap(); await sleep(200);
     const ui = await p.evaluate(() => uiVar()); if (ui.choice !== 'C' || ui.open !== 'D' || ui.prog !== 'B') fails.push(`${name}: the pick is not kept (${JSON.stringify(ui)})`);
     /* and back to the old defaults, picked on purpose now: kept after a reload (they are not taken for an old save) */

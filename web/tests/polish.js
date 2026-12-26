@@ -273,7 +273,7 @@ const fails = [], notes = [];
     const key = e => e.matches('.msg, .typing') && !e.matches('.voice, .vcircle, .rec') ? (e.matches('.me') ? 'me' : 'them') : null;
     kids.forEach((e, i) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e), a = kids[i - 1], n = kids[i + 1], k = key(e);
       const joinsUp = !!a && k && key(a) === k, joinsDown = !!n && k && key(n) === k, me = e.matches('.me');
-      const o = { i, cls: e.className, text: (e.textContent || '').slice(0, 24), gap: a ? r.top - a.getBoundingClientRect().bottom : null, wantGap: !a ? null : a.matches('.intro') ? 16 : e.matches('.end') ? 6 : joinsUp ? 3 : 12 };
+      const o = { i, cls: e.className, text: (e.textContent || '').slice(0, 24), gap: a ? r.top - a.getBoundingClientRect().bottom : null, wantGap: !a ? null : (a.matches('.intro') ? 16 : e.matches('.end') ? 6 : joinsUp ? 3 : 12) + (a.matches('.rc') ? 15 : 0) };   /* (chat round 2, R7: the reader's latest message keeps 15 px under itself for "Read") */
       if (e.matches('.msg, .typing') && !e.matches('.vcircle')) { const R = x => parseFloat(cs['border' + x + 'Radius']);
         o.r = [R('TopLeft'), R('TopRight'), R('BottomRight'), R('BottomLeft')];
         o.wantR = me ? [18, joinsUp ? 8 : 18, joinsDown ? 8 : 5, 18] : [joinsUp ? 8 : 18, 18, 18, joinsDown ? 8 : 5]; }

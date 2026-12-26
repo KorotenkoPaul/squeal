@@ -352,7 +352,7 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
     if (!ok) return bad(name, 'no voice message found in Two Knocks');
     await sleep(1500);
     const r = await p.evaluate(() => new Promise(done => { const log = document.querySelector('.screen .log'), out = []; const t0 = performance.now(); let seen = null;
-      const f = t => { const v = [...log.querySelectorAll('.msg')].at(-1); if (v && v.children.length && !v.classList.contains('typing')) { if (seen == null) seen = t; out.push([t - seen, Math.min(...[...v.children].map(c => +getComputedStyle(c).opacity))]); }
+      const f = t => { const v = [...log.querySelectorAll('.msg')].at(-1); if (v && v.children.length && !v.classList.contains('typing')) { if (seen == null) seen = t; out.push([t - seen, Math.max(...[...v.children].map(c => +getComputedStyle(c).opacity))]); }   /* (chat round 2: what is seen in it — the recording bubble's mic fading out, or the voice message's own parts fading in) */
         if (t - t0 < 16000 && !(seen && t - seen > 400)) requestAnimationFrame(f); else done(out); }; requestAnimationFrame(f); log.click(); }));
     const empty = r.filter(([ms, o]) => ms > 20 && o < .05).length;
     if (!r.length) bad(name, 'the voice message never came');

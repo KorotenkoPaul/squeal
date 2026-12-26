@@ -53,14 +53,14 @@ def check(lang):
                     w = f"{where} message {i}"
                     if role_a.get(ma["from"]) != role_b.get(mb.get("from")):
                         out.append(f"{w}: written by the wrong person ({mb.get('from')!r})")
-                    for k in ("voice", "video", "dur", "deleted", "call", "haptic", "silence", "knock"):   # (phone tricks, 2026-12-19: the same in every language)
+                    for k in ("voice", "video", "dur", "deleted", "call", "haptic", "silence", "knock", "receipt"):   # (phone tricks, 2026-12-19: the same in every language; receipt 2026-12-26)
                         if ma.get(k) != mb.get(k): out.append(f"{w}: {k} must stay {ma.get(k)!r}")
                     t = str(mb.get("text", ""))
                     if ma.get("call") or ma.get("silence"):   # no words of their own: the app writes the line itself
                         if t.strip(): out.append(f"{w}: a missed call / a silence has no text")
                     elif not t.strip(): out.append(f"{w}: empty text")
                     if "|" in t or re.search(r"\\[!.()\[\]*_#+-]", t): out.append(f"{w}: markup in text")
-                    if set(mb) - {"from", "text", "voice", "video", "dur", "deleted", "call", "haptic", "silence", "knock"}: out.append(f"{w}: unknown fields {set(mb) - set(ma)}")
+                    if set(mb) - {"from", "text", "voice", "video", "dur", "deleted", "call", "haptic", "silence", "knock", "receipt", "status"}: out.append(f"{w}: unknown fields {set(mb) - set(ma)}")
 
             msgs(pa["messages"], pb.get("messages", []), pat)
             na, nb = pa.get("nodes") or {}, pb.get("nodes") or {}
