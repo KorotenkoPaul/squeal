@@ -355,13 +355,12 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
       const f = t => { const v = [...log.querySelectorAll('.msg')].at(-1); if (v && v.children.length && !v.classList.contains('typing')) { if (seen == null) seen = t; const w = v.querySelector(':scope > .mt'), a = v.getBoundingClientRect(), q = w?.getBoundingClientRect();
           out.push([t - seen, Math.max(...[...v.children].map(c => +getComputedStyle(c).opacity)), !q || Math.max(a.left - q.left, q.right - a.right, a.top - q.top, q.bottom - a.bottom) <= .5]); }   /* (chat round 2: what is seen in it — the recording bubble's mic fading out, or the voice message's own parts fading in) */
         if (t - t0 < 16000 && !(seen && t - seen > 400)) requestAnimationFrame(f); else done(out); }; requestAnimationFrame(f); log.click(); }));
-    /* (BUGS 323: the parts wait until the growing frame holds all of them — never cut — so the frame may grow empty for a
-       moment after the mic fades; never once it holds them, never over 0.15 s) */
-    const em = r.filter(([ms, o]) => ms > 20 && o < .05), empty = em.filter(x => x[2]).length;
+    /* (BUGS 323 + typefix 2: the parts wait until the growing frame holds all of them — never cut — and the mic and
+       timer stay until they come, then cross-fade: no frame shows neither) */
+    const em = r.filter(([ms, o]) => ms > 20 && o < .05), empty = em.length;
     if (!r.length) bad(name, 'the voice message never came');
-    if (empty > 1) bad(name, `the bubble stood empty for ${empty} frames after its first, with room for its parts`);
-    if (em.length > 9) bad(name, `the frame grew empty for ${em.length} frames (over 0.15 s)`);
-    notes.push(`${name}: empty for ${empty} frames with room for its parts, ${em.length} while growing`);
+    if (empty) bad(name, `the bubble stood empty (no mic, no parts) for ${empty} frame(s) while it grew`);
+    notes.push(`${name}: empty for ${empty} frames while growing`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
 
   /* ---------- #179: the menu ---------- */

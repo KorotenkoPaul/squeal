@@ -5159,15 +5159,16 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
      - every message after "typing…" / "recording…" grows its frame from that bubble (a voice message and a long text too:
        before, they — and a text taller than 3 dots' bubbles + 120 px — dropped the recording bubble, stood empty for up to
        4 frames and popped in anew from 60 %; only a video circle, round, still arrives on its own, see below);
-     - the dots (or the microphone and its timer) stay in the growing bubble where they stood and fade out over its first
-       0.1 s (before: gone in one frame, and the bubble stood empty for ~3 frames until the words came);
+     - the dots (or the microphone and its timer) stay in the growing bubble where they stood, full, until the words come,
+       then cross-fade with them over 0.12 s (before R2: gone in one frame, the bubble stood empty for ~3 frames; until
+       typefix 2: faded out by 0.1 s, and the frame grew empty for up to 0.15 s);
      - the words are laid out at their final width AND stand still on the screen where they will rest: the growing frame
        uncovers them. (Before, in a full chat they rode up with the bubble's top edge, 40 px for two lines.) They fade in
        only once the frame holds all of them (≈ 0.19–0.26 s), over 0.12 s (--m-in), opacity only — never cut letters.
      Same spring as before (0.36 s, ζ 0.82); the messages above move with it (the chat follows the bottom).
      Swift: the cell's frame `.spring(duration: 0.36, bounce: 0.18)` from the dots bubble's size, anchor the tail corner;
-     the text in a fixed-width `Text` aligned to the edge that stays still, clipped by the frame; dots `.opacity` 0.1 s. */
-  const TG_FADE = 100, WORDS_IN = .12, WORDS_E = bez(.2, .9, .3, 1);   // the words: 0.12 s, --m-in, once the frame holds all of them
+     the text in a fixed-width `Text` aligned to the edge that stays still, clipped by the frame; dots `.opacity` 1 until the text shows, then 1 − the text's opacity. */
+  const WORDS_IN = .12, WORDS_E = bez(.2, .9, .3, 1);   // the words: 0.12 s, --m-in, once the frame holds all of them
   /* what "typing…" showed as it went: a still copy of it (its dots frozen where they were in their wave), for the bubble
      that takes its place; and where it stood */
   const typingSnap = t => { const r = t.getBoundingClientRect(), g = t.cloneNode(true);
@@ -5204,7 +5205,12 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
       const wNow = w0 + (w1 - w0) * x, inside = wNow >= w1 - padR - .5 && padT + dy >= -.5 && padT + dy + wh <= h + .5;
       if (tIn < 0 && inside) tIn = t - 1 / 60;                        // (the first frame it fits in already shows a step of the fade)
       words.style.opacity = tIn < 0 ? "0" : WORDS_E(Math.min(1, (t - tIn) / WORDS_IN)).toFixed(3);
-      if (g?.isConnected) { const u = Math.min(1, t * 1000 / TG_FADE); if (u >= 1) g.remove(); else g.style.opacity = (1 - u * u).toFixed(3); } },   // (ease-in, as everything that leaves: the dots and the first words overlap, never both faint; written in the same frame as the size, no animation of its own — in Safari a new one cost the first message 15-20 ms)
+      /* the dots (the mic and timer) stay, full, where they stood in the growing frame until the words come, then the two
+         cross-fade over the same 0.12 s: dots out as the words come in (1 − their opacity) — never a frame with neither
+         (typefix 2, 2026-12-26: they used to fade out by 0.1 s, and the frame grew EMPTY for up to 0.15 s, 3-6 frames,
+         before the words). The copy keeps its own size (never stretched), pinned at the corner that stays still. Written in
+         the same frame as the size, no animation of its own — in Safari a new one cost the first message 15-20 ms. */
+      if (g?.isConnected) { const a = tIn < 0 ? 0 : WORDS_E(Math.min(1, (t - tIn) / WORDS_IN)); if (a >= 1) g.remove(); else g.style.opacity = (1 - a).toFixed(3); } },
       () => { g?.remove(); Object.assign(st, { boxSizing: "", overflow: "", maxWidth: "", minWidth: "", position: "", width: "", height: "" }); if (words.parentNode === el) { el.append(...words.childNodes); words.remove(); } }); };
   /* TEST-VARIANTS (answers, 2026-12-19): the helpers of the three looks */
   const springAt = (t, d, z) => { const w = 2 * Math.PI / d; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);

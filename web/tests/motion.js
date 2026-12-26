@@ -79,8 +79,8 @@
 //   intro        (2026-12-26) the chat's prologue: left aligned, 78 % wide at most, one opacity fade 0.25-0.3 s
 //   ask above    (2026-12-26) answers A: "What do you say?" above the drafts, with the first one; none in the panel
 //   reset mark   (2026-12-26) the story page's start over only with progress
-//   typing grows (chat round 2, R2) "typing…" itself grows into the message: its dots fade inside it over ~0.1 s, the bubble
-//                never stands empty once it holds the words (and grows empty ≤ 0.15 s), the words stand still where they will rest; a voice message grows out of the recording
+//   typing grows (chat round 2, R2) "typing…" itself grows into the message: its dots stay inside it until the words come and
+//                cross-fade with them, no frame shows neither dots nor words, the words stand still where they will rest; a voice message grows out of the recording
 //                bubble (it was dropped, nothing for 4 frames, and a new bubble popped in at 3x its size)
 //   typing whole (2026-12-26, critic) while "typing…" grows into the message the words are either not there (opacity 0)
 //                or wholly inside the frame: no frame shows cut letters ("send secur|"); they then fade in, never pop
@@ -1520,11 +1520,10 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     tt.forEach(({ before, after }, i) => { const a = after[0];
       if (Math.abs(a.w - before.w) > 3 || Math.abs(a.h - before.h) > 3) bad(name, `message ${i}: its first frame is ${a.w.toFixed(0)}×${a.h.toFixed(0)}, the dots bubble was ${before.w.toFixed(0)}×${before.h.toFixed(0)}`);
       const dots = after.filter(x => x.g > .05).length; if (dots < 2) bad(name, `message ${i}: the dots are gone in one frame (seen fading in ${dots} frame(s))`);
-      /* (typing whole, 2026-12-26: the words wait for the frame to hold all of them, so between the dots' fade and the
-         words the frame may grow empty for a moment — never once it holds the words, and never more than 0.15 s) */
-      const empty = after.slice(0, 18).filter(x => x.g < .05 && x.wo < .1), late = empty.filter(x => x.fits).length;
-      if (late) bad(name, `message ${i}: the bubble stands empty for ${late} frame(s) with room for the words (no dots, no words)`);
-      if (empty.length > 9) bad(name, `message ${i}: the bubble grows empty for ${empty.length} frame(s) (over 0.15 s)`); });
+      /* (strict R2 again, typefix 2, 2026-12-26: the dots stay until the words come and cross-fade with them — no frame
+         where the bubble shows neither dots nor words, not even while the frame is still smaller than the words) */
+      const empty = after.slice(0, 18).filter(x => x.g < .05 && x.wo < .05).length;
+      if (empty) bad(name, `message ${i}: the bubble shows neither dots nor words for ${empty} frame(s)`); });
     /* a long message in a full chat: the words do not ride up with the growing top edge */
     await toMsg(t, 'clear-mile', 5); await sleep(3000); await t.p.evaluate(lastBubble); await t.tap(t.W / 2, t.H * .45); await sleep(1300);
     const g = turns(await t.p.evaluate(() => __stop()))[0];
