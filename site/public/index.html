@@ -7,7 +7,10 @@
 <meta name="description" content="Horror, thriller and love stories told as a chat on your iPhone. One message per tap. Sometimes you choose what to say.">
 <meta name="theme-color" content="#1c1a31">
 <meta property="og:title" content="Squeal — stories that text you back">
-<meta property="og:description" content="Horror, thriller and love stories told as a chat. One message per tap.">
+<meta property="og:description" content="Horror, thrillers and love stories that unfold in a chat. You choose what to say.">
+<meta property="og:image" content="img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -64,7 +67,7 @@ h1 em { font-style: normal; color: #b9a3ff; }
 .log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px 14px 8px; display: flex; flex-direction: column; gap: 6px; scrollbar-width: none; }
 .log::-webkit-scrollbar { display: none; }
 .log > :first-child { margin-top: auto; }
-.msg { max-width: 78%; padding: 9px 14px; border-radius: 18px; font-size: 16px; line-height: 1.38; overflow-wrap: anywhere; animation: pop .26s var(--ease) both; transform-origin: 0 100%; }
+.msg { max-width: 78%; text-align: left; padding: 9px 14px; border-radius: 18px; font-size: 16px; line-height: 1.38; overflow-wrap: anywhere; animation: pop .26s var(--ease) both; transform-origin: 0 100%; }
 .them { align-self: flex-start; background: var(--them); border-bottom-left-radius: 5px; }
 .me { align-self: flex-end; background: var(--me); border-bottom-right-radius: 5px; transform-origin: 100% 100%; }
 @keyframes pop { from { opacity: 0; transform: scale(.6); } }
@@ -81,16 +84,23 @@ h1 em { font-style: normal; color: #b9a3ff; }
 .voice .wave i.on { background: #fff; }
 .voice .t { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .voice p { margin: 8px 0 0; font-size: 14px; font-style: italic; color: #bdb8d4; line-height: 1.4; }
-.choices { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; padding: 4px 0 2px; }
-.choice { max-width: 86%; text-align: left; padding: 11px 14px; border-radius: 16px; border: 1.5px solid var(--me); font-size: 15px; line-height: 1.3; animation: pop .26s var(--ease) both; transform-origin: 100% 100%; }
-.choice:hover { background: rgba(106,75,184,.18); }
+/* answers, as in the app: unsent drafts on the right, the one you tap is sent */
+.draft { align-self: flex-end; max-width: 78%; padding: 9px 14px; border-radius: 18px; font: inherit; font-size: 16px; line-height: 1.38; text-align: left; color: #fff; overflow-wrap: anywhere;
+  background: rgba(106,75,184,.16); box-shadow: inset 0 0 0 1.5px rgba(155,127,240,.7); transform-origin: 100% 100%;
+  animation: grow .36s cubic-bezier(.34,1.45,.64,1) both; transition: background-color .22s, box-shadow .22s, border-radius .22s, opacity .17s, transform .17s; }
+.draft:hover { background: rgba(106,75,184,.28); }
+@keyframes grow { from { opacity: 0; transform: scale(.35); } }
+.draft.nod { animation: nod .42s ease-in-out; }
+@keyframes nod { 45% { transform: scale(1.035); } }
+.draft.gone { opacity: 0; transform: scale(.92); transform-origin: 100% 50%; pointer-events: none; }
+.draft.sent { background: var(--me); box-shadow: inset 0 0 0 1.5px transparent; border-bottom-right-radius: 5px; cursor: default; }
 .foot { flex: none; padding: 12px 14px 16px; text-align: center; }
 .hint { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); animation: breathe 2.4s ease-in-out infinite; }
 @keyframes breathe { 50% { opacity: .45; } }
 .end { align-self: center; text-align: center; margin: 10px 0 4px; padding: 16px 18px; border-radius: 18px; background: rgba(23,18,44,.75); max-width: 90%; animation: pop .3s var(--ease) both; transform-origin: 50% 100%; }
-.end b { display: block; font-size: 16px; } .end span { font-size: 14px; color: var(--muted); }
-.chat .tapzone { position: absolute; inset: 66px 0 0; z-index: 2; }
-.chat.choosing .tapzone { display: none; }
+.end b { display: block; font-size: 16px; }
+.end .again { display: block; margin: 12px auto 0; padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(155,127,240,.7); background: rgba(106,75,184,.16); } .end span { font-size: 14px; color: var(--muted); }
+.chat .log { cursor: pointer; } .chat.choosing .log { cursor: default; }
 
 /* covers, with each story's own lettering, as on the app's home */
 .cover { position: relative; border-radius: 20px; overflow: hidden; background: #1c1934; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.06); aspect-ratio: 4 / 3; }
@@ -108,21 +118,24 @@ section { padding: clamp(64px, 11vw, 120px) 0; }
 h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 14px; font-weight: 800; }
 .sub { color: #cfcbe3; max-width: 46ch; margin: 0; }
 
-.steps { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); margin-top: 36px; }
+.steps { display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); margin-top: 36px; }
 .step { padding: 22px; border-radius: 20px; background: var(--field); }
 .step b { display: block; font-size: 18px; margin: 12px 0 4px; }
 .step p { margin: 0; color: var(--muted); font-size: 15px; }
 .step svg { width: 28px; height: 28px; stroke: #b9a3ff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+@media (max-width: 1040px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
 
 .shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
-@media (hover: hover) { .shelf .cover { transition: transform .35s var(--ease), box-shadow .35s; } .shelf .cover:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.35); } }
+@media (hover: hover) { .shelf .cover { transition: transform .35s var(--ease), box-shadow .35s; } .shelf .book:hover .cover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.35); } }
 /* sections rise in gently as they come into view */
 .rise { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .rise.in { opacity: 1; transform: none; }
 @media (max-width: 900px) { .shelf { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .shelf { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scrollbar-width: none; } .shelf::-webkit-scrollbar { display: none; } .shelf .cover { flex: 0 0 78%; scroll-snap-align: center; } }
+@media (max-width: 520px) { .shelf { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scrollbar-width: none; } .shelf::-webkit-scrollbar { display: none; } .shelf .book { flex: 0 0 78%; scroll-snap-align: center; } }
 
+.book { margin: 0; min-width: 0; }
+.book figcaption { margin-top: 10px; padding-inline: 4px; font-size: 15px; line-height: 1.35; color: #cfcbe3; }
 .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; color: #cfcbe3; font-weight: 600; }
 .facts span { display: inline-flex; align-items: center; gap: 8px; } .facts span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
@@ -199,7 +212,7 @@ footer .copy { margin-left: auto; }
       <div class="eyes" data-eyes></div>
       <a class="teaser" href="#demo" aria-label="Read the story: Two Knocks"><span class="avatar" aria-hidden="true">L</span><span class="tx"><b>Lily</b><span class="typing-dots"><i></i><i></i><i></i></span><span class="said">someone just knocked on my door. twice.</span></span></a>
       <h1>Stories that<br><em>text you back.</em></h1>
-      <p class="lead">Horror, thrillers and love stories told as a chat. One message per tap.</p>
+      <p class="lead">Horror, thrillers and love stories that unfold in a chat. You choose what to say.</p>
       <div class="cta"><a class="btn primary" href="#demo">Try a story</a><span class="note">Coming soon to iPhone</span></div>
     </div>
     <a class="cue" href="#demo" aria-label="Scroll down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
@@ -219,11 +232,12 @@ footer .copy { margin-left: auto; }
   <section id="how">
     <div class="wrap">
       <p class="label">How it works</p>
-      <h2>Like reading someone else’s phone.</h2>
+      <h2>As if it’s happening to you.</h2>
       <div class="steps">
         <div class="step"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><b>Tap for the next message</b><p>The story arrives one message at a time, as if it’s happening now.</p></div>
+        <div class="step"><svg viewBox="0 0 24 24"><path d="M12 21v-8L6 7M12 13l6-6"/><path d="M6 11V7h4M18 11V7h-4"/></svg><b>Choose what to say</b><p>When it matters, you pick the reply. The story goes where you send it.</p></div>
         <div class="step"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b>In your language</b><p>Every story in English, German, French, Spanish and Russian.</p></div>
-        <div class="step"><svg viewBox="0 0 24 24"><path d="M15 3.5A8.5 8.5 0 1 0 20.5 15 7 7 0 0 1 15 3.5z"/></svg><b>One evening each</b><p>Most stories take a few minutes. The longer ones come in three parts.</p></div>
+        <div class="step"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><b>Your phone joins in</b><p>Missed calls, deleted messages, long silences. Just like the real thing.</p></div>
       </div>
     </div>
   </section>
@@ -234,16 +248,16 @@ footer .copy { margin-left: auto; }
       <h2>Horror. Thriller. Romance.</h2>
       <p class="sub">A few of them.</p>
       <div class="shelf">
-        <div class="cover" data-cover="two-knocks"></div>
-        <div class="cover" data-cover="nobodys-home"></div>
-        <div class="cover" data-cover="last-train-out"></div>
-        <div class="cover" data-cover="haunted"></div>
-        <div class="cover" data-cover="unwanted-guest"></div>
-        <div class="cover" data-cover="the-crossroad"></div>
-        <div class="cover" data-cover="grave"></div>
-        <div class="cover" data-cover="reunion"></div>
+        <figure class="book"><div class="cover" data-cover="two-knocks"></div><figcaption>Someone knocks in your secret rhythm.</figcaption></figure>
+        <figure class="book"><div class="cover" data-cover="nobodys-home"></div><figcaption>The door is wide open. Nobody answers.</figcaption></figure>
+        <figure class="book"><div class="cover" data-cover="last-train-out"></div><figcaption>The guards are checking every car.</figcaption></figure>
+        <figure class="book"><div class="cover" data-cover="haunted"></div><figcaption>Two hundred dollars for one night inside.</figcaption></figure>
+        <figure class="book"><div class="cover" data-cover="unwanted-guest"></div><figcaption>She’s sure she locked that door.</figcaption></figure>
+        <figure class="book"><div class="cover" data-cover="the-crossroad"></div><figcaption>A perfect plan, until it isn’t.</figcaption></figure>
+        <figure class="book"><div class="cover" data-cover="grave"></div><figcaption>A stranger texts from a buried coffin.</figcaption></figure>
+        <figure class="book"><div class="cover" data-cover="reunion"></div><figcaption>She already invited him to the party.</figcaption></figure>
       </div>
-      <div class="facts"><span>20+ stories</span><span>5 languages</span><span>iPhone</span></div>
+      <div class="facts"><span>75+ stories</span><span>5 languages</span><span>iPhone</span></div>
     </div>
   </section>
 
@@ -265,7 +279,7 @@ footer .copy { margin-left: auto; }
 </footer>
 
 <script>
-const STORY = {"start": [{"from": "Lily", "text": "Sam, are you awake?"}, {"from": "Sam", "text": "barely. it's 3am. what's wrong"}, {"from": "Lily", "text": "someone just knocked on my door. twice."}, {"from": "Lily", "text": "our knock."}, {"from": "Sam", "text": "Lil, I'm at home. I'm in bed."}, {"from": "Lily", "text": "I know. I can see you typing."}, {"from": "Lily", "text": "but he's out there saying he's you. says he lost his phone."}, {"from": "Lily", "text": "Sam, it's your voice. exactly your voice."}, {"from": "Sam", "text": "who else knows our knock?"}, {"from": "Lily", "text": "nobody. unless someone's been listening"}, {"from": "Sam", "text": "the flat next door's empty. Mrs Hale moved out in June"}, {"from": "Lily", "text": "nobody saw her move out. her things are still in there"}, {"from": "Lily", "text": "and for weeks I've heard someone in there at night. repeating my phone calls through the wall. word for word."}, {"from": "Lily", "text": "in my voice"}, {"from": "Lily", "text": "he's knocking again. listen"}, {"from": "Lily", "text": "Sam… Sam, listen… listen… he won't stop… it sounds like you… (behind the door: Lil, it's me, it's Sam… just open the door)", "voice": "img/two-knocks-door.mp3", "dur": 10}], "choices": ["Open it. Let's see who it is. I'm right here with you.", "Don't open. Whatever it is, it isn't me."], "open": [{"from": "Lily", "text": "ok. unlocking"}, {"from": "Lily", "text": "there's no one there"}, {"from": "Lily", "text": "Mrs Hale's door is open. smells like wet soil"}, {"from": "Lily", "text": "behind me"}, {"from": "Sam", "text": "Lily?"}, {"from": "Sam", "text": "Lily what's behind you"}, {"from": "Sam", "text": "LILY"}, {"from": "Lily", "text": "sorry. dropped my phone. all fine, it was just the pipes :)"}], "stay": [{"from": "Lily", "text": "ok. not opening"}, {"from": "Lily", "text": "he stopped"}, {"from": "Lily", "text": "now it's my mum's voice. then a little kid crying. then you again"}, {"from": "Lily", "text": "it's trying voices. like keys on a ring"}, {"from": "Lily", "text": "Sam the scratching moved. it's in the wall. the wall between me and Mrs Hale's flat"}, {"from": "Lily", "text": "they put that wall up in June. it's just plasterboard"}, {"from": "Lily", "text": "it's coming through. what do I do??"}]};
+const STORY = {"start": [{"from": "Lily", "text": "Sam, are you awake?"}, {"from": "Sam", "text": "barely. it's 3am. what's wrong"}, {"from": "Lily", "text": "someone just knocked on my door. twice."}, {"from": "Lily", "text": "our knock."}, {"from": "Sam", "text": "Lil, I'm at home. I'm in bed."}, {"from": "Lily", "text": "I know. I can see you typing."}, {"from": "Lily", "text": "but he's out there saying he's you. says he lost his phone."}, {"from": "Lily", "text": "Sam, it's your voice. exactly your voice."}, {"from": "Sam", "text": "who else knows our knock?"}, {"from": "Lily", "text": "nobody. unless someone's been listening"}, {"from": "Sam", "text": "the apartment next door's empty. Mrs. Hale moved out in June"}, {"from": "Lily", "text": "nobody saw her move out. her things are still in there"}, {"from": "Lily", "text": "and for weeks I've heard someone in there at night. repeating my phone calls through the wall. word for word."}, {"from": "Lily", "text": "in my voice"}, {"from": "Lily", "text": "he's knocking again. listen"}, {"from": "Lily", "text": "Sam… Sam, listen… listen… he won't stop… it sounds like you… (behind the door: Lil, it's me, it's Sam… just open the door)", "voice": "img/two-knocks-door.mp3", "dur": 10}], "choices": ["Open it. Let's see who it is. I'm right here with you.", "Don't open. Whatever it is, it isn't me."], "open": [{"from": "Lily", "text": "ok. unlocking"}, {"from": "Lily", "text": "there's no one there"}, {"from": "Lily", "text": "Mrs. Hale's door is open. smells like wet soil"}, {"from": "Lily", "text": "behind me"}, {"from": "Sam", "text": "Lily?"}, {"from": "Sam", "text": "Lily what's behind you"}, {"from": "Sam", "text": "LILY"}, {"from": "Lily", "text": "sorry. dropped my phone. all fine, it was just the pipes :)"}], "stay": [{"from": "Lily", "text": "ok. not opening"}, {"from": "Lily", "text": "he stopped"}, {"from": "Lily", "text": "now it's my mom's voice. then a little kid crying. then you again"}, {"from": "Lily", "text": "it's trying voices. like keys on a ring"}, {"from": "Lily", "text": "Sam the scratching's in the wall now. the one next to Mrs. Hale's"}, {"from": "Lily", "text": "they put that wall up in June. it's just drywall"}, {"from": "Lily", "text": "it's coming through. what do I do??"}]};
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---- covers with the app's lettering ---- */
@@ -285,8 +299,8 @@ const LETTERING = {
   "two-knocks": { box: "left:0;right:0;top:46%;transform:translateY(-50%);text-align:center", css: "color:#ece6f2;line-height:1",
     html: `<span style="display:block;font-family:'Cormorant SC',serif;font-weight:500;font-size:16px;letter-spacing:.6em;margin-right:-.6em;opacity:.7">two</span><span style="display:block;font-family:'Anton',sans-serif;font-size:56px;letter-spacing:.14em;margin-right:-.14em"><span style="display:inline-block;transform:translate(-3px,-2px) rotate(-6deg)">K</span>NOC<span style="display:inline-block;transform:translate(3px,2px) rotate(6deg)">K</span>S</span>` },
 };
-const META = { "two-knocks": ["Horror", "Interactive"], "nobodys-home": ["Horror", "3 parts"], "last-train-out": ["Thriller"], "haunted": ["Horror"],
-  "unwanted-guest": ["Thriller"], "the-crossroad": ["Romance", "3 parts"], "grave": ["Thriller"], "reunion": ["Thriller"] };
+const META = { "two-knocks": ["Horror", "Interactive"], "nobodys-home": ["Horror", "3 parts"], "last-train-out": ["Thriller"], "haunted": ["Horror", "Interactive"],
+  "unwanted-guest": ["Thriller", "Interactive"], "the-crossroad": ["Romance", "3 parts"], "grave": ["Thriller", "Interactive"], "reunion": ["Thriller"] };
 const NAMES = { "two-knocks": "Two Knocks", "nobodys-home": "Nobody’s Home", "last-train-out": "Last Train Out", "haunted": "Haunted",
   "unwanted-guest": "Unwanted Guest", "the-crossroad": "The Crossroad", "grave": "Grave", "reunion": "Reunion" };
 document.querySelectorAll("[data-cover]").forEach(el => {
@@ -375,10 +389,9 @@ document.querySelectorAll("[data-chat]").forEach(chat => {
   chat.innerHTML = `<div class="wall" style="background-image:${WALL}"></div>
     <div class="ch-head"><div class="avatar" aria-hidden="true">L</div><div><b>Lily</b><small data-status>online</small></div></div>
     <div class="log" aria-live="polite"></div>
-    <div class="foot"><button class="hint" type="button">Tap to continue</button></div>
-    <div class="tapzone" aria-hidden="true"></div>`;
+    <div class="foot"><button class="hint" type="button">Tap to continue</button></div>`;
   const log = chat.querySelector(".log"), hint = chat.querySelector(".hint"), status = chat.querySelector("[data-status]");
-  let queue = STORY.start.slice(), busy = false, stage = "start";
+  let queue = STORY.start.slice(), busy = false, stage = "start", mark = 0, nod = () => {};
   const down = () => log.scrollTo({ top: log.scrollHeight, behavior: RM ? "auto" : "smooth" });
   const bubble = m => {
     const me = m.from === "Sam", el = document.createElement("div");
@@ -403,7 +416,7 @@ document.querySelectorAll("[data-chat]").forEach(chat => {
     if (m.from === "Lily" && log.children.length > 0 && !RM) {
       const t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>";
       status.textContent = "typing…"; log.append(t); down();
-      await wait(Math.min(900, 280 + m.text.length * 9)); t.remove(); status.textContent = "online";
+      await wait(Math.min(1500, 600 + m.text.length * 12));  t.remove(); status.textContent = "online";   // dots last as long as the typing would
     }
     log.append(bubble(m)); down();
     busy = false;
@@ -411,21 +424,47 @@ document.querySelectorAll("[data-chat]").forEach(chat => {
   };
   const after = () => {
     if (stage === "start") {
+      mark = log.children.length;
       chat.classList.add("choosing"); hint.textContent = "What do you say?"; hint.disabled = true;
-      const box = document.createElement("div"); box.className = "choices";
-      STORY.choices.forEach((c, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "choice"; b.textContent = c;
-        b.addEventListener("click", () => { box.remove(); chat.classList.remove("choosing"); hint.disabled = false; hint.textContent = "Tap to continue";
-          log.append(bubble({ from: "Sam", text: c })); down(); stage = i ? "stay" : "open"; queue = STORY[stage].slice(); setTimeout(next, 500); });
-        box.append(b); });
-      log.append(box); down();
+      setTimeout(() => {
+        const t0 = performance.now();
+        const drafts = STORY.choices.map((c, i) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "draft"; b.textContent = c; b.style.animationDelay = (i * .11) + "s";
+          b.addEventListener("click", e => {
+            e.stopPropagation();
+            if (performance.now() - t0 < 300 || stage !== "start") return;       // a stray tap right as they appear does not count
+            stage = i ? "stay" : "open";
+            drafts.forEach(o => { if (o !== b) o.classList.add("gone"); });
+            setTimeout(() => {                                                    // the melted one leaves; what stays glides into place, never jumps
+              const kids = [...log.children], before = kids.map(k => k.getBoundingClientRect().top);
+              drafts.forEach(o => o !== b && o.remove());
+              kids.forEach((k, j) => { if (!k.isConnected) return; const dy = before[j] - k.getBoundingClientRect().top;
+                if (Math.abs(dy) > .5 && !RM) k.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); });
+            }, 180);
+            b.style.animation = "none"; b.classList.add("sent"); b.disabled = true;
+            setTimeout(() => { const m = document.createElement("div"); m.className = "msg me"; m.style.animation = "none"; m.textContent = c; b.replaceWith(m); down(); }, 230);   // the draft turns into the message, same size and place
+            chat.classList.remove("choosing"); hint.disabled = false; hint.textContent = "Tap to continue";
+            queue = STORY[stage].slice(); setTimeout(next, 700);
+          });
+          log.append(b); return b;
+        });
+        /* a tap beside them: they nod, to show where to tap */
+        nod = () => drafts.forEach(d => { d.classList.remove("nod"); d.style.animationDelay = "0s"; void d.offsetWidth; d.classList.add("nod"); });
+        down();
+      }, RM ? 0 : 500);
     } else if (stage !== "done") {
       stage = "done"; hint.textContent = "Two Knocks"; hint.disabled = true;
       const e = document.createElement("div"); e.className = "end";
-      e.innerHTML = `<b>The rest is in the app.</b><span>Coming soon to iPhone</span>`; log.append(e); down();
+      e.innerHTML = `<b>The rest is in the app.</b><span>Coming soon to iPhone</span><button class="again" type="button">Try the other answer</button>`; log.append(e); down();
+      e.querySelector(".again").addEventListener("click", ev => {                  // back to the choice: what came after it goes, the drafts come back
+        ev.stopPropagation(); while (log.children.length > mark) log.lastElementChild.remove();
+        stage = "start"; hint.disabled = false; after();
+      });
     }
   };
   chat.next = next;
-  chat.querySelector(".tapzone").addEventListener("click", next);
+  /* a tap anywhere in the conversation brings the next message (buttons in it, like play, keep their own job) */
+  log.addEventListener("click", e => { if (e.target.closest(".play, .draft, .again")) return; chat.classList.contains("choosing") ? nod() : next(); });
   hint.addEventListener("click", next);
   /* the chat never looks empty: the first two messages are already there, the third comes once it is seen */
   for (let i = 0; i < 8 && queue.length > 6 && (i < 3 || log.lastElementChild.getBoundingClientRect().bottom - log.firstElementChild.getBoundingClientRect().top < log.clientHeight * .7); i++) { const b = bubble(queue.shift()); b.style.animation = "none"; log.append(b); }

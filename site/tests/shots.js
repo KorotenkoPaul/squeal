@@ -14,7 +14,7 @@ const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split
     await p.screenshot({ path: `${out}/${name}-${v}-1.png` });
     // tap the visible chat a few times
     const chat = p.locator('.chat:visible').first(); await chat.scrollIntoViewIfNeeded(); await p.waitForTimeout(1800);
-    for (let i = 0; i < 9; i++) { await chat.locator('.tapzone').click({ force: true }).catch(() => {}); await p.waitForTimeout(1000); }
+    for (let i = 0; i < 9; i++) { await chat.locator('.log').click({ force: true, position: { x: 20, y: 20 } }).catch(() => {}); await p.waitForTimeout(1000); }
     await p.screenshot({ path: `${out}/${name}-${v}-2.png` });
     const sw = await p.evaluate(() => document.documentElement.scrollWidth); if (sw > vp.width) errs.push(`${v} ${name} overflow ${sw}`);
     await p.evaluate(() => document.querySelector('#stories').scrollIntoView()); await p.waitForTimeout(800);

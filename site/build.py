@@ -1,14 +1,16 @@
 """Build the Squeal website: site/src/*.html -> site/public/ (story text from content/stories)."""
-import json, pathlib, re
+import json, os, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent
-d = json.load(open(ROOT.parent / "content/stories/en/two-knocks.json"))
+# CONTENT=<dir> builds from another copy of content/stories (e.g. the design branch's stories)
+STORIES = pathlib.Path(os.environ.get("CONTENT") or ROOT.parent / "content/stories")
+d = json.load(open(STORIES / "en/two-knocks.json"))
 n = d["parts"][0]["nodes"]
 story = {"start": n["start"]["messages"], "choices": [c["text"] for c in n["start"]["choices"]],
          "open": n["open"]["messages"][:8], "stay": n["stay"]["messages"][:7]}
 for m in story["start"]:
     if "voice" in m: m["voice"] = "img/two-knocks-door.mp3"
 src = (ROOT / "src/index.html").read_text()
-(ROOT / "public/index.html").write_text(src.replace("__STORY__", json.dumps(story, ensure_ascii=False)).replace("__COUNT__", f"{len(list((ROOT.parent / 'content/stories/en').glob('*.json'))) // 5 * 5}+"))
+(ROOT / "public/index.html").write_text(src.replace("__STORY__", json.dumps(story, ensure_ascii=False)).replace("__COUNT__", f"{len(list((STORIES / 'en').glob('*.json'))) // 5 * 5}+"))
 print("built", ROOT / "public/index.html")
 # Support / Privacy / Terms: one shared frame (src/page.html), each page at /<name>/index.html
 frame = (ROOT / "src/page.html").read_text()
@@ -32,3 +34,5 @@ if os.environ.get("PREVIEW"):
               + "".join(f'<a href="#{v}" onclick="setTimeout(()=>location.reload(),0)" style="color:#fff;text-decoration:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#7b57c9">{L.upper()}</a>' for v, L in [(o.split(':') + [o])[:2] for o in opts.split(',')]) + '</div>')
         html = html.replace("</body>", sw + "</body>")
     (pv / "index.html").write_text(html); print("preview", pv)
+# the page a lost link lands on
+(ROOT / "public/404.html").write_text((ROOT / "src/404.html").read_text())
