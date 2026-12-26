@@ -942,7 +942,7 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '1'); openStory('grave', 0); }); await sleep(1500);
       for (let k = 0; k < 3; k++) { await t.tap(t.W / 2, t.H * .4); await sleep(800); } await sleep(900);
       const r = await t.p.evaluate(() => { const w = document.querySelector('.paywall'); if (!w) return null; const rs = document.getElementById('pay-restore'), q = w.getBoundingClientRect();
-        return { head: w.querySelector(':scope > span')?.textContent || '', bg: getComputedStyle(w.querySelector('#pay')).backgroundColor, what: w.querySelector('.pay-what')?.textContent || '', terms: w.querySelector('.pay-terms')?.textContent || '', price: typeof PAY_PRICE === 'string' ? PAY_PRICE : null, restore: !!rs, bottom: q.bottom, vh: innerHeight,
+        return { head: w.querySelector(':scope > span')?.textContent || '', bg: getComputedStyle(w.querySelector('#pay')).backgroundColor, what: w.querySelector('.pay-what')?.textContent || '', terms: w.querySelector('.pay-terms')?.textContent || '', price: typeof payPrice === 'function' ? payPrice() : null, restore: !!rs, bottom: q.bottom, vh: innerHeight,
           over: [...w.querySelectorAll('*')].some(e => { const b = e.getBoundingClientRect(); return b.width && (b.left < -.5 || b.right > innerWidth + .5); }) }; });
       if (!r) { bad(name, `${size.width} ${lang}: no paywall`); await done(t, name); continue; }
       if (!/\d/.test(r.what)) bad(name, `${size.width} ${lang}: no line saying what opens (${r.what})`);
@@ -1851,6 +1851,41 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     { const x = await run(false, 0); if (x) { await sleep(1200); const f = (await x.t.p.evaluate(() => __stop())).filter(Boolean), m = Math.max(0, ...f.map(v => v.o));
       if (m > .05) bad(name, `a quick start shows the ring (opacity up to ${m.toFixed(2)})`); if (!f.at(-1)?.playing) bad(name, 'quick: the sound never started'); await done(x.t, name); } }
     srv.close(); };
+
+  /* BUGS 332: the "↓" is up and the room gets taller so that the end is 1 px below (as after a turn of the phone): the
+     scroll does not move, so no "scroll" event comes — the button must still go */
+  tests['pill after a resize: at the end, the "↓" goes'] = async () => { const name = 'pill resize';
+    const t = await open(), { p } = t; await toChoice(p); await sleep(2600);
+    await t.tapEl('#layer .log > .draft'); await sleep(120); await t.drag(t.W / 2, t.H * .3, t.W / 2, t.H * .72, 10); await sleep(3500);
+    const st = () => p.evaluate(gap => ({ g: new Function('return (' + gap + ')()')(), pill: !!document.querySelector('#layer .newpill.on'), top: document.querySelector('#layer .log').scrollTop }), gapOf.toString());
+    const s0 = await st(); if (!s0.pill || !(s0.g > 96)) { bad(name, `no "↓" to start from (${JSON.stringify(s0)})`); return done(t, name); }
+    let h = t.H + Math.floor(s0.g) - 1, s1;
+    for (let k = 0; k < 4; k++) { await p.setViewportSize({ width: t.W, height: h }); await sleep(800); s1 = await st(); if (s1.g >= 0.5 && s1.g < 8) break; h += Math.round(s1.g) - 1; }
+    if (!(s1.g < 8)) bad(name, `the end was not brought under the reader (${JSON.stringify(s1)}, height ${h})`);
+    else if (s1.pill) bad(name, `the "↓" stays although the chat is ${s1.g.toFixed(1)} px from its end`);
+    await done(t, name); };
+
+  /* BUGS 333: the voice button's name says what a tap does — "Pause" while it loads and plays, "Play" again on a pause,
+     at its end and on an error; 5 languages */
+  tests['voice label: "Pause voice message" while it loads and plays, "Play" after'] = async () => { const name = 'voice label';
+    const words = { en: ['Play voice message', 'Pause voice message'], de: ['Sprachnachricht abspielen', 'Sprachnachricht pausieren'], fr: ['Lire le message vocal', 'Mettre en pause le message vocal'],
+      es: ['Reproducir mensaje de voz', 'Pausar mensaje de voz'], ru: ['Воспроизвести голосовое сообщение', 'Приостановить голосовое сообщение'] };
+    for (const [lang, [play, pause]] of Object.entries(words)) { const t = await open({ size: SMALL, ls: { lang: JSON.stringify(lang) } });
+      await t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0], k = (e.nodes ? e.nodes[e.start].messages : e.messages).findIndex(m => m.voice) + 1;
+        localStorage.setItem('squeal:p:two-knocks', JSON.stringify({ ep: 0, pos: [k], path: [e.start], v: s.v }));
+        /* a sound that the test drives by hand: it "plays" until told otherwise */
+        window.Audio = function () { const a = { paused: true, ended: false, currentTime: 0, duration: 5, play() { this.paused = false; window.__a = this; return Promise.resolve(); }, pause() { this.paused = true; this.onpause?.(); } }; return a; };
+        openStory('two-knocks', 0); }); await sleep(2000);
+      const label = () => t.p.evaluate(() => document.querySelector('#layer .screen .vplay')?.getAttribute('aria-label'));
+      const expect = async (want, when) => { const got = await label(); if (got !== want) bad(name, `${lang}, ${when}: "${got}" (not "${want}")`); };
+      const tapPlay = async () => { await t.tapEl('#layer .screen .vplay'); await sleep(250); };
+      await expect(play, 'before a tap');
+      await tapPlay(); await expect(pause, 'loading');
+      await t.p.evaluate(() => __a.onplaying()); await expect(pause, 'playing');
+      await tapPlay(); await expect(play, 'paused');
+      await tapPlay(); await t.p.evaluate(() => { __a.paused = true; __a.ended = true; __a.onended(); }); await expect(play, 'ended');
+      await t.p.evaluate(() => { __a.ended = false; }); await tapPlay(); await t.p.evaluate(() => { __a.paused = true; __a.onerror(); }); await expect(play, 'error');
+      await done(t, name); } };
 
   /* round 4 (BUGS 328–330): the liked card's heart — A a small white ♥ with a soft shadow and no circle, B the purple
      circle as before; the fear dial's edges fade out over their last 24 px (320 px: no word cut hard at the edge); while

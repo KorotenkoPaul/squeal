@@ -1111,57 +1111,63 @@ const UI = {
     subAct: "Active", subNot: "Not active", subOn: "Demo: subscribed — no tap limit", subOff: "Demo: free reader — {n} taps", inApp: "{x} — in the iPhone app",
     more: "more", read: "Read", cont: "Continue", by: "Written by {a}", part: "Part {n}", partOver: "Part {n} starts over", storyOver: "Story starts over", allOver: "All parts start over",
     rcD: "Delivered", rcR: "Read", calling: "calling…", missedCall: "Missed call from {x}", noAnswer: "No answer from {x}", delThem: "This message was deleted", delMe: "You deleted this message", min: "{n} min", online: "online", typing: "typing…", recA: "recording audio…", recV: "recording video…", sending: "sending…",
-    tap: "Tap to continue", newMsgs: "New messages", ask: "What do you say?", next: "Next part", startOver: "Start over", readAgain: "Read again", turns: "Back to a choice",
+    tap: "Tap to continue", playV: "Play voice message", pauseV: "Pause voice message", newMsgs: "New messages", ask: "What do you say?", next: "Next part", startOver: "Start over", readAgain: "Read again", turns: "Back to a choice",
     ending: "Ending {n} of {m}", payT: "Your free messages are used up", payB: "Subscribe to keep reading", back: "Back",
-    payWhat: { other: "All {n} stories. No limits, no ads." }, payPer: "{p} a month", payCancel: "Cancel any time", payRestore: "Restore", nextS: "Next story", mVoice: "Voice", mVideo: "Video", mParts: { other: "{n} parts" }, elHead: "Endings", elNot: "Not found yet", libRead: "Reading", libDone: "Finished", shIx: "Interactive", shShort: "Under 5 minutes", shNew: "Not read yet", laterM: { one: "{n} minute later", other: "{n} minutes later" }, laterH: { one: "{n} hour later", other: "{n} hours later" }, laterD: { one: "{n} day later", other: "{n} days later" }, laterW: { one: "{n} week later", other: "{n} weeks later" }, howScary: "How scary?", fShort: "Under 5 min", fIx: "Interactive", fVoice: "With voice", fNone: "None like that at this level" },
-  de: { all: "Alle", horror: "Horror", thriller: "Thriller", romance: "Romantik",
+    payWhat: { other: "All {n} stories. No limits, no ads." }, payPer: "{p} a month", payCancel: "Cancel any time", payRestore: "Restore", nextS: "Next story", mVoice: "Voice", mVideo: "Video", mParts: { other: "{n} parts" }, elHead: "Endings", elNot: "Not found yet", libRead: "Reading", libDone: "Finished", shIx: "Interactive", shShort: "Under 5 minutes", shNew: "Not read yet", laterM: { one: "{n} minute later", other: "{n} minutes later" }, laterH: { one: "{n} hour later", other: "{n} hours later" }, laterD: { one: "{n} day later", other: "{n} days later" }, laterW: { one: "{n} week later", other: "{n} weeks later" }, howScary: "How scary?", fShort: "Under 5 min", fIx: "Interactive", fVoice: "With voice", fNone: "None like that at this level",
+    /* VoiceOver only (BUGS 334) */ tStories: "Stories", tFav: "Favourites", tMenu: "Menu", tNav: "Sections", genre: "Genre", filters: "Filters", fearLvl: "Fear level", rmT: "Remove {x}", barDone: "Read", pctRead: "{n}% read", close: "Close", resetHold: "Tap: start this part over. Hold: start every part over", fav: "Favourite", vidMsg: "Video message", parts: "Parts", turnN: "Back to choice {n}", off: "Off" },
+  de: { all: "Alle", horror: "Horror", thriller: "Thriller", romance: "Romance",
     fear: ["Beklemmend", "Unheimlich", "Gruselig", "Furchtbar", "Albtraum"],
     top: "Wähle dein Ende", found: "{n} von {m} gefunden", ix: "Interaktiv", ends: { one: "{n} Ende", other: "{n} Enden" }, ai: "Einige Cover, Stimmen und Videos sind mit KI-Werkzeugen erstellt.", pull: "Nach oben ziehen für eine Zufallsstory", keep: "Weiterziehen", release: "Loslassen für eine Zufallsstory",
-    remove: "Entfernen", removed: "Entfernt", undo: "Rückgängig", swipe: "Wische eine Story nach links, um sie zu entfernen", emptyT: "Hier ist es leer :(", emptyS: "Halte den Finger auf eine Story",
-    search: "Suchen", cancel: "Abbrechen", noScary: "Noch keine Storys mit dieser Stufe", nothing: "Keine Storys zu „{q}“",
+    remove: "Entfernen", removed: "Entfernt", undo: "Rückgängig", swipe: "Wische eine Story nach links, um sie zu entfernen", emptyT: "Hier ist es leer :(", emptyS: "Halte den Finger auf einer Story gedrückt",
+    search: "Suchen", cancel: "Abbrechen", noScary: "Noch keine Storys auf dieser Stufe", nothing: "Keine Storys zu „{q}“",
     menu: ["Abo", "Käufe wiederherstellen", "Sprache", "Story vorschlagen", "E-Mail-Support"],
     subAct: "Aktiv", subNot: "Nicht aktiv", subOn: "Demo: Abo aktiv — unbegrenzt tippen", subOff: "Demo: kostenlos — {n} Taps", inApp: "{x} — in der iPhone-App",
     more: "mehr", read: "Lesen", cont: "Weiterlesen", by: "Geschrieben von {a}", part: "Teil {n}", partOver: "Teil {n} beginnt von vorn", storyOver: "Story beginnt von vorn", allOver: "Alle Teile beginnen von vorn",
     rcD: "Zugestellt", rcR: "Gelesen", calling: "ruft an…", missedCall: "Verpasster Anruf von {x}", noAnswer: "Keine Antwort von {x}", delThem: "Diese Nachricht wurde gelöscht", delMe: "Du hast diese Nachricht gelöscht", min: "{n} Min.", online: "online", typing: "schreibt…", recA: "nimmt Audio auf…", recV: "nimmt Video auf…", sending: "sendet…",
-    tap: "Tippen zum Weiterlesen", newMsgs: "Neue Nachrichten", ask: "Was schreibst du?", next: "Nächster Teil", startOver: "Neu beginnen", readAgain: "Nochmal lesen", turns: "Zurück zur Wahl",
+    tap: "Tippen zum Weiterlesen", playV: "Sprachnachricht abspielen", pauseV: "Sprachnachricht pausieren", newMsgs: "Neue Nachrichten", ask: "Was schreibst du?", next: "Nächster Teil", startOver: "Neu beginnen", readAgain: "Nochmal lesen", turns: "Zurück zur Wahl",
     ending: "Ende {n} von {m}", payT: "Deine Gratis-Nachrichten sind aufgebraucht", payB: "Abonnieren und weiterlesen", back: "Zurück",
-    payWhat: { other: "Alle {n} Storys. Ohne Limit, ohne Werbung." }, payPer: "{p} im Monat", payCancel: "Jederzeit kündbar", payRestore: "Wiederherstellen", nextS: "Nächste Story", mVoice: "Stimme", mVideo: "Video", mParts: { other: "{n} Teile" }, elHead: "Enden", elNot: "Noch nicht gefunden", libRead: "Angefangen", libDone: "Gelesen", shIx: "Interaktiv", shShort: "Unter 5 Minuten", shNew: "Noch nicht gelesen", laterM: { one: "{n} Minute später", other: "{n} Minuten später" }, laterH: { one: "{n} Stunde später", other: "{n} Stunden später" }, laterD: { one: "{n} Tag später", other: "{n} Tage später" }, laterW: { one: "{n} Woche später", other: "{n} Wochen später" }, howScary: "Wie gruselig?", fShort: "Unter 5 Min.", fIx: "Interaktiv", fVoice: "Mit Stimme", fNone: "Keine solche auf dieser Stufe" },
+    payWhat: { other: "Alle {n} Storys. Ohne Limit, ohne Werbung." }, payPer: "{p} im Monat", payCancel: "Jederzeit kündbar", payRestore: "Wiederherstellen", nextS: "Nächste Story", mVoice: "Stimme", mVideo: "Video", mParts: { other: "{n} Teile" }, elHead: "Enden", elNot: "Noch nicht gefunden", libRead: "Angefangen", libDone: "Gelesen", shIx: "Interaktiv", shShort: "Unter 5 Minuten", shNew: "Noch nicht gelesen", laterM: { one: "{n} Minute später", other: "{n} Minuten später" }, laterH: { one: "{n} Stunde später", other: "{n} Stunden später" }, laterD: { one: "{n} Tag später", other: "{n} Tage später" }, laterW: { one: "{n} Woche später", other: "{n} Wochen später" }, howScary: "Wie gruselig?", fShort: "Unter 5 Min.", fIx: "Interaktiv", fVoice: "Mit Stimme", fNone: "Auf dieser Stufe gibt es keine",
+    /* VoiceOver only (BUGS 334) */ tStories: "Storys", tFav: "Favoriten", tMenu: "Menü", tNav: "Bereiche", genre: "Genre", filters: "Filter", fearLvl: "Gruselstufe", rmT: "„{x}“ entfernen", barDone: "Gelesen", pctRead: "{n} % gelesen", close: "Schließen", resetHold: "Tippen: diesen Teil neu beginnen. Halten: alle Teile neu beginnen", fav: "Favorit", vidMsg: "Videonachricht", parts: "Teile", turnN: "Zurück zur Wahl {n}", off: "Aus" },
   fr: { all: "Tout", horror: "Horreur", thriller: "Thriller", romance: "Romance",
     fear: ["Troublant", "Glauque", "Effrayant", "Terrifiant", "Cauchemar"],
-    top: "Choisis ta fin", found: "{n} sur {m} trouvées", ix: "Interactive", ends: { one: "{n} fin", other: "{n} fins" }, ai: "Certaines couvertures, voix et vidéos sont créées avec des outils d’IA.", pull: "Tirez vers le haut : histoire au hasard", keep: "Continuez", release: "Relâchez : histoire au hasard",
+    top: "Choisissez votre fin", found: "{n} sur {m} trouvées", ix: "Interactive", ends: { one: "{n} fin", other: "{n} fins" }, ai: "Certaines couvertures, voix et vidéos sont créées avec des outils d’IA.", pull: "Tirez vers le haut : histoire au hasard", keep: "Continuez", release: "Relâchez : histoire au hasard",
     remove: "Retirer", removed: "Retirée", undo: "Annuler", swipe: "Glissez une histoire vers la gauche pour la retirer", emptyT: "C'est vide ici :(", emptyS: "Gardez le doigt appuyé sur une histoire",
     search: "Rechercher", cancel: "Annuler", noScary: "Pas encore d'histoire aussi effrayante", nothing: "Aucune histoire pour « {q} »",
     menu: ["Abonnement", "Restaurer les achats", "Langue", "Proposer une histoire", "Assistance par e-mail"],
-    subAct: "Actif", subNot: "Non actif", subOn: "Démo : abonné — sans limite", subOff: "Démo : lecture gratuite — {n} touches", inApp: "{x} — dans l'app iPhone",
+    subAct: "Actif", subNot: "Non actif", subOn: "Démo : abonné — sans limite", subOff: "Démo : lecture gratuite — {n} appuis", inApp: "{x} — dans l'app iPhone",
     more: "plus", read: "Lire", cont: "Continuer", by: "Écrit par {a}", part: "Partie {n}", partOver: "La partie {n} recommence", storyOver: "L'histoire recommence", allOver: "Toutes les parties recommencent",
-    rcD: "Distribué", rcR: "Lu", calling: "appelle…", missedCall: "Appel manqué de {x}", noAnswer: "Pas de réponse de {x}", delThem: "Ce message a été supprimé", delMe: "Tu as supprimé ce message", min: "{n} min", online: "en ligne", typing: "écrit…", recA: "enregistre un audio…", recV: "enregistre une vidéo…", sending: "envoi…",
-    tap: "Touchez pour continuer", newMsgs: "Nouveaux messages", ask: "Que réponds-tu ?", next: "Partie suivante", startOver: "Recommencer", readAgain: "Relire", turns: "Revenir à un choix",
+    rcD: "Distribué", rcR: "Lu", calling: "appelle…", missedCall: "Appel manqué de {x}", noAnswer: "Pas de réponse de {x}", delThem: "Ce message a été supprimé", delMe: "Vous avez supprimé ce message", min: "{n} min", online: "en ligne", typing: "écrit…", recA: "enregistre un audio…", recV: "enregistre une vidéo…", sending: "envoi…",
+    tap: "Touchez pour continuer", playV: "Lire le message vocal", pauseV: "Mettre en pause le message vocal", newMsgs: "Nouveaux messages", ask: "Que répondez-vous ?", next: "Partie suivante", startOver: "Recommencer", readAgain: "Relire", turns: "Revenir à un choix",
     ending: "Fin {n} sur {m}", payT: "Vos messages gratuits sont épuisés", payB: "Abonnez-vous pour continuer", back: "Retour",
-    payWhat: { other: "Les {n} histoires. Sans limite, sans pub." }, payPer: "{p} par mois", payCancel: "Résiliable à tout moment", payRestore: "Restaurer", nextS: "Histoire suivante", mVoice: "Voix", mVideo: "Vidéo", mParts: { other: "{n} parties" }, elHead: "Fins", elNot: "Pas encore trouvée", libRead: "En cours", libDone: "Terminées", shIx: "Interactives", shShort: "Moins de 5 minutes", shNew: "Pas encore lues", laterM: { one: "{n} minute plus tard", other: "{n} minutes plus tard" }, laterH: { one: "{n} heure plus tard", other: "{n} heures plus tard" }, laterD: { one: "{n} jour plus tard", other: "{n} jours plus tard" }, laterW: { one: "{n} semaine plus tard", other: "{n} semaines plus tard" }, howScary: "Ça fait peur à quel point ?", fShort: "Moins de 5 min", fIx: "Interactives", fVoice: "Avec voix", fNone: "Aucune de ce genre à ce niveau" },
+    payWhat: { other: "Les {n} histoires. Sans limite, sans pub." }, payPer: "{p} par mois", payCancel: "Résiliable à tout moment", payRestore: "Restaurer", nextS: "Histoire suivante", mVoice: "Voix", mVideo: "Vidéo", mParts: { other: "{n} parties" }, elHead: "Fins", elNot: "Pas encore trouvée", libRead: "En cours", libDone: "Terminées", shIx: "Interactives", shShort: "Moins de 5 minutes", shNew: "Pas encore lues", laterM: { one: "{n} minute plus tard", other: "{n} minutes plus tard" }, laterH: { one: "{n} heure plus tard", other: "{n} heures plus tard" }, laterD: { one: "{n} jour plus tard", other: "{n} jours plus tard" }, laterW: { one: "{n} semaine plus tard", other: "{n} semaines plus tard" }, howScary: "Quel niveau de peur ?", fShort: "Moins de 5 min", fIx: "Interactives", fVoice: "Avec voix", fNone: "Aucune de ce genre à ce niveau",
+    /* VoiceOver only (BUGS 334) */ tStories: "Histoires", tFav: "Favoris", tMenu: "Menu", tNav: "Sections", genre: "Genre", filters: "Filtres", fearLvl: "Niveau de peur", rmT: "Retirer « {x} »", barDone: "Lue", pctRead: "Lue à {n} %", close: "Fermer", resetHold: "Touchez : recommencer cette partie. Maintenez : recommencer toutes les parties", fav: "Favori", vidMsg: "Message vidéo", parts: "Parties", turnN: "Revenir au choix {n}", off: "Désactivé" },
   es: { all: "Todo", horror: "Terror", thriller: "Suspense", romance: "Romance",
     fear: ["Inquietante", "Escalofriante", "Da miedo", "Aterrador", "Pesadilla"],
     top: "Elige tu final", found: "{n} de {m} encontrados", ix: "Interactiva", ends: { one: "{n} final", other: "{n} finales" }, ai: "Algunas portadas, voces y vídeos están hechos con herramientas de IA.", pull: "Desliza hacia arriba: historia al azar", keep: "Sigue deslizando", release: "Suelta: historia al azar",
     remove: "Quitar", removed: "Quitada", undo: "Deshacer", swipe: "Desliza una historia a la izquierda para quitarla", emptyT: "Aquí no hay nada :(", emptyS: "Mantén el dedo sobre una historia",
-    search: "Buscar", cancel: "Cancelar", noScary: "Aún no hay historias tan aterradoras", nothing: "No hay historias sobre «{q}»",
+    search: "Buscar", cancel: "Cancelar", noScary: "Aún no hay historias tan aterradoras", nothing: "No hay resultados para «{q}»",
     menu: ["Suscripción", "Restaurar compras", "Idioma", "Sugerir una historia", "Soporte por correo"],
     subAct: "Activa", subNot: "No activa", subOn: "Demo: suscrito — sin límite de toques", subOff: "Demo: lector gratis — {n} toques", inApp: "{x} — en la app de iPhone",
     more: "más", read: "Leer", cont: "Continuar", by: "Escrita por {a}", part: "Parte {n}", partOver: "La parte {n} empieza de nuevo", storyOver: "La historia empieza de nuevo", allOver: "Todas las partes empiezan de nuevo",
-    rcD: "Entregado", rcR: "Leído", calling: "llamando…", missedCall: "Llamada perdida de {x}", noAnswer: "{x} no contesta", delThem: "Se eliminó este mensaje", delMe: "Eliminaste este mensaje", min: "{n} min", online: "en línea", typing: "escribiendo…", recA: "grabando audio…", recV: "grabando video…", sending: "enviando…",
-    tap: "Toca para continuar", newMsgs: "Mensajes nuevos", ask: "¿Qué respondes?", next: "Siguiente parte", startOver: "Empezar de nuevo", readAgain: "Leer de nuevo", turns: "Volver a una elección",
+    rcD: "Entregado", rcR: "Leído", calling: "llamando…", missedCall: "Llamada perdida de {x}", noAnswer: "{x} no contesta", delThem: "Se eliminó este mensaje", delMe: "Eliminaste este mensaje", min: "{n} min", online: "en línea", typing: "escribiendo…", recA: "grabando audio…", recV: "grabando vídeo…", sending: "enviando…",
+    tap: "Toca para continuar", playV: "Reproducir mensaje de voz", pauseV: "Pausar mensaje de voz", newMsgs: "Mensajes nuevos", ask: "¿Qué respondes?", next: "Siguiente parte", startOver: "Empezar de nuevo", readAgain: "Leer de nuevo", turns: "Volver a una elección",
     ending: "Final {n} de {m}", payT: "Se acabaron tus mensajes gratis", payB: "Suscríbete para seguir leyendo", back: "Atrás",
-    payWhat: { other: "Las {n} historias. Sin límites ni anuncios." }, payPer: "{p} al mes", payCancel: "Cancela cuando quieras", payRestore: "Restaurar", nextS: "Siguiente historia", mVoice: "Voz", mVideo: "Vídeo", mParts: { other: "{n} partes" }, elHead: "Finales", elNot: "Aún sin encontrar", libRead: "Leyendo", libDone: "Terminadas", shIx: "Interactivas", shShort: "Menos de 5 minutos", shNew: "Aún sin leer", laterM: { one: "{n} minuto después", other: "{n} minutos después" }, laterH: { one: "{n} hora después", other: "{n} horas después" }, laterD: { one: "{n} día después", other: "{n} días después" }, laterW: { one: "{n} semana después", other: "{n} semanas después" }, howScary: "¿Cuánto miedo?", fShort: "Menos de 5 min", fIx: "Interactivas", fVoice: "Con voz", fNone: "Ninguna así en este nivel" },
+    payWhat: { other: "Las {n} historias. Sin límites ni anuncios." }, payPer: "{p} al mes", payCancel: "Cancela cuando quieras", payRestore: "Restaurar", nextS: "Siguiente historia", mVoice: "Voz", mVideo: "Vídeo", mParts: { other: "{n} partes" }, elHead: "Finales", elNot: "Aún sin encontrar", libRead: "Leyendo", libDone: "Terminadas", shIx: "Interactivas", shShort: "Menos de 5 minutos", shNew: "Aún sin leer", laterM: { one: "{n} minuto después", other: "{n} minutos después" }, laterH: { one: "{n} hora después", other: "{n} horas después" }, laterD: { one: "{n} día después", other: "{n} días después" }, laterW: { one: "{n} semana después", other: "{n} semanas después" }, howScary: "¿Cuánto miedo?", fShort: "Menos de 5 min", fIx: "Interactivas", fVoice: "Con voz", fNone: "Ninguna así en este nivel",
+    /* VoiceOver only (BUGS 334) */ tStories: "Historias", tFav: "Favoritos", tMenu: "Menú", tNav: "Secciones", genre: "Género", filters: "Filtros", fearLvl: "Nivel de miedo", rmT: "Quitar «{x}»", barDone: "Leída", pctRead: "Leída al {n} %", close: "Cerrar", resetHold: "Toca: empezar esta parte de nuevo. Mantén: empezar todas las partes de nuevo", fav: "Favorito", vidMsg: "Mensaje de vídeo", parts: "Partes", turnN: "Volver a la elección {n}", off: "Desactivado" },
   ru: { all: "Все", horror: "Ужасы", thriller: "Триллер", romance: "Романтика",
     fear: ["Тревожно", "Жутко", "Страшно", "Ужасающе", "Кошмар"],
-    top: "Выбери концовку", found: "найдено {n} из {m}", ix: "Выбор", ends: { one: "{n} концовка", few: "{n} концовки", many: "{n} концовок", other: "{n} концовки" }, ai: "Некоторые обложки, голоса и видео сделаны с помощью ИИ.", pull: "Потяните вверх — случайная история", keep: "Тяните дальше", release: "Отпустите — случайная история",
+    top: "Выберите концовку", found: "найдено {n} из {m}", ix: "С выбором", ixW: "Выбор",   /* (BUGS 334: on the card's pill the short word — «С выбором · 4 концовки» is 150 px, a 375 px card has 142; VoiceOver hears «С выбором») */
+    ends: { one: "{n} концовка", few: "{n} концовки", many: "{n} концовок", other: "{n} концовки" }, ai: "Некоторые обложки, голоса и видео сделаны с помощью ИИ.", pull: "Потяните вверх — случайная история", keep: "Тяните дальше", release: "Отпустите — случайная история",
     remove: "Удалить", removed: "Удалено", undo: "Вернуть", swipe: "Смахните историю влево, чтобы удалить", emptyT: "Здесь пусто :(", emptyS: "Удерживайте палец на истории",
-    search: "Поиск", cancel: "Отмена", noScary: "Пока нет таких страшных историй", nothing: "Нет историй про «{q}»",
+    search: "Поиск", cancel: "Отмена", noScary: "Пока нет таких страшных историй", nothing: "Ничего не найдено по запросу «{q}»",
     menu: ["Подписка", "Восстановить покупки", "Язык", "Предложить историю", "Написать в поддержку"],
     subAct: "Активна", subNot: "Не активна", subOn: "Демо: подписка — без ограничений", subOff: "Демо: бесплатно — {n} нажатий", inApp: "{x} — в приложении для iPhone",
     more: "ещё", read: "Читать", cont: "Продолжить", by: "Автор: {a}", part: "Часть {n}", partOver: "Часть {n} начнётся заново", storyOver: "История начнётся заново", allOver: "Все части начнутся заново",
-    rcD: "Доставлено", rcR: "Прочитано", calling: "звонит…", missedCall: "Пропущенный звонок: {x}", noAnswer: "Нет ответа: {x}", delThem: "Сообщение удалено", delMe: "Сообщение удалено", min: "{n} мин", online: "в сети", typing: "печатает…", recA: "записывает аудио…", recV: "записывает видео…", sending: "отправляет…",
-    tap: "Нажмите, чтобы продолжить", newMsgs: "Новые сообщения", ask: "Что ответишь?", next: "Следующая часть", startOver: "Начать заново", readAgain: "Читать снова", turns: "Вернуться к выбору",
+    rcD: "Доставлено", rcR: "Прочитано", calling: "звонит…", missedCall: "Пропущенный звонок: {x}", noAnswer: "Нет ответа: {x}", delThem: "Сообщение удалено", delMe: "Вы удалили это сообщение", min: "{n} мин", online: "в сети", typing: "печатает…", recA: "записывает аудио…", recV: "записывает видео…", sending: "отправляет…",
+    tap: "Нажмите, чтобы продолжить", playV: "Воспроизвести голосовое сообщение", pauseV: "Приостановить голосовое сообщение", newMsgs: "Новые сообщения", ask: "Что ответите?", next: "Следующая часть", startOver: "Начать заново", readAgain: "Читать снова", turns: "Вернуться к выбору",
     ending: "Концовка {n} из {m}", payT: "Бесплатные сообщения закончились", payB: "Подписаться и читать дальше", back: "Назад",
-    payWhat: { one: "Все {n} история. Без ограничений и рекламы.", few: "Все {n} истории. Без ограничений и рекламы.", other: "Все {n} историй. Без ограничений и рекламы." }, payPer: "{p} в месяц", payCancel: "Отмена в любой момент", payRestore: "Восстановить", nextS: "Следующая история", mVoice: "Голос", mVideo: "Видео", mParts: { one: "{n} часть", few: "{n} части", other: "{n} частей" }, elHead: "Концовки", elNot: "Ещё не найдена", libRead: "Читаю", libDone: "Прочитано", shIx: "С выбором", shShort: "Меньше 5 минут", shNew: "Ещё не читали", laterM: { one: "{n} минуту спустя", few: "{n} минуты спустя", other: "{n} минут спустя" }, laterH: { one: "{n} час спустя", few: "{n} часа спустя", other: "{n} часов спустя" }, laterD: { one: "{n} день спустя", few: "{n} дня спустя", other: "{n} дней спустя" }, laterW: { one: "{n} неделю спустя", few: "{n} недели спустя", other: "{n} недель спустя" }, howScary: "Насколько страшно?", fShort: "До 5 минут", fIx: "С выбором", fVoice: "С голосом", fNone: "На этом уровне таких нет" },
+    payWhat: { one: "Все {n} история. Без ограничений и рекламы.", few: "Все {n} истории. Без ограничений и рекламы.", other: "Все {n} историй. Без ограничений и рекламы." }, payPer: "{p} в месяц", payCancel: "Отмена в любой момент", payRestore: "Восстановить", nextS: "Следующая история", mVoice: "Голос", mVideo: "Видео", mParts: { one: "{n} часть", few: "{n} части", other: "{n} частей" }, elHead: "Концовки", elNot: "Ещё не найдена", libRead: "Читаю", libDone: "Прочитано", shIx: "С выбором", shShort: "Меньше 5 минут", shNew: "Ещё не читали", laterM: { one: "{n} минуту спустя", few: "{n} минуты спустя", other: "{n} минут спустя" }, laterH: { one: "{n} час спустя", few: "{n} часа спустя", other: "{n} часов спустя" }, laterD: { one: "{n} день спустя", few: "{n} дня спустя", other: "{n} дней спустя" }, laterW: { one: "{n} неделю спустя", few: "{n} недели спустя", other: "{n} недель спустя" }, howScary: "Насколько страшно?", fShort: "До 5 минут", fIx: "С выбором", fVoice: "С голосом", fNone: "На этом уровне таких нет",
+    /* VoiceOver only (BUGS 334) */ tStories: "Истории", tFav: "Избранное", tMenu: "Меню", tNav: "Разделы", genre: "Жанр", filters: "Фильтры", fearLvl: "Уровень страха", rmT: "Удалить «{x}»", barDone: "Прочитано", pctRead: "Прочитано {n}%", close: "Закрыть", resetHold: "Нажмите: начать эту часть заново. Удерживайте: начать заново все части", fav: "Избранное", vidMsg: "Видеосообщение", parts: "Части", turnN: "Вернуться к выбору {n}", off: "Выключено" },
 };
 let LANG = "en";
 /* one word of the interface in the current language; {n}, {m}, {a}, {x} are filled in */
@@ -1182,8 +1188,13 @@ function setLang(l) {
   STORIES.splice(0, STORIES.length, ...EN.ids.map(id => byId[id]).filter(Boolean));
   Object.assign(GENRES, { all: tr("all"), horror: tr("horror"), thriller: tr("thriller"), romance: tr("romance") });
   FEAR.splice(0, FEAR.length, ...trA("fear"));
-  document.documentElement.lang = LANG;
+  document.documentElement.lang = LANG; tabNames();
 }
+/* the tab bar's names for VoiceOver (BUGS 334: they were English in every language); the bar is made once, so a new
+   language re-sets them */
+const TAB_W = { home: "tStories", fav: "tFav", search: "search", menu: "tMenu" };
+function tabNames() { const nav = document.querySelector("nav.tabs"); if (!nav) return; nav.setAttribute("aria-label", tr("tNav"));
+  nav.querySelectorAll("[data-tab]").forEach(x => { const w = TAB_W[x.dataset.tab]; if (w) x.setAttribute("aria-label", tr(w)); }); }
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ICON = {
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
@@ -1358,7 +1369,7 @@ function topOfWeek() {      // (the old name is kept: the slider's five stories)
 const PLURAL = {}, plural = n => (PLURAL[LANG] || (PLURAL[LANG] = new Intl.PluralRules(LANG))).select(n);   // (made once per language: making one for every pill took 11 ms of a home page, #212)
 const trN = (k, n) => { const f = (UI[LANG] && UI[LANG][k]) || UI.en[k], q = plural(n); return (f[q] || f.other).replace("{n}", n); };   // a plural line: { one, few, many, other }
 const endsText = n => { const f = (UI[LANG] && UI[LANG].ends) || UI.en.ends, k = plural(n); return (f[k] || f.other).replace("{n} ", n + "\u00a0"); };   // the number never parts from its word
-const ixPill = (s, dots = "") => s.interactive ? `<span class="pill ix" role="text" aria-label="${esc(tr("ix") + ", " + endsText(s.endings) + (dots ? ", " + tr("found", { n: endsFound(s).length, m: allEnds(s).length }) : ""))}"><span class="ix-w" aria-hidden="true">${tr("ix")} · </span><span class="ix-n" aria-hidden="true">${endsText(s.endings)}</span>${dots}</span>` : "";
+const ixPill = (s, dots = "") => s.interactive ? `<span class="pill ix" role="text" aria-label="${esc(tr("ix") + ", " + endsText(s.endings) + (dots ? ", " + tr("found", { n: endsFound(s).length, m: allEnds(s).length }) : ""))}"><span class="ix-w" aria-hidden="true">${UI[LANG]?.ixW || tr("ix")} · </span><span class="ix-n" aria-hidden="true">${endsText(s.endings)}</span>${dots}</span>` : "";
 /* Motion 7 (2026-12-21, chosen by Claude, Pavel may change): the endings a reader has reached are remembered, per story,
    for good ("Start over" and "Read again" keep them) — squeal:ends = { storyId: ["part:node", …] }. They show as small
    dots (one per ending, filled = found): in the "Interactive · 4 endings" pill on the story page (only once one is found:
@@ -1591,8 +1602,8 @@ function shell(content) {
     t.innerHTML = `<main class="view ${tab === "menu" ? "menu" : ""}" id="view" data-pane="${tab}">${content}</main>`; view = t.content.firstElementChild; view._barsV = PROG_V; }   // (made now: its progress lines are true as of now, #256)
   /* the tab bar is made once; only which tab is current changes */
   let nav = app.querySelector(":scope > nav.tabs");
-  if (!nav) { app.insertAdjacentHTML("beforeend", `<nav class="tabs" aria-label="Sections">${[["home", "Stories"], ["fav", "Favourites"], ["search", "Search"], ["menu", "Menu"]].map(([k, n]) =>
-      `<button id="tab-${k}" data-tab="${k}" aria-label="${n}">${ICON[k === "fav" ? "heart" : k]}</button>`).join("")}</nav>`); nav = app.lastElementChild; }
+  if (!nav) { app.insertAdjacentHTML("beforeend", `<nav class="tabs" aria-label="${esc(tr("tNav"))}">${Object.entries(TAB_W).map(([k, w]) =>
+      `<button id="tab-${k}" data-tab="${k}" aria-label="${esc(tr(w))}">${ICON[k === "fav" ? "heart" : k]}</button>`).join("")}</nav>`); nav = app.lastElementChild; }
   nav.querySelectorAll("[data-tab]").forEach(b => { if (b.dataset.tab === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   const keep = prev && prev !== view && prevTab !== tab && KEEP.has(prevTab) && !NO_KEEP; NO_KEEP = false;
   let fadeIn = null;
@@ -1677,7 +1688,7 @@ function tileProgress(s) {
   const f = progress(s) / 100;
   if (!(f > 0)) return "";
   const seen = BAR_SEEN.get(s.id) === f; setTimeout(() => BAR_SEEN.set(s.id, f), 0);   // the same story twice on one page: both fill, or neither
-  return `<span class="bar${seen ? " still" : ""}" style="--f:${Math.max(.03, f).toFixed(3)}" aria-label="${f >= 1 ? "Read" : Math.round(f * 100) + "% read"}"><i></i></span>`;
+  return `<span class="bar${seen ? " still" : ""}" style="--f:${Math.max(.03, f).toFixed(3)}" aria-label="${esc(f >= 1 ? tr("barDone") : tr("pctRead", { n: Math.round(f * 100) }))}"><i></i></span>`;
 }
 /* R1 (research 2026-12, TEST-VARIANTS "Continue row" A = the default, chosen by Claude 2026-12-26, Pavel may change):
    between the slider's dots and the genres, only while a story is started and not finished — a card per story (the last
@@ -2048,7 +2059,7 @@ function homeContent(n = Infinity) {
   return (`<span class="label">${tr("top")}</span>
     <div class="slider" id="slider" aria-label="${esc(tr("top"))}">${heroHTML(TOP[TOP.length - 1]).replace('class="hero"', 'class="hero loop" aria-hidden="true" tabindex="-1"').replace(/id="h-[^"]*"/, "")}${TOP.map(heroHTML).join("")}${heroHTML(TOP[0]).replace('class="hero"', 'class="hero loop" aria-hidden="true" tabindex="-1"').replace(/id="h-[^"]*"/, "")}</div>
     <div class="dots" id="dots" aria-hidden="true">${TOP.map(() => "<i></i>").join("")}<span class="worm"><b></b></span></div>${contHTML()}
-    <div class="chips" role="group" aria-label="Genre"><span class="chip-ind" aria-hidden="true"></span>${Object.entries(GENRES).map(([k, v]) => `<button class="chip${k === genre ? " near" : ""}" id="g-${k}" data-g="${k}" aria-pressed="${k === genre}"><span>${v}</span></button>`).join("")}</div>
+    <div class="chips" role="group" aria-label="${esc(tr("genre"))}"><span class="chip-ind" aria-hidden="true"></span>${Object.entries(GENRES).map(([k, v]) => `<button class="chip${k === genre ? " near" : ""}" id="g-${k}" data-g="${k}" aria-pressed="${k === genre}"><span>${v}</span></button>`).join("")}</div>
     <div class="grid" id="grid">${tilesHTML(list, f)}</div>
     <p class="hint pull-hint" id="pull-hint">${tr("pull")}</p>`);
 }
@@ -2915,7 +2926,7 @@ function favourites() {
   const reading = libA ? list.filter(s => { const n = progress(s); return n > 0 && n < 100; }).sort((a, b) => at(a.id) - at(b.id)) : [];
   const done = libA ? list.filter(s => progress(s) >= 100) : [], saved = list.filter(s => !reading.includes(s) && !done.includes(s));
   const mark = endMark;
-  const rowOf = s => `<div class="row-card" id="r-${s.id}" data-id="${s.id}"><span class="rm-vis" aria-hidden="true"><i><span>${tr("remove")}</span></i></span><button class="remove" data-remove="${s.id}" aria-label="Remove ${esc(s.title)}"></button>
+  const rowOf = s => `<div class="row-card" id="r-${s.id}" data-id="${s.id}"><span class="rm-vis" aria-hidden="true"><i><span>${tr("remove")}</span></i></span><button class="remove" data-remove="${s.id}" aria-label="${esc(tr("rmT", { x: s.title }))}"></button>
       <button class="face" data-open="${s.id}">${cover(s)}<span class="shade"></span>${tileProgress(s)}<div><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${mark(s)}</small></div></button></div>`;
   const sect = (h, rows) => rows.length ? `<span class="label">${h}</span>` + rows.map(rowOf).join("") : "";
   const groups = Object.keys(GENRES).filter(g => g !== "all" && saved.some(s => s.genre === g));
@@ -3218,9 +3229,9 @@ function search() {
   const FIRST = Math.ceil(Math.max(320, innerHeight - 200) / 76) + 1;      // (a row is 64 px and 12 px apart; read before the page is touched)
   const row = s => `<button class="item" id="i-${s.id}" data-id="${s.id}"><span class="thumb">${cover(s)}${tileProgress(s)}</span><div><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${endMark(s)}</small></div></button>`;
   shell(`<div class="sbar${query ? " active" : ""}"><label class="search">${ICON.search}<input id="q" type="search" placeholder="${tr("search")}" value="${esc(query)}" autocomplete="off"></label><button class="s-cancel" id="s-cancel" tabindex="-1">${tr("cancel")}</button></div>
-    ${sFiltOn() ? `<div class="sfilt" role="group" aria-label="Filters">${S_FILTERS.map(([k, w]) => `<button class="sf" data-f="${k}" aria-pressed="${S_FILT.has(k)}"><span>${tr(w)}</span></button>`).join("")}</div>` : ""}
-    <section class="fear${query ? " gone out" : ""}" id="fear" aria-label="How scary">${scaryCap() ? `<p class="fear-cap" aria-hidden="true">${tr("howScary")}</p>` : ""}
-      <div class="lv" role="slider" aria-label="Fear level" aria-valuemin="1" aria-valuemax="5" tabindex="0">${FEAR.map((n, i) => `<button tabindex="-1" data-lvl="${i + 1}" style="color:${FEAR_COL[i]}">${n}</button>`).join("")}</div>
+    ${sFiltOn() ? `<div class="sfilt" role="group" aria-label="${esc(tr("filters"))}">${S_FILTERS.map(([k, w]) => `<button class="sf" data-f="${k}" aria-pressed="${S_FILT.has(k)}"><span>${tr(w)}</span></button>`).join("")}</div>` : ""}
+    <section class="fear${query ? " gone out" : ""}" id="fear" aria-label="${esc(tr("howScary"))}">${scaryCap() ? `<p class="fear-cap" aria-hidden="true">${tr("howScary")}</p>` : ""}
+      <div class="lv" role="slider" aria-label="${esc(tr("fearLvl"))}" aria-valuemin="1" aria-valuemax="5" tabindex="0">${FEAR.map((n, i) => `<button tabindex="-1" data-lvl="${i + 1}" style="color:${FEAR_COL[i]}">${n}</button>`).join("")}</div>
     </section>
     <div id="results"></div>`);
   const fear = document.getElementById("fear"), lv = fear.querySelector(".lv"), names = [...lv.children];
@@ -3440,11 +3451,11 @@ function menu() {
     <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>
     <div class="ui-test" id="ui-test"><!-- TEST-VARIANTS: temporary, for the owner to compare; remove with everything marked TEST-VARIANTS -->
       <span class="ui-h" data-w="0"></span>
-      ${["choice", "open", "prog", "pull", "undo", "cont", "next", "tiles", "reveal", "ends", "lib", "shelf", "rcpt", "hmeta", "sfilt", "heart"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
+      ${["choice", "open", "prog", "pull", "undo", "cont", "next", "tiles", "reveal", "ends", "lib", "shelf", "rcpt", "hmeta", "sfilt", "heart"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ` aria-label="${esc(tr("off"))}"` : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
     </div>
     <p class="m-about" id="m-about"></p>`);
   /* TEST-VARIANTS: "Design test" — two rows of A / B / C (2026-12-19) */
-  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove", "Continue row", "Next story", "Calm tiles", "Text on opening", "Endings list", "Library", "Shelves", "Message status", "Slider line", "Search filters", "Card heart"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig", "Weiterlesen", "Nächste Story", "Ruhige Kacheln", "Text beim Öffnen", "Endenliste", "Bibliothek", "Regale", "Nachrichtenstatus", "Slider-Zeile", "Suchfilter", "Herz auf Karte"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait", "Reprendre", "Histoire suivante", "Tuiles calmes", "Texte à l’ouverture", "Liste des fins", "Bibliothèque", "Étagères", "Statut des messages", "Ligne du slider", "Filtres", "Cœur sur la carte"],
+  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove", "Continue row", "Next story", "Calm tiles", "Text on opening", "Endings list", "Library", "Shelves", "Message status", "Slider line", "Search filters", "Card heart"], de: ["Design-Test", "Antwortwahl", "Story öffnen", "Teilfortschritt", "Runter\u00adwischen", "Rückgängig", "Weiterlesen", "Nächste Story", "Ruhige Kacheln", "Text beim Öffnen", "Endenliste", "Bibliothek", "Regale", "Nachrichtenstatus", "Slider-Zeile", "Suchfilter", "Herz auf Karte"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait", "Reprendre", "Histoire suivante", "Tuiles calmes", "Texte à l’ouverture", "Liste des fins", "Bibliothèque", "Étagères", "Statut des messages", "Ligne du slider", "Filtres", "Cœur sur la carte"],
     es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer", "Seguir leyendo", "Siguiente historia", "Tarjetas calmas", "Texto al abrir", "Lista de finales", "Biblioteca", "Estantes", "Estado de mensajes", "Línea del slider", "Filtros", "Corazón en tarjeta"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления", "Продолжить", "Следующая история", "Спокойные плитки", "Текст при открытии", "Список концовок", "Библиотека", "Полки", "Статус сообщений", "Подпись слайдера", "Фильтры поиска", "Сердечко на карточке"] };
   const uiWords = () => app.querySelectorAll("#ui-test [data-w]").forEach(x => { x.textContent = (UI_W[LANG] || UI_W.en)[+x.dataset.w];
     if (x.dataset.w !== "0") x.nextElementSibling.setAttribute("aria-label", x.textContent); });
@@ -3531,7 +3542,6 @@ function menu() {
       const flush = () => LANG_PEND?.();
       if (window.requestIdleCallback) requestIdleCallback(flush, { timeout: 120 }); else setTimeout(flush, 30);
       setTimeout(() => { flush(); swap("menu"); }, 150);           // the tick moves, then the list folds back into the menu (in the new language)
-      app.querySelectorAll("[data-tab]").forEach(x => { const lab = { home: "Stories", fav: "Favourites", search: "Search", menu: "Menu" }[x.dataset.tab]; if (lab) x.setAttribute("aria-label", lab); });
       haptic.tap?.();
       return;
     }
@@ -3776,9 +3786,9 @@ function sheetHTML(s, dry) {
       <button class="read" id="pv-read"><span>${readLabel}</span></button>${endsListHTML(s, elFresh)}
     </div></div>
     <div class="chrome">
-      <button class="back rb" id="pv-back" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      <button class="reset${pr.pos.some(x => x > 0) ? "" : " none"}" id="pv-reset" aria-label="${multi ? "Tap: start this part over. Hold: start every part over" : "Start over"}">${multi ? '<svg class="hold" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17.5"/></svg>' : ""}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5V5h2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="like" id="pv-like" aria-pressed="${liked}" aria-label="Favourite">${ICON.heartDrawn}</button></div>`;
+      <button class="back rb" id="pv-back" aria-label="${esc(tr("close"))}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="reset${pr.pos.some(x => x > 0) ? "" : " none"}" id="pv-reset" aria-label="${esc(tr(multi ? "resetHold" : "startOver"))}">${multi ? '<svg class="hold" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17.5"/></svg>' : ""}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5V5h2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="like" id="pv-like" aria-pressed="${liked}" aria-label="${esc(tr("fav"))}">${ICON.heartDrawn}</button></div>`;
 }
 
 /* One morph, played forwards to open and backwards to close. Nothing inside the sheet is laid out
@@ -4826,7 +4836,7 @@ let nowPlaying = null;
 function videoCircle(d, m) {
   d.classList.add("vcircle");
   d.innerHTML = `<div class="vc"><video src="${m.video}" muted loop playsinline preload="metadata" autoplay></video><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5"/></svg><span class="vcdur">0:${String(m.dur || 0).padStart(2, "0")}</span></div>`;
-  d.setAttribute("aria-label", (m.from ? m.from + ": " : "") + "Video message: " + m.text);   // no caption on screen; the description is kept for screen readers
+  d.setAttribute("aria-label", (m.from ? m.from + ": " : "") + tr("vidMsg") + ": " + m.text);   // no caption on screen; the description is kept for screen readers
   const v = d.querySelector("video"), ring = d.querySelector(".ring circle"), lab = d.querySelector(".vcdur"), L = 2 * Math.PI * 48.5;
   ring.style.strokeDasharray = L; ring.style.strokeDashoffset = L;
   const paint = () => { ring.style.strokeDashoffset = d.classList.contains("playing") && v.duration ? L * (1 - v.currentTime / v.duration) : L;
@@ -4847,10 +4857,11 @@ function voiceBubble(d, m) {
   let x = [...m.voice].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 3);
   const bars = Array.from({ length: 30 }, (_, k) => { x = (x * 1664525 + 1013904223) >>> 0; return 4 + Math.round((x / 4294967296) * 14 * (0.45 + 0.55 * Math.sin(Math.PI * (k + 1) / 31))); });
   const fmt = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
-  d.innerHTML = `<div class="vrow"><button class="vplay" aria-label="Play voice message"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span class="vload" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" pathLength="100"/></svg></span></button><span class="wave">${bars.map(h => `<i style="height:${h}px"></i>`).join("")}</span><span class="vdur">${fmt(m.dur || 0)}</span></div><div class="vtext">${esc(m.text)}</div>`;
+  d.innerHTML = `<div class="vrow"><button class="vplay" aria-label="${esc(tr("playV"))}"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span class="vload" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" pathLength="100"/></svg></span></button><span class="wave">${bars.map(h => `<i style="height:${h}px"></i>`).join("")}</span><span class="vdur">${fmt(m.dur || 0)}</span></div><div class="vtext">${esc(m.text)}</div>`;
   const btn = d.querySelector(".vplay"), ticks = [...d.querySelectorAll(".wave i")], dur = d.querySelector(".vdur");
   let audio = null;
   const paint = () => { const f = audio && audio.duration ? audio.currentTime / audio.duration : 0; const n = Math.round(f * ticks.length);
+    const say = tr(d.classList.contains("playing") ? "pauseV" : "playV"); if (btn.getAttribute("aria-label") !== say) btn.setAttribute("aria-label", say);   // BUGS 333: the name says what a tap does — "Pause" while it loads and plays
     ticks.forEach((t, k) => t.classList.toggle("on", k < n)); dur.textContent = fmt(audio && (d.classList.contains("playing") || audio.currentTime > 0) && !audio.ended ? Math.min(m.dur || 99, Math.round(audio.currentTime)) : m.dur || 0); };   // paused half way: the time reached, matching the bars (2026-11-13)   // counts up to the length shown (it stopped at 0:09 of 0:10, 2026-11-13)
   const stop = () => { if (!audio) return; audio.pause(); audio.currentTime = 0; d.classList.remove("playing", "loading"); paint(); };
   btn.onclick = e => {
@@ -4868,7 +4879,12 @@ const FREE_TAPS = 100;
 /* PRICE PLACEHOLDER (R6, 2026-12-26): the repo has no App Store product yet (no StoreKit file, no price in the Swift code).
    Change the price here — the paywall's line "$4.99 a month" takes it in every language. In the iPhone app the price
    and its period come from the store itself (StoreKit Product.displayPrice and the subscription period), never typed in. */
-const PAY_PRICE = "$4.99";
+/* BUGS 334 (chosen by Claude 2026-12-26, Pavel may change): the placeholder amount is written the way each language writes
+   money (Intl.NumberFormat: en "$4.99", de/ru "4,99 $", fr "4,99 $US", es "4,99 US$"), still in US dollars — the real
+   currency is the buyer's App Store country, which only the store knows.
+   SWIFT: never format this yourself — show StoreKit's `Product.displayPrice` (already in the buyer's currency and locale). */
+const PAY_USD = 4.99, PAY_LOC = { en: "en-US", de: "de-DE", fr: "fr-FR", es: "es-ES", ru: "ru-RU" };
+const payPrice = () => { try { return new Intl.NumberFormat(PAY_LOC[LANG] || "en-US", { style: "currency", currency: "USD" }).format(PAY_USD); } catch { return "$4.99"; } };
 const premium = () => store.get("premium", true);   // prototype: the owner reads as a subscriber by default (Menu → Subscription switches it)
 const freeTaps = () => store.get("taps", FREE_TAPS);
 let timer = null;
@@ -5033,9 +5049,9 @@ function openStory(id, epIndex, opt) {
   const IH0 = innerHeight;                                         // (#255: so is the window's height — asked further down, it laid out the chat's empty frame, once for nothing)
   scr.className = "screen"; Object.assign(scr.style, { left: scrBox.left + "px", width: scrBox.width + "px" });
   scr.innerHTML = `<section class="chat">
-      <div class="head"><button class="back" id="back" aria-label="Back"><svg viewBox="0 0 16 16" aria-hidden="true" style="width:16px;height:16px"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="avatar${UIV.open === "D" ? " pic" : ""}" style="--f:${partF0}">${UIV.open === "D" ? cover(s).replace(' loading="lazy"', "") : esc(ep.left[0])}${UIV.prog === "B" ? '<svg class="hring" viewBox="0 0 46 46" aria-hidden="true"><circle class="tr" cx="23" cy="23" r="22"/><circle class="fl" cx="23" cy="23" r="22"/></svg>' : ""}</div>
+      <div class="head"><button class="back" id="back" aria-label="${esc(tr("back"))}"><svg viewBox="0 0 16 16" aria-hidden="true" style="width:16px;height:16px"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="avatar${UIV.open === "D" ? " pic" : ""}" style="--f:${partF0}">${UIV.open === "D" ? cover(s).replace(' loading="lazy"', "") : esc(ep.left[0])}${UIV.prog === "B" ? '<svg class="hring" viewBox="0 0 46 46" aria-hidden="true"><circle class="tr" cx="23" cy="23" r="22"/><circle class="fl" cx="23" cy="23" r="22"/></svg>' : ""}</div>
         <div class="who"><b>${esc(ep.left)}</b><small id="status">${tr("online")}</small></div>
-        ${s.episodes.length > 1 ? `<div class="ep-seg" role="tablist" aria-label="Parts"><span class="ep-ind" style="transform:translateX(${st.ep * SEG_STEP}px)"></span>${s.episodes.map((e, k) => `<button role="tab" data-ep="${k}" aria-selected="${k === st.ep}" aria-label="Part ${k + 1}">${k + 1}</button>`).join("")}</div>` : ""}
+        ${s.episodes.length > 1 ? `<div class="ep-seg" role="tablist" aria-label="${esc(tr("parts"))}"><span class="ep-ind" style="transform:translateX(${st.ep * SEG_STEP}px)"></span>${s.episodes.map((e, k) => `<button role="tab" data-ep="${k}" aria-selected="${k === st.ep}" aria-label="${esc(tr("part", { n: k + 1 }))}">${k + 1}</button>`).join("")}</div>` : ""}
 ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}"><b></b></i>` : ""}</div>
       <div class="log" id="log" aria-live="polite"><div class="intro">${esc(ep.prologue || "")}</div></div>
       <div class="foot" id="foot"></div></section>`;
@@ -5128,7 +5144,12 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     const sn = log.querySelector(":scope > .strut");                  // remember(false): a message came, the scroll follows it on its own
     pinMemo = { at: how === false ? pinMemo.at : natural() - log.scrollTop < 8 || gliding, free: sn ? Math.max(0, sn.offsetHeight - padB() - contentEnd()) : 0 }; };
   log.addEventListener("scroll", remember, { passive: true });
-  if (window.ResizeObserver) new ResizeObserver(() => { const w = log.clientWidth, ih = innerHeight;
+  /* BUGS 332: a turn can bring the end under the reader without any scroll (the room gets taller, the words re-wrap),
+     so no "scroll" event says the "↓" is no longer needed: it is asked again once the new layout has settled.
+     Swift: show the button from the scroll geometry (`onScrollGeometryChange`), which also changes with the size. */
+  const pillCheck = () => { if (!pill || !pill.classList.contains("on") || !scr.isConnected || natural() - log.scrollTop >= 8) return; upBy = false; pillOff(); remember(); };
+  const pillLater = () => { if (!pill || !pill.classList.contains("on")) return; requestAnimationFrame(() => requestAnimationFrame(pillCheck)); setTimeout(pillCheck, 350); };
+  if (window.ResizeObserver) new ResizeObserver(() => { const w = log.clientWidth, ih = innerHeight; pillLater();
     if (w0 < 0 || (w === w0 && ih === ih0)) { w0 = w; ih0 = ih; return; } w0 = w; ih0 = ih;
     const sn = log.querySelector(":scope > .strut"); if (sn) sn.style.height = contentEnd() + padB() + pinMemo.free + "px";
     if (pinMemo.at) { cancelAnimationFrame(glideRaf); gliding = false; log.scrollTop = natural(); }
@@ -5839,7 +5860,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
         if (turns.length) {
           foot.classList.add("ended");
           foot.insertAdjacentHTML("afterbegin", `<div class="turns"><span>${tr("turns")}</span><div class="tn">${turns.map((t, j) =>
-            `<button class="turn" data-k="${t.k}" aria-label="Back to choice ${j + 1}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6.5h6.5a4 4 0 0 1 0 8H7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>${j + 1}</button>`).join("")}</div></div>`);
+            `<button class="turn" data-k="${t.k}" aria-label="${esc(tr("turnN", { n: j + 1 }))}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6.5h6.5a4 4 0 0 1 0 8H7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>${j + 1}</button>`).join("")}</div></div>`);
           foot.querySelectorAll(".turn").forEach(b => b.onclick = e => {
             e.stopPropagation(); if (early() || endEarly()) return;
             const taken = path.length - 1 - +b.dataset.k;               // how many of the answers given are taken back
@@ -5871,8 +5892,8 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     foot.classList.remove("hint", "pick"); foot.onclick = null;
     /* R6 (research 2026-12, chosen by Claude 2026-12-26, Pavel may change): the same place and button, plus what opens,
        the price and its period, "Cancel any time · Restore" — no price before the store's sheet is the category's first
-       complaint. The price: PAY_PRICE (one place). */
-    foot.innerHTML = `<div class="paywall"><span>${tr("payT")}</span><b class="pay-what">${esc(trN("payWhat", STORIES.length))}</b><button id="pay">${tr("payB")}</button><small class="pay-terms"><span>${esc(tr("payPer", { p: PAY_PRICE }))}</span><span class="sep" aria-hidden="true">·</span><span>${tr("payCancel")}</span></small><button id="pay-restore">${tr("payRestore")}</button></div>`;
+       complaint. The price: payPrice() (one place). */
+    foot.innerHTML = `<div class="paywall"><span>${tr("payT")}</span><b class="pay-what">${esc(trN("payWhat", STORIES.length))}</b><button id="pay">${tr("payB")}</button><small class="pay-terms"><span>${esc(tr("payPer", { p: payPrice() }))}</span><span class="sep" aria-hidden="true">·</span><span>${tr("payCancel")}</span></small><button id="pay-restore">${tr("payRestore")}</button></div>`;
     const payAt = performance.now();
     foot.querySelector("#pay-restore").onclick = e => { e.stopPropagation(); if (performance.now() - payAt < 450) return; toast(tr("inApp", { x: trA("menu")[1] })); };
     foot.querySelector("#pay").onclick = e => { e.stopPropagation(); if (performance.now() - payAt < 450) return;   // fast reading into the paywall never presses it (2026-11-13)

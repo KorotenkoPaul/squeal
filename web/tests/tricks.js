@@ -15,9 +15,9 @@ const check = file => { try { return { ok: true, out: execFileSync('python3', [B
 const WORDS = {
   en: { missed: 'Missed call from Lily', none: 'No answer from Lily', del: 'This message was deleted', delMe: 'You deleted this message', calling: 'calling…' },
   de: { missed: 'Verpasster Anruf von Lily', none: 'Keine Antwort von Lily', del: 'Diese Nachricht wurde gelöscht', delMe: 'Du hast diese Nachricht gelöscht', calling: 'ruft an…' },
-  fr: { missed: 'Appel manqué de Lily', none: 'Pas de réponse de Lily', del: 'Ce message a été supprimé', delMe: 'Tu as supprimé ce message', calling: 'appelle…' },
+  fr: { missed: 'Appel manqué de Lily', none: 'Pas de réponse de Lily', del: 'Ce message a été supprimé', delMe: 'Vous avez supprimé ce message', calling: 'appelle…' },
   es: { missed: 'Llamada perdida de Lily', none: 'Lily no contesta', del: 'Se eliminó este mensaje', delMe: 'Eliminaste este mensaje', calling: 'llamando…' },
-  ru: { missed: 'Пропущенный звонок: Lily', none: 'Нет ответа: Lily', del: 'Сообщение удалено', delMe: 'Сообщение удалено', calling: 'звонит…' } };
+  ru: { missed: 'Пропущенный звонок: Lily', none: 'Нет ответа: Lily', del: 'Сообщение удалено', delMe: 'Вы удалили это сообщение', calling: 'звонит…' } };
 (async () => {
   /* ---------- 1. the build's guard ---------- */
   { const name = 'guard', good = check(FIX);
