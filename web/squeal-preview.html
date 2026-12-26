@@ -56,7 +56,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
    the genres, then the cards row by row, 40 ms apart, at most 0.24 s late), 0.46 s each on the "arrive" curve; the tab bar
    is simply there. Only transform and opacity; once played the class goes. Reduced motion: the fade only. */
 @keyframes revealIn { from { opacity: 0; transform: translateY(10px); } }
-.app.reveal .view > :is(.label, .slider, .dots, .chips), .app.reveal .grid > .tile.rv { animation: revealIn .46s var(--m-in) both; animation-delay: var(--rd, 0s); }
+.app.reveal .view > :is(.label, .slider, .dots, .cont-row, .chips), .app.reveal .grid > .tile.rv { animation: revealIn .46s var(--m-in) both; animation-delay: var(--rd, 0s); }
 @media (prefers-reduced-motion: reduce) { .app.reveal .view > *, .app.reveal .grid > .tile { animation: none !important; } }
 /* Motion 10: depth — the screen under an open story page is dimmed a little (30 %), so the page comes forward as it grows
    and the home page lights up again as it goes (or follows the finger of a swipe back). One fixed sheet of shade between
@@ -241,6 +241,23 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 /* spacing on one grid (polish 2026-12-17, P11): slider → dots 12, dots → genres 20, genres → stories 16 — the dots
    belong to the slider, the genres to the stories */
 .dots { margin-bottom: 6px; } .chips { margin-bottom: 2px; }
+/* R1 "Continue row" A: dots → row 20 px, row → genres 16 px; cards 60 px, 14 px corners, the pills' fill; a round 44 px cover;
+   "Continue · Part 2" 12 px caption colour, the title 15 px; a 30 px ring (track white 14 %, fill #7b57c9 like the tiles'
+   line) round a white play mark */
+.cont-row { flex: none; display: flex; gap: 10px; margin: 0 -18px 2px; padding: 0 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 18px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.cont-row::-webkit-scrollbar { display: none; }
+.cont-card { flex: none; width: 100%; scroll-snap-align: start; display: flex; align-items: center; gap: 12px; height: 60px; padding: 8px 12px 8px 8px; border-radius: 14px; background: rgba(52,49,90,.85); text-align: left; transition: transform .22s var(--m-pop); }
+.cont-row.many .cont-card { width: 82%; }
+.cont-card.pressing { transform: scale(.97); transition-duration: .08s; transition-timing-function: ease-out; }
+.cont-card .mini { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--deep); }
+.cont-card .cc-w { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cont-card small { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cont-card b { font-size: 15px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-ring { flex: none; width: 30px; height: 30px; }
+.cc-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.cc-ring circle { fill: none; stroke-width: 2.5; } .cc-ring .tr { stroke: rgba(255,255,255,.14); } .cc-ring .fl { stroke: #7b57c9; stroke-linecap: round; stroke-dasharray: 1; }
+.cc-ring path { fill: #fff; transform: rotate(90deg); transform-origin: 16px 16px; }
+@media (prefers-reduced-motion: reduce) { .cont-card { transition: none; } }
 .tile { position: relative; aspect-ratio: 1 / 1.15; border-radius: 14px; overflow: hidden; background: var(--deep); text-align: left; display: flex; align-items: flex-end; padding: 12px 12px 16px; }   /* the title and pills 4 px higher on every tile, so the progress line under them has room (P8, 2026-12-18) */
 .tile .shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(23,18,44,.96) 15%, rgba(23,18,44,.05) 70%); }
 .tile div { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -265,6 +282,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
    where a tile has less than 130 px inside it (a 320 px phone; 148 px at 393, 139 px at 375) only "4 endings", and the
    pills stand 4 px apart instead of 6, so "Триллер" and "6 мин" share a line there too (BUGS №200) */
 .pill.ix { color: #e6defc; background: rgba(123,87,201,.62); white-space: nowrap; }
+.pill.ix.q { color: #aaa6c4; background: rgba(52,49,90,.85); } .pill.ix.q::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 5px 1px 0; border-radius: 50%; background: #9a7be0; vertical-align: middle; }   /* R9 "Calm tiles" A */
 .tile { container: tile / inline-size; }
 /* #212: a tile off screen is not styled, laid out or painted until it comes near (its box is the grid's: the same size
    either way, so nothing moves) — a home page of 43 tiles costs what the few in sight cost */
@@ -877,6 +895,19 @@ img.broke { display: none; }
 @media (prefers-reduced-motion: reduce) { .foot.endfoot > .tap.again { transition: none; } }
 .tap.again { padding: 14px; line-height: normal; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .tap.primary { background: var(--accent); color: var(--text); }
+/* R5 "Next story" A: the card is the main button (the accent fill, 14 px corners, 64 px tall, a 48 px cover with 10 px corners);
+   "Start over" above it is a quiet word (12 px capitals, no fill). It fades in with the end's buttons; dimmed (.45) the
+   first 0.7 s, while it takes no tap */
+.foot.endfoot.nx > .tap.again { background: none; padding: 6px 14px; font-size: 12px; letter-spacing: .12em; align-self: center; width: auto; }
+.nexts { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 14px 8px 8px; border-radius: 14px; background: var(--accent); color: var(--text); text-align: left; transition: opacity .25s ease-out; }
+.nexts.lock { opacity: .45; }
+.nexts .mini { position: relative; flex: none; width: 48px; height: 48px; border-radius: 10px; overflow: hidden; background: var(--deep); }
+.nexts .nx-w { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.nexts small { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #e6defc; opacity: .85; }
+.nexts b { font-size: 16px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nexts em { font-style: normal; font-size: 12.5px; color: #e6defc; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nexts .nx-go { flex: none; width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) { .nexts { transition: none; } }
 .end { align-self: center; text-align: center; padding: 16px 8px 4px; display: flex; flex-direction: column; gap: 4px; }
 .end strong { font-size: 26px; font-weight: 700; }
 .end span { color: var(--muted); font-size: 13px; }
@@ -952,7 +983,7 @@ const store = {
      counts as no value — the app never breaks on it (2026-11-10) */
   get(k, d) { try { const v = localStorage.getItem("squeal:" + k); if (v == null) return d; const x = JSON.parse(v);
     if (d != null && (Array.isArray(d) !== Array.isArray(x) || typeof d !== typeof x)) return d; return x; } catch { return d; } },
-  set(k, v) { if (k.startsWith("p:")) PROG_V++; try { localStorage.setItem("squeal:" + k, JSON.stringify(v)); } catch {} },
+  set(k, v) { if (k.startsWith("p:")) { PROG_V++; contSoon(); } try { localStorage.setItem("squeal:" + k, JSON.stringify(v)); } catch {} },
 };
 /* #256: every saved change of reading progress is counted, and every sync of the progress lines remembers the count it
    was made at — so a kept tab whose lines are already true is not gone through again when it is shown */
@@ -1108,7 +1139,7 @@ function measureCover(img) {
   /* BUGS 307 (Motion 13): the chat's round avatar (D) is a 38 px circle — the hand placing above (made for cards that cut
      what spills out) gave a wide cover 57 × 38 px, drawn as an oval over the name. It fills the circle, centred on the
      picture's safe part. */
-  if (box.classList.contains("avatar")) { Object.assign(img.style, { objectFit: "cover", objectPosition: `${(z[0] + z[2]) * 50}% ${(z[1] + z[3]) * 50}%` }); return null; }
+  if (box.classList.contains("avatar") || box.classList.contains("mini")) { Object.assign(img.style, { objectFit: "cover", objectPosition: `${(z[0] + z[2]) * 50}% ${(z[1] + z[3]) * 50}%` }); return null; }
   if (!img._frame) { const bw0 = box.clientWidth, bh0 = box.clientHeight; if (!bw0 || !bh0) return null;
     img._frame = { l: img.offsetLeft / bw0, t: img.offsetTop / bh0, w: img.offsetWidth / bw0, h: img.offsetHeight / bh0 }; }
   const fr = img._frame, BW = box.clientWidth, BH = box.clientHeight; if (!BW || !BH) return null;
@@ -1393,7 +1424,7 @@ let TAB_FADE = false;
 const PANES = {};
 const KEEP = new Set(["home", "fav", "search", "menu"]);
 let NO_KEEP = false;   // this one switch only: the tab being left is not kept (see menu: the Russian letters)
-const paneStamp = t => JSON.stringify([t, LANG, favs(), premium(), t === "home" ? genre : ""]);
+const paneStamp = t => JSON.stringify([t, LANG, favs(), premium(), t === "home" ? genre + uiVar().tiles + uiVar().cont : ""]);
 /* the pane's own pieces that live in the app beside it (the owl's eyes, the random reel) carry its name */
 const dropPane = t => { const k = PANES[t]; delete PANES[t]; if (!k) return; k.el.remove(); app.querySelectorAll(`:scope > [data-pane="${t}"]`).forEach(e => e.remove()); };
 /* #262: a kept Stories tab shown again drew the cards in sight in the tap's frame — and in the very next frame the phone
@@ -1531,9 +1562,52 @@ function tileProgress(s) {
   const seen = BAR_SEEN.get(s.id) === f; setTimeout(() => BAR_SEEN.set(s.id, f), 0);   // the same story twice on one page: both fill, or neither
   return `<span class="bar${seen ? " still" : ""}" style="--f:${Math.max(.03, f).toFixed(3)}" aria-label="${f >= 1 ? "Read" : Math.round(f * 100) + "% read"}"><i></i></span>`;
 }
+/* R1 (research 2026-12, TEST-VARIANTS "Continue row" A = the default, chosen by Claude 2026-12-26, Pavel may change):
+   between the slider's dots and the genres, only while a story is started and not finished — a card per story (the last
+   opened first, at most 4): a round 44 px cover, "Continue · Part 2", the title, and a 30 px ring with the part's progress
+   around a play mark. One card: the row's full width; two or more: 82 % each, the next one peeking, sideways scroll with
+   snap. A tap opens the chat straight where the reader stopped (no story page). Progress comes from the same saved
+   "p:<id>" as the tiles' lines. The row changes only where no one sees it: while a chat or a story page covers Home (or
+   when the tab is shown again); after that it is simply there — nothing on a visible Home jumps. */
+function contList() {
+  if (uiVar().cont !== "A") return [];
+  const rec = store.get("recent", []), at = id => { const k = rec.indexOf(id); return k < 0 ? 99 : k; }, out = [];
+  try { for (let k = 0; k < localStorage.length; k++) { const key = localStorage.key(k); if (!key.startsWith("squeal:p:")) continue;
+    const s = STORIES.find(x => x.id === key.slice(9)); if (!s) continue; const n = progress(s); if (n > 0 && n < 100) out.push(s); } } catch {}
+  return out.sort((a, b) => at(a.id) - at(b.id) || STORIES.indexOf(a) - STORIES.indexOf(b)).slice(0, 4);
+}
+function contCard(s) { const p = prog(s), k = nextPart(s, p), f = Math.max(.04, Math.min(1, partPct(s, p, k))), multi = s.episodes.length > 1;
+  const sub = tr("cont") + (multi ? " · " + tr("part", { n: k + 1 }) : "");
+  return `<button class="cont-card" data-cont="${s.id}" role="listitem" aria-label="${esc(sub + ": " + s.title + ", " + Math.round(f * 100) + "%")}"><span class="mini" aria-hidden="true">${cover(s)}</span><span class="cc-w" aria-hidden="true"><small>${esc(sub)}</small><b>${esc(s.title)}</b></span><span class="cc-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="tr" cx="16" cy="16" r="14"/><circle class="fl" cx="16" cy="16" r="14" pathLength="1" style="stroke-dashoffset:${(1 - f).toFixed(3)}"/><path d="M13 10.6v10.8c0 .6.7 1 1.2.6l8-5.4c.5-.3.5-1 0-1.3l-8-5.3c-.5-.4-1.2 0-1.2.6z"/></svg></span></button>`; }
+const contSig = list => list.map(s => { const p = prog(s); return s.id + ":" + p.ep + ":" + p.pos.join(","); }).join("|") + "|" + LANG;
+function contHTML(list = contList()) { return list.length ? `<div class="cont-row${list.length > 1 ? " many" : ""}" data-sig="${esc(contSig(list))}" role="list" aria-label="${esc(tr("cont"))}">${list.map(contCard).join("")}</div>` : ""; }
+/* the row in this home page made true; a row that comes or goes above what is in sight keeps the sight still */
+function syncCont(view) {
+  if (!view || view.dataset.pane !== "home") return;
+  const chips = view.querySelector(":scope > .chips"); if (!chips) return;
+  const list = contList(), sig = list.length ? contSig(list) : "", old = view.querySelector(":scope > .cont-row");
+  if ((old ? old.dataset.sig : "") === sig) return;
+  const top = view.scrollTop, y0 = chips.offsetTop;
+  old?.remove();
+  if (list.length) { const t = document.createElement("template"); t.innerHTML = contHTML(list); const row = t.content.firstElementChild; view.insertBefore(row, chips); wireCont(row); }
+  if (top > 0) view.scrollTop = top + chips.offsetTop - y0;
+}
+function contViews() { const v = app.querySelector(':scope > main.view#view[data-pane="home"]'); return [v, PANES.home?.el].filter(Boolean); }
+/* a story page or a chat at rest covers Home: changes made now are never seen happening */
+function homeCovered() { return [...layer.children].some(e => (e.classList.contains("screen") || e.classList.contains("sheet")) && !e._leaving && !e._closing && e.style.visibility !== "hidden"
+  && !e.getAnimations().some(a => a.playState === "running")); }
+var CONT_T = 0;
+function contSoon() { if (CONT_T || typeof requestAnimationFrame !== "function") return;
+  CONT_T = requestAnimationFrame(() => { CONT_T = 0; try { if (homeCovered()) contViews().forEach(syncCont); } catch {} }); }
+function wireCont(root) {
+  root.querySelectorAll("[data-cont]").forEach(b => { if (b._w) return; b._w = true;
+    b.addEventListener("pointerdown", () => b.classList.add("pressing")); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, () => b.classList.remove("pressing")));
+    b.onclick = () => { if (liveSheet() || layer.querySelector(".screen:not(.sheet)")) return; openStory(b.dataset.cont); }; });
+}
 /* after reading: every progress line on the page catches up with what was saved, in place */
 function syncBars(root = document) {
   if (root === document) BARS_V = PROG_V;                          // (every tab in the app, kept ones too, is true as of now)
+  (root === document ? contViews() : [root]).forEach(v => v.dataset?.pane === "home" && syncCont(v));
   root.querySelectorAll("[data-id]").forEach(el => {
     const host = el.matches(".tile") ? el : el.querySelector(".thumb, .face");
     if (!host) return;
@@ -1546,10 +1620,15 @@ function syncBars(root = document) {
   });
 }
 /* TEMPORARY — NEW BADGE: the red "NEW" (s.isNew) is switched off for every story in one place, build.py (NEW = set()) */
+/* R9 (research 2026-12, TEST-VARIANTS "Calm tiles" A = the default, chosen by Claude 2026-12-26, Pavel may change):
+   with a genre chosen the tiles no longer repeat it ("Horror" on every Horror tile), and "Interactive · 4 endings" — on 59
+   of 75 tiles, so its purple marked nothing — is the plain pill with a small purple dot (5 px) before its words. "–" in the
+   Design test: as before. */
 function tilesHTML(list, f) {
+  const calm = uiVar().tiles === "A", g = calm && genre !== "all" ? "" : null;
   return list.map(s => `<button class="tile" id="t-${s.id}" data-id="${s.id}">${cover(s)}<span class="shade"></span>${tileProgress(s)}${s.isNew ? `<span class="new">NEW</span>` : ""}
       ${f.includes(s.id) ? `<span class="fav">${ICON.heartDrawn}</span>` : ""}
-      <div><b>${esc(s.title)}</b><span class="pills"><span class="pill">${GENRES[s.genre]}</span><span class="pill">${readMin(s)}</span>${ixPill(s)}</span></div></button>`).join("");
+      <div><b>${esc(s.title)}</b><span class="pills">${g ?? `<span class="pill">${GENRES[s.genre]}</span>`}<span class="pill">${readMin(s)}</span>${calm ? ixPill(s).replace('class="pill ix"', 'class="pill ix q"') : ixPill(s)}</span></div></button>`).join("");
 }
 /* tap opens; hold toggles favourite, and the tile's heart pops in or shrinks away in place */
 const centre = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
@@ -1787,13 +1866,14 @@ function homeContent(n = Infinity) {
     return `<button class="hero" id="h-${h.id}" data-id="${h.id}" aria-label="${esc(h.title)}">${cover(h)}<span class="shade"></span>${art}</button>`; };
   return (`<span class="label">${tr("top")}</span>
     <div class="slider" id="slider" aria-label="${esc(tr("top"))}">${heroHTML(TOP[TOP.length - 1]).replace('class="hero"', 'class="hero loop" aria-hidden="true" tabindex="-1"').replace(/id="h-[^"]*"/, "")}${TOP.map(heroHTML).join("")}${heroHTML(TOP[0]).replace('class="hero"', 'class="hero loop" aria-hidden="true" tabindex="-1"').replace(/id="h-[^"]*"/, "")}</div>
-    <div class="dots" id="dots" aria-hidden="true">${TOP.map(() => "<i></i>").join("")}<span class="worm"><b></b></span></div>
+    <div class="dots" id="dots" aria-hidden="true">${TOP.map(() => "<i></i>").join("")}<span class="worm"><b></b></span></div>${contHTML()}
     <div class="chips" role="group" aria-label="Genre"><span class="chip-ind" aria-hidden="true"></span>${Object.entries(GENRES).map(([k, v]) => `<button class="chip${k === genre ? " near" : ""}" id="g-${k}" data-g="${k}" aria-pressed="${k === genre}"><span>${v}</span></button>`).join("")}</div>
     <div class="grid" id="grid">${tilesHTML(list, f)}</div>
     <p class="hint pull-hint" id="pull-hint">${tr("pull")}</p>`);
 }
 
 function wireHome() {
+  app.querySelectorAll(":scope > main.view > .cont-row").forEach(wireCont);   // R1
   const chipRow = app.querySelector(".chips");
   if (chipRow && !chipRow._wired) { chipRow._wired = true;      // kept through a refresh: wired once
   /* a genre change swaps only the grid: old tiles fade, new ones rise in; the slider is not touched */
@@ -3147,12 +3227,12 @@ function menu() {
     <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>
     <div class="ui-test" id="ui-test"><!-- TEST-VARIANTS: temporary, for the owner to compare; remove with everything marked TEST-VARIANTS -->
       <span class="ui-h" data-w="0"></span>
-      ${["choice", "open", "prog", "pull", "undo"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
+      ${["choice", "open", "prog", "pull", "undo", "cont", "next", "tiles"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
     </div>
     <p class="m-about" id="m-about"></p>`);
   /* TEST-VARIANTS: "Design test" — two rows of A / B / C (2026-12-19) */
-  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait"],
-    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления"] };
+  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove", "Continue row", "Next story", "Calm tiles"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig", "Weiterlesen", "Nächste Story", "Ruhige Kacheln"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait", "Reprendre", "Histoire suivante", "Tuiles calmes"],
+    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer", "Seguir leyendo", "Siguiente historia", "Tarjetas calmas"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления", "Продолжить", "Следующая история", "Спокойные плитки"] };
   const uiWords = () => app.querySelectorAll("#ui-test [data-w]").forEach(x => { x.textContent = (UI_W[LANG] || UI_W.en)[+x.dataset.w];
     if (x.dataset.w !== "0") x.nextElementSibling.setAttribute("aria-label", x.textContent); });
   uiWords();
@@ -3270,8 +3350,8 @@ const reduce = () => REDUCE_MQ.matches;
    A saved look from before (no "v") was written whole by the Menu — every row at once, whichever one was tapped — so an
    "A" opening or an "off" progress in it may be nothing but the old default: those take the new ones. Any other letter
    was picked on purpose and is kept. (A save without the "choice" row was not made by the Menu: kept as it is.) */
-const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0", undo: "0" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
-const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"], undo: ["0", "A"] };   /* (Motion 10: "pull" — see the story page's swipe down; Motion 12: "undo" — see Favourites) */
+const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0", undo: "0", cont: "A", next: "A", tiles: "A" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
+const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"], undo: ["0", "A"], cont: ["0", "A"], next: ["0", "A"], tiles: ["0", "A"] };   /* (research build 2026-12-26: "cont" — the Continue row on Home (R1), "next" — the next story at an ending (R5), "tiles" — calm tiles (R9); all three on by default, Claude's pick) */   /* (Motion 10: "pull" — see the story page's swipe down; Motion 12: "undo" — see Favourites) */
 const uiVar = () => { const v = store.get("ui", {}) || {}, out = {}, old = v.v !== UI_V && "choice" in v;
   for (const k in UI_OPTS) out[k] = UI_OPTS[k].includes(v[k]) && !(old && UI_OLD[k] === v[k]) ? v[k] : UI_DEFAULT[k];
   return out; };
@@ -3386,6 +3466,29 @@ function fitCap(sheet, s) {
   set(n);
 }
 document.fonts?.addEventListener?.("loadingdone", () => { const sh = liveSheet(); if (sh?._story) fitCap(sh, sh._story); });   // (measured in the stand-in letters: again in the real ones)
+/* R5: the next story after an ending — one the reader has not opened, the same genre and interactive first, then the same
+   genre, then interactive, then any; in the catalogue's order from the story just read (so it is the same one every time
+   this ending is shown). Nothing unread left: one not finished. Nothing at all: no card. */
+function nextStory(cur) {
+  const at = STORIES.indexOf(cur), order = [...STORIES.slice(at + 1), ...STORIES.slice(0, Math.max(0, at))].filter(x => x !== cur);
+  const unread = order.filter(x => progress(x) === 0), pool = unread.length ? unread : order.filter(x => progress(x) < 100);
+  const score = x => (x.genre === cur.genre ? 2 : 0) + (x.interactive ? 1 : 0);
+  return pool.reduce((b, x) => (b == null || score(x) > score(b) ? x : b), null);
+}
+const NEXT_LOCK = 700;
+const nextCard = n => `<button class="nexts" id="nexts" data-next="${n.id}" aria-label="${esc(tr("nextS") + ": " + n.title)}"><span class="mini" aria-hidden="true">${cover(n)}</span><span class="nx-w" aria-hidden="true"><small>${tr("nextS")}</small><b>${esc(n.title)}</b><em>${GENRES[n.genre]} · ${readMin(n)}${n.interactive ? " · " + endsText(n.endings) : ""}</em></span><svg class="nx-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4c0 .6.7 1 1.2.6l8-5.2c.5-.3.5-1 0-1.3l-8-5.1c-.5-.4-1.2 0-1.2.6z" fill="currentColor"/></svg></button>`;
+/* the next story's page grows over the ending (from 92 %, as from no card); the chat just read and its page go once the
+   new page covers them — under it is Home, where ✕ lands */
+function toNextStory(scr, id) {
+  const old = liveSheet();
+  scr._leaving = true; scr._stop(); scr.style.pointerEvents = "none";
+  if (old) { (old._hide || []).forEach(e => e.style.visibility = ""); old._wired?.abort(); old.remove(); }
+  lastCard = null; preview(id);
+  const sh = liveSheet(), gone = () => { if (!scr.isConnected) return; scr.remove(); syncBars(); };
+  if (!sh || reduce()) return gone();
+  Promise.allSettled(sh.getAnimations({ subtree: true }).filter(a => a.effect?.target === sh).map(a => a.finished)).then(() => requestAnimationFrame(gone));
+  setTimeout(gone, 700);
+}
 /* R11 (research 2026-12, chosen by Claude 2026-12-26, Pavel may change): a small row of what is inside — voice notes, video
    circles, parts — under the description, only for a story that has them; 13 px, the caption colour, a 14 px line icon */
 const MEDIA = new WeakMap();
@@ -3544,7 +3647,7 @@ window.addEventListener("pointercancel", e => { if (PRESSED && e.pointerId === P
    darken 10 % in 0.08 s; let go and they spring back with the app's spring (--m-pop, 0.22 s); a quick tap still shows
    at least 0.09 s of the dip. Cancel (words only) dims to 50 % instead, as iOS text buttons do. A finger that moves
    8 px is a scroll or a slide: the press lets go. Reduce motion: only the darkening. Visual only — never a tap. */
-const PRESS2 = [[".tap, .paywall button, .m-row, .part", .97], [".turn", .95], ["#pv-back, .head .back", .88], [".s-cancel, .toast .t-act", 0], [".m-back, .newpill", .88]];   // (Motion 13: the toast's Undo dims like Cancel; the Menu's ← and the chat's "↓" give like ← and ✕ — the Menu's ← had an instant 50 % jump, the "↓" nothing)
+const PRESS2 = [[".tap, .paywall button, .m-row, .part, .nexts", .97], [".turn", .95], ["#pv-back, .head .back", .88], [".s-cancel, .toast .t-act", 0], [".m-back, .newpill", .88]];   // (Motion 13: the toast's Undo dims like Cancel; the Menu's ← and the chat's "↓" give like ← and ✕ — the Menu's ← had an instant 50 % jump, the "↓" nothing)
 let P2 = null;
 function press2End(cancel) {
   const P = P2; if (!P) return; P2 = null;
@@ -5302,8 +5405,17 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
          2. "Read again" / "Start over" takes no tap for its first 1.2 s on screen, and never a tap that is still part of
             the reading rhythm (another tap, anywhere, less than 0.8 s before it) — it wants one calm tap of its own;
          3. and even then nothing is wiped until the reader has really read on (see "again" in openStory). */
-      foot.innerHTML = `<button class="tap again" id="again">${path ? tr("startOver") : tr("readAgain")}</button>${last ? "" : `<button class="tap primary" id="next">${tr("next")}</button>`}`;
+      /* R5 (research 2026-12, TEST-VARIANTS "Next story" A = the default, chosen by Claude 2026-12-26, Pavel may change):
+         the end of the last part leads on — one card with the next story (cover, title, genre · time) stands where "Tap to
+         continue" stood, the main button; "Start over" / "Read again" becomes a small quiet word above it */
+      const nx = last && uiVar().next === "A" ? nextStory(s) : null;
+      foot.classList.toggle("nx", !!nx);
+      foot.innerHTML = `<button class="tap again" id="again">${path ? tr("startOver") : tr("readAgain")}</button>${last ? nx ? nextCard(nx) : "" : `<button class="tap primary" id="next">${tr("next")}</button>`}`;
       const next = foot.querySelector("#next");
+      const nxb = foot.querySelector("#nexts");
+      if (nxb) { nxb.classList.add("lock"); setTimeout(() => { if (nxb.isConnected) nxb.classList.remove("lock"); }, Math.max(0, scr._endShown + NEXT_LOCK - performance.now()));
+        /* (#177's lesson: a tap still in the reading rhythm, or in its first 0.7 s, never leaves the story) */
+        nxb.onclick = () => { if (early() || endEarly() || performance.now() - scr._endShown < NEXT_LOCK || TAP_GAP < 450) return; toNextStory(scr, nxb.dataset.next); }; }
       /* dimmed (.45) while it takes no tap, then 0.25 s to full; reduced motion: just switched (see .lock in the CSS) */
       const againBtn = foot.querySelector("#again"); againBtn.classList.add("lock");
       setTimeout(() => { if (againBtn.isConnected) againBtn.classList.remove("lock"); }, Math.max(0, scr._endShown + 1200 - performance.now()));
@@ -5683,7 +5795,7 @@ setTimeout(() => { const go = () => { if (menu._ru) return;
 function reveal() {
   const v = document.getElementById("view"); if (reduce() || !v || v.dataset.pane !== "home" || document.querySelector("#layer > *")) return;
   const set = (e, d) => e && e.style.setProperty("--rd", d + "s");
-  set(v.querySelector(":scope > .dots"), .04); set(v.querySelector(":scope > .chips"), .08);
+  set(v.querySelector(":scope > .dots"), .04); set(v.querySelector(":scope > .cont-row"), .06); set(v.querySelector(":scope > .chips"), .08);
   const tiles = [...v.querySelectorAll("#grid > .tile")].slice(0, firstTiles());
   tiles.forEach((t, i) => { t.classList.add("rv"); set(t, Math.min(.24, .12 + .04 * (i >> 1))); });
   app.classList.add("reveal");
