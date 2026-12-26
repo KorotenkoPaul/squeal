@@ -16,7 +16,7 @@ CHECK = Path(_sys.argv[2]).resolve() if len(_sys.argv) > 2 and _sys.argv[1] == "
 # Phone tricks (2026-12-19, content/STORY_FORMAT.md): a message that is a missed call or a silence has no words of its
 # own — the app gets an empty text, so everything that measures a message keeps working.
 def _norm(msgs):
-  return [dict(m, text=m.get("text", "")) if ("call" in m or "silence" in m or "deleted" in m) else m for m in msgs]
+  return [dict(m, text=m.get("text", "")) if ("call" in m or "silence" in m or "deleted" in m or "later" in m) else m for m in msgs]
 # covers that must be replaced before release (checked 2026-11-09). Until 2026-12-19 the prototype showed them as a
 # red cross on the tile; the crosses are gone (App Store re-audit #11), the list stays as the to-do for covers and
 # puts these stories at the end of their group on Home. Remove an entry once replaced.
@@ -250,10 +250,10 @@ problems = []
 # Phone tricks (2026-12-19): the four message kinds that only a phone can play — see content/STORY_FORMAT.md
 def trick_problems(m, ep):
     out = []
-    known = {"from", "text", "voice", "video", "dur", "deleted", "call", "haptic", "silence", "knock", "receipt", "status"}
+    known = {"from", "text", "voice", "video", "dur", "deleted", "call", "haptic", "silence", "knock", "receipt", "status", "later"}
     if set(m) - known: out.append("unknown fields %s" % sorted(set(m) - known))
     whole = lambda v: isinstance(v, int) and not isinstance(v, bool)
-    kinds = [k for k in ("voice", "video", "call", "silence", "deleted") if m.get(k) or k in m]
+    kinds = [k for k in ("voice", "video", "call", "silence", "deleted", "later") if m.get(k) or k in m]
     if len(kinds) > 1: out.append("a message can be only one of %s" % ", ".join(kinds))
     if "deleted" in m:
         d = m["deleted"]
@@ -276,6 +276,11 @@ def trick_problems(m, ep):
     if "receipt" in m:
         if m["receipt"] not in ("read", "delivered", "none"): out.append("receipt must be \"read\", \"delivered\" or \"none\" (%r)" % (m["receipt"],))
         if m.get("from") != ep["right"]: out.append("a receipt belongs to the reader's own message (from must be %r)" % ep["right"])
+    # round 3 (2026-12-26, R20): a time skip — "20 MINUTES LATER", written by the app in the reader's language
+    if "later" in m:
+        if not (isinstance(m["later"], str) and _re.fullmatch(r"[1-9][0-9]?[mhdw]", m["later"])): out.append("later must be a number 1-99 and m / h / d / w, like \"20m\", \"3h\", \"2d\", \"1w\" (%r)" % (m["later"],))
+        if str(m.get("text", "")).strip(): out.append("a time skip has no text: the app writes the line itself, in the reader's language")
+        if "knock" in m or "receipt" in m: out.append("a time skip is a line, not a message: no knock, no receipt")
     if "status" in m and not (isinstance(m["status"], str) and len(m["status"]) <= 30): out.append("status is the header's short word, 30 letters at most (%r)" % (m["status"],))
     return out
 # doodle names must exist in the app's library (DOODLE in template.html)
@@ -300,7 +305,7 @@ for st in [s for l in ALL.values() for s in l]:
             if m["from"] not in who:
                 problems.append("%s: unknown speaker %r" % (at, m["from"]))
             problems += ["%s: %s" % (at, x) for x in trick_problems(m, ep)]
-            if not t.strip() and not ("call" in m or "silence" in m or "deleted" in m):   # (those three say it in their own words, above)
+            if not t.strip() and not ("call" in m or "silence" in m or "deleted" in m or "later" in m):   # (those three say it in their own words, above)
                 problems.append("%s: empty text" % at)
             if m.get("video") and not (0 < m.get("dur", 0) <= 10):
                 problems.append("%s: video message must be 1-10 s long (dur=%r)" % (at, m.get("dur")))

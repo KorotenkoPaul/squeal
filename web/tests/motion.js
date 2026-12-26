@@ -88,6 +88,11 @@
 //                in any frame; the picked answer (A, B, C; right after a voice message too) never fades below 0.9
 //   receipts     (chat round 2, R7, Design test "Message status") "Delivered" then "Read" under the reader's latest message
 //                only, 11 px, fading in; it goes when the other side's bubble comes, nothing moves down; "–": none
+//   time skip    (round 3, R20) a story's "later" line: "20 MINUTES LATER" centred, one line, thin lines at its sides, 5
+//                languages; its room opens, then it only fades in (never scaled, never over the message above); the build refuses broken ones
+//   search filters (round 3, R17/R18/R30) Search: three chips narrow the list (level or typed), their purple fades in; an empty
+//                result says so; "How scary?" on visits 1-3 only; the side words ≥ 70 %; rows with an ending found show dots
+//   slider line  (round 3, R24) the slider card's "HORROR · 5 MIN · 4 ENDINGS" under the lettering, inside the card, one line, 5 languages; progress line once started
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -1710,6 +1715,102 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       await t.tapEl('#g-all'); await sleep(1500);
       const back = await t.p.evaluate(() => document.querySelectorAll('#grid > .shelf').length); if (back !== 2) bad(name, `${size.width}: back on "All": ${back} shelves`);
       await done(t, name); } };
+
+  tests['time skip: "20 MINUTES LATER" is a calm line across the chat, in 5 languages; the build refuses broken ones'] = async () => { const name = 'time skip';
+    const { execFileSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
+    const FIX = path.join(__dirname, 'fixtures', 'time-skip.json'), BUILD = path.join(__dirname, '..', 'build.py');
+    const check = f => { try { return { ok: true, out: execFileSync('python3', [BUILD, '--check', f], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) }; } catch (e) { return { ok: false, out: String(e.stdout || '') + String(e.stderr || '') }; } };
+    const good = check(FIX); if (!good.ok) { bad(name, 'the fixture is refused: ' + good.out.trim().slice(0, 200)); return; }
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'squeal-later-')), base = JSON.parse(fs.readFileSync(FIX, 'utf8'));
+    for (const [what, fn] of Object.entries({ 'a wrong unit': m => { m[2].later = '20x'; }, 'zero': m => { m[2].later = '0m'; }, 'a number': m => { m[2].later = 20; },
+      'with text': m => { m[2].text = '20 minutes later'; }, 'with a knock': m => { m[2].knock = 1; }, 'with a voice': m => { m[2].voice = 'voice/x.mp3'; m[2].dur = 3; } })) {
+      const d = JSON.parse(JSON.stringify(base)); fn(d.parts[0].messages); const f = path.join(dir, 'fx-time-skip.json'); fs.writeFileSync(f, JSON.stringify(d));
+      if (check(f).ok) bad(name, `the build lets a broken time skip through (${what})`); }
+    fs.rmSync(dir, { recursive: true, force: true });
+    const story = JSON.parse(good.out);
+    const WANT = { en: ['20 minutes later', '3 hours later', '2 days later'], de: ['20 Minuten später', '3 Stunden später', '2 Tage später'], fr: ['20 minutes plus tard', '3 heures plus tard', '2 jours plus tard'],
+      es: ['20 minutos después', '3 horas después', '2 días después'], ru: ['20 минут спустя', '3 часа спустя', '2 дня спустя'] };
+    for (const [size, lang, reduce] of [[PHONES.iphone16, 'en', false], [SMALL, 'de', false], [SMALL, 'ru', false], [SMALL, 'fr', false], [PHONES.iphone16, 'es', true]]) {
+      const tag = `${size.width} ${lang}${reduce ? ' reduced' : ''}`, t = await open({ size, ls: { lang: JSON.stringify(lang) }, reduce });
+      await t.p.evaluate(story => { const like = STORIES.find(s => s.id === 'two-knocks'); STORIES.push({ ...story, v: 'fx', cover: like.cover, tint: like.tint }); openStory('fx-time-skip', 0); }, story); await sleep(1300);
+      await t.p.evaluate(() => __watch(() => [...document.querySelectorAll('.screen .log .later')].map(e => { const r = e.getBoundingClientRect(), a = e.previousElementSibling?.getBoundingClientRect();
+        return { k: e.textContent, o: +getComputedStyle(e).opacity, tf: getComputedStyle(e).transform, top: r.top, above: a ? a.bottom : -1e9 }; })));
+      for (let k = 0; k < 13; k++) { await t.tap(t.W / 2, t.H * .3); await sleep(reduce ? 700 : 900); }
+      const f = await t.p.evaluate(() => __stop());
+      const lines = await t.p.evaluate(() => { const L = document.querySelector('.screen .log'), lr = L.getBoundingClientRect();
+        return [...L.querySelectorAll('.later')].map(e => { const r = e.getBoundingClientRect(), sp = e.firstElementChild.getBoundingClientRect(), cs = getComputedStyle(e);
+          return { t: e.textContent, h: r.height, mid: r.left + r.width / 2 - (lr.left + lr.width / 2), lw: sp.left - r.left, rw: r.right - sp.right, up: cs.textTransform, who: e.dataset.who || '', cls: e.className }; }); });
+      if (lines.length !== 3) { bad(name, `${tag}: ${lines.length} time-skip lines (3)`); await done(t, name); continue; }
+      lines.forEach((x, i) => { if (x.t !== WANT[lang][i]) bad(name, `${tag}: "${x.t}" (want "${WANT[lang][i]}")`);
+        if (x.h > 22) bad(name, `${tag}: "${x.t}" takes ${x.h.toFixed(0)} px (one line)`); if (Math.abs(x.mid) > 2) bad(name, `${tag}: "${x.t}" not centred (${x.mid.toFixed(1)} px)`);
+        if (x.lw < 20 || x.rw < 20) bad(name, `${tag}: "${x.t}" lines at its sides too short (${x.lw.toFixed(0)} / ${x.rw.toFixed(0)} px)`); if (x.up !== 'uppercase') bad(name, `${tag}: not in capitals`);
+        if (x.who || /msg|sys/.test(x.cls)) bad(name, `${tag}: the line is made as a message (${x.cls})`); });
+      const by = {}; f.forEach(fr => fr.forEach(x => (by[x.k] = by[x.k] || []).push(x)));
+      for (const [k, fs_] of Object.entries(by)) { const seen = fs_.filter(x => x.o > .02);
+        if (fs_.some(x => x.tf !== 'none' && x.tf !== 'matrix(1, 0, 0, 1, 0, 0)')) bad(name, `${tag} "${k}": scaled or moved (${fs_.find(x => x.tf !== 'none').tf})`);
+        for (let i = 1; i < fs_.length; i++) if (fs_[i].o < fs_[i - 1].o - .01) { bad(name, `${tag} "${k}": its opacity goes back (${fs_[i - 1].o} → ${fs_[i].o})`); break; }
+        const over = seen.filter(x => x.above - x.top > .5); if (over.length) bad(name, `${tag} "${k}": over the message above in ${over.length} frame(s) (${(over[0].above - over[0].top).toFixed(1)} px)`);
+        if (reduce) { if (seen[0] && seen[0].o < .99) bad(name, `${tag} "${k}": fades with reduced motion (${seen[0].o})`); }
+        else { const mid = seen.filter(x => x.o < .95).length; if (mid < 4) bad(name, `${tag} "${k}": no fade (${mid} frames below 95 %)`); } }
+      await done(t, name); } };
+
+  tests['search filters: chips narrow the list, "How scary?" for 3 visits, brighter side words, endings dots in rows'] = async () => { const name = 'search filters';
+    const t = await open({ size: SMALL });
+    const ends = await t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'two-knocks'); const k = allEnds(s)[0]; store.set('ends', { 'two-knocks': [k] }); return k; });
+    const tabTo = async k => { await t.tapEl('#tab-' + k); await sleep(700); };
+    await tabTo('search');
+    const st = () => t.p.evaluate(() => ({ cap: !!document.querySelector('#view .fear-cap'), chips: [...document.querySelectorAll('#view .sf')].map(b => { const r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top - 5)?.closest('.sf') === b && document.elementFromPoint(r.left + r.width / 2, r.bottom + 5)?.closest('.sf') === b; return { k: b.dataset.f, on: b.getAttribute('aria-pressed'), h: r.height, hit, right: r.right }; }),
+      ids: [...document.querySelectorAll('#results [data-id]')].map(e => e.dataset.id), hint: document.querySelector('#results .hint')?.textContent || '',
+      o: Math.min(...[...document.querySelectorAll('#fear .lv button')].filter(b => { const r = b.getBoundingClientRect(); return r.right > 40 && r.left < innerWidth - 40; }).map(b => +getComputedStyle(b).opacity)) }));
+    let a = await st();
+    if (!a.cap) bad(name, 'no "How scary?" on the first visit');
+    if (a.chips.length !== 3) bad(name, `${a.chips.length} chips (3)`);
+    a.chips.forEach(c => { if (c.h < 30) bad(name, `chip ${c.k} ${c.h} px high`); if (!c.hit) bad(name, `chip ${c.k}: less than 44 px to the finger`); });
+    if (a.o < .69) bad(name, `the side words are at ${a.o.toFixed(2)} (≥ 0.7)`);
+    const levelAll = a.ids;
+    const check = async (want, fn) => { const ok = await t.p.evaluate(([ids, fn]) => ids.every(id => (new Function('s', 'return ' + fn))(STORIES.find(x => x.id === id))), [(await st()).ids, fn]); if (!ok) bad(name, `"${want}" on: a story in the list that is not ${want}`); };
+    await t.p.evaluate(() => __watch(() => { const b = document.querySelector('#view .sf[data-f="ix"]'); return b ? +getComputedStyle(b, '::before').opacity : -1; }));
+    await t.tapEl('#view .sf[data-f="ix"]'); await sleep(600);
+    const fo = await t.p.evaluate(() => __stop()); if (fo.filter(o => o > .05 && o < .95).length < 3) bad(name, 'the chip\'s purple does not fade in');
+    a = await st(); if (a.chips.find(c => c.k === 'ix').on !== 'true') bad(name, 'Interactive not marked on'); await check('interactive', 's.interactive');
+    await t.tapEl('#view .sf[data-f="short"]'); await sleep(500); await check('short', 'Math.round(shelfSec(s) / 60) < 5 && s.interactive');
+    await t.tapEl('#view .sf[data-f="voice"]'); await sleep(500); a = await st();
+    if (a.ids.length) await check('with voice', '(mediaOf(s).voice || mediaOf(s).video) && s.interactive && Math.round(shelfSec(s) / 60) < 5'); else if (!/None like that/.test(a.hint)) bad(name, `an empty list says "${a.hint}"`);
+    for (const k of ['ix', 'short', 'voice']) { await t.tapEl(`#view .sf[data-f="${k}"]`); await sleep(400); }
+    a = await st(); if (a.ids.join() !== levelAll.join()) bad(name, 'all chips off: not the level\'s whole list again');
+    /* typed: the chips narrow what was found */
+    await t.p.evaluate(() => { const q = document.getElementById('q'); q.focus(); q.value = 'the'; q.dispatchEvent(new Event('input')); }); await sleep(300);
+    const typed = (await st()).ids; await t.tapEl('#view .sf[data-f="ix"]'); await sleep(400); await check('interactive (typed)', 's.interactive');
+    const typedIx = (await st()).ids; if (typedIx.some(id => !typed.includes(id))) bad(name, 'typed + chip: a story that was not found');
+    await t.tapEl('#view .sf[data-f="ix"]'); await t.tapEl('#s-cancel'); await sleep(500);
+    /* R30: a row with an ending found shows dots */
+    await t.p.evaluate(() => { const q = document.getElementById('q'); q.focus(); q.value = 'two knocks'; q.dispatchEvent(new Event('input')); }); await sleep(300);
+    if (!(await t.p.$('#results #i-two-knocks small .edots i.on'))) bad(name, 'Search: no endings dots on a row with an ending found');
+    await t.tapEl('#s-cancel'); await sleep(400);
+    for (let v = 2; v <= 4; v++) { await tabTo('home'); await tabTo('search'); a = await st(); if (v <= 3 && !a.cap) bad(name, `visit ${v}: no caption`); if (v === 4 && a.cap) bad(name, 'visit 4: the caption is still there'); }
+    await done(t, name);
+    /* 5 languages at 320: every chip one line, the row scrolls when it is too wide; "–": none */
+    for (const lang of ['de', 'fr', 'es', 'ru']) { const u = await open({ size: SMALL, ls: { lang: JSON.stringify(lang) } }); await u.tapEl('#tab-search'); await sleep(800);
+      const r = await u.p.evaluate(() => { const row = document.querySelector('#view .sfilt'); return { n: row.children.length, hs: [...row.children].map(b => b.getBoundingClientRect().height), ox: getComputedStyle(row).overflowX, cap: document.querySelector('.fear-cap')?.getBoundingClientRect().height }; });
+      if (r.hs.some(h => h > 33)) bad(name, `${lang}: a chip wraps (${r.hs})`); if (r.ox !== 'auto') bad(name, `${lang}: the row cannot scroll`); if (!(r.cap < 20)) bad(name, `${lang}: the caption is ${r.cap} px (one line)`);
+      await done(u, name); }
+    const u = await open({ size: SMALL, ls: { ui: { sfilt: '0', v: 2 } } }); await u.tapEl('#tab-search'); await sleep(800);
+    if (await u.p.$('#view .sfilt')) bad(name, '"–": chips still there'); await done(u, name); };
+
+  tests['slider line: genre · time · endings under the lettering, inside the card; a progress line once started; "–" none'] = async () => { const name = 'slider line';
+    for (const [size, lang] of [[SMALL, 'en'], [SMALL, 'de'], [PHONES.iphone16, 'ru'], [SMALL, 'fr'], [PHONES.iphone16, 'es']]) {
+      const t = await open({ size, ls: { lang: JSON.stringify(lang) } });
+      await t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'sublet'); const q = prog(s); q.ep = 0; q.pos[0] = 6; setProg(s, q); render(); }); await sleep(900);
+      const r = await t.p.evaluate(() => [...document.querySelectorAll('#slider .hero:not(.loop)')].map(h => { const c = h.getBoundingClientRect(), m = h.querySelector('.hmeta'), a = h.querySelector('.art, b'); if (!m) return { id: h.dataset.id, none: true };
+        const mr = m.getBoundingClientRect(), ar = a.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(m); const tr = rg.getBoundingClientRect();
+        return { id: h.dataset.id, t: m.textContent, inL: tr.left - c.left, inR: c.right - tr.right, below: mr.top - ar.bottom, h: mr.height, bot: c.bottom - mr.bottom, bar: !!h.querySelector('.bar') }; }));
+      r.forEach(x => { const tag = `${size.width} ${lang} ${x.id}`; if (x.none) return bad(name, `${tag}: no line`);
+        if (x.inL < 12 || x.inR < 12) bad(name, `${tag}: "${x.t}" ${x.inL.toFixed(0)} / ${x.inR.toFixed(0)} px from the card's sides (≥ 12)`);
+        if (x.below < -2) bad(name, `${tag}: the line is over the lettering (${x.below.toFixed(0)})`); if (x.h > 16) bad(name, `${tag}: two lines`); if (x.bot < 6) bad(name, `${tag}: at the card's foot (${x.bot.toFixed(0)})`);
+        if (x.bar !== (x.id === 'sublet')) bad(name, `${tag}: progress line ${x.bar ? 'on a story not started' : 'missing'}`); });
+      await done(t, name); }
+    const t = await open({ size: SMALL, ls: { ui: { hmeta: '0', v: 2 } } });
+    if (await t.p.$('#slider .hmeta')) bad(name, '"–": the line is still there'); await done(t, name); };
 
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
