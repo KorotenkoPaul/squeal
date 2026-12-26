@@ -68,6 +68,9 @@ h1 em { font-style: normal; color: #b9a3ff; }
 .log::-webkit-scrollbar { display: none; }
 .log > :first-child { margin-top: auto; }
 .msg { max-width: 78%; text-align: left; padding: 9px 14px; border-radius: 18px; font-size: 16px; line-height: 1.38; overflow-wrap: anywhere; animation: pop .26s var(--ease) both; transform-origin: 0 100%; }
+.msg.me.rc { position: relative; margin-bottom: 15px; }
+.msg.me.rc::after { content: attr(data-rc); position: absolute; right: 4px; top: calc(100% + 2px); font-size: 11px; line-height: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .2s ease-out; }
+.msg.me.rc.rc-on::after { opacity: 1; }
 .them { align-self: flex-start; background: var(--them); border-bottom-left-radius: 5px; }
 .me { align-self: flex-end; background: var(--me); border-bottom-right-radius: 5px; transform-origin: 100% 100%; }
 @keyframes pop { from { opacity: 0; transform: scale(.6); } }
@@ -412,20 +415,40 @@ document.querySelectorAll("[data-chat]").forEach(chat => {
       a.addEventListener("play", () => btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>');
       a.addEventListener("pause", () => btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>');
       a.addEventListener("timeupdate", () => { const k = a.currentTime / (a.duration || m.dur); bs.forEach((b, i) => b.classList.toggle("on", i / bs.length < k)); });
-    } else el.textContent = m.text;
+    } else el.innerHTML = `<span>${esc(m.text)}</span>`;
     return el;
   };
+  /* "Delivered", then "Read", in small grey under the reader's last message, as in the app (0.35 s after it lands, Read 1.4 s later) */
+  let rcEl = null, rcT = [];
+  const rcOn = b => { rcDrop(); rcEl = b; b.classList.add("rc"); b.dataset.rc = "";
+    rcT.push(setTimeout(() => { b.dataset.rc = "Delivered"; b.classList.add("rc-on"); }, 350));
+    rcT.push(setTimeout(() => { b.classList.remove("rc-on"); rcT.push(setTimeout(() => { b.dataset.rc = "Read"; b.classList.add("rc-on"); }, 120)); }, 1750)); };
+  const rcDrop = () => { rcT.forEach(clearTimeout); rcT = []; if (rcEl) rcEl.classList.remove("rc", "rc-on"); rcEl = null; };
   const next = async () => {
     if (busy) return;
     if (!queue.length) return;
     busy = true;
     const m = queue.shift();
+    let t = null;
     if (m.from === "Lily" && log.children.length > 0 && !RM) {
-      const t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>";
+      rcDrop();
+      t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>";
       status.textContent = "typing…"; log.append(t); down();
-      await wait(Math.min(1500, 600 + m.text.length * 12));  t.remove(); status.textContent = "online";   // dots last as long as the typing would
+      await wait(Math.min(1500, 600 + m.text.length * 12)); status.textContent = "online";   // dots last as long as the typing would
     }
-    log.append(bubble(m)); down();
+    const el = bubble(m);
+    if (t) {                                                    // the dots grow into the message, as in the app: one bubble, never two
+      const kids = [...log.children].filter(k => k !== t), tops = kids.map(k => k.getBoundingClientRect().top);
+      const a = t.getBoundingClientRect(); t.replaceWith(el); el.style.animation = "none";
+      log.scrollTop = log.scrollHeight;                         // the bigger bubble takes its room at once; what is above glides up instead of jumping
+      kids.forEach((k, j) => { const dy = tops[j] - k.getBoundingClientRect().top; if (Math.abs(dy) > .5 && tops[j] > -200)
+        k.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" }); });
+      const z = el.getBoundingClientRect();
+      el.animate([{ transform: `scale(${(a.width / z.width).toFixed(3)}, ${(a.height / z.height).toFixed(3)})` }, { transform: "none" }], { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" });
+      [...el.children].forEach(c => c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, delay: 90, easing: "ease-out", fill: "backwards" }));
+    } else log.append(el);
+    if (m.from === "Sam") rcOn(el);
+    down();
     busy = false;
     if (!queue.length) after();
   };
@@ -450,9 +473,9 @@ document.querySelectorAll("[data-chat]").forEach(chat => {
                 if (Math.abs(dy) > .5 && !RM) k.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); });
             }, 180);
             b.style.animation = "none"; b.classList.add("sent"); b.disabled = true;
-            setTimeout(() => { const m = document.createElement("div"); m.className = "msg me"; m.style.animation = "none"; m.textContent = c; b.replaceWith(m); down(); }, 230);   // the draft turns into the message, same size and place
+            setTimeout(() => { const m = document.createElement("div"); m.className = "msg me"; m.style.animation = "none"; m.textContent = c; b.replaceWith(m); rcOn(m); down(); }, 230);   // the draft turns into the message, same size and place
             chat.classList.remove("choosing"); hint.disabled = false; hint.style.visibility = ""; hint.textContent = "Tap to continue";
-            queue = STORY[stage].slice(); setTimeout(next, 700);
+            queue = STORY[stage].slice(); setTimeout(next, 1200);   // time to see "Delivered" under the answer
           });
           log.append(b); return b;
         });
@@ -468,7 +491,7 @@ document.querySelectorAll("[data-chat]").forEach(chat => {
       const e = document.createElement("div"); e.className = "end";
       e.innerHTML = `<b>The rest is in the app.</b><span>Coming soon to iPhone</span><button class="again" type="button">Try the other answer</button>`; log.append(e); down();
       e.querySelector(".again").addEventListener("click", ev => {                  // back to the choice: what came after it goes, the drafts come back
-        ev.stopPropagation(); while (log.children.length > mark) log.lastElementChild.remove();
+        ev.stopPropagation(); rcDrop(); while (log.children.length > mark) log.lastElementChild.remove();
         stage = "start"; hint.disabled = false; after();
       });
     }
