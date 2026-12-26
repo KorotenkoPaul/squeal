@@ -132,7 +132,8 @@ async ({ fails, notes, part, open }) => {
       [{ open: 'X', prog: 7 }, { choice: 'A', open: 'D', prog: 'A', pull: '0', undo: '0' }]];
     const { ctx, p, errs } = await open();
     for (const [saved, want] of cases) { const got = await p.evaluate(sv => { if (sv) localStorage.setItem('squeal:ui', JSON.stringify(sv)); else localStorage.removeItem('squeal:ui'); return uiVar(); }, saved);
-      if (JSON.stringify(got) !== JSON.stringify(want)) fails.push(`${name}: saved ${JSON.stringify(saved)} reads ${JSON.stringify(got)}, ${JSON.stringify(want)} expected`); }
+      const gotW = Object.fromEntries(Object.keys(want).map(k => [k, got[k]]));   /* (rows added later have their own checks: only these five here) */
+      if (JSON.stringify(gotW) !== JSON.stringify(want)) fails.push(`${name}: saved ${JSON.stringify(saved)} reads ${JSON.stringify(got)}, ${JSON.stringify(want)} expected`); }
     /* with nothing saved, a story opens the new way: the picture in the chat header is the cover, the line is under it */
     await p.evaluate(() => localStorage.removeItem('squeal:ui')); await p.reload(); await sleep(900);
     await p.locator('.tile[data-id="clown"]').scrollIntoViewIfNeeded(); await p.locator('.tile[data-id="clown"]').tap(); await sleep(900); await p.tap('#pv-read'); await sleep(900);
@@ -147,7 +148,10 @@ async ({ fails, notes, part, open }) => {
     /* Motion 9: the defaults are A (answers), D (opening), A (progress line) */
     /* Motion 10: a fourth row (swipe down: – / A, off by default) */
     /* Motion 12: a fifth row (undo remove: – / A, off by default) */
-    if (rows.length !== 5 || rows[0].on !== 'A' || rows[1].on !== 'D' || rows[2].on !== 'A' || rows[3].on !== '0' || rows[4].on !== '0' || rows.map(r => r.n).join() !== '3,4,3,2,2') fails.push(`${name}: rows ${JSON.stringify(rows)} (5 rows of 3/4/3/2/2, A, D, A, – and – by default expected)`);
+    /* research build 2026-12-26: three more rows (Continue row, Next story, Calm tiles: – / A, A by default) — other rows may follow */
+    const by = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('#ui-test .ui-seg')].map(g => [g.dataset.ui, g.querySelector('[aria-checked="true"]')?.dataset.v + '/' + g.querySelectorAll('button').length])));
+    if (rows.length < 8 || rows[0].on !== 'A' || rows[1].on !== 'D' || rows[2].on !== 'A' || rows[3].on !== '0' || rows[4].on !== '0' || rows.slice(0, 5).map(r => r.n).join() !== '3,4,3,2,2'
+      || by.cont !== 'A/2' || by.next !== 'A/2' || by.tiles !== 'A/2') fails.push(`${name}: rows ${JSON.stringify(rows)} (3/4/3/2/2 A, D, A, –, –, then Continue row, Next story, Calm tiles – / A on A expected)`);
     await p.locator('#ui-test [data-ui="choice"] [data-v="C"]').tap(); await p.locator('#ui-test [data-ui="open"] [data-v="D"]').tap(); await p.locator('#ui-test [data-ui="prog"] [data-v="B"]').tap(); await sleep(200);
     const ui = await p.evaluate(() => uiVar()); if (ui.choice !== 'C' || ui.open !== 'D' || ui.prog !== 'B') fails.push(`${name}: the pick is not kept (${JSON.stringify(ui)})`);
     /* and back to the old defaults, picked on purpose now: kept after a reload (they are not taken for an old save) */
