@@ -120,6 +120,7 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | 59 | Chat wallpaper doodles — fly in | chat opens / part switch | each doodle flies from a random side to its place, rotating up to ±60° less | 0.65–1.0 s each | `1−(1−t)³` | set off randomly over 0.9 s (D: whole fly-in 0.16 s later, `CARRY_WALL`); ≤ 6 new per frame | a part switch: they fall (row 60) | doodles simply there |
 | 60 | Chat wallpaper doodles — fall | part switch / a choice closing endings | each falls from where it is under gravity 2800 px/s², spins up to ±40° over 0.8 s | until off screen | gravity | randomised | the new part's fly in starts as the fall ends | none |
 | 61 | Chat description (intro) | part switch | old fades out 1 s as the fall starts; new fades in over the last 1 s of the fly-in | 1 s | linear | — | — | same |
+| 61a | Chat description (intro) — chat opened (2026-12-26) | chat opens (Read, Continue, tap a tile's chat) | the whole prologue, left aligned (max 78 % wide), fades in as ONE block; nothing of its own moves | 0.28 s | `--m-in` | 0.06 s | — | there at once |
 | 62 | Messages sliding sideways | part switch, chat opening with messages | each message x → off its own side (theirs left, mine right) and in | spring ω 12 (out, ≈ 0.15 s) / ω 16 (in, ≈ 0.4 s) | critically damped | arrivals wait until all leavers are off, then nearest the bottom first, 25 ms apart | a new switch only changes goals: speed kept, ≤ 20 px run-on | at once |
 | 63 | ← in D: chat back into its card | ← | chat: translate + scale + clip into the card it came from (card radius), opacity 1 until 55 % then → 0 | 0.3 s | `cubic-bezier(.4,0,.6,1)` | — | language changed: into the same story's new card | at once |
 | 64 | ← in D, no card in sight | ← | chat scale 1 → 0.92, opacity 1 until 30 % then → 0 | 0.3 s | `cubic-bezier(.4,0,.6,1)` | — | — | at once |
@@ -140,7 +141,8 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | 74 | Bottom panel height | panel content changes (answers, end buttons, paywall) | panel height h0 → h1, chat glides with its edge | 0.4 s | `1−(1−t)³` (per frame) | waits for a gliding message; back to a choice: 0.12 s | a new change starts from where it is | at once |
 | 75 | Panel content | after an answer / at an end | items opacity 0 → 1 | 0.25 s (end buttons 0.125 s; "Read again" 0.25 s) | ease-out | end: title first, buttons 0.125 s (0.4 s when late) | — | at once (end buttons) |
 | 76 | "Tap to continue" breathing | 10 s without a tap | opacity 0.9 → 0.5 → 0.9 | 3.2 s loop | ease-in-out | 10 s | a tap: back to 0.9 from where it is in 0.22 s ease-out | no breathing |
-| 77 | "Tap to continue" ↔ "What do you say?" (A) | a choice | words swap in place (both stand in one cell) | 0.125 s out / in | ease-out | — | — | same |
+| 77 | "Tap to continue" ↔ empty (A; "What do you say?" moved above the drafts, row 77a, 2026-12-26) | a choice | the panel keeps its height; "Tap to continue" goes, nothing comes in its place | 0.125 s out / in | ease-out | — | — | same |
+| 77a | "What do you say?" above the drafts (A, 2026-12-26) | the first draft grows in | opacity 0 → 1, at the drafts' right edge; picked: fades with the other drafts (0.17 s ease-in) and goes with them | 0.2 s | `--m-in` | with the first draft | back to a choice: comes with the first draft again | there at once |
 | 78 | Answers A — drafts arrive | choice reached | chat makes room in one movement; each draft grows from its bottom-right corner (as row 68) | room 0.36 s; drafts bubble spring | bubble spring | first draft when its place clears the panel (0.06–0.18 s), next 0.11 s later; not before 0.12 s after the last message has grown | a tap meanwhile: drafts hidden ≤ 0.19 s then shown | at once |
 | 79 | Answers A — nudge | tap beside the drafts | drafts scale to 1.035 and back | 0.42 s | `--m-pop` | 2nd 0.07 s later | — | none |
 | 80 | Answers A — pick | tap a draft | others: opacity → 0, scale 0.92 to their right edge (0.17 s); chosen: rises to its place (spring 0.4 s, damping 0.9); sent colour fades in over the glass 0.24 s, corner already 5 px; "nod" 0.96 → 1 | 0.17 / 0.4 / 0.24 / 0.32 s | ease-in / spring ζ 0.9 / ease-out / `--m-pop` | — | — | at once, colour swap |
@@ -209,6 +211,7 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | 128 | Menu tile art | subscription switched | line art colour | 0.4 s | ease | — | — | same |
 | 129 | Owl on the Subscription tile | always | legs swing twice every 7 s (scaleY .72, ±6°) | 7 s loop | ease-in-out | right leg 0.32 s later | — | still |
 | 130 | Design test letters | tap | background → purple, colour → white | 0.2 s | ease-out | — | — | same |
+| 131a | Story page ↺ (2026-12-26) | a reset leaves nothing read | ↺ fades out where it stood (shown only with progress) | 0.2 s | `--m-in` | — | — | gone at once |
 
 ## 3. Things that do not animate (on purpose)
 

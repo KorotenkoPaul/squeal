@@ -686,6 +686,33 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
       if (wrong.length) bad(name, `${size.width}px story page: ${wrong.length} of ${ids.length} covers wrong — ${wrong.slice(0, 5).join('; ')}`);
       t.errs.forEach(e => bad(name, e)); await t.ctx.close(); } });
 
+  /* #314 (2026-12-26, critic at 320 x 568): a tall cover on a small phone was shrunk to show its whole safe part — a stamp
+     at the top of the page (tonic 88 x 132 px), cut by the genre line. Every story page, 5 languages, 320 / 375 / 430:
+     the photo box is at least 45 % of the page, the photo fills it (cropped, never shrunk), the safe part's middle is in
+     sight, the description is 3 lines at most and ends in "more" when cut, and Read is on the screen. */
+  test('cover 45: every story page, 5 languages, 320/375/430 — the photo fills at least 45 % of the page', async () => { const name = 'cover 45';
+    for (const [w, h] of [[320, 568], [375, 667], [430, 932]]) { const ctx = await phone(b, { width: w, height: h }, { reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = watch(p);
+      await p.goto(urlFast); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('squeal:premium', 'true'); localStorage.setItem('squeal:lang', '"en"'); }); await p.goto(urlFast); await sleep(1500);
+      for (const L of ['en', 'de', 'fr', 'es', 'ru']) { await p.evaluate(L => setLang(L), L); await sleep(900);
+        const out = await p.evaluate(async () => { const out = [];
+          for (const s of STORIES.filter(s => s.cover)) { preview(s.id); await new Promise(r => setTimeout(r, 60));
+            const sh = liveSheet(), box = sh?.querySelector('.pv-cover'), im = box?.querySelector('img.cover'); if (!im) { out.push(s.id + ': no cover'); continue; }
+            if (!im.naturalWidth) await new Promise(r => im.addEventListener('load', r, { once: true }));
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); await new Promise(r => setTimeout(r, 30));
+            const B = box.getBoundingClientRect(), I = im.getBoundingClientRect(), H = sh.getBoundingClientRect().height, d = sh.querySelector('.desc'), lh = parseFloat(getComputedStyle(d).lineHeight);
+            const drawn = Math.min(B.bottom, I.bottom) - Math.max(B.top, I.top), z = im.dataset.safe.split(',').map(Number), zl = I.left + z[0] * I.width, zr = I.left + z[2] * I.width, m = [];
+            if (B.height < H * .45 - .5 || drawn < H * .45 - .5) m.push(`photo ${Math.round(drawn)} of ${Math.round(H)} px (${(drawn / H * 100).toFixed(0)} %)`);
+            if (!(I.left <= B.left + 1 && I.top <= B.top + 1 && I.right >= B.right - 1 && I.bottom >= B.bottom - 1)) m.push(`photo ${[I.left, I.top, I.width, I.height].map(Math.round)} does not fill its box ${[B.width, B.height].map(Math.round)}`);
+            if (zr < B.left + B.width / 2 || zl > B.left + B.width / 2) m.push('the safe part is off the middle');
+            if (Math.round(d.clientHeight / lh) > 3) m.push(Math.round(d.clientHeight / lh) + ' lines of description');
+            if (d.scrollHeight > d.clientHeight + 1 && sh.querySelector('#pv-more').hidden) m.push('description cut without "more"');
+            if (sh.querySelector('#pv-read').getBoundingClientRect().bottom > innerHeight + .5) m.push('Read below the screen');
+            if (m.length) out.push(s.id + ': ' + m.join(', '));
+            closeSheet(sh, true); for (const x of document.querySelectorAll('#layer > .sheet')) x.remove(); }
+          return out; });
+        if (out.length) bad(name, `${w} ${L}: ${out.length} of 75 pages wrong — ${out.slice(0, 4).join('; ')}`); }
+      errs.forEach(e => bad(name, e)); await ctx.close(); } });
+
   /* #257: the browser itself is warmed first. The first page of a browser just started is slower whatever it shows (its
      drawing and picture-decoding helpers are started with it): run alone, a frame test got exactly that page, and its
      frames were 50–67 ms where the same test in the middle of the whole file had 33. One page is opened, a story page

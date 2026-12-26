@@ -74,6 +74,11 @@
 //                line: at most two groups (hero: genre + title; body: description, author, parts, Read, ✕ ↺ ♡), the body
 //                as one (its parts within 30 ms of each other), every word fully there by 0.3 s after the page settles,
 //                nothing travels more than 4 px — opening D and A, from a tile and from the slider card; B and C too
+//   continue quiet (BUGS 315) reading on never makes the Continue row again; its ring changes in place, never while
+//                a bubble moves
+//   intro        (2026-12-26) the chat's prologue: left aligned, 78 % wide at most, one opacity fade 0.25-0.3 s
+//   ask above    (2026-12-26) answers A: "What do you say?" above the drafts, with the first one; none in the panel
+//   reset mark   (2026-12-26) the story page's start over only with progress
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -298,7 +303,7 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
         const r = e.getBoundingClientRect(); return { top: r.top, seen: r.bottom > b.top && r.top < b.bottom }; }, info.last);
       await t.p.evaluate(txt => { const scr0 = document.querySelector('#layer .screen');
         __watch(() => { const scr = document.querySelector('#layer .screen'), L = scr.querySelector('.log:not(.log-ghost)'), G = scr.querySelector('.log-ghost'), f = scr.querySelector('.foot');
-          const ms = [...L.children].filter(e => !e.classList.contains('strut') && !e.classList.contains('draft') && !e.classList.contains('later')), dr = [...L.querySelectorAll(':scope > .draft')];
+          const ms = [...L.children].filter(e => !e.classList.contains('strut') && !e.classList.contains('draft') && !e.classList.contains('ask-l') && !e.classList.contains('later')), dr = [...L.querySelectorAll(':scope > .draft')];
           const box = e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return { top: r.top, bottom: r.bottom, l: r.left, r: r.right, op: cs.visibility === 'hidden' ? 0 : +cs.opacity }; };
           const lb = L.getBoundingClientRect(), k = ms.filter(e => e.textContent.slice(0, 24) === txt).pop();
           return { t: performance.now(), swapped: scr !== scr0, foot: f.getBoundingClientRect().height, lb: lb.bottom,
@@ -975,6 +980,30 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     if (await t.p.$('.cont-row')) bad(name, 'Design test "–": the row is still there');
     await done(t, name); };
 
+  /* BUGS 315: reading on with the row under the chat — the row is never made again for a ring's change (it was made in
+     the frame after every message, during the bubbles: 132-143 ms frames in Safari); nothing of it changes while a bubble
+     moves; the ring catches up in place (at rest, or at ← at the latest) */
+  tests['continue quiet: reading on does not make the Continue row again; the ring changes in place'] = async () => { const name = 'continue quiet';
+    const t = await open({ size: PHONES.iphoneSE, ls: { 'p:grave': { ep: 0, pos: [6] }, recent: ['grave'] } });
+    if (!(await t.p.$('#view .cont-row [data-cont="grave"]'))) { bad(name, 'no row for a started story'); await done(t, name); return; }
+    await t.p.evaluate(() => { window.__row0 = document.querySelector('#view .cont-row'); window.__cm = []; const busy = () => document.getAnimations().some(a => a.playState === 'running' && a.effect?.getTiming?.().iterations !== Infinity);
+      new MutationObserver(ms => ms.forEach(m => { if (m.target.closest?.('.cont-row') || [...m.addedNodes, ...m.removedNodes].some(n => n.classList?.contains('cont-row'))) __cm.push({ kind: m.type, busy: busy(), chat: !!document.querySelector('#layer .screen:not(.sheet)') }); }))
+        .observe(document.getElementById('view'), { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'aria-label'] }); openStory('grave', 0); });
+    await sleep(1400);
+    for (let k = 0; k < 6; k++) { await t.tap(t.W / 2, t.H * .4); await sleep(260); }
+    await sleep(1400);
+    const mid = await t.p.evaluate(() => ({ same: document.querySelector('#view .cont-row') === __row0, m: __cm.slice() }));
+    if (!mid.same) bad(name, 'the row was made again while reading on');
+    const busy = mid.m.filter(x => x.busy && x.chat); if (busy.length) bad(name, `${busy.length} change(s) to the row while something moved in the chat`);
+    const made = mid.m.filter(x => x.kind === 'childList'); if (made.length) bad(name, `${made.length} change(s) of the row's make-up while reading on`);
+    await t.tapEl('#back'); await sleep(900);
+    const end = await t.p.evaluate(() => { const s = STORIES.find(x => x.id === 'grave'), p = prog(s), f = Math.max(.04, Math.min(1, partPct(s, p, nextPart(s, p)))), fl = document.querySelector('#view .cont-row [data-cont="grave"] .fl');
+      return { same: document.querySelector('#view .cont-row') === __row0, want: (1 - f).toFixed(3), got: fl ? fl.style.strokeDashoffset : null, pos: p.pos[0] }; });
+    if (end.pos <= 6) bad(name, `reading did not move on (${end.pos})`);
+    if (!end.same) bad(name, 'the row was made again when the chat left');
+    if (end.got == null || Math.abs(+end.got - +end.want) > .002) bad(name, `the ring shows ${end.got}, the progress is ${end.want}`);
+    await done(t, name); };
+
   /* R5: at the end of the last part the next story is the main button; it opens that story's page and the chat goes */
   tests['next story: the ending leads on to a story not read yet'] = async () => { const name = 'next story';
     const end = () => { const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0]; let n = e.start, path = [n];
@@ -1004,16 +1033,80 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
   /* R9: calm tiles — with a genre chosen the tiles do not repeat it; "Interactive · N endings" is the plain pill with a dot */
   tests['calm tiles: no repeated genre, a quiet Interactive pill'] = async () => { const name = 'calm tiles';
     let t = await open();
-    const all = await t.p.evaluate(() => ({ g: document.querySelectorAll('#grid .tile .pills .pill:not(.ix)').length, n: document.querySelectorAll('#grid .tile').length, loud: [...document.querySelectorAll('#grid .pill.ix')].filter(p => !p.classList.contains('q')).length }));
-    if (all.g < all.n * 2) bad(name, `"All": the genre pill is gone (${all.g} plain pills on ${all.n} tiles)`);
+    /* item 6 (2026-12-26): genre and time are one quiet line of text, no pills; the endings quiet text after the dot */
+    const all = await t.p.evaluate(() => { const tiles = [...document.querySelectorAll('#grid .tile')];
+      return { g: document.querySelectorAll('#grid .tile .pills .pill:not(.ix)').length, n: tiles.length, loud: [...document.querySelectorAll('#grid .pill.ix')].filter(p => !p.classList.contains('q')).length,
+        line: tiles.filter(t => { const s = STORIES.find(x => x.id === t.dataset.id), l = t.querySelector('.tm-l'); return !l || l.textContent !== GENRES[s.genre] + ' · ' + readMin(s) || l.getBoundingClientRect().height > 20; }).map(t => t.dataset.id),
+        bgs: [...document.querySelectorAll('#grid .tile .pill.ix')].filter(p => getComputedStyle(p).backgroundColor !== 'rgba(0, 0, 0, 0)').length,
+        dot: (() => { const p = document.querySelector('#grid .tile .pill.ix'); if (!p) return null; const d = getComputedStyle(p, '::before'); return d.width + ' ' + d.backgroundColor; })() }; });
+    if (all.g) bad(name, `"All": ${all.g} genre / time pills on ${all.n} tiles (one quiet line expected)`);
+    if (all.line.length) bad(name, `"All": ${all.line.length} tiles without the one line "Genre · N min" (${all.line.slice(0, 3).join(', ')})`);
+    if (all.bgs) bad(name, `${all.bgs} endings marks still drawn as pills`);
+    if (all.dot !== '5px rgb(154, 123, 224)') bad(name, `the endings dot is ${all.dot}`);
     if (all.loud) bad(name, `${all.loud} purple Interactive pills`);
     await t.tapEl('#g-horror'); await sleep(1100);
-    const h = await t.p.evaluate(() => [...document.querySelectorAll('#grid .tile .pill')].filter(p => p.textContent === GENRES.horror).length);
+    const h = await t.p.evaluate(() => [...document.querySelectorAll('#grid .tile .pill, #grid .tile .tm-l')].filter(p => p.textContent.includes(GENRES.horror)).length);
     if (h) bad(name, `Horror chosen: ${h} tiles still say "Horror"`);
     await done(t, name);
     t = await open({ ls: { ui: { tiles: '0', v: 2 } } }); await t.tapEl('#g-horror'); await sleep(1100);
     const off = await t.p.evaluate(() => ({ h: [...document.querySelectorAll('#grid .tile .pill')].filter(p => p.textContent === GENRES.horror).length, q: document.querySelectorAll('#grid .pill.ix.q').length }));
     if (!off.h || off.q) bad(name, `Design test "–": not as before (${JSON.stringify(off)})`);
+    await done(t, name); };
+
+  /* item 3 (2026-12-26): the chat's prologue — left aligned, no wider than a bubble (78 %), comes in ONE opacity fade of
+     0.25–0.3 s of its own (no line after line, nothing of its own slides); D and A, from "Read" */
+  tests['intro: the chat\'s prologue is left aligned, bubble wide, one fade of 0.25-0.3 s'] = async () => { const name = 'intro';
+    for (const op of ['D', 'A']) { const t = await open({ size: PHONES.iphoneSE, ls: { ui: { open: op, v: 2 } } }), { p } = t;
+      await p.evaluate(() => preview('grave')); await sleep(1300);
+      await p.evaluate(() => __watch(() => { const i = document.querySelector('#layer .log .intro'); if (!i) return null; const l = i.parentElement, r = i.getBoundingClientRect(), lr = l.getBoundingClientRect(), cs = getComputedStyle(l);
+        return { t: performance.now(), o: +getComputedStyle(i).opacity, al: getComputedStyle(i).textAlign, left: r.left - lr.left - parseFloat(cs.paddingLeft), w: r.width / (l.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)),
+          props: i.getAnimations().flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))).filter(k => !['offset', 'easing', 'composite', 'computedOffset'].includes(k)).join() }; }));
+      await t.tapEl('#pv-read'); await sleep(900);
+      const f = (await p.evaluate(() => __stop())).filter(Boolean);
+      if (!f.length) { bad(name, `${op}: no prologue`); await done(t, name); continue; }
+      const z = f.at(-1);
+      if (z.al !== 'left' && z.al !== 'start') bad(name, `${op}: the prologue is ${z.al}-aligned`);
+      if (Math.abs(z.left) > 1) bad(name, `${op}: the prologue stands ${z.left.toFixed(1)} px from the chat's left edge`);
+      if (z.w > .781) bad(name, `${op}: the prologue is ${(z.w * 100).toFixed(0)} % of the chat's width (78 % at most, as a bubble)`);
+      const props = [...new Set(f.flatMap(x => x.props ? x.props.split(',') : []))]; if (props.some(k => k !== 'opacity')) bad(name, `${op}: the prologue's own animation moves ${props.join()}`);
+      const k0 = f.findIndex(x => x.o > .01), k1 = f.findIndex(x => x.o >= .999), mid = f.filter(x => x.o > .02 && x.o < .98).length;
+      if (k0 < 0 || k1 < 0) bad(name, `${op}: the prologue never fades in fully`);
+      else { const ms = f[k1].t - f[Math.max(0, k0 - 1)].t; if (ms < 200 || ms > 340) bad(name, `${op}: the fade takes ${ms.toFixed(0)} ms (0.25-0.3 s)`);
+        if (mid < 6) bad(name, `${op}: only ${mid} frames of fading`);
+        for (let k = k0 + 1; k <= k1; k++) if (f[k].o < f[k - 1].o - .01) { bad(name, `${op}: the fade goes back`); break; } }
+      await done(t, name); } };
+
+  /* item 4 (2026-12-26): answers A — "What do you say?" stands above the drafts (in the conversation, at their right edge),
+     comes with the first draft, in the panel nothing is left to read; picked, it goes with the others */
+  tests['ask above: "What do you say?" stands above the drafts and comes with the first one'] = async () => { const name = 'ask above';
+    const t = await open({ size: PHONES.iphoneSE }), { p } = t;
+    await p.evaluate(() => { const s = STORIES.find(x => { const e = x.episodes[0], n = e.nodes?.[e.start], m = n?.messages.at(-1); return n?.choices && m && !m.voice && !m.video && !m.call && !m.silence && !m.deleted && m.from !== e.right && n.messages.length > 1; }), e = s.episodes[0];
+      localStorage.setItem('squeal:p:' + s.id, JSON.stringify({ ep: 0, pos: [e.nodes[e.start].messages.length - 1], path: [e.start], v: s.v })); openStory(s.id, 0); });   /* (a story whose last message before its first choice is plain text: the drafts come right after it) */
+    await sleep(1600);
+    await p.evaluate(() => __watch(() => { const a = document.querySelector('#layer .log > .ask-l'), d = document.querySelector('#layer .log > .draft'), vis = e => e && getComputedStyle(e).visibility !== 'hidden' && e.getBoundingClientRect().height > 0;
+      return { t: performance.now(), a: vis(a) ? +getComputedStyle(a).opacity : null, d: vis(d) ? 1 : 0, aB: a ? a.getBoundingClientRect().bottom : null, dT: d ? d.getBoundingClientRect().top : null, aR: a ? a.getBoundingClientRect().right : null, dR: d ? d.getBoundingClientRect().right : null,
+        foot: [...document.querySelectorAll('#layer #foot span')].filter(e => e.textContent === tr('ask') && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > .05).length }; }));
+    await t.tap(t.W / 2, t.H * .45); await sleep(4200);
+    const f = await p.evaluate(() => __stop()), at = f.at(-1);
+    if (at.a == null) bad(name, 'no "What do you say?" over the drafts');
+    else { if (!(at.aB <= at.dT + .5)) bad(name, `the label is not above the first draft (its bottom ${at.aB?.toFixed(0)}, the draft's top ${at.dT?.toFixed(0)})`);
+      if (Math.abs(at.aR - at.dR) > 1) bad(name, `the label's right edge ${at.aR.toFixed(0)}, the drafts' ${at.dR.toFixed(0)}`);
+      const ka = f.findIndex(x => x.a != null && x.a > .01), kd = f.findIndex(x => x.d);
+      if (ka >= 0 && kd >= 0 && Math.abs(f[ka].t - f[kd].t) > 40) bad(name, `the label comes ${(f[ka].t - f[kd].t).toFixed(0)} ms ${f[ka].t < f[kd].t ? 'before' : 'after'} the first draft`);
+      if (ka >= 0 && f[ka].a > .6) bad(name, `the label appears at once (opacity ${f[ka].a.toFixed(2)})`); }
+    if (f.some(x => x.foot)) bad(name, 'the panel still shows "What do you say?"');
+    await t.tapEl('#layer .log > .draft'); await sleep(900);
+    const gone = await p.evaluate(() => document.querySelectorAll('#layer .log > .ask-l').length); if (gone) bad(name, 'the label stays after the answer');
+    await done(t, name); };
+
+  /* item 5 (2026-12-26): ↺ on the story page only when the story has progress; ✕ and ♡ always */
+  tests['reset mark: the story page shows start over only with progress'] = async () => { const name = 'reset mark';
+    const t = await open({ ls: { 'p:grave': { ep: 0, pos: [12] } } }), { p } = t;
+    const look = () => p.evaluate(() => { const v = s => { const e = document.querySelector('#layer .sheet ' + s); return !!e && getComputedStyle(e).visibility !== 'hidden' && e.getBoundingClientRect().width > 0; }; return { reset: v('#pv-reset'), x: v('#pv-back'), like: v('#pv-like') }; });
+    for (const [id, want] of [['clown', false], ['grave', true]]) { await p.evaluate(id => preview(id), id); await sleep(1300);
+      const r = await look(); if (r.reset !== want) bad(name, `${id}: ↺ ${r.reset ? 'shown' : 'hidden'} (${want ? 'it has' : 'no'} progress)`); if (!r.x || !r.like) bad(name, `${id}: ✕ ${r.x}, ♡ ${r.like}`);
+      if (id === 'grave') { await t.tapEl('#pv-reset'); await sleep(1400); const r2 = await look(); if (r2.reset) bad(name, 'after start over (nothing read) ↺ is still there'); }
+      await p.evaluate(() => { const sh = document.querySelector('#layer .sheet'); sh && closeSheet(sh, true); }); await sleep(800); }
     await done(t, name); };
 
   tests['reduce: with reduced motion each of these happens at once'] = async () => { const name = 'reduce';

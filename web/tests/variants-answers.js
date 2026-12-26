@@ -18,8 +18,8 @@ if (!arg) {                                                           // each lo
 } else suite('variants-answers ' + arg, '2 and 3 answers, long ones in de/ru at 320 px, nothing written before moves after an answer (also when the window resizes), one calm glide when they arrive after a voice message, double taps, reduce motion, an ending, back to a choice, doodles fall',
 async ({ fails, notes, part, open, atChoice, mark, noJumps }) => {
   const answersOk = async (p, name, want, H, V) => { const a = await p.evaluate(() => { const f = document.querySelector('.screen #foot'), log = document.querySelector('.screen #log'), last = [...log.querySelectorAll('.msg')].at(-1).getBoundingClientRect(), fr = f.getBoundingClientRect();
-      const ask = [...f.querySelectorAll('.ask, .cont, .cont > span')].find(x => x.textContent === tr('ask'));
-      return { W: innerWidth, foot: [fr.top, fr.bottom], ask: ask?.getBoundingClientRect().top, lastBottom: last.bottom, logTop: log.getBoundingClientRect().top, logBottom: log.getBoundingClientRect().bottom,
+      const ask = [...f.querySelectorAll('.ask, .cont, .cont > span')].find(x => x.textContent === tr('ask')), askL = log.querySelector(':scope > .ask-l');   // (A: above the drafts, in the conversation — 2026-12-26)
+      return { W: innerWidth, foot: [fr.top, fr.bottom], ask: ask?.getBoundingClientRect().top, askL: askL ? [askL.getBoundingClientRect().top, askL.getBoundingClientRect().bottom] : null, lastBottom: last.bottom, logTop: log.getBoundingClientRect().top, logBottom: log.getBoundingClientRect().bottom,
         o: [...document.querySelectorAll('.screen .opt')].map(o => { const r = o.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(o.querySelector('span') || o); const t = g.getBoundingClientRect();
           return { l: r.left, r: r.right, t: r.top, b: r.bottom, cut: o.scrollWidth > o.clientWidth + 1 || t.right > r.right - 13 || t.bottom > r.bottom - 8 || t.left < r.left + 13 || t.top < r.top + 8 }; }) }; });
     if (a.o.length !== want) fails.push(`${name}: ${a.o.length} answers shown, ${want} expected`);
@@ -35,8 +35,8 @@ async ({ fails, notes, part, open, atChoice, mark, noJumps }) => {
       if (V === 'A' && o.b > a.logBottom + 1) fails.push(`${name}: answer ${i + 1} is behind the bottom panel`);
       if (o.cut) fails.push(`${name}: the words of answer ${i + 1} do not fit`);
       if (i && o.t - a.o[i - 1].b < (V === 'C' ? -.5 : 7.5)) fails.push(`${name}: answer ${i + 1} is ${(o.t - a.o[i - 1].b).toFixed(1)} px under the one above`); });
-    if (a.ask == null || a.ask < a.foot[0] || (V !== 'A' && a.ask > a.o[0]?.t)) fails.push(`${name}: "What do you say?" is not in its place`);
-    const top = V === 'A' ? a.o[0]?.t : a.foot[0];
+    if (V === 'A' ? !a.askL || a.askL[1] > a.o[0]?.t + .5 || a.askL[0] < a.logTop - (crowd ? 40 : 0) : a.ask == null || a.ask < a.foot[0] || a.ask > a.o[0]?.t) fails.push(`${name}: "What do you say?" is not in its place`);
+    const top = V === 'A' ? a.askL?.[0] ?? a.o[0]?.t : a.foot[0];
     if (!crowd && (a.lastBottom > top + 1 || a.lastBottom < a.logTop + 20)) fails.push(`${name}: the last message is not in sight above the answers (its bottom ${a.lastBottom.toFixed(0)}, answers from ${top?.toFixed(0)}, chat from ${a.logTop.toFixed(0)})`); };
 
   /* ---- answers: nothing written before moves after a tap on an answer (#173); 2 answers and 3 ---- */

@@ -131,6 +131,9 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 /* start over: tap clears the part being read; hold (a ring fills round the button) clears every part */
 .chrome .reset { position: absolute; top: 10px; right: calc(max(12px, env(safe-area-inset-right, 0px)) + 52px); width: 40px; height: 40px;
   border-radius: 50%; background: rgba(23,18,44,.6); color: var(--muted); display: grid; place-items: center; touch-action: none; -webkit-user-select: none; user-select: none; }
+/* item 5 (2026-12-26, chosen by Claude, Pavel may change): ↺ only on a story with progress — nothing to start over
+   otherwise; ✕ and ♡ stay where they are. A reset that leaves nothing read fades it out (0.2 s, opacity only). */
+.chrome .reset.none { visibility: hidden; pointer-events: none; }
 .chrome .reset svg { width: 25px; height: 25px; transition: transform .45s var(--m-move); }
 .chrome .reset .hold { position: absolute; inset: 0; width: 40px; height: 40px; transform: rotate(-90deg); fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round;
   stroke-dasharray: 110; stroke-dashoffset: 110; opacity: 0;
@@ -282,6 +285,12 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
    where a tile has less than 130 px inside it (a 320 px phone; 148 px at 393, 139 px at 375) only "4 endings", and the
    pills stand 4 px apart instead of 6, so "Триллер" and "6 мин" share a line there too (BUGS №200) */
 .pill.ix { color: #e6defc; background: rgba(123,87,201,.62); white-space: nowrap; }
+/* item 6 (2026-12-26, chosen by Claude, Pavel may change): calm tiles (the default) — genre and time are one quiet line of
+   text ("Thriller · 5 min"; only "5 min" with a genre chosen), the endings the same quiet text after the 5 px purple
+   dot; no pill backgrounds. "–" in the Design test: the pills as before. */
+.pills.tm { gap: 2px 8px; font-size: 12px; line-height: 16px; }
+.pills.tm .tm-l { color: #aaa6c4; white-space: nowrap; }
+.pills.tm .pill.ix.q { font-size: 12px; background: none; padding: 0; border-radius: 0; }
 .pill.ix.q { color: #aaa6c4; background: rgba(52,49,90,.85); } .pill.ix.q::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 5px 1px 0; border-radius: 50%; background: #9a7be0; vertical-align: middle; }   /* R9 "Calm tiles" A */
 .tile { container: tile / inline-size; }
 /* #212: a tile off screen is not styled, laid out or painted until it comes near (its box is the grid's: the same size
@@ -343,6 +352,10 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .draft.on, .rchip.on { background: var(--me); box-shadow: inset 0 0 0 1.5px rgba(155,127,240,0); border-bottom-right-radius: 5px; }
 /* A: in the conversation, on the right; 8 px apart (3 + 5), 12 px below the last message */
 .log > .draft { align-self: flex-end; margin-top: 5px; } .log > .draft.lead { margin-top: 9px; }
+/* item 4: "What do you say?" over the drafts, at their right edge (the reader's side), in the panel's own style */
+.log > .ask-l { align-self: flex-end; margin-top: 12px; text-align: right; max-width: 78%; color: var(--muted); opacity: .9; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.log > .ask-l + .draft.lead { margin-top: 6px; }
+.cont.two > .nil { visibility: hidden; }
 .cont.two { display: grid; text-align: center; } .cont.two > * { grid-area: 1 / 1; } .cont.two > :last-child { visibility: hidden; }
 /* Motion 11: A's picked draft turning into the sent bubble — its glass look for 0.24 s more, the sent colour (already in the
    sent bubble's shape: the pointed corner) fading in over it, under the words. Only opacity moves. */
@@ -776,7 +789,9 @@ img.cover, img.cover-bg { max-width: none !important; max-height: none !importan
 .view.rubber { overscroll-behavior-y: contain; scrollbar-width: none; } .view.rubber::-webkit-scrollbar { display: none; width: 0; }   /* Favourites as Search: a fling into the top or the end bounces with the phone's own spring; a finger pull springs by our own (2026-11-11) */
 .log { isolation: isolate; flex: 1; overflow-y: auto; overflow-x: hidden;   /* one stacking context: messages are not layered one by one over the doodles (iPhone memory, 2026-11-12) */   /* never scrolls sideways: messages sliding in from off the edge must not make it pannable (2026-11-10: a swipe back during a part switch scrolled the chat sideways instead) */
    padding: 16px max(18px, env(safe-area-inset-right, 0px)) 8px max(18px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 3px; }
-.intro { align-self: center; color: rgba(255,255,255,.8); font-size: 15px; text-align: center; max-width: 34ch; line-height: 1.5; margin-bottom: 4px; text-wrap: pretty; }   /* 4 + the first message's 12 = 16 px, as before */
+/* item 3 (2026-12-26, chosen by Claude, Pavel may change): the prologue reads as text, not a centred caption — left
+   aligned, as wide as a message bubble at most (78 %), same font and colour; it comes with the chat in one fade */
+.intro { align-self: flex-start; color: rgba(255,255,255,.8); font-size: 15px; text-align: left; max-width: 78%; line-height: 1.5; margin-bottom: 4px; text-wrap: pretty; }   /* 4 + the first message's 12 = 16 px, as before */
 /* #205 (2026-12-19, chosen by Claude, Pavel may change): the prologue is the story's first text, not a caption — 15 px,
    white at 80 %, and the doodles under it are paled by a soft veil of the chat's own colour that melts away at its edges
    (no box, no line). The veil is the prologue's own (isolation): it fades in and out with it. */
@@ -963,6 +978,7 @@ img.cover, img.cover-bg { max-width: none !important; max-height: none !importan
 <script>
 /* Motion 2: the same three curves for animations started from the script (see :root in the styles) */
 const POP_PTS = [0, 0.0369, 0.128, 0.249, 0.3813, 0.5121, 0.6329, 0.7386, 0.827, 0.8977, 0.9519, 0.9912, 1.018, 1.0346, 1.0432, 1.046, 1.0446, 1.0406, 1.0352, 1.0291, 1.0231, 1.0175, 1.0125, 1.0084, 1.005, 1.0025, 1];
+const INTRO_MS = 280, INTRO_LAG = 60, ASK_MS = 200;                             // item 3: the chat's prologue fades in as one block
 const M_MOVE = "cubic-bezier(.32,.72,0,1)", M_IN = "cubic-bezier(.2,.9,.3,1)",
   M_POP = window.CSS?.supports?.("transition-timing-function", "linear(0, 1)") ? "linear(" + POP_PTS.join(", ") + ")" : "cubic-bezier(.3,1.4,.5,1)";
 /* the same spring read by hand (Motion 3: a bubble's size is written frame by frame, together with its room): u = 0…1 of its time */
@@ -1150,7 +1166,10 @@ function measureCover(img) {
   const fl = fr.l * BW, ft = fr.t * BH, bw = fr.w * BW, bh = fr.h * BH;
   const nw = img.naturalWidth, nh = img.naturalHeight, reg = coverRegion(img);
   const rt = Math.max(0, reg.top - ft), rb = Math.min(bh, reg.bottom - ft), rh = Math.max(1, rb - rt);
-  const kc = Math.max(bw / nw, bh / nh), k = Math.min(kc, bw / ((z[2] - z[0]) * nw), rh / ((z[3] - z[1]) * nh));
+  /* BUGS 314 (2026-12-26, chosen by Claude, Pavel may change): the story page's photo always fills its frame — shrunk to
+     show its whole safe part, a tall cover on a small phone became a stamp at the top (tonic 88 x 132 px at 320 x 568),
+     cut by the genre line. It is cropped instead, the safe part's middle kept in the middle of what is above the title. */
+  const kc = Math.max(bw / nw, bh / nh), k = reg.pin ? kc : Math.min(kc, bw / ((z[2] - z[0]) * nw), rh / ((z[3] - z[1]) * nh));
   const w = nw * k, h = nh * k, cx = (z[0] + z[2]) / 2, cy = (z[1] + z[3]) / 2;
   const place = (b, s, c, f) => s >= b ? Math.min(0, Math.max(b - s, c - s * f)) : Math.min(Math.max(c - s * f, 0), b - s);
   const x = place(bw, w, bw / 2, cx);
@@ -1583,14 +1602,23 @@ function contList() {
 function contCard(s) { const p = prog(s), k = nextPart(s, p), f = Math.max(.04, Math.min(1, partPct(s, p, k))), multi = s.episodes.length > 1;
   const sub = tr("cont") + (multi ? " · " + tr("part", { n: k + 1 }) : "");
   return `<button class="cont-card" data-cont="${s.id}" role="listitem" aria-label="${esc(sub + ": " + s.title + ", " + Math.round(f * 100) + "%")}"><span class="mini" aria-hidden="true">${cover(s)}</span><span class="cc-w" aria-hidden="true"><small>${esc(sub)}</small><b>${esc(s.title)}</b></span><span class="cc-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="tr" cx="16" cy="16" r="14"/><circle class="fl" cx="16" cy="16" r="14" pathLength="1" style="stroke-dashoffset:${(1 - f).toFixed(3)}"/><path d="M13 10.6v10.8c0 .6.7 1 1.2.6l8-5.4c.5-.3.5-1 0-1.3l-8-5.3c-.5-.4-1.2 0-1.2.6z"/></svg></span></button>`; }
-const contSig = list => list.map(s => { const p = prog(s); return s.id + ":" + p.ep + ":" + p.pos.join(","); }).join("|") + "|" + LANG;
-function contHTML(list = contList()) { return list.length ? `<div class="cont-row${list.length > 1 ? " many" : ""}" data-sig="${esc(contSig(list))}" role="list" aria-label="${esc(tr("cont"))}">${list.map(contCard).join("")}</div>` : ""; }
+/* BUGS 315: the row's shape (which stories, in what order, which part, the language) and its rings are two things. A
+   reading tap changes only the ring of one card: it is set in place (its stroke and its words), the card is never made
+   again. The shape changes rarely (a story started, a part done, a story finished) — then the row is made anew. */
+const contShape = list => list.map(s => s.id + ":" + nextPart(s, prog(s))).join("|") + "|" + LANG;
+const contFrac = s => { const p = prog(s); return Math.max(.04, Math.min(1, partPct(s, p, nextPart(s, p)))); };
+function contHTML(list = contList()) { return list.length ? `<div class="cont-row${list.length > 1 ? " many" : ""}" data-sig="${esc(contShape(list))}" role="list" aria-label="${esc(tr("cont"))}">${list.map(contCard).join("")}</div>` : ""; }
+/* the ring and the spoken words of one card brought up to date where they are */
+function contRings(row, list) {
+  list.forEach(s => { const b = row.querySelector(`[data-cont="${s.id}"]`), fl = b?.querySelector(".fl"); if (!fl) return;
+    const f = contFrac(s), off = (1 - f).toFixed(3); if (fl.style.strokeDashoffset !== off) fl.style.strokeDashoffset = off;
+    const al = b.getAttribute("aria-label").replace(/\d+%$/, Math.round(f * 100) + "%"); if (al !== b.getAttribute("aria-label")) b.setAttribute("aria-label", al); }); }
 /* the row in this home page made true; a row that comes or goes above what is in sight keeps the sight still */
 function syncCont(view) {
   if (!view || view.dataset.pane !== "home") return;
   const chips = view.querySelector(":scope > .chips"); if (!chips) return;
-  const list = contList(), sig = list.length ? contSig(list) : "", old = view.querySelector(":scope > .cont-row");
-  if ((old ? old.dataset.sig : "") === sig) return;
+  const list = contList(), sig = list.length ? contShape(list) : "", old = view.querySelector(":scope > .cont-row");
+  if ((old ? old.dataset.sig : "") === sig) { if (old) contRings(old, list); return; }
   const top = view.scrollTop, y0 = chips.offsetTop;
   old?.remove();
   if (list.length) { const t = document.createElement("template"); t.innerHTML = contHTML(list); const row = t.content.firstElementChild; view.insertBefore(row, chips); wireCont(row); }
@@ -1600,9 +1628,20 @@ function contViews() { const v = app.querySelector(':scope > main.view#view[data
 /* a story page or a chat at rest covers Home: changes made now are never seen happening */
 function homeCovered() { return [...layer.children].some(e => (e.classList.contains("screen") || e.classList.contains("sheet")) && !e._leaving && !e._closing && e.style.visibility !== "hidden"
   && !e.getAnimations().some(a => a.playState === "running")); }
-var CONT_T = 0;
-function contSoon() { if (CONT_T || typeof requestAnimationFrame !== "function") return;
-  CONT_T = requestAnimationFrame(() => { CONT_T = 0; try { if (homeCovered()) contViews().forEach(syncCont); } catch {} }); }
+/* BUGS 315: something on screen still moving (a bubble growing, a draft coming, the chat scrolling by script) — the
+   endless ones ("Tap to continue" breathing, typing dots) do not count */
+const contBusy = () => { try { return document.getAnimations().some(a => a.playState === "running" && a.effect?.getTiming?.().iterations !== Infinity); } catch { return false; } };
+var CONT_T = 0, CONT_DIRTY = false;
+/* a reading step saved: the row under the chat is brought up to date once nothing moves on screen, in an idle moment
+   (BUGS 315: it was made again in the frame after every message, during the bubbles' growth: 132-143 ms frames) */
+function contSoon() { CONT_DIRTY = true; if (CONT_T || typeof setTimeout !== "function") return; CONT_T = setTimeout(contIdle, 160); }
+function contIdle() { CONT_T = 0; if (!CONT_DIRTY) return;
+  if (contBusy() || !homeCovered()) { CONT_T = setTimeout(contIdle, 200); return; }
+  const go = () => { if (!CONT_DIRTY) return; if (contBusy() || !homeCovered()) { if (!CONT_T) CONT_T = setTimeout(contIdle, 200); return; } contFlush(); };
+  window.requestIdleCallback ? requestIdleCallback(go, { timeout: 300 }) : go(); }
+/* now, whatever moves: when the reader leaves the chat (← / swipe / the next story), in the first moment, while the chat
+   still covers Home — so Home never changes in sight */
+function contFlush() { if (!CONT_DIRTY) return; CONT_DIRTY = false; clearTimeout(CONT_T); CONT_T = 0; try { contViews().forEach(syncCont); } catch {} }
 function wireCont(root) {
   root.querySelectorAll("[data-cont]").forEach(b => { if (b._w) return; b._w = true;
     b.addEventListener("pointerdown", () => b.classList.add("pressing")); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, () => b.classList.remove("pressing")));
@@ -1611,6 +1650,7 @@ function wireCont(root) {
 /* after reading: every progress line on the page catches up with what was saved, in place */
 function syncBars(root = document) {
   if (root === document) BARS_V = PROG_V;                          // (every tab in the app, kept ones too, is true as of now)
+  if (root === document) { CONT_DIRTY = false; clearTimeout(CONT_T); CONT_T = 0; }
   (root === document ? contViews() : [root]).forEach(v => v.dataset?.pane === "home" && syncCont(v));
   root.querySelectorAll("[data-id]").forEach(el => {
     const host = el.matches(".tile") ? el : el.querySelector(".thumb, .face");
@@ -1632,7 +1672,8 @@ function tilesHTML(list, f) {
   const calm = uiVar().tiles === "A", g = calm && genre !== "all" ? "" : null;
   return list.map(s => `<button class="tile" id="t-${s.id}" data-id="${s.id}">${cover(s)}<span class="shade"></span>${tileProgress(s)}${s.isNew ? `<span class="new">NEW</span>` : ""}
       ${f.includes(s.id) ? `<span class="fav">${ICON.heartDrawn}</span>` : ""}
-      <div><b>${esc(s.title)}</b><span class="pills">${g ?? `<span class="pill">${GENRES[s.genre]}</span>`}<span class="pill">${readMin(s)}</span>${calm ? ixPill(s).replace('class="pill ix"', 'class="pill ix q"') : ixPill(s)}</span></div></button>`).join("");
+      <div><b>${esc(s.title)}</b>${calm ? `<span class="pills tm"><span class="tm-l">${g ?? GENRES[s.genre] + " · "}${readMin(s)}</span>${ixPill(s).replace('class="pill ix"', 'class="pill ix q"')}</span>`
+        : `<span class="pills">${g ?? `<span class="pill">${GENRES[s.genre]}</span>`}<span class="pill">${readMin(s)}</span>${ixPill(s)}</span>`}</div></button>`).join("");
 }
 /* tap opens; hold toggles favourite, and the tile's heart pops in or shrinks away in place */
 const centre = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
@@ -3485,7 +3526,7 @@ const nextCard = n => `<button class="nexts" id="nexts" data-next="${n.id}" aria
    new page covers them — under it is Home, where ✕ lands */
 function toNextStory(scr, id) {
   const old = liveSheet();
-  scr._leaving = true; scr._stop(); scr.style.pointerEvents = "none";
+  contFlush(); scr._leaving = true; scr._stop(); scr.style.pointerEvents = "none";
   if (old) { (old._hide || []).forEach(e => e.style.visibility = ""); old._wired?.abort(); old.remove(); }
   lastCard = null; preview(id);
   const sh = liveSheet(), gone = () => { if (!scr.isConnected) return; scr.remove(); syncBars(); };
@@ -3526,7 +3567,7 @@ function sheetHTML(s, dry) {
     </div></div>
     <div class="chrome">
       <button class="back rb" id="pv-back" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      <button class="reset" id="pv-reset" aria-label="${multi ? "Tap: start this part over. Hold: start every part over" : "Start over"}">${multi ? '<svg class="hold" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17.5"/></svg>' : ""}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5V5h2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="reset${pr.pos.some(x => x > 0) ? "" : " none"}" id="pv-reset" aria-label="${multi ? "Tap: start this part over. Hold: start every part over" : "Start over"}">${multi ? '<svg class="hold" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17.5"/></svg>' : ""}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5V5h2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="like" id="pv-like" aria-pressed="${liked}" aria-label="Favourite">${ICON.heartDrawn}</button></div>`;
 }
 
@@ -3942,7 +3983,8 @@ function fitStill(sheet) {
   if (cov) { const under = back ? back.offsetTop + back.offsetHeight + (back.offsetParent && back.offsetParent !== sheet ? back.offsetParent.offsetTop : 0) : 50;
     /* #213: nothing is written that is already so — a page that fits as it stands (the usual case) is measured once and left
        alone; every needless write had the phone style and lay the page out again in the tap's frame */
-    const min = Math.max(150, Math.round(sheet.clientHeight * .25), cap ? under + 8 + cap.offsetHeight + 18 : 0) + "px";
+    /* BUGS 314: and never less than 45 % of the page — what does not fit under it scrolls */
+    const min = Math.max(150, Math.round(sheet.clientHeight * .45), cap ? under + 8 + cap.offsetHeight + 18 : 0) + "px";
     if (cov.style.minHeight ? cov.style.minHeight !== min : cov.offsetHeight < parseFloat(min)) cov.style.minHeight = min; }
   if (!desc.classList.contains("open")) {
     /* R11 (2026-12-26, chosen by Claude, Pavel may change): three lines and "more", on every phone (it used to be as many
@@ -4000,7 +4042,10 @@ function wire(sheet, s, fitted) {
       if (sheet._swiping?.()) return setTimeout(run, 120);
       stop();                                                       // a hold begun on the old button ends with it: no reset of its own (2026-11-11)
       sheet._keepSel = sel;                                        // the part selected now stays selected (picked while the water drained too, 2026-11-11)
+      const had = !sheet.querySelector("#pv-reset")?.classList.contains("none");
       sheet.innerHTML = sheetHTML(s); fitCap(sheet, s); wire(sheet, s);
+      { const r = sheet.querySelector("#pv-reset"); if (had && r?.classList.contains("none") && !reduce() && r.animate)   // nothing left to start over: ↺ fades out where it stood
+        r.animate([{ opacity: 1, visibility: "visible" }, { opacity: 0, visibility: "visible" }], { duration: 200, easing: M_IN }); }
       sheet.querySelector(".parts")?.classList.add("still");        // redrawn after a reset: the parts' water just stands, no wave plays (2026-11-09)
       const n = document.createElement("div"); n.className = "note"; n.textContent = msg; n.setAttribute("role", "status");
       sheet.querySelector(".chrome").appendChild(n); if (n.scrollWidth > n.clientWidth + 1) n.classList.add("two");   // too long for one line beside the ✕
@@ -4782,6 +4827,9 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
   /* a part switch replaces the chat in place, in the same frame: nothing blinks, the preview never shows */
   if (scr.animate && !reduce() && !prev && !(UIV.open === "D" && !OPEN_SWIPE && chatCarry(scr)))
     scr.animate([{ transform: OPEN_FROM === "bottom" ? "translateY(100%)" : "translateX(100%)" }, { transform: "none" }], { duration: 340, easing: EASE });
+  /* item 3: the prologue of a chat just opened comes in one piece — opacity 0 → 1 in 0.28 s, nothing slides, no line
+     after line (Pavel dislikes text that comes line by line); reduced motion: simply there */
+  if (!prev && scr.animate && !reduce()) { const it = scr.querySelector(".log .intro"); if (it && it.textContent) it.animate([{ opacity: 0 }, { opacity: 1 }], { duration: INTRO_MS, delay: INTRO_LAG, easing: M_IN, fill: "backwards" }); }
   const log = scr.querySelector("#log"), foot = scr.querySelector("#foot"), status = scr.querySelector("#status");
   if (READ_TAPS >= QUIET_AFTER) foot.classList.add("quiet");          // (R14: learned earlier in this run)
   /* like WhatsApp: when something new appears at the bottom, the conversation glides up to make room
@@ -4819,7 +4867,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
       pill.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b>`;
       pill.onclick = e => { e.stopPropagation(); askT = performance.now(); glideDown(420); };
       scr.querySelector(".chat").appendChild(pill); }
-    let e = log.lastElementChild; while (e && (e.classList.contains("strut") || e.classList.contains("draft"))) e = e.previousElementSibling;
+    let e = log.lastElementChild; while (e && (e.classList.contains("strut") || e.classList.contains("draft") || e.classList.contains("ask-l"))) e = e.previousElementSibling;
     const fresh1 = e && !e.classList.contains("typing") && !e.classList.contains("intro") && !pillSeen.has(e);
     if (fresh1) { pillSeen.add(e); pillN++; }
     const b = pill.querySelector("b"), was = b.textContent; b.textContent = pillN ? (pillN > 99 ? "99+" : pillN) : "";
@@ -4885,6 +4933,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     /* #293: where the chat goes (D: the card) is measured before anything changes — measured after the flying cover was
        taken away and the page hidden, it made the phone style the whole app again in the tap itself */
     const anim = !!scr.animate && !reduce(), home = anim && uiVar().open === "D" ? chatHomeTo(sh) : null;
+    contFlush();                                                   // BUGS 315: the Continue row made true while the chat still covers Home
     scr._leaving = true; scr._stop(); scr.style.pointerEvents = "none";   // on its way out it takes no touches: a card tapped meanwhile opens (2026-11-10)
     if (sh) { sh.style.visibility = "hidden"; sh._leaving = true; }
     const finish = () => { scr.remove(); syncBars(); if (sh?.isConnected) { if (liveSheet()) { (sh._hide || []).forEach(e => { if (e !== liveSheet()?._origin) e.style.visibility = ""; }); sh.remove(); } else { sh.style.visibility = ""; closeSheet(sh, true); } } };   // a new page already open: the old one just goes (its cards shown again, Motion 9)
@@ -5025,7 +5074,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
   const springAt = (t, d, z) => { const w = 2 * Math.PI / d; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
     const a = z * w, wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-a * t) * (Math.cos(wd * t) + a / wd * Math.sin(wd * t)); };
   let adopt = null;                                                  // A: the draft that becomes the sent message
-  const dropDrafts = () => log.querySelectorAll(":scope > .draft:not(.going)").forEach(d => d.remove());
+  const dropDrafts = () => log.querySelectorAll(":scope > .draft:not(.going), :scope > .ask-l:not(.going)").forEach(d => d.remove());
   /* FLIP: the element is shown where it stood (top0) and glides to where it stands now (spring 0.4 s, no bounce past it);
      the function returned moves it again, from wherever it is seen, after a change of the layout */
   const glideTo = (el, top0) => { let raf = 0;
@@ -5084,7 +5133,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
   const joinNow = el => { const a = el._joinAbove; if (a) { el._joinAbove = null; a.classList.add("more"); } };
   const add = m => {
     if (adopt && adopt.isConnected && m.from === ep.right && !m.video && !m.voice && !m.call && !m.deleted) {   // A: the tapped draft becomes this message, where it stands
-      const d = adopt; adopt = null; let above = d.previousElementSibling; while (above && above.classList.contains("draft")) above = above.previousElementSibling;
+      const d = adopt; adopt = null; let above = d.previousElementSibling; while (above && (above.classList.contains("draft") || above.classList.contains("ask-l"))) above = above.previousElementSibling;
       if (d.textContent !== m.text) d.textContent = m.text;
       d.className = "msg me"; d.removeAttribute("role"); d.removeAttribute("tabindex"); delete d.dataset.k; d.onclick = null; d.style.pointerEvents = ""; if (m.from) d.dataset.who = m.from;
       d._ans = !!m.answer; place(d, m, above); room = 0; fromTyping = null; return; }
@@ -5158,7 +5207,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
       const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return Math.abs(ra.top - rb.top) < 1 && Math.abs(ra.left - rb.left) < 1 && a.textContent === b.textContent; })();
     /* back to a choice: the last message before the choice, as it stood (a) and as it stands now (b) */
     let kept = null;
-    if (backN) { const news = [...log.children].filter(e => !e.classList.contains("strut") && !e.classList.contains("draft") && !e.classList.contains("later"));
+    if (backN) { const news = [...log.children].filter(e => !e.classList.contains("strut") && !e.classList.contains("draft") && !e.classList.contains("ask-l") && !e.classList.contains("later"));
       const a = backAt ? backAt.previousElementSibling : null, b = news.at(-1);
       const near = !!(a && b && !a.classList.contains("strut") && seen(oldLog, a));
       const dy = near ? a.getBoundingClientRect().top - b.getBoundingClientRect().top : -REWIND_FAR, box = log.getBoundingClientRect(), reach = Math.abs(dy) + 40;
@@ -5295,8 +5344,12 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
         foot.classList.add("hint", "ans-a"); foot.onclick = () => scr._nudge?.();
         /* (both words stand in the same place, the hidden one only keeps the room: the panel is as tall as the taller — so it
            never grows when "Tap to continue" comes back after the tap: it took two lines in Russian at 320 px, and the chat rode up) */
-        foot.innerHTML = `<span class="cont two"><span>${tr("ask")}</span><span aria-hidden="true">${tr("tap")}</span></span>`;
+        /* item 4 (2026-12-26, chosen by Claude, Pavel may change): "What do you say?" stands ABOVE the drafts, in the
+           conversation, so it is read before the choice (in the panel under them it was read after); same words, same
+           style, and it comes with the first draft (opacity 0.2 s). The panel keeps its room, empty. */
+        foot.innerHTML = `<span class="cont two"><span class="nil" aria-hidden="true">${tr("ask")}</span><span aria-hidden="true">${tr("tap")}</span></span>`;
         const at = log.lastElementChild;
+        const ask = document.createElement("div"); ask.className = "ask-l"; ask.textContent = tr("ask");
         opts = node.choices.map((c, k) => { const d = document.createElement("div"); d.className = "draft opt" + (k ? "" : " lead"); d.dataset.k = k;
           d.setAttribute("role", "button"); d.tabIndex = 0; d.textContent = c.text;
           d.addEventListener("mousedown", e => e.preventDefault());       // a tap does not focus it (focus scrolled the chat to it: a jump)
@@ -5312,16 +5365,18 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
         const alive = () => scr.isConnected && !scr._leaving && !picked && st.i >= ep.messages.length && path.at(-1) === nodeId;
         if (show) setTimeout(() => { if (!alive()) return;
           const end0 = contentEnd();
+          ask.style.visibility = "hidden"; log.appendChild(ask);
           opts.forEach(d => { d.style.visibility = "hidden"; log.appendChild(d); });
           const all = contentEnd() - end0, under = all - (opts[0].offsetTop + opts[0].offsetHeight - end0), off = Math.min(all, Math.max(0, natural() - log.scrollTop));
           glideDown(360);
           const first = off > under ? Math.min(180, Math.max(60, 360 * (1 - Math.cbrt(under / off)))) : 60;
-          opts.forEach((d, k) => setTimeout(() => { if (!d.isConnected) return; d.style.visibility = ""; if (alive()) inflate(d, 1e5); }, first + k * 110));
+          opts.forEach((d, k) => setTimeout(() => { if (!d.isConnected) return; d.style.visibility = ""; if (alive()) inflate(d, 1e5); if (!k) askIn(); }, first + k * 110));
         }, Math.max(120, settled));
-        else { opts.forEach(d => log.appendChild(d)); if (at) log.scrollTop = log.scrollHeight;
+        else { log.appendChild(ask); opts.forEach(d => log.appendChild(d)); if (at) log.scrollTop = log.scrollHeight;
           /* back to a choice (Motion 3): their room stands from the start; they grow in once the conversation has come down */
-          if (backN && footFirst && oldLog && !reduce()) opts.forEach((d, k) => { d.style.visibility = "hidden";
-            setTimeout(() => { if (!d.isConnected) return; d.style.visibility = ""; if (alive()) inflate(d, 1e5); }, REWIND_FAR_LAG + REWIND_MS - 180 + k * 110); }); }
+          if (backN && footFirst && oldLog && !reduce()) { ask.style.visibility = "hidden"; opts.forEach((d, k) => { d.style.visibility = "hidden";
+            setTimeout(() => { if (!d.isConnected) return; d.style.visibility = ""; if (alive()) inflate(d, 1e5); if (!k) askIn(); }, REWIND_FAR_LAG + REWIND_MS - 180 + k * 110); }); } }
+        function askIn() { if (!ask.isConnected) return; ask.style.visibility = ""; if (!reduce()) ask.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: ASK_MS, easing: M_IN, fill: "backwards" }); }
         scr._nudge = () => { if (reduce()) return; opts.forEach((d, k) => d.isConnected && !d.classList.contains("on") && d.animate?.([{ transform: "none" }, { transform: "scale(1.035)", offset: .35 }, { transform: "none" }], { duration: 420, delay: k * 70, easing: "cubic-bezier(.3,.7,.4,1)" })); };
       } else {
         foot.classList.add("pick", "ans-" + V.toLowerCase());
@@ -5354,6 +5409,8 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
         if (V === "A") others.forEach(x => x.animate?.([{ opacity: 1 }, { opacity: 0, transform: "scale(.92)" }], { duration: calm ? 170 : 0, easing: "ease-in", fill: "forwards" }));
         let fl = null;
         if (V === "A") others.forEach(x => x.classList.add("going"));
+        const askL = V === "A" ? log.querySelector(":scope > .ask-l") : null;   // item 4: the label melts with the others (opacity only) and goes with them
+        if (askL) { askL.classList.add("going"); askL.animate?.([{ opacity: +getComputedStyle(askL).opacity }, { opacity: 0 }], { duration: calm ? 170 : 0, easing: "ease-in", fill: "forwards" }); }
         const go = () => {
           if (!scr.isConnected || scr._leaving) { fl?.remove(); return; } // closed meanwhile: nothing is sent (2026-11-11)
           /* #173: from here to the end of this block the chat does not scroll by itself — whatever was still gliding
@@ -5394,8 +5451,8 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
               let fin = false; const filled = () => { if (fin) return; fin = true; b.classList.remove("sent-in"); fill.remove(); };
               if (fa) { fa.onfinish = filled; fa.oncancel = filled; } else filled(); setTimeout(filled, 700);
               b.animate?.([{ scale: .96 }, { scale: 1 }], { duration: 320, easing: M_POP });
-              const slide = glideTo(b, top0); setTimeout(() => { slide(() => others.forEach(x => x.remove())); }, 170); }
-            else others.forEach(x => x.remove());
+              const slide = glideTo(b, top0); setTimeout(() => { slide(() => { others.forEach(x => x.remove()); askL?.remove(); }); }, 170); }
+            else { others.forEach(x => x.remove()); askL?.remove(); }
           } else if (fl) {
             if (!calm || !msg?.classList.contains("me")) fl.remove();
             else { msg.style.opacity = "0"; flyTo(fl, msg); }
@@ -5799,7 +5856,7 @@ function swipeBack(scr) {
     if (!go) { setX(0); depth(base, ms); const sh = sheetOf(); setTimeout(() => { scr._dragged = false; }, 60);   // the next tap reads on
       scr._settling = true; clearTimeout(settleT);
       settleT = setTimeout(() => { scr._settling = false; if (scr._leaving || (x0 != null && locked)) return; if (sh) sh.style.visibility = ""; scr.style.transition = ""; }, ms); return; }   // back or a new swipe meanwhile: the page under stays hidden (2026-11-11)
-    scr._leaving = true; scr._settling = false; clearTimeout(settleT); scr._stop?.(); scr.style.pointerEvents = "none"; setX(W()); depth(0, ms);
+    contFlush(); scr._leaving = true; scr._settling = false; clearTimeout(settleT); scr._stop?.(); scr.style.pointerEvents = "none"; setX(W()); depth(0, ms);
     const under = sheetOf(); if (under) under._leaving = true;         // taken now, not when the chat has gone (2026-11-10)
     setTimeout(() => {
       scr.remove(); syncBars();
