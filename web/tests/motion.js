@@ -80,8 +80,10 @@
 //   ask above    (2026-12-26) answers A: "What do you say?" above the drafts, with the first one; none in the panel
 //   reset mark   (2026-12-26) the story page's start over only with progress
 //   typing grows (chat round 2, R2) "typing…" itself grows into the message: its dots fade inside it over ~0.1 s, the bubble
-//                never stands empty, the words stand still where they will rest; a voice message grows out of the recording
+//                never stands empty once it holds the words (and grows empty ≤ 0.15 s), the words stand still where they will rest; a voice message grows out of the recording
 //                bubble (it was dropped, nothing for 4 frames, and a new bubble popped in at 3x its size)
+//   typing whole (2026-12-26, critic) while "typing…" grows into the message the words are either not there (opacity 0)
+//                or wholly inside the frame: no frame shows cut letters ("send secur|"); they then fade in, never pop
 //   sent guard   (chat round 2, R3/R4 — a guard: the old build passes too) the reader's own message never covers the one above
 //                in any frame; the picked answer (A, B, C; right after a voice message too) never fades below 0.9
 //   receipts     (chat round 2, R7, Design test "Message status") "Delivered" then "Read" under the reader's latest message
@@ -1503,7 +1505,10 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     let e = l.lastElementChild; while (e && (e.classList.contains('strut') || e.classList.contains('tghost'))) e = e.previousElementSibling; if (!e) return null;
     const r = e.getBoundingClientRect(), g = e.querySelector(':scope > .tghost'), w = e.querySelector(':scope > .mt');
     return { typing: e.classList.contains('typing'), me: e.classList.contains('me'), voice: e.classList.contains('voice'), w: r.width * 1, h: r.height, o: +getComputedStyle(e).opacity,
-      g: g ? +getComputedStyle(g).opacity : 0, wo: w ? +getComputedStyle(w).opacity : (e.classList.contains('typing') ? 0 : 1), wy: w ? w.getBoundingClientRect().top : null }; });
+      g: g ? +getComputedStyle(g).opacity : 0, wo: w ? +getComputedStyle(w).opacity : (e.classList.contains('typing') ? 0 : 1), wy: w ? w.getBoundingClientRect().top : null,
+      fits: (() => { if (!w) return true; const q = w.getBoundingClientRect(); return Math.max(r.left - q.left, q.right - r.right, r.top - q.top, q.bottom - r.bottom) <= .5; })(),
+      cut: (() => { if (!w || +getComputedStyle(w).opacity < .005) return 0; const q = w.getBoundingClientRect(); return Math.max(0, r.left - q.left, q.right - r.right, r.top - q.top, q.bottom - r.bottom); })(),   /* how far the words that show stick out of the bubble's frame (cut letters) */
+      wch: w ? (w.textContent || '').trim().slice(0, 18) : '' }; });
   /* one "typing…" → message change in a list of frames: the typing's last frame and the message's first ones */
   const turns = f => { const out = []; for (let k = 1; k < f.length; k++) if (f[k - 1] && f[k] && f[k - 1].typing && !f[k].typing && !f[k].me) out.push({ before: f[k - 1], after: f.slice(k, k + 18) }); return out; };
 
@@ -1515,7 +1520,11 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     tt.forEach(({ before, after }, i) => { const a = after[0];
       if (Math.abs(a.w - before.w) > 3 || Math.abs(a.h - before.h) > 3) bad(name, `message ${i}: its first frame is ${a.w.toFixed(0)}×${a.h.toFixed(0)}, the dots bubble was ${before.w.toFixed(0)}×${before.h.toFixed(0)}`);
       const dots = after.filter(x => x.g > .05).length; if (dots < 2) bad(name, `message ${i}: the dots are gone in one frame (seen fading in ${dots} frame(s))`);
-      const empty = after.slice(0, 12).filter(x => x.g < .05 && x.wo < .1).length; if (empty) bad(name, `message ${i}: the bubble stands empty for ${empty} frame(s) (no dots, no words)`); });
+      /* (typing whole, 2026-12-26: the words wait for the frame to hold all of them, so between the dots' fade and the
+         words the frame may grow empty for a moment — never once it holds the words, and never more than 0.15 s) */
+      const empty = after.slice(0, 18).filter(x => x.g < .05 && x.wo < .1), late = empty.filter(x => x.fits).length;
+      if (late) bad(name, `message ${i}: the bubble stands empty for ${late} frame(s) with room for the words (no dots, no words)`);
+      if (empty.length > 9) bad(name, `message ${i}: the bubble grows empty for ${empty.length} frame(s) (over 0.15 s)`); });
     /* a long message in a full chat: the words do not ride up with the growing top edge */
     await toMsg(t, 'clear-mile', 5); await sleep(3000); await t.p.evaluate(lastBubble); await t.tap(t.W / 2, t.H * .45); await sleep(1300);
     const g = turns(await t.p.evaluate(() => __stop()))[0];
@@ -1533,6 +1542,23 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       if (nothing) bad(name, `voice: for ${nothing} frame(s) there is no bubble at all`);
       if (v.after.filter(x => x.g > .05).length < 2) bad(name, 'voice: the microphone and timer vanish in one frame'); }
     await done(t, name); };
+
+  /* typing whole (2026-12-26, critic): while the frame grows the words are either not there at all or wholly inside it —
+     never "send secur|": no frame shows cut letters (text, a long text, voice; 393 and 320) */
+  tests['typing whole: while "typing…" grows into the message, no frame shows cut letters'] = async () => { const name = 'typing whole';
+    const look = (f, where) => { const tt = turns(f); if (!tt.length) return bad(name, `${where}: no "typing…" → message change`);
+      tt.forEach(({ after }, i) => { const c = after.filter(x => x.cut > .5); if (c.length) bad(name, `${where} message ${i} ("${c[0].wch}…"): the words show cut by the growing frame in ${c.length} frame(s), up to ${Math.max(...c.map(x => x.cut)).toFixed(0)} px`);
+        const on = after.findIndex(x => x.wo > .05), full = after.findIndex(x => x.wo > .98);
+        if (on >= 0 && full >= 0 && full - on < 4) bad(name, `${where} message ${i}: the words pop in (${full - on} frame(s) from first seen to full)`); }); return tt.length; };
+    for (const size of [PHONES.iphone16, SMALL]) { const t = await open({ size }); await toMsg(t, 'nobodys-home', 8); await sleep(3000);
+      await t.p.evaluate(lastBubble); for (let k = 0; k < 9; k++) { await t.tap(t.W / 2, t.H * .45); await sleep(1100); }
+      look(await t.p.evaluate(() => __stop()), `${size.width} nobodys-home`);
+      await toMsg(t, 'clear-mile', 5); await sleep(3000); await t.p.evaluate(lastBubble); await t.tap(t.W / 2, t.H * .45); await sleep(1300);
+      look(await t.p.evaluate(() => __stop()), `${size.width} clear-mile`);
+      const vk = await t.p.evaluate(() => { const e = STORIES.find(x => x.id === 'two-knocks').episodes[0]; return (e.nodes ? e.nodes[e.start].messages : e.messages).findIndex(m => m.voice); });
+      await toMsg(t, 'two-knocks', vk); await sleep(3000); await t.p.evaluate(lastBubble); await t.tap(t.W / 2, t.H * .45); await sleep(12500);
+      look((await t.p.evaluate(() => __stop())), `${size.width} two-knocks voice`);
+      await done(t, name); } };
 
   tests['sent guard: the reader\'s message never covers the one above; the picked answer never fades (A, B, C)'] = async () => { const name = 'sent guard';
     const ov = () => __watch(() => { const l = [...document.querySelectorAll('#layer .screen .log:not(.log-ghost)')].pop(); if (!l) return 0; const ms = [...l.children].filter(e => e.matches('.msg, .typing, .sys') && !e.matches('.draft, .ask-l'));

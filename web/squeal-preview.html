@@ -5105,7 +5105,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
        corner, 0 → 1); the room above it is exactly what it covers (the gap included), so nothing overlaps.
      - "typing…" turning into the message (#210): the bubble's real box widens and grows from the dots' size to the
        message's, from the same corner; the words are laid out at their final width from the start (they never re-wrap)
-       and fade in from 0.03 s to 0.2 s. Before, the dots bubble was stretched unevenly (up to 79 %), words squashed.
+       and fade in (0.12 s) once the frame holds all of them — never cut by its edge. Before, the dots bubble was stretched unevenly (up to 79 %), words squashed.
      Swift: one `withAnimation(.spring(duration: 0.36, bounce: 0.18))` for the frame of the new cell; even `.scaleEffect`
      from the tail corner; for "typing…" → message animate the cell's frame, not a scale. */
   const SPRING = { d: .36, z: .82 };
@@ -5163,11 +5163,11 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
        0.1 s (before: gone in one frame, and the bubble stood empty for ~3 frames until the words came);
      - the words are laid out at their final width AND stand still on the screen where they will rest: the growing frame
        uncovers them. (Before, in a full chat they rode up with the bubble's top edge, 40 px for two lines.) They fade in
-       from 0.03 s to 0.2 s, as before.
+       only once the frame holds all of them (≈ 0.19–0.26 s), over 0.12 s (--m-in), opacity only — never cut letters.
      Same spring as before (0.36 s, ζ 0.82); the messages above move with it (the chat follows the bottom).
      Swift: the cell's frame `.spring(duration: 0.36, bounce: 0.18)` from the dots bubble's size, anchor the tail corner;
      the text in a fixed-width `Text` aligned to the edge that stays still, clipped by the frame; dots `.opacity` 0.1 s. */
-  const TG_FADE = 100;
+  const TG_FADE = 100, WORDS_IN = .12, WORDS_E = bez(.2, .9, .3, 1);   // the words: 0.12 s, --m-in, once the frame holds all of them
   /* what "typing…" showed as it went: a still copy of it (its dots frozen where they were in their wave), for the bubble
      that takes its place; and where it stood */
   const typingSnap = t => { const r = t.getBoundingClientRect(), g = t.cloneNode(true);
@@ -5194,9 +5194,16 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     const st = el.style; Object.assign(st, { boxSizing: "border-box", overflow: "hidden", maxWidth: "none", minWidth: "0", position: "relative" });   // (the 78 % limit is for the words alone: on the whole box it cut the padding off — 278.5 px, then a snap to 306.5) (a voice message's 230 px minimum is its final size, not its start)
     if (g) { Object.assign(g.style, { position: "absolute", left: 0, [S > 0 ? "bottom" : "top"]: 0, width: from.width + "px", height: from.height + "px", margin: 0, background: "none", boxSizing: "border-box", pointerEvents: "none" });
       el.appendChild(g); }
+    const padR = parseFloat(cs.paddingRight), padT = parseFloat(cs.paddingTop), wh = h1 - padT - parseFloat(cs.paddingBottom); let tIn = -1;
     runGrow(el, (x, t) => { x = Math.min(1, x); const h = h0 + (h1 - h0) * x; st.width = (w0 + (w1 - w0) * x).toFixed(2) + "px"; st.height = h.toFixed(2) + "px";   /* (the box never goes past its size: past and back, the bubble's width ended with a sub-pixel snap) */
       const dy = Math.max(0, h - h0 - free) - S; words.style.transform = dy < -.05 ? `translateY(${dy.toFixed(2)}px)` : "";
-      words.style.opacity = Math.max(0, Math.min(1, (t - .03) / .17)).toFixed(3);   // (from 0.03 s to 0.2 s: the dots fade out over the first 0.1 s — the bubble never stands empty)
+      /* the words wait until the frame holds all of them, then fade in whole (0.12 s, --m-in): before, they faded in from
+         0.03 s while the frame was still growing, so for ~10 frames the words showed cut by its edge — "send secur|", a
+         little left-to-right typing of cut letters (critic, 2026-12-26). Their box: padL … w1 − padR across, padT + dy … +
+         wh down; the frame: 0 … width, 0 … h. With this spring that is about 0.19–0.26 s in (wider/taller growths later). */
+      const wNow = w0 + (w1 - w0) * x, inside = wNow >= w1 - padR - .5 && padT + dy >= -.5 && padT + dy + wh <= h + .5;
+      if (tIn < 0 && inside) tIn = t - 1 / 60;                        // (the first frame it fits in already shows a step of the fade)
+      words.style.opacity = tIn < 0 ? "0" : WORDS_E(Math.min(1, (t - tIn) / WORDS_IN)).toFixed(3);
       if (g?.isConnected) { const u = Math.min(1, t * 1000 / TG_FADE); if (u >= 1) g.remove(); else g.style.opacity = (1 - u * u).toFixed(3); } },   // (ease-in, as everything that leaves: the dots and the first words overlap, never both faint; written in the same frame as the size, no animation of its own — in Safari a new one cost the first message 15-20 ms)
       () => { g?.remove(); Object.assign(st, { boxSizing: "", overflow: "", maxWidth: "", minWidth: "", position: "", width: "", height: "" }); if (words.parentNode === el) { el.append(...words.childNodes); words.remove(); } }); };
   /* TEST-VARIANTS (answers, 2026-12-19): the helpers of the three looks */
