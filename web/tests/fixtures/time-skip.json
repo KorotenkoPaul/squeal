@@ -1,0 +1,27 @@
+{
+  "id": "fx-time-skip",
+  "title": "Time Skip (fixture)",
+  "author": "Test fixture",
+  "genre": "thriller",
+  "fear": 3,
+  "description": "A test fixture, not a story of the catalogue: a short chat with three time-skip lines (20 minutes, 3 hours, 2 days). Used by web/tests/motion.js \"time skip\" only.",
+  "parts": [
+    {
+      "prologue": "Lily watches the street from her window. Sam is across town.",
+      "left": "Lily",
+      "right": "Sam",
+      "wallpaper": ["door", "key", "moon", "clock"],
+      "messages": [
+        {"from": "Lily", "text": "there's a car outside again. engine running."},
+        {"from": "Sam", "text": "take a photo of the plate"},
+        {"from": "Lily", "later": "20m"},
+        {"from": "Lily", "text": "it's still there. nobody got out."},
+        {"from": "Sam", "text": "I'm coming over"},
+        {"from": "Sam", "later": "3h"},
+        {"from": "Sam", "text": "Lily, I'm outside. open the door"},
+        {"from": "Lily", "later": "2d"},
+        {"from": "Lily", "text": "they found his car by the lake."}
+      ]
+    }
+  ]
+}

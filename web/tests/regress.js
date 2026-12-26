@@ -4,9 +4,9 @@
 //      node web/tests/regress.js refresh    (only the tests whose name has "refresh")
 //      SQUEAL_HTML=/path/to/old.html node web/tests/regress.js   (another build)
 const { chromium } = require('playwright');
-const { pageUrl, PHONES, SMALL, phone, watch, sleep } = require('./lib');
+const { pageUrl, PHONES, SMALL, phone, watch, sleep, settled } = require('./lib');
 const only = process.argv[2] || '';
-const fails = [], notes = [];
+const fails = [], notes = [], WARM = process.env.WARM !== '0';
 (async () => {
   const b = await chromium.launch(), url = pageUrl(), urlFast = pageUrl({ fast: true });
   const open = async (size = PHONES.iphone16, { ls = {}, throttle = 1, lang = 'en', premium = true, fast = false } = {}) => {
@@ -14,7 +14,7 @@ const fails = [], notes = [];
     const url_ = fast ? urlFast : url;
     await p.goto(url_); await p.evaluate(({ ls, lang, premium }) => { localStorage.clear(); localStorage.setItem('squeal:premium', String(premium)); localStorage.setItem('squeal:lang', JSON.stringify(lang));
       for (const [k, v] of Object.entries(ls)) localStorage.setItem('squeal:' + k, JSON.stringify(v)); }, { ls, lang, premium });
-    await p.goto(url_); await sleep(1500);
+    await p.goto(url_); await sleep(1500); if (throttle > 1) await settled(p);   // (#257: frames are timed on a page at rest, not in the middle of its start-up)
     const cdp = await ctx.newCDPSession(p); if (throttle > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
     const T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
     const tap = async (x, y, hold = 40) => { await T('touchStart', [{ x, y }]); await sleep(hold); await T('touchEnd', []); };
@@ -33,6 +33,7 @@ const fails = [], notes = [];
      changed, and everything else in the test (places, distances, jumps) is judged on every try. */
   const twice = async (name, run) => { const slow = await run(); if (!slow) return; notes.push(`${name}: ${slow} — tried again`);
     const slow2 = await run(); if (slow2) bad(name, `${slow2} (and ${slow} the first time)`); };
+  const timed = fn => fn();
 
   /* ---------- #176: a swipe up while the page is refreshing ---------- */
   /* every frame: where the page's top edge, the first card, the eyes and the finger are */
@@ -250,7 +251,12 @@ const fails = [], notes = [];
   test('end of the story: one calm tap on "Read again" starts over, and wipes nothing until you read on', async () => { const name = 'read again, calm', t = await open(), { p } = t, id = 'the-crossroad';
     await nearEnd(p, id, 2, 1); await sleep(1500); const c = await t.box('.screen .cont'); await t.tap(c.x, c.y); await sleep(4500);
     const a = await t.box('.screen #again');
-    if (Math.abs(a.y - c.y) > .5) bad(name, `"Read again" is ${(a.y - c.y).toFixed(1)} px off the place of "Tap to continue"`);
+    /* (research build R5, 2026-12-26: at the end of the last part the next story's card stands where "Tap to continue" stood
+       — under the reading finger, guarded as "Read again" is — and "Read again" is a quiet word above it) */
+    const nx = await p.evaluate(() => { const b = document.querySelector('.screen #nexts'), a = document.querySelector('.screen #again'); if (!b) return null; const q = b.getBoundingClientRect(); return { l: q.left, r: q.right, t: q.top, b: q.bottom, aB: a.getBoundingClientRect().bottom }; });
+    if (nx) { if (c.x < nx.l || c.x > nx.r || c.y < nx.t || c.y > nx.b) bad(name, `the next story's card is not where "Tap to continue" stood (${JSON.stringify(nx)}, finger at ${c.x.toFixed(0)}, ${c.y.toFixed(0)})`);
+      if (nx.aB > nx.t + .5) bad(name, '"Read again" is not above the next story'); }
+    else if (Math.abs(a.y - c.y) > .5) bad(name, `"Read again" is ${(a.y - c.y).toFixed(1)} px off the place of "Tap to continue"`);
     await t.tap(a.x, a.y); await sleep(1800);
     let st = await state(p, id);
     if (st.again || st.shown > 3) bad(name, 'a calm tap on "Read again" did not start the story over: ' + JSON.stringify(st));
@@ -309,7 +315,8 @@ const fails = [], notes = [];
       await p.evaluate(() => document.getElementById('view').scrollTo(0, 1e6)); await sleep(1500);
       const rows0 = await p.evaluate(() => document.querySelectorAll('.rnd .strip .row').length);
       if (!rows0) bad(name, `${size.width}: the reel's rows are not made ahead of the pull`);
-      if (rows0 > 3 * await p.evaluate(() => STORIES.length)) bad(name, `${size.width}: ${rows0} rows in the reel (3 turns of the list are enough)`);
+      /* Motion 6: a windowed reel — only the two rows the window can show are on the page (it held 225, all painted in the pull's first frame) */
+      if (rows0 > 2) bad(name, `${size.width}: ${rows0} rows in the reel (the window shows two)`);
       await p.evaluate(() => { window.__f = []; let last = performance.now(); const f = t => { window.__f.push(t - last); last = t; if (window.__on) requestAnimationFrame(f); }; window.__on = true; requestAnimationFrame(f); window.__cls = 0; });
       await t.drag(x, t.H - 150, x, t.H - 330, 16, 16, false); await sleep(100);
       const r = await p.evaluate(() => { window.__on = false; const s = document.querySelector('.rnd .slot'); return { f: window.__f.slice(1), cls: window.__cls, top: getComputedStyle(s).top, tr: s.style.transform, on: !!document.querySelector('.rnd.on') }; });
@@ -345,12 +352,15 @@ const fails = [], notes = [];
     if (!ok) return bad(name, 'no voice message found in Two Knocks');
     await sleep(1500);
     const r = await p.evaluate(() => new Promise(done => { const log = document.querySelector('.screen .log'), out = []; const t0 = performance.now(); let seen = null;
-      const f = t => { const v = [...log.querySelectorAll('.msg')].at(-1); if (v && v.children.length && !v.classList.contains('typing')) { if (seen == null) seen = t; out.push([t - seen, Math.min(...[...v.children].map(c => +getComputedStyle(c).opacity))]); }
+      const f = t => { const v = [...log.querySelectorAll('.msg')].at(-1); if (v && v.children.length && !v.classList.contains('typing')) { if (seen == null) seen = t; const w = v.querySelector(':scope > .mt'), a = v.getBoundingClientRect(), q = w?.getBoundingClientRect();
+          out.push([t - seen, Math.max(...[...v.children].map(c => +getComputedStyle(c).opacity)), !q || Math.max(a.left - q.left, q.right - a.right, a.top - q.top, q.bottom - a.bottom) <= .5]); }   /* (chat round 2: what is seen in it — the recording bubble's mic fading out, or the voice message's own parts fading in) */
         if (t - t0 < 16000 && !(seen && t - seen > 400)) requestAnimationFrame(f); else done(out); }; requestAnimationFrame(f); log.click(); }));
-    const empty = r.filter(([ms, o]) => ms > 20 && o < .05).length;
+    /* (BUGS 323 + typefix 2: the parts wait until the growing frame holds all of them — never cut — and the mic and
+       timer stay until they come, then cross-fade: no frame shows neither) */
+    const em = r.filter(([ms, o]) => ms > 20 && o < .05), empty = em.length;
     if (!r.length) bad(name, 'the voice message never came');
-    if (empty > 1) bad(name, `the bubble stood empty for ${empty} frames after its first`);
-    notes.push(`${name}: empty for ${empty} frames after the first`);
+    if (empty) bad(name, `the bubble stood empty (no mic, no parts) for ${empty} frame(s) while it grew`);
+    notes.push(`${name}: empty for ${empty} frames while growing`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
 
   /* ---------- #179: the menu ---------- */
@@ -416,33 +426,71 @@ const fails = [], notes = [];
     const t = await open(PHONES.iphone16, { throttle: 4 }), { p } = t; let slow = null;
     await p.evaluate(() => document.getElementById('tab-fav').click()); await sleep(1200);
     await p.evaluate(() => { window.__cls = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift' }); });
-    const f = await p.evaluate(FRAMES, ["document.getElementById('tab-home').click()", 2600]);
+    /* #262: the cards below the screen sleep while the tab is away and are woken a few at a time after the fade (the phone
+       used to wake two screens of them in the frame after the tap); every card in sight is awake at once */
+    const f = await timed(() => p.evaluate(FRAMES, ["document.getElementById('tab-home').click(); window.__sl = [...document.querySelectorAll('#grid .tile')].map(t => [t.style.contentVisibility === 'hidden', t.getBoundingClientRect().top < innerHeight])", 2600]));
+    const sl = await p.evaluate(() => ({ asleep: __sl.filter(x => x[0]).length, seenAsleep: __sl.filter(x => x[0] && x[1]).length, below: __sl.filter(x => !x[1]).length, still: document.querySelectorAll('#grid .tile[style*="content-visibility"]').length }));
+    if (sl.seenAsleep) bad(name, `${sl.seenAsleep} cards in sight are still asleep in the tap's frame`);
+    if (sl.asleep < sl.below - 2) bad(name, `only ${sl.asleep} of the ${sl.below} cards below the screen sleep when the tab comes back (the phone wakes the nearest in the next frame)`);
+    if (sl.still) bad(name, `${sl.still} cards are still asleep 2.6 s after the tab came back`);
     const r = await p.evaluate(() => { const want = STORIES.filter(s => genre === 'all' || s.genre === genre).map(s => s.id);
       return { ids: [...document.querySelectorAll('#grid .tile')].map(t => t.dataset.id).join(), want: want.join(), n: want.length, cls: window.__cls,
         rows: document.querySelectorAll('.rnd .strip .row').length, hint: document.getElementById('pull-hint').getBoundingClientRect().top > innerHeight }; });
     if (r.ids !== r.want) bad(name, `the cards are not all there in order after 2.6 s (${r.ids.split(',').length} of ${r.n})`);
-    if (r.rows !== 3 * r.n) bad(name, `the reel has ${r.rows} rows, not ${3 * r.n}`);
+    if (r.rows !== 2) bad(name, `the reel has ${r.rows} rows on the page, not the window's 2 (Motion 6)`);
     if (r.cls > .001) bad(name, `layout shift ${r.cls.toFixed(3)}`);
     const first = f[0], later = Math.max(...f.slice(1));
     /* (#212: was 67–83 ms with 43 stories; the reel's rows, made in one piece, took a 50–67 ms frame about a second later) */
     if (first > 58) slow = `the tap's frame ${first.toFixed(0)} ms`; else if (later > 40) slow = `a frame of ${later.toFixed(0)} ms after the tap`;
     notes.push(`${name}: the tap's frame ${first.toFixed(0)} ms, longest after it ${later.toFixed(0)} ms, ${r.n} cards (CPU 4x slower)`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return slow; }));
+  /* #262: a kept Stories tab touched or scrolled before its sleeping cards are woken: all of them wake at once */
+  test('tab home, scrolled at once: every card is awake', async () => { const name = 'tab home, scrolled at once';
+    const t = await open(PHONES.iphone16), { p } = t;
+    await p.evaluate(() => document.getElementById('tab-fav').click()); await sleep(1200);
+    await p.evaluate(() => document.getElementById('tab-home').click());
+    const n0 = await p.evaluate(() => document.querySelectorAll('#grid .tile[style*="content-visibility"]').length);
+    await t.drag(t.W / 2, t.H - 200, t.W / 2, 200, 6, 16); await sleep(60);
+    const r = await p.evaluate(() => { const v = document.getElementById('view'); return { asleep: document.querySelectorAll('#grid .tile[style*="content-visibility"]').length, y: v.scrollTop,
+      empty: [...document.querySelectorAll('#grid .tile')].filter(x => { const q = x.getBoundingClientRect(); return q.bottom > 0 && q.top < innerHeight && !x.querySelector('b')?.getBoundingClientRect().height; }).length }; });
+    if (!n0) bad(name, 'no card was asleep when the tab came back — nothing was tested');
+    if (r.asleep) bad(name, `${r.asleep} cards are still asleep after the page was scrolled`);
+    if (r.empty) bad(name, `${r.empty} cards in sight show nothing after the scroll`);
+    if (r.y < 100) bad(name, `the page did not scroll (${r.y} px)`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
+  /* #262: the home page left alone. The slider's time line was written 60 times a second in hundredths of a pixel, and
+     every frame the page was laid out and repainted for it (186 layouts in 3 s; with the CPU 4x slower the page at rest
+     kept the phone busy 60 % of the time). Written a screen pixel at a time: 50. */
+  test('home at rest: the page is not laid out every frame', async () => { const name = 'home at rest';
+    const t = await open(PHONES.iphone16, { throttle: 4 }), { p, cdp } = t; await cdp.send('Performance.enable'); await sleep(800);
+    const met = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value]));
+    const w0 = await p.evaluate(() => parseFloat(document.querySelector('.dots .worm b').style.width) || 0), m0 = await met(); await sleep(3000); const m1 = await met();
+    const w = await p.evaluate(() => ({ w: document.querySelector('.dots .worm b').style.width, dpr: devicePixelRatio }));
+    const lay = m1.LayoutCount - m0.LayoutCount, busy = (m1.TaskDuration - m0.TaskDuration) * 1000;
+    if (lay > 100) bad(name, `${lay} layouts in 3 s with nothing happening (the slider's line alone needs about 35)`);
+    if (Math.abs(parseFloat(w.w) * w.dpr - Math.round(parseFloat(w.w) * w.dpr)) > .01) bad(name, `the slider's line is ${w.w} wide — not whole screen pixels`);
+    if (parseFloat(w.w) === w0) bad(name, `the slider's line does not move (${w.w} for 3 s)`);
+    notes.push(`${name}: ${lay} layouts in 3 s, the phone busy ${busy.toFixed(0)} ms of 3000 (CPU 4x slower)`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
   /* #213: a story page comes up in one frame of at most 33 ms */
   test('page up: the story page grows in frames of 33 ms at most (CPU 4x slower)', () => twice('page up', async () => { const name = 'page up';
     const t = await open(PHONES.iphone16, { throttle: 4 }), { p } = t;
-    const f = await p.evaluate(FRAMES, ["preview('nobodys-home')", 1200]), max = Math.max(...f);
+    const f = await timed(() => p.evaluate(FRAMES, ["preview('nobodys-home')", 1200])), max = Math.max(...f);
     notes.push(`${name}: longest frame ${max.toFixed(0)} ms (CPU 4x slower)`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return max > 40 ? `a frame of ${max.toFixed(0)} ms (was 50)` : null; }));
   /* #214: a long conversation read before (Under the Wrong Hands, 150 of 156 read): the frame it opens in, and the messages far
      above added in the frames after it without anything on the screen moving */
   test('long chat opens: its end first, the rest added above without a move (CPU 4x slower)', () => twice('long chat', async () => { const name = 'long chat';
     const t = await open(PHONES.iphone16, { throttle: 4, ls: { 'p:under-wrong-hands': { ep: 0, pos: [150] } } }), { p } = t;
-    const r = await p.evaluate(() => new Promise(done => { const f = [], ys = []; let last = 0, t0 = 0, log, el;
+    const r = await timed(() => p.evaluate(() => new Promise(done => { const f = [], ys = []; let last = 0, t0 = 0, log, el, made = 0;
       const tick = t => { f.push(t - last); last = t; ys.push(el.getBoundingClientRect().top); if (t - t0 < 1500) requestAnimationFrame(tick);
-        else done({ f, ys, later: log.querySelectorAll('.later').length, n: log.querySelectorAll('.msg, .sys').length, bottom: log.scrollHeight - log.clientHeight - log.scrollTop }); };
-      requestAnimationFrame(t => { last = t0 = t; openStory('under-wrong-hands', 0); log = document.getElementById('log'); el = log.lastElementChild; requestAnimationFrame(tick); }); }));
+        else done({ f, ys, made, runs: [...log.querySelectorAll('.msg')].filter((x, k, a) => { const up = a[k - 1], same = !!up && up._run != null && up._run === x._run && up.nextElementSibling === x;
+            return same !== x.classList.contains('joined') || (same && !up.classList.contains('more')) || (!same && !x.classList.contains('lead') && up); }).length, later: log.querySelectorAll('.later').length, n: log.querySelectorAll('.msg, .sys').length, bottom: log.scrollHeight - log.clientHeight - log.scrollTop }); };
+      requestAnimationFrame(t => { last = t0 = t; openStory('under-wrong-hands', 0); log = document.getElementById('log'); el = log.lastElementChild; made = log.querySelectorAll('.msg, .sys').length; requestAnimationFrame(tick); }); })));
     const drift = Math.max(...r.ys) - Math.min(...r.ys), first = r.f[0], later = Math.max(...r.f.slice(1));
+    /* #260: the messages far above the screen are not even made in the frame the chat opens in (all 150 were) */
+    if (r.made > 45) bad(name, `${r.made} messages are made in the frame the chat opens in (two screens of them are enough)`);
+    if (r.runs) bad(name, `${r.runs} bubbles do not join the one above as they should (same sender in a row: one run)`);
     if (r.later || r.n < 150) bad(name, `not every message read is there after 1.5 s (${r.n}, ${r.later} still to come)`);
     if (drift > 1.01) bad(name, `the last message moved ${drift.toFixed(1)} px while the ones above it came in`);
     if (r.bottom > 2) bad(name, `the conversation is not at its end (${r.bottom.toFixed(0)} px short)`);
@@ -486,6 +534,31 @@ const fails = [], notes = [];
       }
       t.errs.forEach(e => bad(name, e)); await t.ctx.close(); } });
 
+  /* #253 (the critic's longread.js, Chrome 320 px, Tell the Bees, the phone turned at tap 60: "at tap 100, with two answers,
+     the chat is 46-60 px above its end"). Not a place the chat stays in: it is the chat's own glide while the two answers
+     take their place (#250) — the test looked 0.9 s after a tap, in the middle of it; the turn only shifted its taps so
+     that tap 100 fell there. Held here: with the phone turned before, and without, the answers come in the same way — the
+     chat is at its end 0.6 s after they appear and stays there, the last answer above the panel. */
+  test('turned phone, then answers: the chat glides to its end as the answers come in, turned or not (320 px)', async () => { const name = 'turned phone, then answers', took = [];
+    for (const turn of [true, false]) { const t = await open(SMALL), { p } = t;
+      await p.evaluate(() => { const s = STORIES.find(x => x.id === 'tell-the-bees'), e = s.episodes[0];
+        localStorage.setItem('squeal:p:tell-the-bees', JSON.stringify({ ep: 0, pos: [e.nodes[e.start].messages.length - 1], path: [e.start], v: s.v })); openStory('tell-the-bees', 0); }); await sleep(1500);
+      if (turn) { await p.setViewportSize({ width: SMALL.height, height: SMALL.width }); await sleep(500); await p.setViewportSize(SMALL); await sleep(500); }
+      await p.evaluate(() => { window.__g = []; const scr = [...document.querySelectorAll('#layer .screen')].pop(), log = scr.querySelector('.log:not(.log-ghost)'); let t0 = 0;
+        const f = t => { const n = scr.querySelectorAll('.opt').length; if (n && !t0) t0 = t; if (t0) __g.push([Math.round(t - t0), Math.round(log.scrollHeight - log.clientHeight - log.scrollTop)]);
+          if (!t0 || t - t0 < 1500) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+      await t.tap(t.W / 2, t.H * .45); await sleep(4500);
+      const r = await p.evaluate(() => { const scr = [...document.querySelectorAll('#layer .screen')].pop(), log = scr.querySelector('.log:not(.log-ghost)'), foot = scr.querySelector('.foot'), o = [...scr.querySelectorAll('.opt')];
+        return { g: __g, opts: o.length, under: o.length ? Math.round(o[o.length - 1].getBoundingClientRect().bottom - (foot ? foot.getBoundingClientRect().top : innerHeight)) : null, strut: log.querySelector(':scope > .strut')?.offsetHeight || 0 }; });
+      const where = turn ? 'turned' : 'not turned';
+      if (r.opts < 2 || !r.g.length) { bad(name, `${where}: the answers did not come (${r.opts})`); await t.ctx.close(); continue; }
+      const late = r.g.filter(x => x[0] > 600 && x[1] > 2), settle = (r.g.filter(x => x[1] > 2).pop() || [0])[0];
+      if (late.length) bad(name, `${where}: ${late[0][1]} px from its end ${late[0][0]} ms after the answers appeared (and ${late[late.length - 1][1]} px at ${late[late.length - 1][0]} ms)`);
+      if (r.under > 0) bad(name, `${where}: the last answer is ${r.under} px under the panel`);
+      took.push(settle); notes.push(`${name}: ${where} — at its end ${settle} ms after the answers appear (from ${Math.max(...r.g.map(x => x[1]))} px), last answer ${-r.under} px above the panel`);
+      t.errs.forEach(e => bad(name, e)); await t.ctx.close(); }
+    if (took.length === 2 && Math.abs(took[0] - took[1]) > 200) bad(name, `turned, the chat reaches its end in ${took[0]} ms; not turned, in ${took[1]} ms`); });
+
   /* #242: the Menu's languages — calm taps 0.76 s apart always land (4 of 8 were lost); a double tap still picks nothing */
   test('menu languages: calm taps 0.76 s apart always work, a double tap picks nothing', async () => { const name = 'menu languages';
     const t = await open(PHONES.iphone16), { p } = t;
@@ -511,13 +584,144 @@ const fails = [], notes = [];
     const ru = await p.evaluate(() => { const st = []; document.fonts.forEach(f => { if (/U\+400-45F/i.test(f.unicodeRange)) st.push(f.status); }); return st; });
     if (ru.length && ru.some(x => x === 'unloaded')) bad(name, `4 s after start the Russian letters are not asked for yet (${ru.join(',')})`);
     await p.evaluate(() => { document.getElementById('view')._mark = 1; document.getElementById('tab-menu').click(); }); await sleep(1500);
-    const f = await p.evaluate(FRAMES, ["document.getElementById('tab-home').click()", 900]);
+    const f = await timed(() => p.evaluate(FRAMES, ["document.getElementById('tab-home').click()", 900]));
     const same = await p.evaluate(() => document.getElementById('view')._mark === 1);
     if (!same) bad(name, 'the home page was built anew after the first Menu (not kept)');
     const first = f[0], later = Math.max(...f.slice(1));
     notes.push(`${name}: Stories after the first Menu — the tap's frame ${first.toFixed(0)} ms, longest after it ${later.toFixed(0)} ms (CPU 4x slower)`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); return first > 50 || later > 50 ? `a frame of ${Math.max(first, later).toFixed(0)} ms (was 75-84)` : null; }));
 
+  /* #259: the first visit to Search on a large iPhone (430 px), CPU 4x slower — 67–100 ms frames. In the tap's frame only
+     the rows that can be on the screen are made (the rest in the next frames, in order, nothing moving), every cover is
+     measured once (was twice). The frame itself is timed too, but this machine's own noise is ±30 ms there, so its limit
+     is loose (100 ms twice in a row fails); the layouts and restylings of the first two frames are only noted. */
+  test('first Search: only the rows on screen in the tap\'s frame, covers measured once (430 px, CPU 4x slower)', () => twice('first search', async () => { const name = 'first search';
+    const t = await open({ width: 430, height: 932 }, { throttle: 4 }), { p, cdp } = t; await cdp.send('Performance.enable');
+    await p.evaluate(() => { window.__m = new Map(); const was = window.measureCover; window.measureCover = im => { if (im.closest('#results')) __m.set(im, (__m.get(im) || 0) + 1); return was(im); };
+      window.__cls = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift' }); });
+    const counts = async () => { const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value])); return [m.LayoutCount, m.RecalcStyleCount]; };
+    const c0 = await counts();
+    /* the tap, and what stands on the page when its frame is drawn */
+    const at = await p.evaluate(() => new Promise(done => requestAnimationFrame(() => { document.getElementById('tab-search').click();
+      const rows = () => [...document.querySelectorAll('#results .item')], n0 = rows().length;
+      requestAnimationFrame(() => { const r = rows(); done({ n0, n1: r.length, shown: r.filter(x => x.getBoundingClientRect().top < innerHeight).length, top: r[0]?.getBoundingClientRect().top, bottom: document.getElementById('results').getBoundingClientRect().bottom }); }); })));
+    const c1 = await counts(); await sleep(900);
+    const end = await p.evaluate(() => { const r = [...document.querySelectorAll('#results .item')]; return { ids: r.map(x => x.dataset.id).join(), want: STORIES.filter(s => fearOf(s) === fearLevel).map(s => s.id).join(),
+      top: r[0]?.getBoundingClientRect().top, cls: window.__cls, twice: [...__m.values()].filter(n => n > 1).length, never: r.filter(x => { const im = x.querySelector('img.cover[data-safe]'); return im && im.complete && im.naturalWidth && !im._put; }).length,
+      minH: document.querySelector('#results .list').style.minHeight, area: document.getElementById('results').clientHeight - 24 + 1 }; });
+    const all = end.want.split(',').length;
+    if (at.n0 >= all) bad(name, `all ${all} rows of the list are made in the tap's frame (${at.shown} can be seen)`);
+    else if (at.n0 < at.shown || at.n0 > at.shown + 4) bad(name, `${at.n0} rows made in the tap's frame, ${at.shown} are on the screen`);
+    if (end.ids !== end.want) bad(name, `0.9 s later the list is not whole and in order (${end.ids.split(',').length} of ${all} rows)`);
+    if (Math.abs(end.top - at.top) > .5 || end.cls > .001) bad(name, `the list moved while its rows were added (first row ${at.top} → ${end.top}, layout shift ${end.cls.toFixed(3)})`);
+    if (end.twice) bad(name, `${end.twice} covers were measured more than once`);
+    if (end.never) bad(name, `${end.never} covers were never placed`);
+    if (end.minHeight !== undefined || end.minH !== end.area + 'px') bad(name, `the list's springy height is ${end.minH || 'not set'}, the area is ${end.area}px`);
+    const lay = c1[0] - c0[0], sty = c1[1] - c0[1];
+    await t.ctx.close();
+    /* the frame itself, on a fresh page */
+    const u = await open({ width: 430, height: 932 }, { throttle: 4 });
+    const f = await timed(() => u.p.evaluate(FRAMES, ["document.getElementById('tab-search').click()", 900]));
+    notes.push(`${name}: the tap's frame ${f[0].toFixed(0)} ms, longest after it ${Math.max(...f.slice(1)).toFixed(0)} ms; ${at.n0} of ${all} rows in it; ${lay} layouts, ${sty} restylings in the first two frames (CPU 4x slower)`);
+    u.errs.forEach(e => bad(name, e)); t.errs.forEach(e => bad(name, e)); await u.ctx.close();
+    return f[0] > 92 ? `the tap's frame ${f[0].toFixed(0)} ms` : Math.max(...f.slice(1)) > 58 ? `a frame of ${Math.max(...f.slice(1)).toFixed(0)} ms after the tap` : null; }));
+
+  /* #258 (#252): only the language the app speaks is held in memory. All 75 stories in all 5 languages used to be live
+     objects (8 MB after a full clean-up; now under 4), and the browser's own full clean-up of memory — it comes a few
+     seconds after the start, in the middle of whatever the reader is doing — took a frame of 100-130 ms with the CPU 4x
+     slower. Changing the language must still work everywhere: the stories, the favourites, what was read, the search by
+     the English title — and the language left behind is let go. (The limit is for today's 75 stories: about 1.2 MB of
+     text a language. Many more stories — raise it.) */
+  test('one language in memory: the others are read only when picked, and let go after', async () => { const name = 'one language in memory';
+    const t = await open(PHONES.iphone16, { ls: { favs: ['two-knocks'], 'p:nobodys-home': { ep: 0, pos: [20, 0, 0] } } }), { p, cdp } = t;
+    await cdp.send('HeapProfiler.enable'); await cdp.send('Performance.enable');
+    const heap = async () => { await cdp.send('HeapProfiler.collectGarbage'); return (await cdp.send('Performance.getMetrics')).metrics.find(x => x.name === 'JSHeapUsedSize').value / 1048576; };
+    const state = () => p.evaluate(() => ({ lang: LANG, n: STORIES.length, ids: STORIES.map(s => s.id).join(), title: STORIES.find(s => s.id === 'nobodys-home').description,
+      pos: prog(STORIES.find(s => s.id === 'nobodys-home')).pos[0], fav: favs().join(), found: searchStories('Two Knocks').map(s => s.id)[0], langs: Object.keys(STORIES_ALL).join() }));
+    const pick = async L => { await t.tapSel('[data-m="lang"]'); await sleep(760); await t.tapSel(`[data-m="l:${L}"]`); await sleep(760); await t.tapSel('#m-back'); await sleep(700); };
+    const en = await state(), h0 = await heap();
+    if (h0 > 5.5) bad(name, `${h0.toFixed(1)} MB of live objects after a full clean-up (one language is under 4; all five were 8)`);
+    if (en.langs !== 'en,de,fr,es,ru') bad(name, `the languages in the page: ${en.langs}`);
+    await t.tapSel('#tab-menu'); await sleep(700);
+    for (const L of ['de', 'ru']) { await pick(L); const s = await state();
+      if (s.lang !== L) { bad(name, `${L}: the language is ${s.lang}`); continue; }
+      if (s.n !== en.n || s.ids !== en.ids) bad(name, `${L}: ${s.n} stories, or not in the English order (English: ${en.n})`);
+      if (s.title === en.title) bad(name, `${L}: the story's description is still the English one`);
+      if (s.pos !== 20) bad(name, `${L}: the place in the story is lost (${s.pos}, was 20)`);
+      if (s.fav !== 'two-knocks') bad(name, `${L}: favourites are ${s.fav}`);
+      if (s.found !== 'two-knocks') bad(name, `${L}: the search by the English title found ${s.found}`);
+      await t.tapSel('#tab-fav'); await sleep(600);
+      const shown = await p.evaluate(() => { const el = document.querySelector('#view [data-id="two-knocks"]'); return el ? el.textContent.includes(STORIES.find(s => s.id === 'two-knocks').title) : null; });
+      if (!shown) bad(name, `${L}: Favourites ${shown === null ? 'does not show the story' : 'shows it under another language\'s title'}`);
+      await t.tapSel('#tab-home'); await sleep(600);
+      const tiles = await p.evaluate(() => { const el = document.querySelector('#grid .tile'), s = STORIES.find(x => x.id === el.dataset.id); return el.textContent.includes(s.title); });
+      if (!tiles) bad(name, `${L}: the first card on Stories has another language's title`);
+      await t.tapSel('#tab-menu'); await sleep(700); }
+    await pick('en'); await t.tapSel('#tab-home'); await sleep(600); const back = await state(), h1 = await heap();
+    if (back.title !== en.title || back.ids !== en.ids || back.pos !== 20) bad(name, 'back in English: the stories are not the ones it started with');
+    if (h1 > h0 + 1.2) bad(name, `after German, Russian and English again ${h1.toFixed(1)} MB are held (${h0.toFixed(1)} at the start): a language left behind is not let go`);
+    t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
+
+  /* #313 (2026-12-26, Pavel on the published page): the host's `img { max-width: 100% }` squeezed every cover placed wider
+     than its frame into a strip at the frame's left ("the picture sits in a corner"). Every story's page, at 393 and 320:
+     the cover is drawn at the size it was given and its photo (or, when the photo is shrunk to show its safe part, the
+     blurred backdrop with the photo across the width's middle) covers the whole cover box; and every cover on Home is
+     drawn as wide as it was placed. */
+  test('cover fills: every story page and Home tile, with the host image rule', async () => { const name = 'cover fills';
+    for (const size of [PHONES.iphone16, SMALL]) { const t = await open(size);
+      const home = await t.p.evaluate(async () => { document.getElementById('view').scrollTo(0, 1e5); await new Promise(r => setTimeout(r, 1500));
+        return [...document.querySelectorAll('img.cover')].filter(i => i.style.width && i.getBoundingClientRect().width > 0 && Math.abs(parseFloat(i.style.width) - i.getBoundingClientRect().width) > 2)
+          .map(i => `${i.parentElement.dataset.id || i.parentElement.className}: ${Math.round(i.getBoundingClientRect().width)} of ${Math.round(parseFloat(i.style.width))} px`); });
+      if (home.length) bad(name, `${size.width}px Home: ${home.length} covers drawn narrower than placed (${home.slice(0, 4).join('; ')})`);
+      const ids = await t.p.evaluate(() => STORIES.filter(s => s.cover).map(s => s.id)), wrong = [];
+      for (const id of ids) {
+        const m = await t.p.evaluate(async id => { preview(id); await new Promise(r => setTimeout(r, 450));
+          const sh = liveSheet(), box = sh?.querySelector('.pv-cover'), im = box?.querySelector('img.cover'); if (!im) return 'no page or cover';
+          if (!im.naturalWidth) await new Promise(r => im.addEventListener('load', r, { once: true }));
+          await new Promise(r => setTimeout(r, 120));
+          const B = box.getBoundingClientRect(), I = im.getBoundingClientRect(), bg = box.querySelector('img.cover-bg:not([hidden])'), G = bg?.getBoundingClientRect();
+          const covers = R => R && R.left <= B.left + 1 && R.top <= B.top + 1 && R.right >= B.right - 1 && R.bottom >= B.bottom - 1;
+          const out = !im.style.width ? 'never placed' : Math.abs(I.width - parseFloat(im.style.width)) > 2 ? `drawn ${Math.round(I.width)} px wide, placed ${Math.round(parseFloat(im.style.width))}`
+            : covers(I) ? '' : !covers(G) ? `photo ${[I.left, I.top, I.width, I.height].map(Math.round)} leaves the box ${[B.width, B.height].map(Math.round)} bare`
+            : I.left > B.left + B.width / 2 || I.right < B.left + B.width / 2 ? 'the shrunk photo is off the middle' : '';
+          closeSheet(sh, true); for (const s of document.querySelectorAll('#layer > .sheet')) s.remove(); return out; }, id);
+        if (m) wrong.push(`${id} (${m})`); }
+      if (wrong.length) bad(name, `${size.width}px story page: ${wrong.length} of ${ids.length} covers wrong — ${wrong.slice(0, 5).join('; ')}`);
+      t.errs.forEach(e => bad(name, e)); await t.ctx.close(); } });
+
+  /* #314 (2026-12-26, critic at 320 x 568): a tall cover on a small phone was shrunk to show its whole safe part — a stamp
+     at the top of the page (tonic 88 x 132 px), cut by the genre line. Every story page, 5 languages, 320 / 375 / 430:
+     the photo box is at least 45 % of the page, the photo fills it (cropped, never shrunk), the safe part's middle is in
+     sight, the description is 3 lines at most and ends in "more" when cut, and Read is on the screen. */
+  test('cover 45: every story page, 5 languages, 320/375/430 — the photo fills at least 45 % of the page', async () => { const name = 'cover 45';
+    for (const [w, h] of [[320, 568], [375, 667], [430, 932]]) { const ctx = await phone(b, { width: w, height: h }, { reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = watch(p);
+      await p.goto(urlFast); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('squeal:premium', 'true'); localStorage.setItem('squeal:lang', '"en"'); }); await p.goto(urlFast); await sleep(1500);
+      for (const L of ['en', 'de', 'fr', 'es', 'ru']) { await p.evaluate(L => setLang(L), L); await sleep(900);
+        const out = await p.evaluate(async () => { const out = [];
+          for (const s of STORIES.filter(s => s.cover)) { preview(s.id); await new Promise(r => setTimeout(r, 60));
+            const sh = liveSheet(), box = sh?.querySelector('.pv-cover'), im = box?.querySelector('img.cover'); if (!im) { out.push(s.id + ': no cover'); continue; }
+            if (!im.naturalWidth) await new Promise(r => im.addEventListener('load', r, { once: true }));
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); await new Promise(r => setTimeout(r, 30));
+            const B = box.getBoundingClientRect(), I = im.getBoundingClientRect(), H = sh.getBoundingClientRect().height, d = sh.querySelector('.desc'), lh = parseFloat(getComputedStyle(d).lineHeight);
+            const drawn = Math.min(B.bottom, I.bottom) - Math.max(B.top, I.top), z = im.dataset.safe.split(',').map(Number), zl = I.left + z[0] * I.width, zr = I.left + z[2] * I.width, m = [];
+            if (B.height < H * .45 - .5 || drawn < H * .45 - .5) m.push(`photo ${Math.round(drawn)} of ${Math.round(H)} px (${(drawn / H * 100).toFixed(0)} %)`);
+            if (!(I.left <= B.left + 1 && I.top <= B.top + 1 && I.right >= B.right - 1 && I.bottom >= B.bottom - 1)) m.push(`photo ${[I.left, I.top, I.width, I.height].map(Math.round)} does not fill its box ${[B.width, B.height].map(Math.round)}`);
+            if (zr < B.left + B.width / 2 || zl > B.left + B.width / 2) m.push('the safe part is off the middle');
+            if (Math.round(d.clientHeight / lh) > 3) m.push(Math.round(d.clientHeight / lh) + ' lines of description');
+            if (d.scrollHeight > d.clientHeight + 1 && sh.querySelector('#pv-more').hidden) m.push('description cut without "more"');
+            if (sh.querySelector('#pv-read').getBoundingClientRect().bottom > innerHeight + .5) m.push('Read below the screen');
+            if (m.length) out.push(s.id + ': ' + m.join(', '));
+            closeSheet(sh, true); for (const x of document.querySelectorAll('#layer > .sheet')) x.remove(); }
+          return out; });
+        if (out.length) bad(name, `${w} ${L}: ${out.length} of 75 pages wrong — ${out.slice(0, 4).join('; ')}`); }
+      errs.forEach(e => bad(name, e)); await ctx.close(); } });
+
+  /* #257: the browser itself is warmed first. The first page of a browser just started is slower whatever it shows (its
+     drawing and picture-decoding helpers are started with it): run alone, a frame test got exactly that page, and its
+     frames were 50–67 ms where the same test in the middle of the whole file had 33. One page is opened, a story page
+     and a chat are shown on it, and it is closed — then the tests begin. */
+  if (WARM) { const t = await open(PHONES.iphone16, { throttle: 4 }); await t.p.evaluate(() => preview(STORIES[0].id)); await sleep(900);
+    await t.p.evaluate(() => openStory(STORIES[0].id, 0)); await sleep(1800); await t.ctx.close(); }
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
     console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }

@@ -60,7 +60,7 @@ const WORDS = {
           [...L.children].filter(c => c.matches('.msg, .sys, .typing')).forEach(m => { if (!m._b) m._b = now; const r = m.getBoundingClientRect(), age = now - m._b; cur.set(m, r);
             if (r.bottom - Lr.bottom > 1.5 && age < 500 && r.height > 3 && +getComputedStyle(m).opacity > .05) V.push(`a new bubble ${(r.bottom - Lr.bottom).toFixed(1)} px behind the panel (${m.className}: ${m.textContent.slice(0, 20)})`);
             const q = prev.get(m); if (q && age > 450) { const dy = r.top - q.top;
-              if (dy > 1.5) V.push(`an old message moved down ${dy.toFixed(1)}`); if (dy < -60) V.push(`an old message jumped up ${(-dy).toFixed(0)}`);
+              if (dy > 1.5) V.push(`an old message moved down ${dy.toFixed(1)}`); if (dy < -60 && !matchMedia('(prefers-reduced-motion: reduce)').matches) V.push(`an old message jumped up ${(-dy).toFixed(0)}`);   /* (BUGS 324: with reduced motion the chat moves up at once by design — glideDown) */
               if (STRICT && (Math.abs(dy) > .5 || Math.abs(r.left - q.left) > .5 || Math.abs(r.width - q.width) > .5 || Math.abs(r.height - q.height) > .5)) V.push(`${STRICT}: a bubble moved or changed size (${dy.toFixed(1)} px, ${(r.width - q.width).toFixed(1)} x ${(r.height - q.height).toFixed(1)})`); } });
           prev = cur; }
         requestAnimationFrame(() => setTimeout(g, 0)); }; requestAnimationFrame(() => setTimeout(g, 0));   // (looked at after the app's own work of the frame)

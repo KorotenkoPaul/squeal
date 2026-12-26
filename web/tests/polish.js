@@ -4,6 +4,8 @@
 // Run: node web/tests/polish.js            (all)
 //      node web/tests/polish.js press      (only the checks whose name has "press")
 //      SQUEAL_HTML=/path/to/other.html node web/tests/polish.js
+// All of it takes over 30 min now ("fixes #191" taps every answer of every interactive story, 7 screens): longer than a
+// test may run here. Run it in two: SKIP="#191" node web/tests/polish.js   and   node web/tests/polish.js "#191"  (in the background).
 const { chromium } = require('playwright');
 const { pageUrl, PHONES, phone, watch, sleep } = require('./lib');
 const only = process.argv[2] || '';
@@ -180,15 +182,17 @@ const fails = [], notes = [];
 
   /* ---------- P11: spacing ---------- */
   test('spacing: Home 12 / 20 / 16, Search on 18 px edges, 20 / 16, Cancel still slides in', async () => { const name = 'spacing', t = await open();
-    const h = await t.p.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const hero = r('#slider .hero:not(.loop)'), dot = r('#dots i'), c = r('.chips'), g = r('#grid');
+    const h = await t.p.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const hero = r('#slider .hero:not(.loop)'), dot = r('#dots i'), c = r('.chip'), g = r('#grid');
       return [dot.top - hero.bottom, c.top - dot.bottom, g.top - c.bottom].map(x => Math.round(x)); });
     if (h.join() !== '12,20,16') bad(name, `Home gaps ${h.join(' / ')}, 12 / 20 / 16 expected`);
     await t.p.click('#tab-search'); await sleep(700);
     const sr = await t.p.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const f = r('.search'), fe = r('.fear'), th = r('#results .item .thumb'), it = r('#results .item');
-      return { fl: f.left, fr: innerWidth - f.right, fh: f.height, tl: th.left, ir: innerWidth - it.right, a: Math.round(fe.top - f.bottom), b: Math.round(it.top - fe.bottom) }; });
+      const ch = document.querySelector('.sfilt .sf')?.getBoundingClientRect();   /* (round 3, R18: the chips stand between — field → chips 12, chips → fear 14; R17's caption is inside the fear row) */
+      return { fl: f.left, fr: innerWidth - f.right, fh: f.height, tl: th.left, ir: innerWidth - it.right, a: Math.round(fe.top - f.bottom), b: Math.round(it.top - fe.bottom), c1: ch ? Math.round(ch.top - f.bottom) : null, c2: ch ? Math.round(fe.top - ch.bottom) : null }; });
     if (sr.fl !== 18 || sr.fr !== 18 || sr.tl !== 18 || sr.ir !== 18) bad(name, `Search edges: field ${sr.fl}…${sr.fr}, stories ${sr.tl}…${sr.ir} (18 px expected)`);
     if (sr.fh !== 44) bad(name, `field ${sr.fh} px tall, 44 expected`);
-    if (sr.a !== 20 || sr.b !== 16) bad(name, `field → fear row ${sr.a}, fear row → stories ${sr.b} (20 / 16 expected)`);
+    if (sr.c1 != null) { if (sr.c1 !== 12 || sr.c2 !== 14 || sr.b !== 16) bad(name, `field → chips ${sr.c1}, chips → fear row ${sr.c2}, fear row → stories ${sr.b} (12 / 14 / 16 expected)`); }
+    else if (sr.a !== 20 || sr.b !== 16) bad(name, `field → fear row ${sr.a}, fear row → stories ${sr.b} (20 / 16 expected)`);
     await t.p.evaluate(() => { window.__fr = []; const f = () => { window.__fr.push(document.querySelector('.search').getBoundingClientRect().right); if (window.__fr.length < 50) requestAnimationFrame(f); }; requestAnimationFrame(f); });
     await t.p.tap('#q'); await t.p.keyboard.type('cl'); await sleep(900);
     const fr = await t.p.evaluate(() => window.__fr), end = await t.p.evaluate(() => ({ f: document.querySelector('.search').getBoundingClientRect().right, c: document.querySelector('#s-cancel').getBoundingClientRect().width }));
@@ -223,7 +227,7 @@ const fails = [], notes = [];
     await done(t, name); });
 
   /* ---------- P6: typing dots ---------- */
-  for (const rm of [false, true]) test(`typing: the dots ${rm ? 'only brighten (reduce motion)' : 'wave 3 px, 1.2 s, 0.15 s apart'}; the bubble never changes size`, async () => {
+  for (const rm of [false, true]) test(`typing: the dots ${rm ? 'only brighten (reduce motion)' : 'wave 2.5 px, 1.35 s, 0.17 s apart, after the bubble has arrived (Motion 10)'}; the bubble never changes size`, async () => {
     const name = 'typing' + (rm ? ' reduce' : ''), t = await open(rm ? { extra: { reducedMotion: 'reduce' } } : {});
     await t.p.evaluate(() => openStory('nobodys-home', 0)); await sleep(1500);
     for (let i = 0; i < 8 && !(await t.p.$('.screen .typing:not(.rec)')); i++) { await t.p.tap('.screen #foot'); await sleep(120); }
@@ -234,7 +238,7 @@ const fails = [], notes = [];
         for (const d of dots) { const y = new DOMMatrix(getComputedStyle(d).transform).f; lo = Math.min(lo, y); hi = Math.max(hi, y); } }
       return { ...out, sizes: hs.size, list: [...hs], rise: hi - lo, ms: performance.now() - t0 }; });
     if (!r) { bad(name, 'no typing bubble appeared'); return done(t, name); }
-    if (r.name !== (rm ? 'dotGlow' : 'dotWave') || r.dur !== '1.2s' || r.delays !== '0s 0.15s 0.3s') bad(name, `animation ${r.name} ${r.dur} ${r.delays}`);
+    if (r.name !== (rm ? 'dotGlow' : 'dotWave') || r.dur !== '1.35s' || r.delays !== '0.24s 0.41s 0.58s') bad(name, `animation ${r.name} ${r.dur} ${r.delays}`);
     if (r.sizes > 1) bad(name, `the bubble changed size while typing (${[...r.list].join(' | ')})`);
     if (!rm && (r.rise < 2 || r.rise > 3.5)) bad(name, `the dots rose ${r.rise.toFixed(1)} px (3 expected)`);
     if (rm && r.rise > .1) bad(name, `the dots move under reduce motion (${r.rise.toFixed(1)} px)`);
@@ -271,7 +275,7 @@ const fails = [], notes = [];
     const key = e => e.matches('.msg, .typing') && !e.matches('.voice, .vcircle, .rec') ? (e.matches('.me') ? 'me' : 'them') : null;
     kids.forEach((e, i) => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e), a = kids[i - 1], n = kids[i + 1], k = key(e);
       const joinsUp = !!a && k && key(a) === k, joinsDown = !!n && k && key(n) === k, me = e.matches('.me');
-      const o = { i, cls: e.className, text: (e.textContent || '').slice(0, 24), gap: a ? r.top - a.getBoundingClientRect().bottom : null, wantGap: !a ? null : a.matches('.intro') ? 16 : e.matches('.end') ? 6 : joinsUp ? 3 : 12 };
+      const o = { i, cls: e.className, text: (e.textContent || '').slice(0, 24), gap: a ? r.top - a.getBoundingClientRect().bottom : null, wantGap: !a ? null : (a.matches('.intro') ? 16 : e.matches('.end') ? 6 : joinsUp ? 3 : 12) + (a.matches('.rc') ? 15 : 0) };   /* (chat round 2, R7: the reader's latest message keeps 15 px under itself for "Read") */
       if (e.matches('.msg, .typing') && !e.matches('.vcircle')) { const R = x => parseFloat(cs['border' + x + 'Radius']);
         o.r = [R('TopLeft'), R('TopRight'), R('BottomRight'), R('BottomLeft')];
         o.wantR = me ? [18, joinsUp ? 8 : 18, joinsDown ? 8 : 5, 18] : [joinsUp ? 8 : 18, 18, 18, joinsDown ? 8 : 5]; }
@@ -295,12 +299,17 @@ const fails = [], notes = [];
         localStorage.setItem('squeal:p:' + id, JSON.stringify(pr)); openStory(id, 0); return pr.pos[0]; }, id);
       await sleep(1500);
       const rows = await t.p.evaluate(RUNS), joined = runsOk(name, rows, `${id} ${lang} ${size.width} px`);
-      if (rows.filter(o => /msg/.test(o.cls)).length !== n) bad(name, `${id}: ${rows.filter(o => /msg/.test(o.cls)).length} messages shown, ${n} read`);
+      /* (a missed call is read like any message but stands in the chat as a line of the phone, not a bubble — Grounded has
+         one since 2026-12-19, and "39 messages shown, 40 read" was this test counting bubbles only; a silence leaves nothing) */
+      const quiet = await t.p.evaluate(() => { const scr = document.querySelector('.screen'), s = STORIES.find(x => x.id === scr._story), pr = prog(s), e = s.episodes[0];
+        const read = e.nodes ? pr.path.flatMap(k => e.nodes[k].messages) : e.messages.slice(0, pr.pos[0]); return read.filter(m => m.silence).length; });
+      const shown = rows.filter(o => /(^|\s)(msg|sys)(\s|$)/.test(o.cls) && !/\bend\b/.test(o.cls)).length;
+      if (shown !== n - quiet) bad(name, `${id}: ${shown} messages shown, ${n} read${quiet ? ` (${quiet} of them silences)` : ''}`);
       if (joined < 3) bad(name, `${id}: only ${joined} messages continue a run — nothing was tested`);
       notes.push(`${name}: ${id} (${lang}, ${size.width} px) — ${n} messages, ${joined} of them continue a run`);
       await done(t, name); } });
   /* every frame while reading on: a message joining a run must not move anything written before (the bubble above only
-     changes its corner, 5 → 8 px), the "typing…" bubble stands exactly where its message will, and a bubble that has
+     changes its corner, 5 → 8 px — since Motion 11 in one step, in the frame the new bubble shows), the "typing…" bubble stands exactly where its message will, and a bubble that has
      taken its place never changes size */
   for (const [from, what] of [[0, 'a chat shorter than the screen'], [26, 'a full chat']]) test(`runs: nothing written moves when a message joins a run (${what})`, async () => { const name = 'runs still, ' + what;
     const t = await open({ ls: from ? { 'p:nobodys-home': { ep: 0, pos: [from, 0, 0] } } : {} });
@@ -329,7 +338,7 @@ const fails = [], notes = [];
       for (const id in was) if (c.o[id]?.age > 500) { const dy = c.o[id].gap - was[id]; delete was[id];      // (both at rest: the bubble has grown, the chat has made its room)
         if (Math.abs(dy) > .6) once('typing', `the message stands ${c.o[id].gap.toFixed(1)} px under the bubble above, "typing…" stood ${(c.o[id].gap - dy).toFixed(1)} px under it`); } }
     if (joined < 2 || softened < 2) bad(name, `too little to judge: ${joined} messages continue a run, ${softened} corners softened while reading`);
-    if (softened && !mids) bad(name, 'the corner of the bubble above snaps from 5 to 8 px (0.26 s expected)');
+    if (mids) bad(name, `the corner of the bubble above is animated (${mids} frames between 5 and 8 px; Motion 11: it changes in the frame the next bubble shows — motion.js "run corner")`);
     if (!typed) bad(name, 'no "typing…" bubble turned into a message');
     notes.push(`${name}: ${q.length} frames, ${softened} bubbles lost their tail to the next one, ${typed} "typing…" → message, written messages apart by ${worst.toFixed(2)} px at most`);
     await done(t, name); });
@@ -502,7 +511,7 @@ const fails = [], notes = [];
       await done(t, name); }
     notes.push(`${name}: ${picks} answers picked, at most ${worst.toFixed(1)} px behind the panel`); });
 
-  for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
+  for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue; if (process.env.SKIP && name.includes(process.env.SKIP)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
     console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }
   await b.close();

@@ -16,7 +16,7 @@ CHECK = Path(_sys.argv[2]).resolve() if len(_sys.argv) > 2 and _sys.argv[1] == "
 # Phone tricks (2026-12-19, content/STORY_FORMAT.md): a message that is a missed call or a silence has no words of its
 # own — the app gets an empty text, so everything that measures a message keeps working.
 def _norm(msgs):
-  return [dict(m, text=m.get("text", "")) if ("call" in m or "silence" in m or "deleted" in m) else m for m in msgs]
+  return [dict(m, text=m.get("text", "")) if ("call" in m or "silence" in m or "deleted" in m or "later" in m) else m for m in msgs]
 # covers that must be replaced before release (checked 2026-11-09). Until 2026-12-19 the prototype showed them as a
 # red cross on the tile; the crosses are gone (App Store re-audit #11), the list stays as the to-do for covers and
 # puts these stories at the end of their group on Home. Remove an entry once replaced.
@@ -250,10 +250,10 @@ problems = []
 # Phone tricks (2026-12-19): the four message kinds that only a phone can play — see content/STORY_FORMAT.md
 def trick_problems(m, ep):
     out = []
-    known = {"from", "text", "voice", "video", "dur", "deleted", "call", "haptic", "silence", "knock"}
+    known = {"from", "text", "voice", "video", "dur", "deleted", "call", "haptic", "silence", "knock", "receipt", "status", "later"}
     if set(m) - known: out.append("unknown fields %s" % sorted(set(m) - known))
     whole = lambda v: isinstance(v, int) and not isinstance(v, bool)
-    kinds = [k for k in ("voice", "video", "call", "silence", "deleted") if m.get(k) or k in m]
+    kinds = [k for k in ("voice", "video", "call", "silence", "deleted", "later") if m.get(k) or k in m]
     if len(kinds) > 1: out.append("a message can be only one of %s" % ", ".join(kinds))
     if "deleted" in m:
         d = m["deleted"]
@@ -272,6 +272,16 @@ def trick_problems(m, ep):
     if "knock" in m:
         if not (whole(m["knock"]) and 1 <= m["knock"] <= 5): out.append("knock must be the number of knocks, 1-5 (%r)" % (m["knock"],))
         if m.get("voice") or m.get("video") or m.get("call"): out.append("a knock goes with a text message or a silence")
+    # chat round 2 (2026-12-26, R7): "Delivered / Read" under the reader's message, and the header's word after a message
+    if "receipt" in m:
+        if m["receipt"] not in ("read", "delivered", "none"): out.append("receipt must be \"read\", \"delivered\" or \"none\" (%r)" % (m["receipt"],))
+        if m.get("from") != ep["right"]: out.append("a receipt belongs to the reader's own message (from must be %r)" % ep["right"])
+    # round 3 (2026-12-26, R20): a time skip — "20 MINUTES LATER", written by the app in the reader's language
+    if "later" in m:
+        if not (isinstance(m["later"], str) and _re.fullmatch(r"[1-9][0-9]?[mhdw]", m["later"])): out.append("later must be a number 1-99 and m / h / d / w, like \"20m\", \"3h\", \"2d\", \"1w\" (%r)" % (m["later"],))
+        if str(m.get("text", "")).strip(): out.append("a time skip has no text: the app writes the line itself, in the reader's language")
+        if "knock" in m or "receipt" in m: out.append("a time skip is a line, not a message: no knock, no receipt")
+    if "status" in m and not (isinstance(m["status"], str) and len(m["status"]) <= 30): out.append("status is the header's short word, 30 letters at most (%r)" % (m["status"],))
     return out
 # doodle names must exist in the app's library (DOODLE in template.html)
 _doodles = set(_re.findall(r"^  ([a-z]+): '", (ROOT / "web" / "template.html").read_text().split("const DOODLE")[1].split("};")[0], _re.M))
@@ -295,7 +305,7 @@ for st in [s for l in ALL.values() for s in l]:
             if m["from"] not in who:
                 problems.append("%s: unknown speaker %r" % (at, m["from"]))
             problems += ["%s: %s" % (at, x) for x in trick_problems(m, ep)]
-            if not t.strip() and not ("call" in m or "silence" in m or "deleted" in m):   # (those three say it in their own words, above)
+            if not t.strip() and not ("call" in m or "silence" in m or "deleted" in m or "later" in m):   # (those three say it in their own words, above)
                 problems.append("%s: empty text" % at)
             if m.get("video") and not (0 < m.get("dur", 0) <= 10):
                 problems.append("%s: video message must be 1-10 s long (dur=%r)" % (at, m.get("dur")))
@@ -417,6 +427,11 @@ for lang, lst in ALL.items():
 
 if CHECK:
     print(json.dumps(ALL["en"][0], ensure_ascii=False)); raise SystemExit(0)
-html = (ROOT / "web" / "template.html").read_text().replace("/*STORIES*/{}", json.dumps(ALL, ensure_ascii=False))
+# #258: each language goes into the page as its own block of text (<script type="application/json" id="st-xx">), not as
+# one JavaScript object: the app reads (JSON.parse) only the language it speaks and lets the old one go when the language
+# changes. "<" is written as \u003c so that no story text can end the block early.
+_tpl = (ROOT / "web" / "template.html").read_text()
+if _tpl.count("<!--STORIES-->") != 1: _sys.exit("build.py: template.html must have exactly one <!--STORIES--> mark")
+html = _tpl.replace("<!--STORIES-->", "\n".join('<script type="application/json" id="st-%s">%s</script>' % (l, json.dumps(v, ensure_ascii=False).replace("<", "\\u003c")) for l, v in ALL.items()))
 (ROOT / "web" / "squeal-preview.html").write_text(html)
 print(len(stories), "stories in", len(ALL), "languages (" + ", ".join(ALL) + "),", len(html) // 1024, "KB")
