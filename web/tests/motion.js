@@ -920,14 +920,17 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
 
   /* R6: the paywall says what opens, the price and period, "Cancel any time · Restore"; nothing cut off at 320 px */
   tests['paywall words: what opens, the price, cancel any time, Restore'] = async () => { const name = 'paywall words';
-    for (const [size, lang] of [[SMALL, 'de'], [PHONES.iphoneSE, 'en'], [SMALL, 'ru']]) { const t = await open({ size, ls: { lang } });
+    for (const [size, lang] of [[SMALL, 'de'], [PHONES.iphoneSE, 'en'], [SMALL, 'ru']]) { const t = await open({ size, ls: { lang: JSON.stringify(lang) } });
       await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '1'); openStory('grave', 0); }); await sleep(1500);
       for (let k = 0; k < 3; k++) { await t.tap(t.W / 2, t.H * .4); await sleep(800); } await sleep(900);
       const r = await t.p.evaluate(() => { const w = document.querySelector('.paywall'); if (!w) return null; const rs = document.getElementById('pay-restore'), q = w.getBoundingClientRect();
-        return { what: w.querySelector('.pay-what')?.textContent || '', terms: w.querySelector('.pay-terms')?.textContent || '', price: typeof PAY_PRICE === 'string' ? PAY_PRICE : null, restore: !!rs, bottom: q.bottom, vh: innerHeight,
+        return { head: w.querySelector(':scope > span')?.textContent || '', bg: getComputedStyle(w.querySelector('#pay')).backgroundColor, what: w.querySelector('.pay-what')?.textContent || '', terms: w.querySelector('.pay-terms')?.textContent || '', price: typeof PAY_PRICE === 'string' ? PAY_PRICE : null, restore: !!rs, bottom: q.bottom, vh: innerHeight,
           over: [...w.querySelectorAll('*')].some(e => { const b = e.getBoundingClientRect(); return b.width && (b.left < -.5 || b.right > innerWidth + .5); }) }; });
       if (!r) { bad(name, `${size.width} ${lang}: no paywall`); await done(t, name); continue; }
       if (!/\d/.test(r.what)) bad(name, `${size.width} ${lang}: no line saying what opens (${r.what})`);
+      if (r.bg !== 'rgb(123, 87, 201)') bad(name, `${size.width} ${lang}: the button is not the accent purple (${r.bg})`);
+      const head = { en: 'Your free messages are used up', de: 'Deine Gratis-Nachrichten sind aufgebraucht', ru: 'Бесплатные сообщения закончились' }[lang];
+      if (r.head !== head) bad(name, `${size.width} ${lang}: the heading reads "${r.head}"`);
       if (!r.price || !r.terms.includes(r.price)) bad(name, `${size.width} ${lang}: no price in "${r.terms}"`);
       if (!r.restore) bad(name, `${size.width} ${lang}: no Restore`);
       if (r.bottom > r.vh + .5 || r.over) bad(name, `${size.width} ${lang}: cut off (bottom ${r.bottom.toFixed(0)} of ${r.vh}, sideways ${r.over})`);
