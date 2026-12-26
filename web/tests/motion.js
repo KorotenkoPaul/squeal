@@ -882,6 +882,140 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       if (far > 4) bad(name, `${tag}: a word travels ${far.toFixed(1)} px on its way in (4 at most)`);
       await done(t, name); } };
 
+  /* R8 / BUGS 312: the purple oval stands over the chosen chip's fill (Motion 13 hid it under the chips' own fills) */
+  tests['genre chip: the chosen genre stands on the purple oval, over the chips\' fills'] = async () => { const name = 'genre chip';
+    const t = await open();
+    for (const g of ['all', 'horror']) { if (g !== 'all') { await t.tapEl('#g-' + g); await sleep(900); }
+      const r = await t.p.evaluate(g => { const c = document.getElementById('g-' + g), ind = document.querySelector('.chip-ind'), q = c.getBoundingClientRect();
+        ind.style.pointerEvents = 'auto'; const top = document.elementFromPoint(q.left + 6, q.top + q.height / 2); ind.style.pointerEvents = '';
+        return { top: top === ind ? 'oval' : top?.className || top?.tagName, bg: getComputedStyle(ind).backgroundColor }; }, g);
+      if (r.top !== 'oval') bad(name, `${g}: the chip's own fill covers the oval at its edge (${r.top} on top)`); }
+    await done(t, name); };
+
+  /* R14: "Tap to continue" fades out after the 5th reading tap and comes back after 10 s without a tap */
+  tests['tap hint: "Tap to continue" fades after the 5th tap, back after 10 s idle'] = async () => { const name = 'tap hint';
+    const t = await open({ size: PHONES.iphoneSE });
+    await t.p.evaluate(() => openStory('grave', 0)); await sleep(1500);
+    const op = () => t.p.evaluate(() => { const c = document.querySelector('#foot > .cont:not(.two)'); return c ? +getComputedStyle(c).opacity : null; });
+    const readTap = async () => { const n0 = await t.p.evaluate(() => READ_TAPS ?? 0); for (let k = 0; k < 8; k++) { await t.tap(t.W / 2, t.H * .4); await sleep(650);
+      if ((await t.p.evaluate(() => typeof READ_TAPS === 'number' ? READ_TAPS : -1)) !== n0) return; } };
+    for (let k = 0; k < 4; k++) await readTap();
+    const o4 = await op(); if (!(o4 > .5)) bad(name, `after 4 taps the hint is already faded (${o4})`);
+    await t.p.evaluate(() => __watch(() => { const c = document.querySelector('#foot > .cont:not(.two)'); return c ? +getComputedStyle(c).opacity : null; }));
+    await readTap(); await sleep(900);
+    const f = (await t.p.evaluate(() => __stop())).filter(x => x != null), mid = f.filter(o => o > .05 && o < .85).length;
+    const o5 = await op(); if (!(o5 < .05)) bad(name, `after the 5th tap the hint is still there (opacity ${o5})`);
+    else if (mid < 4) bad(name, `the hint goes in one cut (${mid} frames between)`);
+    await sleep(10000); await t.p.evaluate(() => __watch(() => { const c = document.querySelector('#foot > .cont:not(.two)'); return c ? +getComputedStyle(c).opacity : null; })); await sleep(1400);
+    const g = (await t.p.evaluate(() => __stop())).filter(x => x != null), back = g.at(-1);
+    if (!(back > .5)) bad(name, `10 s without a tap: the hint did not come back (opacity ${back})`);
+    for (let k = 1; k < g.length; k++) if (g[k] - g[k - 1] > .35) { bad(name, `coming back it jumps ${g[k - 1].toFixed(2)} → ${g[k].toFixed(2)} in one frame`); break; }
+    await readTap(); await sleep(900); const o6 = await op(); if (!(o6 < .05)) bad(name, `the next tap does not fade it again (${o6})`);
+    await done(t, name); };
+
+  /* R6: the paywall says what opens, the price and period, "Cancel any time · Restore"; nothing cut off at 320 px */
+  tests['paywall words: what opens, the price, cancel any time, Restore'] = async () => { const name = 'paywall words';
+    for (const [size, lang] of [[SMALL, 'de'], [PHONES.iphoneSE, 'en'], [SMALL, 'ru']]) { const t = await open({ size, ls: { lang } });
+      await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '1'); openStory('grave', 0); }); await sleep(1500);
+      for (let k = 0; k < 3; k++) { await t.tap(t.W / 2, t.H * .4); await sleep(800); } await sleep(900);
+      const r = await t.p.evaluate(() => { const w = document.querySelector('.paywall'); if (!w) return null; const rs = document.getElementById('pay-restore'), q = w.getBoundingClientRect();
+        return { what: w.querySelector('.pay-what')?.textContent || '', terms: w.querySelector('.pay-terms')?.textContent || '', price: typeof PAY_PRICE === 'string' ? PAY_PRICE : null, restore: !!rs, bottom: q.bottom, vh: innerHeight,
+          over: [...w.querySelectorAll('*')].some(e => { const b = e.getBoundingClientRect(); return b.width && (b.left < -.5 || b.right > innerWidth + .5); }) }; });
+      if (!r) { bad(name, `${size.width} ${lang}: no paywall`); await done(t, name); continue; }
+      if (!/\d/.test(r.what)) bad(name, `${size.width} ${lang}: no line saying what opens (${r.what})`);
+      if (!r.price || !r.terms.includes(r.price)) bad(name, `${size.width} ${lang}: no price in "${r.terms}"`);
+      if (!r.restore) bad(name, `${size.width} ${lang}: no Restore`);
+      if (r.bottom > r.vh + .5 || r.over) bad(name, `${size.width} ${lang}: cut off (bottom ${r.bottom.toFixed(0)} of ${r.vh}, sideways ${r.over})`);
+      if (r.restore) { await sleep(600); await t.tapEl('#pay-restore'); await sleep(300); const toast = await t.p.evaluate(() => document.querySelector('.toast')?.textContent || '');
+        if (!toast) bad(name, `${size.width} ${lang}: Restore does nothing`); }
+      await done(t, name); } };
+
+  /* R11: the story page: three lines of description and "more"; marks for voice, video, parts where the story has them */
+  tests['page marks: three lines and "more", marks for voice, video and parts'] = async () => { const name = 'page marks';
+    for (const size of [SMALL, PHONES.iphone16]) { const t = await open({ size });
+      for (const [id, want] of [['two-knocks', 2], ['nobodys-home', 1], ['grave', 0]]) {
+        await t.p.evaluate(id => preview(id), id); await sleep(1300);
+        const r = await t.p.evaluate(() => { const sh = document.querySelector('#layer .sheet'), d = sh.querySelector('.desc'), lh = parseFloat(getComputedStyle(d).lineHeight), m = sh.querySelector('#pv-more'), rd = sh.querySelector('#pv-read').getBoundingClientRect();
+          return { lines: Math.round(d.clientHeight / lh), full: d.scrollHeight > d.clientHeight + 1, more: !m.hidden, marks: sh.querySelectorAll('.marks .mark').length, read: rd.bottom <= innerHeight + .5 }; });
+        if (r.lines > 3) bad(name, `${size.width} ${id}: ${r.lines} lines of description before the button (3 at most)`);
+        if (r.full && !r.more) bad(name, `${size.width} ${id}: the description is cut without "more"`);
+        if (r.marks !== want) bad(name, `${size.width} ${id}: ${r.marks} marks, ${want} expected`);
+        if (!r.read) bad(name, `${size.width} ${id}: Read is below the screen`);
+        if (id === 'two-knocks' && r.more) { await t.tapEl('#pv-more'); await sleep(300); const open_ = await t.p.evaluate(() => document.querySelector('#layer .sheet .desc').classList.contains('open')); if (!open_) bad(name, `${size.width}: "more" does not open the description`); }
+        await t.p.evaluate(() => { const sh = document.querySelector('#layer .sheet'); sh && closeSheet(sh, true); }); await sleep(800); }
+      await done(t, name); } };
+
+  /* R1: the Continue row — only with a story started; made while the chat covers Home; nothing moves as the chat leaves;
+     a tap opens the chat where the reader stopped; off in the Design test: none */
+  tests['continue: a row of started stories between the dots and the genres'] = async () => { const name = 'continue';
+    let t = await open({ size: PHONES.iphoneSE });
+    if (await t.p.$('.cont-row')) bad(name, 'a row with nothing started');
+    await t.p.evaluate(() => openStory('grave', 0)); await sleep(1300);
+    for (let k = 0; k < 7; k++) { await t.tap(t.W / 2, t.H * .4); await sleep(700); }
+    const under = await t.p.evaluate(() => !!document.querySelector('#view .cont-row [data-cont="grave"]'));
+    if (!under) bad(name, 'the row is not there under the chat after reading on');
+    await t.p.evaluate(() => __watch(() => { const r = document.querySelector('#view .cont-row'), c = document.querySelector('#view > .chips'); return [r ? r.getBoundingClientRect().top : null, c.getBoundingClientRect().top]; }));
+    await t.tapEl('#back'); await sleep(900);
+    const f = await t.p.evaluate(() => __stop()), ys = f.map(x => x[1]), rs = f.map(x => x[0]);
+    if (Math.max(...ys) - Math.min(...ys) > .5 || rs.some(y => y == null)) bad(name, `Home moves while the chat leaves (genres ${Math.min(...ys).toFixed(0)}–${Math.max(...ys).toFixed(0)}, row ${rs.includes(null) ? 'missing in some frames' : 'there'})`);
+    const pos = await t.p.evaluate(() => prog(STORIES.find(s => s.id === 'grave')).pos[0]);
+    const g = await t.p.evaluate(() => { const r = document.querySelector('.cont-row'), d = document.getElementById('dots').getBoundingClientRect(), c = document.querySelector('#view > .chips').getBoundingClientRect(), q = r.getBoundingClientRect(); return { above: q.top - d.bottom, below: c.top + 5 - q.bottom, h: q.height }; });
+    if (Math.abs(g.above - 20) > 1.5 || Math.abs(g.below - 16) > 1.5) bad(name, `spacing dots → row ${g.above.toFixed(1)} (20), row → genres ${g.below.toFixed(1)} (16)`);
+    await t.tapEl('.cont-card[data-cont="grave"]'); await sleep(1300);
+    const st = await t.p.evaluate(() => ({ chat: !!document.querySelector('#layer .screen:not(.sheet)'), sheet: !!liveSheet(), n: document.querySelectorAll('#log .msg').length }));
+    if (!st.chat || st.sheet) bad(name, `the tap opened ${st.sheet ? 'the story page' : 'nothing'}, not the chat`);
+    else if (st.n < pos) bad(name, `the chat opened at ${st.n} messages, the reader stopped at ${pos}`);
+    await done(t, name);
+    /* two started (the last opened first), and the Design test's "–" */
+    t = await open({ ls: { 'p:nobodys-home': { ep: 1, pos: [999, 40, 0] }, 'p:grave': { ep: 0, pos: [30] }, recent: ['grave', 'nobodys-home'] } });
+    const two = await t.p.evaluate(() => [...document.querySelectorAll('.cont-row [data-cont]')].map(b => b.dataset.cont + ':' + b.querySelector('small').textContent));
+    if (two.join() !== 'grave:Continue,nobodys-home:Continue · Part 2') bad(name, `two started: ${JSON.stringify(two)}`);
+    await done(t, name);
+    t = await open({ ls: { 'p:grave': { ep: 0, pos: [30] }, ui: { cont: '0', v: 2 } } });
+    if (await t.p.$('.cont-row')) bad(name, 'Design test "–": the row is still there');
+    await done(t, name); };
+
+  /* R5: at the end of the last part the next story is the main button; it opens that story's page and the chat goes */
+  tests['next story: the ending leads on to a story not read yet'] = async () => { const name = 'next story';
+    const end = () => { const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0]; let n = e.start, path = [n];
+      while (!e.nodes[n].ending) { n = e.nodes[n].choices[0].next; path.push(n); } let len = 0; path.forEach((x, k) => { len += e.nodes[x].messages.length + (k ? 1 : 0); });
+      localStorage.setItem('squeal:p:two-knocks', JSON.stringify({ ep: 0, pos: [len], path, v: s.v })); };
+    let t = await open(); await t.p.evaluate(end); await t.p.evaluate(() => openStory('two-knocks')); await sleep(1600);
+    const c = await t.p.evaluate(() => { const b = document.getElementById('nexts'); if (!b) return null; const s = STORIES.find(x => x.id === b.dataset.next), a = document.getElementById('again'), r = b.getBoundingClientRect(), q = a.getBoundingClientRect();
+      return { id: s.id, genre: s.genre, ix: s.interactive, read: progress(s), below: r.top >= q.bottom - .5, onScreen: r.bottom <= innerHeight + .5, againH: q.height }; });
+    if (!c) bad(name, 'no next story at the ending');
+    else { if (c.read !== 0) bad(name, `the next story is already read (${c.read} %)`);
+      if (c.genre !== 'horror' || !c.ix) bad(name, `the next story is not an interactive horror one (${c.id}: ${c.genre}, interactive ${c.ix})`);
+      if (!c.below || !c.onScreen) bad(name, `the card is not the bottom, main button (${JSON.stringify(c)})`);
+      if (c.againH > 40) bad(name, `"Start over" is still a big button (${c.againH.toFixed(0)} px)`);
+      await sleep(300); await t.tapEl('#nexts'); await sleep(1200);
+      const st = await t.p.evaluate(() => ({ chats: document.querySelectorAll('#layer .screen:not(.sheet)').length, sheets: [...document.querySelectorAll('#layer .sheet')].map(x => x._story?.id) }));
+      if (st.chats || st.sheets.length !== 1 || st.sheets[0] !== c.id) bad(name, `after the tap: ${st.chats} chat(s), pages ${JSON.stringify(st.sheets)} (want only ${c.id})`);
+      await t.tapEl('#pv-back'); await sleep(900);
+      const left = await t.p.evaluate(() => document.querySelectorAll('#layer > *').length); if (left) bad(name, `✕ left ${left} thing(s) over Home`); }
+    await done(t, name);
+    t = await open({ ls: { ui: { next: '0', v: 2 } } }); await t.p.evaluate(end); await t.p.evaluate(() => openStory('two-knocks')); await sleep(1600);
+    if (await t.p.$('#nexts')) bad(name, 'Design test "–": the card is still there');
+    await done(t, name);
+    t = await open({ ls: { 'p:nobodys-home': { ep: 0, pos: [999, 0, 0] } } }); await t.p.evaluate(() => openStory('nobodys-home', 0)); await sleep(1600);
+    if (await t.p.$('#nexts')) bad(name, 'the end of part 1 of 3 offers another story (it is "Next part" there)');
+    await done(t, name); };
+
+  /* R9: calm tiles — with a genre chosen the tiles do not repeat it; "Interactive · N endings" is the plain pill with a dot */
+  tests['calm tiles: no repeated genre, a quiet Interactive pill'] = async () => { const name = 'calm tiles';
+    let t = await open();
+    const all = await t.p.evaluate(() => ({ g: document.querySelectorAll('#grid .tile .pills .pill:not(.ix)').length, n: document.querySelectorAll('#grid .tile').length, loud: [...document.querySelectorAll('#grid .pill.ix')].filter(p => !p.classList.contains('q')).length }));
+    if (all.g < all.n * 2) bad(name, `"All": the genre pill is gone (${all.g} plain pills on ${all.n} tiles)`);
+    if (all.loud) bad(name, `${all.loud} purple Interactive pills`);
+    await t.tapEl('#g-horror'); await sleep(1100);
+    const h = await t.p.evaluate(() => [...document.querySelectorAll('#grid .tile .pill')].filter(p => p.textContent === GENRES.horror).length);
+    if (h) bad(name, `Horror chosen: ${h} tiles still say "Horror"`);
+    await done(t, name);
+    t = await open({ ls: { ui: { tiles: '0', v: 2 } } }); await t.tapEl('#g-horror'); await sleep(1100);
+    const off = await t.p.evaluate(() => ({ h: [...document.querySelectorAll('#grid .tile .pill')].filter(p => p.textContent === GENRES.horror).length, q: document.querySelectorAll('#grid .pill.ix.q').length }));
+    if (!off.h || off.q) bad(name, `Design test "–": not as before (${JSON.stringify(off)})`);
+    await done(t, name); };
+
   tests['reduce: with reduced motion each of these happens at once'] = async () => { const name = 'reduce';
     let t = await open({ reduce: true, ls: { favs: ['grave', 'clown', 'two-knocks'] } });
     await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '1'); openStory('grave', 0); }); await sleep(900);

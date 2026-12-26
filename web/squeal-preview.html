@@ -56,7 +56,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
    the genres, then the cards row by row, 40 ms apart, at most 0.24 s late), 0.46 s each on the "arrive" curve; the tab bar
    is simply there. Only transform and opacity; once played the class goes. Reduced motion: the fade only. */
 @keyframes revealIn { from { opacity: 0; transform: translateY(10px); } }
-.app.reveal .view > :is(.label, .slider, .dots, .chips), .app.reveal .grid > .tile.rv { animation: revealIn .46s var(--m-in) both; animation-delay: var(--rd, 0s); }
+.app.reveal .view > :is(.label, .slider, .dots, .cont-row, .chips), .app.reveal .grid > .tile.rv { animation: revealIn .46s var(--m-in) both; animation-delay: var(--rd, 0s); }
 @media (prefers-reduced-motion: reduce) { .app.reveal .view > *, .app.reveal .grid > .tile { animation: none !important; } }
 /* Motion 10: depth — the screen under an open story page is dimmed a little (30 %), so the page comes forward as it grows
    and the home page lights up again as it goes (or follows the finger of a swipe back). One fixed sheet of shade between
@@ -171,6 +171,8 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .stat span { color: var(--muted); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
 .desc { margin: 0; line-height: 1.55; color: #dcd9ea; max-width: 60ch; text-wrap: pretty; }   /* no lonely last word (P10, 2026-12-17; descriptions and intros only — never messages or answers, whose lines are fixed) */
 .by { color: var(--muted); font-size: 14px; }
+.marks { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.marks .mark { display: inline-flex; align-items: center; gap: 5px; } .marks svg { width: 14px; height: 14px; flex: none; }
 .parts { display: flex; flex-direction: column; gap: 8px; }
 .part { display: flex; justify-content: space-between; align-items: center; background: var(--field); border-radius: 12px; padding: 12px 14px; text-align: left; }
 .part small { color: var(--muted); }
@@ -239,6 +241,23 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 /* spacing on one grid (polish 2026-12-17, P11): slider → dots 12, dots → genres 20, genres → stories 16 — the dots
    belong to the slider, the genres to the stories */
 .dots { margin-bottom: 6px; } .chips { margin-bottom: 2px; }
+/* R1 "Continue row" A: dots → row 20 px, row → genres 16 px; cards 60 px, 14 px corners, the pills' fill; a round 44 px cover;
+   "Continue · Part 2" 12 px caption colour, the title 15 px; a 30 px ring (track white 14 %, fill #7b57c9 like the tiles'
+   line) round a white play mark */
+.cont-row { flex: none; display: flex; gap: 10px; margin: 0 -18px 2px; padding: 0 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 18px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.cont-row::-webkit-scrollbar { display: none; }
+.cont-card { flex: none; width: 100%; scroll-snap-align: start; display: flex; align-items: center; gap: 12px; height: 60px; padding: 8px 12px 8px 8px; border-radius: 14px; background: rgba(52,49,90,.85); text-align: left; transition: transform .22s var(--m-pop); }
+.cont-row.many .cont-card { width: 82%; }
+.cont-card.pressing { transform: scale(.97); transition-duration: .08s; transition-timing-function: ease-out; }
+.cont-card .mini { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--deep); }
+.cont-card .cc-w { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cont-card small { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cont-card b { font-size: 15px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-ring { flex: none; width: 30px; height: 30px; }
+.cc-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.cc-ring circle { fill: none; stroke-width: 2.5; } .cc-ring .tr { stroke: rgba(255,255,255,.14); } .cc-ring .fl { stroke: #7b57c9; stroke-linecap: round; stroke-dasharray: 1; }
+.cc-ring path { fill: #fff; transform: rotate(90deg); transform-origin: 16px 16px; }
+@media (prefers-reduced-motion: reduce) { .cont-card { transition: none; } }
 .tile { position: relative; aspect-ratio: 1 / 1.15; border-radius: 14px; overflow: hidden; background: var(--deep); text-align: left; display: flex; align-items: flex-end; padding: 12px 12px 16px; }   /* the title and pills 4 px higher on every tile, so the progress line under them has room (P8, 2026-12-18) */
 .tile .shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(23,18,44,.96) 15%, rgba(23,18,44,.05) 70%); }
 .tile div { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -263,6 +282,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
    where a tile has less than 130 px inside it (a 320 px phone; 148 px at 393, 139 px at 375) only "4 endings", and the
    pills stand 4 px apart instead of 6, so "Триллер" and "6 мин" share a line there too (BUGS №200) */
 .pill.ix { color: #e6defc; background: rgba(123,87,201,.62); white-space: nowrap; }
+.pill.ix.q { color: #aaa6c4; background: rgba(52,49,90,.85); } .pill.ix.q::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 5px 1px 0; border-radius: 50%; background: #9a7be0; vertical-align: middle; }   /* R9 "Calm tiles" A */
 .tile { container: tile / inline-size; }
 /* #212: a tile off screen is not styled, laid out or painted until it comes near (its box is the grid's: the same size
    either way, so nothing moves) — a home page of 43 tiles costs what the few in sight cost */
@@ -617,7 +637,7 @@ img.broke { display: none; }
 .sheet.still .pv-body { flex: none; gap: 12px; padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
 .sheet.still .pv-body > * { animation: none; }
 .sheet.still .stat { padding: 8px 4px; }
-.sheet.still .desc { font-size: 15px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: var(--lines, 14); -webkit-box-orient: vertical; overflow: hidden; }
+.sheet.still .desc { font-size: 15px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: var(--lines, 3); -webkit-box-orient: vertical; overflow: hidden; }
 /* a description cut short (#183): its last line melts into "more" at its right end, as in the App Store; a tap on
    "more" or on the text opens it whole, and then the page scrolls */
 .desc-w { position: relative; }
@@ -844,7 +864,13 @@ img.broke { display: none; }
 .foot.hint { justify-content: center; padding-top: 26px; padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px)); cursor: pointer; }
 /* Free taps are counted quietly (never shown); when they run out, the paywall replaces "Tap to continue" */
 .paywall { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
-.paywall span { color: var(--muted); font-size: 14px; }
+.paywall > span { color: var(--muted); font-size: 14px; }
+/* R6: what opens (white, 15 px), and under the button the price · cancel · Restore (12 px, muted; Restore underlined) */
+.paywall { gap: 10px; } .paywall .pay-what { font-size: 15px; font-weight: 600; color: #e6e3f2; text-align: center; text-wrap: balance; margin-bottom: 2px; }
+.paywall .pay-terms { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 6px; color: var(--muted); font-size: 12px; line-height: 1.4; text-align: center; }
+.paywall .pay-terms .sep { opacity: .7; }
+.paywall #pay-restore { position: relative; padding: 0; background: none; color: var(--muted); font: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.paywall #pay-restore::after { content: ""; position: absolute; inset: -14px -8px; }
 .paywall button { padding: 13px 22px; max-width: 100%; line-height: 1.25; border-radius: 999px; background: var(--red); color: #fff; font-weight: 800; font-size: 16px; }
 @media (max-width: 340px) { .paywall button { padding-inline: 16px; } }   /* the smallest iPhone: every language on one line with room to spare (#184) */
 .cont { color: var(--muted); opacity: .9; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
@@ -854,6 +880,9 @@ img.broke { display: none; }
 .foot.wait > * { opacity: 0 !important; animation: none !important; pointer-events: none; transition: none; }
 /* Motion 11 (chosen by Claude, Pavel may change): calmer — 3.2 s a breath, down to 0.5 (was 2.4 s, down to 0.4) */
 .foot.idle .cont { animation: breathe 3.2s ease-in-out infinite; }
+.foot.quiet > .cont:not(.two) { opacity: 0; transition: opacity .5s var(--m-in); }
+.foot.woke > .cont:not(.two) { transition: opacity .6s var(--m-in); } .foot.idle.woke > .cont:not(.two) { animation-delay: .6s; }
+@media (prefers-reduced-motion: reduce) { .foot.quiet > .cont, .foot.woke > .cont { transition: none; } }
 @keyframes breathe { 0%, 100% { opacity: .9 } 50% { opacity: .5 } }
 .tap { flex: 1; padding: 14px; border-radius: 14px; background: var(--field); color: var(--muted); font-weight: 600; }
 /* the end (2026-11-09): the start-over / read-again button sits at the very bottom, its word exactly where
@@ -866,6 +895,19 @@ img.broke { display: none; }
 @media (prefers-reduced-motion: reduce) { .foot.endfoot > .tap.again { transition: none; } }
 .tap.again { padding: 14px; line-height: normal; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .tap.primary { background: var(--accent); color: var(--text); }
+/* R5 "Next story" A: the card is the main button (the accent fill, 14 px corners, 64 px tall, a 48 px cover with 10 px corners);
+   "Start over" above it is a quiet word (12 px capitals, no fill). It fades in with the end's buttons; dimmed (.45) the
+   first 0.7 s, while it takes no tap */
+.foot.endfoot.nx > .tap.again { background: none; padding: 6px 14px; font-size: 12px; letter-spacing: .12em; align-self: center; width: auto; }
+.nexts { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 14px 8px 8px; border-radius: 14px; background: var(--accent); color: var(--text); text-align: left; transition: opacity .25s ease-out; }
+.nexts.lock { opacity: .45; }
+.nexts .mini { position: relative; flex: none; width: 48px; height: 48px; border-radius: 10px; overflow: hidden; background: var(--deep); }
+.nexts .nx-w { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.nexts small { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #e6defc; opacity: .85; }
+.nexts b { font-size: 16px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nexts em { font-style: normal; font-size: 12.5px; color: #e6defc; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nexts .nx-go { flex: none; width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) { .nexts { transition: none; } }
 .end { align-self: center; text-align: center; padding: 16px 8px 4px; display: flex; flex-direction: column; gap: 4px; }
 .end strong { font-size: 26px; font-weight: 700; }
 .end span { color: var(--muted); font-size: 13px; }
@@ -891,6 +933,10 @@ img.broke { display: none; }
 .tabs button { position: relative; } .tabs button::after { content: ""; position: absolute; inset: -10px 0; }
 .chips { padding-block: 5px; margin-top: -5px; margin-bottom: -3px; } .chip-ind { top: 5px; bottom: 5px; }
 .chip { position: relative; } .chip::after { content: ""; position: absolute; inset: -5px -4px; }
+/* BUGS 312 (R8, 2026-12-26): the line above made every chip a positioned box drawn after the purple oval — its own --field
+   fill covered the oval, and the chosen genre showed only as a slightly darker chip (the owner's look: the purple oval under
+   white words). The oval is now drawn above the chips' fills and under their words. */
+.chip-ind { z-index: 1; } .chip > span { z-index: 2; }
 .ep-seg button::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; }
 .vplay { position: relative; } .vplay::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
 .s-cancel { padding-block: 11px; margin-block: -11px; }
@@ -937,7 +983,7 @@ const store = {
      counts as no value — the app never breaks on it (2026-11-10) */
   get(k, d) { try { const v = localStorage.getItem("squeal:" + k); if (v == null) return d; const x = JSON.parse(v);
     if (d != null && (Array.isArray(d) !== Array.isArray(x) || typeof d !== typeof x)) return d; return x; } catch { return d; } },
-  set(k, v) { if (k.startsWith("p:")) PROG_V++; try { localStorage.setItem("squeal:" + k, JSON.stringify(v)); } catch {} },
+  set(k, v) { if (k.startsWith("p:")) { PROG_V++; contSoon(); } try { localStorage.setItem("squeal:" + k, JSON.stringify(v)); } catch {} },
 };
 /* #256: every saved change of reading progress is counted, and every sync of the progress lines remembers the count it
    was made at — so a kept tab whose lines are already true is not gone through again when it is shown */
@@ -957,7 +1003,8 @@ const UI = {
     more: "more", read: "Read", cont: "Continue", by: "Written by {a}", part: "Part {n}", partOver: "Part {n} starts over", storyOver: "Story starts over", allOver: "All parts start over",
     calling: "calling…", missedCall: "Missed call from {x}", noAnswer: "No answer from {x}", delThem: "This message was deleted", delMe: "You deleted this message", min: "{n} min", online: "online", typing: "typing…", recA: "recording audio…", recV: "recording video…", sending: "sending…",
     tap: "Tap to continue", newMsgs: "New messages", ask: "What do you say?", next: "Next part", startOver: "Start over", readAgain: "Read again", turns: "Back to a choice",
-    ending: "Ending {n} of {m}", payT: "You've used your free taps", payB: "Subscribe to keep reading", back: "Back" },
+    ending: "Ending {n} of {m}", payT: "You've used your free taps", payB: "Subscribe to keep reading", back: "Back",
+    payWhat: { other: "All {n} stories. No limits, no ads." }, payPer: "{p} a month", payCancel: "Cancel any time", payRestore: "Restore", nextS: "Next story", mVoice: "Voice", mVideo: "Video", mParts: { other: "{n} parts" } },
   de: { all: "Alle", horror: "Horror", thriller: "Thriller", romance: "Romantik",
     fear: ["Beklemmend", "Unheimlich", "Gruselig", "Furchtbar", "Albtraum"],
     top: "Wähle dein Ende", found: "{n} von {m} gefunden", ix: "Interaktiv", ends: { one: "{n} Ende", other: "{n} Enden" }, ai: "Einige Cover, Stimmen und Videos sind mit KI-Werkzeugen erstellt.", pull: "Nach oben ziehen für eine Zufallsstory", keep: "Weiterziehen", release: "Loslassen für eine Zufallsstory",
@@ -968,7 +1015,8 @@ const UI = {
     more: "mehr", read: "Lesen", cont: "Weiterlesen", by: "Geschrieben von {a}", part: "Teil {n}", partOver: "Teil {n} beginnt von vorn", storyOver: "Story beginnt von vorn", allOver: "Alle Teile beginnen von vorn",
     calling: "ruft an…", missedCall: "Verpasster Anruf von {x}", noAnswer: "Keine Antwort von {x}", delThem: "Diese Nachricht wurde gelöscht", delMe: "Du hast diese Nachricht gelöscht", min: "{n} Min.", online: "online", typing: "schreibt…", recA: "nimmt Audio auf…", recV: "nimmt Video auf…", sending: "sendet…",
     tap: "Tippen zum Weiterlesen", newMsgs: "Neue Nachrichten", ask: "Was schreibst du?", next: "Nächster Teil", startOver: "Neu beginnen", readAgain: "Nochmal lesen", turns: "Zurück zur Wahl",
-    ending: "Ende {n} von {m}", payT: "Deine Gratis-Taps sind aufgebraucht", payB: "Abonnieren und weiterlesen", back: "Zurück" },
+    ending: "Ende {n} von {m}", payT: "Deine Gratis-Taps sind aufgebraucht", payB: "Abonnieren und weiterlesen", back: "Zurück",
+    payWhat: { other: "Alle {n} Storys. Ohne Limit, ohne Werbung." }, payPer: "{p} im Monat", payCancel: "Jederzeit kündbar", payRestore: "Wiederherstellen", nextS: "Nächste Story", mVoice: "Stimme", mVideo: "Video", mParts: { other: "{n} Teile" } },
   fr: { all: "Tout", horror: "Horreur", thriller: "Thriller", romance: "Romance",
     fear: ["Troublant", "Glauque", "Effrayant", "Terrifiant", "Cauchemar"],
     top: "Choisis ta fin", found: "{n} sur {m} trouvées", ix: "Interactive", ends: { one: "{n} fin", other: "{n} fins" }, ai: "Certaines couvertures, voix et vidéos sont créées avec des outils d’IA.", pull: "Tirez vers le haut : histoire au hasard", keep: "Continuez", release: "Relâchez : histoire au hasard",
@@ -979,7 +1027,8 @@ const UI = {
     more: "plus", read: "Lire", cont: "Continuer", by: "Écrit par {a}", part: "Partie {n}", partOver: "La partie {n} recommence", storyOver: "L'histoire recommence", allOver: "Toutes les parties recommencent",
     calling: "appelle…", missedCall: "Appel manqué de {x}", noAnswer: "Pas de réponse de {x}", delThem: "Ce message a été supprimé", delMe: "Tu as supprimé ce message", min: "{n} min", online: "en ligne", typing: "écrit…", recA: "enregistre un audio…", recV: "enregistre une vidéo…", sending: "envoi…",
     tap: "Touchez pour continuer", newMsgs: "Nouveaux messages", ask: "Que réponds-tu ?", next: "Partie suivante", startOver: "Recommencer", readAgain: "Relire", turns: "Revenir à un choix",
-    ending: "Fin {n} sur {m}", payT: "Vos touches gratuites sont épuisées", payB: "Abonnez-vous pour continuer", back: "Retour" },
+    ending: "Fin {n} sur {m}", payT: "Vos touches gratuites sont épuisées", payB: "Abonnez-vous pour continuer", back: "Retour",
+    payWhat: { other: "Les {n} histoires. Sans limite, sans pub." }, payPer: "{p} par mois", payCancel: "Résiliable à tout moment", payRestore: "Restaurer", nextS: "Histoire suivante", mVoice: "Voix", mVideo: "Vidéo", mParts: { other: "{n} parties" } },
   es: { all: "Todo", horror: "Terror", thriller: "Suspense", romance: "Romance",
     fear: ["Inquietante", "Escalofriante", "Da miedo", "Aterrador", "Pesadilla"],
     top: "Elige tu final", found: "{n} de {m} encontrados", ix: "Interactiva", ends: { one: "{n} final", other: "{n} finales" }, ai: "Algunas portadas, voces y vídeos están hechos con herramientas de IA.", pull: "Desliza hacia arriba: historia al azar", keep: "Sigue deslizando", release: "Suelta: historia al azar",
@@ -990,7 +1039,8 @@ const UI = {
     more: "más", read: "Leer", cont: "Continuar", by: "Escrita por {a}", part: "Parte {n}", partOver: "La parte {n} empieza de nuevo", storyOver: "La historia empieza de nuevo", allOver: "Todas las partes empiezan de nuevo",
     calling: "llamando…", missedCall: "Llamada perdida de {x}", noAnswer: "{x} no contesta", delThem: "Se eliminó este mensaje", delMe: "Eliminaste este mensaje", min: "{n} min", online: "en línea", typing: "escribiendo…", recA: "grabando audio…", recV: "grabando video…", sending: "enviando…",
     tap: "Toca para continuar", newMsgs: "Mensajes nuevos", ask: "¿Qué respondes?", next: "Siguiente parte", startOver: "Empezar de nuevo", readAgain: "Leer de nuevo", turns: "Volver a una elección",
-    ending: "Final {n} de {m}", payT: "Ya usaste tus toques gratis", payB: "Suscríbete para seguir leyendo", back: "Atrás" },
+    ending: "Final {n} de {m}", payT: "Ya usaste tus toques gratis", payB: "Suscríbete para seguir leyendo", back: "Atrás",
+    payWhat: { other: "Las {n} historias. Sin límites ni anuncios." }, payPer: "{p} al mes", payCancel: "Cancela cuando quieras", payRestore: "Restaurar", nextS: "Siguiente historia", mVoice: "Voz", mVideo: "Vídeo", mParts: { other: "{n} partes" } },
   ru: { all: "Все", horror: "Ужасы", thriller: "Триллер", romance: "Романтика",
     fear: ["Тревожно", "Жутко", "Страшно", "Ужасающе", "Кошмар"],
     top: "Выбери концовку", found: "найдено {n} из {m}", ix: "Выбор", ends: { one: "{n} концовка", few: "{n} концовки", many: "{n} концовок", other: "{n} концовки" }, ai: "Некоторые обложки, голоса и видео сделаны с помощью ИИ.", pull: "Потяните вверх — случайная история", keep: "Тяните дальше", release: "Отпустите — случайная история",
@@ -1001,7 +1051,8 @@ const UI = {
     more: "ещё", read: "Читать", cont: "Продолжить", by: "Автор: {a}", part: "Часть {n}", partOver: "Часть {n} начнётся заново", storyOver: "История начнётся заново", allOver: "Все части начнутся заново",
     calling: "звонит…", missedCall: "Пропущенный звонок: {x}", noAnswer: "Нет ответа: {x}", delThem: "Сообщение удалено", delMe: "Сообщение удалено", min: "{n} мин", online: "в сети", typing: "печатает…", recA: "записывает аудио…", recV: "записывает видео…", sending: "отправляет…",
     tap: "Нажмите, чтобы продолжить", newMsgs: "Новые сообщения", ask: "Что ответишь?", next: "Следующая часть", startOver: "Начать заново", readAgain: "Читать снова", turns: "Вернуться к выбору",
-    ending: "Концовка {n} из {m}", payT: "Бесплатные нажатия закончились", payB: "Подписаться и читать дальше", back: "Назад" },
+    ending: "Концовка {n} из {m}", payT: "Бесплатные нажатия закончились", payB: "Подписаться и читать дальше", back: "Назад",
+    payWhat: { one: "Все {n} история. Без ограничений и рекламы.", few: "Все {n} истории. Без ограничений и рекламы.", other: "Все {n} историй. Без ограничений и рекламы." }, payPer: "{p} в месяц", payCancel: "Отмена в любой момент", payRestore: "Восстановить", nextS: "Следующая история", mVoice: "Голос", mVideo: "Видео", mParts: { one: "{n} часть", few: "{n} части", other: "{n} частей" } },
 };
 let LANG = "en";
 /* one word of the interface in the current language; {n}, {m}, {a}, {x} are filled in */
@@ -1088,7 +1139,7 @@ function measureCover(img) {
   /* BUGS 307 (Motion 13): the chat's round avatar (D) is a 38 px circle — the hand placing above (made for cards that cut
      what spills out) gave a wide cover 57 × 38 px, drawn as an oval over the name. It fills the circle, centred on the
      picture's safe part. */
-  if (box.classList.contains("avatar")) { Object.assign(img.style, { objectFit: "cover", objectPosition: `${(z[0] + z[2]) * 50}% ${(z[1] + z[3]) * 50}%` }); return null; }
+  if (box.classList.contains("avatar") || box.classList.contains("mini")) { Object.assign(img.style, { objectFit: "cover", objectPosition: `${(z[0] + z[2]) * 50}% ${(z[1] + z[3]) * 50}%` }); return null; }
   if (!img._frame) { const bw0 = box.clientWidth, bh0 = box.clientHeight; if (!bw0 || !bh0) return null;
     img._frame = { l: img.offsetLeft / bw0, t: img.offsetTop / bh0, w: img.offsetWidth / bw0, h: img.offsetHeight / bh0 }; }
   const fr = img._frame, BW = box.clientWidth, BH = box.clientHeight; if (!BW || !BH) return null;
@@ -1193,6 +1244,7 @@ function topOfWeek() {      // (the old name is kept: the slider's five stories)
    the story itself (build.py counts its ending nodes), in each language's own plural. On a narrow tile (a 320 px phone)
    the first word steps aside and the pill reads "4 endings" (CSS @container tile). */
 const PLURAL = {}, plural = n => (PLURAL[LANG] || (PLURAL[LANG] = new Intl.PluralRules(LANG))).select(n);   // (made once per language: making one for every pill took 11 ms of a home page, #212)
+const trN = (k, n) => { const f = (UI[LANG] && UI[LANG][k]) || UI.en[k], q = plural(n); return (f[q] || f.other).replace("{n}", n); };   // a plural line: { one, few, many, other }
 const endsText = n => { const f = (UI[LANG] && UI[LANG].ends) || UI.en.ends, k = plural(n); return (f[k] || f.other).replace("{n} ", n + "\u00a0"); };   // the number never parts from its word
 const ixPill = (s, dots = "") => s.interactive ? `<span class="pill ix" role="text" aria-label="${esc(tr("ix") + ", " + endsText(s.endings) + (dots ? ", " + tr("found", { n: endsFound(s).length, m: allEnds(s).length }) : ""))}"><span class="ix-w" aria-hidden="true">${tr("ix")} · </span><span class="ix-n" aria-hidden="true">${endsText(s.endings)}</span>${dots}</span>` : "";
 /* Motion 7 (2026-12-21, chosen by Claude, Pavel may change): the endings a reader has reached are remembered, per story,
@@ -1372,7 +1424,7 @@ let TAB_FADE = false;
 const PANES = {};
 const KEEP = new Set(["home", "fav", "search", "menu"]);
 let NO_KEEP = false;   // this one switch only: the tab being left is not kept (see menu: the Russian letters)
-const paneStamp = t => JSON.stringify([t, LANG, favs(), premium(), t === "home" ? genre : ""]);
+const paneStamp = t => JSON.stringify([t, LANG, favs(), premium(), t === "home" ? genre + uiVar().tiles + uiVar().cont : ""]);
 /* the pane's own pieces that live in the app beside it (the owl's eyes, the random reel) carry its name */
 const dropPane = t => { const k = PANES[t]; delete PANES[t]; if (!k) return; k.el.remove(); app.querySelectorAll(`:scope > [data-pane="${t}"]`).forEach(e => e.remove()); };
 /* #262: a kept Stories tab shown again drew the cards in sight in the tap's frame — and in the very next frame the phone
@@ -1510,9 +1562,52 @@ function tileProgress(s) {
   const seen = BAR_SEEN.get(s.id) === f; setTimeout(() => BAR_SEEN.set(s.id, f), 0);   // the same story twice on one page: both fill, or neither
   return `<span class="bar${seen ? " still" : ""}" style="--f:${Math.max(.03, f).toFixed(3)}" aria-label="${f >= 1 ? "Read" : Math.round(f * 100) + "% read"}"><i></i></span>`;
 }
+/* R1 (research 2026-12, TEST-VARIANTS "Continue row" A = the default, chosen by Claude 2026-12-26, Pavel may change):
+   between the slider's dots and the genres, only while a story is started and not finished — a card per story (the last
+   opened first, at most 4): a round 44 px cover, "Continue · Part 2", the title, and a 30 px ring with the part's progress
+   around a play mark. One card: the row's full width; two or more: 82 % each, the next one peeking, sideways scroll with
+   snap. A tap opens the chat straight where the reader stopped (no story page). Progress comes from the same saved
+   "p:<id>" as the tiles' lines. The row changes only where no one sees it: while a chat or a story page covers Home (or
+   when the tab is shown again); after that it is simply there — nothing on a visible Home jumps. */
+function contList() {
+  if (uiVar().cont !== "A") return [];
+  const rec = store.get("recent", []), at = id => { const k = rec.indexOf(id); return k < 0 ? 99 : k; }, out = [];
+  try { for (let k = 0; k < localStorage.length; k++) { const key = localStorage.key(k); if (!key.startsWith("squeal:p:")) continue;
+    const s = STORIES.find(x => x.id === key.slice(9)); if (!s) continue; const n = progress(s); if (n > 0 && n < 100) out.push(s); } } catch {}
+  return out.sort((a, b) => at(a.id) - at(b.id) || STORIES.indexOf(a) - STORIES.indexOf(b)).slice(0, 4);
+}
+function contCard(s) { const p = prog(s), k = nextPart(s, p), f = Math.max(.04, Math.min(1, partPct(s, p, k))), multi = s.episodes.length > 1;
+  const sub = tr("cont") + (multi ? " · " + tr("part", { n: k + 1 }) : "");
+  return `<button class="cont-card" data-cont="${s.id}" role="listitem" aria-label="${esc(sub + ": " + s.title + ", " + Math.round(f * 100) + "%")}"><span class="mini" aria-hidden="true">${cover(s)}</span><span class="cc-w" aria-hidden="true"><small>${esc(sub)}</small><b>${esc(s.title)}</b></span><span class="cc-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="tr" cx="16" cy="16" r="14"/><circle class="fl" cx="16" cy="16" r="14" pathLength="1" style="stroke-dashoffset:${(1 - f).toFixed(3)}"/><path d="M13 10.6v10.8c0 .6.7 1 1.2.6l8-5.4c.5-.3.5-1 0-1.3l-8-5.3c-.5-.4-1.2 0-1.2.6z"/></svg></span></button>`; }
+const contSig = list => list.map(s => { const p = prog(s); return s.id + ":" + p.ep + ":" + p.pos.join(","); }).join("|") + "|" + LANG;
+function contHTML(list = contList()) { return list.length ? `<div class="cont-row${list.length > 1 ? " many" : ""}" data-sig="${esc(contSig(list))}" role="list" aria-label="${esc(tr("cont"))}">${list.map(contCard).join("")}</div>` : ""; }
+/* the row in this home page made true; a row that comes or goes above what is in sight keeps the sight still */
+function syncCont(view) {
+  if (!view || view.dataset.pane !== "home") return;
+  const chips = view.querySelector(":scope > .chips"); if (!chips) return;
+  const list = contList(), sig = list.length ? contSig(list) : "", old = view.querySelector(":scope > .cont-row");
+  if ((old ? old.dataset.sig : "") === sig) return;
+  const top = view.scrollTop, y0 = chips.offsetTop;
+  old?.remove();
+  if (list.length) { const t = document.createElement("template"); t.innerHTML = contHTML(list); const row = t.content.firstElementChild; view.insertBefore(row, chips); wireCont(row); }
+  if (top > 0) view.scrollTop = top + chips.offsetTop - y0;
+}
+function contViews() { const v = app.querySelector(':scope > main.view#view[data-pane="home"]'); return [v, PANES.home?.el].filter(Boolean); }
+/* a story page or a chat at rest covers Home: changes made now are never seen happening */
+function homeCovered() { return [...layer.children].some(e => (e.classList.contains("screen") || e.classList.contains("sheet")) && !e._leaving && !e._closing && e.style.visibility !== "hidden"
+  && !e.getAnimations().some(a => a.playState === "running")); }
+var CONT_T = 0;
+function contSoon() { if (CONT_T || typeof requestAnimationFrame !== "function") return;
+  CONT_T = requestAnimationFrame(() => { CONT_T = 0; try { if (homeCovered()) contViews().forEach(syncCont); } catch {} }); }
+function wireCont(root) {
+  root.querySelectorAll("[data-cont]").forEach(b => { if (b._w) return; b._w = true;
+    b.addEventListener("pointerdown", () => b.classList.add("pressing")); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, () => b.classList.remove("pressing")));
+    b.onclick = () => { if (liveSheet() || layer.querySelector(".screen:not(.sheet)")) return; openStory(b.dataset.cont); }; });
+}
 /* after reading: every progress line on the page catches up with what was saved, in place */
 function syncBars(root = document) {
   if (root === document) BARS_V = PROG_V;                          // (every tab in the app, kept ones too, is true as of now)
+  (root === document ? contViews() : [root]).forEach(v => v.dataset?.pane === "home" && syncCont(v));
   root.querySelectorAll("[data-id]").forEach(el => {
     const host = el.matches(".tile") ? el : el.querySelector(".thumb, .face");
     if (!host) return;
@@ -1525,10 +1620,15 @@ function syncBars(root = document) {
   });
 }
 /* TEMPORARY — NEW BADGE: the red "NEW" (s.isNew) is switched off for every story in one place, build.py (NEW = set()) */
+/* R9 (research 2026-12, TEST-VARIANTS "Calm tiles" A = the default, chosen by Claude 2026-12-26, Pavel may change):
+   with a genre chosen the tiles no longer repeat it ("Horror" on every Horror tile), and "Interactive · 4 endings" — on 59
+   of 75 tiles, so its purple marked nothing — is the plain pill with a small purple dot (5 px) before its words. "–" in the
+   Design test: as before. */
 function tilesHTML(list, f) {
+  const calm = uiVar().tiles === "A", g = calm && genre !== "all" ? "" : null;
   return list.map(s => `<button class="tile" id="t-${s.id}" data-id="${s.id}">${cover(s)}<span class="shade"></span>${tileProgress(s)}${s.isNew ? `<span class="new">NEW</span>` : ""}
       ${f.includes(s.id) ? `<span class="fav">${ICON.heartDrawn}</span>` : ""}
-      <div><b>${esc(s.title)}</b><span class="pills"><span class="pill">${GENRES[s.genre]}</span><span class="pill">${readMin(s)}</span>${ixPill(s)}</span></div></button>`).join("");
+      <div><b>${esc(s.title)}</b><span class="pills">${g ?? `<span class="pill">${GENRES[s.genre]}</span>`}<span class="pill">${readMin(s)}</span>${calm ? ixPill(s).replace('class="pill ix"', 'class="pill ix q"') : ixPill(s)}</span></div></button>`).join("");
 }
 /* tap opens; hold toggles favourite, and the tile's heart pops in or shrinks away in place */
 const centre = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
@@ -1766,13 +1866,14 @@ function homeContent(n = Infinity) {
     return `<button class="hero" id="h-${h.id}" data-id="${h.id}" aria-label="${esc(h.title)}">${cover(h)}<span class="shade"></span>${art}</button>`; };
   return (`<span class="label">${tr("top")}</span>
     <div class="slider" id="slider" aria-label="${esc(tr("top"))}">${heroHTML(TOP[TOP.length - 1]).replace('class="hero"', 'class="hero loop" aria-hidden="true" tabindex="-1"').replace(/id="h-[^"]*"/, "")}${TOP.map(heroHTML).join("")}${heroHTML(TOP[0]).replace('class="hero"', 'class="hero loop" aria-hidden="true" tabindex="-1"').replace(/id="h-[^"]*"/, "")}</div>
-    <div class="dots" id="dots" aria-hidden="true">${TOP.map(() => "<i></i>").join("")}<span class="worm"><b></b></span></div>
+    <div class="dots" id="dots" aria-hidden="true">${TOP.map(() => "<i></i>").join("")}<span class="worm"><b></b></span></div>${contHTML()}
     <div class="chips" role="group" aria-label="Genre"><span class="chip-ind" aria-hidden="true"></span>${Object.entries(GENRES).map(([k, v]) => `<button class="chip${k === genre ? " near" : ""}" id="g-${k}" data-g="${k}" aria-pressed="${k === genre}"><span>${v}</span></button>`).join("")}</div>
     <div class="grid" id="grid">${tilesHTML(list, f)}</div>
     <p class="hint pull-hint" id="pull-hint">${tr("pull")}</p>`);
 }
 
 function wireHome() {
+  app.querySelectorAll(":scope > main.view > .cont-row").forEach(wireCont);   // R1
   const chipRow = app.querySelector(".chips");
   if (chipRow && !chipRow._wired) { chipRow._wired = true;      // kept through a refresh: wired once
   /* a genre change swaps only the grid: old tiles fade, new ones rise in; the slider is not touched */
@@ -3126,12 +3227,12 @@ function menu() {
     <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>
     <div class="ui-test" id="ui-test"><!-- TEST-VARIANTS: temporary, for the owner to compare; remove with everything marked TEST-VARIANTS -->
       <span class="ui-h" data-w="0"></span>
-      ${["choice", "open", "prog", "pull", "undo", "reveal"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
+      ${["choice", "open", "prog", "pull", "undo", "cont", "next", "tiles", "reveal"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
     </div>
     <p class="m-about" id="m-about"></p>`);
   /* TEST-VARIANTS: "Design test" — two rows of A / B / C (2026-12-19) */
-  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove", "Text on opening"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig", "Text beim Öffnen"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait", "Texte à l’ouverture"],
-    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer", "Texto al abrir"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления", "Текст при открытии"] };
+  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove", "Continue row", "Next story", "Calm tiles", "Text on opening"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig", "Weiterlesen", "Nächste Story", "Ruhige Kacheln", "Text beim Öffnen"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait", "Reprendre", "Histoire suivante", "Tuiles calmes", "Texte à l’ouverture"],
+    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer", "Seguir leyendo", "Siguiente historia", "Tarjetas calmas", "Texto al abrir"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления", "Продолжить", "Следующая история", "Спокойные плитки", "Текст при открытии"] };
   const uiWords = () => app.querySelectorAll("#ui-test [data-w]").forEach(x => { x.textContent = (UI_W[LANG] || UI_W.en)[+x.dataset.w];
     if (x.dataset.w !== "0") x.nextElementSibling.setAttribute("aria-label", x.textContent); });
   uiWords();
@@ -3249,8 +3350,8 @@ const reduce = () => REDUCE_MQ.matches;
    A saved look from before (no "v") was written whole by the Menu — every row at once, whichever one was tapped — so an
    "A" opening or an "off" progress in it may be nothing but the old default: those take the new ones. Any other letter
    was picked on purpose and is kept. (A save without the "choice" row was not made by the Menu: kept as it is.) */
-const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0", undo: "0", reveal: "A" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
-const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"], undo: ["0", "A"], reveal: ["0", "A", "B", "C"] };   /* (2026-12-26: "reveal" — the story page's text, see sheetContent) (Motion 10: "pull" — see the story page's swipe down; Motion 12: "undo" — see Favourites) */
+const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0", undo: "0", cont: "A", next: "A", tiles: "A", reveal: "A" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
+const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"], undo: ["0", "A"], cont: ["0", "A"], next: ["0", "A"], tiles: ["0", "A"], reveal: ["0", "A", "B", "C"] };   /* (2026-12-26: "reveal" — the story page's text, see sheetContent) (research build 2026-12-26: "cont" — the Continue row on Home (R1), "next" — the next story at an ending (R5), "tiles" — calm tiles (R9); all three on by default, Claude's pick) */   /* (Motion 10: "pull" — see the story page's swipe down; Motion 12: "undo" — see Favourites) */
 const uiVar = () => { const v = store.get("ui", {}) || {}, out = {}, old = v.v !== UI_V && "choice" in v;
   for (const k in UI_OPTS) out[k] = UI_OPTS[k].includes(v[k]) && !(old && UI_OLD[k] === v[k]) ? v[k] : UI_DEFAULT[k];
   return out; };
@@ -3365,6 +3466,43 @@ function fitCap(sheet, s) {
   set(n);
 }
 document.fonts?.addEventListener?.("loadingdone", () => { const sh = liveSheet(); if (sh?._story) fitCap(sh, sh._story); });   // (measured in the stand-in letters: again in the real ones)
+/* R5: the next story after an ending — one the reader has not opened, the same genre and interactive first, then the same
+   genre, then interactive, then any; in the catalogue's order from the story just read (so it is the same one every time
+   this ending is shown). Nothing unread left: one not finished. Nothing at all: no card. */
+function nextStory(cur) {
+  const at = STORIES.indexOf(cur), order = [...STORIES.slice(at + 1), ...STORIES.slice(0, Math.max(0, at))].filter(x => x !== cur);
+  const unread = order.filter(x => progress(x) === 0), pool = unread.length ? unread : order.filter(x => progress(x) < 100);
+  const score = x => (x.genre === cur.genre ? 2 : 0) + (x.interactive ? 1 : 0);
+  return pool.reduce((b, x) => (b == null || score(x) > score(b) ? x : b), null);
+}
+const NEXT_LOCK = 700;
+const nextCard = n => `<button class="nexts" id="nexts" data-next="${n.id}" aria-label="${esc(tr("nextS") + ": " + n.title)}"><span class="mini" aria-hidden="true">${cover(n)}</span><span class="nx-w" aria-hidden="true"><small>${tr("nextS")}</small><b>${esc(n.title)}</b><em>${GENRES[n.genre]} · ${readMin(n)}${n.interactive ? " · " + endsText(n.endings) : ""}</em></span><svg class="nx-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4c0 .6.7 1 1.2.6l8-5.2c.5-.3.5-1 0-1.3l-8-5.1c-.5-.4-1.2 0-1.2.6z" fill="currentColor"/></svg></button>`;
+/* the next story's page grows over the ending (from 92 %, as from no card); the chat just read and its page go once the
+   new page covers them — under it is Home, where ✕ lands */
+function toNextStory(scr, id) {
+  const old = liveSheet();
+  scr._leaving = true; scr._stop(); scr.style.pointerEvents = "none";
+  if (old) { (old._hide || []).forEach(e => e.style.visibility = ""); old._wired?.abort(); old.remove(); }
+  lastCard = null; preview(id);
+  const sh = liveSheet(), gone = () => { if (!scr.isConnected) return; scr.remove(); syncBars(); };
+  if (!sh || reduce()) return gone();
+  Promise.allSettled(sh.getAnimations({ subtree: true }).filter(a => a.effect?.target === sh).map(a => a.finished)).then(() => requestAnimationFrame(gone));
+  setTimeout(gone, 700);
+}
+/* R11 (research 2026-12, chosen by Claude 2026-12-26, Pavel may change): a small row of what is inside — voice notes, video
+   circles, parts — under the description, only for a story that has them; 13 px, the caption colour, a 14 px line icon */
+const MEDIA = new WeakMap();
+function mediaOf(s) { let m = MEDIA.get(s); if (m) return m; m = { voice: false, video: false };
+  for (const e of s.episodes) for (const x of e.nodes ? Object.values(e.nodes).flatMap(n => n.messages) : e.messages) { if (x.voice) m.voice = true; if (x.video) m.video = true; }
+  MEDIA.set(s, m); return m; }
+const MARK_ICON = {
+  voice: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="1.8" width="5" height="8.4" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.2 7.6a4.8 4.8 0 0 0 9.6 0M8 12.4v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  video: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 5.6v4.8L10.4 8z" fill="currentColor"/></svg>',
+  parts: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="3" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="7" width="12" height="3" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="11.5" width="7" height="2.2" rx="1.1" fill="currentColor"/></svg>' };
+function marksHTML(s) { const m = mediaOf(s), out = [];
+  if (m.voice) out.push(["voice", tr("mVoice")]); if (m.video) out.push(["video", tr("mVideo")]);
+  if (s.episodes.length > 1) out.push(["parts", trN("mParts", s.episodes.length)]);
+  return out.length ? `<div class="marks" role="list">${out.map(([k, w]) => `<span class="mark" role="listitem">${MARK_ICON[k]}${esc(w)}</span>`).join("")}</div>` : ""; }
 function sheetHTML(s, dry) {
   const pct = progress(s), total = totalOf(s), liked = favs().includes(s.id), pr = prog(s), multi = s.episodes.length > 1;
   /* the part a tap on the main button opens: the current one, or the next unfinished */
@@ -3377,7 +3515,7 @@ function sheetHTML(s, dry) {
     <div class="pv-cover" data-tint="${s.id}">${cover(s)}<span class="shade"></span>
       <div class="cap"><small${CAPFIT.get(capKey(s)) ? ` class="fit${CAPFIT.get(capKey(s))}"` : ""}>${GENRES[s.genre]}<span class="dot" aria-hidden="true"></span><span id="pv-time">${readMin(s)}</span>${s.interactive ? '<span class="dot" aria-hidden="true"></span>' + ixPill(s, pageDots(s, dry)) : ""}</small><h1>${esc(s.title)}</h1></div></div>
     <div class="pv-body">
-      <div class="desc-w"><p class="desc">${esc(s.description)}</p><button class="more" id="pv-more" hidden>${tr("more")}</button></div>
+      <div class="desc-w"><p class="desc">${esc(s.description)}</p><button class="more" id="pv-more" hidden>${tr("more")}</button></div>${marksHTML(s)}
       ${s.author ? `<span class="by">${esc(tr("by", { a: s.author }))}</span>` : ""}
       ${multi ? `<div class="parts ind" data-at="${at}">${s.episodes.map((e, i) => `<button class="part${i === at && pct < 100 ? " here" : ""}${partPct(s, pr, i) >= 1 ? " done" : ""}" data-ep="${i}" style="--f:${partPct(s, pr, i)}">${partPct(s, pr, i) > 0 ? `<span class="water" aria-hidden="true"><i style="animation-delay:${i * 90}ms">${WAVES}</i></span>` : ""}<span>${tr("part", { n: i + 1 })}</span></button>`).join("")}<span class="part-ind" aria-hidden="true"></span></div>` : ""}
       <button class="read" id="pv-read"><span>${readLabel}</span></button>
@@ -3509,7 +3647,7 @@ window.addEventListener("pointercancel", e => { if (PRESSED && e.pointerId === P
    darken 10 % in 0.08 s; let go and they spring back with the app's spring (--m-pop, 0.22 s); a quick tap still shows
    at least 0.09 s of the dip. Cancel (words only) dims to 50 % instead, as iOS text buttons do. A finger that moves
    8 px is a scroll or a slide: the press lets go. Reduce motion: only the darkening. Visual only — never a tap. */
-const PRESS2 = [[".tap, .paywall button, .m-row, .part", .97], [".turn", .95], ["#pv-back, .head .back", .88], [".s-cancel, .toast .t-act", 0], [".m-back, .newpill", .88]];   // (Motion 13: the toast's Undo dims like Cancel; the Menu's ← and the chat's "↓" give like ← and ✕ — the Menu's ← had an instant 50 % jump, the "↓" nothing)
+const PRESS2 = [[".tap, .paywall button, .m-row, .part, .nexts", .97], [".turn", .95], ["#pv-back, .head .back", .88], [".s-cancel, .toast .t-act", 0], [".m-back, .newpill", .88]];   // (Motion 13: the toast's Undo dims like Cancel; the Menu's ← and the chat's "↓" give like ← and ✕ — the Menu's ← had an instant 50 % jump, the "↓" nothing)
 let P2 = null;
 function press2End(cancel) {
   const P = P2; if (!P) return; P2 = null;
@@ -3803,8 +3941,9 @@ function fitStill(sheet) {
     const min = Math.max(150, Math.round(sheet.clientHeight * .25), cap ? under + 8 + cap.offsetHeight + 18 : 0) + "px";
     if (cov.style.minHeight ? cov.style.minHeight !== min : cov.offsetHeight < parseFloat(min)) cov.style.minHeight = min; }
   if (!desc.classList.contains("open")) {
-    let n = 14; if ((desc.style.getPropertyValue("--lines") || "14") !== "14") desc.style.setProperty("--lines", n);   // (14 is what the page has without being told)
-    while (sc.scrollHeight > sc.clientHeight + 1 && n > 3) desc.style.setProperty("--lines", --n);
+    /* R11 (2026-12-26, chosen by Claude, Pavel may change): three lines and "more", on every phone (it used to be as many
+       lines as the screen had room for, up to 14 — seven lines of grey before the button at 393 px) */
+    if (desc.style.getPropertyValue("--lines")) desc.style.removeProperty("--lines");   // (3 is what the page has without being told)
     const fits = desc.scrollHeight <= desc.clientHeight + 1; if (more && more.hidden !== fits) more.hidden = fits; }
   const oy = sc.scrollHeight > sc.clientHeight + 1 ? "auto" : ""; if (sc.style.overflowY !== oy) sc.style.overflowY = oy;   // still too tall (landscape, a small phone, the description opened): it scrolls, "Read" is never cut off (2026-11-11)
 }
@@ -4461,6 +4600,10 @@ function voiceBubble(d, m) {
   };
 }
 const FREE_TAPS = 100;
+/* PRICE PLACEHOLDER (R6, 2026-12-26): the repo has no App Store product yet (no StoreKit file, no price in the Swift code).
+   Change the price here — the paywall's line "$4.99 a month" takes it in every language. In the iPhone app the price
+   and its period come from the store itself (StoreKit Product.displayPrice and the subscription period), never typed in. */
+const PAY_PRICE = "$4.99";
 const premium = () => store.get("premium", true);   // prototype: the owner reads as a subscriber by default (Menu → Subscription switches it)
 const freeTaps = () => store.get("taps", FREE_TAPS);
 let timer = null;
@@ -4531,6 +4674,11 @@ function slideGhostGone(g) { const t = setInterval(() => { if ([...g.children].s
 
 /* how long before this tap the previous one came, anywhere on the screen: the reading rhythm (#177) */
 let TAP_AT = -1e9, TAP_GAP = 1e9;
+/* R14 (research 2026-12, chosen by Claude 2026-12-26, Pavel may change): "Tap to continue" fades out (0.5 s) after the
+   reader's 5th reading tap in this run of the app — they have learned it — and comes back (0.6 s, then it breathes as
+   before) after 10 s without a tap; the next tap fades it again. A new chat in the same run starts without it. The
+   question over the answers ("What do you say?") is never hidden. */
+let READ_TAPS = 0; const QUIET_AFTER = 5;
 window.addEventListener("pointerdown", () => { const t = performance.now(); TAP_GAP = t - TAP_AT; TAP_AT = t; }, true);
 function openStory(id, epIndex, opt) {
   clearTimeout(PART_T);                                              // a part picked on the disc a moment before never overrides what opens now (2026-11-11)
@@ -4631,6 +4779,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
   if (scr.animate && !reduce() && !prev && !(UIV.open === "D" && !OPEN_SWIPE && chatCarry(scr)))
     scr.animate([{ transform: OPEN_FROM === "bottom" ? "translateY(100%)" : "translateX(100%)" }, { transform: "none" }], { duration: 340, easing: EASE });
   const log = scr.querySelector("#log"), foot = scr.querySelector("#foot"), status = scr.querySelector("#status");
+  if (READ_TAPS >= QUIET_AFTER) foot.classList.add("quiet");          // (R14: learned earlier in this run)
   /* like WhatsApp: when something new appears at the bottom, the conversation glides up to make room
      (0.26 s, easing out) instead of jumping; a finger on the chat stops the glide */
   let glideRaf = 0;
@@ -5050,7 +5199,9 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
   const nudge = () => { clearTimeout(idleT);
     if (foot.classList.contains("idle")) { const c = foot.querySelector(".cont"), o = c && !reduce() && c.animate ? +getComputedStyle(c).opacity : null;
       foot.classList.remove("idle"); if (o != null && o < .89) c.animate([{ opacity: o }, { opacity: .9 }], { duration: 220, easing: "ease-out" }); }
-    idleT = setTimeout(() => { if (scr.isConnected) foot.classList.add("idle"); }, 10000); };
+    foot.classList.remove("woke");
+    idleT = setTimeout(() => { if (!scr.isConnected) return; foot.classList.add("idle");
+      if (foot.classList.contains("quiet")) { foot.classList.remove("quiet"); foot.classList.add("woke"); } }, 10000); };   // R14: back after 10 s without a tap
   scr.addEventListener("pointerdown", nudge);
   /* how long before this tap the previous one came (anywhere in the chat): the reading rhythm (#177) */
 
@@ -5290,8 +5441,17 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
          2. "Read again" / "Start over" takes no tap for its first 1.2 s on screen, and never a tap that is still part of
             the reading rhythm (another tap, anywhere, less than 0.8 s before it) — it wants one calm tap of its own;
          3. and even then nothing is wiped until the reader has really read on (see "again" in openStory). */
-      foot.innerHTML = `<button class="tap again" id="again">${path ? tr("startOver") : tr("readAgain")}</button>${last ? "" : `<button class="tap primary" id="next">${tr("next")}</button>`}`;
+      /* R5 (research 2026-12, TEST-VARIANTS "Next story" A = the default, chosen by Claude 2026-12-26, Pavel may change):
+         the end of the last part leads on — one card with the next story (cover, title, genre · time) stands where "Tap to
+         continue" stood, the main button; "Start over" / "Read again" becomes a small quiet word above it */
+      const nx = last && uiVar().next === "A" ? nextStory(s) : null;
+      foot.classList.toggle("nx", !!nx);
+      foot.innerHTML = `<button class="tap again" id="again">${path ? tr("startOver") : tr("readAgain")}</button>${last ? nx ? nextCard(nx) : "" : `<button class="tap primary" id="next">${tr("next")}</button>`}`;
       const next = foot.querySelector("#next");
+      const nxb = foot.querySelector("#nexts");
+      if (nxb) { nxb.classList.add("lock"); setTimeout(() => { if (nxb.isConnected) nxb.classList.remove("lock"); }, Math.max(0, scr._endShown + NEXT_LOCK - performance.now()));
+        /* (#177's lesson: a tap still in the reading rhythm, or in its first 0.7 s, never leaves the story) */
+        nxb.onclick = () => { if (early() || endEarly() || performance.now() - scr._endShown < NEXT_LOCK || TAP_GAP < 450) return; toNextStory(scr, nxb.dataset.next); }; }
       /* dimmed (.45) while it takes no tap, then 0.25 s to full; reduced motion: just switched (see .lock in the CSS) */
       const againBtn = foot.querySelector("#again"); againBtn.classList.add("lock");
       setTimeout(() => { if (againBtn.isConnected) againBtn.classList.remove("lock"); }, Math.max(0, scr._endShown + 1200 - performance.now()));
@@ -5342,8 +5502,12 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     const calm = !footFirst && !reduce() && !!foot.animate && !foot.querySelector(".paywall");
     if (calm) { contGhost(); payIn = true; foot.classList.add("wait"); setTimeout(() => { if (payIn && scr.isConnected) { payIn = null; foot.classList.remove("wait"); } }, 500); }
     foot.classList.remove("hint", "pick"); foot.onclick = null;
-    foot.innerHTML = `<div class="paywall"><span>${tr("payT")}</span><button id="pay">${tr("payB")}</button></div>`;
+    /* R6 (research 2026-12, chosen by Claude 2026-12-26, Pavel may change): the same place and button, plus what opens,
+       the price and its period, "Cancel any time · Restore" — no price before the store's sheet is the category's first
+       complaint. The price: PAY_PRICE (one place). */
+    foot.innerHTML = `<div class="paywall"><span>${tr("payT")}</span><b class="pay-what">${esc(trN("payWhat", STORIES.length))}</b><button id="pay">${tr("payB")}</button><small class="pay-terms"><span>${esc(tr("payPer", { p: PAY_PRICE }))}</span><span class="sep" aria-hidden="true">·</span><span>${tr("payCancel")}</span><span class="sep" aria-hidden="true">·</span><button id="pay-restore">${tr("payRestore")}</button></small></div>`;
     const payAt = performance.now();
+    foot.querySelector("#pay-restore").onclick = e => { e.stopPropagation(); if (performance.now() - payAt < 450) return; toast(tr("inApp", { x: trA("menu")[1] })); };
     foot.querySelector("#pay").onclick = e => { e.stopPropagation(); if (performance.now() - payAt < 450) return;   // fast reading into the paywall never presses it (2026-11-13)
       toast(tr("inApp", { x: trA("menu")[0] })); };
   }
@@ -5377,6 +5541,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     /* a chat on its way out (back, swipe, another part) takes no more taps: nothing new is read or saved there (2026-11-09) */
     if (busy || st.i >= ep.messages.length || scr._leaving || !scr.isConnected) return;
     if (free !== true && !spendTap()) return;
+    if (free !== true && ++READ_TAPS >= QUIET_AFTER) foot.classList.add("quiet");   // R14: the reader has learned it
     scr._paid = free !== true && !premium();                         // paid for a message not yet shown: given back if the chat closes first (2026-11-11)
     const m = ep.messages[st.i];
     if (m.from === ep.right) { scr._paid = false; add(m); if (m.knock) knock(m.knock); st.i++; save(); glideDown(); return controls(); }
@@ -5666,7 +5831,7 @@ setTimeout(() => { const go = () => { if (menu._ru) return;
 function reveal() {
   const v = document.getElementById("view"); if (reduce() || !v || v.dataset.pane !== "home" || document.querySelector("#layer > *")) return;
   const set = (e, d) => e && e.style.setProperty("--rd", d + "s");
-  set(v.querySelector(":scope > .dots"), .04); set(v.querySelector(":scope > .chips"), .08);
+  set(v.querySelector(":scope > .dots"), .04); set(v.querySelector(":scope > .cont-row"), .06); set(v.querySelector(":scope > .chips"), .08);
   const tiles = [...v.querySelectorAll("#grid > .tile")].slice(0, firstTiles());
   tiles.forEach((t, i) => { t.classList.add("rv"); set(t, Math.min(.24, .12 + .04 * (i >> 1))); });
   app.classList.add("reveal");
