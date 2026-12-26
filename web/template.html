@@ -1,4 +1,9 @@
 <meta charset="utf-8">
+<!-- Round 4 (2026-12-26, BUGS 327; chosen by Claude, Pavel may change): the launch is never white or empty. The page's own
+     colour comes first (the artifact host's wrapper sets body{background:#fff}), and the eyes splash covers the screen
+     from the first paint until home is ready, then cross-fades into it (opacity only, 0.25 s). -->
+<meta name="color-scheme" content="dark">
+<style>html,body{background:#26243f}#splash{position:fixed;inset:0;z-index:2147483000;background:#26243f;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .25s ease-out}#splash img{width:112px;height:auto;display:block;margin-top:-4vh}#splash.out{opacity:0}#splash.out img{opacity:0;transition:opacity .15s ease-out}</style>
 <title>Squeal</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -303,6 +308,11 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .tile .fav.pop { animation: favPop .34s var(--m-pop) both; }
 .tile .fav.out { animation: favOut .2s ease-in both; }
 .tile .fav { cursor: pointer; }
+/* Round 4 (2026-12-26, BUGS 328; chosen by Claude, Pavel may change): the heart of a liked card is a small white ♥ with a
+   soft shadow, no circle — the purple disc was heavy and competed with the title. TEST-VARIANTS "Card heart": A (the
+   default) this; B the purple circle as before (html.heart-b). The badge stays the touch target (+10 px round it). */
+html:not(.heart-b) .tile .fav { top: 5px; right: 5px; width: 36px; height: 36px; background: none; color: #fff; }
+html:not(.heart-b) .tile .fav svg { width: 18px; height: 18px; filter: drop-shadow(0 1px 2px rgba(10,6,24,.55)) drop-shadow(0 0 5px rgba(10,6,24,.35)); }
 /* "Interactive · 4 endings" (2026-12-19): the same pill as genre and time, in the app's purple so it is seen first;
    where a tile has less than 130 px inside it (a 320 px phone; 148 px at 393, 139 px at 375) only "4 endings", and the
    pills stand 4 px apart instead of 6, so "Триллер" and "6 мин" share a line there too (BUGS №200) */
@@ -433,6 +443,17 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .vplay svg { width: 16px; height: 16px; fill: currentColor; }
 .vplay .i-pause, .msg.voice.playing .vplay .i-play { display: none; }
 .msg.voice.playing .vplay .i-pause { display: inline; }
+/* Round 4 (2026-12-26, BUGS 331; chosen by Claude, Pavel may change): a voice message that is still coming (slow network)
+   — a thin ring turns round the play button from the tap until the sound really plays. It fades in only after 0.15 s
+   (opacity 0.2 s), so a quick start never flashes it; it goes in 0.12 s. Only transform (the turn, 0.8 s a round) and
+   opacity. Reduced motion: the ring stands still. */
+.vload { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .12s ease-out; }
+.vload svg { width: 100%; height: 100%; display: block; animation: vspin .8s linear infinite paused; }
+.vload circle { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 28 72; }
+.msg.voice.loading .vload { opacity: .9; transition: opacity .2s ease-out .15s; }
+.msg.voice.loading .vload svg { animation-play-state: running; }
+@keyframes vspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .vload svg, .msg.voice.loading .vload svg { animation: none; } }
 .wave { flex: 1; display: flex; align-items: center; gap: 2px; height: 22px; }
 .wave i { flex: 1; min-width: 2px; border-radius: 1px; background: rgba(255,255,255,.35); transition: background .15s; }
 .wave i.on { background: #fff; }
@@ -522,7 +543,11 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .fear.gone.quick { transform: none; transition: opacity .12s linear; }   /* the field is tapped: it dissolves where it stands (Motion 2) */
 .fear .lv { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
   margin-inline: calc(-1 * max(18px, env(safe-area-inset-left, 0px)));
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+  /* Round 4 (2026-12-26, BUGS 329): the edges fade out — the last 24 px at each side go from 12 % to nothing, so a word the
+     screen cuts (320 px: "Creepy", "Terrifying") reads as one that scrolls on, not as a broken layout; full strength from
+     28 % in. The chip row's "more to the right" ends the same way (.sfilt.more) */
+  --edge-fade: linear-gradient(90deg, transparent, rgba(0,0,0,.12) 24px, #000 28%, #000 72%, rgba(0,0,0,.12) calc(100% - 24px), transparent);
+  -webkit-mask-image: var(--edge-fade); mask-image: var(--edge-fade);
   -webkit-user-select: none; user-select: none; }
 .fear .lv::-webkit-scrollbar { display: none; }
 /* empty space at both ends, half the row minus half a name, so Uneasy and Nightmare can reach the exact middle
@@ -548,7 +573,7 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 /* BUGS 326 (2026-12-26): a narrow phone (320 px) — the chips a little tighter, so English, German and Russian show all
    three whole; a row that still does not fit (Spanish, French) fades out at the right edge until it is scrolled to its end */
 @media (max-width: 340px) { .sfilt { gap: 6px; } .sf { padding: 0 11px; } .sf::after { inset: -6px -3px; } }
-.sfilt.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+.sfilt.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), rgba(0,0,0,.12) calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), rgba(0,0,0,.12) calc(100% - 24px), transparent); }   /* (round 4: the same 24-px tail as the fear dial's edges, BUGS 329) */
 .fear-cap { margin: 0 0 -4px; text-align: center; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
 @media (prefers-reduced-motion: reduce) { .sf::before { transition: none; } }
 
@@ -1031,6 +1056,7 @@ img.cover, img.cover-bg { max-width: none !important; max-height: none !importan
 @media (prefers-reduced-motion: reduce) { :is(.row-card, .row-out).snap :is(.face, .rm-vis i, .rm-vis span) { transition: none; } }
 </style>
 
+<div id="splash" aria-hidden="true"><img alt="" width="112" height="58" src="data:image/png;base64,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"></div>
 <div class="app boot" id="app"></div>
 
 <!--STORIES-->
@@ -3410,17 +3436,17 @@ function menu() {
     <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>
     <div class="ui-test" id="ui-test"><!-- TEST-VARIANTS: temporary, for the owner to compare; remove with everything marked TEST-VARIANTS -->
       <span class="ui-h" data-w="0"></span>
-      ${["choice", "open", "prog", "pull", "undo", "cont", "next", "tiles", "reveal", "ends", "lib", "shelf", "rcpt", "hmeta", "sfilt"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
+      ${["choice", "open", "prog", "pull", "undo", "cont", "next", "tiles", "reveal", "ends", "lib", "shelf", "rcpt", "hmeta", "sfilt", "heart"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
     </div>
     <p class="m-about" id="m-about"></p>`);
   /* TEST-VARIANTS: "Design test" — two rows of A / B / C (2026-12-19) */
-  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove", "Continue row", "Next story", "Calm tiles", "Text on opening", "Endings list", "Library", "Shelves", "Message status", "Slider line", "Search filters"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig", "Weiterlesen", "Nächste Story", "Ruhige Kacheln", "Text beim Öffnen", "Endenliste", "Bibliothek", "Regale", "Nachrichtenstatus", "Slider-Zeile", "Suchfilter"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait", "Reprendre", "Histoire suivante", "Tuiles calmes", "Texte à l’ouverture", "Liste des fins", "Bibliothèque", "Étagères", "Statut des messages", "Ligne du slider", "Filtres"],
-    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer", "Seguir leyendo", "Siguiente historia", "Tarjetas calmas", "Texto al abrir", "Lista de finales", "Biblioteca", "Estantes", "Estado de mensajes", "Línea del slider", "Filtros"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления", "Продолжить", "Следующая история", "Спокойные плитки", "Текст при открытии", "Список концовок", "Библиотека", "Полки", "Статус сообщений", "Подпись слайдера", "Фильтры поиска"] };
+  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove", "Continue row", "Next story", "Calm tiles", "Text on opening", "Endings list", "Library", "Shelves", "Message status", "Slider line", "Search filters", "Card heart"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig", "Weiterlesen", "Nächste Story", "Ruhige Kacheln", "Text beim Öffnen", "Endenliste", "Bibliothek", "Regale", "Nachrichtenstatus", "Slider-Zeile", "Suchfilter", "Herz auf Karte"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait", "Reprendre", "Histoire suivante", "Tuiles calmes", "Texte à l’ouverture", "Liste des fins", "Bibliothèque", "Étagères", "Statut des messages", "Ligne du slider", "Filtres", "Cœur sur la carte"],
+    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer", "Seguir leyendo", "Siguiente historia", "Tarjetas calmas", "Texto al abrir", "Lista de finales", "Biblioteca", "Estantes", "Estado de mensajes", "Línea del slider", "Filtros", "Corazón en tarjeta"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления", "Продолжить", "Следующая история", "Спокойные плитки", "Текст при открытии", "Список концовок", "Библиотека", "Полки", "Статус сообщений", "Подпись слайдера", "Фильтры поиска", "Сердечко на карточке"] };
   const uiWords = () => app.querySelectorAll("#ui-test [data-w]").forEach(x => { x.textContent = (UI_W[LANG] || UI_W.en)[+x.dataset.w];
     if (x.dataset.w !== "0") x.nextElementSibling.setAttribute("aria-label", x.textContent); });
   uiWords();
   app.querySelectorAll("#ui-test .ui-seg button").forEach(b => b.onclick = () => { const k = b.parentNode.dataset.ui;
-    store.set("ui", { ...uiVar(), [k]: b.dataset.v, v: UI_V }); haptic.tap?.();
+    store.set("ui", { ...uiVar(), [k]: b.dataset.v, v: UI_V }); haptic.tap?.(); heartLook();
     b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); });
   const rows = [...app.querySelectorAll(".m-row")], back = app.querySelector("#m-back"), title = app.querySelector("#m-title"), owl = app.querySelector(".m-owl");
   app.querySelector("#m-about").textContent = tr("ai");     // About (2026-12-19, re-audit #12): one quiet line at the very bottom
@@ -3518,11 +3544,33 @@ const layer = document.createElement("div"); layer.id = "layer"; document.body.a
 /* Motion 13 (accessibility): while a story page or a chat is open over the app, VoiceOver reads only the top one — what
    lies under it (the home page, the tab bar, a page under its chat) is hidden from it, as a sheet or a pushed screen hides
    what is under it in an iPhone app. Swift: `.fullScreenCover` / `NavigationStack` do this themselves. */
-new MutationObserver(() => {
-  const live = [...layer.children].filter(e => e.matches(".sheet, .screen") && !(e.getAttribute("aria-hidden") === "true" && !e.dataset.ax));
+/* Round 4 (2026-12-26, BUGS 330): and it is `inert` as well — no focus, no keyboard, no tap can reach it (aria-hidden alone
+   left the home page's buttons in the Tab order and reachable by Switch Control). Only while the page/chat really covers
+   it: one on its way out (_leaving / _closing) or hidden no longer counts, so a card tapped while a chat slides away
+   still opens (2026-11-10). Swift: the same comes with `.fullScreenCover` / `NavigationStack`. */
+function axSync() {
+  const all = [...layer.children].filter(e => e.matches(".sheet, .screen"));
+  const live = all.filter(e => !(e.getAttribute("aria-hidden") === "true" && !e.dataset.ax));
   if (live.length) app.setAttribute("aria-hidden", "true"); else app.removeAttribute("aria-hidden");
   live.forEach((e, k) => { if (k < live.length - 1) { e.setAttribute("aria-hidden", "true"); e.dataset.ax = "1"; } else if (e.dataset.ax) { e.removeAttribute("aria-hidden"); delete e.dataset.ax; } });
-}).observe(layer, { childList: true });
+  if (axInert(false) && !axT) axLater(450);
+}
+function axLater(ms) { axT = setTimeout(() => { if (!axInert(false)) { axT = 0; return; } if (contBusy() || !homeCovered()) return axLater(200);
+  idleDo(() => { axT = 0; axInert(true); }, 300); }, ms); }
+/* inert is given back at once (a card tapped while the chat leaves opens) but put on only once the page or chat has
+   settled (0.45 s, nothing moving on screen, then an idle moment): putting it on restyles the whole home page, and in the opening frame that cost
+   30–50 ms with the CPU 4x slower (regress "chat open" 50–67 → 83–117 ms). Returns: something is still to be put on. */
+let axT = 0;
+function axInert(take) {
+  const all = [...layer.children].filter(e => e.matches(".sheet, .screen")), cover = all.filter(e => !e._leaving && !e._closing && e.style.visibility !== "hidden"), top = cover[cover.length - 1];
+  if (!cover.length && app.inert) app.inert = false; else if (cover.length && take && !app.inert) app.inert = true;
+  let more = cover.length > 0 && !app.inert;
+  all.forEach(e => { const under = cover.includes(e) && e !== top;
+    if (under && !e.inert) { if (take) { e.inert = true; e.dataset.axi = "1"; } else more = true; } else if (!under && e.dataset.axi) { e.inert = false; delete e.dataset.axi; } });
+  return more;
+}
+const axLook = new MutationObserver(axSync);      // (a page shown or hidden under its chat: its style changes)
+new MutationObserver(recs => { recs.forEach(r => r.addedNodes.forEach(n => n.nodeType === 1 && axLook.observe(n, { attributes: true, attributeFilter: ["style"] }))); axSync(); }).observe(layer, { childList: true });
 const REDUCE_MQ = matchMedia("(prefers-reduced-motion: reduce)");      // (#255: asked for once — the answer stays live; asked anew at every use it cost 2 ms of a chat's opening frame with the CPU 4x slower)
 const reduce = () => REDUCE_MQ.matches;
 /* TEST-VARIANTS (2026-12-19): Pavel compares looks — Menu → "Design test", saved in squeal:ui; the defaults are Claude's pick.
@@ -3533,8 +3581,8 @@ const reduce = () => REDUCE_MQ.matches;
    A saved look from before (no "v") was written whole by the Menu — every row at once, whichever one was tapped — so an
    "A" opening or an "off" progress in it may be nothing but the old default: those take the new ones. Any other letter
    was picked on purpose and is kept. (A save without the "choice" row was not made by the Menu: kept as it is.) */
-const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0", undo: "0", cont: "A", next: "A", tiles: "A", reveal: "A", ends: "A", lib: "A", shelf: "0", rcpt: "A", hmeta: "A", sfilt: "A" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
-const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"], undo: ["0", "A"], cont: ["0", "A"], next: ["0", "A"], tiles: ["0", "A"], reveal: ["0", "A", "B", "C"], ends: ["0", "A"], lib: ["0", "A"], shelf: ["0", "A"], rcpt: ["0", "A"], hmeta: ["0", "A"], sfilt: ["0", "A"] };   /* (round 3, 2026-12-26: "hmeta" — the slider card's line under its title (R24), "sfilt" — Search's filter chips (R18); both on by default, Claude's pick) */   /* (chat round 2, 2026-12-26: "rcpt" — Delivered / Read under the reader's last message, R7; on by default, Claude's pick) */   /* (library pass 2026-12-26: "ends" — the endings list on the story page, "lib" — Favourites in sections, "shelf" — shelves in the home grid) */   /* (2026-12-26: "reveal" — the story page's text, see sheetContent) (research build 2026-12-26: "cont" — the Continue row on Home (R1), "next" — the next story at an ending (R5), "tiles" — calm tiles (R9); all three on by default, Claude's pick) */   /* (Motion 10: "pull" — see the story page's swipe down; Motion 12: "undo" — see Favourites) */
+const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0", undo: "0", cont: "A", next: "A", tiles: "A", reveal: "A", ends: "A", lib: "A", shelf: "0", rcpt: "A", hmeta: "A", sfilt: "A", heart: "A" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
+const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"], undo: ["0", "A"], cont: ["0", "A"], next: ["0", "A"], tiles: ["0", "A"], reveal: ["0", "A", "B", "C"], ends: ["0", "A"], lib: ["0", "A"], shelf: ["0", "A"], rcpt: ["0", "A"], hmeta: ["0", "A"], sfilt: ["0", "A"], heart: ["A", "B"] };   /* (round 3, 2026-12-26: "hmeta" — the slider card's line under its title (R24), "sfilt" — Search's filter chips (R18); both on by default, Claude's pick) */   /* (chat round 2, 2026-12-26: "rcpt" — Delivered / Read under the reader's last message, R7; on by default, Claude's pick) */   /* (library pass 2026-12-26: "ends" — the endings list on the story page, "lib" — Favourites in sections, "shelf" — shelves in the home grid) */   /* (2026-12-26: "reveal" — the story page's text, see sheetContent) (research build 2026-12-26: "cont" — the Continue row on Home (R1), "next" — the next story at an ending (R5), "tiles" — calm tiles (R9); all three on by default, Claude's pick) */   /* (Motion 10: "pull" — see the story page's swipe down; Motion 12: "undo" — see Favourites) */
 const uiVar = () => { const v = store.get("ui", {}) || {}, out = {}, old = v.v !== UI_V && "choice" in v;
   for (const k in UI_OPTS) out[k] = UI_OPTS[k].includes(v[k]) && !(old && UI_OLD[k] === v[k]) ? v[k] : UI_DEFAULT[k];
   return out; };
@@ -3664,7 +3712,7 @@ const nextCard = n => `<button class="nexts" id="nexts" data-next="${n.id}" aria
    new page covers them — under it is Home, where ✕ lands */
 function toNextStory(scr, id) {
   const old = liveSheet();
-  contFlush(); scr._leaving = true; scr._stop(); scr.style.pointerEvents = "none";
+  contFlush(); scr._leaving = true; scr._stop(); scr.style.pointerEvents = "none"; axSync();
   if (old) { (old._hide || []).forEach(e => e.style.visibility = ""); old._wired?.abort(); old.remove(); }
   lastCard = null; preview(id);
   const sh = liveSheet(), gone = () => { if (!scr.isConnected) return; scr.remove(); syncBars(); };
@@ -4100,7 +4148,7 @@ function sheetContent(sheet, opening, from, to) {
   [cap, ...body].filter(Boolean).forEach((el, k) => el.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], o(170 + k * 60, 340)));
 }
 function closeSheet(sheet, now) {
-  if (sheet._closing) return; sheet._closing = true;
+  if (sheet._closing) return; sheet._closing = true; axSync();
   const origin = sheet._origin && document.body.contains(sheet._origin) ? sheet._origin : null;
   const finish = () => { (sheet._hide || []).forEach(e => e.style.visibility = ""); sheet.remove();
     syncBars();                                                    // a reset in the page: the search rows' lines follow too (2026-11-11)
@@ -4413,7 +4461,7 @@ function wire(sheet, s, fitted) {
     sheet.style.transition = "transform .3s var(--m-move)";
     if (!go) { sheet.style.transform = ""; depth(DEPTH, 300); return; }
     depth(0, 300);
-    sheet.style.transform = axis === "x" ? `translateX(${size}px)` : `translateY(${size}px)`; sheet._leaving = true;
+    sheet.style.transform = axis === "x" ? `translateX(${size}px)` : `translateY(${size}px)`; sheet._leaving = true; axSync();
     setTimeout(() => { sheet.style.transition = ""; closeSheet(sheet, true); }, 300);
   };
   sheet.addEventListener("touchstart", e => { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true, signal: sig });   // a second finger never restarts the swipe (2026-11-10)
@@ -4795,19 +4843,21 @@ function voiceBubble(d, m) {
   let x = [...m.voice].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 3);
   const bars = Array.from({ length: 30 }, (_, k) => { x = (x * 1664525 + 1013904223) >>> 0; return 4 + Math.round((x / 4294967296) * 14 * (0.45 + 0.55 * Math.sin(Math.PI * (k + 1) / 31))); });
   const fmt = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
-  d.innerHTML = `<div class="vrow"><button class="vplay" aria-label="Play voice message"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><span class="wave">${bars.map(h => `<i style="height:${h}px"></i>`).join("")}</span><span class="vdur">${fmt(m.dur || 0)}</span></div><div class="vtext">${esc(m.text)}</div>`;
+  d.innerHTML = `<div class="vrow"><button class="vplay" aria-label="Play voice message"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span class="vload" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" pathLength="100"/></svg></span></button><span class="wave">${bars.map(h => `<i style="height:${h}px"></i>`).join("")}</span><span class="vdur">${fmt(m.dur || 0)}</span></div><div class="vtext">${esc(m.text)}</div>`;
   const btn = d.querySelector(".vplay"), ticks = [...d.querySelectorAll(".wave i")], dur = d.querySelector(".vdur");
   let audio = null;
   const paint = () => { const f = audio && audio.duration ? audio.currentTime / audio.duration : 0; const n = Math.round(f * ticks.length);
     ticks.forEach((t, k) => t.classList.toggle("on", k < n)); dur.textContent = fmt(audio && (d.classList.contains("playing") || audio.currentTime > 0) && !audio.ended ? Math.min(m.dur || 99, Math.round(audio.currentTime)) : m.dur || 0); };   // paused half way: the time reached, matching the bars (2026-11-13)   // counts up to the length shown (it stopped at 0:09 of 0:10, 2026-11-13)
-  const stop = () => { if (!audio) return; audio.pause(); audio.currentTime = 0; d.classList.remove("playing"); paint(); };
+  const stop = () => { if (!audio) return; audio.pause(); audio.currentTime = 0; d.classList.remove("playing", "loading"); paint(); };
   btn.onclick = e => {
     e.stopPropagation();
-    if (!audio) { audio = new Audio(m.voice); audio.ontimeupdate = paint; audio.onended = () => { d.classList.remove("playing"); audio.currentTime = 0; paint(); nowPlaying = null; };
-      audio.onpause = () => { if (!audio.ended) { d.classList.remove("playing"); paint(); } }; }   // paused by the phone too: the play icon comes back (2026-11-11)
-    if (!audio.paused) { audio.pause(); d.classList.remove("playing"); paint(); return; }
+    if (!audio) { audio = new Audio(m.voice); audio.ontimeupdate = paint; audio.onended = () => { d.classList.remove("playing", "loading"); audio.currentTime = 0; paint(); nowPlaying = null; };
+      audio.onplaying = () => d.classList.remove("loading");        // BUGS 331: the sound is really there — the ring goes
+      audio.onerror = () => { d.classList.remove("playing", "loading"); paint(); };
+      audio.onpause = () => { if (!audio.ended) { d.classList.remove("playing", "loading"); paint(); } }; }   // paused by the phone too: the play icon comes back (2026-11-11)
+    if (!audio.paused) { audio.pause(); d.classList.remove("playing", "loading"); paint(); return; }
     if (nowPlaying && nowPlaying !== stop) nowPlaying();
-    nowPlaying = stop; d.classList.add("playing"); paint(); audio.play().catch(() => { d.classList.remove("playing"); paint(); });   // the time shows at once (2026-11-13)
+    nowPlaying = stop; d.classList.add("playing", "loading"); paint(); audio.play().catch(() => { d.classList.remove("playing", "loading"); paint(); });   // the time shows at once (2026-11-13)
   };
 }
 const FREE_TAPS = 100;
@@ -5097,7 +5147,7 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
     const anim = !!scr.animate && !reduce(), home = anim && uiVar().open === "D" ? chatHomeTo(sh) : null;
     contFlush();                                                   // BUGS 315: the Continue row made true while the chat still covers Home
     scr._leaving = true; scr._stop(); scr.style.pointerEvents = "none";   // on its way out it takes no touches: a card tapped meanwhile opens (2026-11-10)
-    if (sh) { sh.style.visibility = "hidden"; sh._leaving = true; }
+    if (sh) { sh.style.visibility = "hidden"; sh._leaving = true; } axSync();
     const finish = () => { scr.remove(); syncBars(); if (sh?.isConnected) { if (liveSheet()) { (sh._hide || []).forEach(e => { if (e !== liveSheet()?._origin) e.style.visibility = ""; }); sh.remove(); } else { sh.style.visibility = ""; closeSheet(sh, true); } } };   // a new page already open: the old one just goes (its cards shown again, Motion 9)
     if (!anim) return finish();
     if (sh && !liveSheet()) depth(0, 300, home ? "cubic-bezier(.4,0,.6,1)" : M_MOVE);   // Motion 10: the screen under lights up with it
@@ -6110,7 +6160,7 @@ function swipeBack(scr) {
       scr._settling = true; clearTimeout(settleT);
       settleT = setTimeout(() => { scr._settling = false; if (scr._leaving || (x0 != null && locked)) return; if (sh) sh.style.visibility = ""; scr.style.transition = ""; }, ms); return; }   // back or a new swipe meanwhile: the page under stays hidden (2026-11-11)
     contFlush(); scr._leaving = true; scr._settling = false; clearTimeout(settleT); scr._stop?.(); scr.style.pointerEvents = "none"; setX(W()); depth(0, ms);
-    const under = sheetOf(); if (under) under._leaving = true;         // taken now, not when the chat has gone (2026-11-10)
+    const under = sheetOf(); if (under) under._leaving = true; axSync();         // taken now, not when the chat has gone (2026-11-10)
     setTimeout(() => {
       scr.remove(); syncBars();
       if (under?.isConnected) { if (liveSheet()) under.remove(); else { under.style.visibility = ""; closeSheet(under, true); } }
@@ -6153,5 +6203,10 @@ function reveal() {
   setTimeout(() => { app.classList.remove("reveal"); tiles.forEach(t => { t.classList.remove("rv"); t.style.removeProperty("--rd"); }); }, 900);
 }
 Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 1500))]).then(() =>
-  requestAnimationFrame(() => requestAnimationFrame(() => { reveal(); app.classList.add("shown"); app.classList.remove("boot"); })));
+  requestAnimationFrame(() => requestAnimationFrame(() => { reveal(); app.classList.add("shown"); app.classList.remove("boot"); splashOut(); })));
+/* Round 4 (BUGS 327): the eyes splash goes as home comes — opacity only, 0.25 s (the same with reduced motion: a fade) */
+/* TEST-VARIANTS "Card heart" (round 4): B = the purple circle as before */
+function heartLook() { document.documentElement.classList.toggle("heart-b", uiVar().heart === "B"); }
+heartLook();
+function splashOut() { const s = document.getElementById("splash"); if (!s) return; s.classList.add("out"); setTimeout(() => s.remove(), 320); }
 </script>
