@@ -27,3 +27,17 @@ Must-fixes from critic-tests/realism-review-2026-12-20.md. Same changes in de/fr
 - **evening_private [6]** (Jo): {"text": "he wants my phone. deleting this so he doesn't see", "deleted": 2} → {"text": "\"evening, private.\" he wants my phone. deleting this so he doesn't see", "deleted": 2}
 - **deputy [7]** (Jo): {"text": "I could drift down the line and get his cap box. or fall out, say I'm sick, and walk ames straight to him"} → {"text": "drift down, get his caps? or fall out sick, bring ames"}
 - the "evening, private." line moved into the deleted message so the ending title keeps its source
+
+## Round 3 (critic reading)
+
+Same changes in de/fr/es/ru; flattened `messages` updated; per-node counts unchanged.
+- `caps` [2] (Jo): "got the tin. it's in my pocket" → {"silence": 6} (the theft happens in silence, she's in formation next to him).
+- `caps` [3] (Jo): "he looked down at his hip. then at me" → "got the tin. it's in my pocket. he looked down at his hip. then at me"
+- `snap` [2] (Jo): "…till the deputies got there" → "…till the deputies came running over" (fits the `caps` route, where Ames couldn't walk into the formation beforehand; ru already said «подбежали»).
+- `evening_private` rewritten (5 → 5):
+  - [0] "he's got my arm" → {"silence": 6}
+  - [1] Clay: "Jo, yell. Yell for help." → "Jo? If he's got you, yell. Yell for help."
+  - [2] deleted: "\"evening, private.\" he wants my phone. deleting this so he doesn't see" → "\"evening, private.\" he wants my phone" (deleted 2; keeps the title's source)
+  - [3] {"silence": 6} → Clay: "Jo, what did you delete?"
+  - [4] Clay "Jo." unchanged
+- `start` [6]: removed `knock: 1` from the ramrod line to stay at ≤5 phone tricks (now: caps silence, snap silence, evening_private silence + deleted, on_cue missed call = 5).

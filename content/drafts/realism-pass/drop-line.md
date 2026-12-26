@@ -14,3 +14,7 @@ Changed messages (English; same changes mirrored in de/fr/es/ru, message counts 
 - part 0, node `weight_off`, [0] (Rowan): "he's got the rail. EVERYBODY OUT, HER TOO" → "he's got the rail. we're jump"
 - part 0, node `drop_line`, [3] (Rowan): "he's pulling us down. a lot faster than she was. burner's full open and it won't answer for 15 seconds. he's faster than that" → "he's pulling us down fast. burner's full open. 15 sec lag. too slow"
 - part 0, node `drop_line`, [7] (Rowan): "20. 10. down. he's got her by the wrist with one hand and our rail with the other. he's looking at the phone in Mrs G's hand" → "down. he's got her wrist and our rail. he's looking at my phone"
+
+## Round 3 (critic reading)
+
+- Added the "Mrs G." signature where it was unclear who was typing: [shout] (now "Mrs G. Rowan yelled it. …"), [pace] first line, [landed] second line (also in the flattened `messages`). All 5 languages; message counts unchanged.

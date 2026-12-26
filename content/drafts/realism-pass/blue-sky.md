@@ -30,3 +30,7 @@ Why:
 Must-fixes from critic-tests/realism-review-2026-12-20.md. Same changes in de/fr/es/ru; flattened `messages` updated. Indices are 0-based, old node.
 - **back [3]** (Eli): {"text": "chockstone's up a chimney. back on one wall, feet on the other"} → {"text": "Jo's halfway up already. she climbs. I don't"}
 - **back [4]** (Eli): {"text": "Jo's halfway up already. she climbs. I don't"} → {"text": "chockstone's up a chimney. back on one wall, feet on the other. phone away, going up"}
+
+## Round 3 (critic reading)
+
+- Ending `daylight` [0] (Eli), all 5 languages: "can't climb like this. going for the mouth" → "bench is no good. can't climb like this. going for the mouth" (de "die Sandbank geht nicht. …", fr "le banc, c'est pas possible. …", es "la repisa no sirve. …", ru «на уступ никак. …»). Reads right from `line` (told to climb the bench, hands skinned) and from `jump` (told to run; bad ankle, he confirms the bench is out). Counts unchanged; this node is not on the flattened path.

@@ -25,3 +25,14 @@ Must-fixes from critic-tests/realism-review-2026-12-20.md. Same changes in de/fr
 - **last_sheaf [7]** (Lacey): {"text": "it's getting so warm in here"} → removed
 - **last_sheaf [8]** (Lacey): {"text": "dina my roots are going gold. faster than the knife"} → {"text": "dina my roots are going gold faster than the kn"}
 - last_sheaf [0] "running" → "going" (rule: no live action reports)
+
+## Round 3 (critic reading)
+
+`last_sheaf`: she is cutting her hair with a knife while the town comes up the stairs, so her messages are now 1–2 words or a short quote. The story already has 5 phone tricks, so no silence was added. Same in en/de/fr/es/ru; counts unchanged; flattened `messages` updated where on path.
+
+- #1 "in. locked. cutting" → "locked"
+- #2 "they walked after me. the whole town. on the stairs now" → "stairs"
+- #3 "they're at the door" (knock 2): kept
+- #4 the long quote from Mrs Ostler → "\"we'll wait for the last sheaf\"" (keeps the source of the ending title)
+- #6 "half the back's done. smoke under the door. tom's right outside with the torch" → "smoke. under the door"
+- #7 "…faster than the kn": kept

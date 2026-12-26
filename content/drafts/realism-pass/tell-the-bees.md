@@ -23,3 +23,10 @@ Same changes in de/fr/es/ru. Node message counts unchanged; flattened `messages`
 |---|---|---|---|
 | m_smoke | 1 | they're sliding off him like a coat. he's coughing, he's ok, and he's running for his rental car | {"from": "Della", "silence": 5} |
 | m_smoke | 2 | they didn't go home. they're hanging over the yard in one cloud. turning. looking | got them off him. they slid off like a coat. he's coughing but he's ok, he ran for his rental car. they didn't go home. they're hanging over the yard in one cloud. turning. looking |
+
+## Round 3 (critic reading)
+
+Same changes in en/de/fr/es/ru. Node message counts unchanged; flattened `messages` rebuilt along the same path.
+
+- part 2, `m_smoke` #4: you can reach the `keeper` ending from here, but on this route Lonnie never offered Della a job and Labor Day never came up. Lonnie now offers here: "…Lonnie's yelling he isn't hauling empty boxes to the Dakotas. says if I get them on that truck, I've got a job riding with them till Labor Day". `keeper` ("in the cab with Lonnie", "did you tell them Labor Day?") now reads right from both `d_go` and `m_smoke`.
+- part 2, `telling` #0: on the `d_go` route Martin is waving the check from the porch. The ending now opens "Lonnie talked him into it." before he tears up the check, so it fits every route (`d_go`, `d_give`, `m_tell`).

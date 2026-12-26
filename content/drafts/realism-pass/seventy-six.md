@@ -10,3 +10,7 @@ Rule: STORY_NOTES.md «Никто не пишет, когда есть дело 
 |---|---|---|---|
 | porch | 0 | {"from": "Tess", "text": "crawlign"} | {"silence": 6} |
 
+
+## Round 3 (critic reading)
+
+- Ending `warm` [9] (Greg on Tess's phone), all 5 languages: "They're saying it was an accident. The furnace." → "They're saying it was an accident." — the ending is reached both from the bathroom (`stay`) and from the truck in the garage (`back`), so the cause is left unsaid. Flattened `messages` updated the same way. Counts unchanged.
