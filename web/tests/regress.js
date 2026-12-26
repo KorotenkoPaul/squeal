@@ -251,7 +251,12 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
   test('end of the story: one calm tap on "Read again" starts over, and wipes nothing until you read on', async () => { const name = 'read again, calm', t = await open(), { p } = t, id = 'the-crossroad';
     await nearEnd(p, id, 2, 1); await sleep(1500); const c = await t.box('.screen .cont'); await t.tap(c.x, c.y); await sleep(4500);
     const a = await t.box('.screen #again');
-    if (Math.abs(a.y - c.y) > .5) bad(name, `"Read again" is ${(a.y - c.y).toFixed(1)} px off the place of "Tap to continue"`);
+    /* (research build R5, 2026-12-26: at the end of the last part the next story's card stands where "Tap to continue" stood
+       — under the reading finger, guarded as "Read again" is — and "Read again" is a quiet word above it) */
+    const nx = await p.evaluate(() => { const b = document.querySelector('.screen #nexts'), a = document.querySelector('.screen #again'); if (!b) return null; const q = b.getBoundingClientRect(); return { l: q.left, r: q.right, t: q.top, b: q.bottom, aB: a.getBoundingClientRect().bottom }; });
+    if (nx) { if (c.x < nx.l || c.x > nx.r || c.y < nx.t || c.y > nx.b) bad(name, `the next story's card is not where "Tap to continue" stood (${JSON.stringify(nx)}, finger at ${c.x.toFixed(0)}, ${c.y.toFixed(0)})`);
+      if (nx.aB > nx.t + .5) bad(name, '"Read again" is not above the next story'); }
+    else if (Math.abs(a.y - c.y) > .5) bad(name, `"Read again" is ${(a.y - c.y).toFixed(1)} px off the place of "Tap to continue"`);
     await t.tap(a.x, a.y); await sleep(1800);
     let st = await state(p, id);
     if (st.again || st.shown > 3) bad(name, 'a calm tap on "Read again" did not start the story over: ' + JSON.stringify(st));

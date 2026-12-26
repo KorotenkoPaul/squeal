@@ -897,7 +897,7 @@ img.broke { display: none; }
 .tap.primary { background: var(--accent); color: var(--text); }
 /* R5 "Next story" A: the card is the main button (the accent fill, 14 px corners, 64 px tall, a 48 px cover with 10 px corners);
    "Start over" above it is a quiet word (12 px capitals, no fill). It fades in with the end's buttons; dimmed (.45) the
-   first 0.7 s, while it takes no tap */
+   first 1.2 s, while it takes no tap */
 .foot.endfoot.nx > .tap.again { background: none; padding: 6px 14px; font-size: 12px; letter-spacing: .12em; align-self: center; width: auto; }
 .nexts { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 14px 8px 8px; border-radius: 14px; background: var(--accent); color: var(--text); text-align: left; transition: opacity .25s ease-out; }
 .nexts.lock { opacity: .45; }
@@ -3475,7 +3475,7 @@ function nextStory(cur) {
   const score = x => (x.genre === cur.genre ? 2 : 0) + (x.interactive ? 1 : 0);
   return pool.reduce((b, x) => (b == null || score(x) > score(b) ? x : b), null);
 }
-const NEXT_LOCK = 700;
+const NEXT_LOCK = 1200;   // (as "Read again": #177 — the reading finger tapping on never leaves the story)
 const nextCard = n => `<button class="nexts" id="nexts" data-next="${n.id}" aria-label="${esc(tr("nextS") + ": " + n.title)}"><span class="mini" aria-hidden="true">${cover(n)}</span><span class="nx-w" aria-hidden="true"><small>${tr("nextS")}</small><b>${esc(n.title)}</b><em>${GENRES[n.genre]} · ${readMin(n)}${n.interactive ? " · " + endsText(n.endings) : ""}</em></span><svg class="nx-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4c0 .6.7 1 1.2.6l8-5.2c.5-.3.5-1 0-1.3l-8-5.1c-.5-.4-1.2 0-1.2.6z" fill="currentColor"/></svg></button>`;
 /* the next story's page grows over the ending (from 92 %, as from no card); the chat just read and its page go once the
    new page covers them — under it is Home, where ✕ lands */
@@ -5414,8 +5414,9 @@ ${UIV.prog === "A" ? `<i class="hprog" aria-hidden="true" style="--f:${partF0}">
       const next = foot.querySelector("#next");
       const nxb = foot.querySelector("#nexts");
       if (nxb) { nxb.classList.add("lock"); setTimeout(() => { if (nxb.isConnected) nxb.classList.remove("lock"); }, Math.max(0, scr._endShown + NEXT_LOCK - performance.now()));
-        /* (#177's lesson: a tap still in the reading rhythm, or in its first 0.7 s, never leaves the story) */
-        nxb.onclick = () => { if (early() || endEarly() || performance.now() - scr._endShown < NEXT_LOCK || TAP_GAP < 450) return; toNextStory(scr, nxb.dataset.next); }; }
+        /* (#177's lesson, the same rule as "Read again": a tap in its first 1.2 s, or still in the reading rhythm — another tap
+           less than 0.8 s before it — never leaves the story; it wants one calm tap of its own) */
+        nxb.onclick = () => { if (early() || endEarly() || performance.now() - scr._endShown < NEXT_LOCK || TAP_GAP < 800) return; toNextStory(scr, nxb.dataset.next); }; }
       /* dimmed (.45) while it takes no tap, then 0.25 s to full; reduced motion: just switched (see .lock in the CSS) */
       const againBtn = foot.querySelector("#again"); againBtn.classList.add("lock");
       setTimeout(() => { if (againBtn.isConnected) againBtn.classList.remove("lock"); }, Math.max(0, scr._endShown + 1200 - performance.now()));
