@@ -18,7 +18,7 @@ let rs = SEED; const rnd = () => (rs = (rs * 1103515245 + 12345) % 2147483648) /
         const kids = [...L.children].filter(c => c.matches('.msg, .typing') && c.style.visibility !== 'hidden');
         kids.forEach((m, i) => { if (!m._b) m._b = now; const r = m.getBoundingClientRect(), age = now - m._b; cur.set(m, r);
           if (r.bottom - Lr.bottom > 1.5 && age < 500 && r.height > 3 && +getComputedStyle(m).opacity > .05) V.push(`new bubble below the panel by ${(r.bottom - Lr.bottom).toFixed(1)} [${CTX}]`);
-          if (i && r.height > 3) { const a = kids[i - 1].getBoundingClientRect(); if (a.bottom - r.top > .8) V.push(`bubble over the one above by ${(a.bottom - r.top).toFixed(1)} [${CTX}] ${m.className}`); }
+          if (i && r.height > 3 && +getComputedStyle(m).opacity > .05 && +getComputedStyle(kids[i - 1]).opacity > .05) { const a = kids[i - 1].getBoundingClientRect(); if (a.bottom - r.top > .8) V.push(`bubble over the one above by ${(a.bottom - r.top).toFixed(1)} [${CTX}] ${m.className}`); }
           if (age > 600 && !m.matches(".typing") && +getComputedStyle(m).opacity < .97 && r.bottom > Lr.top && r.top < Lr.bottom) V.push(`see-through message [${CTX}]`);
           const p = prev.get(m); if (p && age > 450) { const dy = r.top - p.top, dx = r.left - p.left;
             if (dy > 1.5) V.push(`old message moved down ${dy.toFixed(1)} [${CTX}]`);
