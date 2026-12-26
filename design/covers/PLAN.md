@@ -121,3 +121,6 @@ perfect symmetry, lens flares, smoke-machine fog.
 - Фотореализм и «ИИ-вид»: [Everypixel](https://journal.everypixel.com/best-ai-image-models-2026), [aicreative](https://aicreative.ai/guides/beyond-the-ai-look-how-to-write-ai-image-prompts-that-don-t-look-ai-generated), [note.com](https://note.com/prompt_lab/n/nc86e80756800?hl=en)
 - Nano Banana 3: [цены](https://munderdiffl.in/blog/nano-banana-3/), [fal](https://fal.ai/learn/devs/nano-banana-3-vs-nano-banana-2-1), [отзывы Reddit по TechRadar](https://www.techradar.com/ai-platforms-assistants/nano-banana-3-is-atrocious-googles-new-ai-image-generator-is-getting-a-kicking-on-reddit-so-i-tested-it-against-chatgpt-images-to-see-if-it-really-is-that-bad)
 - FLUX 3.1: [techjacksolutions](https://techjacksolutions.com/ai-tools/black-forest-labs/flux-3-1-pricing-and-api/) · Midjourney V8: [mindstudio](https://www.mindstudio.ai/blog/midjourney-v8-vs-mai-image-2-comparison) · Artlist: [тарифы](https://artlist.io/blog/ai-tools-pricing-plans/)
+
+## Обрезка в приложении (2026-12-19, bug 172)
+Окна: слайдер ~1.88:1, плитка ~0.87:1, превью — фото прижато к верху над текстом, поиск 1:1. Правило для каждой новой обложки: всё важное (лицо, взгляд, крючок) — в средних ~55% ширины и выше нижней трети. После генерации — записать «важную зону» обложки в `design/covers/crop/safe.json` и проверить листом `crop_sheet.py`.
