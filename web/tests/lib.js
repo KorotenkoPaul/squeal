@@ -4,6 +4,9 @@
 const fs = require('fs'), os = require('os'), path = require('path');
 const WEB = path.resolve(__dirname, '..');
 const VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
+/* BUGS 313: the artifact host puts its own `img { max-width: 100% }` ahead of the page; the tests see the page as the
+   phone gets it (HOST=0 leaves it out) */
+const HOST_CSS = '<style>img{max-width:100%}</style>';
 
 const CLEAN = new Set();
 /* fast: typing pauses shortened to 350 ms (walks through whole stories in reasonable time) */
@@ -16,7 +19,7 @@ function pageUrl({ fast = false } = {}) {
     const l = path.join(dir, d); try { fs.unlinkSync(l); } catch {} fs.symlinkSync(path.join(WEB, d), l);
   }
   let src = fs.readFileSync(process.env.SQUEAL_HTML || path.join(WEB, 'squeal-preview.html'), 'utf8');
-  src = src.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + VIEWPORT);
+  src = src.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + VIEWPORT + (process.env.HOST === '0' ? '' : HOST_CSS));
   if (fast) { const old = 'Math.min(1800, 450 + m.text.length * 22)'; if (!src.includes(old)) throw new Error('typing delay not found'); src = src.replace(old, '350'); }
   fs.writeFileSync(path.join(dir, 'index.html'), src);
   return 'file://' + path.join(dir, 'index.html');

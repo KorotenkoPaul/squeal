@@ -654,6 +654,33 @@ const fails = [], notes = [], WARM = process.env.WARM !== '0';
     if (h1 > h0 + 1.2) bad(name, `after German, Russian and English again ${h1.toFixed(1)} MB are held (${h0.toFixed(1)} at the start): a language left behind is not let go`);
     t.errs.forEach(e => bad(name, e)); await t.ctx.close(); });
 
+  /* #313 (2026-12-26, Pavel on the published page): the host's `img { max-width: 100% }` squeezed every cover placed wider
+     than its frame into a strip at the frame's left ("the picture sits in a corner"). Every story's page, at 393 and 320:
+     the cover is drawn at the size it was given and its photo (or, when the photo is shrunk to show its safe part, the
+     blurred backdrop with the photo across the width's middle) covers the whole cover box; and every cover on Home is
+     drawn as wide as it was placed. */
+  test('cover fills: every story page and Home tile, with the host image rule', async () => { const name = 'cover fills';
+    for (const size of [PHONES.iphone16, SMALL]) { const t = await open(size);
+      const home = await t.p.evaluate(async () => { document.getElementById('view').scrollTo(0, 1e5); await new Promise(r => setTimeout(r, 1500));
+        return [...document.querySelectorAll('img.cover')].filter(i => i.style.width && i.getBoundingClientRect().width > 0 && Math.abs(parseFloat(i.style.width) - i.getBoundingClientRect().width) > 2)
+          .map(i => `${i.parentElement.dataset.id || i.parentElement.className}: ${Math.round(i.getBoundingClientRect().width)} of ${Math.round(parseFloat(i.style.width))} px`); });
+      if (home.length) bad(name, `${size.width}px Home: ${home.length} covers drawn narrower than placed (${home.slice(0, 4).join('; ')})`);
+      const ids = await t.p.evaluate(() => STORIES.filter(s => s.cover).map(s => s.id)), wrong = [];
+      for (const id of ids) {
+        const m = await t.p.evaluate(async id => { preview(id); await new Promise(r => setTimeout(r, 450));
+          const sh = liveSheet(), box = sh?.querySelector('.pv-cover'), im = box?.querySelector('img.cover'); if (!im) return 'no page or cover';
+          if (!im.naturalWidth) await new Promise(r => im.addEventListener('load', r, { once: true }));
+          await new Promise(r => setTimeout(r, 120));
+          const B = box.getBoundingClientRect(), I = im.getBoundingClientRect(), bg = box.querySelector('img.cover-bg:not([hidden])'), G = bg?.getBoundingClientRect();
+          const covers = R => R && R.left <= B.left + 1 && R.top <= B.top + 1 && R.right >= B.right - 1 && R.bottom >= B.bottom - 1;
+          const out = !im.style.width ? 'never placed' : Math.abs(I.width - parseFloat(im.style.width)) > 2 ? `drawn ${Math.round(I.width)} px wide, placed ${Math.round(parseFloat(im.style.width))}`
+            : covers(I) ? '' : !covers(G) ? `photo ${[I.left, I.top, I.width, I.height].map(Math.round)} leaves the box ${[B.width, B.height].map(Math.round)} bare`
+            : I.left > B.left + B.width / 2 || I.right < B.left + B.width / 2 ? 'the shrunk photo is off the middle' : '';
+          closeSheet(sh, true); for (const s of document.querySelectorAll('#layer > .sheet')) s.remove(); return out; }, id);
+        if (m) wrong.push(`${id} (${m})`); }
+      if (wrong.length) bad(name, `${size.width}px story page: ${wrong.length} of ${ids.length} covers wrong — ${wrong.slice(0, 5).join('; ')}`);
+      t.errs.forEach(e => bad(name, e)); await t.ctx.close(); } });
+
   /* #257: the browser itself is warmed first. The first page of a browser just started is slower whatever it shows (its
      drawing and picture-decoding helpers are started with it): run alone, a frame test got exactly that page, and its
      frames were 50–67 ms where the same test in the middle of the whole file had 33. One page is opened, a story page

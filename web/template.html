@@ -615,6 +615,10 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 img.cover.photo { transition: opacity .18s ease-out; }
 img.cover.photo.ld { opacity: 0; }
 img.broke { display: none; }
+/* BUGS 313 (2026-12-26): the artifact host puts its own `img { max-width: 100% }` ahead of the page. A cover is placed by
+   hand wider than its frame (the crop, fitCover), and that rule cut it to the frame's width — with object-fit: fill the
+   whole photo was squeezed into a strip at the crop's far left ("the picture sits in a corner"). Covers are never capped. */
+img.cover, img.cover-bg { max-width: none !important; max-height: none !important; }
 @media (prefers-reduced-motion: reduce) { img.cover.photo { transition: none; } }
 /* Overlay layers: the story sheet grows out of its card; the chat slides in over it. */
 #layer { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
