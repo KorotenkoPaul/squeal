@@ -45,3 +45,16 @@ Same changes in de/fr/es/ru. Node message counts unchanged; flattened `messages`
 | talk | 5 | the driver's still turned to the window. he's laughing at something | The driver's still turned to his window, talking to the van guy. He's laughing at something. |
 | quiet | 5 | he's whispering. your friend upstairs is still watching, ladies. we'll take the van | Camera 3. Lid's up. He's leaning in, talking to you. Now he's looking right up at my camera. |
 | quiet | 6 | he's got yolanda by the arm. he's reaching in for my phone | He's got Yolanda by the arm. He's pulling her out. Now he's reaching in for you. |
+
+## Round 3 (critic reading)
+
+Same changes in en/de/fr/es/ru. Node message counts unchanged; flattened `messages` rebuilt along the same path. No new phone tricks.
+
+- part 1, `start` #15: Noemi's "he's three bins away… knocking on every lid… listening" (she was hiding next to him) → Mercer reports it from the camera: "He's three bins away. Knocking on every lid as he goes. Listening." (knock kept). Noemi keeps only "where do I go".
+- part 1 endings: no longer share the same three lines. Only the final "mercer the rug just moved" is the same everywhere.
+  - `silent` #7: "lid's open again. he rolled it in right on top of me… the lid slammed and the bar fell back. phone's on silent now"
+  - `alarm` #7: "he shoved it in on top of me… the bar banged down again, I hardly heard it over the siren"
+  - `sixfeet` #6–8: "heard the bar drop. I'm locked in" / Mercer: "He's dragging the rug across the lot. Toward you." / "he dumped it on my legs… the bar came down again, like it was far away"
+  - `sign` #7–9: "he dropped the bar without even looking" / Mercer: "He's got the rug. He's bringing it to your bin." / "…he looked up at the camera before he shut it. then he set the bar down slow. no clank this time"
+- part 2, `talk` #0: was a word-for-word repeat of `noise` #0 → Mercer: "Camera 3. The balcony light just went off. Nobody up there's watching anymore."
+- part 2, `held` #7: "he saw me in his mirror…" → "the driver saw me in his mirror. he stopped the truck. he's climbing up the side to look in the hopper…" (now it's clear who).

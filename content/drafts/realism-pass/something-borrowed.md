@@ -22,3 +22,12 @@ Critic: face-off with one hand on the box. Now told just after it (text, not sil
 | node | idx (1-based) | old | new |
 |---|---|---|---|
 | hall | 6 | {"from": "Teddy", "text": "he's bigger"} | {"from": "Teddy", "text": "he let me hold it. he's bigger than me"} |
+
+## Round 3 (critic reading)
+
+Same changes in en/de/fr/es/ru. Counts unchanged; flattened `messages` updated where on path. No new phone tricks.
+
+- The prologue sets Bev up ("text me first, not your mother. I fix things" / "They always pick somebody to hold the bag") and it never paid off. Now it does in the `double_knot` ending:
+  - #5: "he scrolled. three more circled faces, three more weddings. then his recent calls. the top one's your number, Bev"
+  - #6: "they didn't pick Marisol's wedding. they picked me. and you told me to text you first, not my mother"
+- `pockets` #1 (reached after "Lock it down. Nobody leaves" and other routes): "by the time anybody went looking, the silver box was gone" → "Petrakis locked the doors and they searched everybody. every purse, every coat. nothing. the silver box was already gone". This explains why the couple could walk out once the doors opened (#2).

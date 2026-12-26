@@ -27,3 +27,19 @@ Must-fixes from critic-tests/realism-review-2026-12-20.md. Same changes in de/fr
 - stand: message count 8 → 7 (same in all 5 languages)
 - **stand [3]** (Tamsin): {"text": "the judge just said the people call tamsin okoro"} → removed
 - **stand [4]** (Tamsin): {"text": "done. they played it. all 40 seconds. royce looked at his shoes the whole time"} → {"text": "done. they called me and played it. all 40 seconds. royce looked at his shoes the whole time"}
+
+## Round 3 (critic reading)
+
+Critic notes: [down] she was typing a full sentence with a time while Vince held her helmet strap — now a cut-off ("he's got my str") and Abe's "Tam?"; [line] the strap line is one word, and the grab is retold after in [shout] and [niche] (both routes from [line]). [cutters]→[stand]: the bridge (Abe will finish the cut and pull her out by the arms) is now the last line of [cutters] before the choice, and [stand] opens with "ran the whole way", which fits both [cutters] and [shout]. Message counts unchanged; phone tricks still 4.
+
+Same changes in de/fr/es/ru; flattened `messages` updated. Indices are 0-based.
+
+- part 1, **down [1]** (Tamsin): {"text": "he's on the landing. he's taking up the whole stair"} → {"text": "he's on the landing. stepped to the wall like a gentleman. he says \"after you\""}
+- part 1, **down [2]** (Tamsin): {"text": "he stepped to the wall like a gentleman. he says \"after you\""} → {"text": "he's got my str"}
+- part 1, **down [3]** (Tamsin→Abe): {"text": "he's got my helmet strap. just holding. \"let go and you're back in line in a minute.\" 9:19"} → {"text": "Tam?"}
+- part 1, **line [3]** (Tamsin): {"text": "9:22. vince has a hand on my helmet strap. nobody can see it in the dark"} → {"text": "strap"}
+- part 1, **shout [1]** (Tamsin): {"text": "he let go. hands up. \"she tripped, I caught her\""} → {"text": "he let go of my strap. hands up. \"she tripped, I caught her\""}
+- part 1, **niche [0]** (Tamsin): {"text": "in. back against the wall. it smells like brake dust"} → {"text": "in. he let go of my strap when I stepped in. back against the wall. smells like brake dust"}
+- part 1, **cutters [5]** (Abe): {"text": "First link's half through. The slats are an inch and a half wide."} → {"text": "the camera pops off the helmet. it'd fit through the slats. he's 12 steps down"}
+- part 1, **cutters [6]** (Tamsin→Abe): {"text": "the camera pops off the helmet. it'd fit through. he's 12 steps down"} → {"text": "First link's half through. Pass it up, I finish the cut and pull you out by the arms."}
+- part 1, **stand [0]** (Tamsin): {"text": "made it. 9:38. at the courthouse doors"} → {"text": "made it. ran the whole way. 9:38. at the courthouse doors"}

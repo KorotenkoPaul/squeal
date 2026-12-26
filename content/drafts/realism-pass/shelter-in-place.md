@@ -37,3 +37,7 @@ Critic: "he has me" during the takedown. Now a Joelle line; first line reads "ye
 |---|---|---|---|
 | green_jacket | 1 | {"from": "Nico", "text": "they're in"} | {"from": "Nico", "text": "yelled it. they're in"} |
 | green_jacket | 6 | {"from": "Nico", "text": "he has me"} | {"from": "Joelle", "text": "Nico. is that you at the door?"} |
+
+## Round 3 (critic reading)
+
+- [green_jacket] is reached from [follow] ("Yell it") and [shown] ("Stay still"); the opening "yelled it. they're in" only fit one route. Now just "they're in" (de «sie sind drin», fr «ils sont entrés», es «han entrado», ru «они вошли»).

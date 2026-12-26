@@ -12,3 +12,7 @@ Rule: STORY_NOTES.md «Никто не пишет, когда есть дело 
 | slope | 0 | {"from": "Kit", "text": "going. rocks. cactus. fell twice"} | {"silence": 6} |
 | slope | 1 | {"from": "Kit", "text": "dale stopped. he's at the fence. 'Ms. Orrin? you all right, Ms. Orrin?'"} | made it down. fell twice. dale stopped, he's at the fence. 'Ms. Orrin? you all right, Ms. Orrin?' |
 
+
+## Round 3 (critic reading)
+
+- Prologue (all 5 languages): "Greer, a dialect coach in Missouri" → "Simone Greer, a dialect coach in Missouri" (de "Simone Greer", fr "à Simone Greer", es "a Simone Greer", ru «Симону Грир»), so Kit calling her "simone" makes sense. Description untouched. No message changes.

@@ -24,3 +24,9 @@ Must-fixes from critic-tests/realism-review-2026-12-20.md. Same changes in de/fr
 - mr_okafor: message count 8 → 7 (same in all 5 languages)
 - **mr_okafor [0]** (Amara): {"text": "going"} → {"text": "going. opening the door"}
 - **mr_okafor [1]** (Amara): {"text": "door's open. can't see anything"} → removed
+
+## Round 3 (critic reading)
+
+- `bath` [7] (Amara): "bathroom handle. turning. slow" → {"silence": 7} — she is locked in with him at the door, no typing.
+- `bath` [8] (Amara): "elevator dinged. voices in the hall. he left. with my bag" → "he tried the bathroom handle. slow. then the elevator dinged, voices in the hall. he left. with my bag" (told afterwards).
+- Same in de/fr/es/ru; flattened `messages` updated. Counts unchanged. Phone tricks: 4.
