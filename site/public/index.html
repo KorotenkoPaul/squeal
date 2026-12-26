@@ -42,8 +42,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
 .logo img { width: 32px; height: 32px; border-radius: 8px; }
-.top nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; font-weight: 600; color: var(--muted); }
-.top nav a { text-decoration: none; } .top nav a:hover { color: #fff; }
+.top nav { margin-left: auto; display: flex; gap: 6px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.top nav a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin-right: -8px; } .top nav a:hover { color: #fff; }
 .soon { margin-left: 8px; padding: 8px 16px; border-radius: 999px; background: var(--field); font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; }
 @media (max-width: 640px) { .top nav a:not(.keep) { display: none; } }
 
@@ -135,6 +135,7 @@ h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -.02e
 @media (max-width: 520px) { .shelf { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scrollbar-width: none; } .shelf::-webkit-scrollbar { display: none; } .shelf .book { flex: 0 0 78%; scroll-snap-align: center; } }
 
 .book { margin: 0; min-width: 0; }
+.book .tags { display: flex; gap: 6px; margin-bottom: 8px; } .book .pill { background: var(--field); }
 .book figcaption { margin-top: 10px; padding-inline: 4px; font-size: 15px; line-height: 1.35; color: #cfcbe3; }
 .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; color: #cfcbe3; font-weight: 600; }
 .facts span { display: inline-flex; align-items: center; gap: 8px; } .facts span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
@@ -149,7 +150,7 @@ h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -.02e
 
 footer { background: var(--deep); padding: 36px 0 calc(36px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(255,255,255,.06); color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
-footer nav { display: flex; gap: 20px; flex-wrap: wrap; } footer a { text-decoration: none; } footer a:hover { color: #fff; }
+footer nav { display: flex; gap: 4px 20px; flex-wrap: wrap; } footer a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; } footer a:hover { color: #fff; }
 footer .copy { margin-left: auto; }
 
 /* ---------- hero variants ---------- */
@@ -246,7 +247,7 @@ footer .copy { margin-left: auto; }
     <div class="wrap">
       <p class="label">Stories</p>
       <h2>Horror. Thriller. Romance.</h2>
-      <p class="sub">A few of them.</p>
+      <p class="sub">Pick one. Tonight.</p>
       <div class="shelf">
         <figure class="book"><div class="cover" data-cover="two-knocks"></div><figcaption>Someone knocks in your secret rhythm.</figcaption></figure>
         <figure class="book"><div class="cover" data-cover="nobodys-home"></div><figcaption>The door is wide open. Nobody answers.</figcaption></figure>
@@ -306,8 +307,8 @@ const NAMES = { "two-knocks": "Two Knocks", "nobodys-home": "Nobody’s Home", "
 document.querySelectorAll("[data-cover]").forEach(el => {
   const id = el.dataset.cover, L = LETTERING[id];
   el.innerHTML = `<img src="img/${id}.webp" alt="" loading="lazy" decoding="async">` +
-    `<div class="lt" style="${L.box};${L.css}" role="img" aria-label="${NAMES[id]}">${L.html}</div>` +
-    `<div class="meta">${META[id].map(m => `<span class="pill">${m}</span>`).join("")}</div>`;
+    `<div class="lt" style="${L.box};${L.css}" role="img" aria-label="${NAMES[id]}">${L.html}</div>`;
+  el.parentElement.querySelector("figcaption")?.insertAdjacentHTML("afterbegin", `<span class="tags">${META[id].map(m => `<span class="pill">${m}</span>`).join("")}</span>`);   // tags under the cover, so the picture stays clear
 });
 /* the big lettering scales with the card */
 const fit = () => document.querySelectorAll(".cover").forEach(c => { const lt = c.querySelector(".lt"); lt.style.zoom = Math.max(.7, Math.min(1.6, c.clientWidth / 300)).toFixed(3); });
@@ -381,6 +382,12 @@ if (matchMedia("(hover: hover)").matches && !RM) {
 }
 /* Lily's message under the eyes: typed first, as in the app */
 setTimeout(() => document.querySelector(".teaser").classList.add("done"), RM ? 0 : 2600);
+/* on a phone, links to the story stop with the chat itself at the top, not its heading */
+document.querySelectorAll('a[href="#demo"]').forEach(a => a.addEventListener("click", e => {
+  if (innerWidth >= 760) return; e.preventDefault();
+  let el = document.querySelector("[data-chat]"), y = 0; for (; el; el = el.offsetParent) y += el.offsetTop;   // offsets ignore the rise-in shift
+  scrollTo({ top: y - 68, behavior: RM ? "auto" : "smooth" });
+}));
 /* tapping her message takes you into the chat, and the next message arrives */
 document.querySelector(".teaser").addEventListener("click", () => setTimeout(() => document.querySelector("[data-chat]").next?.(), 900));
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -425,14 +432,15 @@ document.querySelectorAll("[data-chat]").forEach(chat => {
   const after = () => {
     if (stage === "start") {
       mark = log.children.length;
-      chat.classList.add("choosing"); hint.textContent = "What do you say?"; hint.disabled = true;
+      chat.classList.add("choosing"); hint.disabled = true; hint.style.visibility = "hidden";   // the drafts speak for themselves; a line under them would be read too late
       setTimeout(() => {
         const t0 = performance.now();
         const drafts = STORY.choices.map((c, i) => {
           const b = document.createElement("button"); b.type = "button"; b.className = "draft"; b.textContent = c; b.style.animationDelay = (i * .11) + "s";
           b.addEventListener("click", e => {
             e.stopPropagation();
-            if (performance.now() - t0 < 300 || stage !== "start") return;       // a stray tap right as they appear does not count
+            if (stage !== "start") return;
+            if (performance.now() - t0 < 300) { nod(); return; }                 // a stray tap right as they appear does not count, but they nod so it doesn't feel dead
             stage = i ? "stay" : "open";
             drafts.forEach(o => { if (o !== b) o.classList.add("gone"); });
             setTimeout(() => {                                                    // the melted one leaves; what stays glides into place, never jumps
@@ -443,7 +451,7 @@ document.querySelectorAll("[data-chat]").forEach(chat => {
             }, 180);
             b.style.animation = "none"; b.classList.add("sent"); b.disabled = true;
             setTimeout(() => { const m = document.createElement("div"); m.className = "msg me"; m.style.animation = "none"; m.textContent = c; b.replaceWith(m); down(); }, 230);   // the draft turns into the message, same size and place
-            chat.classList.remove("choosing"); hint.disabled = false; hint.textContent = "Tap to continue";
+            chat.classList.remove("choosing"); hint.disabled = false; hint.style.visibility = ""; hint.textContent = "Tap to continue";
             queue = STORY[stage].slice(); setTimeout(next, 700);
           });
           log.append(b); return b;
