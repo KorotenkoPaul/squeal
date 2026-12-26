@@ -9,8 +9,10 @@ story = {"start": n["start"]["messages"], "choices": [c["text"] for c in n["star
          "open": n["open"]["messages"][:8], "stay": n["stay"]["messages"][:7]}
 for m in story["start"]:
     if "voice" in m: m["voice"] = "img/two-knocks-door.mp3"
+def count_label():   # rounded down with room to spare, so a few stories leaving before launch keep it true (75 -> "70+")
+    n = len(list((STORIES / 'en').glob('*.json'))); return f"{n // 10 * 10 if n >= 50 else n // 5 * 5}+"
 src = (ROOT / "src/index.html").read_text()
-(ROOT / "public/index.html").write_text(src.replace("__STORY__", json.dumps(story, ensure_ascii=False)).replace("__COUNT__", f"{len(list((STORIES / 'en').glob('*.json'))) // 5 * 5}+"))
+(ROOT / "public/index.html").write_text(src.replace("__STORY__", json.dumps(story, ensure_ascii=False)).replace("__COUNT__", count_label()))
 print("built", ROOT / "public/index.html")
 # Support / Privacy / Terms: one shared frame (src/page.html), each page at /<name>/index.html
 frame = (ROOT / "src/page.html").read_text()
