@@ -93,6 +93,10 @@
 //   search filters (round 3, R17/R18/R30) Search: three chips narrow the list (level or typed), their purple fades in; an empty
 //                result says so; "How scary?" on visits 1-3 only; the side words ≥ 70 %; rows with an ending found show dots
 //   slider line  (round 3, R24) the slider card's "HORROR · 5 MIN · 4 ENDINGS" under the lettering, inside the card, one line, 5 languages; progress line once started
+//   round 4      (BUGS 328–330) the liked card's heart: A a white ♥ with a shadow, no circle; B the purple circle; the fear
+//                dial's edges fade over 24 px; under a story page or chat the app is inert, and not once the chat leaves
+//   voice loading (round 4, BUGS 331) a voice message on a slow network: a thin ring turns round play until the sound plays,
+//                not in the first 0.12 s, never on a quick start; a second tap stops it; reduced motion: the ring stands still
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -1811,6 +1815,72 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       await done(t, name); }
     const t = await open({ size: SMALL, ls: { ui: { hmeta: '0', v: 2 } } });
     if (await t.p.$('#slider .hmeta')) bad(name, '"–": the line is still there'); await done(t, name); };
+
+  /* voice loading (round 4, BUGS 331): a voice message on a slow network — from the tap a thin ring turns round the play
+     button until the sound plays; it fades in only after 0.15 s (a quick start never shows it); a second tap while it
+     loads stops it and the ring goes; reduced motion: the ring stands still */
+  tests['voice loading: a ring while the sound is on its way, never on a quick start, still with reduced motion'] = async () => { const name = 'voice loading';
+    const http = require('http'), fs = require('fs'), path = require('path'); let DELAY = 0;
+    const srv = http.createServer((q, r) => { const f = path.join(__dirname, '..', decodeURIComponent(q.url.split('?')[0]));
+      fs.readFile(f, (e, d) => setTimeout(() => { if (e) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', 'audio/mpeg'); r.setHeader('cache-control', 'no-store'); r.end(d); }, DELAY)); }).listen(0);
+    const base = `http://127.0.0.1:${srv.address().port}/`;
+    const vk = async t => t.p.evaluate(() => { const e = STORIES.find(x => x.id === 'two-knocks').episodes[0]; return (e.nodes ? e.nodes[e.start].messages : e.messages).findIndex(m => m.voice); });
+    const ring = () => __watch(() => { const r = document.querySelector('#layer .screen .vload'); if (!r) return null; const s = r.querySelector('svg');
+      return { o: +getComputedStyle(r).opacity, rot: getComputedStyle(s).transform, loading: r.closest('.msg').classList.contains('loading'), playing: r.closest('.msg').classList.contains('playing'), t: performance.now() }; });
+    const run = async (reduce, delay) => { const t = await open({ size: SMALL, reduce }); DELAY = delay;
+      await toMsg(t, 'two-knocks', (await vk(t)) + 1); await sleep(2500);
+      await t.p.evaluate(base => { const A = window.Audio; window.Audio = function (src) { return new A(base + String(src).replace(/^.*?(voice\/)/, '$1') + '?' + Math.random()); }; }, base);
+      const at = await t.xy('#layer .screen .vplay'); if (!at) { bad(name, 'no voice message on screen'); await done(t, name); return null; }
+      await t.p.evaluate(ring); const t0 = Date.now(); await t.tap(at[0], at[1]); return { t, at, t0 }; };
+    const tag = (d, r) => `${d} ms${r ? ' reduce' : ''}`;
+    /* slow: 2.5 s before the sound arrives */
+    for (const reduce of [false, true]) { const x = await run(reduce, 2500); if (!x) continue; await sleep(4000);
+      const f = (await x.t.p.evaluate(() => __stop())).filter(Boolean), t1 = f[0]?.t;
+      const early = f.filter(v => v.t - t1 < 120 && v.o > .05), seen = f.filter(v => v.o > .5), rots = new Set(seen.map(v => v.rot));
+      if (early.length) bad(name, `${tag(2500, reduce)}: the ring shows in the first 0.12 s (${early.length} frame(s))`);
+      if (seen.length < 20) bad(name, `${tag(2500, reduce)}: the ring is seen in only ${seen.length} frame(s) of the 2.5-s wait`);
+      if (!reduce && rots.size < 5) bad(name, `${tag(2500, reduce)}: the ring does not turn (${rots.size} positions)`);
+      if (reduce && rots.size > 1) bad(name, `${tag(2500, reduce)}: the ring turns with reduced motion`);
+      const last = f.at(-1); if (!last || last.loading || last.o > .05) bad(name, `${tag(2500, reduce)}: the ring is still there once the sound plays (${JSON.stringify(last)})`);
+      if (last && !last.playing) bad(name, `${tag(2500, reduce)}: the sound never started`);
+      await done(x.t, name); }
+    /* a second tap while it still loads: stopped, no ring */
+    { const x = await run(false, 3000); if (x) { await sleep(700); await x.t.tap(x.at[0], x.at[1]); await sleep(600); const f = (await x.t.p.evaluate(() => __stop())).filter(Boolean), last = f.at(-1);
+      if (!last || last.loading || last.playing || last.o > .05) bad(name, `tapped again while loading: ${JSON.stringify(last)} (stopped, no ring expected)`); await done(x.t, name); } }
+    /* quick: the sound is there at once — the ring never shows */
+    { const x = await run(false, 0); if (x) { await sleep(1200); const f = (await x.t.p.evaluate(() => __stop())).filter(Boolean), m = Math.max(0, ...f.map(v => v.o));
+      if (m > .05) bad(name, `a quick start shows the ring (opacity up to ${m.toFixed(2)})`); if (!f.at(-1)?.playing) bad(name, 'quick: the sound never started'); await done(x.t, name); } }
+    srv.close(); };
+
+  /* round 4 (BUGS 328–330): the liked card's heart — A a small white ♥ with a soft shadow and no circle, B the purple
+     circle as before; the fear dial's edges fade out over their last 24 px (320 px: no word cut hard at the edge); while
+     a story page or a chat covers the app, the app is inert as well as hidden from VoiceOver, and it comes back as soon
+     as the page or chat goes — a card tapped while the chat slides away still opens */
+  tests['round 4: card heart A/B, dial edge fade, inert under a page or chat'] = async () => { const name = 'round 4';
+    for (const v of ['A', 'B']) { const t = await open({ size: SMALL, ls: { favs: ['two-knocks', 'grave', 'sublet', 'birdie', 'do-not-disturb', 'blue-sky'], ...(v === 'B' ? { ui: { heart: 'B', v: 2 } } : {}) } });
+      const r = await t.p.evaluate(() => { const h = [...document.querySelectorAll('#grid .tile .fav')].find(e => { const q = e.getBoundingClientRect(); return q.top > 0 && q.bottom < innerHeight; }); if (!h) return null;
+        const cs = getComputedStyle(h), s = h.querySelector('svg'), q = s.getBoundingClientRect(), tq = h.closest('.tile').getBoundingClientRect();
+        return { bg: cs.backgroundColor, color: cs.color, w: q.width, filter: getComputedStyle(s).filter, fromTop: q.top - tq.top, fromRight: tq.right - q.right, hit: h.getBoundingClientRect().width + 20 }; });
+      if (!r) { bad(name, `${v}: no heart on a liked card in sight`); await done(t, name); continue; }
+      if (v === 'A' && (!/rgba\(0, 0, 0, 0\)|transparent/.test(r.bg) || r.color !== 'rgb(255, 255, 255)' || r.w > 19 || !/drop-shadow/.test(r.filter))) bad(name, `A: ${JSON.stringify(r)} (no circle, white, ≤ 18 px, a shadow expected)`);
+      if (v === 'A' && r.hit < 44) bad(name, `A: the heart's finger area is ${r.hit} px (44 at least)`);
+      if (v === 'B' && (r.bg !== 'rgb(123, 87, 201)' || r.w < 20)) bad(name, `B: ${JSON.stringify(r)} (the purple circle expected)`);
+      await done(t, name); }
+    /* the dial's edges */
+    for (const lang of ['en', 'ru', 'de']) { const t = await open({ size: SMALL, ls: { lang: JSON.stringify(lang) } }); await t.tapEl('#tab-search'); await sleep(900);
+      const m = await t.p.evaluate(() => { const l = document.querySelector('#fear .lv'), cs = getComputedStyle(l); return [cs.maskImage || cs.webkitMaskImage, l.getBoundingClientRect().left, l.getBoundingClientRect().right]; });
+      if (!/24px/.test(m[0]) || !/calc\(100% - 24px\)/.test(m[0])) bad(name, `${lang}: the dial's mask is "${m[0]}" (a 24-px fade at both sides expected)`);
+      if (m[1] > 0.5 || m[2] < 319.5) bad(name, `${lang}: the dial does not reach both screen edges (${m[1]}…${m[2]}), so its fade is not at the edge`);
+      await done(t, name); }
+    /* inert */
+    const t = await open({ size: PHONES.iphone16 }); const st = () => t.p.evaluate(() => ({ inert: app.inert, hidden: app.getAttribute('aria-hidden'), under: [...document.querySelectorAll('#layer > .sheet, #layer > .screen')].map(e => (e.inert ? 'i' : '-') + (e.style.visibility === 'hidden' ? 'h' : '')).join() }));
+    const s0 = await st(); if (s0.inert || s0.hidden) bad(name, `home at rest: inert ${s0.inert}, aria-hidden ${s0.hidden}`);
+    await t.tapEl('#grid .tile'); await sleep(1200); const s1 = await st(); if (!s1.inert || s1.hidden !== 'true') bad(name, `story page open: the app inert ${s1.inert}, aria-hidden ${s1.hidden}`);
+    const focusIn = await t.p.evaluate(() => { const b = document.querySelector('#grid .tile'); b.focus(); return document.activeElement === b; }); if (focusIn) bad(name, 'a card under the story page can take the focus');
+    await t.tapEl('#layer .sheet #pv-read'); await sleep(1500); const s2 = await st(); if (!s2.inert || !/^i/.test(s2.under) && !/h/.test(s2.under.split(',')[0])) bad(name, `chat over the page: ${JSON.stringify(s2)} (the page under: inert or hidden)`);
+    await t.tapEl('#layer .screen #back'); await sleep(120); const s3 = await st(); if (s3.inert) bad(name, `the chat is on its way out but the app is still inert (${JSON.stringify(s3)})`);
+    await sleep(1500); const s4 = await st(); if (s4.inert || s4.hidden) bad(name, `all closed: ${JSON.stringify(s4)}`);
+    await done(t, name); };
 
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }

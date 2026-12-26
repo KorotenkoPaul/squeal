@@ -1,6 +1,6 @@
 # Squeal — motion spec for the Swift rewrite
 
-Design team, «Движение 13», 2026-12-22; chat rows 69, 69a, 102a, 102b — chat round 2, 2026-12-26; rows 131d–131h — round 3, 2026-12-26. Taken from the web prototype's code (`web/template.html` on branch
+Design team, «Движение 13», 2026-12-22; chat rows 69, 69a, 102a, 102b — chat round 2, 2026-12-26; rows 131d–131h — round 3, 2026-12-26; rows 131i–131l — round 4, 2026-12-26. Taken from the web prototype's code (`web/template.html` on branch
 `claude/project-thread-v4m9ny`, after Motion 13), not from memory: every number below is the number in the CSS or the
 script, with the line it lives in findable by the words in the "Where" column. Copy also at
 `/mnt/project-files/design-team/motion-spec.md`. Owner's decisions with the same numbers: `IDEAS.md` → «Решения по
@@ -46,7 +46,7 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 
 | # | Where | Trigger | What moves | Duration | Curve | Delay / stagger | Interrupt | Reduced motion |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Launch | fonts ready (≤ 1.5 s) | whole app opacity 0 → 1 | 0.25 s | ease-out | — | — | same |
+| 1 | Launch | fonts ready (≤ 1.5 s) | whole app opacity 0 → 1 (under the eyes splash, row 131i, since round 4) | 0.25 s | ease-out | — | — | same |
 | 2 | Launch reveal (home) | first show | label + slider, dots, genre chips, visible tiles: opacity 0 → 1 and translateY 10 → 0 | 0.46 s each | `--m-in` | label/slider 0, dots 0.04, genres 0.08, tiles 0.12 + 0.04 per row, max 0.24 s; tab bar not animated | runs once | fade only (row 1) |
 | 3 | Tab bar | tap another tab | old tab cross-fades out on top (snapshot) / kept tab fades in | 0.12 s | linear | — | new tab takes touches at once | same (fade) |
 | 4 | Tab bar icon | tab tapped | icon scale 0.88 → 1 | 0.22 s | `--m-pop` | — | restarts | none |
@@ -222,6 +222,10 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | 131f | Search list after a chip (round 3, R18) | a chip turns on/off | the list is made anew and dissolves in (as after Cancel) | 0.16 s | ease-out | — | the newest wins | at once |
 | 131g | Slider card line + progress (round 3, R24, "Slider line" A) | Home built | no motion of its own; the progress line fills as the tiles' (row of the tile bar) | — | — | — | — | — |
 | 131h | "How scary?" caption (round 3, R17) | Search visits 1–3 | none (static); gone from visit 4 | — | — | — | — | — |
+| 131i | Launch splash (round 4, BUGS 327) | app start | the eyes (112 pt wide, 4 % above centre, on `#26243f`) are there from the first frame; when home is ready the splash fades out over home as home fades in (rows 1–2 play under it); the eyes go a little faster than the splash's colour | splash 0.25 s, eyes 0.15 s | ease-out | — (home ready = fonts in or 1.5 s, then 2 frames) | — | same fade (opacity only) |
+| 131j | Card heart A (round 4, BUGS 328, "Card heart" A) | like / unlike | as row "heart badge" (pop 0.34 s, pen draw 0.39 s, crack 0.2/0.32 s) — the same motion, only the look changes: white ♥ 18 pt, no circle, shadow `0 1 2` 55 % + `0 0 5` 35 %; B = the purple 39-pt circle as before | as before | as before | — | as before | at once |
+| 131k | Fear dial edges (round 4, BUGS 329) | always | none (static mask): each side's last 24 pt from 12 % to 0, full from 28 % in; the chip row's "more" fade ends with the same 24-pt tail | — | — | — | — | — |
+| 131l | Voice loading ring (round 4, BUGS 331) | tap play, sound not yet playing | thin ring (2 pt, 28 % of the circle) round the 34-pt play button turns; fades in only after 0.15 s; goes on `playing`, pause, error | turn 0.8 s a round (linear, endless); in 0.2 s after 0.15 s delay; out 0.12 s | linear / ease-out | 0.15 s | a second tap stops: ring out 0.12 s | ring stands still (no turn), same fades |
 
 ## 3. Things that do not animate (on purpose)
 
@@ -232,7 +236,8 @@ out anew); the chat's time stamps (none exist).
 ## 4. Accessibility notes that go with the motion (Motion 13)
 
 - VoiceOver: while a story page or a chat is open, everything under it is hidden from VoiceOver (web: `aria-hidden` on the
-  app and on a page under its chat; Swift: `.fullScreenCover` / navigation do this).
+  app and on a page under its chat; Swift: `.fullScreenCover` / navigation do this) — and `inert` too since round 4 (BUGS 330): no focus, keyboard or tap reaches it; it is
+  given back the moment the page/chat starts to leave, so a card tapped meanwhile opens.
 - Toasts are announced (web: one polite live region, `role=status`; Swift: `AccessibilityNotification.Announcement`).
   The Undo toast stays 4 s — in Swift keep it on screen while VoiceOver focus is on it.
 - The "↓" pill reads "New messages, 3" (count included); it is hidden from VoiceOver when not shown.
