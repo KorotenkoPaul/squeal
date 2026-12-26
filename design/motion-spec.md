@@ -212,6 +212,8 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | 129 | Owl on the Subscription tile | always | legs swing twice every 7 s (scaleY .72, ±6°) | 7 s loop | ease-in-out | right leg 0.32 s later | — | still |
 | 130 | Design test letters | tap | background → purple, colour → white | 0.2 s | ease-out | — | — | same |
 | 131a | Story page ↺ (2026-12-26) | a reset leaves nothing read | ↺ fades out where it stood (shown only with progress) | 0.2 s | `--m-in` | — | — | gone at once |
+| 131b | Story page endings list (2026-12-26, "Endings list" A) | page opens with an ending found since it last showed | the pill's "???" fades out and the ending's name fades in, a background layer fades from grey to purple; the pill keeps the name's width | 0.32 s (the "???" 0.2 s) | `--m-in` (the "???" ease-in) | 0.62 s from the tap | — | the name at once |
+| 131c | Home shelves (2026-12-26, "Shelves" A) | the grid is complete / Home covered after reading | shelves put in or made again below the first screen — no motion; sideways scroll with snap | — | — | — | — | same |
 
 ## 3. Things that do not animate (on purpose)
 

@@ -1489,6 +1489,105 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
       await sleep(600); }
     await done(t, name); };
 
+  /* Library pass (2026-12-26): the story page names the endings found and keeps the rest "???" (no spoiler); a story in
+     parts has a line per part; one found since the page last showed it melts from "???" into its name (only opacity, the
+     pill keeps its width); "Read" stays on screen; the heading on one line in 5 languages at 320; "–": no list */
+  tests['endings list: found endings by name, the rest "???", no spoiler'] = async () => { const name = 'endings list';
+    let t = await open({ size: SMALL });
+    await t.p.evaluate(() => preview('two-knocks')); await sleep(1300);
+    if (await t.p.$('#layer .sheet .ends-l')) bad(name, 'a list before any ending is found');
+    await done(t, name);
+    for (const lang of ['en', 'de', 'fr', 'es', 'ru']) {
+      t = await open({ size: SMALL, ls: { lang: JSON.stringify(lang), ends: { 'two-knocks': ['0:run'] }, endsSeen: { 'two-knocks': lang === 'en' ? 0 : 1 } } });
+      if (lang === 'en') await t.p.evaluate(() => __watch(() => { const p = document.querySelector('#layer .sheet .el-p.fresh'); if (!p) return null; const n = p.querySelector('.el-n'), q = p.querySelector('.el-q');
+        return { w: p.offsetWidth, n: +getComputedStyle(n).opacity, q: +getComputedStyle(q).opacity,
+          props: [p, n, q].flatMap(e => e.getAnimations()).flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))).filter(k => !['offset', 'easing', 'composite', 'computedOffset'].includes(k)).join() }; }));
+      await t.p.evaluate(() => preview('two-knocks')); await sleep(1500);
+      const r = await t.p.evaluate(() => { const sh = document.querySelector('#layer .sheet'), l = sh.querySelector('.ends-l'); if (!l) return null;
+        const s = STORIES.find(x => x.id === 'two-knocks'), names = allEnds(s).map(k => s.episodes[0].nodes[k.split(':')[1]].ending), h = l.querySelector('.el-h'), g = document.createRange(); g.selectNodeContents(h);
+        const vis = [...l.querySelectorAll('.el-p')].map(p => [...p.childNodes].filter(n => n.nodeType === 3 || +getComputedStyle(n).opacity > .5).map(n => n.textContent).join('').trim());
+        return { vis, names, lines: new Set([...g.getClientRects()].map(x => Math.round(x.bottom / 6))).size, read: sh.querySelector('#pv-read').getBoundingClientRect().bottom <= innerHeight + .5, run: s.episodes[0].nodes.run.ending }; });
+      if (!r) { bad(name, `${lang}: no endings list with an ending found`); await done(t, name); continue; }
+      const leak = r.names.filter(n => n !== r.run && r.vis.some(v => v.includes(n)));
+      if (leak.length) bad(name, `${lang}: endings not found are named: ${leak.join(', ')}`);
+      if (r.vis.filter(v => v === '???').length !== r.names.length - 1 || !r.vis.includes(r.run)) bad(name, `${lang}: pills ${JSON.stringify(r.vis)} (want "${r.run}" and ${r.names.length - 1} × ???)`);
+      if (r.lines !== 1) bad(name, `${lang}: the heading takes ${r.lines} lines at 320`);
+      if (!r.read) bad(name, `${lang}: Read is below the screen`);
+      if (lang === 'en') { const f = (await t.p.evaluate(() => __stop())).filter(Boolean);
+        if (!f.length) bad(name, 'the ending found since the page last showed it does not melt in');
+        else { const ws = f.map(x => x.w), mid = f.filter(x => x.n > .05 && x.n < .95).length, props = [...new Set(f.flatMap(x => x.props ? x.props.split(',') : []))];
+          if (Math.max(...ws) - Math.min(...ws) > .5) bad(name, `the pill changes width while its name comes (${Math.min(...ws).toFixed(1)}–${Math.max(...ws).toFixed(1)})`);
+          if (mid < 4) bad(name, `the name comes in ${mid} frame(s) of fading`);
+          if (props.some(k => k !== 'opacity')) bad(name, `the melt moves ${props.join()}`);
+          if (f.at(-1).n < .99 || f.at(-1).q > .01) bad(name, `after the melt: name ${f.at(-1).n}, ??? ${f.at(-1).q}`); } }
+      await done(t, name); }
+    /* a story in parts: a line per part, the part's name first */
+    t = await open({ size: SMALL, ls: { ends: { 'quiet-car': ['0:car_two', '1:five_seconds'] }, endsSeen: { 'quiet-car': 2 } } });
+    await t.p.evaluate(() => preview('quiet-car')); await sleep(1300);
+    const parts = await t.p.evaluate(() => [...document.querySelectorAll('#layer .sheet .ends-l .el-w')].map(w => (w.querySelector('.el-pt')?.textContent || '') + ':' + [...w.querySelectorAll('.el-p')].map(p => p.textContent).join('|')));
+    if (parts.length !== 2 || !parts[0].startsWith('Part 1:') || !parts[1].startsWith('Part 2:') || parts.join().split('???').length - 1 !== 6) bad(name, `a story in parts: ${JSON.stringify(parts)}`);
+    await done(t, name);
+    t = await open({ ls: { ends: { 'two-knocks': ['0:run'] }, ui: { ends: '0', v: 2 } } });
+    await t.p.evaluate(() => preview('two-knocks')); await sleep(1300);
+    if (await t.p.$('#layer .sheet .ends-l')) bad(name, 'Design test "–": the list is still there');
+    await done(t, name); };
+
+  /* Library pass: Favourites in three parts — "Reading" (the last opened first), the saved ones by genre, "Finished";
+     a row with endings found shows its dots; the last row of "Reading" swiped away takes its heading; "–": by genre only */
+  tests['library: Favourites as Reading, saved by genre, Finished'] = async () => { const name = 'library';
+    const ls = { favs: ['grave', 'clown', 'two-knocks', 'birdie', 'quiet-car', 'blue-hour'], 'p:grave': { ep: 0, pos: [30] }, 'p:birdie': { ep: 0, pos: [20] }, 'p:clown': { ep: 0, pos: [999] }, recent: ['birdie', 'grave'],
+      ends: { 'quiet-car': ['0:car_two'] }, hints: { swipe: 1 } };
+    let t = await open({ ls });
+    await t.tapEl('#tab-fav'); await sleep(900);
+    const r = await t.p.evaluate(() => [...document.querySelectorAll('#view > .label, #view > .row-card')].map(e => e.classList.contains('label') ? '#' + e.textContent : e.dataset.id));
+    const want = ['#Reading', 'birdie', 'grave'], heads = r.filter(x => x[0] === '#');
+    if (r.slice(0, 3).join() !== want.join()) bad(name, `the top is ${r.slice(0, 3).join()} (want ${want.join()})`);
+    if (r.slice(-2).join() !== '#Finished,clown') bad(name, `the bottom is ${r.slice(-2).join()} (want #Finished,clown)`);
+    if (heads.length < 3 || heads[0] !== '#Reading' || heads.at(-1) !== '#Finished') bad(name, `headings ${heads.join()} (Reading, genres, Finished)`);
+    const dots = await t.p.evaluate(() => { const q = document.querySelector('#r-quiet-car small .edots'); return q ? [q.querySelectorAll('i').length, q.querySelectorAll('i.on').length] : null; });
+    if (!dots || dots.join() !== '8,1') bad(name, `Quiet Car's row: dots ${dots} (want 8, 1 found)`);
+    if (!(await t.p.$('#r-birdie small')) || (await t.p.evaluate(() => document.querySelector('#r-birdie small').textContent)).indexOf('endings') < 0) bad(name, 'a row with no ending found lost its "· 4 endings"');
+    /* the last two of "Reading" swiped away: the heading goes with the second */
+    for (const id of ['birdie', 'grave']) { const q = await t.xy(`#r-${id}`); await t.drag(q[0] + 150, q[1], q[0] - 300, q[1] + 4); await sleep(1000); }
+    const after = await t.p.evaluate(() => [...document.querySelectorAll('#view > .label')].map(e => e.textContent));
+    if (after.includes('Reading')) bad(name, `"Reading" stays with nothing under it (${after.join()})`);
+    await done(t, name);
+    t = await open({ ls: { ...ls, ui: { lib: '0', v: 2 } } });
+    await t.tapEl('#tab-fav'); await sleep(900);
+    const off = await t.p.evaluate(() => [...document.querySelectorAll('#view > .label')].map(e => e.textContent));
+    if (off.includes('Reading') || off.includes('Finished') || await t.p.$('#view .row-card .edots')) bad(name, `Design test "–": not as before (${off.join()})`);
+    await done(t, name); };
+
+  /* Library pass: Design test "Shelves" A — two sideways shelves in the grid ("All" only), after the 6th and 12th rows,
+     never put in while in sight, not repeating the tiles right under them, whole titles; a card opens its story; a genre
+     takes them away, "All" brings them back; off by default */
+  tests['shelves: Design test "Shelves" A — sideways shelves in the home grid'] = async () => { const name = 'shelves';
+    let t = await open();
+    if (await t.p.$('#grid .shelf')) bad(name, 'shelves with "Shelves" off (the default)');
+    await done(t, name);
+    for (const size of [SMALL, PHONES.iphone16]) { t = await open({ size, ls: { ui: { shelf: 'A', v: 2 } } });
+      const r = await t.p.evaluate(() => { const g = document.getElementById('grid'), kids = [...g.children], sh = [...g.querySelectorAll(':scope > .shelf')];
+        return sh.map(e => { const tilesBefore = kids.slice(0, kids.indexOf(e)).filter(k => k.classList.contains('tile')).length, next = kids.slice(kids.indexOf(e) + 1).filter(k => k.classList.contains('tile')).slice(0, 12).map(k => k.dataset.id), ids = [...e.querySelectorAll('.tile.sh')].map(k => k.dataset.id);
+          const row = e.querySelector('.sh-row');
+          return { at: tilesBefore, n: ids.length, dup: ids.filter(i => next.includes(i)), top: e.getBoundingClientRect().top, vh: innerHeight, scrolls: row.scrollWidth > row.clientWidth + 10,
+            over: [...e.querySelectorAll('.tile.sh b')].filter(b => b.scrollWidth > b.clientWidth + .5).length, head: e.querySelector('.label').textContent }; }); });
+      if (r.length !== 2) { bad(name, `${size.width}: ${r.length} shelves (2)`); await done(t, name); continue; }
+      if (r[0].at !== 12 || r[1].at !== 24) bad(name, `${size.width}: shelves after ${r.map(x => x.at)} tiles (12, 24)`);
+      r.forEach(x => { if (x.n < 3) bad(name, `${size.width} "${x.head}": ${x.n} cards`); if (x.dup.length) bad(name, `${size.width} "${x.head}" repeats the tiles under it: ${x.dup}`);
+        if (x.top < x.vh) bad(name, `${size.width} "${x.head}" was put in within sight (top ${x.top.toFixed(0)})`); if (!x.scrolls) bad(name, `${size.width} "${x.head}" does not scroll sideways`);
+        if (x.over) bad(name, `${size.width} "${x.head}": ${x.over} title(s) wider than the card`); });
+      await t.p.evaluate(() => { const v = document.getElementById('view'), sh = v.querySelector('.shelf'); v.scrollTop = sh.offsetTop - 120; }); await sleep(500);
+      const id = await t.p.evaluate(() => document.querySelector('.shelf .tile.sh').dataset.id);
+      await t.tapEl('.shelf .tile.sh'); await sleep(1000);
+      const open_ = await t.p.evaluate(() => liveSheet()?._story?.id); if (open_ !== id) bad(name, `${size.width}: a shelf card opened ${open_} (want ${id})`);
+      await t.p.evaluate(() => { const sh = liveSheet(); sh && closeSheet(sh, true); }); await sleep(800);
+      await t.p.evaluate(() => { document.getElementById('view').scrollTop = 0; }); await sleep(300);
+      await t.tapEl('#g-horror'); await sleep(1200);
+      if (await t.p.$('#grid .shelf')) bad(name, `${size.width}: shelves with a genre chosen`);
+      await t.tapEl('#g-all'); await sleep(1500);
+      const back = await t.p.evaluate(() => document.querySelectorAll('#grid > .shelf').length); if (back !== 2) bad(name, `${size.width}: back on "All": ${back} shelves`);
+      await done(t, name); } };
+
   for (const [name, fn] of Object.entries(tests)) { if (only && !name.includes(only)) continue;
     const n0 = fails.length; try { await fn(); } catch (e) { bad(name, 'test crashed: ' + e.message.split('\n')[0]); }
     console.log((fails.length > n0 ? 'FAIL ' : 'ok   ') + name); }

@@ -174,6 +174,19 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .desc { margin: 0; line-height: 1.55; color: #dcd9ea; max-width: 60ch; text-wrap: pretty; }   /* no lonely last word (P10, 2026-12-17; descriptions and intros only — never messages or answers, whose lines are fixed) */
 .by { color: var(--muted); font-size: 14px; }
 .marks { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.ends-l { display: flex; flex-direction: column; gap: 8px; }
+.ends-l .el-h { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.ends-l .el-w { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ends-l .el-pt { color: var(--muted); font-size: 13px; font-weight: 600; margin-right: 4px; min-width: 52px; }
+.el-p { position: relative; display: inline-grid; font-size: 13px; font-weight: 600; line-height: 1.2; padding: 6px 11px 5px; border-radius: 999px; color: #aaa6c4; background: rgba(52,49,90,.85); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.el-p.on { color: #e6defc; background: rgba(123,87,201,.62); }
+.el-p.fresh > * { grid-area: 1 / 1; text-align: center; }
+.el-p.fresh::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(52,49,90,.85); animation: elOut .32s var(--m-in) var(--el, .62s) both; }
+.el-p.fresh > .el-n { position: relative; animation: elIn .32s var(--m-in) var(--el, .62s) both; }
+.el-p.fresh > .el-q { position: relative; color: #aaa6c4; animation: elOut .2s ease-in var(--el, .62s) both; }
+@keyframes elIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes elOut { from { opacity: 1 } to { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .el-p.fresh::before, .el-p.fresh > .el-q { display: none } .el-p.fresh > .el-n { animation: none } }
 .marks .mark { display: inline-flex; align-items: center; gap: 5px; } .marks svg { width: 14px; height: 14px; flex: none; }
 .parts { display: flex; flex-direction: column; gap: 8px; }
 .part { display: flex; justify-content: space-between; align-items: center; background: var(--field); border-radius: 12px; padding: 12px 14px; text-align: left; }
@@ -240,6 +253,13 @@ img.cover-bg { position: absolute; object-fit: cover; pointer-events: none; filt
 .chip.near { color: var(--text); }
 .chip-ind { position: absolute; top: 0; bottom: 0; left: 0; width: 0; z-index: 0; border-radius: 999px; background: var(--accent); pointer-events: none; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid > .shelf { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; margin: 6px 0; min-width: 0; }
+.shelf .sh-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; margin: 0 -18px; padding: 0 18px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.shelf .sh-row::-webkit-scrollbar { display: none; }
+.tile.sh { flex: 0 0 40%; scroll-snap-align: start; padding: 10px 10px 14px; }
+.tile.sh b { font-size: 15px; max-width: 100%; }
+.tile.sh .tm-l { font-size: 12px; color: #aaa6c4; }
+.tile.sh .fav { transform: scale(.8); transform-origin: 100% 0; }
 /* spacing on one grid (polish 2026-12-17, P11): slider → dots 12, dots → genres 20, genres → stories 16 — the dots
    belong to the slider, the genres to the stories */
 .dots { margin-bottom: 6px; } .chips { margin-bottom: 2px; }
@@ -1024,7 +1044,7 @@ const UI = {
     calling: "calling…", missedCall: "Missed call from {x}", noAnswer: "No answer from {x}", delThem: "This message was deleted", delMe: "You deleted this message", min: "{n} min", online: "online", typing: "typing…", recA: "recording audio…", recV: "recording video…", sending: "sending…",
     tap: "Tap to continue", newMsgs: "New messages", ask: "What do you say?", next: "Next part", startOver: "Start over", readAgain: "Read again", turns: "Back to a choice",
     ending: "Ending {n} of {m}", payT: "Your free messages are used up", payB: "Subscribe to keep reading", back: "Back",
-    payWhat: { other: "All {n} stories. No limits, no ads." }, payPer: "{p} a month", payCancel: "Cancel any time", payRestore: "Restore", nextS: "Next story", mVoice: "Voice", mVideo: "Video", mParts: { other: "{n} parts" } },
+    payWhat: { other: "All {n} stories. No limits, no ads." }, payPer: "{p} a month", payCancel: "Cancel any time", payRestore: "Restore", nextS: "Next story", mVoice: "Voice", mVideo: "Video", mParts: { other: "{n} parts" }, elHead: "Endings", elNot: "Not found yet", libRead: "Reading", libDone: "Finished", shIx: "Interactive", shShort: "Under 5 minutes", shNew: "Not read yet" },
   de: { all: "Alle", horror: "Horror", thriller: "Thriller", romance: "Romantik",
     fear: ["Beklemmend", "Unheimlich", "Gruselig", "Furchtbar", "Albtraum"],
     top: "Wähle dein Ende", found: "{n} von {m} gefunden", ix: "Interaktiv", ends: { one: "{n} Ende", other: "{n} Enden" }, ai: "Einige Cover, Stimmen und Videos sind mit KI-Werkzeugen erstellt.", pull: "Nach oben ziehen für eine Zufallsstory", keep: "Weiterziehen", release: "Loslassen für eine Zufallsstory",
@@ -1036,7 +1056,7 @@ const UI = {
     calling: "ruft an…", missedCall: "Verpasster Anruf von {x}", noAnswer: "Keine Antwort von {x}", delThem: "Diese Nachricht wurde gelöscht", delMe: "Du hast diese Nachricht gelöscht", min: "{n} Min.", online: "online", typing: "schreibt…", recA: "nimmt Audio auf…", recV: "nimmt Video auf…", sending: "sendet…",
     tap: "Tippen zum Weiterlesen", newMsgs: "Neue Nachrichten", ask: "Was schreibst du?", next: "Nächster Teil", startOver: "Neu beginnen", readAgain: "Nochmal lesen", turns: "Zurück zur Wahl",
     ending: "Ende {n} von {m}", payT: "Deine Gratis-Nachrichten sind aufgebraucht", payB: "Abonnieren und weiterlesen", back: "Zurück",
-    payWhat: { other: "Alle {n} Storys. Ohne Limit, ohne Werbung." }, payPer: "{p} im Monat", payCancel: "Jederzeit kündbar", payRestore: "Wiederherstellen", nextS: "Nächste Story", mVoice: "Stimme", mVideo: "Video", mParts: { other: "{n} Teile" } },
+    payWhat: { other: "Alle {n} Storys. Ohne Limit, ohne Werbung." }, payPer: "{p} im Monat", payCancel: "Jederzeit kündbar", payRestore: "Wiederherstellen", nextS: "Nächste Story", mVoice: "Stimme", mVideo: "Video", mParts: { other: "{n} Teile" }, elHead: "Enden", elNot: "Noch nicht gefunden", libRead: "Angefangen", libDone: "Gelesen", shIx: "Interaktiv", shShort: "Unter 5 Minuten", shNew: "Noch nicht gelesen" },
   fr: { all: "Tout", horror: "Horreur", thriller: "Thriller", romance: "Romance",
     fear: ["Troublant", "Glauque", "Effrayant", "Terrifiant", "Cauchemar"],
     top: "Choisis ta fin", found: "{n} sur {m} trouvées", ix: "Interactive", ends: { one: "{n} fin", other: "{n} fins" }, ai: "Certaines couvertures, voix et vidéos sont créées avec des outils d’IA.", pull: "Tirez vers le haut : histoire au hasard", keep: "Continuez", release: "Relâchez : histoire au hasard",
@@ -1048,7 +1068,7 @@ const UI = {
     calling: "appelle…", missedCall: "Appel manqué de {x}", noAnswer: "Pas de réponse de {x}", delThem: "Ce message a été supprimé", delMe: "Tu as supprimé ce message", min: "{n} min", online: "en ligne", typing: "écrit…", recA: "enregistre un audio…", recV: "enregistre une vidéo…", sending: "envoi…",
     tap: "Touchez pour continuer", newMsgs: "Nouveaux messages", ask: "Que réponds-tu ?", next: "Partie suivante", startOver: "Recommencer", readAgain: "Relire", turns: "Revenir à un choix",
     ending: "Fin {n} sur {m}", payT: "Vos messages gratuits sont épuisés", payB: "Abonnez-vous pour continuer", back: "Retour",
-    payWhat: { other: "Les {n} histoires. Sans limite, sans pub." }, payPer: "{p} par mois", payCancel: "Résiliable à tout moment", payRestore: "Restaurer", nextS: "Histoire suivante", mVoice: "Voix", mVideo: "Vidéo", mParts: { other: "{n} parties" } },
+    payWhat: { other: "Les {n} histoires. Sans limite, sans pub." }, payPer: "{p} par mois", payCancel: "Résiliable à tout moment", payRestore: "Restaurer", nextS: "Histoire suivante", mVoice: "Voix", mVideo: "Vidéo", mParts: { other: "{n} parties" }, elHead: "Fins", elNot: "Pas encore trouvée", libRead: "En cours", libDone: "Terminées", shIx: "Interactives", shShort: "Moins de 5 minutes", shNew: "Pas encore lues" },
   es: { all: "Todo", horror: "Terror", thriller: "Suspense", romance: "Romance",
     fear: ["Inquietante", "Escalofriante", "Da miedo", "Aterrador", "Pesadilla"],
     top: "Elige tu final", found: "{n} de {m} encontrados", ix: "Interactiva", ends: { one: "{n} final", other: "{n} finales" }, ai: "Algunas portadas, voces y vídeos están hechos con herramientas de IA.", pull: "Desliza hacia arriba: historia al azar", keep: "Sigue deslizando", release: "Suelta: historia al azar",
@@ -1060,7 +1080,7 @@ const UI = {
     calling: "llamando…", missedCall: "Llamada perdida de {x}", noAnswer: "{x} no contesta", delThem: "Se eliminó este mensaje", delMe: "Eliminaste este mensaje", min: "{n} min", online: "en línea", typing: "escribiendo…", recA: "grabando audio…", recV: "grabando video…", sending: "enviando…",
     tap: "Toca para continuar", newMsgs: "Mensajes nuevos", ask: "¿Qué respondes?", next: "Siguiente parte", startOver: "Empezar de nuevo", readAgain: "Leer de nuevo", turns: "Volver a una elección",
     ending: "Final {n} de {m}", payT: "Se acabaron tus mensajes gratis", payB: "Suscríbete para seguir leyendo", back: "Atrás",
-    payWhat: { other: "Las {n} historias. Sin límites ni anuncios." }, payPer: "{p} al mes", payCancel: "Cancela cuando quieras", payRestore: "Restaurar", nextS: "Siguiente historia", mVoice: "Voz", mVideo: "Vídeo", mParts: { other: "{n} partes" } },
+    payWhat: { other: "Las {n} historias. Sin límites ni anuncios." }, payPer: "{p} al mes", payCancel: "Cancela cuando quieras", payRestore: "Restaurar", nextS: "Siguiente historia", mVoice: "Voz", mVideo: "Vídeo", mParts: { other: "{n} partes" }, elHead: "Finales", elNot: "Aún sin encontrar", libRead: "Leyendo", libDone: "Terminadas", shIx: "Interactivas", shShort: "Menos de 5 minutos", shNew: "Aún sin leer" },
   ru: { all: "Все", horror: "Ужасы", thriller: "Триллер", romance: "Романтика",
     fear: ["Тревожно", "Жутко", "Страшно", "Ужасающе", "Кошмар"],
     top: "Выбери концовку", found: "найдено {n} из {m}", ix: "Выбор", ends: { one: "{n} концовка", few: "{n} концовки", many: "{n} концовок", other: "{n} концовки" }, ai: "Некоторые обложки, голоса и видео сделаны с помощью ИИ.", pull: "Потяните вверх — случайная история", keep: "Тяните дальше", release: "Отпустите — случайная история",
@@ -1072,7 +1092,7 @@ const UI = {
     calling: "звонит…", missedCall: "Пропущенный звонок: {x}", noAnswer: "Нет ответа: {x}", delThem: "Сообщение удалено", delMe: "Сообщение удалено", min: "{n} мин", online: "в сети", typing: "печатает…", recA: "записывает аудио…", recV: "записывает видео…", sending: "отправляет…",
     tap: "Нажмите, чтобы продолжить", newMsgs: "Новые сообщения", ask: "Что ответишь?", next: "Следующая часть", startOver: "Начать заново", readAgain: "Читать снова", turns: "Вернуться к выбору",
     ending: "Концовка {n} из {m}", payT: "Бесплатные сообщения закончились", payB: "Подписаться и читать дальше", back: "Назад",
-    payWhat: { one: "Все {n} история. Без ограничений и рекламы.", few: "Все {n} истории. Без ограничений и рекламы.", other: "Все {n} историй. Без ограничений и рекламы." }, payPer: "{p} в месяц", payCancel: "Отмена в любой момент", payRestore: "Восстановить", nextS: "Следующая история", mVoice: "Голос", mVideo: "Видео", mParts: { one: "{n} часть", few: "{n} части", other: "{n} частей" } },
+    payWhat: { one: "Все {n} история. Без ограничений и рекламы.", few: "Все {n} истории. Без ограничений и рекламы.", other: "Все {n} историй. Без ограничений и рекламы." }, payPer: "{p} в месяц", payCancel: "Отмена в любой момент", payRestore: "Восстановить", nextS: "Следующая история", mVoice: "Голос", mVideo: "Видео", mParts: { one: "{n} часть", few: "{n} части", other: "{n} частей" }, elHead: "Концовки", elNot: "Ещё не найдена", libRead: "Читаю", libDone: "Прочитано", shIx: "С выбором", shShort: "Меньше 5 минут", shNew: "Ещё не читали" },
 };
 let LANG = "en";
 /* one word of the interface in the current language; {n}, {m}, {a}, {x} are filled in */
@@ -1447,7 +1467,9 @@ let TAB_FADE = false;
 const PANES = {};
 const KEEP = new Set(["home", "fav", "search", "menu"]);
 let NO_KEEP = false;   // this one switch only: the tab being left is not kept (see menu: the Russian letters)
-const paneStamp = t => JSON.stringify([t, LANG, favs(), premium(), t === "home" ? genre + uiVar().tiles + uiVar().cont : ""]);
+const paneStamp = t => JSON.stringify([t, LANG, favs(), premium(), t === "home" ? genre + uiVar().tiles + uiVar().cont + uiVar().shelf : t === "fav" ? libStamp() : ""]);
+/* Library pass: Favourites in sections is made again when a saved story moves between them or finds an ending */
+const libStamp = () => uiVar().lib !== "A" ? "" : favs().map(id => { const s = STORIES.find(x => x.id === id); if (!s) return ""; const n = progress(s); return (n >= 100 ? 2 : n > 0 ? 1 : 0) + ":" + endsFound(s).length; }).join() + "|" + store.get("recent", []).filter(id => favs().includes(id)).slice(0, 8).join();
 /* the pane's own pieces that live in the app beside it (the owl's eyes, the random reel) carry its name */
 const dropPane = t => { const k = PANES[t]; delete PANES[t]; if (!k) return; k.el.remove(); app.querySelectorAll(`:scope > [data-pane="${t}"]`).forEach(e => e.remove()); };
 /* #262: a kept Stories tab shown again drew the cards in sight in the tap's frame — and in the very next frame the phone
@@ -1616,6 +1638,7 @@ function contRings(row, list) {
 /* the row in this home page made true; a row that comes or goes above what is in sight keeps the sight still */
 function syncCont(view) {
   if (!view || view.dataset.pane !== "home") return;
+  if (uiVar().shelf === "A") shelvesIn(view.querySelector("#grid"), true);   // (library pass: the shelves follow what was read, unseen — Home is covered)
   const chips = view.querySelector(":scope > .chips"); if (!chips) return;
   const list = contList(), sig = list.length ? contShape(list) : "", old = view.querySelector(":scope > .cont-row");
   if ((old ? old.dataset.sig : "") === sig) { if (old) contRings(old, list); return; }
@@ -1675,6 +1698,38 @@ function tilesHTML(list, f) {
       <div><b>${esc(s.title)}</b>${calm ? `<span class="pills tm"><span class="tm-l">${g ?? GENRES[s.genre] + " · "}${readMin(s)}</span>${ixPill(s).replace('class="pill ix"', 'class="pill ix q"')}</span>`
         : `<span class="pills">${g ?? `<span class="pill">${GENRES[s.genre]}</span>`}<span class="pill">${readMin(s)}</span>${ixPill(s)}</span>`}</div></button>`).join("");
 }
+/* Library pass (2026-12-26, TEST-VARIANTS "Shelves" A, off by default — it changes how Home looks; chosen by Claude, Pavel
+   may change; research R10): with "All" chosen, the grid is broken twice by a sideways shelf with a small heading — after
+   the 6th row "Under 5 minutes" (not finished, shortest first), after the 12th "Not read yet" (stories never opened, from
+   the 41st on, where the reader has not scrolled to); neither shows the tiles right under it. Each card is a small tile (40 % of the row, same look:
+   cover, shade, title, time); tap opens, hold likes, as a tile. Fewer than 3 stories: no shelf. The grid's own tiles,
+   the genres and the random story at the bottom stay as they are. The shelves are put in once the grid's cards are all
+   there (never in sight of the reader: below the first screen) and taken out before the grid changes. */
+const SHELF_AT = [12, 24], SHELF_N = 8;
+const shelfSec = s => s.episodes.reduce((t, e) => t + partSecOnce(e), 0);
+function shelfLists() {
+  const near = (s, at) => { const k = STORIES.indexOf(s); return k >= at && k < at + 12; };   // (not the tiles right under the shelf)
+  const short = STORIES.filter(s => progress(s) < 100 && Math.round(shelfSec(s) / 60) < 5 && !near(s, SHELF_AT[0])).sort((a, b) => shelfSec(a) - shelfSec(b)).slice(0, SHELF_N);
+  const deep = [...STORIES.slice(40), ...STORIES.slice(0, 40)].filter(s => progress(s) === 0 && !short.includes(s) && !near(s, SHELF_AT[1])).slice(0, SHELF_N);
+  return [["shShort", short], ["shNew", deep]];
+}
+const shelfHTML = (k, list, f) => `<section class="shelf" aria-label="${esc(tr(k))}"><span class="label">${tr(k)}</span><div class="sh-row">${list.map(s => `<button class="tile sh" data-id="${s.id}">${cover(s)}<span class="shade"></span>${tileProgress(s)}${f.includes(s.id) ? `<span class="fav">${ICON.heartDrawn}</span>` : ""}<div><b>${esc(s.title)}</b><span class="tm-l">${readMin(s)}</span></div></button>`).join("")}</div></section>`;
+/* a shelf card's title: whole words (no hyphen, as on the tiles); a word wider than the card is set smaller, half a pixel
+   at a time, to 11 px — measured where it stands (the shelf is put in below the first screen, once) */
+function fitShelf(sh) {
+  sh.querySelectorAll(".tile.sh b").forEach(b => { b.style.fontSize = ""; let f = 15;
+    while (f > 11 && b.scrollWidth > b.clientWidth + .5) { f -= .5; b.style.fontSize = f + "px"; } });
+}
+function shelvesOut(grid) { grid?.querySelectorAll(":scope > .shelf").forEach(e => e.remove()); }
+function shelvesIn(grid, keep) {
+  if (!grid) return;
+  const on = uiVar().shelf === "A" && genre === "all" && !grid._later, lists = on ? shelfLists() : [], sig = lists.map(([k, l]) => l.map(s => s.id).join()).join("|") + LANG;
+  if (keep && on && grid._shSig === sig && grid.querySelector(":scope > .shelf")) return;   // (after reading: made again only if a shelf's stories changed)
+  shelvesOut(grid); grid._shSig = sig; if (!on) return;
+  const tiles = [...grid.children].filter(t => t.classList.contains("tile")), f = favs();
+  lists.forEach(([k, list], j) => { const at = tiles[SHELF_AT[j]]; if (!at || list.length < 3) return;
+    const t = document.createElement("template"); t.innerHTML = shelfHTML(k, list, f); const el = t.content.firstElementChild; grid.insertBefore(el, at); wireCards(el); });
+}
 /* tap opens; hold toggles favourite, and the tile's heart pops in or shrinks away in place */
 const centre = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 
@@ -1690,11 +1745,12 @@ const TITLE_FIT = new Map(); let TITLE_RULER = null;
    are in, the phone answers "ready" before the frame is over, and the same measuring ran twice in the tap's frame (#212) */
 const whenFonts = fn => { if (document.fonts && document.fonts.status === "loading") document.fonts.ready.then(fn); };
 const fontsIn = () => { let n = 0; document.fonts?.forEach(f => { if (f.status === "loaded") n++; }); return n; };
-document.fonts?.addEventListener?.("loadingdone", () => { if (document.querySelector("#view .tile")) fitTileTitles(document.getElementById("view")); });
+document.fonts?.addEventListener?.("loadingdone", () => { if (document.querySelector("#view .tile")) fitTileTitles(document.getElementById("view")); document.querySelectorAll("#view .shelf").forEach(fitShelf); });
 document.fonts?.addEventListener?.("loadingdone", () => { if (tab === "home") prepHome(); });   // #254: the page laid out ahead is laid out in the letters that have just come
 const tileInner = t => { const cs = getComputedStyle(t); return parseFloat(cs.width) - (cs.boxSizing === "border-box" ? parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) : 0); };
 function fitTileTitles(root, known) {
-  const tiles = [...root.querySelectorAll(".tile")]; if (!tiles.length) return;
+  if (root.matches?.(".shelf")) return fitShelf(root);
+  const tiles = [...root.querySelectorAll(".tile:not(.sh)")]; if (!tiles.length) return;
   /* (the tile's width as laid out — not as drawn: a tile that is being pressed or is flying in is drawn smaller; `known`:
      measured by the caller before it added cards, so the page is not laid out again just to learn it) */
   const inner = known || tileInner(tiles[0]);
@@ -1850,6 +1906,7 @@ function refreshHome(view) {
       kids.slice(0, at).forEach(n => view.insertBefore(n, keep));
       wireCards(view.querySelector("#slider")); startSlider();
     }
+    shelvesOut(grid);
     const old = [...grid.children];
     if (!same(old, list)) {                                                  // the grid: the cards of unchanged stories stay, in the new order
       const have = new Map(old.filter(t => t._s).map(t => [t._s, t])), f = favs(), tmp = document.createElement("div");
@@ -1858,6 +1915,7 @@ function refreshHome(view) {
       cards.forEach((t, k) => { if (grid.children[k] !== t) grid.insertBefore(t, grid.children[k] || null); });
       fitTileTitles(grid);
     }
+    shelvesIn(grid);
     syncHearts();                                                            // (the kept cards' hearts and progress bars: as saved)
   }
   /* the fade-in: a veil over everything above the genre row and one over everything below it (the row itself and the
@@ -1884,6 +1942,7 @@ function home() {
   pullForRandom();
   prepHome();
   if (first < Infinity) tilesLater(STORIES.filter(s => genre === "all" || s.genre === genre).slice(first));
+  if (!document.getElementById("grid")?._later) shelvesIn(document.getElementById("grid"));
 }
 /* how many cards can stand on the screen at the top of the page: as many rows as fit in the screen's height, plus one */
 function firstTiles() {
@@ -1899,7 +1958,7 @@ function tilesLater(rest) {
     const w = grid.firstElementChild ? tileInner(grid.firstElementChild) : 0;      // (measured before the new cards are in)
     const tmp = document.createElement("div"); tmp.innerHTML = tilesHTML(rest.splice(0, 10), favs()); wireCards(tmp);
     grid.append(...tmp.children); fitTileTitles(grid, w);
-    if (rest.length) requestAnimationFrame(step); else grid._later = null; };
+    if (rest.length) requestAnimationFrame(step); else { grid._later = null; shelvesIn(grid); } };
   requestAnimationFrame(() => requestAnimationFrame(step));
 }
 
@@ -1934,7 +1993,7 @@ function wireHome() {
       const list = STORIES.filter(s => genre === "all" || s.genre === genre), gt = grid.getBoundingClientRect().top;
       const tileH = (grid.clientWidth - 12) / 2 * 1.15 + 12, nOn = reduce() ? Infinity : 2 * (Math.ceil(Math.max(0, innerHeight - gt) / Math.max(80, tileH)) + 1);
       grid.innerHTML = tilesHTML(list.slice(0, nOn), favs());
-      if (nOn < list.length) tilesLater(list.slice(nOn));
+      if (nOn < list.length) tilesLater(list.slice(nOn)); else shelvesIn(grid);
       grid.getAnimations().forEach(a => a.cancel());
       /* Motion 3 (2026-12-20): the new tiles rise row after row, 30 ms apart (the 6th row and on: with the 6th, 150 ms) —
          they used to rise all together, as one sheet. Each still takes 0.32 s and 18 px; the whole change 0.12 + 0.47 s. */
@@ -2770,10 +2829,20 @@ function favourites() {
   if (showKept("fav")) return;
   const f = favs(), list = STORIES.filter(s => f.includes(s.id));
   if (!list.length) return shell(`<div class="empty"><svg viewBox="-22 -2 132 112" aria-hidden="true"><defs><filter id="lift" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".35"/></filter></defs><rect x="0" y="20" width="40" height="40" rx="8" fill="#5f5b7d"/><rect x="0" y="68" width="40" height="40" rx="8" fill="#5f5b7d"/><rect x="48" y="68" width="40" height="40" rx="8" fill="#5f5b7d"/><g class="held"><g filter="url(#lift)"><rect class="sq" x="48" y="4.00" width="56.00" height="56.00" rx="10.3"/></g><g class="hb"><circle cx="91.17" cy="16.83" r="9.74" fill="#7b57c9"/><g transform="translate(85.92 11.37) scale(0.437)"><path class="hf" fill="#fff" d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/><path class="hs" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.5 3.7 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></g></g></g></svg><b>${tr("emptyT")}</b><span>${tr("emptyS")}</span></div>`);
-  const groups = Object.keys(GENRES).filter(g => g !== "all" && list.some(s => s.genre === g));
-  shell(groups.map(g => `<span class="label">${GENRES[g]}</span>` + list.filter(s => s.genre === g).map(s =>
-    `<div class="row-card" id="r-${s.id}" data-id="${s.id}"><span class="rm-vis" aria-hidden="true"><i><span>${tr("remove")}</span></i></span><button class="remove" data-remove="${s.id}" aria-label="Remove ${esc(s.title)}"></button>
-      <button class="face" data-open="${s.id}">${cover(s)}<span class="shade"></span>${tileProgress(s)}<div><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${padMark(s)}</small></div></button></div>`).join("")).join("") +
+  /* Library pass (2026-12-26, TEST-VARIANTS "Library" A = the default, chosen by Claude, Pavel may change; research R13,
+     R30): the same rows and headings, in three parts — "Reading" (started, not finished; the last opened first) on top,
+     then the saved ones not started, by genre as before, then "Finished" at the bottom. With nothing started or finished
+     the list is exactly as before. A row whose story has endings found shows its dots (found of all) in place of
+     "· 4 endings". "–": by genre only, as before. */
+  const libA = uiVar().lib === "A", rec = store.get("recent", []), at = id => { const k = rec.indexOf(id); return k < 0 ? 99 : k; };
+  const reading = libA ? list.filter(s => { const n = progress(s); return n > 0 && n < 100; }).sort((a, b) => at(a.id) - at(b.id)) : [];
+  const done = libA ? list.filter(s => progress(s) >= 100) : [], saved = list.filter(s => !reading.includes(s) && !done.includes(s));
+  const mark = s => libA && s.interactive && endsFound(s).length ? "\u00a0·" + endDots(s).replace('aria-hidden="true"', `role="img" aria-label="${esc(tr("found", { n: endsFound(s).filter(k => allEnds(s).includes(k)).length, m: allEnds(s).length }))}"`) : padMark(s);
+  const rowOf = s => `<div class="row-card" id="r-${s.id}" data-id="${s.id}"><span class="rm-vis" aria-hidden="true"><i><span>${tr("remove")}</span></i></span><button class="remove" data-remove="${s.id}" aria-label="Remove ${esc(s.title)}"></button>
+      <button class="face" data-open="${s.id}">${cover(s)}<span class="shade"></span>${tileProgress(s)}<div><b>${esc(s.title)}</b><small>${GENRES[s.genre]} · ${readMin(s)}${mark(s)}</small></div></button></div>`;
+  const sect = (h, rows) => rows.length ? `<span class="label">${h}</span>` + rows.map(rowOf).join("") : "";
+  const groups = Object.keys(GENRES).filter(g => g !== "all" && saved.some(s => s.genre === g));
+  shell(sect(tr("libRead"), reading) + groups.map(g => sect(GENRES[g], saved.filter(s => s.genre === g))).join("") + sect(tr("libDone"), done) +
     `<p class="hint">${tr("swipe")}</p>`);
   /* iPhone-style swipe: the row follows the finger, the red button stretches with it;
      pull past ~60% and let go to remove at once, or stop halfway to leave the button open. */
@@ -3272,12 +3341,12 @@ function menu() {
     <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>
     <div class="ui-test" id="ui-test"><!-- TEST-VARIANTS: temporary, for the owner to compare; remove with everything marked TEST-VARIANTS -->
       <span class="ui-h" data-w="0"></span>
-      ${["choice", "open", "prog", "pull", "undo", "cont", "next", "tiles", "reveal"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
+      ${["choice", "open", "prog", "pull", "undo", "cont", "next", "tiles", "reveal", "ends", "lib", "shelf"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
     </div>
     <p class="m-about" id="m-about"></p>`);
   /* TEST-VARIANTS: "Design test" — two rows of A / B / C (2026-12-19) */
-  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove", "Continue row", "Next story", "Calm tiles", "Text on opening"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig", "Weiterlesen", "Nächste Story", "Ruhige Kacheln", "Text beim Öffnen"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait", "Reprendre", "Histoire suivante", "Tuiles calmes", "Texte à l’ouverture"],
-    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer", "Seguir leyendo", "Siguiente historia", "Tarjetas calmas", "Texto al abrir"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления", "Продолжить", "Следующая история", "Спокойные плитки", "Текст при открытии"] };
+  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove", "Continue row", "Next story", "Calm tiles", "Text on opening", "Endings list", "Library", "Shelves"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig", "Weiterlesen", "Nächste Story", "Ruhige Kacheln", "Text beim Öffnen", "Endenliste", "Bibliothek", "Regale"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait", "Reprendre", "Histoire suivante", "Tuiles calmes", "Texte à l’ouverture", "Liste des fins", "Bibliothèque", "Étagères"],
+    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer", "Seguir leyendo", "Siguiente historia", "Tarjetas calmas", "Texto al abrir", "Lista de finales", "Biblioteca", "Estantes"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления", "Продолжить", "Следующая история", "Спокойные плитки", "Текст при открытии", "Список концовок", "Библиотека", "Полки"] };
   const uiWords = () => app.querySelectorAll("#ui-test [data-w]").forEach(x => { x.textContent = (UI_W[LANG] || UI_W.en)[+x.dataset.w];
     if (x.dataset.w !== "0") x.nextElementSibling.setAttribute("aria-label", x.textContent); });
   uiWords();
@@ -3395,8 +3464,8 @@ const reduce = () => REDUCE_MQ.matches;
    A saved look from before (no "v") was written whole by the Menu — every row at once, whichever one was tapped — so an
    "A" opening or an "off" progress in it may be nothing but the old default: those take the new ones. Any other letter
    was picked on purpose and is kept. (A save without the "choice" row was not made by the Menu: kept as it is.) */
-const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0", undo: "0", cont: "A", next: "A", tiles: "A", reveal: "A" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
-const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"], undo: ["0", "A"], cont: ["0", "A"], next: ["0", "A"], tiles: ["0", "A"], reveal: ["0", "A", "B", "C"] };   /* (2026-12-26: "reveal" — the story page's text, see sheetContent) (research build 2026-12-26: "cont" — the Continue row on Home (R1), "next" — the next story at an ending (R5), "tiles" — calm tiles (R9); all three on by default, Claude's pick) */   /* (Motion 10: "pull" — see the story page's swipe down; Motion 12: "undo" — see Favourites) */
+const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0", undo: "0", cont: "A", next: "A", tiles: "A", reveal: "A", ends: "A", lib: "A", shelf: "0" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
+const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"], undo: ["0", "A"], cont: ["0", "A"], next: ["0", "A"], tiles: ["0", "A"], reveal: ["0", "A", "B", "C"], ends: ["0", "A"], lib: ["0", "A"], shelf: ["0", "A"] };   /* (library pass 2026-12-26: "ends" — the endings list on the story page, "lib" — Favourites in sections, "shelf" — shelves in the home grid) */   /* (2026-12-26: "reveal" — the story page's text, see sheetContent) (research build 2026-12-26: "cont" — the Continue row on Home (R1), "next" — the next story at an ending (R5), "tiles" — calm tiles (R9); all three on by default, Claude's pick) */   /* (Motion 10: "pull" — see the story page's swipe down; Motion 12: "undo" — see Favourites) */
 const uiVar = () => { const v = store.get("ui", {}) || {}, out = {}, old = v.v !== UI_V && "choice" in v;
   for (const k in UI_OPTS) out[k] = UI_OPTS[k].includes(v[k]) && !(old && UI_OLD[k] === v[k]) ? v[k] : UI_DEFAULT[k];
   return out; };
@@ -3548,6 +3617,25 @@ function marksHTML(s) { const m = mediaOf(s), out = [];
   if (m.voice) out.push(["voice", tr("mVoice")]); if (m.video) out.push(["video", tr("mVideo")]);
   if (s.episodes.length > 1) out.push(["parts", trN("mParts", s.episodes.length)]);
   return out.length ? `<div class="marks" role="list">${out.map(([k, w]) => `<span class="mark" role="listitem">${MARK_ICON[k]}${esc(w)}</span>`).join("")}</div>` : ""; }
+/* Library pass (2026-12-26, TEST-VARIANTS "Endings list" A = the default, chosen by Claude, Pavel may change; research
+   R5-b): under "Read", once the reader has found an ending, the story's endings as a row of small pills — a found one by
+   its name (the same purple as the Interactive pill), one not found yet "???" (in a story of parts, a line per part, "Part 2" first — the
+   only hint). No name is ever shown before it is reached (STORY_NOTES: no spoilers). Nothing found: nothing (a first-time
+   reader's page is as before). An ending found since the page last showed it: its "???" melts into the name once the
+   page stands (only opacity: the pill is the name's width from the start). */
+function endsListHTML(s, fresh = []) {
+  if (!s.interactive || uiVar().ends !== "A") return "";
+  const all = allEnds(s), f = endsFound(s); if (!f.length) return "";
+  const multi = s.episodes.length > 1, name = k => { const [e, n] = k.split(":"); return s.episodes[+e].nodes[n].ending; };
+  const pill = k => { const on = f.includes(k), part = multi ? tr("part", { n: +k.split(":")[0] + 1 }) + ", " : "", nm = esc(name(k));
+    if (!on) return `<span class="el-p" role="listitem" aria-label="${esc(part + tr("elNot"))}"><span aria-hidden="true">???</span></span>`;
+    if (!fresh.includes(k)) return `<span class="el-p on" role="listitem">${nm}</span>`;
+    return `<span class="el-p on fresh" role="listitem"><span class="el-n">${nm}</span><span class="el-q" aria-hidden="true">???</span></span>`; };
+  /* a story in parts: a line per part, its name first in the caption's quiet words — the part is the only hint */
+  const rows = multi ? s.episodes.map((e, k) => partEnds(s, k)).map((ks, k) => ks.length ? `<div class="el-w" role="list" aria-label="${esc(tr("part", { n: k + 1 }))}"><span class="el-pt" aria-hidden="true">${esc(tr("part", { n: k + 1 }))}</span>${ks.map(pill).join("")}</div>` : "").join("")
+    : `<div class="el-w" role="list">${all.map(pill).join("")}</div>`;
+  return `<div class="ends-l"><span class="el-h">${esc(tr("elHead") + " · " + tr("found", { n: f.filter(k => all.includes(k)).length, m: all.length }))}</span>${rows}</div>`;
+}
 function sheetHTML(s, dry) {
   const pct = progress(s), total = totalOf(s), liked = favs().includes(s.id), pr = prog(s), multi = s.episodes.length > 1;
   /* the part a tap on the main button opens: the current one, or the next unfinished */
@@ -3556,6 +3644,7 @@ function sheetHTML(s, dry) {
   const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4c0 .6.7 1 1.2.6l8-5.2c.5-.3.5-1 0-1.3l-8-5.1c-.5-.4-1.2 0-1.2.6z" fill="currentColor"/></svg>';
   const AGAIN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5V5h2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const readLabel = readWord(s, pr, at);
+  const elFresh = dry ? [] : (() => { const f = endsFound(s), n = Math.min(store.get("endsSeen", {})[s.id] || 0, f.length); return f.slice(n); })();   // (read before pageDots marks them seen)
   return `<div class="scroll">
     <div class="pv-cover" data-tint="${s.id}">${cover(s)}<span class="shade"></span>
       <div class="cap"><small${CAPFIT.get(capKey(s)) ? ` class="fit${CAPFIT.get(capKey(s))}"` : ""}>${GENRES[s.genre]}<span class="dot" aria-hidden="true"></span><span id="pv-time">${readMin(s)}</span>${s.interactive ? '<span class="dot" aria-hidden="true"></span>' + ixPill(s, pageDots(s, dry)) : ""}</small><h1>${esc(s.title)}</h1></div></div>
@@ -3563,7 +3652,7 @@ function sheetHTML(s, dry) {
       <div class="desc-w"><p class="desc">${esc(s.description)}</p><button class="more" id="pv-more" hidden>${tr("more")}</button></div>${marksHTML(s)}
       ${s.author ? `<span class="by">${esc(tr("by", { a: s.author }))}</span>` : ""}
       ${multi ? `<div class="parts ind" data-at="${at}">${s.episodes.map((e, i) => `<button class="part${i === at && pct < 100 ? " here" : ""}${partPct(s, pr, i) >= 1 ? " done" : ""}" data-ep="${i}" style="--f:${partPct(s, pr, i)}">${partPct(s, pr, i) > 0 ? `<span class="water" aria-hidden="true"><i style="animation-delay:${i * 90}ms">${WAVES}</i></span>` : ""}<span>${tr("part", { n: i + 1 })}</span></button>`).join("")}<span class="part-ind" aria-hidden="true"></span></div>` : ""}
-      <button class="read" id="pv-read"><span>${readLabel}</span></button>
+      <button class="read" id="pv-read"><span>${readLabel}</span></button>${endsListHTML(s, elFresh)}
     </div></div>
     <div class="chrome">
       <button class="back rb" id="pv-back" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
