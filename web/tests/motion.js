@@ -70,6 +70,10 @@
 //   cancel       (Motion 12) Search's Cancel slides in from the edge: its word held at the right end of its growing box
 //   undo         (Motion 12, Design test "Undo remove" A) Undo on the toast puts the row back without a jump; off: none
 //   undo quick   (BUGS 306) Undo tapped 0.3 s after the toast shows, right after a quick swipe, works (four times in a row); a later Undo opens nothing under it
+//   text reveal  (2026-12-26, Design test "Text on opening") the story page's words come with the window, not line by
+//                line: at most two groups (hero: genre + title; body: description, author, parts, Read, ✕ ↺ ♡), the body
+//                as one (its parts within 30 ms of each other), every word fully there by 0.3 s after the page settles,
+//                nothing travels more than 4 px — opening D and A, from a tile and from the slider card; B and C too
 //   reduce       reduced motion: each of these happens at once
 // Each fails on the build before the pass (SQUEAL_HTML=/path/to/old.html). Run: node web/tests/motion.js [name]
 const { chromium } = require('playwright');
@@ -849,6 +853,34 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     if (!sw) bad(name, 'a tap on ♡ after a swipe with a lost end closed the page (the old swipe carried on)');
     else if (Math.abs(sw.l) > 1 || sw.tf || sw.hs) bad(name, `a swipe with a lost end is left standing (${JSON.stringify(sw)})`);
     await done(t, name); };
+
+  tests['text reveal: the words come with the window — two groups at most, no travel, all there soon after'] = async () => { const name = 'text reveal';
+    const cases = [['D', '', '.grid .tile'], ['D', '', '.slider .hero:not(.loop)'], ['A', '', '.grid .tile'], ['A', '', '.slider .hero:not(.loop)'], ['D', 'B', '.grid .tile'], ['D', 'C', '.grid .tile']];
+    for (const [open_, rv, sel] of cases) { const ui = { open: open_, v: 2 }; if (rv) ui.reveal = rv;
+      const t = await open({ ls: { ui } }), tag = `open ${open_}${rv ? ', text ' + rv : ''}, ${sel.startsWith('.grid') ? 'tile' : 'slider card'}`;
+      await t.p.evaluate(s => { const e = document.querySelector(s); e.scrollIntoView({ block: 'center' }); window.__t0 = 0;
+        addEventListener('touchstart', () => { if (!window.__t0) window.__t0 = performance.now(); }, { capture: true, once: true }); }, sel); await sleep(400);
+      await t.p.evaluate(() => __watch(() => { const sh = document.querySelector('#layer .sheet'); if (!sh) return null;
+        const cs = getComputedStyle(sh), rest = (cs.transform === 'none' || /^matrix\(1, 0, 0, 1, 0, 0\)$/.test(cs.transform)) && !/[1-9]/.test((cs.clipPath.match(/inset\(([^r)]*)/) || ['', ''])[1]);
+        const of = el => { let o = 1, tr = 0; for (let a = el; a; a = a.parentElement) { const c = getComputedStyle(a); o *= +c.opacity;
+            if (a !== sh && c.transform !== 'none') { const m = new DOMMatrix(c.transform), r = a.getBoundingClientRect(); tr += Math.hypot(m.e, m.f) + Math.abs(1 - m.a) * Math.max(r.width, r.height) / 2; }
+            if (a === sh) break; } return { o, tr }; };
+        const els = { cap: sh.querySelector('.cap'), desc: sh.querySelector('.desc-w'), by: sh.querySelector('.by'), parts: sh.querySelector('.parts'), read: sh.querySelector('#pv-read'), chrome: sh.querySelector('.chrome') };
+        const out = { t: performance.now(), rest }; for (const k in els) if (els[k]) out[k] = of(els[k]); return out; }));
+      await t.tapEl(sel); await sleep(1300);
+      const t0 = await t.p.evaluate(() => window.__t0), f = (await t.p.evaluate(() => __stop())).filter(Boolean).map(x => ({ ...x, t: x.t - t0 }));
+      if (!f.length) { bad(name, `${tag}: no page`); await done(t, name); continue; }
+      const keys = ['cap', 'desc', 'by', 'parts', 'read', 'chrome'].filter(k => f.at(-1)[k]), body = ['desc', 'by', 'parts', 'read'].filter(k => f.at(-1)[k]);
+      const at = k => (f.find(x => x[k].o >= .5) || { t: Infinity }).t;
+      const bt = body.map(at), spread = Math.max(...bt) - Math.min(...bt);
+      if (spread > 30) bad(name, `${tag}: the words under the cover come one after another (${body.map((k, i) => k + ' ' + bt[i].toFixed(0)).join(', ')} ms)`);
+      const times = keys.map(at).sort((a, b) => a - b), groups = times.filter((x, i) => !i || x - times[i - 1] > 30).length;
+      if (groups > 2) bad(name, `${tag}: ${groups} separate arrivals (${keys.map(k => k + ' ' + at(k).toFixed(0)).join(', ')} ms) — at most two groups`);
+      const settle = (f.find(x => x.rest) || { t: Infinity }).t, full = Math.max(...keys.map(k => (f.find((x, i) => f.slice(i).every(y => y[k].o >= .99)) || { t: Infinity }).t));
+      if (full > settle + 300) bad(name, `${tag}: the last word is fully there ${(full - settle).toFixed(0)} ms after the page settled (at ${settle.toFixed(0)} ms) — over 300`);
+      const far = Math.max(...f.flatMap(x => keys.map(k => x[k].o > .02 ? x[k].tr : 0)));
+      if (far > 4) bad(name, `${tag}: a word travels ${far.toFixed(1)} px on its way in (4 at most)`);
+      await done(t, name); } };
 
   tests['reduce: with reduced motion each of these happens at once'] = async () => { const name = 'reduce';
     let t = await open({ reduce: true, ls: { favs: ['grave', 'clown', 'two-knocks'] } });

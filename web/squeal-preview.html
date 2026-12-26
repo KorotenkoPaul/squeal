@@ -3126,12 +3126,12 @@ function menu() {
     <div class="group"><span class="m-owl" aria-hidden="true">${OWL_SIT}</span>${KEYS.map((k, i) => `<button class="m-row${i === 0 ? " wide" : ""}" data-m="${k}" data-i="${i}">${art(k)}${TICK}<span class="m-t"></span><span class="m-v"></span></button>`).join("")}</div>
     <div class="ui-test" id="ui-test"><!-- TEST-VARIANTS: temporary, for the owner to compare; remove with everything marked TEST-VARIANTS -->
       <span class="ui-h" data-w="0"></span>
-      ${["choice", "open", "prog", "pull", "undo"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
+      ${["choice", "open", "prog", "pull", "undo", "reveal"].map((k, i) => `<div class="ui-row"><span data-w="${i + 1}"></span><div class="ui-seg" role="radiogroup" data-ui="${k}">${UI_OPTS[k].map(v => `<button role="radio" data-v="${v}" aria-checked="${uiVar()[k] === v}"${v === "0" ? ' aria-label="Off"' : ""}>${v === "0" ? "–" : v}</button>`).join("")}</div></div>`).join("")}
     </div>
     <p class="m-about" id="m-about"></p>`);
   /* TEST-VARIANTS: "Design test" — two rows of A / B / C (2026-12-19) */
-  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait"],
-    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления"] };
+  const UI_W = { en: ["Design test", "Answer choice", "Story opening", "Part progress", "Swipe down", "Undo remove", "Text on opening"], de: ["Design-Test", "Antwortwahl", "Geschichte öffnen", "Teilfortschritt", "Nach unten", "Rückgängig", "Text beim Öffnen"], fr: ["Test de design", "Choix de réponse", "Ouverture d’histoire", "Progression", "Glisser en bas", "Annuler retrait", "Texte à l’ouverture"],
+    es: ["Prueba de diseño", "Elegir respuesta", "Abrir historia", "Progreso", "Deslizar abajo", "Deshacer", "Texto al abrir"], ru: ["Тест дизайна", "Выбор ответа", "Открытие истории", "Прогресс части", "Смахнуть вниз", "Отмена удаления", "Текст при открытии"] };
   const uiWords = () => app.querySelectorAll("#ui-test [data-w]").forEach(x => { x.textContent = (UI_W[LANG] || UI_W.en)[+x.dataset.w];
     if (x.dataset.w !== "0") x.nextElementSibling.setAttribute("aria-label", x.textContent); });
   uiWords();
@@ -3249,8 +3249,8 @@ const reduce = () => REDUCE_MQ.matches;
    A saved look from before (no "v") was written whole by the Menu — every row at once, whichever one was tapped — so an
    "A" opening or an "off" progress in it may be nothing but the old default: those take the new ones. Any other letter
    was picked on purpose and is kept. (A save without the "choice" row was not made by the Menu: kept as it is.) */
-const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0", undo: "0" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
-const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"], undo: ["0", "A"] };   /* (Motion 10: "pull" — see the story page's swipe down; Motion 12: "undo" — see Favourites) */
+const UI_DEFAULT = { choice: "A", open: "D", prog: "A", pull: "0", undo: "0", reveal: "A" }, UI_V = 2, UI_OLD = { open: "A", prog: "0" };
+const UI_OPTS = { choice: ["A", "B", "C"], open: ["A", "B", "C", "D"], prog: ["0", "A", "B"], pull: ["0", "A"], undo: ["0", "A"], reveal: ["0", "A", "B", "C"] };   /* (2026-12-26: "reveal" — the story page's text, see sheetContent) (Motion 10: "pull" — see the story page's swipe down; Motion 12: "undo" — see Favourites) */
 const uiVar = () => { const v = store.get("ui", {}) || {}, out = {}, old = v.v !== UI_V && "choice" in v;
   for (const k in UI_OPTS) out[k] = UI_OPTS[k].includes(v[k]) && !(old && UI_OLD[k] === v[k]) ? v[k] : UI_DEFAULT[k];
   return out; };
@@ -3694,7 +3694,7 @@ function sheetMove(sheet, opening, done, shape) {
   sheet._anim?.cancel();
   const a = sheet._anim = sheet.animate([from, { opacity: 1, offset: opening ? .3 : .55 }, opening ? SHEET_REST : away],
     { duration: opening ? 380 : 300, easing: opening ? M_MOVE : "cubic-bezier(.4,0,.6,1)", fill: opening ? "none" : "forwards" });
-  sheetContent(sheet, opening);
+  sheetContent(sheet, opening, from, opening ? SHEET_REST : away);
   let over = false; const end = () => { if (over) return; over = true; if (sheet._anim === a) sheet._anim = null; done?.(); };
   a.onfinish = end; a.oncancel = () => { if (opening) end(); };
   if (!opening) setTimeout(end, 500);                             // whatever happens to the animation, the page goes
@@ -3710,9 +3710,45 @@ function sheetMove(sheet, opening, done, shape) {
    C "unfold": the title rises out of the cover's bottom edge and everything under the cover drops out from under it
      (cut by that edge, 18 px), 50 ms apart (from 0.17 s / 0.19 s, 0.38 s each). */
 const SHEET_EASE = M_IN;
-function sheetContent(sheet, opening) {
-  const cap = sheet.querySelector(".cap"), body = [...sheet.querySelectorAll(".pv-body > *")], chrome = sheet.querySelector(".chrome");
-  if (!opening) { [cap, sheet.querySelector(".pv-body"), chrome].filter(Boolean).forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-in", fill: "forwards" })); return; }
+/* Text reveal (2026-12-26, chosen by Claude, Pavel may change; Pavel: "the text appears unnaturally — top to bottom, as if
+   line by line"). TEST-VARIANTS row "Text on opening" (uiVar().reveal):
+   A "with the window" (the default): one entrance per container — the genre line and the title are part of the page and
+     simply ride with the growing window from its first frame (on a tile they stand almost exactly where the tile's own
+     title is, at almost its size); a caption the card's window does not hold yet waits until the window's edge has passed
+     it and fades in 0.12 s (never cut by the edge). Everything under the cover — description, author, parts, Read — and
+     ✕ ↺ ♡ come as ONE group: opacity 0 → 1 in 0.2 s from 0.19 s (the window is ~95 % grown), done as the page settles.
+     Nothing travels. Closing: the group goes first (0.1 s), the title rides back into the card with the window (out
+     0.09 s just before the shrinking edge would reach it, if it would).
+   B "two groups": caption + title fade in place (0.2 s from 0.15 s), the rest 60 ms later (0.2 s) — no travel.
+   C "focus": all the words as one block, opacity 0 → 1 with scale 0.985 → 1 (≤ 3 px at the edges), 0.28 s from 0.16 s.
+   "0" (–): the cascade as it was (A/D: each line 10 px up, 60 ms apart; open B/C their own). Reduced motion: none of it. */
+const bez = (x1, y1, x2, y2) => { const f = (a, b, t) => 3 * a * t * (1 - t) * (1 - t) + 3 * b * t * t * (1 - t) + t * t * t;
+  return x => { let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; if (f(x1, x2, m) < x) lo = m; else hi = m; } return f(y1, y2, (lo + hi) / 2); }; };
+const MOVE_E = bez(.32, .72, 0, 1), CLOSE_E = bez(.4, 0, .6, 1);
+const insetB = c => { const m = /inset\(\s*[-\d.]+px\s+[-\d.]+px\s+([-\d.]+)px/.exec(c || ""); return m ? +m[1] : 0; };
+/* the first moment (ms) at which the window's bottom edge, going from inset a to b on curve e over ms, is below y (page px) */
+function edgePast(sheet, y, a, b, e, ms, below = true) { const H = sheet.clientHeight || appRect().height;
+  for (let k = 0; k <= 60; k++) { const t = k / 60, ok = H - (a + (b - a) * e(t)) >= y; if (ok === below) return t * ms; } return below ? ms : 0; }
+const capBottom = (sheet, cap) => { const cov = sheet.querySelector(".pv-cover"); return cov ? cov.offsetTop + cap.offsetTop + cap.offsetHeight + 2 : 0; };
+function sheetContent(sheet, opening, from, to) {
+  const cap = sheet.querySelector(".cap"), pvb = sheet.querySelector(".pv-body"), body = [...sheet.querySelectorAll(".pv-body > *")], chrome = sheet.querySelector(".chrome");
+  const R = uiVar().reveal, fade = (el, delay, ms, extra = {}) => el?.animate([{ opacity: 0, ...(extra.from || {}) }, { opacity: 1, transform: "none" }], { duration: ms, delay, easing: SHEET_EASE, fill: "backwards" });
+  if (!opening) {
+    if (R === "A" && cap) {
+      [pvb, chrome].filter(Boolean).forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 100, easing: "ease-in", fill: "forwards" }));
+      const a = insetB(from?.clipPath), b = insetB(to?.clipPath);
+      if (b > a + 1) { const end = edgePast(sheet, capBottom(sheet, cap), a, b, CLOSE_E, 300, false), start = Math.max(0, end - 90);
+        cap.animate([{ opacity: 1 }, { opacity: 1, offset: end ? start / end : 0 }, { opacity: 0 }], { duration: Math.max(1, end), easing: "linear", fill: "forwards" }); }
+      return; }
+    [cap, pvb, chrome].filter(Boolean).forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-in", fill: "forwards" })); return; }
+  if (R === "A") {
+    const a = insetB(from?.clipPath);
+    if (cap && a > 1) { const at = edgePast(sheet, capBottom(sheet, cap), a, 0, MOVE_E, 380); if (at > 8) fade(cap, at, 120); }
+    [pvb, chrome].forEach(el => fade(el, 190, 200));
+    return; }
+  if (R === "B") { fade(cap, 150, 200); [pvb, chrome].forEach(el => fade(el, 210, 200)); return; }
+  if (R === "C") { [cap, pvb, chrome].forEach(el => fade(el, 160, 280, { from: { transform: "scale(.985)" } })); return; }
+  /* "0": as it was before 2026-12-26 */
   const V = uiVar().open, o = (delay, ms = 360) => ({ duration: ms, delay, easing: SHEET_EASE, fill: "backwards" });
   chrome?.animate([{ opacity: 0, transform: "scale(.85)" }, { opacity: 1, transform: "none" }], o(190, 300));
   if (V === "B") { [cap, ...body].filter(Boolean).forEach(el => el.animate([{ opacity: 0, transform: "scale(.97)" }, { opacity: 1, transform: "none" }], o(180, 300))); return; }
