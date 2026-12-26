@@ -459,6 +459,9 @@ document.querySelectorAll("[data-chat]").forEach(chat => {
         /* a tap beside them: they nod, to show where to tap */
         nod = () => drafts.forEach(d => { d.classList.remove("nod"); d.style.animationDelay = "0s"; void d.offsetWidth; d.classList.add("nod"); });
         down();
+        /* on a short screen the chat can run past the bottom edge: bring the last draft into view, so both answers are seen */
+        setTimeout(() => { const r = drafts[drafts.length - 1].getBoundingClientRect(), over = r.bottom - innerHeight + 12;
+          if (over > 0 && r.top < innerHeight) scrollBy({ top: over, behavior: RM ? "auto" : "smooth" }); }, RM ? 0 : 420);
       }, RM ? 0 : 500);
     } else if (stage !== "done") {
       stage = "done"; hint.textContent = "Two Knocks"; hint.disabled = true;
