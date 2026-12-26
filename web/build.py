@@ -424,6 +424,15 @@ for lang, lst in ALL.items():
             for node in (ep.get("nodes") or {}).values():
                 node["messages"] = [dict(m, text=typeset(m["text"], lang)) for m in node["messages"]]
                 if node.get("choices"): node["choices"] = [dict(c, text=typeset(c["text"], lang)) for c in node["choices"]]
+# BUGS 335: French puts a space before ? ! : ; » and after « — a plain one lets the mark wrap alone onto the next line.
+# All of them become U+202F (narrow no-break space), in every string of the French stories. Only a space next to the mark
+# is touched, so URLs and times ("3:04") stay as they are. The app's own French words: frSpaces in template.html.
+def fr_spaces(x):
+    if isinstance(x, str): return _re.sub("\u00ab[ \u00a0]", "\u00ab\u202f", _re.sub("[ \u00a0](?=[?!:;\u00bb])", "\u202f", x))
+    if isinstance(x, list): return [fr_spaces(v) for v in x]
+    if isinstance(x, dict): return {k: fr_spaces(v) for k, v in x.items()}
+    return x
+if "fr" in ALL: ALL["fr"] = fr_spaces(ALL["fr"])
 
 if CHECK:
     print(json.dumps(ALL["en"][0], ensure_ascii=False)); raise SystemExit(0)

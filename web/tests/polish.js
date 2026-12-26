@@ -205,7 +205,7 @@ const fails = [], notes = [];
   test('type: real quotes in every language, balanced lines only on descriptions and intros, tighter titles, lighter pills', async () => { const name = 'typography', t = await open();
     const q = await t.p.evaluate(() => { const bad = {}, fr = []; for (const [lang, list] of Object.entries(STORIES_ALL)) for (const s of list) {
         const texts = [s.description, ...s.episodes.flatMap(e => [e.prologue, ...e.messages.map(m => m.text), ...Object.values(e.nodes || {}).flatMap(n => [...n.messages.map(m => m.text), ...(n.choices || []).map(c => c.text)])])];
-        for (const x of texts) { if (/['"]|\.\.\./.test(x)) (bad[lang] = bad[lang] || []).push(x.slice(0, 50)); if (lang === 'fr' && /«(?!\u00a0)|(?<!\u00a0)»/.test(x)) fr.push(x.slice(0, 50)); } }
+        for (const x of texts) { if (/['"]|\.\.\./.test(x)) (bad[lang] = bad[lang] || []).push(x.slice(0, 50)); if (lang === 'fr' && /«(?!\u202f)|(?<!\u202f)»/.test(x)) fr.push(x.slice(0, 50)); } }
       return { bad, fr: fr.length, sample: STORIES_ALL.de.flatMap(s => s.episodes.flatMap(e => e.messages.map(m => m.text))).find(x => x.includes('\u201e')) }; });
     for (const [lang, l] of Object.entries(q.bad)) bad(name, `${lang}: ${l.length} texts still with straight quotes or "...", e.g. ${l[0]}`);
     if (!q.sample) bad(name, 'German texts have no „…“ quotes');
@@ -224,6 +224,41 @@ const fails = [], notes = [];
     const col = await t.p.evaluate(() => ({ pill: getComputedStyle(document.querySelector('.tile .pill')).color, chip: getComputedStyle(document.querySelector('.chip:not(.near)')).color, near: getComputedStyle(document.querySelector('.chip.near')).color }));
     if (col.pill !== 'rgb(170, 166, 196)' || col.chip !== 'rgb(170, 166, 196)') bad(name, `pill ${col.pill}, chip ${col.chip} (#aaa6c4 expected)`);
     if (col.near !== 'rgb(255, 255, 255)') bad(name, `the chosen genre is ${col.near}`);
+    await done(t, name); });
+
+  /* ---------- BUGS 335: French marks never wrap alone ---------- */
+  test('type: French keeps ? ! : ; » and « with their words (U+202F), in stories and interface; no line of Two Knocks starts with a mark at 320 px', async () => { const name = 'french spaces';
+    const t = await open({ lang: 'fr', size: { width: 320, height: 568 } });
+    const data = await t.p.evaluate(() => { const re = /[ \u00a0][?!:;»]|«[ \u00a0]/, out = [];
+      const walk = (x, at) => { if (typeof x === 'string') { if (re.test(x)) out.push(at + ': ' + x.slice(0, 60)); } else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) walk(v, at + '.' + k); };
+      walk(STORIES_ALL.fr, 'stories'); walk(UI.fr, 'ui'); return out; });
+    if (data.length) bad(name, `${data.length} French strings with a plain space at a mark, e.g. ${data[0]}`);
+    /* what is on the screen: every text on it, and where each line of the chat starts */
+    const SCAN = () => { const plain = [], alone = []; let lines = 0;
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+      for (let n; (n = w.nextNode());) if (/[ \u00a0][?!:;»]|«[ \u00a0]/.test(n.data)) plain.push(n.data.slice(0, 60));
+      document.querySelectorAll('.screen .msg, .screen .intro, .screen .opt').forEach(el => { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let top = null;
+        for (let n; (n = tw.nextNode());) for (let i = 0; i < n.data.length; i++) { if (/\s/.test(n.data[i]) && n.data[i] !== '\u202f') continue;
+          const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); const c = r.getClientRects()[0]; if (!c || !c.height) continue;
+          if (top == null || c.top > top + c.height / 2) { lines++; if (top != null && /[?!:;»\u202f]/.test(n.data[i])) alone.push(el.textContent.slice(-50)); top = c.top; } } });
+      return { plain, alone, lines }; };
+    const check = async where => { const r = await t.p.evaluate(SCAN);
+      if (r.plain.length) bad(name, `${where}: plain space at a mark in "${r.plain[0]}"`);
+      if (r.alone.length) bad(name, `${where}: a line starts with a mark — "${r.alone[0]}"`);
+      return r.lines; };
+    await check('home');
+    await t.p.click('#tab-menu'); await sleep(600); await check('menu');
+    await t.p.click('#tab-home'); await sleep(500);
+    const paths = await t.p.evaluate(() => { const e = STORIES.find(x => x.id === 'two-knocks').episodes[0], out = [];
+      const walk = path => { const n = e.nodes[path.at(-1)]; if (!n.choices) out.push(path); else n.choices.forEach(c => walk([...path, c.next])); }; walk([e.start]);
+      const seen = new Set(); return out.filter(p => { const fresh = p.some(x => !seen.has(x)); p.forEach(x => seen.add(x)); return fresh; }); });   // enough routes to show every message once
+    let lines = 0;
+    for (const path of paths) { await t.p.evaluate(path => { const s = STORIES.find(x => x.id === 'two-knocks'), e = s.episodes[0];
+        const len = path.reduce((a, k, i) => a + e.nodes[k].messages.length + (i ? 1 : 0), 0);
+        localStorage.setItem('squeal:p:two-knocks', JSON.stringify({ ep: 0, pos: [len], path, v: s.v })); openStory('two-knocks', 0); }, path);
+      await sleep(1300); lines += await check('chat ' + path.join('>'));
+      await t.p.evaluate(() => document.querySelector('#back').click()); await sleep(700); await t.p.evaluate(() => document.querySelectorAll('#layer > *').forEach(e => e.remove())); }
+    if (lines < 50) bad(name, `only ${lines} chat lines were read`);
     await done(t, name); });
 
   /* ---------- P6: typing dots ---------- */
