@@ -850,6 +850,69 @@ const only = process.argv[2] || '', fails = [], notes = [], bad = (n, m) => fail
     else if (Math.abs(sw.l) > 1 || sw.tf || sw.hs) bad(name, `a swipe with a lost end is left standing (${JSON.stringify(sw)})`);
     await done(t, name); };
 
+  /* R8 / BUGS 312: the purple oval stands over the chosen chip's fill (Motion 13 hid it under the chips' own fills) */
+  tests['genre chip: the chosen genre stands on the purple oval, over the chips\' fills'] = async () => { const name = 'genre chip';
+    const t = await open();
+    for (const g of ['all', 'horror']) { if (g !== 'all') { await t.tapEl('#g-' + g); await sleep(900); }
+      const r = await t.p.evaluate(g => { const c = document.getElementById('g-' + g), ind = document.querySelector('.chip-ind'), q = c.getBoundingClientRect();
+        ind.style.pointerEvents = 'auto'; const top = document.elementFromPoint(q.left + 6, q.top + q.height / 2); ind.style.pointerEvents = '';
+        return { top: top === ind ? 'oval' : top?.className || top?.tagName, bg: getComputedStyle(ind).backgroundColor }; }, g);
+      if (r.top !== 'oval') bad(name, `${g}: the chip's own fill covers the oval at its edge (${r.top} on top)`); }
+    await done(t, name); };
+
+  /* R14: "Tap to continue" fades out after the 5th reading tap and comes back after 10 s without a tap */
+  tests['tap hint: "Tap to continue" fades after the 5th tap, back after 10 s idle'] = async () => { const name = 'tap hint';
+    const t = await open({ size: PHONES.iphoneSE });
+    await t.p.evaluate(() => openStory('grave', 0)); await sleep(1500);
+    const op = () => t.p.evaluate(() => { const c = document.querySelector('#foot > .cont:not(.two)'); return c ? +getComputedStyle(c).opacity : null; });
+    const readTap = async () => { const n0 = await t.p.evaluate(() => READ_TAPS ?? 0); for (let k = 0; k < 8; k++) { await t.tap(t.W / 2, t.H * .4); await sleep(650);
+      if ((await t.p.evaluate(() => typeof READ_TAPS === 'number' ? READ_TAPS : -1)) !== n0) return; } };
+    for (let k = 0; k < 4; k++) await readTap();
+    const o4 = await op(); if (!(o4 > .5)) bad(name, `after 4 taps the hint is already faded (${o4})`);
+    await t.p.evaluate(() => __watch(() => { const c = document.querySelector('#foot > .cont:not(.two)'); return c ? +getComputedStyle(c).opacity : null; }));
+    await readTap(); await sleep(900);
+    const f = (await t.p.evaluate(() => __stop())).filter(x => x != null), mid = f.filter(o => o > .05 && o < .85).length;
+    const o5 = await op(); if (!(o5 < .05)) bad(name, `after the 5th tap the hint is still there (opacity ${o5})`);
+    else if (mid < 4) bad(name, `the hint goes in one cut (${mid} frames between)`);
+    await sleep(10000); await t.p.evaluate(() => __watch(() => { const c = document.querySelector('#foot > .cont:not(.two)'); return c ? +getComputedStyle(c).opacity : null; })); await sleep(1400);
+    const g = (await t.p.evaluate(() => __stop())).filter(x => x != null), back = g.at(-1);
+    if (!(back > .5)) bad(name, `10 s without a tap: the hint did not come back (opacity ${back})`);
+    for (let k = 1; k < g.length; k++) if (g[k] - g[k - 1] > .35) { bad(name, `coming back it jumps ${g[k - 1].toFixed(2)} → ${g[k].toFixed(2)} in one frame`); break; }
+    await readTap(); await sleep(900); const o6 = await op(); if (!(o6 < .05)) bad(name, `the next tap does not fade it again (${o6})`);
+    await done(t, name); };
+
+  /* R6: the paywall says what opens, the price and period, "Cancel any time · Restore"; nothing cut off at 320 px */
+  tests['paywall words: what opens, the price, cancel any time, Restore'] = async () => { const name = 'paywall words';
+    for (const [size, lang] of [[SMALL, 'de'], [PHONES.iphoneSE, 'en'], [SMALL, 'ru']]) { const t = await open({ size, ls: { lang } });
+      await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '1'); openStory('grave', 0); }); await sleep(1500);
+      for (let k = 0; k < 3; k++) { await t.tap(t.W / 2, t.H * .4); await sleep(800); } await sleep(900);
+      const r = await t.p.evaluate(() => { const w = document.querySelector('.paywall'); if (!w) return null; const rs = document.getElementById('pay-restore'), q = w.getBoundingClientRect();
+        return { what: w.querySelector('.pay-what')?.textContent || '', terms: w.querySelector('.pay-terms')?.textContent || '', price: typeof PAY_PRICE === 'string' ? PAY_PRICE : null, restore: !!rs, bottom: q.bottom, vh: innerHeight,
+          over: [...w.querySelectorAll('*')].some(e => { const b = e.getBoundingClientRect(); return b.width && (b.left < -.5 || b.right > innerWidth + .5); }) }; });
+      if (!r) { bad(name, `${size.width} ${lang}: no paywall`); await done(t, name); continue; }
+      if (!/\d/.test(r.what)) bad(name, `${size.width} ${lang}: no line saying what opens (${r.what})`);
+      if (!r.price || !r.terms.includes(r.price)) bad(name, `${size.width} ${lang}: no price in "${r.terms}"`);
+      if (!r.restore) bad(name, `${size.width} ${lang}: no Restore`);
+      if (r.bottom > r.vh + .5 || r.over) bad(name, `${size.width} ${lang}: cut off (bottom ${r.bottom.toFixed(0)} of ${r.vh}, sideways ${r.over})`);
+      if (r.restore) { await sleep(600); await t.tapEl('#pay-restore'); await sleep(300); const toast = await t.p.evaluate(() => document.querySelector('.toast')?.textContent || '');
+        if (!toast) bad(name, `${size.width} ${lang}: Restore does nothing`); }
+      await done(t, name); } };
+
+  /* R11: the story page: three lines of description and "more"; marks for voice, video, parts where the story has them */
+  tests['page marks: three lines and "more", marks for voice, video and parts'] = async () => { const name = 'page marks';
+    for (const size of [SMALL, PHONES.iphone16]) { const t = await open({ size });
+      for (const [id, want] of [['two-knocks', 2], ['nobodys-home', 1], ['grave', 0]]) {
+        await t.p.evaluate(id => preview(id), id); await sleep(1300);
+        const r = await t.p.evaluate(() => { const sh = document.querySelector('#layer .sheet'), d = sh.querySelector('.desc'), lh = parseFloat(getComputedStyle(d).lineHeight), m = sh.querySelector('#pv-more'), rd = sh.querySelector('#pv-read').getBoundingClientRect();
+          return { lines: Math.round(d.clientHeight / lh), full: d.scrollHeight > d.clientHeight + 1, more: !m.hidden, marks: sh.querySelectorAll('.marks .mark').length, read: rd.bottom <= innerHeight + .5 }; });
+        if (r.lines > 3) bad(name, `${size.width} ${id}: ${r.lines} lines of description before the button (3 at most)`);
+        if (r.full && !r.more) bad(name, `${size.width} ${id}: the description is cut without "more"`);
+        if (r.marks !== want) bad(name, `${size.width} ${id}: ${r.marks} marks, ${want} expected`);
+        if (!r.read) bad(name, `${size.width} ${id}: Read is below the screen`);
+        if (id === 'two-knocks' && r.more) { await t.tapEl('#pv-more'); await sleep(300); const open_ = await t.p.evaluate(() => document.querySelector('#layer .sheet .desc').classList.contains('open')); if (!open_) bad(name, `${size.width}: "more" does not open the description`); }
+        await t.p.evaluate(() => { const sh = document.querySelector('#layer .sheet'); sh && closeSheet(sh, true); }); await sleep(800); }
+      await done(t, name); } };
+
   tests['reduce: with reduced motion each of these happens at once'] = async () => { const name = 'reduce';
     let t = await open({ reduce: true, ls: { favs: ['grave', 'clown', 'two-knocks'] } });
     await t.p.evaluate(() => { localStorage.setItem('squeal:premium', 'false'); localStorage.setItem('squeal:taps', '1'); openStory('grave', 0); }); await sleep(900);
