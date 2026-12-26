@@ -187,10 +187,12 @@ const fails = [], notes = [];
     if (h.join() !== '12,20,16') bad(name, `Home gaps ${h.join(' / ')}, 12 / 20 / 16 expected`);
     await t.p.click('#tab-search'); await sleep(700);
     const sr = await t.p.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const f = r('.search'), fe = r('.fear'), th = r('#results .item .thumb'), it = r('#results .item');
-      return { fl: f.left, fr: innerWidth - f.right, fh: f.height, tl: th.left, ir: innerWidth - it.right, a: Math.round(fe.top - f.bottom), b: Math.round(it.top - fe.bottom) }; });
+      const ch = document.querySelector('.sfilt .sf')?.getBoundingClientRect();   /* (round 3, R18: the chips stand between — field → chips 12, chips → fear 14; R17's caption is inside the fear row) */
+      return { fl: f.left, fr: innerWidth - f.right, fh: f.height, tl: th.left, ir: innerWidth - it.right, a: Math.round(fe.top - f.bottom), b: Math.round(it.top - fe.bottom), c1: ch ? Math.round(ch.top - f.bottom) : null, c2: ch ? Math.round(fe.top - ch.bottom) : null }; });
     if (sr.fl !== 18 || sr.fr !== 18 || sr.tl !== 18 || sr.ir !== 18) bad(name, `Search edges: field ${sr.fl}…${sr.fr}, stories ${sr.tl}…${sr.ir} (18 px expected)`);
     if (sr.fh !== 44) bad(name, `field ${sr.fh} px tall, 44 expected`);
-    if (sr.a !== 20 || sr.b !== 16) bad(name, `field → fear row ${sr.a}, fear row → stories ${sr.b} (20 / 16 expected)`);
+    if (sr.c1 != null) { if (sr.c1 !== 12 || sr.c2 !== 14 || sr.b !== 16) bad(name, `field → chips ${sr.c1}, chips → fear row ${sr.c2}, fear row → stories ${sr.b} (12 / 14 / 16 expected)`); }
+    else if (sr.a !== 20 || sr.b !== 16) bad(name, `field → fear row ${sr.a}, fear row → stories ${sr.b} (20 / 16 expected)`);
     await t.p.evaluate(() => { window.__fr = []; const f = () => { window.__fr.push(document.querySelector('.search').getBoundingClientRect().right); if (window.__fr.length < 50) requestAnimationFrame(f); }; requestAnimationFrame(f); });
     await t.p.tap('#q'); await t.p.keyboard.type('cl'); await sleep(900);
     const fr = await t.p.evaluate(() => window.__fr), end = await t.p.evaluate(() => ({ f: document.querySelector('.search').getBoundingClientRect().right, c: document.querySelector('#s-cancel').getBoundingClientRect().width }));

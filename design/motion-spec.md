@@ -1,6 +1,6 @@
 # Squeal — motion spec for the Swift rewrite
 
-Design team, «Движение 13», 2026-12-22; chat rows 69, 69a, 102a, 102b — chat round 2, 2026-12-26. Taken from the web prototype's code (`web/template.html` on branch
+Design team, «Движение 13», 2026-12-22; chat rows 69, 69a, 102a, 102b — chat round 2, 2026-12-26; rows 131d–131h — round 3, 2026-12-26. Taken from the web prototype's code (`web/template.html` on branch
 `claude/project-thread-v4m9ny`, after Motion 13), not from memory: every number below is the number in the CSS or the
 script, with the line it lives in findable by the words in the "Where" column. Copy also at
 `/mnt/project-files/design-team/motion-spec.md`. Owner's decisions with the same numbers: `IDEAS.md` → «Решения по
@@ -217,6 +217,11 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | 131a | Story page ↺ (2026-12-26) | a reset leaves nothing read | ↺ fades out where it stood (shown only with progress) | 0.2 s | `--m-in` | — | — | gone at once |
 | 131b | Story page endings list (2026-12-26, "Endings list" A) | page opens with an ending found since it last showed | the pill's "???" fades out and the ending's name fades in, a background layer fades from grey to purple; the pill keeps the name's width | 0.32 s (the "???" 0.2 s) | `--m-in` (the "???" ease-in) | 0.62 s from the tap | — | the name at once |
 | 131c | Home shelves (2026-12-26, "Shelves" A) | the grid is complete / Home covered after reading | shelves put in or made again below the first screen — no motion; sideways scroll with snap | — | — | — | — | same |
+| 131d | Chat time-skip line (round 3, R20, story field `later`) | the reader taps on to a `later` message | its room opens with the bubble spring (as 69, chat follows the bottom); then the line fades in where it rests — never scaled | room: bubble spring; fade 0.28 s | linear fade | after the room is there (or 0.16 s) | from where it is | at once |
+| 131e | Search filter chip (round 3, R18, "Search filters" A) | tap | purple layer under the words fades in / out; press scale 0.95 (press family, as the answers) | 0.18 s; press 0.08 / 0.22 s | ease-out; press family | — | from where it is | colour at once, no scale |
+| 131f | Search list after a chip (round 3, R18) | a chip turns on/off | the list is made anew and dissolves in (as after Cancel) | 0.16 s | ease-out | — | the newest wins | at once |
+| 131g | Slider card line + progress (round 3, R24, "Slider line" A) | Home built | no motion of its own; the progress line fills as the tiles' (row of the tile bar) | — | — | — | — | — |
+| 131h | "How scary?" caption (round 3, R17) | Search visits 1–3 | none (static); gone from visit 4 | — | — | — | — | — |
 
 ## 3. Things that do not animate (on purpose)
 
