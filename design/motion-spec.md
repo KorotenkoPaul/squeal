@@ -1,6 +1,6 @@
 # Squeal — motion spec for the Swift rewrite
 
-Design team, «Движение 13», 2026-12-22; chat rows 69, 69a, 102a, 102b — chat round 2, 2026-12-26; rows 131d–131h — round 3, 2026-12-26; rows 131i–131l — round 4, 2026-12-26. Taken from the web prototype's code (`web/template.html` on branch
+Design team, «Движение 13», 2026-12-22; chat rows 69, 69a, 102a, 102b — chat round 2, 2026-12-26; rows 131d–131h — round 3, 2026-12-26; rows 131i–131l — round 4, 2026-12-26; spec audit 2026-12-26 against `fdd2128` (rows marked «audit»: new rows with letters, corrected numbers, sections 5–6 on gestures, guards, strings and accessibility). Taken from the web prototype's code (`web/template.html` on branch
 `claude/project-thread-v4m9ny`, after Motion 13), not from memory: every number below is the number in the CSS or the
 script, with the line it lives in findable by the words in the "Where" column. Copy also at
 `/mnt/project-files/design-team/motion-spec.md`. Owner's decisions with the same numbers: `IDEAS.md` → «Решения по
@@ -47,7 +47,9 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | # | Where | Trigger | What moves | Duration | Curve | Delay / stagger | Interrupt | Reduced motion |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Launch | fonts ready (≤ 1.5 s) | whole app opacity 0 → 1 (under the eyes splash, row 131i, since round 4) | 0.25 s | ease-out | — | — | same |
-| 2 | Launch reveal (home) | first show | label + slider, dots, genre chips, visible tiles: opacity 0 → 1 and translateY 10 → 0 | 0.46 s each | `--m-in` | label/slider 0, dots 0.04, genres 0.08, tiles 0.12 + 0.04 per row, max 0.24 s; tab bar not animated | runs once | fade only (row 1) |
+| 2 | Launch reveal (home) | first show | label + slider, dots, genre chips, visible tiles: opacity 0 → 1 and translateY 10 → 0 | 0.46 s each | `--m-in` | label/slider 0, dots 0.04, Continue row 0.06 (audit: was missing), genres 0.08, tiles 0.12 + 0.04 per row (only the tiles the first screen can show), max 0.24 s; tab bar not animated; the reveal class is taken off after 0.9 s | runs once | fade only (row 1) |
+| 2a | Continue row (R1, Design test "Continue row" A; audit) | Home shown while a story is started (1 … 99 %, more than 3 messages read in a part) | up to 4 cards (one card: full width; several: 82 % each, sideways scroll with snap) between the dots and the genres; it comes only with the launch reveal (row 2); its shape (which stories, which part, the language) is made anew only while Home is covered by a page or a chat — never in sight (BUGS 315); a reading tap only sets the ring's stroke (30 pt ring, track white 14 %, fill #7b57c9) and the spoken % in place | — | — | — | — | same |
+| 2b | Continue card press / tap (audit) | finger down | scale 0.97 at once (no 60 ms wait, no darkening) | 0.08 s down / 0.22 s up | ease-out / `--m-pop` | — | tap: the chat opens straight at the saved place and slides in from the right as row 58 (no story page, no cover flight); ignored while a page or chat is open | no scale |
 | 3 | Tab bar | tap another tab | old tab cross-fades out on top (snapshot) / kept tab fades in | 0.12 s | linear | — | new tab takes touches at once | same (fade) |
 | 4 | Tab bar icon | tab tapped | icon scale 0.88 → 1 | 0.22 s | `--m-pop` | — | restarts | none |
 | 5 | Tab bar icon press | finger down on a tab | icon scale → 0.88 | 0.08 s down / 0.22 s up | ease-out / `--m-pop` | down at once (tabs and Read have no 60 ms wait) | lifts on 8 px move | none |
@@ -59,6 +61,7 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | 11 | Genre change — grid | genre picked | old grid opacity 1 → 0 | 0.12 s | ease-in | — | a new genre cancels and restarts | grid swaps at once |
 | 12 | Genre change — tiles | after 11 | each tile opacity 0 → 1, translateY 18 → 0 | 0.32 s | `--m-in` | 30 ms per row (2 tiles a row), max 150 ms (6th row and on) | restarts on a new genre | swap at once |
 | 13 | Tile progress line | a tile with new progress shown | fill scaleX 0 → f | 0.9 s | `--m-in` | 0.15 s | coming back to a tab: no replay; a change while shown: 0.6 s `--m-in` from the old value | no animation |
+| 13a | Cover photo arrives (audit) | a cover image is decoded | until then the card is filled with the cover's own tint colour; the photo opacity 0 → 1; a picture already decoded once shows at once (no fade) | 0.18 s | ease-out | — | — | at once |
 | 14 | Tile press | finger down 60 ms | scale 0.97 + brightness 0.92 | 0.08 s down / 0.22 s up | ease-out / `--m-pop` | 60 ms before it shows (so a scroll never dips the card); held 80 ms more → 0.96 over 0.5 s (towards the like) | 8 px move cancels | darkening only |
 | 15 | Hero (slider card) / "Read" press | finger down | scale 0.985 + brightness 0.92 | 0.08 / 0.22 s | ease-out / `--m-pop` | Read: at once | 8 px move cancels | darkening only |
 | 16 | Tile like (long press 0.38 s) | like | card scale 0.96 → 1.08 (at 40 %) → 1 | 0.48 s | `cubic-bezier(.3,1.2,.5,1)` (owner's like, kept) | — | — | none |
@@ -67,10 +70,11 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | 19 | Tile heart (sync) | liked elsewhere | badge `favPop` scale 0 → 1 / `favOut` → 0 | 0.34 s / 0.2 s | `--m-pop` / ease-in | — | — | at once |
 | 20 | Pull to refresh — page | pull down at top | page follows the finger with resistance `150 × (1 − e^(−raw/170))` | finger | — | — | — | same (direct manipulation) |
 | 21 | Pull to refresh — eyes | let go past the line | lids open (from where they are) | 0.28 s × shut fraction | ease-out | — | — | same |
-| 22 | Pull to refresh — blink | eyes open | wait 0.38 s → shut 0.12 s (ease-in) → stay shut until loaded (≥ 0.06 s) → page swapped behind → open red 0.22 s (ease-out) → wait 0.5 s | as listed | as listed | — | a finger holds it down; waits for the page to stand still 140 ms | same |
+| 22 | Pull to refresh — blink | eyes open | wait 0.38 s → shut 0.12 s (ease-in) → stay shut until loaded (≥ 0.06 s) → page swapped behind (audit: the new page fades in under two veils of the background colour — above and below the genre row, the row and the eyes' room never fade — opacity 1 → 0, 0.3 s ease-out) → open red 0.22 s (ease-out) → wait 0.5 s; line 64 px, rest 76 px | as listed | as listed | — | a finger holds it down; waits for the page to stand still 140 ms | same |
 | 23 | Pull to refresh — way back up | after 22 | page and eyes scroll up together | 0.38 s | `--m-move` | — | a finger takes the page; waits again | jump |
-| 24 | Pull to refresh — release without refresh | let go short | page `.drop` back | 0.35 s | `--m-move` | — | — | jump |
+| 24 | Pull to refresh — release without refresh | let go short | page `.drop` back; the eyes shut (lids from where they are → closed, 0.2 s ease-out, audit) | 0.35 s | `--m-move` | — | — | jump |
 | 25 | Random reel — pull up at the end | pull past the end | the reel rises with the finger (1:1); the "Pull / Keep pulling / Release" word: new word opacity .25 → 1 + 3 px rise | finger; word 0.18 s | `--m-in` | — | — | word swaps without the rise |
+| 25a | Random reel — pulled on past the top (audit) | the reel is out and the finger pulls on | the reel stays where it is; the page stretches `110 × (1 − e^(−o/220))` px for o px of finger travel and springs back when let go | finger | — | — | — | same |
 | 26 | Random reel — settle | let go | the strip settles on the nearest row | 120 ms + 90 ms per row | `1−(1−t)³` | — | the page scrolled meanwhile: reel goes (row 28) | jump |
 | 27 | Random reel — chosen row | settled | row steps forward (scale) + purple ring opacity 0 → 1 | 0.32 s / ring 0.35 s | `--m-pop` / ease | then 0.38 s wait → the story page grows out of that row (row 33) | another tab: no page | no scale; ring fades |
 | 28 | Random reel — put away | page scrolled up while turning | reel sinks behind the tabs, page comes down | 0.3 s | `1−(1−t)³` | — | — | at once |
@@ -118,10 +122,10 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | 57 | Opening D — the real avatar | with 55 | avatar opacity 0 → 1 at 75 % (one step); the flying copy fades in the last 20 % | 0.44 s | linear | — | — | at once |
 | 58 | Opening A (Design test) / any swipe-open | Read, swipe left / up on the page | whole chat slides in from the right (or from the bottom after a swipe up) | 0.34 s | `--m-in` | — | — | at once |
 | 59 | Chat wallpaper doodles — fly in | chat opens / part switch | each doodle flies from a random side to its place, rotating up to ±60° less | 0.65–1.0 s each | `1−(1−t)³` | set off randomly over 0.9 s (D: whole fly-in 0.16 s later, `CARRY_WALL`); ≤ 6 new per frame | a part switch: they fall (row 60) | doodles simply there |
-| 60 | Chat wallpaper doodles — fall | part switch / a choice closing endings | each falls from where it is under gravity 2800 px/s², spins up to ±40° over 0.8 s | until off screen | gravity | randomised | the new part's fly in starts as the fall ends | none |
-| 61 | Chat description (intro) | part switch | old fades out 1 s as the fall starts; new fades in over the last 1 s of the fly-in | 1 s | linear | — | — | same |
+| 60 | Chat wallpaper doodles — fall | part switch / a choice closing endings | each falls from where it is under gravity 2800 px/s², spins up to ±40° over 0.8 s | until off screen | gravity | each sets off after a random 0–0.45 s (audit) | the new part's fly-in starts 0.2 s after the last doodle has fallen off screen at the earliest (0.12 s when nothing falls, audit) | none |
+| 61 | Chat description (intro) | part switch | old: a copy left where it stood fades out as the fall starts; new: fades in with the arriving messages, after the leavers are off (audit: was "1 s / last 1 s of the fly-in") | old 0.5 s; new 0.4 s + 25 ms per message before it (max +0.15 s) | linear | — | — | same |
 | 61a | Chat description (intro) — chat opened (2026-12-26) | chat opens (Read, Continue, tap a tile's chat) | the whole prologue, left aligned (max 78 % wide), fades in as ONE block; nothing of its own moves | 0.28 s | `--m-in` | 0.06 s | — | there at once |
-| 62 | Messages sliding sideways | part switch, chat opening with messages | each message x → off its own side (theirs left, mine right) and in | spring ω 12 (out, ≈ 0.15 s) / ω 16 (in, ≈ 0.4 s) | critically damped | arrivals wait until all leavers are off, then nearest the bottom first, 25 ms apart | a new switch only changes goals: speed kept, ≤ 20 px run-on | at once |
+| 62 | Messages sliding sideways | part switch, chat opening with messages | each message x → off its own side (theirs left, mine right) and in | spring ω 12 (out, ≈ 0.15 s) / ω 16 (in, ≈ 0.4 s) | critically damped | leavers 25 ms apart (max 0.15 s); arrivals wait until all leavers are off, then nearest the bottom first, 25 ms apart (max 0.15 s); a chat just opened: arrivals start after 0.24 s; centred items (description, end title) only fade — out 0.15 s + 25 ms steps (audit) | a new switch only changes goals: speed kept, ≤ 20 px run-on | at once |
 | 63 | ← in D: chat back into its card | ← | chat: translate + scale + clip into the card it came from (card radius), opacity 1 until 55 % then → 0 | 0.3 s | `cubic-bezier(.4,0,.6,1)` | — | language changed: into the same story's new card | at once |
 | 64 | ← in D, no card in sight | ← | chat scale 1 → 0.92, opacity 1 until 30 % then → 0 | 0.3 s | `cubic-bezier(.4,0,.6,1)` | — | — | at once |
 | 65 | ← in A | ← | chat x 0 → 100 % | 0.3 s | `--m-move` | — | — | at once |
@@ -141,7 +145,7 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | 73 | Chat glide to bottom | new message while at the bottom; "↓" tap | scroll to the end, never upwards | 0.26 s (default), 0.42 s ("↓") | `1−(1−t)³` | — | a glide in progress continues into the new one | jump |
 | 74 | Bottom panel height | panel content changes (answers, end buttons, paywall) | panel height h0 → h1, chat glides with its edge | 0.4 s | `1−(1−t)³` (per frame) | waits for a gliding message; back to a choice: 0.12 s | a new change starts from where it is | at once |
 | 75 | Panel content | after an answer / at an end | items opacity 0 → 1 | 0.25 s (end buttons 0.125 s; "Read again" 0.25 s) | ease-out | end: title first, buttons 0.125 s (0.4 s when late) | — | at once (end buttons) |
-| 76 | "Tap to continue" breathing | 10 s without a tap | opacity 0.9 → 0.5 → 0.9 | 3.2 s loop | ease-in-out | 10 s | a tap: back to 0.9 from where it is in 0.22 s ease-out | no breathing |
+| 76 | "Tap to continue" breathing | 10 s without a tap | opacity 0.9 → 0.5 → 0.9 | 3.2 s loop | ease-in-out | 10 s | a tap: back to 0.9 from where it is in 0.22 s ease-out; R14 "learned" (audit): after 5 read taps (`QUIET_AFTER`) the words fade to 0 (0.5 s `--m-in`); 10 s without a tap they come back (0.6 s `--m-in`) and breathe from 0.6 s on | no breathing; learned/back switch at once |
 | 77 | "Tap to continue" ↔ empty (A; "What do you say?" moved above the drafts, row 77a, 2026-12-26) | a choice | the panel keeps its height; "Tap to continue" goes, nothing comes in its place | 0.125 s out / in | ease-out | — | — | same |
 | 77a | "What do you say?" above the drafts (A, 2026-12-26) | the first draft grows in | opacity 0 → 1, at the drafts' right edge; picked: fades with the other drafts (0.17 s ease-in) and goes with them | 0.2 s | `--m-in` | with the first draft | back to a choice: comes with the first draft again | there at once |
 | 78 | Answers A — drafts arrive | choice reached | chat makes room in one movement; each draft grows from its bottom-right corner (as row 68) | room 0.36 s; drafts bubble spring | bubble spring | first draft when its place clears the panel (0.06–0.18 s), next 0.11 s later; not before 0.12 s after the last message has grown | a tap meanwhile: drafts hidden ≤ 0.19 s then shown | at once |
@@ -149,8 +153,8 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | 80 | Answers A — pick | tap a draft | others: opacity → 0, scale 0.92 to their right edge (0.17 s); chosen: rises to its place (spring 0.4 s, damping 0.9); sent colour fades in over the glass 0.24 s, corner already 5 px; "nod" 0.96 → 1 | 0.17 / 0.4 / 0.24 / 0.32 s | ease-in / spring ζ 0.9 / ease-out / `--m-pop` | — | — | at once, colour swap |
 | 81 | Answers B / C (Design test) — pick | tap | chosen flies to its sent place (spring 0.42 s, ζ 1; B fills purple 0.3 s ease-out); the panel picture fades + 6 px down | fly 0.42 s; ghost 0.2 s | spring; ghost ease-in | — | — | at once |
 | 82 | Draft / answer-chip pressed | finger down | background rgba(106,75,184,.34) (A), poll option `rgba(123,87,201,.16)`, choice pill scale 0.95 | instant bg; pill 0.08 / 0.22 s | — / press family | — | — | bg only |
-| 83 | Poll (C) option dot | pick | inner dot scale 0 → 1 | 0.26 s | `--m-pop` | — | — | at once |
-| 84 | Back to a choice (rewind) | "Back to a choice" | the conversation comes down (translateY), messages far above opacity-in | 0.42 s | `--m-move` | 0.12 s lag (0.2 s when far, > 72 px) | — | at once |
+| 83 | Poll (C) option dot | pick | inner dot scale 0 → 1; option background 0.2 s ease-out, circle fill/outline 0.18 s ease-out (audit) | 0.26 s | `--m-pop` | — | — | at once |
+| 84 | Back to a choice (rewind) | "Back to a choice" | the conversation comes down (translateY), messages far above opacity-in | 0.42 s | `--m-move` | 0.12 s lag; when the taken-back answer is not on screen ("far"), the new conversation comes down from 72 px above, fading in, after 0.2 s (audit: was "> 72 px"); the old one goes as its leavers (row 62), downward 15 ms apart (max 0.09 s) | — | at once |
 | 85 | Back to a choice — drafts again | after 84 | drafts grow again (row 78) | bubble spring | — | 0.2 + 0.42 − 0.18 s + 0.11 s each | — | at once |
 | 86 | Scrolled up — new messages stay below | reader scrolled > 96 px up by finger | nothing moves; "↓" pill rises: scale 0.6 → 1, y +10 → 0, opacity 0 → 1 | 0.32 s; opacity 0.12 s | `--m-pop`; ease-out | — | rides with the panel's top edge (0.4 s, panel ease) | opacity only |
 | 87 | "↓" pill out | back at the bottom / tap | opacity → 0, scale 0.6, y +10 | 0.2 s | ease-in | — | — | opacity only (Motion 13: was 0.16 s ease-out) |
@@ -167,6 +171,8 @@ Columns: **#** · **Where** · **Trigger** · **What moves** · **Duration** · 
 | 98 | Voice message playing | play | waveform ticks colour .35 → white as it plays | 0.15 s per tick | ease | — | — | same |
 | 99 | Video circle | play | ring opacity 0 → 1 | 0.2 s | ease | — | — | same |
 | 100 | End of part — ending card dots | a new ending | new dot scale 0.3 → 1, fill #b79cf0 from 40 %; ring 1 → 2.6 fade; all found → every dot scale 1 → 1.5 → 1 | 0.42 s; ring 0.6 s; wave 0.42 s | `--m-pop`; ring `--m-in` | 0.55 s | — | filled at once |
+| 100a | End buttons wake (audit, BUGS 177) | an end reached while reading | "Read again" / "Start over" and the Next story card stand at opacity 0.45 and take no tap for their first 1.2 s on screen (`NEXT_LOCK`), nor any tap less than 0.8 s after the previous tap; then opacity → 1 | 0.25 s | ease-out | the buttons come 0.125 s after the end title (0.4 s when the last message was tall and still growing) | — | switched at once |
+| 100b | Next story card (R5, Design test "Next story" A; audit) | tap the card at the end of the last part | the next story's page opens over the chat as row 35 (no card in sight); the chat is taken away under it once the page has finished opening (at most 0.7 s); the Continue row is brought up to date first. Card: accent fill, 14 pt corners, padding 8/14/8/8, cover 48 pt (10 pt corners), "NEXT STORY" 11 pt capitals (+0.12 em, #e6defc 85 %), title 16 pt bold, genre · time 12.5 pt | 0.38 s | `--m-move` | — | — | page at once, chat gone |
 | 101 | Paywall | free taps used | panel opens with the last message (row 74); "Subscribe" fades in | 0.25 s | ease-out | words 0.11 s into the panel's opening | — | at once |
 | 102 | End / paywall buttons press | finger down | scale 0.97 + brightness 0.9 | 0.08 / 0.22 s | press family | — | — | darkening only |
 | 102a | "Delivered" / "Read" (R7, Design test "Message status" A, 2026-12-26) | the reader's message sent | 11 px muted words under its right edge (2 px below, 4 px in): opacity 0 → 1; the bubble's 15 px for them open with its room (row 67) | 0.2 s in; "Read" 1.4 s later (old word 0.12 s out, new 0.2 s in) | `--m-in`; out ease-in | 0.35 s after the tap (answer A 0.45 s, B/C 0.65 s) | the other side's next bubble: words fade 0.12 s, their 15 px become that bubble's room (nothing moves down); drafts / ending leave them | no fade |
@@ -249,3 +255,70 @@ out anew); the chat's time stamps (none exist).
 - Text: secondary lavender `#a09cb7` (was #9b97b3) — 4.6:1 on the field colour `#34315a`, 5.6:1 on the background.
   Use Dynamic Type in Swift; the web was checked with every font size × 1.3 at 375 pt: nothing overlaps, the page's
   endings pill drops its first word as on narrow phones, tiles wrap titles to two lines.
+
+- (audit) Every VoiceOver label is in the app's language (16 labels, tabs too — also after a language change; BUGS 334);
+  the voice button says "Pause voice message" while the sound loads and plays (BUGS 333); the Continue card reads
+  "Continue · Part 2: <title>, 40%"; the Design-test segments say "Off" for "–".
+- (audit) Kept tabs that are hidden (Search / Favourites / Menu while another tab shows) are only `aria-hidden`, not
+  `inert` — chosen for smoothness in BUGS 207; Swift's `TabView` keeps them alive and out of VoiceOver by itself.
+
+## 5. Gesture rules, guards and timings (audit 2026-12-26, from `fdd2128`)
+
+The numbers that decide *whether* something happens. Same columns for every row: rule · number in the web · where in
+`web/template.html` (search words) · SwiftUI.
+
+| Rule | Web | Where | SwiftUI |
+|---|---|---|---|
+| Press shows late in scrolling lists | 60 ms after the touch (tiles, slider, Favourites/Search rows, Menu); at once on tabs and Read; a quick tap still dips ≥ 90 ms; tile held 80 ms more → 0.96 | `PRESS_SEL`, `pressEnd` | `ButtonStyle` + `.simultaneousGesture`; a `ScrollView` already delays touches — check it is ≈ 60 ms, not 150 |
+| Any press cancelled by movement | 8 px | `pointermove … > 8` | `DragGesture(minimumDistance: 8)` cancels the style |
+| Long press = like (tiles, shelves) | 380 ms, 8 px cancels; one light haptic | `longPress(` | `.onLongPressGesture(minimumDuration: 0.38, maximumDistance: 8)` |
+| ↺ hold = start every part over | ring starts 150 ms after the touch, fills in 300 ms with a growing buzz; let go earlier = a tap (only the current part, with the note) | `beatT`, `holdT` | `LongPressGesture(minimumDuration: 0.45)` + `.onChanged` for the ring |
+| Pull to refresh (Home) | only from `scrollTop ≤ 0.5`; vertical must win (a sideways move or the genre row takes the touch); page shows `150 × (1 − e^(−raw/170))`; line 64 px, rests 76 px; goes up only when the page has stood still 140 ms; the click under the finger is eaten (60 ms) | `LINE = 64, REST = 76` | `.refreshable` with the owl/eyes overlay (ios/RESEARCH.md) — keep the 140 ms "still" rule for the way back up |
+| Rubber band (Favourites, Search) | starts after 6 px at an edge; shown `H × (1 − 1 / (d × 0.55 / H + 1))`; back on a critically damped ω 13 spring from `clamp(v × (1 − |pull|/H) × 0.5, ±2500 px/s)`; a finger within 4 px catches it; a touch that only stopped the spring is no tap (its click eaten 80 ms) | `rubberBand(`, `K = .55` | the system `ScrollView` bounce |
+| Story page swipe away | right or down; past 33 % of the width/height or a flick > 0.5 px/ms (lift variant A: 20 %); a finger resting > 100 ms before lifting = no flick; the page's own swipe left / up opens the chat (from right / bottom, row 58) | `go = d > size * (lift ? .2 : .33) || v > .5` | custom `DragGesture` on the sheet; predicted end translation for the flick |
+| Chat swipe back | from the left 24 pt edge; past 35 % or > 0.5 px/ms; duration `2.25 × rest / speed` clamped 0.16–0.34 s when faster than 0.25 px/ms, else 0.3 s; catchable while it moves | `EDGE = 24`, `fling` | `NavigationStack` edge swipe is close; if custom, keep the numbers |
+| Favourites row swipe | opens at −96 pt; red word shows from 24 to 80 pt of pull; flick wins over position; full swipe removes; first-time hint once after 1.2 s still | `OPEN = 96, GAP = 8` | `.swipeActions(edge: .trailing, allowsFullSwipe: true)` |
+| Genre chips | a press on another chip slides the oval after 90 ms or at the first sideways move; let go → nearest chip | `slideOver, 90` | `matchedGeometryEffect` oval + `DragGesture` |
+| Slider | turns every 4 s; the clock stands while a finger is down, the page is hidden, a page/chat is open, a pull runs, or at launch | `SLIDE = 4000` | `TabView(.page)` + a `Timer` that pauses on the same states |
+| Chat taps that do not read on | first 0.5 s after the chat opens; the second tap of a double tap (within 0.3 s, during the first 1.2 s); 0.45 s after an answer is picked; any tap while a chat is leaving | `early()` | one `isAcceptingTaps` flag in the reader model |
+| End buttons | none for 0.45 s after they show (`endEarly`); "Read again" / "Start over" / Next story: 1.2 s and never within 0.8 s of the previous tap (rows 100a) ; a part is wiped only once the reader has really read on | `NEXT_LOCK`, `TAP_GAP` | same timestamps in the model |
+| Paywall buttons | no tap for 0.45 s after the paywall shows (fast reading never presses Subscribe) | `payAt … < 450` | same |
+| The other side answers after a pick | 1 s, taps do not hurry it | `step(true) … 1000` | `Task.sleep(1 s)` |
+| Message waits ("typing…" length) | text `min(1800, 450 + 22 × characters)` ms; voice / video `dur × 1000 + 1100`; missed call 1.8 s; silence 1.4 s + n s; time-skip 0 | `msgWait` | the same function in the reader model |
+| Reading time | waits + 3 s per message (`READ_SEC`) | `READ_SEC` | same |
+| Progress | a part with ≤ 3 messages read counts as not started (`STUB`), except the part open right now | `STUB = 3` | same |
+| Free taps | 100, never shown; one per message; the paywall replaces "Tap to continue" at 0 | `FREE_TAPS` | StoreKit 2 entitlement; counter in iCloud KV (see `design/swift-only.md`) |
+| "↓" pill | only after a real scroll (finger / wheel) more than 96 pt from the end; a tap reading on within 0.2 s brings the chat down | `AWAY = 96, ASKED = 200` | `scrollPosition` + overlay |
+| Toasts | 1.8 s, 4 s with an action; Undo acts on finger-up (BUGS 306) | `toast(` | overlay + `Task.sleep` |
+| Fear dial hint, "How scary?" | hint once on the first Search visit after 1 s still; caption on visits 1–3 | `squeal:hints` (`dial`, `scary`, `swipe`), rows 110, 121, 131h | `@AppStorage` counters |
+| Inert under a page / chat | put on once the page / chat stands (0.45 s and an idle moment); taken off the moment it starts to leave | `axSync` | `.fullScreenCover` / navigation do it |
+
+### Haptics in the web (where a page can) — see `design/swift-only.md` for the Swift map
+
+like / unlike (any screen) — light tap; Search filter chip, Design-test letter, language picked, Subscription switched,
+answer picked, toast action — light tap; ↺ hold — rising ramp over 0.3 s (6 ticks), stop on release; a new ending —
+light tap 0.52 s after the end card appears; knock — n × (45 ms buzz, 195 ms pause); missed call —
+`[280, 220, 280, 620, 280, 220, 280]` ms unless the message says `"haptic": false`. Nothing on ordinary messages.
+
+## 6. Words on screen (audit 2026-12-26)
+
+- All interface words, VoiceOver labels included, are in one table: `const UI = {` in `web/template.html` (en, de, fr, es,
+  ru; plurals as `{ one, few, many, other }` via `Intl.PluralRules`); the Design-test row names in `UI_W`. Swift: a String
+  Catalog (`Localizable.xcstrings`) made from that table; never hard-code a word.
+- Tone (BUGS 334, IDEAS «Слова приложения»): ru always «вы», fr always «vous», de «du», es «tú».
+- French: a narrow no-break space U+202F before `? ! : ;` and `»` and after `«` (BUGS 335) — `frSpaces` in the template
+  for the interface, `build.py` for the stories. Swift: apply the same at output, never in the source texts.
+- Numbers stay with their word (U+00A0: "4 endings"). Price only via `payPrice()` in the web; Swift:
+  `Product.displayPrice` only.
+- The stories' own fields (`later`, `receipt`, `status`, phone tricks): `content/STORY_FORMAT.md`.
+
+## 7. Reduced motion — the whole list in one place (audit)
+
+Everything that travels, scales, bounces or loops is off; fades and colour changes stay. In particular: launch reveal and
+splash — fade only; tab cross-fade stays; genre grid — swap at once; tile progress fill, water, waves — none; page open /
+close / chat open / close — at once; doodles — simply there; bubbles — appear at once; typing dots — `dotGlow` (opacity
+only); "Tap to continue" — no breathing, no learned fade; drafts / poll / answer chips — no transition; Favourites rows —
+no slide, no FLIP; Search Cancel — opacity only; fear dial — no hint; Menu tick — fade only; owl legs — still; voice
+loading ring — still; receipts — no fade; endings dots — filled at once; knock — buzz only; deleted message — words swap
+at once. Web: `@media (prefers-reduced-motion: reduce)` blocks + `reduce()` in the script. Swift:
+`@Environment(\.accessibilityReduceMotion)` checked in the same places.
